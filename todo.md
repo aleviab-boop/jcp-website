@@ -167,3 +167,16 @@
 - [x] Integrated ProductBadge into UpdateLog entry cards and detail modal (replaces plain text badge)
 - [x] Added Fynd logo to SiteFooter 'Powered by Fynd' text (clickable, links to fynd.com)
 - [x] TypeScript 0 errors, vitest 1 passed, checkpoint saved
+
+## Trusted Brands Section — Logos + Dynamic
+- [x] Fetched official logos for all 24 brands via parallel subtasks (Clearbit, brand websites)
+- [x] Downloaded 22 logos and uploaded to CDN via manus-upload-file --webdev
+- [x] Added trusted_brands table to DB schema (id, name, logo_url, website_url, display_order, is_active)
+- [x] Seeded all 24 brands with CDN logo URLs and website URLs
+- [x] Added tRPC procedures: list (public), listAll/upsert/delete/toggleActive (admin)
+- [x] Registered trustedBrandsRouter in server/routers.ts
+- [x] Replaced static text Trusted By section with dynamic logo marquee (auto-scrolling, pauses on hover)
+- [x] Replaced static Ecosystem grid with dynamic logo grid (logos + fallback text)
+- [x] Added animate-marquee keyframe to index.css
+- [x] Added Trusted Brands admin section to AdminDashboard sidebar with logo grid, toggle active, edit/delete, add brand dialog
+- [x] TypeScript 0 errors, vitest 1 passed, checkpoint saved

@@ -355,3 +355,17 @@ export const updateLogEntries = mysqlTable("update_log_entries", {
 
 export type UpdateLogEntry = typeof updateLogEntries.$inferSelect;
 export type InsertUpdateLogEntry = typeof updateLogEntries.$inferInsert;
+
+// ─── Trusted Brands ────────────────────────────────────────────────────────────
+export const trustedBrands = mysqlTable("trusted_brands", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  logoUrl: text("logoUrl"),
+  websiteUrl: varchar("websiteUrl", { length: 2048 }),
+  displayOrder: int("displayOrder").notNull().default(0),
+  isActive: boolean("isActive").notNull().default(true),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type TrustedBrand = typeof trustedBrands.$inferSelect;
+export type InsertTrustedBrand = typeof trustedBrands.$inferInsert;

@@ -39,6 +39,7 @@ const NAV_SECTIONS = [
   { id: "users",       label: "Users",            icon: Users },
   { id: "config",      label: "System Config",    icon: Settings },
   { id: "updatelog",   label: "Update Log",       icon: MessageSquare },
+  { id: "trustedbrands", label: "Trusted Brands",  icon: Globe },
 ];
 
 // ─── Status Badge ────────────────────────────────────────────────────────────
@@ -1799,6 +1800,103 @@ function ConfigSection() {
   );
 }
 
+// ─── Section: Trusted Brands ───────────────────────────────────────────────
+function TrustedBrandsSection() {
+  const [editBrand, setEditBrand] = useState<any>(null);
+  const [showAdd, setShowAdd] = useState(false);
+  const [addForm, setAddForm] = useState({ name: "", logoUrl: "", websiteUrl: "", displayOrder: 0 });
+
+  const brandsQ = trpc.trustedBrands.listAll.useQuery();
+  const upsert = trpc.trustedBrands.upsert.useMutation({ onSuccess: () => { toast.success("Brand saved"); setEditBrand(null); setShowAdd(false); brandsQ.refetch(); } });
+  const deleteBrand = trpc.trustedBrands.delete.useMutation({ onSuccess: () => { toast.success("Brand deleted"); brandsQ.refetch(); } });
+  const toggleActive = trpc.trustedBrands.toggleActive.useMutation({ onSuccess: () => brandsQ.refetch() });
+
+  const brands = brandsQ.data ?? [];
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h2 className="text-xl font-bold">Trusted Brands</h2>
+          <p className="text-sm text-muted-foreground">{brands.length} brands · {brands.filter((b: any) => b.isActive).length} active · shown in homepage marquee &amp; ecosystem grid</p>
+        </div>
+        <Button size="sm" onClick={() => setShowAdd(true)} className="gap-1.5">
+          <PlusCircle className="w-3.5 h-3.5" /> Add Brand
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+        {brands.map((brand: any) => (
+          <Card key={brand.id} className={`relative group ${!brand.isActive ? 'opacity-50' : ''}`}>
+            <CardContent className="p-3 flex flex-col items-center gap-2">
+              {brand.logoUrl ? (
+                <img src={brand.logoUrl} alt={brand.name} className="h-8 w-auto max-w-[80px] object-contain" />
+              ) : (
+                <div className="h-8 flex items-center justify-center">
+                  <Globe className="w-6 h-6 text-muted-foreground" />
+                </div>
+              )}
+              <p className="text-xs font-semibold text-center leading-tight truncate w-full text-center">{brand.name}</p>
+              <div className="flex items-center gap-1 w-full justify-center">
+                <Switch
+                  checked={!!brand.isActive}
+                  onCheckedChange={(v) => toggleActive.mutate({ id: brand.id, isActive: v })}
+                  className="scale-75"
+                />
+                <Button size="sm" variant="ghost" className="h-6 w-6 p-0" onClick={() => setEditBrand({ ...brand })}>
+                  <Edit2 className="w-3 h-3" />
+                </Button>
+                <Button size="sm" variant="ghost" className="h-6 w-6 p-0 text-destructive hover:text-destructive" onClick={() => { if (confirm(`Delete ${brand.name}?`)) deleteBrand.mutate({ id: brand.id }); }}>
+                  <Trash2 className="w-3 h-3" />
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Add Brand Dialog */}
+      {showAdd && (
+        <Dialog open onOpenChange={() => setShowAdd(false)}>
+          <DialogContent>
+            <DialogHeader><DialogTitle>Add Trusted Brand</DialogTitle></DialogHeader>
+            <div className="space-y-3">
+              <div><Label>Brand Name *</Label><Input value={addForm.name} onChange={e => setAddForm(f => ({ ...f, name: e.target.value }))} placeholder="e.g. Myntra" className="mt-1" /></div>
+              <div><Label>Logo URL</Label><Input value={addForm.logoUrl} onChange={e => setAddForm(f => ({ ...f, logoUrl: e.target.value }))} placeholder="https://cdn.example.com/logo.png" className="mt-1" /></div>
+              <div><Label>Website URL</Label><Input value={addForm.websiteUrl} onChange={e => setAddForm(f => ({ ...f, websiteUrl: e.target.value }))} placeholder="https://myntra.com" className="mt-1" /></div>
+              <div><Label>Display Order</Label><Input type="number" value={addForm.displayOrder} onChange={e => setAddForm(f => ({ ...f, displayOrder: parseInt(e.target.value) || 0 }))} className="mt-1 w-24" /></div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setShowAdd(false)}>Cancel</Button>
+              <Button onClick={() => upsert.mutate({ name: addForm.name, logoUrl: addForm.logoUrl || null, websiteUrl: addForm.websiteUrl || null, displayOrder: addForm.displayOrder, isActive: true })} disabled={!addForm.name || upsert.isPending}>Save</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Edit Brand Dialog */}
+      {editBrand && (
+        <Dialog open onOpenChange={() => setEditBrand(null)}>
+          <DialogContent>
+            <DialogHeader><DialogTitle>Edit Brand: {editBrand.name}</DialogTitle></DialogHeader>
+            <div className="space-y-3">
+              <div><Label>Brand Name *</Label><Input value={editBrand.name} onChange={e => setEditBrand((b: any) => ({ ...b, name: e.target.value }))} className="mt-1" /></div>
+              <div><Label>Logo URL</Label><Input value={editBrand.logoUrl ?? ""} onChange={e => setEditBrand((b: any) => ({ ...b, logoUrl: e.target.value }))} placeholder="https://cdn.example.com/logo.png" className="mt-1" /></div>
+              {editBrand.logoUrl && <img src={editBrand.logoUrl} alt="preview" className="h-10 object-contain" />}
+              <div><Label>Website URL</Label><Input value={editBrand.websiteUrl ?? ""} onChange={e => setEditBrand((b: any) => ({ ...b, websiteUrl: e.target.value }))} className="mt-1" /></div>
+              <div><Label>Display Order</Label><Input type="number" value={editBrand.displayOrder ?? 0} onChange={e => setEditBrand((b: any) => ({ ...b, displayOrder: parseInt(e.target.value) || 0 }))} className="mt-1 w-24" /></div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setEditBrand(null)}>Cancel</Button>
+              <Button onClick={() => upsert.mutate({ id: editBrand.id, name: editBrand.name, logoUrl: editBrand.logoUrl || null, websiteUrl: editBrand.websiteUrl || null, displayOrder: editBrand.displayOrder ?? 0, isActive: !!editBrand.isActive })} disabled={!editBrand.name || upsert.isPending}>Save Changes</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+    </div>
+  );
+}
+
 // ─── Main Admin Dashboard ────────────────────────────────────────────────────
 export default function AdminDashboard() {
   const { user, loading } = useAuth();
@@ -1868,6 +1966,7 @@ export default function AdminDashboard() {
     users: <UsersSection />,
     config: <ConfigSection />,
     updatelog: <UpdateLogSection />,
+    trustedbrands: <TrustedBrandsSection />,
   };
 
   return (

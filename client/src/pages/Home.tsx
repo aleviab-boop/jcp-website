@@ -70,6 +70,7 @@ const fallbackServices: Record<string, any>[] = [
   { name: "Global Commerce", description: "Multi-currency, multi-language cross-border capabilities.", icon: "Globe", link: "/global-commerce" },
 ];
 
+// brandNames kept as fallback for the Ecosystem section only
 const brandNames = [
   "JioMart", "Tira", "Urban Ladder", "7-Eleven", "Azorte", "Swadesh",
   "FreshPik", "ONDC", "Reliance Digital", "Netmeds", "Ajio", "Zivame",
@@ -86,6 +87,7 @@ export default function Home() {
   // Fetch dynamic content from DB
   const { data: sections } = trpc.content.getHomepageSections.useQuery();
   const { data: blogData } = trpc.content.getBlogPosts.useQuery({ page: 1, limit: 6 });
+  const { data: trustedBrandsData } = trpc.trustedBrands.list.useQuery();
 
   // Extract sections by key, falling back to static data
   const hero = useMemo((): Record<string, any> => {
@@ -204,16 +206,54 @@ export default function Home() {
       </section>
 
       {/* ── Trusted By ───────────────────────────────────────────────── */}
-      <section className="py-8 border-b border-border/50 bg-secondary/30">
+      <section className="py-10 border-b border-border/50 bg-secondary/30 overflow-hidden">
         <div className="container">
-          <p className="text-center text-xs font-medium text-muted-foreground uppercase tracking-wider mb-6">
+          <p className="text-center text-xs font-medium text-muted-foreground uppercase tracking-wider mb-8">
             Trusted by leading brands worldwide
           </p>
-          <div className="flex flex-wrap justify-center gap-x-8 gap-y-3">
-            {brandNames.slice(0, 12).map((name) => (
-              <span key={name} className="text-sm font-semibold text-muted-foreground/60 hover:text-muted-foreground transition-colors">
-                {name}
-              </span>
+        </div>
+        {/* Marquee strip */}
+        <div className="relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <div className="flex gap-8 animate-marquee whitespace-nowrap">
+            {(trustedBrandsData && trustedBrandsData.length > 0 ? trustedBrandsData : brandNames.map(n => ({ name: n, logoUrl: null, websiteUrl: null, id: n }))).map((brand: any) => (
+              <a
+                key={brand.id}
+                href={brand.websiteUrl || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center h-12 px-5 rounded-lg bg-background border border-border/50 hover:border-jio-blue/30 hover:shadow-sm transition-all duration-200 shrink-0"
+              >
+                {brand.logoUrl ? (
+                  <img
+                    src={brand.logoUrl}
+                    alt={brand.name}
+                    className="h-7 w-auto max-w-[100px] object-contain"
+                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden'); }}
+                  />
+                ) : null}
+                <span className={`text-xs font-semibold text-muted-foreground ${brand.logoUrl ? 'hidden' : ''}`}>{brand.name}</span>
+              </a>
+            ))}
+            {/* Duplicate for seamless loop */}
+            {(trustedBrandsData && trustedBrandsData.length > 0 ? trustedBrandsData : brandNames.map(n => ({ name: n, logoUrl: null, websiteUrl: null, id: `dup-${n}` }))).map((brand: any) => (
+              <a
+                key={`dup-${brand.id}`}
+                href={brand.websiteUrl || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center h-12 px-5 rounded-lg bg-background border border-border/50 hover:border-jio-blue/30 hover:shadow-sm transition-all duration-200 shrink-0"
+                aria-hidden="true"
+              >
+                {brand.logoUrl ? (
+                  <img
+                    src={brand.logoUrl}
+                    alt={brand.name}
+                    className="h-7 w-auto max-w-[100px] object-contain"
+                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden'); }}
+                  />
+                ) : null}
+                <span className={`text-xs font-semibold text-muted-foreground ${brand.logoUrl ? 'hidden' : ''}`}>{brand.name}</span>
+              </a>
             ))}
           </div>
         </div>
@@ -339,10 +379,24 @@ export default function Home() {
             </p>
           </div>
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
-            {brandNames.map((name) => (
-              <div key={name} className="flex items-center justify-center p-4 rounded-xl border border-border/50 bg-secondary/30 hover:bg-secondary/60 hover:border-jio-blue/20 transition-all duration-200">
-                <span className="text-xs font-semibold text-muted-foreground text-center leading-tight">{name}</span>
-              </div>
+            {(trustedBrandsData && trustedBrandsData.length > 0 ? trustedBrandsData : brandNames.map(n => ({ name: n, logoUrl: null, websiteUrl: null, id: n }))).map((brand: any) => (
+              <a
+                key={brand.id}
+                href={brand.websiteUrl || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center justify-center p-4 rounded-xl border border-border/50 bg-secondary/30 hover:bg-secondary/60 hover:border-jio-blue/20 transition-all duration-200 gap-2"
+              >
+                {brand.logoUrl ? (
+                  <img
+                    src={brand.logoUrl}
+                    alt={brand.name}
+                    className="h-8 w-auto max-w-[80px] object-contain"
+                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden'); }}
+                  />
+                ) : null}
+                <span className={`text-xs font-semibold text-muted-foreground text-center leading-tight ${brand.logoUrl ? 'hidden' : ''}`}>{brand.name}</span>
+              </a>
             ))}
           </div>
         </div>
