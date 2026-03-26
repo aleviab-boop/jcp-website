@@ -1,0 +1,46 @@
+{
+  "query": "SELECT DISTINCT product, COUNT(*) as count FROM update_log_entries WHERE product IS NOT NULL GROUP BY product ORDER BY count DESC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT DISTINCT product, COUNT(*) as count FROM update_log_entries WHERE product IS NOT NULL GROUP BY product ORDER BY count DESC;",
+  "rows": [
+    {
+      "product": "Pixelbin",
+      "count": "7"
+    },
+    {
+      "product": "Kaily",
+      "count": "3"
+    },
+    {
+      "product": "JCP",
+      "count": "2"
+    },
+    {
+      "product": "Magic Canvas",
+      "count": "2"
+    },
+    {
+      "product": "Boltic",
+      "count": "2"
+    },
+    {
+      "product": "Theme Editor",
+      "count": "1"
+    },
+    {
+      "product": "Order Management",
+      "count": "1"
+    },
+    {
+      "product": "JioCommerce",
+      "count": "1"
+    },
+    {
+      "product": "Retail Account",
+      "count": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "product\tcount\nPixelbin\t7\nKaily\t3\nJCP\t2\nMagic Canvas\t2\nBoltic\t2\nTheme Editor\t1\nOrder Management\t1\nJioCommerce\t1\nRetail Account\t1\n",
+  "stderr": "",
+  "execution_time_ms": 1743
+}

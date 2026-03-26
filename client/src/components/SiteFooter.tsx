@@ -92,7 +92,10 @@ export default function SiteFooter() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-white/40">
-            © {new Date().getFullYear()} JioCommerce. All rights reserved. Powered by Fynd.
+            © {new Date().getFullYear()} JioCommerce. All rights reserved. Powered by{" "}
+            <a href="https://www.fynd.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 opacity-60 hover:opacity-100 transition-opacity">
+              <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/fynd-logo_2f3dbca6.png" alt="Fynd" className="h-3.5 w-auto brightness-0 invert" />
+            </a>
           </p>
           <div className="flex items-center gap-6">
             <a href="#" className="text-sm text-white/40 hover:text-white/70 transition-colors">Privacy Policy</a>

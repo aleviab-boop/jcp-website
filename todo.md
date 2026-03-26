@@ -157,3 +157,13 @@
 - [x] Added quality filter: skip non-release-note messages (questions, requests, media coverage)
 - [x] Result: 24 clean entries synced, 2 properly skipped, 0 errors
 - [x] Public API returns all 24 entries with isPublished=True, TypeScript 0 errors, vitest 1 passed
+
+## Brand Logos in Update Log and Product Pages
+- [x] Identified all brand/product names: Boltic, Kaily, Pixelbin, Magic Canvas, JCP, JioCommerce, Theme Editor, Order Management, Retail Account, Fynd
+- [x] Collected official logos from brand websites (boltic.io, kaily.ai, pixelbin.io, ratl.ai, fynd.com)
+- [x] Uploaded 5 logos to CDN: boltic-icon.png, kaily-icon.svg, pixelbin-logo.png, ratl-logo.png, fynd-logo.png
+- [x] Built BRAND_LOGOS registry in UpdateLog.tsx (name → CDN URL + invert flag + brand URL)
+- [x] Created ProductBadge component: shows logo + name, links to brand website, CSS invert for dark bg
+- [x] Integrated ProductBadge into UpdateLog entry cards and detail modal (replaces plain text badge)
+- [x] Added Fynd logo to SiteFooter 'Powered by Fynd' text (clickable, links to fynd.com)
+- [x] TypeScript 0 errors, vitest 1 passed, checkpoint saved

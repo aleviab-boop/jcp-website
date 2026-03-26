@@ -32,6 +32,49 @@ import {
   Layers,
 } from "lucide-react";
 
+// ─── Brand Logo Registry ────────────────────────────────────────────────────
+
+const BRAND_LOGOS: Record<string, { logo: string; url?: string; invert?: boolean }> = {
+  "Boltic":          { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/boltic-icon_91dc2963.png",  url: "https://www.boltic.io",    invert: true },
+  "Kaily":           { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/kaily-icon_293374cd.svg",   url: "https://www.kaily.ai",    invert: true },
+  "Pixelbin":        { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pixelbin-logo_8b4af3d7.png", url: "https://www.pixelbin.io", invert: true },
+  "Magic Canvas":    { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pixelbin-logo_8b4af3d7.png", url: "https://www.pixelbin.io", invert: true },
+  "JCP":             { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/fynd-logo_2f3dbca6.png",    invert: true },
+  "JioCommerce":     { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/fynd-logo_2f3dbca6.png",    invert: true },
+  "Theme Editor":    { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/fynd-logo_2f3dbca6.png",    invert: true },
+  "Order Management":{ logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/fynd-logo_2f3dbca6.png",    invert: true },
+  "Retail Account":  { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/fynd-logo_2f3dbca6.png",    invert: true },
+};
+
+function ProductBadge({ product, size = "sm" }: { product: string; size?: "sm" | "md" }) {
+  const brand = BRAND_LOGOS[product];
+  const h = size === "md" ? "h-4" : "h-3";
+  const px = size === "md" ? "px-3 py-1.5" : "px-2.5 py-1";
+  const text = size === "md" ? "text-xs" : "text-xs";
+  const inner = (
+    <span
+      className={`inline-flex items-center gap-1.5 ${px} rounded-full ${text} font-medium bg-white/5 text-white/60 border border-white/10 hover:bg-white/10 transition-colors`}
+    >
+      {brand ? (
+        <img
+          src={brand.logo}
+          alt={product}
+          className={`${h} w-auto object-contain ${brand.invert ? "brightness-0 invert opacity-70" : ""}`}
+        />
+      ) : null}
+      {product}
+    </span>
+  );
+  if (brand?.url) {
+    return (
+      <a href={brand.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+        {inner}
+      </a>
+    );
+  }
+  return inner;
+}
+
 // ─── Category config ─────────────────────────────────────────────────────────
 
 const CATEGORY_CONFIG: Record<
@@ -108,11 +151,7 @@ function EntryCard({
               <Icon className="w-3 h-3" />
               {entry.category}
             </span>
-            {entry.product && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-white/5 text-white/60 border border-white/10">
-                {entry.product}
-              </span>
-            )}
+            {entry.product && <ProductBadge product={entry.product} />}
             <span className="text-xs text-white/40 ml-auto flex items-center gap-1">
               <Calendar className="w-3 h-3" />
               {date.toLocaleDateString("en-IN", {
@@ -215,11 +254,7 @@ function EntryModal({
               <Icon className="w-3 h-3" />
               {entry.category}
             </span>
-            {entry.product && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-white/5 text-white/60 border border-white/10">
-                {entry.product}
-              </span>
-            )}
+            {entry.product && <ProductBadge product={entry.product} />}
             <span className="text-xs text-white/40 ml-auto">
               {date.toLocaleDateString("en-IN", {
                 day: "numeric",
