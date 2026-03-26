@@ -145,3 +145,15 @@
 - [x] Fixed: raised router limit cap to 500, changed UpdateLog.tsx to send limit=100
 - [x] Fixed: category/search nullish() schema to accept null values from frontend
 - [x] Verified: API returns 2 entries with isPublished=True, TypeScript 0 errors, vitest 1 passed
+
+## Broaden Slack Search for More Release Notes
+- [x] Explored #general: 20+ release notes found across multiple patterns
+- [x] Switched to slack_search_public_and_private (was using public-only tool)
+- [x] Rewrote fetchSlackReleaseNotes: 2 search queries + deduplication by ts + sort by timestamp desc
+- [x] Fixed block parser: split on ### Result N of M headers (not ---)
+- [x] Fixed context stripping: strip Context before/after sections to avoid false positives
+- [x] Fixed cleanSlackText: HTML entities (&amp; → &), hyphenated emoji (:kaily-character:), leading @channel noise
+- [x] Fixed extractTitle: handle em-dash (—), strip leading emoji, fallback to first meaningful line
+- [x] Added quality filter: skip non-release-note messages (questions, requests, media coverage)
+- [x] Result: 24 clean entries synced, 2 properly skipped, 0 errors
+- [x] Public API returns all 24 entries with isPublished=True, TypeScript 0 errors, vitest 1 passed

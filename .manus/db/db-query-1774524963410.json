@@ -1,0 +1,22 @@
+{
+  "query": "-- Remove duplicate entries keeping only the one with the highest id per slackMessageTs\nDELETE FROM update_log_entries\nWHERE id NOT IN (\n  SELECT max_id FROM (\n    SELECT MAX(id) as max_id FROM update_log_entries GROUP BY slackMessageTs\n  ) AS t\n);\n\n-- Verify what remains\nSELECT id, slackMessageTs, title, isPublished FROM update_log_entries ORDER BY publishedAt DESC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute -- Remove duplicate entries keeping only the one with the highest id per slackMessageTs\nDELETE FROM update_log_entries\nWHERE id NOT IN (\n  SELECT max_id FROM (\n    SELECT MAX(id) as max_id FROM update_log_entries GROUP BY slackMessageTs\n  ) AS t\n);\n\n-- Verify what remains\nSELECT id, slackMessageTs, title, isPublished FROM update_log_entries ORDER BY publishedAt DESC;",
+  "rows": [
+    {
+      "id": "7",
+      "slackMessageTs": "1774524078.440639",
+      "title": "Token-based Metering for All Boltic Out-of-the-Box Services",
+      "isPublished": "1"
+    },
+    {
+      "id": "6",
+      "slackMessageTs": "1774504669.998139",
+      "title": "Token-based Metering for All Boltic Out-of-the-Box Services",
+      "isPublished": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tslackMessageTs\ttitle\tisPublished\n7\t1774524078.440639\tToken-based Metering for All Boltic Out-of-the-Box Services\t1\n6\t1774504669.998139\tToken-based Metering for All Boltic Out-of-the-Box Services\t1\n",
+  "stderr": "",
+  "execution_time_ms": 1685
+}

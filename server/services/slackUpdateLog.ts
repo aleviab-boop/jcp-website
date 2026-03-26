@@ -45,52 +45,60 @@ interface SlackMessage {
 async function fetchSlackReleaseNotes(limit = 50): Promise<SlackMessage[]> {
   console.log(`[SlackSync] Fetching messages from ${SLACK_CHANNEL_NAME}...`);
 
-  // Search for release notes specifically
-  const searchResult = callSlackMCP("slack_search_public", {
-    query: `Release Note in:${SLACK_CHANNEL_NAME}`,
-    limit,
-    sort: "timestamp",
-    sort_dir: "desc",
-    include_context: false,
-  });
+  // Use slack_search_public_and_private to access all channels
+  // Run two queries to maximise coverage: with and without emoji in the title
+  const queries = [
+    `Release Note in:${SLACK_CHANNEL_NAME}`,
+    `"Release Note" in:${SLACK_CHANNEL_NAME}`,
+  ];
 
+  const seenTs = new Set<string>();
   const messages: SlackMessage[] = [];
 
-  // Parse the markdown-formatted search results
-  const messageBlocks = searchResult.split(/---\n/).filter((b) => b.trim());
+  for (const query of queries) {
+    const searchResult = callSlackMCP("slack_search_public_and_private", {
+      query,
+      count: limit,
+    });
 
-  for (const block of messageBlocks) {
-    const tsMatch = block.match(/Message_ts:\s*([\d.]+)/);
-    const fromMatch = block.match(/From:\s*(.+?)\s*\(ID:\s*(U[A-Z0-9]+)\)/);
-    const permalinkMatch = block.match(/Permalink:\s*\[link\]\(([^)]+)\)/);
-    const textMatch = block.match(/Text:\s*([\s\S]+?)(?=\n---|\n###|$)/);
+    // The MCP returns a markdown string; split on ### Result N of M headers
+    const blocks = searchResult.split(/###\s+Result\s+\d+\s+of\s+\d+/).filter((b) => b.trim());
 
-    if (tsMatch && textMatch) {
+    for (const block of blocks) {
+      // Strip context sections (Context before/after) — these are surrounding messages,
+      // not the actual matched message, and we don't want to parse them as release notes
+      const mainBlock = block
+        .replace(/Context before:[\s\S]*?(?=Context after:|$)/i, "")
+        .replace(/Context after:[\s\S]*/i, "");
+
+      const tsMatch = mainBlock.match(/Message_ts:\s*([\d.]+)/);
+      if (!tsMatch) continue;
+      const ts = tsMatch[1];
+      if (seenTs.has(ts)) continue; // deduplicate across queries
+
+      const fromMatch = mainBlock.match(/From:\s*(.+?)\s*\(ID:\s*(U[A-Z0-9]+)\)/);
+      const permalinkMatch = mainBlock.match(/Permalink:\s*\[link\]\(([^)]+)\)/);
+
+      // Text follows the "Text:" marker; capture everything until end of main block
+      const textMatch = mainBlock.match(/Text:\s*([\s\S]+)/);
+      if (!textMatch) continue;
+
       const text = textMatch[1].trim();
-      // Only include messages that look like release notes
-      const textLower = text.toLowerCase();
-      if (
-        textLower.includes("release note") ||
-        textLower.includes("what\u2019s new") ||
-        textLower.includes("what's new") ||
-        textLower.includes("we\u2019ve launched") ||
-        textLower.includes("we've launched") ||
-        textLower.includes("we\u2019ve introduced") ||
-        textLower.includes("we've introduced") ||
-        textLower.includes("introducing") ||
-        textLower.includes("what\\u2019s new") ||
-        textLower.includes("we\\u2019ve")
-      ) {
-        messages.push({
-          ts: tsMatch[1],
-          text,
-          user: fromMatch?.[2] || "unknown",
-          userName: fromMatch?.[1] || "Unknown",
-          permalink: permalinkMatch?.[1],
-        });
-      }
+      if (!text || text.length < 20) continue;
+
+      seenTs.add(ts);
+      messages.push({
+        ts,
+        text,
+        user: fromMatch?.[2] || "unknown",
+        userName: fromMatch?.[1] || "Unknown",
+        permalink: permalinkMatch?.[1],
+      });
     }
   }
+
+  // Sort by timestamp descending (newest first)
+  messages.sort((a, b) => parseFloat(b.ts) - parseFloat(a.ts));
 
   console.log(`[SlackSync] Found ${messages.length} release note messages`);
   return messages;
@@ -128,28 +136,40 @@ function decodeUnicodeEscapes(text: string): string {
 
 function cleanSlackText(text: string): string {
   return decodeUnicodeEscapes(text)
+    .replace(/&amp;/g, "&")   // HTML entities
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
     .replace(/<@[A-Z0-9]+\|([^>]+)>/g, "@$1") // User mentions
     .replace(/<@[A-Z0-9]+>/g, "@user") // User mentions without name
-    .replace(/<!channel>/g, "@channel")
-    .replace(/<!here>/g, "@here")
+    .replace(/<!channel>/g, "")   // strip @channel noise
+    .replace(/<!here>/g, "")
     .replace(/<([^|>]+)\|([^>]+)>/g, "$2") // Links with label
     .replace(/<(https?:\/\/[^>]+)>/g, "$1") // Plain links
-    .replace(/:[a-z_]+:/g, "") // Emoji codes
+    .replace(/:[a-z0-9_-]+:/g, "") // Emoji codes (including custom like :kaily-character:, :fyndnew:)
     .replace(/\*([^*]+)\*/g, "$1") // Bold
     .replace(/_([^_]+)_/g, "$1") // Italic
     .replace(/`([^`]+)`/g, "$1") // Code
     .replace(/\n{3,}/g, "\n\n") // Multiple newlines
+    .replace(/^[@\s]+/, "")  // Strip leading @channel / @here / whitespace
     .trim();
 }
 
 function extractTitle(text: string): string {
   text = decodeUnicodeEscapes(text);
-  // Try to find "Release Note: <title>" or "Release Note - <title>"
+
+  // Try to find "Release Note: <title>" or "Release Note - <title>" or "Release Note — <title>"
+  // The title may be preceded by emoji codes like :rocket: :art:
   const releaseNoteMatch = text.match(
-    /Release Note[:\-–]\s*(?::[a-z_]+:)*\s*([^\n:]+)/i
+    /Release Note[:\-–—]\s*(?::[a-z0-9_-]+:\s*)*([^\n]+)/i
   );
   if (releaseNoteMatch) {
-    return cleanSlackText(releaseNoteMatch[1]).trim().replace(/^[:\-–\s]+/, "").split("\n")[0].trim().substring(0, 200);
+    const raw = releaseNoteMatch[1];
+    const cleaned = cleanSlackText(raw)
+      .replace(/^[:\-–—\s]+/, "")  // strip leading punctuation
+      .split("\n")[0]
+      .trim();
+    if (cleaned.length > 3) return cleaned.substring(0, 200);
   }
 
   // Try "Introducing <feature>"
@@ -158,9 +178,10 @@ function extractTitle(text: string): string {
     return cleanSlackText(introducingMatch[1]).trim().substring(0, 200);
   }
 
-  // Try first non-empty line
-  const firstLine = text.split("\n").find((l) => l.trim().length > 10);
-  return cleanSlackText(firstLine || "Product Update").substring(0, 200);
+  // Try first non-empty meaningful line (skip @channel, emoji-only lines)
+  const lines = text.split("\n").map((l) => cleanSlackText(l).trim());
+  const firstMeaningful = lines.find((l) => l.length > 10 && !l.startsWith("@") && !l.startsWith("http"));
+  return (firstMeaningful || "Product Update").substring(0, 200);
 }
 
 function extractProduct(text: string, title: string): string | null {
@@ -333,6 +354,29 @@ export async function syncSlackReleaseNotes(limit = 50): Promise<SlackSyncResult
     result.fetched = messages.length;
 
     for (const msg of messages) {
+      // Quality filter: skip messages that don't look like actual release notes
+      const textLower = msg.text.toLowerCase();
+      const isReleaseNote =
+        textLower.includes("release note") ||
+        textLower.includes("what\u2019s new") ||
+        textLower.includes("what's new") ||
+        textLower.includes("we\u2019ve introduced") ||
+        textLower.includes("we've introduced") ||
+        textLower.includes("we\u2019ve launched") ||
+        textLower.includes("we've launched") ||
+        textLower.includes("introducing ") ||
+        textLower.includes("feature release");
+      // Also skip messages that are clearly not product updates (questions, requests, etc.)
+      const isNoise =
+        textLower.startsWith("please share") ||
+        textLower.includes("please share all") ||
+        (textLower.includes("bnpl") && !textLower.includes("release note"));
+      if (!isReleaseNote || isNoise) {
+        console.log(`[SlackSync] Skipping non-release-note message: ${msg.ts}`);
+        result.skipped++;
+        continue;
+      }
+
       try {
         // Check if already synced
         const existing = await db
