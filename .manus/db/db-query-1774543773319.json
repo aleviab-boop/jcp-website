@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE `newsletter_scheduled_sends` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`campaignId` int NOT NULL,\n\t`scheduledFor` timestamp NOT NULL,\n\t`status` enum('pending','fired','cancelled') NOT NULL DEFAULT 'pending',\n\t`firedAt` timestamp,\n\t`cancelledAt` timestamp,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `newsletter_scheduled_sends_id` PRIMARY KEY(`id`)\n);\nALTER TABLE `newsletter_send_log` ADD `trackingToken` varchar(128);\nALTER TABLE `newsletter_send_log` ADD `openCount` int DEFAULT 0 NOT NULL;\nALTER TABLE `newsletter_send_log` ADD `firstOpenedAt` timestamp;\nALTER TABLE `newsletter_send_log` ADD `lastOpenedAt` timestamp;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute CREATE TABLE `newsletter_scheduled_sends` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`campaignId` int NOT NULL,\n\t`scheduledFor` timestamp NOT NULL,\n\t`status` enum('pending','fired','cancelled') NOT NULL DEFAULT 'pending',\n\t`firedAt` timestamp,\n\t`cancelledAt` timestamp,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `newsletter_scheduled_sends_id` PRIMARY KEY(`id`)\n);\nALTER TABLE `newsletter_send_log` ADD `trackingToken` varchar(128);\nALTER TABLE `newsletter_send_log` ADD `openCount` int DEFAULT 0 NOT NULL;\nALTER TABLE `newsletter_send_log` ADD `firstOpenedAt` timestamp;\nALTER TABLE `newsletter_send_log` ADD `lastOpenedAt` timestamp;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 3130
+}

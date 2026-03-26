@@ -415,5 +415,22 @@ export const newsletterSendLog = mysqlTable("newsletter_send_log", {
   status: mysqlEnum("status", ["sent", "failed", "bounced"]).notNull().default("sent"),
   errorMessage: text("errorMessage"),
   sentAt: timestamp("sentAt").defaultNow().notNull(),
+  // Open tracking
+  trackingToken: varchar("trackingToken", { length: 128 }),  // unique per send-log row
+  openCount: int("openCount").notNull().default(0),
+  firstOpenedAt: timestamp("firstOpenedAt"),
+  lastOpenedAt: timestamp("lastOpenedAt"),
 });
 export type NewsletterSendLog = typeof newsletterSendLog.$inferSelect;
+
+// ─── Newsletter Scheduled Sends ────────────────────────────────────────────────
+export const newsletterScheduledSends = mysqlTable("newsletter_scheduled_sends", {
+  id: int("id").autoincrement().primaryKey(),
+  campaignId: int("campaignId").notNull(),
+  scheduledFor: timestamp("scheduledFor").notNull(),   // UTC timestamp to fire
+  status: mysqlEnum("status", ["pending", "fired", "cancelled"]).notNull().default("pending"),
+  firedAt: timestamp("firedAt"),
+  cancelledAt: timestamp("cancelledAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type NewsletterScheduledSend = typeof newsletterScheduledSends.$inferSelect;

@@ -24,6 +24,7 @@ import { BlogEditor, FeaturedImageUploader, SeoTipsPanel } from "@/components/Bl
 import { toast } from "sonner";
 import { Link } from "wouter";
 import AdminNewsletter from "./AdminNewsletter";
+import AdminSmartSchedule from "./AdminSmartSchedule";
 
 // ─── Sidebar Nav Config ──────────────────────────────────────────────────────
 const NAV_SECTIONS = [
@@ -42,6 +43,7 @@ const NAV_SECTIONS = [
   { id: "updatelog",   label: "Update Log",       icon: MessageSquare },
   { id: "trustedbrands", label: "Trusted Brands",  icon: Globe },
   { id: "newsletter",    label: "Newsletter",       icon: Newspaper },
+  { id: "smartschedule", label: "Smart Scheduling",  icon: Sparkles },
 ];
 
 // ─── Status Badge ────────────────────────────────────────────────────────────
@@ -1975,6 +1977,7 @@ export default function AdminDashboard() {
     updatelog: <UpdateLogSection />,
     trustedbrands: <TrustedBrandsSection />,
     newsletter: <NewsletterSection />,
+    smartschedule: <AdminSmartSchedule />,
   };
 
   return (

@@ -192,3 +192,13 @@
 - [x] Admin UI: subscriber list (single/bulk add, toggle, delete), campaign list (preview, test send, send to all, delete), stats cards
 - [x] Unsubscribe page: /unsubscribe?token=... one-click unsubscribe
 - [x] TypeScript 0 errors, 4 vitest tests passing, checkpoint saved
+
+## Smart Newsletter Scheduling
+- [x] DB schema: trackingToken/openCount/firstOpenedAt/lastOpenedAt on newsletter_send_log; newsletter_scheduled_sends table
+- [x] Open-tracking pixel: GET /api/newsletter/track/:token → 1x1 transparent GIF, async open recording
+- [x] Update email template: per-recipient tracking pixel injected via trackingPixelUrl param
+- [x] Smart scheduling engine: exponential-decay weighted open-rate analysis by day×hour, fallback to Tue 10am UTC
+- [x] tRPC procedures: getScheduleRecommendation, scheduleNewsletter, cancelSchedule, getScheduledSends, getCampaignOpenStats
+- [x] Admin UI: Smart Scheduling sidebar section — recommendation card, 7×24 heatmap, top-5 slots table, schedule picker, send history
+- [x] Scheduled send runner: checks newsletter_scheduled_sends every 60s in dailyScheduler, fires pending campaigns
+- [x] TypeScript 0 errors, 15 vitest tests passing (10 new), checkpoint saved

@@ -49,7 +49,8 @@ export function generateNewsletterHtml(
   metrics: PerformanceMetrics,
   subject: string,
   unsubscribeUrl: string,
-  siteUrl = "https://jiocommerce.io"
+  siteUrl = "https://jiocommerce.io",
+  trackingPixelUrl?: string
 ): string {
   const period = metrics.periodLabel ?? "Performance Summary";
   const now = new Date().toLocaleDateString("en-IN", {
@@ -253,6 +254,9 @@ export function generateNewsletterHtml(
     </td></tr>
   </table>
 
+${trackingPixelUrl ? `
+  <!-- Open-tracking pixel (1×1 transparent GIF) -->
+  <img src="${trackingPixelUrl}" width="1" height="1" alt="" style="display:none;width:1px;height:1px;border:0;" />` : ""}
 </body>
 </html>`;
 }

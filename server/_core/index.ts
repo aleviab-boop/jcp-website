@@ -8,6 +8,7 @@ import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { registerUploadRoutes } from "../routers/uploadRouter";
+import { registerNewsletterTrackingRoute } from "../routers/newsletterTrackingRouter";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -38,6 +39,8 @@ async function startServer() {
   registerOAuthRoutes(app);
   // Image upload REST routes
   registerUploadRoutes(app);
+  // Newsletter open-tracking pixel
+  registerNewsletterTrackingRoute(app);
   // tRPC API
   app.use(
     "/api/trpc",

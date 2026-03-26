@@ -17,6 +17,7 @@ import {
 import { syncSlackReleaseNotes } from "./slackUpdateLog";
 import { watchNewsletterChannel } from "./newsletterSlackWatcher";
 import { sendCampaign } from "./newsletterSender";
+import { runScheduledSends } from "./smartScheduler";
 
 
 /**
@@ -508,6 +509,17 @@ export async function startDailyScheduler(): Promise<void> {
       console.log(`[DailyScheduler] ✓ Startup check: ${sources.length} sources configured`);
     }
   }, 30000);
+
+  // Check for pending scheduled sends every 60 seconds
+  setInterval(async () => {
+    try {
+      await runScheduledSends();
+    } catch (err) {
+      console.error("[DailyScheduler] Scheduled-send runner error:", err);
+    }
+  }, 60 * 1000);
+
+  console.log("[DailyScheduler] ✓ Scheduled-send runner: every 60s");
 }
 
 /**

@@ -16,6 +16,9 @@ import { eq, desc, and, sql } from "drizzle-orm";
 import { randomBytes } from "crypto";
 import { watchNewsletterChannel, parseNewsletterCsv } from "../services/newsletterSlackWatcher";
 import { sendCampaign, renderCampaignPreview } from "../services/newsletterSender";
+import { analyzeOpenRates } from "../services/smartScheduler";
+import { newsletterScheduledSends } from "../../drizzle/schema";
+import { lt } from "drizzle-orm";
 
 // ─── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -263,5 +266,125 @@ export const newsletterRouter = router({
       totalCampaigns: Number(campCount?.count ?? 0),
       sentCampaigns: Number(sentCount?.count ?? 0),
     };
+    }),
+
+  // ── Smart Scheduling ───────────────────────────────────────────────────────
+
+  /**
+   * Analyse historical open-rate data and return the best send-time recommendation.
+   */
+  getScheduleRecommendation: protectedProcedure.query(async () => {
+    return analyzeOpenRates();
   }),
+
+  /**
+   * Schedule a campaign to be sent at a specific UTC datetime.
+   */
+  scheduleNewsletter: protectedProcedure
+    .input(
+      z.object({
+        campaignId: z.number(),
+        scheduledFor: z.string(), // ISO 8601 UTC string
+      })
+    )
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
+
+      const scheduledFor = new Date(input.scheduledFor);
+      if (isNaN(scheduledFor.getTime())) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid scheduledFor datetime" });
+      }
+      if (scheduledFor <= new Date()) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Scheduled time must be in the future" });
+      }
+
+      // Cancel any existing pending schedule for this campaign
+      await db
+        .update(newsletterScheduledSends)
+        .set({ status: "cancelled", cancelledAt: new Date() })
+        .where(
+          and(
+            eq(newsletterScheduledSends.campaignId, input.campaignId),
+            eq(newsletterScheduledSends.status, "pending")
+          )
+        );
+
+      const [inserted] = await db
+        .insert(newsletterScheduledSends)
+        .values({ campaignId: input.campaignId, scheduledFor })
+        .$returningId();
+
+      return { success: true, scheduleId: inserted.id, scheduledFor: scheduledFor.toISOString() };
+    }),
+
+  /**
+   * Cancel a pending scheduled send.
+   */
+  cancelSchedule: protectedProcedure
+    .input(z.object({ scheduleId: z.number() }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
+
+      await db
+        .update(newsletterScheduledSends)
+        .set({ status: "cancelled", cancelledAt: new Date() })
+        .where(
+          and(
+            eq(newsletterScheduledSends.id, input.scheduleId),
+            eq(newsletterScheduledSends.status, "pending")
+          )
+        );
+
+      return { success: true };
+    }),
+
+  /**
+   * List all scheduled sends (pending + recent history).
+   */
+  getScheduledSends: protectedProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
+
+    return db
+      .select()
+      .from(newsletterScheduledSends)
+      .orderBy(desc(newsletterScheduledSends.scheduledFor));
+  }),
+
+  /**
+   * Get open-rate stats for a specific campaign (for the send-log detail view).
+   */
+  getCampaignOpenStats: protectedProcedure
+    .input(z.object({ campaignId: z.number() }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
+
+      const logs = await db
+        .select({
+          status: newsletterSendLog.status,
+          openCount: newsletterSendLog.openCount,
+          firstOpenedAt: newsletterSendLog.firstOpenedAt,
+          sentAt: newsletterSendLog.sentAt,
+        })
+        .from(newsletterSendLog)
+        .where(eq(newsletterSendLog.campaignId, input.campaignId));
+
+      const totalSent = logs.filter((l) => l.status === "sent").length;
+      const totalOpened = logs.filter((l) => (l.openCount ?? 0) > 0).length;
+      const openRate = totalSent > 0 ? totalOpened / totalSent : 0;
+
+      // Time-to-open distribution (hours after send)
+      const timeToOpen: number[] = [];
+      for (const log of logs) {
+        if (log.firstOpenedAt && log.sentAt) {
+          const hours = (log.firstOpenedAt.getTime() - log.sentAt.getTime()) / (1000 * 60 * 60);
+          if (hours >= 0 && hours < 168) timeToOpen.push(Math.round(hours));
+        }
+      }
+
+      return { totalSent, totalOpened, openRate, timeToOpen };
+    }),
 });

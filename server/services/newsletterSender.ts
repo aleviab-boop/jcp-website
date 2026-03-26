@@ -2,22 +2,36 @@
  * Newsletter Email Sender
  * Sends newsletters via Gmail SMTP using nodemailer.
  * Requires GMAIL_USER and GMAIL_APP_PASSWORD environment variables.
+ *
+ * Each recipient gets a unique tracking token embedded as a 1×1 pixel in their email.
+ * Opens are recorded by the /api/newsletter/track/:token endpoint.
  */
 
 import nodemailer from "nodemailer";
+import crypto from "crypto";
 import { getDb } from "../db";
 import {
   newsletterSubscribers,
   newsletterCampaigns,
   newsletterSendLog,
 } from "../../drizzle/schema";
-import { eq, and, sql } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { generateNewsletterHtml } from "./newsletterEmailTemplate";
 import type { PerformanceMetrics } from "./newsletterSlackWatcher";
 
 const GMAIL_USER = process.env.GMAIL_USER;
 const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD;
 const SITE_URL = process.env.VITE_SITE_URL ?? "https://jiocommerce.io";
+
+// ─── Helpers ───────────────────────────────────────────────────────────────────
+
+function generateTrackingToken(): string {
+  return crypto.randomBytes(24).toString("hex");
+}
+
+function trackingPixelUrl(token: string): string {
+  return `${SITE_URL}/api/newsletter/track/${token}`;
+}
 
 // ─── Transporter ───────────────────────────────────────────────────────────────
 
@@ -95,7 +109,7 @@ export async function sendCampaign(
   let recipients: Array<{ id: number; email: string; unsubscribeToken: string }>;
 
   if (testEmail) {
-    // Test mode: send only to the test email
+    // Test mode: send only to the test email (no DB log, no tracking)
     recipients = [{ id: 0, email: testEmail, unsubscribeToken: "test" }];
   } else {
     // Production mode: all active subscribers
@@ -125,14 +139,6 @@ export async function sendCampaign(
   for (const recipient of recipients) {
     const unsubscribeUrl = `${SITE_URL}/unsubscribe?token=${recipient.unsubscribeToken}`;
 
-    // Generate personalised HTML
-    const html = generateNewsletterHtml(
-      metrics,
-      campaign.subject,
-      unsubscribeUrl,
-      SITE_URL
-    );
-
     // Check if already sent (skip duplicates in production)
     if (!testEmail && recipient.id > 0) {
       const alreadySent = await db
@@ -152,6 +158,19 @@ export async function sendCampaign(
       }
     }
 
+    // Generate a unique tracking token per recipient (production only)
+    const token = !testEmail && recipient.id > 0 ? generateTrackingToken() : undefined;
+    const pixelUrl = token ? trackingPixelUrl(token) : undefined;
+
+    // Generate personalised HTML with tracking pixel
+    const html = generateNewsletterHtml(
+      metrics,
+      campaign.subject,
+      unsubscribeUrl,
+      SITE_URL,
+      pixelUrl
+    );
+
     const result = await sendNewsletterEmail(recipient.email, campaign.subject, html);
 
     if (result.success) {
@@ -162,6 +181,7 @@ export async function sendCampaign(
           subscriberId: recipient.id,
           email: recipient.email,
           status: "sent",
+          trackingToken: token,
         });
       }
     } else {
@@ -174,6 +194,7 @@ export async function sendCampaign(
           email: recipient.email,
           status: "failed",
           errorMessage: result.error,
+          trackingToken: token,
         });
       }
     }
@@ -191,7 +212,7 @@ export async function sendCampaign(
         sentCount: sent,
         failedCount: failed,
         sentAt: new Date(),
-        // Generate and store the HTML content for the first recipient
+        // Store preview HTML (no tracking pixel) for admin preview
         htmlContent: generateNewsletterHtml(
           metrics,
           campaign.subject,
@@ -229,5 +250,6 @@ export async function renderCampaignPreview(campaignId: number): Promise<string 
     campaign.subject,
     `${SITE_URL}/unsubscribe?token=preview`,
     SITE_URL
+    // No tracking pixel in preview
   );
 }
