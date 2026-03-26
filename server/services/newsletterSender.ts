@@ -103,7 +103,8 @@ export async function sendCampaign(
     return { sent: 0, failed: 0, skipped: 0, errors: [`Campaign ${campaignId} not found`] };
   }
 
-  const metrics = campaign.parsedData as unknown as PerformanceMetrics;
+  // parsedData may be null for placeholder campaigns — template handles null gracefully
+  const metrics = (campaign.parsedData ?? null) as unknown as PerformanceMetrics | null;
 
   // Determine recipients
   let recipients: Array<{ id: number; email: string; unsubscribeToken: string }>;
@@ -214,7 +215,7 @@ export async function sendCampaign(
         sentAt: new Date(),
         // Store preview HTML (no tracking pixel) for admin preview
         htmlContent: generateNewsletterHtml(
-          metrics,
+          metrics as PerformanceMetrics | null,
           campaign.subject,
           `${SITE_URL}/unsubscribe?token=preview`,
           SITE_URL
@@ -244,7 +245,7 @@ export async function renderCampaignPreview(campaignId: number): Promise<string 
 
   if (!campaign) return null;
 
-  const metrics = campaign.parsedData as unknown as PerformanceMetrics;
+  const metrics = (campaign.parsedData ?? null) as unknown as PerformanceMetrics | null;
   return generateNewsletterHtml(
     metrics,
     campaign.subject,

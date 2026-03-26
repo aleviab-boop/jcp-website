@@ -45,13 +45,48 @@ function tableRow(label: string, value: string | number, isAlt = false): string 
     </tr>`;
 }
 
+/** Safe zero-value defaults so the template never crashes on missing parsedData */
+const EMPTY_METRICS: PerformanceMetrics = {
+  periodLabel: "Performance Summary",
+  gross: { revenue: 0, orders: 0, users: 0, aov: 0, asp: 0 },
+  net: { revenue: 0, orders: 0, users: 0, aov: 0, asp: 0 },
+  orderWise: {
+    completelyFulfilled: 0,
+    completelyUnfulfilled: 0,
+    partialFulfilled: 0,
+    partialUnfulfilled: 0,
+    shipped: 0,
+  },
+  bagWise: {
+    placed: 0,
+    inTransit: 0,
+    cancelledByCustomer: 0,
+    cancelledBySeller: 0,
+    retRto: 0,
+    refunds: 0,
+    delivered: 0,
+  },
+};
+
 export function generateNewsletterHtml(
-  metrics: PerformanceMetrics,
+  metricsRaw: PerformanceMetrics | null | undefined,
   subject: string,
   unsubscribeUrl: string,
   siteUrl = "https://jiocommerce.io",
   trackingPixelUrl?: string
 ): string {
+  // Merge with empty defaults so no field is ever undefined
+  const metrics: PerformanceMetrics = {
+    ...EMPTY_METRICS,
+    ...(metricsRaw ?? {}),
+    gross: { ...EMPTY_METRICS.gross, ...(metricsRaw?.gross ?? {}) },
+    net: { ...EMPTY_METRICS.net, ...(metricsRaw?.net ?? {}) },
+    orderWise: { ...EMPTY_METRICS.orderWise, ...(metricsRaw?.orderWise ?? {}) },
+    bagWise: { ...EMPTY_METRICS.bagWise, ...(metricsRaw?.bagWise ?? {}) },
+  };
+
+  const isPending = !metricsRaw;
+
   const period = metrics.periodLabel ?? "Performance Summary";
   const now = new Date().toLocaleDateString("en-IN", {
     day: "numeric",
@@ -59,12 +94,11 @@ export function generateNewsletterHtml(
     year: "numeric",
   });
 
-  const hasGross = metrics.gross.revenue > 0 || metrics.gross.orders > 0;
-  const hasNet = metrics.net.revenue > 0 || metrics.net.orders > 0;
+  const hasGross = !isPending && (metrics.gross.revenue > 0 || metrics.gross.orders > 0);
+  const hasNet = !isPending && (metrics.net.revenue > 0 || metrics.net.orders > 0);
   const hasOrderWise =
-    metrics.orderWise.completelyFulfilled > 0 ||
-    metrics.orderWise.shipped > 0;
-  const hasBagWise = metrics.bagWise.placed > 0 || metrics.bagWise.delivered > 0;
+    !isPending && (metrics.orderWise.completelyFulfilled > 0 || metrics.orderWise.shipped > 0);
+  const hasBagWise = !isPending && (metrics.bagWise.placed > 0 || metrics.bagWise.delivered > 0);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -204,11 +238,17 @@ export function generateNewsletterHtml(
             ${
               !hasGross && !hasNet && !hasOrderWise && !hasBagWise
                 ? `
-            <!-- FALLBACK: Raw Data Notice -->
-            <div style="background:#fff8e1;border:1px solid #ffc107;border-radius:8px;padding:16px;margin-bottom:24px;">
+            <!-- FALLBACK: Pending or Empty Data Notice -->
+            <div style="background:#fff8e1;border:1px solid #ffc107;border-radius:8px;padding:20px;margin-bottom:24px;text-align:center;">
+              <div style="font-size:22px;margin-bottom:8px;">📊</div>
+              <div style="font-size:15px;font-weight:600;color:#856404;margin-bottom:6px;">
+                ${isPending ? "CSV Data Pending" : "No Metrics Available"}
+              </div>
               <div style="font-size:13px;color:#856404;">
-                <strong>Note:</strong> The CSV file was uploaded but metrics could not be automatically parsed.
-                Please review the raw data in the admin panel.
+                ${isPending
+                  ? "This campaign was detected from Slack but the CSV data has not been uploaded yet. Upload the CSV in the admin panel to populate performance metrics."
+                  : "The CSV was uploaded but no metrics could be parsed. Please check the CSV format in the admin panel."
+                }
               </div>
             </div>`
                 : ""

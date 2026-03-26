@@ -114,7 +114,7 @@ describe("Newsletter Email Template", () => {
       "https://example.com/unsubscribe?token=test"
     );
 
-    expect(html).toContain("Note:");
-    expect(html).toContain("metrics could not be automatically parsed");
+    expect(html).toContain("No Metrics Available");
+    expect(html).toContain("no metrics could be parsed");
   });
 });

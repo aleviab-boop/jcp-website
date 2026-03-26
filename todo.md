@@ -220,3 +220,11 @@
 - [x] SMTP verify: connection OK; test email delivered to sandeepjana@gofynd.com
 - [x] Gmail SMTP vitest passes (16/16 tests passing)
 - [x] Checkpoint saved
+
+## Newsletter Template Null parsedData Bug Fix
+- [x] Fixed email template crash: Cannot read properties of undefined (reading 'revenue')
+- [x] Added EMPTY_METRICS default + deep-merge guard in generateNewsletterHtml (null/undefined safe)
+- [x] Added isPending flag: shows 'CSV Data Pending' vs 'No Metrics Available' message
+- [x] Fixed all 3 parsedData casts in newsletterSender.ts to use null-safe coalesce
+- [x] Updated newsletter.test.ts assertions to match new fallback message text
+- [x] All 16 vitest tests pass, 0 TypeScript errors, checkpoint saved
