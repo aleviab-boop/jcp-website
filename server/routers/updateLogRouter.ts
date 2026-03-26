@@ -21,10 +21,10 @@ export const updateLogRouter = router({
   list: publicProcedure
     .input(
       z.object({
-        limit: z.number().min(1).max(100).default(20),
+        limit: z.number().min(1).max(500).default(20),
         offset: z.number().min(0).default(0),
-        category: z.string().optional(),
-        search: z.string().optional(),
+        category: z.string().nullish(),
+        search: z.string().nullish(),
       })
     )
     .query(async ({ input }) => {
@@ -42,7 +42,7 @@ export const updateLogRouter = router({
       if (input.category) {
         filtered = filtered.filter((e) => e.category === input.category);
       }
-      if (input.search) {
+      if (input.search && input.search.trim()) {
         const q = input.search.toLowerCase();
         filtered = filtered.filter(
           (e) =>

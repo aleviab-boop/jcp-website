@@ -325,10 +325,10 @@ export default function UpdateLog() {
   const [showAll, setShowAll] = useState(false);
 
   const { data, isLoading } = trpc.updateLog.list.useQuery({
-    limit: 200,
+    limit: 100,
     offset: 0,
     category: activeCategory ?? undefined,
-    search: search || undefined,
+    search: search.trim() || undefined,
   });
 
   const entries = (data?.entries ?? []) as UpdateEntry[];

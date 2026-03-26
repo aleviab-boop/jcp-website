@@ -139,3 +139,9 @@
 - [x] Update seedDefaults to include slack_update_log_auto_publish config key
 - [x] Test: toggle off → sync → entries saved as draft (isPublished=0); toggle on → entries published
 - [x] TypeScript 0 errors, vitest 1 passed, checkpoint saved
+
+## Update Log Page Still Empty (Bug)
+- [x] Diagnosed: frontend sent limit=200 but router capped at max(100) → BAD_REQUEST → empty page
+- [x] Fixed: raised router limit cap to 500, changed UpdateLog.tsx to send limit=100
+- [x] Fixed: category/search nullish() schema to accept null values from frontend
+- [x] Verified: API returns 2 entries with isPublished=True, TypeScript 0 errors, vitest 1 passed

@@ -1,0 +1,20 @@
+{
+  "query": "SELECT id, title, isPublished FROM update_log_entries ORDER BY id DESC LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT id, title, isPublished FROM update_log_entries ORDER BY id DESC LIMIT 5;",
+  "rows": [
+    {
+      "id": "7",
+      "title": "Token-based Metering for All Boltic Out-of-the-Box Services",
+      "isPublished": "1"
+    },
+    {
+      "id": "6",
+      "title": "Token-based Metering for All Boltic Out-of-the-Box Services",
+      "isPublished": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tisPublished\n7\tToken-based Metering for All Boltic Out-of-the-Box Services\t1\n6\tToken-based Metering for All Boltic Out-of-the-Box Services\t1\n",
+  "stderr": "",
+  "execution_time_ms": 1589
+}
