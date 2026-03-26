@@ -19,6 +19,7 @@ import {
   LayoutDashboard, Bot, Tag, Link as LinkIcon, Save, X, ExternalLink,
 } from "lucide-react";
 import { useState, useEffect } from "react";
+import { BlogEditor, FeaturedImageUploader, SeoTipsPanel } from "@/components/BlogEditor";
 import { toast } from "sonner";
 import { Link } from "wouter";
 
@@ -152,7 +153,7 @@ function BlogsSection() {
   const [search, setSearch] = useState("");
   const [editBlog, setEditBlog] = useState<any>(null);
   const [showCreate, setShowCreate] = useState(false);
-  const [createForm, setCreateForm] = useState({ title: "", slug: "", excerpt: "", content: "", category: "", author: "JioCommerce Team", status: "draft" as const });
+  const [createForm, setCreateForm] = useState({ title: "", slug: "", excerpt: "", content: "", category: "", author: "JioCommerce Team", status: "draft" as const, featuredImage: "" });
 
   const blogsQ = trpc.automation.listBlogs.useQuery({ limit: 100, status: filter as any });
   const blogStatsQ = trpc.automation.blogStats.useQuery();
@@ -265,16 +266,17 @@ function BlogsSection() {
       {/* Edit Dialog */}
       {editBlog && (
         <Dialog open onOpenChange={() => setEditBlog(null)}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-5xl w-[95vw] max-h-[95vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>Edit Blog Post</DialogTitle>
               <DialogDescription>Update the blog post content and metadata.</DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-2">
-              <div className="grid grid-cols-2 gap-3">
-                <div className="col-span-2">
+              {/* Metadata row */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div className="col-span-2 md:col-span-4">
                   <Label>Title</Label>
-                  <Input defaultValue={editBlog.title} onChange={e => setEditBlog({ ...editBlog, title: e.target.value })} className="mt-1" />
+                  <Input defaultValue={editBlog.title} onChange={e => setEditBlog({ ...editBlog, title: e.target.value })} className="mt-1 text-base font-medium" placeholder="Blog post title" />
                 </div>
                 <div>
                   <Label>Slug</Label>
@@ -282,7 +284,7 @@ function BlogsSection() {
                 </div>
                 <div>
                   <Label>Category</Label>
-                  <Input defaultValue={editBlog.category ?? ""} onChange={e => setEditBlog({ ...editBlog, category: e.target.value })} className="mt-1" />
+                  <Input defaultValue={editBlog.category ?? ""} onChange={e => setEditBlog({ ...editBlog, category: e.target.value })} className="mt-1" placeholder="e.g. Commerce, AI" />
                 </div>
                 <div>
                   <Label>Author</Label>
@@ -300,27 +302,46 @@ function BlogsSection() {
                     </SelectContent>
                   </Select>
                 </div>
-                <div className="col-span-2">
-                  <Label>Excerpt</Label>
-                  <Textarea defaultValue={editBlog.excerpt ?? ""} onChange={e => setEditBlog({ ...editBlog, excerpt: e.target.value })} className="mt-1" rows={2} />
+                <div className="col-span-2 md:col-span-4">
+                  <Label>Excerpt / Meta Description</Label>
+                  <Textarea defaultValue={editBlog.excerpt ?? ""} onChange={e => setEditBlog({ ...editBlog, excerpt: e.target.value })} className="mt-1" rows={2} placeholder="A brief summary shown in search results and blog listings (100-160 chars)" />
                 </div>
-                <div className="col-span-2">
-                  <Label>Content (Markdown)</Label>
-                  <Textarea defaultValue={editBlog.content} onChange={e => setEditBlog({ ...editBlog, content: e.target.value })} className="mt-1 font-mono text-xs" rows={12} />
+              </div>
+
+              {/* Two-column: editor + sidebar */}
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-4">
+                <div className="space-y-2">
+                  <Label>Content</Label>
+                  <BlogEditor
+                    value={editBlog.content ?? ""}
+                    onChange={v => setEditBlog((b: any) => ({ ...b, content: v }))}
+                    title={editBlog.title ?? ""}
+                    excerpt={editBlog.excerpt ?? ""}
+                    minHeight={420}
+                  />
                 </div>
-                <div>
-                  <Label>Meta Title</Label>
-                  <Input defaultValue={editBlog.metaTitle ?? ""} onChange={e => setEditBlog({ ...editBlog, metaTitle: e.target.value })} className="mt-1" />
-                </div>
-                <div>
-                  <Label>Meta Description</Label>
-                  <Input defaultValue={editBlog.metaDescription ?? ""} onChange={e => setEditBlog({ ...editBlog, metaDescription: e.target.value })} className="mt-1" />
+                <div className="space-y-4">
+                  <FeaturedImageUploader
+                    value={editBlog.featuredImage ?? ""}
+                    onChange={url => setEditBlog((b: any) => ({ ...b, featuredImage: url }))}
+                  />
+                  <SeoTipsPanel
+                    title={editBlog.title ?? ""}
+                    content={editBlog.content ?? ""}
+                    excerpt={editBlog.excerpt ?? ""}
+                  />
+                  <div className="space-y-2">
+                    <Label className="text-xs font-medium">SEO Meta Title</Label>
+                    <Input defaultValue={editBlog.metaTitle ?? ""} onChange={e => setEditBlog({ ...editBlog, metaTitle: e.target.value })} className="h-8 text-xs" placeholder="Override page title for SEO" />
+                    <Label className="text-xs font-medium">SEO Meta Description</Label>
+                    <Textarea defaultValue={editBlog.metaDescription ?? ""} onChange={e => setEditBlog({ ...editBlog, metaDescription: e.target.value })} className="text-xs" rows={2} placeholder="Override meta description for SEO" />
+                  </div>
                 </div>
               </div>
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setEditBlog(null)}>Cancel</Button>
-              <Button onClick={() => updateBlog.mutate({ id: editBlog.id, title: editBlog.title, slug: editBlog.slug, excerpt: editBlog.excerpt, content: editBlog.content, category: editBlog.category, author: editBlog.author, status: editBlog.status, metaTitle: editBlog.metaTitle, metaDescription: editBlog.metaDescription })} disabled={updateBlog.isPending}>
+              <Button onClick={() => updateBlog.mutate({ id: editBlog.id, title: editBlog.title, slug: editBlog.slug, excerpt: editBlog.excerpt, content: editBlog.content, category: editBlog.category, author: editBlog.author, status: editBlog.status, metaTitle: editBlog.metaTitle, metaDescription: editBlog.metaDescription, featuredImageUrl: editBlog.featuredImage })} disabled={updateBlog.isPending}>
                 {updateBlog.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />} Save Changes
               </Button>
             </DialogFooter>
@@ -331,19 +352,26 @@ function BlogsSection() {
       {/* Create Dialog */}
       {showCreate && (
         <Dialog open onOpenChange={() => setShowCreate(false)}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-5xl w-[95vw] max-h-[95vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>Create New Blog Post</DialogTitle>
+              <DialogDescription>Write your blog post with the rich editor below. Drag & drop images directly into the editor.</DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-2">
-              <div className="grid grid-cols-2 gap-3">
-                <div className="col-span-2">
+              {/* Metadata row */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div className="col-span-2 md:col-span-4">
                   <Label>Title *</Label>
-                  <Input value={createForm.title} onChange={e => setCreateForm(f => ({ ...f, title: e.target.value, slug: e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") }))} className="mt-1" />
+                  <Input
+                    value={createForm.title}
+                    onChange={e => setCreateForm(f => ({ ...f, title: e.target.value, slug: e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") }))}
+                    className="mt-1 text-base font-medium"
+                    placeholder="Enter a compelling blog title..."
+                  />
                 </div>
                 <div>
                   <Label>Slug *</Label>
-                  <Input value={createForm.slug} onChange={e => setCreateForm(f => ({ ...f, slug: e.target.value }))} className="mt-1" />
+                  <Input value={createForm.slug} onChange={e => setCreateForm(f => ({ ...f, slug: e.target.value }))} className="mt-1" placeholder="url-friendly-slug" />
                 </div>
                 <div>
                   <Label>Category</Label>
@@ -364,19 +392,49 @@ function BlogsSection() {
                     </SelectContent>
                   </Select>
                 </div>
-                <div className="col-span-2">
-                  <Label>Excerpt</Label>
-                  <Textarea value={createForm.excerpt} onChange={e => setCreateForm(f => ({ ...f, excerpt: e.target.value }))} className="mt-1" rows={2} />
+                <div className="col-span-2 md:col-span-4">
+                  <Label>Excerpt / Meta Description</Label>
+                  <Textarea
+                    value={createForm.excerpt}
+                    onChange={e => setCreateForm(f => ({ ...f, excerpt: e.target.value }))}
+                    className="mt-1"
+                    rows={2}
+                    placeholder="A brief summary shown in search results and blog listings (100-160 chars)"
+                  />
                 </div>
-                <div className="col-span-2">
-                  <Label>Content (Markdown) *</Label>
-                  <Textarea value={createForm.content} onChange={e => setCreateForm(f => ({ ...f, content: e.target.value }))} className="mt-1 font-mono text-xs" rows={10} placeholder="# Your Blog Title&#10;&#10;Write your content here in Markdown..." />
+              </div>
+
+              {/* Two-column: editor + sidebar */}
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-4">
+                <div className="space-y-2">
+                  <Label>Content *</Label>
+                  <BlogEditor
+                    value={createForm.content}
+                    onChange={v => setCreateForm(f => ({ ...f, content: v }))}
+                    title={createForm.title}
+                    excerpt={createForm.excerpt}
+                    minHeight={420}
+                  />
+                </div>
+                <div className="space-y-4">
+                  <FeaturedImageUploader
+                    value={createForm.featuredImage}
+                    onChange={url => setCreateForm(f => ({ ...f, featuredImage: url }))}
+                  />
+                  <SeoTipsPanel
+                    title={createForm.title}
+                    content={createForm.content}
+                    excerpt={createForm.excerpt}
+                  />
                 </div>
               </div>
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setShowCreate(false)}>Cancel</Button>
-              <Button onClick={() => createBlog.mutate(createForm)} disabled={createBlog.isPending || !createForm.title || !createForm.slug || !createForm.content}>
+              <Button
+                onClick={() => createBlog.mutate(createForm)}
+                disabled={createBlog.isPending || !createForm.title || !createForm.slug || !createForm.content}
+              >
                 {createBlog.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <PlusCircle className="w-4 h-4 mr-2" />} Create Post
               </Button>
             </DialogFooter>

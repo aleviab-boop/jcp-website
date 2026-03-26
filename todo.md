@@ -63,3 +63,15 @@
 - [x] Automation controls: trigger scrape, generate blog, refresh homepage, view job history
 - [x] Site settings: nav items management, homepage section editor, system config
 - [x] Role-based access: admin-only routes protected by role check
+
+## Blog Post Editor Enhancement
+- [x] Install @uiw/react-md-editor for rich markdown editing and multer for file uploads
+- [x] Add image upload REST endpoint (POST /api/upload/image, /api/upload/featured → S3 → CDN URL)
+- [x] Build BlogEditor component with formatting toolbar (H1/H2/H3, bold, italic, code, quote, lists, link, image, divider)
+- [x] Add split-pane markdown editor with live preview (Write / Split / Preview modes)
+- [x] Add image upload button in toolbar (drag-drop onto editor + click to upload)
+- [x] Add FeaturedImageUploader component (drag-drop + click, replace/remove)
+- [x] Integrate BlogEditor into blog create dialog (full-width 5xl dialog)
+- [x] Integrate BlogEditor into blog edit dialog (full-width 5xl dialog)
+- [x] Add live stats bar (word count, read time, char count, SEO score 0-100, actionable tips)
+- [x] TypeScript 0 errors, vitest passing, server restarted with multer upload routes
