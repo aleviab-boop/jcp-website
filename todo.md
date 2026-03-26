@@ -202,3 +202,13 @@
 - [x] Admin UI: Smart Scheduling sidebar section — recommendation card, 7×24 heatmap, top-5 slots table, schedule picker, send history
 - [x] Scheduled send runner: checks newsletter_scheduled_sends every 60s in dailyScheduler, fires pending campaigns
 - [x] TypeScript 0 errors, 15 vitest tests passing (10 new), checkpoint saved
+
+## Newsletter Slack Watcher Bug Fix
+- [x] Diagnosed: watcher used SLACK_BOT_TOKEN (not configured) — rewrote to use MCP gRPC client
+- [x] Built mcpClient.ts: raw HTTP/gRPC to port 8350 with protobuf encode/decode (no npm deps)
+- [x] Fixed response decoder: reads field 2 (JSON result) not field 1 (status varint)
+- [x] Rewrote newsletterSlackWatcher.ts: uses callSlackTool() for channel read + file search
+- [x] Verified: sync detects all 13 CSV uploads from #for-jcpnewsletter, creates 13 campaign drafts
+- [x] Added uploadCsvForCampaign tRPC procedure: paste CSV text → parse metrics → update campaign
+- [x] Added CSV upload dialog (amber Upload icon) in admin campaign list for placeholder campaigns
+- [x] TypeScript 0 errors, checkpoint saved

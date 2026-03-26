@@ -387,4 +387,39 @@ export const newsletterRouter = router({
 
       return { totalSent, totalOpened, openRate, timeToOpen };
     }),
+
+  /**
+   * Upload raw CSV text for a placeholder campaign.
+   * Parses the CSV, populates parsedData, and updates the subject line.
+   */
+  uploadCsvForCampaign: protectedProcedure
+    .input(z.object({ campaignId: z.number(), csvContent: z.string().min(1) }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
+
+      let metrics;
+      try {
+        metrics = parseNewsletterCsv(input.csvContent);
+      } catch (e) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: `CSV parse error: ${(e as Error).message}` });
+      }
+
+      const periodLabel =
+        (metrics as { period?: string }).period ||
+        `Uploaded ${new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric" })}`;
+      const subject = `JCP Newsletter — ${periodLabel}`;
+
+      await db
+        .update(newsletterCampaigns)
+        .set({
+          parsedData: metrics as unknown as Record<string, unknown>,
+          periodLabel,
+          subject,
+          status: "draft",
+        })
+        .where(eq(newsletterCampaigns.id, input.campaignId));
+
+      return { ok: true, subject, periodLabel };
+    }),
 });

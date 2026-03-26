@@ -1,0 +1,114 @@
+{
+  "query": "SELECT id, subject, status, csvFileName, csvSlackTs, createdAt FROM newsletter_campaigns ORDER BY createdAt DESC LIMIT 15;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT id, subject, status, csvFileName, csvSlackTs, createdAt FROM newsletter_campaigns ORDER BY createdAt DESC LIMIT 15;",
+  "rows": [
+    {
+      "id": "13",
+      "subject": "JCP Newsletter — March 2026 [Pending CSV Parse]",
+      "status": "draft",
+      "csvFileName": "Tira_Standard_Dashboard-Prod.csv",
+      "csvSlackTs": "1773816310.142359",
+      "createdAt": "2026-03-26 17:24:30"
+    },
+    {
+      "id": "12",
+      "subject": "JCP Newsletter — March 2026 [Pending CSV Parse]",
+      "status": "draft",
+      "csvFileName": "Tira_Standard_Dashboard-Prod.csv",
+      "csvSlackTs": "1773817398.937929",
+      "createdAt": "2026-03-26 17:24:26"
+    },
+    {
+      "id": "11",
+      "subject": "JCP Newsletter — March 2026 [Pending CSV Parse]",
+      "status": "draft",
+      "csvFileName": "Tira_Standard_Dashboard-Prod.csv",
+      "csvSlackTs": "1773818300.362819",
+      "createdAt": "2026-03-26 17:24:22"
+    },
+    {
+      "id": "10",
+      "subject": "JCP Newsletter — March 2026 [Pending CSV Parse]",
+      "status": "draft",
+      "csvFileName": "Tira_Standard_Dashboard-Prod.csv",
+      "csvSlackTs": "1773818706.160499",
+      "createdAt": "2026-03-26 17:24:19"
+    },
+    {
+      "id": "9",
+      "subject": "JCP Newsletter — March 2026 [Pending CSV Parse]",
+      "status": "draft",
+      "csvFileName": "Tira_Standard_Dashboard-Prod.csv",
+      "csvSlackTs": "1773818825.672289",
+      "createdAt": "2026-03-26 17:24:15"
+    },
+    {
+      "id": "8",
+      "subject": "JCP Newsletter — March 2026 [Pending CSV Parse]",
+      "status": "draft",
+      "csvFileName": "Tira_Standard_Dashboard-Prod.csv",
+      "csvSlackTs": "1773827455.244439",
+      "createdAt": "2026-03-26 17:24:12"
+    },
+    {
+      "id": "7",
+      "subject": "JCP Newsletter — March 2026 [Pending CSV Parse]",
+      "status": "draft",
+      "csvFileName": "Tira_Standard_Dashboard-Prod.csv",
+      "csvSlackTs": "1773828220.232879",
+      "createdAt": "2026-03-26 17:24:08"
+    },
+    {
+      "id": "6",
+      "subject": "JCP Newsletter — March 2026 [Pending CSV Parse]",
+      "status": "draft",
+      "csvFileName": "Tira_Standard_Dashboard-Prod.csv",
+      "csvSlackTs": "1773828817.323239",
+      "createdAt": "2026-03-26 17:24:04"
+    },
+    {
+      "id": "5",
+      "subject": "JCP Newsletter — March 2026 [Pending CSV Parse]",
+      "status": "draft",
+      "csvFileName": "Tira_Standard_Dashboard-Prod.csv",
+      "csvSlackTs": "1773830518.602329",
+      "createdAt": "2026-03-26 17:24:01"
+    },
+    {
+      "id": "4",
+      "subject": "JCP Newsletter — March 2026 [Pending CSV Parse]",
+      "status": "draft",
+      "csvFileName": "Tira_Standard_Dashboard-Prod.csv",
+      "csvSlackTs": "1774079590.252039",
+      "createdAt": "2026-03-26 17:23:57"
+    },
+    {
+      "id": "3",
+      "subject": "JCP Newsletter — March 2026 [Pending CSV Parse]",
+      "status": "draft",
+      "csvFileName": "Tira_Standard_Dashboard-Prod.csv",
+      "csvSlackTs": "1774159993.754889",
+      "createdAt": "2026-03-26 17:23:54"
+    },
+    {
+      "id": "2",
+      "subject": "JCP Newsletter — March 2026 [Pending CSV Parse]",
+      "status": "draft",
+      "csvFileName": "Tira_Standard_Dashboard-Prod.csv",
+      "csvSlackTs": "1774163577.686379",
+      "createdAt": "2026-03-26 17:23:50"
+    },
+    {
+      "id": "1",
+      "subject": "JCP Newsletter — March 2026 [Pending CSV Parse]",
+      "status": "draft",
+      "csvFileName": "Tira_Standard_Dashboard-Prod.csv",
+      "csvSlackTs": "1774543615.731939",
+      "createdAt": "2026-03-26 17:23:47"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tsubject\tstatus\tcsvFileName\tcsvSlackTs\tcreatedAt\n13\tJCP Newsletter — March 2026 [Pending CSV Parse]\tdraft\tTira_Standard_Dashboard-Prod.csv\t1773816310.142359\t2026-03-26 17:24:30\n12\tJCP Newsletter — March 2026 [Pending CSV Parse]\tdraft\tTira_Standard_Dashboard-Prod.csv\t1773817398.937929\t2026-03-26 17:24:26\n11\tJCP Newsletter — March 2026 [Pending CSV Parse]\tdraft\tTira_Standard_Dashboard-Prod.csv\t1773818300.362819\t2026-03-26 17:24:22\n10\tJCP Newsletter — March 2026 [Pending CSV Parse]\tdraft\tTira_Standard_Dashboard-Prod.csv\t1773818706.160499\t2026-03-26 17:24:19\n9\tJCP Newsletter — March 2026 [Pending CSV Parse]\tdraft\tTira_Standard_Dashboard-Prod.csv\t1773818825.672289\t2026-03-26 17:24:15\n8\tJCP Newsletter — March 2026 [Pending CSV Parse]\tdraft\tTira_Standard_Dashboard-Prod.csv\t1773827455.244439\t2026-03-26 17:24:12\n7\tJCP Newsletter — March 2026 [Pending CSV Parse]\tdraft\tTira_Standard_Dashboard-Prod.csv\t1773828220.232879\t2026-03-26 17:24:08\n6\tJCP Newsletter — March 2026 [Pending CSV Parse]\tdraft\tTira_Standard_Dashboard-Prod.csv\t1773828817.323239\t2026-03-26 17:24:04\n5\tJCP Newsletter — March 2026 [Pending CSV Parse]\tdraft\tTira_Standard_Dashboard-Prod.csv\t1773830518.602329\t2026-03-26 17:24:01\n4\tJCP Newsletter — March 2026 [Pending CSV Parse]\tdraft\tTira_Standard_Dashboard-Prod.csv\t1774079590.252039\t2026-03-26 17:23:57\n3\tJCP Newsletter — March 2026 [Pending CSV Parse]\tdraft\tTira_Standard_Dashboard-Prod.csv\t1774159993.754889\t2026-03-26 17:23:54\n2\tJCP Newsletter — March 2026 [Pending CSV Parse]\tdraft\tTira_Standard_Dashboard-Prod.csv\t1774163577.686379\t2026-03-26 17:23:50\n1\tJCP Newsletter — March 2026 [Pending CSV Parse]\tdraft\tTira_Standard_Dashboard-Prod.csv\t1774543615.731939\t2026-03-26 17:23:47\n",
+  "stderr": "",
+  "execution_time_ms": 1709
+}

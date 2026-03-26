@@ -258,6 +258,19 @@ function CampaignSection() {
     },
   });
 
+  const [csvUploadCampaignId, setCsvUploadCampaignId] = useState<number | null>(null);
+  const [csvText, setCsvText] = useState("");
+
+  const uploadCsvMut = trpc.newsletter.uploadCsvForCampaign.useMutation({
+    onSuccess: (data) => {
+      toast.success(`CSV parsed — subject: "${data.subject}"`);
+      setCsvUploadCampaignId(null);
+      setCsvText("");
+      utils.newsletter.listCampaigns.invalidate();
+    },
+    onError: (e) => toast.error(`CSV error: ${e.message}`),
+  });
+
   const { data: previewData } = trpc.newsletter.getPreviewHtml.useQuery(
     { campaignId: previewCampaignId! },
     { enabled: previewCampaignId !== null }
@@ -333,6 +346,52 @@ function CampaignSection() {
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-1">
+                        {/* Upload CSV (for placeholder campaigns) */}
+                        {c.subject?.includes("[Pending CSV Parse]") && (
+                          <Dialog
+                            open={csvUploadCampaignId === c.id}
+                            onOpenChange={(open) => {
+                              setCsvUploadCampaignId(open ? c.id : null);
+                              if (!open) setCsvText("");
+                            }}
+                          >
+                            <DialogTrigger asChild>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="text-amber-600 hover:text-amber-700"
+                                title="Upload CSV data"
+                              >
+                                <Upload className="w-4 h-4" />
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-2xl">
+                              <DialogHeader>
+                                <DialogTitle>Upload CSV for Campaign #{c.id}</DialogTitle>
+                              </DialogHeader>
+                              <p className="text-sm text-muted-foreground">
+                                Paste the contents of <code className="bg-muted px-1 rounded text-xs">{c.csvFileName}</code> below.
+                                The CSV will be parsed to extract performance metrics.
+                              </p>
+                              <textarea
+                                className="w-full h-64 text-xs font-mono border rounded p-2 bg-muted resize-none focus:outline-none focus:ring-2 focus:ring-ring"
+                                placeholder="Paste CSV content here…"
+                                value={csvText}
+                                onChange={(e) => setCsvText(e.target.value)}
+                              />
+                              <Button
+                                onClick={() =>
+                                  uploadCsvMut.mutate({ campaignId: c.id, csvContent: csvText })
+                                }
+                                disabled={uploadCsvMut.isPending || csvText.trim().length === 0}
+                              >
+                                <Upload className="w-4 h-4 mr-2" />
+                                {uploadCsvMut.isPending ? "Parsing…" : "Parse & Save"}
+                              </Button>
+                            </DialogContent>
+                          </Dialog>
+                        )}
+
                         {/* Preview */}
                         <Dialog>
                           <DialogTrigger asChild>
