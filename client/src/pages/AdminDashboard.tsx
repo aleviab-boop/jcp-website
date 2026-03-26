@@ -1500,7 +1500,9 @@ function UsersSection() {
 // ─── Section: Update Log ────────────────────────────────────────────────────
 function UpdateLogSection() {
   const [limit, setLimit] = useState(50);
+  const utils = trpc.useUtils();
   const listQ = trpc.updateLog.adminList.useQuery({ limit, offset: 0 });
+  const autoPublishQ = trpc.updateLog.getAutoPublish.useQuery();
   const syncMut = trpc.updateLog.syncFromSlack.useMutation({
     onSuccess: (d) => {
       toast.success(d.message);
@@ -1514,8 +1516,16 @@ function UpdateLogSection() {
   const deleteMut = trpc.updateLog.delete.useMutation({
     onSuccess: () => { toast.success("Entry deleted"); listQ.refetch(); },
   });
+  const setAutoPublishMut = trpc.updateLog.setAutoPublish.useMutation({
+    onSuccess: (d) => {
+      toast.success(d.autoPublish ? "Auto-publish enabled — new Slack entries will be published immediately." : "Auto-publish disabled — new Slack entries will be saved as drafts.");
+      utils.updateLog.getAutoPublish.invalidate();
+    },
+    onError: (e) => toast.error(e.message),
+  });
 
   const entries = listQ.data?.entries ?? [];
+  const autoPublish = autoPublishQ.data?.autoPublish ?? true;
 
   return (
     <div className="space-y-6">
@@ -1533,6 +1543,36 @@ function UpdateLogSection() {
           {syncMut.isPending ? "Syncing..." : "Sync from Slack #general"}
         </Button>
       </div>
+
+      {/* ── Auto-publish toggle card ─────────────────────────────────────── */}
+      <Card className="border-border">
+        <CardContent className="p-4">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex-1">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-sm font-semibold">Auto-Publish Synced Entries</span>
+                <Badge
+                  variant={autoPublish ? "default" : "secondary"}
+                  className={autoPublish ? "bg-green-100 text-green-800 border-green-200" : "bg-amber-100 text-amber-800 border-amber-200"}
+                >
+                  {autoPublish ? "Enabled" : "Disabled"}
+                </Badge>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {autoPublish
+                  ? "New entries synced from Slack are automatically published and visible on the public Update Log page."
+                  : "New entries synced from Slack are saved as drafts. You must manually publish each entry before it appears publicly."}
+              </p>
+            </div>
+            <Switch
+              checked={autoPublish}
+              disabled={autoPublishQ.isLoading || setAutoPublishMut.isPending}
+              onCheckedChange={(checked) => setAutoPublishMut.mutate({ autoPublish: checked })}
+              className="shrink-0"
+            />
+          </div>
+        </CardContent>
+      </Card>
 
       {syncMut.data && (
         <Card className="border-green-200 bg-green-50">
@@ -1621,8 +1661,9 @@ function UpdateLogSection() {
               <p className="text-muted-foreground text-xs leading-relaxed">
                 Clicking "Sync from Slack #general" fetches the latest messages from your Slack workspace's #general channel,
                 uses AI to identify and parse release notes, and stores them in the database.
+                The <strong>Auto-Publish</strong> toggle controls whether synced entries go live immediately or are held as drafts for review.
                 Only entries marked as <strong>Published</strong> appear on the public <a href="/update-log" target="_blank" className="underline">Update Log page</a>.
-                Sync regularly or set up the daily scheduler to auto-sync.
+                Sync regularly or enable the daily scheduler to auto-sync every 24 hours.
               </p>
             </div>
           </div>

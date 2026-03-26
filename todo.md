@@ -129,3 +129,13 @@
 - [x] Fix literal \n escape sequences in Slack message text (decode \n, \t, \r)
 - [x] Fix title extraction to stop at first newline (split on \n)
 - [x] Test end-to-end: sync → clean title → appears on public page (1 entry, isPublished: True)
+
+## Auto-Publish Toggle for Slack-Synced Entries
+- [x] Add system_config key: slack_update_log_auto_publish (default: true)
+- [x] Update slackUpdateLog.ts to read the config key before inserting entries
+- [x] Add tRPC procedures: getAutoPublish (query) and setAutoPublish (mutation)
+- [x] Add toggle UI in Admin Dashboard Update Log section with Switch + Badge + descriptive text
+- [x] Show current state (Enabled/Disabled badge) with dynamic description
+- [x] Update seedDefaults to include slack_update_log_auto_publish config key
+- [x] Test: toggle off → sync → entries saved as draft (isPublished=0); toggle on → entries published
+- [x] TypeScript 0 errors, vitest 1 passed, checkpoint saved

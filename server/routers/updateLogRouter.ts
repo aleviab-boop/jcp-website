@@ -3,8 +3,10 @@ import { desc, eq, like, and, sql } from "drizzle-orm";
 import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { getDb } from "../db";
-import { updateLogEntries } from "../../drizzle/schema";
+import { updateLogEntries, systemConfig } from "../../drizzle/schema";
 import { syncSlackReleaseNotes, getUpdateLogStats } from "../services/slackUpdateLog";
+
+const AUTO_PUBLISH_KEY = "slack_update_log_auto_publish";
 
 // Admin guard
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -149,5 +151,40 @@ export const updateLogRouter = router({
 
       await db.delete(updateLogEntries).where(eq(updateLogEntries.id, input.id));
       return { success: true };
+    }),
+
+  // ── Admin: get auto-publish setting ─────────────────────────────────────
+  getAutoPublish: adminProcedure.query(async () => {
+    const db = await getDb();
+    if (!db) return { autoPublish: true };
+
+    const rows = await db
+      .select({ configValue: systemConfig.configValue })
+      .from(systemConfig)
+      .where(eq(systemConfig.configKey, AUTO_PUBLISH_KEY))
+      .limit(1);
+
+    const autoPublish = rows.length === 0 || rows[0].configValue !== "false";
+    return { autoPublish };
+  }),
+
+  // ── Admin: set auto-publish setting ─────────────────────────────────────
+  setAutoPublish: adminProcedure
+    .input(z.object({ autoPublish: z.boolean() }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+      await db
+        .insert(systemConfig)
+        .values({
+          configKey: AUTO_PUBLISH_KEY,
+          configValue: String(input.autoPublish),
+          description:
+            "Auto-publish Slack-synced Update Log entries. When disabled, entries are saved as drafts for manual review.",
+        })
+        .onDuplicateKeyUpdate({ set: { configValue: String(input.autoPublish) } });
+
+      return { success: true, autoPublish: input.autoPublish };
     }),
 });

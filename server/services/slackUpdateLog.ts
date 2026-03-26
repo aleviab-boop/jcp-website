@@ -7,7 +7,7 @@
 import { execSync } from "child_process";
 import { eq, desc } from "drizzle-orm";
 import { getDb } from "../db";
-import { updateLogEntries, InsertUpdateLogEntry } from "../../drizzle/schema";
+import { updateLogEntries, systemConfig, InsertUpdateLogEntry } from "../../drizzle/schema";
 
 const SLACK_CHANNEL_ID = "C024F70G3";
 const SLACK_CHANNEL_NAME = "#general";
@@ -313,6 +313,22 @@ export async function syncSlackReleaseNotes(limit = 50): Promise<SlackSyncResult
     const db = await getDb();
     if (!db) throw new Error("Database not available");
 
+    // ── Read auto-publish config ──────────────────────────────────────────
+    let autoPublish = true; // default: auto-publish
+    try {
+      const configRows = await db
+        .select({ configValue: systemConfig.configValue })
+        .from(systemConfig)
+        .where(eq(systemConfig.configKey, "slack_update_log_auto_publish"))
+        .limit(1);
+      if (configRows.length > 0 && configRows[0].configValue !== null) {
+        autoPublish = configRows[0].configValue === "true";
+      }
+    } catch {
+      // If config read fails, fall back to auto-publish
+    }
+    console.log(`[SlackSync] Auto-publish: ${autoPublish}`);
+
     const messages = await fetchSlackReleaseNotes(limit);
     result.fetched = messages.length;
 
@@ -353,7 +369,7 @@ export async function syncSlackReleaseNotes(limit = 50): Promise<SlackSyncResult
           links: parsed.links as unknown as null,
           tags: parsed.tags as unknown as null,
           publishedAt: parsed.publishedAt,
-          isPublished: true,
+          isPublished: autoPublish,
         };
 
         await db.insert(updateLogEntries).values(entry);

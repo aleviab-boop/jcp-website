@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO system_config (configKey, configValue, description)\nVALUES ('slack_update_log_auto_publish', 'true', 'Auto-publish Slack-synced Update Log entries. When disabled, entries are saved as drafts for manual review.')\nON DUPLICATE KEY UPDATE configValue = configValue;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute INSERT INTO system_config (configKey, configValue, description)\nVALUES ('slack_update_log_auto_publish', 'true', 'Auto-publish Slack-synced Update Log entries. When disabled, entries are saved as drafts for manual review.')\nON DUPLICATE KEY UPDATE configValue = configValue;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1542
+}

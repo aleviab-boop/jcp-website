@@ -376,6 +376,7 @@ export const automationRouter = router({
       { configKey: "blog_auto_publish", configValue: "false", description: "Auto-publish generated blog posts" },
       { configKey: "auto_publish_threshold", configValue: "75", description: "Minimum SEO score to auto-publish" },
       { configKey: "max_landing_pages", configValue: "50", description: "Maximum number of dynamic landing pages" },
+      { configKey: "slack_update_log_auto_publish", configValue: "true", description: "Auto-publish Slack-synced Update Log entries. When disabled, entries are saved as drafts for manual review." },
     ];
     let configSeeded = 0;
     for (const cfg of configDefaults) {
