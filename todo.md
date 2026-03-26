@@ -212,3 +212,11 @@
 - [x] Added uploadCsvForCampaign tRPC procedure: paste CSV text → parse metrics → update campaign
 - [x] Added CSV upload dialog (amber Upload icon) in admin campaign list for placeholder campaigns
 - [x] TypeScript 0 errors, checkpoint saved
+
+## Newsletter Email Send Bug Fix
+- [x] Diagnosed: GMAIL_APP_PASSWORD was set to regular Google password, not a Gmail App Password
+- [x] SMTP error: 534-5.7.9 Application-specific password required (EAUTH)
+- [x] Updated GMAIL_APP_PASSWORD to correct 16-char App Password via webdev_request_secrets
+- [x] SMTP verify: connection OK; test email delivered to sandeepjana@gofynd.com
+- [x] Gmail SMTP vitest passes (16/16 tests passing)
+- [x] Checkpoint saved
