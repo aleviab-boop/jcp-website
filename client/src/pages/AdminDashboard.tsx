@@ -2,622 +2,1582 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Separator } from "@/components/ui/separator";
+import { Switch } from "@/components/ui/switch";
 import {
-  Loader2, RefreshCw, CheckCircle, AlertCircle, Shield, ArrowRight,
-  Newspaper, FileText, Layers, Zap, Play, Pause, BarChart3,
-  Globe, BookOpen, Sparkles, Clock, TrendingUp, Eye, Trash2,
+  Loader2, RefreshCw, CheckCircle, AlertCircle, Shield, Globe, BookOpen,
+  Sparkles, Clock, TrendingUp, Eye, Trash2, Zap, Play, Pause, BarChart3,
+  Newspaper, FileText, Layers, Settings, Users, Navigation, Home,
+  ChevronRight, PlusCircle, Edit2, ArrowRight, Database, Activity,
+  CheckCircle2, XCircle, ArrowUpCircle, Info, List, Search, Filter,
+  LayoutDashboard, Bot, Tag, Link as LinkIcon, Save, X, ExternalLink,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { Link } from "wouter";
 
+// ─── Sidebar Nav Config ──────────────────────────────────────────────────────
+const NAV_SECTIONS = [
+  { id: "overview",    label: "Overview",        icon: LayoutDashboard },
+  { id: "blogs",       label: "Blog Posts",       icon: Newspaper },
+  { id: "pages",       label: "Dynamic Pages",    icon: Layers },
+  { id: "homepage",    label: "Homepage Sections",icon: Home },
+  { id: "nav",         label: "Navigation",       icon: Navigation },
+  { id: "approvals",   label: "Approval Queue",   icon: CheckCircle2 },
+  { id: "automation",  label: "Automation",       icon: Bot },
+  { id: "topics",      label: "Content Topics",   icon: Tag },
+  { id: "jobs",        label: "Job History",      icon: Activity },
+  { id: "sources",     label: "Scraping Sources", icon: Database },
+  { id: "users",       label: "Users",            icon: Users },
+  { id: "config",      label: "System Config",    icon: Settings },
+];
+
+// ─── Status Badge ────────────────────────────────────────────────────────────
+function StatusBadge({ status }: { status: string }) {
+  const map: Record<string, string> = {
+    published: "bg-green-100 text-green-800 border-green-200",
+    draft: "bg-gray-100 text-gray-700 border-gray-200",
+    review: "bg-yellow-100 text-yellow-800 border-yellow-200",
+    archived: "bg-red-100 text-red-700 border-red-200",
+    active: "bg-green-100 text-green-800 border-green-200",
+    completed: "bg-green-100 text-green-800 border-green-200",
+    failed: "bg-red-100 text-red-800 border-red-200",
+    running: "bg-blue-100 text-blue-800 border-blue-200",
+    scheduled: "bg-purple-100 text-purple-800 border-purple-200",
+    pending: "bg-yellow-100 text-yellow-800 border-yellow-200",
+    approved: "bg-green-100 text-green-800 border-green-200",
+    rejected: "bg-red-100 text-red-800 border-red-200",
+    in_review: "bg-blue-100 text-blue-800 border-blue-200",
+    escalated: "bg-orange-100 text-orange-800 border-orange-200",
+    auto_approved: "bg-emerald-100 text-emerald-800 border-emerald-200",
+  };
+  return (
+    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border ${map[status] ?? "bg-gray-100 text-gray-700 border-gray-200"}`}>
+      {status.replace(/_/g, " ")}
+    </span>
+  );
+}
+
+// ─── Stat Card ───────────────────────────────────────────────────────────────
+function StatCard({ label, value, sub, color = "text-foreground" }: { label: string; value: number | string; sub?: string; color?: string }) {
+  return (
+    <Card>
+      <CardContent className="p-4">
+        <p className={`text-3xl font-bold tabular-nums ${color}`}>{value}</p>
+        <p className="text-sm font-medium mt-0.5">{label}</p>
+        {sub && <p className="text-xs text-muted-foreground mt-0.5">{sub}</p>}
+      </CardContent>
+    </Card>
+  );
+}
+
+// ─── Section: Overview ───────────────────────────────────────────────────────
+function OverviewSection() {
+  const statsQ = trpc.automation.stats.useQuery();
+  const blogStatsQ = trpc.automation.blogStats.useQuery();
+  const pageStatsQ = trpc.automation.pageStats.useQuery();
+  const schedulerQ = trpc.automation.schedulerStatus.useQuery(undefined, { refetchInterval: 30000 });
+  const approvalStatsQ = trpc.approval.stats.useQuery();
+
+  const s = statsQ.data;
+  const bs = blogStatsQ.data;
+  const ps = pageStatsQ.data;
+  const sch = schedulerQ.data;
+  const as = approvalStatsQ.data;
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-xl font-bold mb-1">Platform Overview</h2>
+        <p className="text-sm text-muted-foreground">Real-time status of all JioCommerce content systems</p>
+      </div>
+
+      {/* Scheduler status */}
+      <Card className={`border-2 ${sch?.active ? "border-green-300 bg-green-50/50" : "border-red-200 bg-red-50/50"}`}>
+        <CardContent className="p-4 flex items-center justify-between flex-wrap gap-3">
+          <div className="flex items-center gap-3">
+            <div className={`w-3 h-3 rounded-full ${sch?.active ? "bg-green-500 animate-pulse" : "bg-red-500"}`} />
+            <div>
+              <p className="font-semibold">{sch?.active ? "Daily Scheduler Running" : "Scheduler Stopped"}</p>
+              <p className="text-xs text-muted-foreground">
+                {sch?.isRunning ? "Cycle in progress..." : sch?.lastRunTime ? `Last run: ${new Date(sch.lastRunTime).toLocaleString()}` : "Never run"}
+                {sch?.nextScheduledRun ? ` · Next: ${new Date(sch.nextScheduledRun).toLocaleString()}` : ""}
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <Link href="/admin/approvals">
+              <Button size="sm" variant="outline" className="gap-1.5 h-8">
+                <CheckCircle2 className="w-3.5 h-3.5" /> Approvals {as?.pending ? <Badge className="ml-1 h-4 text-[10px]">{as.pending}</Badge> : null}
+              </Button>
+            </Link>
+            <Link href="/" target="_blank">
+              <Button size="sm" variant="ghost" className="gap-1.5 h-8">
+                <ExternalLink className="w-3.5 h-3.5" /> View Site
+              </Button>
+            </Link>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Stat grid */}
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        <StatCard label="Total Blogs" value={bs?.total ?? 0} sub={`${bs?.published ?? 0} published`} color="text-blue-600" />
+        <StatCard label="Blog Drafts" value={bs?.draft ?? 0} sub={`${bs?.review ?? 0} in review`} color="text-yellow-600" />
+        <StatCard label="Dynamic Pages" value={ps?.totalPages ?? 0} sub={`${ps?.published ?? 0} live`} color="text-purple-600" />
+        <StatCard label="Nav Items" value={ps?.navItems ?? 0} color="text-indigo-600" />
+        <StatCard label="Pending Review" value={s?.pendingChanges ?? 0} color="text-orange-600" />
+        <StatCard label="Approval Queue" value={as?.pending ?? 0} sub={`${as?.inReview ?? 0} in review`} color="text-red-600" />
+      </div>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <StatCard label="Content Topics" value={bs?.topics ?? 0} sub={`${bs?.unusedTopics ?? 0} unused`} />
+        <StatCard label="Avg SEO Score" value={bs?.avgSeoScore ?? 0} sub="out of 100" />
+        <StatCard label="Avg Word Count" value={bs?.avgWordCount ?? 0} sub="per article" />
+        <StatCard label="Jobs Run" value={s?.totalJobs ?? 0} sub={`${s?.completedJobs ?? 0} completed`} />
+      </div>
+    </div>
+  );
+}
+
+// ─── Section: Blog Posts ─────────────────────────────────────────────────────
+function BlogsSection() {
+  const [filter, setFilter] = useState<string | undefined>(undefined);
+  const [search, setSearch] = useState("");
+  const [editBlog, setEditBlog] = useState<any>(null);
+  const [showCreate, setShowCreate] = useState(false);
+  const [createForm, setCreateForm] = useState({ title: "", slug: "", excerpt: "", content: "", category: "", author: "JioCommerce Team", status: "draft" as const });
+
+  const blogsQ = trpc.automation.listBlogs.useQuery({ limit: 100, status: filter as any });
+  const blogStatsQ = trpc.automation.blogStats.useQuery();
+
+  const updateStatus = trpc.automation.updateBlogStatus.useMutation({ onSuccess: () => { toast.success("Status updated"); blogsQ.refetch(); blogStatsQ.refetch(); } });
+  const deleteBlog = trpc.automation.deleteBlog.useMutation({ onSuccess: () => { toast.success("Blog deleted"); blogsQ.refetch(); blogStatsQ.refetch(); } });
+  const updateBlog = trpc.automation.updateBlog.useMutation({ onSuccess: () => { toast.success("Blog updated"); setEditBlog(null); blogsQ.refetch(); } });
+  const createBlog = trpc.automation.createBlog.useMutation({ onSuccess: () => { toast.success("Blog created"); setShowCreate(false); blogsQ.refetch(); blogStatsQ.refetch(); } });
+  const triggerGen = trpc.automation.triggerBlogGeneration.useMutation({ onSuccess: (d) => { toast.success(d.message); setTimeout(() => blogsQ.refetch(), 8000); } });
+
+  const blogs = (blogsQ.data ?? []).filter((b: any) =>
+    !search || b.title?.toLowerCase().includes(search.toLowerCase()) || b.category?.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const bs = blogStatsQ.data;
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h2 className="text-xl font-bold">Blog Posts</h2>
+          <p className="text-sm text-muted-foreground">{bs?.total ?? 0} total · {bs?.published ?? 0} published · {bs?.draft ?? 0} drafts</p>
+        </div>
+        <div className="flex gap-2 flex-wrap">
+          <Button size="sm" variant="outline" onClick={() => triggerGen.mutate({ count: 3, autoPublish: false })} disabled={triggerGen.isPending} className="gap-1.5">
+            <Sparkles className="w-3.5 h-3.5" /> AI Generate (3)
+          </Button>
+          <Button size="sm" onClick={() => setShowCreate(true)} className="gap-1.5">
+            <PlusCircle className="w-3.5 h-3.5" /> New Post
+          </Button>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <div className="flex gap-2 flex-wrap">
+        <div className="relative flex-1 min-w-[200px]">
+          <Search className="absolute left-2.5 top-2.5 w-4 h-4 text-muted-foreground" />
+          <Input placeholder="Search blogs..." value={search} onChange={e => setSearch(e.target.value)} className="pl-8 h-9" />
+        </div>
+        <Select value={filter ?? "all"} onValueChange={v => setFilter(v === "all" ? undefined : v)}>
+          <SelectTrigger className="w-36 h-9"><SelectValue placeholder="Filter status" /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Status</SelectItem>
+            <SelectItem value="draft">Draft</SelectItem>
+            <SelectItem value="review">In Review</SelectItem>
+            <SelectItem value="published">Published</SelectItem>
+            <SelectItem value="archived">Archived</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      {/* Blog list */}
+      {blogsQ.isLoading ? (
+        <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin" /></div>
+      ) : blogs.length === 0 ? (
+        <Card>
+          <CardContent className="py-12 text-center text-muted-foreground">
+            <Newspaper className="w-12 h-12 mx-auto mb-3 opacity-20" />
+            <p className="font-medium">No blog posts yet</p>
+            <p className="text-xs mt-1">Click "AI Generate" to create posts automatically, or "New Post" to write manually.</p>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="space-y-2">
+          {blogs.map((blog: any) => (
+            <Card key={blog.id} className="hover:shadow-sm transition-shadow">
+              <CardContent className="p-4 flex items-start justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap mb-1">
+                    <StatusBadge status={blog.status} />
+                    {blog.category && <span className="text-xs text-muted-foreground bg-secondary px-2 py-0.5 rounded">{blog.category}</span>}
+                    {blog.isAutoGenerated && <span className="text-xs text-purple-600 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded">AI</span>}
+                  </div>
+                  <p className="font-medium text-sm truncate">{blog.title}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{blog.excerpt}</p>
+                  <div className="flex items-center gap-3 mt-1.5 text-xs text-muted-foreground">
+                    <span>{blog.wordCount ?? 0} words</span>
+                    <span>{blog.readTimeMinutes ?? 0} min read</span>
+                    <span>SEO: {blog.seoScore ?? 0}/100</span>
+                    <span>{new Date(blog.createdAt).toLocaleDateString()}</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {blog.status === "draft" && (
+                    <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-green-700 hover:bg-green-50"
+                      onClick={() => updateStatus.mutate({ id: blog.id, status: "published" })}>
+                      <CheckCircle className="w-3.5 h-3.5" /> Publish
+                    </Button>
+                  )}
+                  {blog.status === "published" && (
+                    <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-yellow-700 hover:bg-yellow-50"
+                      onClick={() => updateStatus.mutate({ id: blog.id, status: "draft" })}>
+                      <Eye className="w-3.5 h-3.5" /> Unpublish
+                    </Button>
+                  )}
+                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => setEditBlog(blog)}>
+                    <Edit2 className="w-3.5 h-3.5" />
+                  </Button>
+                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
+                    onClick={() => { if (confirm("Delete this blog post?")) deleteBlog.mutate({ id: blog.id }); }}>
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {/* Edit Dialog */}
+      {editBlog && (
+        <Dialog open onOpenChange={() => setEditBlog(null)}>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Edit Blog Post</DialogTitle>
+              <DialogDescription>Update the blog post content and metadata.</DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4 py-2">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="col-span-2">
+                  <Label>Title</Label>
+                  <Input defaultValue={editBlog.title} onChange={e => setEditBlog({ ...editBlog, title: e.target.value })} className="mt-1" />
+                </div>
+                <div>
+                  <Label>Slug</Label>
+                  <Input defaultValue={editBlog.slug} onChange={e => setEditBlog({ ...editBlog, slug: e.target.value })} className="mt-1" />
+                </div>
+                <div>
+                  <Label>Category</Label>
+                  <Input defaultValue={editBlog.category ?? ""} onChange={e => setEditBlog({ ...editBlog, category: e.target.value })} className="mt-1" />
+                </div>
+                <div>
+                  <Label>Author</Label>
+                  <Input defaultValue={editBlog.author ?? ""} onChange={e => setEditBlog({ ...editBlog, author: e.target.value })} className="mt-1" />
+                </div>
+                <div>
+                  <Label>Status</Label>
+                  <Select value={editBlog.status} onValueChange={v => setEditBlog({ ...editBlog, status: v })}>
+                    <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="draft">Draft</SelectItem>
+                      <SelectItem value="review">Review</SelectItem>
+                      <SelectItem value="published">Published</SelectItem>
+                      <SelectItem value="archived">Archived</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="col-span-2">
+                  <Label>Excerpt</Label>
+                  <Textarea defaultValue={editBlog.excerpt ?? ""} onChange={e => setEditBlog({ ...editBlog, excerpt: e.target.value })} className="mt-1" rows={2} />
+                </div>
+                <div className="col-span-2">
+                  <Label>Content (Markdown)</Label>
+                  <Textarea defaultValue={editBlog.content} onChange={e => setEditBlog({ ...editBlog, content: e.target.value })} className="mt-1 font-mono text-xs" rows={12} />
+                </div>
+                <div>
+                  <Label>Meta Title</Label>
+                  <Input defaultValue={editBlog.metaTitle ?? ""} onChange={e => setEditBlog({ ...editBlog, metaTitle: e.target.value })} className="mt-1" />
+                </div>
+                <div>
+                  <Label>Meta Description</Label>
+                  <Input defaultValue={editBlog.metaDescription ?? ""} onChange={e => setEditBlog({ ...editBlog, metaDescription: e.target.value })} className="mt-1" />
+                </div>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setEditBlog(null)}>Cancel</Button>
+              <Button onClick={() => updateBlog.mutate({ id: editBlog.id, title: editBlog.title, slug: editBlog.slug, excerpt: editBlog.excerpt, content: editBlog.content, category: editBlog.category, author: editBlog.author, status: editBlog.status, metaTitle: editBlog.metaTitle, metaDescription: editBlog.metaDescription })} disabled={updateBlog.isPending}>
+                {updateBlog.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />} Save Changes
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Create Dialog */}
+      {showCreate && (
+        <Dialog open onOpenChange={() => setShowCreate(false)}>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Create New Blog Post</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4 py-2">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="col-span-2">
+                  <Label>Title *</Label>
+                  <Input value={createForm.title} onChange={e => setCreateForm(f => ({ ...f, title: e.target.value, slug: e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") }))} className="mt-1" />
+                </div>
+                <div>
+                  <Label>Slug *</Label>
+                  <Input value={createForm.slug} onChange={e => setCreateForm(f => ({ ...f, slug: e.target.value }))} className="mt-1" />
+                </div>
+                <div>
+                  <Label>Category</Label>
+                  <Input value={createForm.category} onChange={e => setCreateForm(f => ({ ...f, category: e.target.value }))} className="mt-1" placeholder="e.g. Commerce, AI, Retail" />
+                </div>
+                <div>
+                  <Label>Author</Label>
+                  <Input value={createForm.author} onChange={e => setCreateForm(f => ({ ...f, author: e.target.value }))} className="mt-1" />
+                </div>
+                <div>
+                  <Label>Status</Label>
+                  <Select value={createForm.status} onValueChange={v => setCreateForm(f => ({ ...f, status: v as any }))}>
+                    <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="draft">Draft</SelectItem>
+                      <SelectItem value="review">Review</SelectItem>
+                      <SelectItem value="published">Published</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="col-span-2">
+                  <Label>Excerpt</Label>
+                  <Textarea value={createForm.excerpt} onChange={e => setCreateForm(f => ({ ...f, excerpt: e.target.value }))} className="mt-1" rows={2} />
+                </div>
+                <div className="col-span-2">
+                  <Label>Content (Markdown) *</Label>
+                  <Textarea value={createForm.content} onChange={e => setCreateForm(f => ({ ...f, content: e.target.value }))} className="mt-1 font-mono text-xs" rows={10} placeholder="# Your Blog Title&#10;&#10;Write your content here in Markdown..." />
+                </div>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setShowCreate(false)}>Cancel</Button>
+              <Button onClick={() => createBlog.mutate(createForm)} disabled={createBlog.isPending || !createForm.title || !createForm.slug || !createForm.content}>
+                {createBlog.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <PlusCircle className="w-4 h-4 mr-2" />} Create Post
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+    </div>
+  );
+}
+
+// ─── Section: Dynamic Pages ──────────────────────────────────────────────────
+function PagesSection() {
+  const [editPage, setEditPage] = useState<any>(null);
+  const pagesQ = trpc.automation.listPages.useQuery({ limit: 100 });
+  const pageStatsQ = trpc.automation.pageStats.useQuery();
+
+  const updateStatus = trpc.automation.updatePageStatus.useMutation({ onSuccess: () => { toast.success("Status updated"); pagesQ.refetch(); pageStatsQ.refetch(); } });
+  const deletePage = trpc.automation.deletePage.useMutation({ onSuccess: () => { toast.success("Page deleted"); pagesQ.refetch(); pageStatsQ.refetch(); } });
+  const updatePage = trpc.automation.updatePage.useMutation({ onSuccess: () => { toast.success("Page updated"); setEditPage(null); pagesQ.refetch(); } });
+  const genPages = trpc.automation.generateLandingPages.useMutation({ onSuccess: (d) => { toast.success(`${d.pagesCreated} pages created`); pagesQ.refetch(); pageStatsQ.refetch(); } });
+  const refreshPages = trpc.automation.refreshPages.useMutation({ onSuccess: (d) => { toast.success(`${d.refreshed} pages refreshed`); pagesQ.refetch(); } });
+
+  const ps = pageStatsQ.data;
+  const pages = pagesQ.data ?? [];
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h2 className="text-xl font-bold">Dynamic Pages</h2>
+          <p className="text-sm text-muted-foreground">{ps?.totalPages ?? 0} total · {ps?.published ?? 0} live · {ps?.navItems ?? 0} nav items</p>
+        </div>
+        <div className="flex gap-2 flex-wrap">
+          <Button size="sm" variant="outline" onClick={() => refreshPages.mutate()} disabled={refreshPages.isPending} className="gap-1.5">
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshPages.isPending ? "animate-spin" : ""}`} /> Refresh All
+          </Button>
+          <Button size="sm" onClick={() => genPages.mutate()} disabled={genPages.isPending} className="gap-1.5">
+            <Sparkles className="w-3.5 h-3.5" /> Generate New Pages
+          </Button>
+        </div>
+      </div>
+
+      {pagesQ.isLoading ? (
+        <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin" /></div>
+      ) : pages.length === 0 ? (
+        <Card>
+          <CardContent className="py-12 text-center text-muted-foreground">
+            <Layers className="w-12 h-12 mx-auto mb-3 opacity-20" />
+            <p className="font-medium">No dynamic pages yet</p>
+            <p className="text-xs mt-1">Click "Generate New Pages" to create landing pages from scraped content.</p>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="space-y-2">
+          {pages.map((page: any) => (
+            <Card key={page.id} className="hover:shadow-sm transition-shadow">
+              <CardContent className="p-4 flex items-start justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap mb-1">
+                    <StatusBadge status={page.status} />
+                    <span className="text-xs bg-secondary text-secondary-foreground px-2 py-0.5 rounded">{page.navCategory}</span>
+                    {page.isAutoGenerated && <span className="text-xs text-purple-600 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded">AI</span>}
+                  </div>
+                  <p className="font-medium text-sm">{page.title}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">/{page.slug}</p>
+                  {page.heroSubtitle && <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{page.heroSubtitle}</p>}
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {page.status === "draft" && (
+                    <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-green-700 hover:bg-green-50"
+                      onClick={() => updateStatus.mutate({ id: page.id, status: "published" })}>
+                      <CheckCircle className="w-3.5 h-3.5" /> Publish
+                    </Button>
+                  )}
+                  {page.status === "published" && (
+                    <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-yellow-700 hover:bg-yellow-50"
+                      onClick={() => updateStatus.mutate({ id: page.id, status: "draft" })}>
+                      Unpublish
+                    </Button>
+                  )}
+                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => setEditPage(page)}>
+                    <Edit2 className="w-3.5 h-3.5" />
+                  </Button>
+                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
+                    onClick={() => { if (confirm("Delete this page?")) deletePage.mutate({ id: page.id }); }}>
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {/* Edit Dialog */}
+      {editPage && (
+        <Dialog open onOpenChange={() => setEditPage(null)}>
+          <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Edit Dynamic Page</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-3 py-2">
+              <div>
+                <Label>Title</Label>
+                <Input defaultValue={editPage.title} onChange={e => setEditPage({ ...editPage, title: e.target.value })} className="mt-1" />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <Label>Hero Title</Label>
+                  <Input defaultValue={editPage.heroTitle ?? ""} onChange={e => setEditPage({ ...editPage, heroTitle: e.target.value })} className="mt-1" />
+                </div>
+                <div>
+                  <Label>Hero Highlight</Label>
+                  <Input defaultValue={editPage.heroHighlight ?? ""} onChange={e => setEditPage({ ...editPage, heroHighlight: e.target.value })} className="mt-1" />
+                </div>
+              </div>
+              <div>
+                <Label>Hero Subtitle</Label>
+                <Textarea defaultValue={editPage.heroSubtitle ?? ""} onChange={e => setEditPage({ ...editPage, heroSubtitle: e.target.value })} className="mt-1" rows={2} />
+              </div>
+              <div>
+                <Label>Hero Badge</Label>
+                <Input defaultValue={editPage.heroBadge ?? ""} onChange={e => setEditPage({ ...editPage, heroBadge: e.target.value })} className="mt-1" />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <Label>Meta Title</Label>
+                  <Input defaultValue={editPage.metaTitle ?? ""} onChange={e => setEditPage({ ...editPage, metaTitle: e.target.value })} className="mt-1" />
+                </div>
+                <div>
+                  <Label>Status</Label>
+                  <Select value={editPage.status} onValueChange={v => setEditPage({ ...editPage, status: v })}>
+                    <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="draft">Draft</SelectItem>
+                      <SelectItem value="review">Review</SelectItem>
+                      <SelectItem value="published">Published</SelectItem>
+                      <SelectItem value="archived">Archived</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <div>
+                <Label>Meta Description</Label>
+                <Textarea defaultValue={editPage.metaDescription ?? ""} onChange={e => setEditPage({ ...editPage, metaDescription: e.target.value })} className="mt-1" rows={2} />
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setEditPage(null)}>Cancel</Button>
+              <Button onClick={() => updatePage.mutate({ id: editPage.id, title: editPage.title, heroTitle: editPage.heroTitle, heroHighlight: editPage.heroHighlight, heroSubtitle: editPage.heroSubtitle, heroBadge: editPage.heroBadge, metaTitle: editPage.metaTitle, metaDescription: editPage.metaDescription, status: editPage.status })} disabled={updatePage.isPending}>
+                {updatePage.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />} Save
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+    </div>
+  );
+}
+
+// ─── Section: Homepage Sections ──────────────────────────────────────────────
+function HomepageSection() {
+  const [editSection, setEditSection] = useState<any>(null);
+  const sectionsQ = trpc.automation.getHomepageSections.useQuery();
+  const refreshHP = trpc.automation.refreshHomepage.useMutation({ onSuccess: (d) => { toast.success(`${d.sectionsUpdated} sections refreshed`); sectionsQ.refetch(); } });
+  const updateSection = trpc.automation.updateHomepageSection.useMutation({ onSuccess: () => { toast.success("Section updated"); setEditSection(null); sectionsQ.refetch(); } });
+
+  const sections = sectionsQ.data ?? [];
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h2 className="text-xl font-bold">Homepage Sections</h2>
+          <p className="text-sm text-muted-foreground">Manage dynamic homepage content sections</p>
+        </div>
+        <Button size="sm" variant="outline" onClick={() => refreshHP.mutate()} disabled={refreshHP.isPending} className="gap-1.5">
+          <RefreshCw className={`w-3.5 h-3.5 ${refreshHP.isPending ? "animate-spin" : ""}`} /> AI Refresh All
+        </Button>
+      </div>
+
+      {sectionsQ.isLoading ? (
+        <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin" /></div>
+      ) : sections.length === 0 ? (
+        <Card>
+          <CardContent className="py-12 text-center text-muted-foreground">
+            <Home className="w-12 h-12 mx-auto mb-3 opacity-20" />
+            <p className="font-medium">No homepage sections yet</p>
+            <p className="text-xs mt-1">Click "AI Refresh All" to generate homepage sections from scraped content.</p>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {sections.map((sec: any) => (
+            <Card key={sec.id} className={`border-2 ${sec.isActive ? "border-border" : "border-dashed border-muted"}`}>
+              <CardContent className="p-4">
+                <div className="flex items-start justify-between mb-2">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-mono bg-secondary px-2 py-0.5 rounded">{sec.sectionKey}</span>
+                      <span className="text-xs text-muted-foreground">{sec.sectionType}</span>
+                    </div>
+                    <p className="font-medium text-sm mt-1">{sec.title ?? "(no title)"}</p>
+                    {sec.subtitle && <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{sec.subtitle}</p>}
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <div className={`w-2 h-2 rounded-full ${sec.isActive ? "bg-green-500" : "bg-gray-300"}`} />
+                    <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => setEditSection({ ...sec, contentJsonStr: JSON.stringify(sec.contentJson, null, 2) })}>
+                      <Edit2 className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                </div>
+                {sec.lastRefreshedAt && (
+                  <p className="text-xs text-muted-foreground">Last refreshed: {new Date(sec.lastRefreshedAt).toLocaleString()}</p>
+                )}
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {/* Edit Dialog */}
+      {editSection && (
+        <Dialog open onOpenChange={() => setEditSection(null)}>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Edit Section: {editSection.sectionKey}</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-3 py-2">
+              <div>
+                <Label>Title</Label>
+                <Input defaultValue={editSection.title ?? ""} onChange={e => setEditSection({ ...editSection, title: e.target.value })} className="mt-1" />
+              </div>
+              <div>
+                <Label>Subtitle</Label>
+                <Textarea defaultValue={editSection.subtitle ?? ""} onChange={e => setEditSection({ ...editSection, subtitle: e.target.value })} className="mt-1" rows={2} />
+              </div>
+              <div>
+                <Label>Position</Label>
+                <Input type="number" defaultValue={editSection.position ?? 0} onChange={e => setEditSection({ ...editSection, position: parseInt(e.target.value) })} className="mt-1 w-24" />
+              </div>
+              <div className="flex items-center gap-2">
+                <Switch checked={editSection.isActive} onCheckedChange={v => setEditSection({ ...editSection, isActive: v })} />
+                <Label>Active (visible on homepage)</Label>
+              </div>
+              <div>
+                <Label>Content JSON</Label>
+                <Textarea
+                  defaultValue={editSection.contentJsonStr}
+                  onChange={e => setEditSection({ ...editSection, contentJsonStr: e.target.value })}
+                  className="mt-1 font-mono text-xs"
+                  rows={10}
+                />
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setEditSection(null)}>Cancel</Button>
+              <Button onClick={() => {
+                let contentJson = editSection.contentJson;
+                try { contentJson = JSON.parse(editSection.contentJsonStr); } catch {}
+                updateSection.mutate({ sectionKey: editSection.sectionKey, title: editSection.title, subtitle: editSection.subtitle, isActive: editSection.isActive, position: editSection.position, contentJson });
+              }} disabled={updateSection.isPending}>
+                {updateSection.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />} Save
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+    </div>
+  );
+}
+
+// ─── Section: Navigation ─────────────────────────────────────────────────────
+function NavigationSection() {
+  const [showCreate, setShowCreate] = useState(false);
+  const [editItem, setEditItem] = useState<any>(null);
+  const [createForm, setCreateForm] = useState({ label: "", href: "", category: "platform" as const, description: "", position: 0, isVisible: true });
+
+  const navQ = trpc.automation.getNavItems.useQuery();
+  const syncNav = trpc.automation.syncNav.useMutation({ onSuccess: (d) => { toast.success(`Nav synced: ${d.added} added, ${d.removed} removed`); navQ.refetch(); } });
+  const createNav = trpc.automation.createNavItem.useMutation({ onSuccess: () => { toast.success("Nav item created"); setShowCreate(false); navQ.refetch(); } });
+  const updateNav = trpc.automation.updateNavItem.useMutation({ onSuccess: () => { toast.success("Nav item updated"); setEditItem(null); navQ.refetch(); } });
+  const deleteNav = trpc.automation.deleteNavItem.useMutation({ onSuccess: () => { toast.success("Nav item deleted"); navQ.refetch(); } });
+
+  const items = navQ.data ?? [];
+  const categories = ["platform", "solutions", "resources", "editions", "company", "top_level"] as const;
+  const grouped = categories.reduce((acc, cat) => {
+    acc[cat] = items.filter((i: any) => i.category === cat);
+    return acc;
+  }, {} as Record<string, any[]>);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h2 className="text-xl font-bold">Navigation Items</h2>
+          <p className="text-sm text-muted-foreground">{items.length} total items across {categories.length} categories</p>
+        </div>
+        <div className="flex gap-2">
+          <Button size="sm" variant="outline" onClick={() => syncNav.mutate()} disabled={syncNav.isPending} className="gap-1.5">
+            <RefreshCw className={`w-3.5 h-3.5 ${syncNav.isPending ? "animate-spin" : ""}`} /> Sync Nav
+          </Button>
+          <Button size="sm" onClick={() => setShowCreate(true)} className="gap-1.5">
+            <PlusCircle className="w-3.5 h-3.5" /> Add Item
+          </Button>
+        </div>
+      </div>
+
+      {navQ.isLoading ? (
+        <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin" /></div>
+      ) : (
+        <div className="space-y-4">
+          {categories.map(cat => {
+            const catItems = grouped[cat] ?? [];
+            if (catItems.length === 0) return null;
+            return (
+              <Card key={cat}>
+                <CardHeader className="py-3 px-4">
+                  <CardTitle className="text-sm capitalize">{cat.replace("_", " ")} <span className="text-muted-foreground font-normal">({catItems.length})</span></CardTitle>
+                </CardHeader>
+                <CardContent className="px-4 pb-4 space-y-1.5">
+                  {catItems.sort((a: any, b: any) => (a.position ?? 0) - (b.position ?? 0)).map((item: any) => (
+                    <div key={item.id} className={`flex items-center justify-between p-2 rounded-md border ${item.isVisible ? "bg-background" : "bg-muted/50 opacity-60"}`}>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="font-medium text-sm">{item.label}</span>
+                          {item.isAutoGenerated && <span className="text-xs text-purple-600 bg-purple-50 border border-purple-200 px-1.5 py-0.5 rounded">AI</span>}
+                          {!item.isVisible && <span className="text-xs text-muted-foreground">hidden</span>}
+                        </div>
+                        <p className="text-xs text-muted-foreground">{item.href}</p>
+                        {item.description && <p className="text-xs text-muted-foreground line-clamp-1">{item.description}</p>}
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => setEditItem(item)}>
+                          <Edit2 className="w-3.5 h-3.5" />
+                        </Button>
+                        <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
+                          onClick={() => { if (confirm("Delete this nav item?")) deleteNav.mutate({ id: item.id }); }}>
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            );
+          })}
+          {items.length === 0 && (
+            <Card>
+              <CardContent className="py-12 text-center text-muted-foreground">
+                <Navigation className="w-12 h-12 mx-auto mb-3 opacity-20" />
+                <p className="font-medium">No nav items yet</p>
+                <p className="text-xs mt-1">Click "Sync Nav" to auto-generate from dynamic pages, or "Add Item" to create manually.</p>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+      )}
+
+      {/* Create Dialog */}
+      {showCreate && (
+        <Dialog open onOpenChange={() => setShowCreate(false)}>
+          <DialogContent className="max-w-md">
+            <DialogHeader><DialogTitle>Add Nav Item</DialogTitle></DialogHeader>
+            <div className="space-y-3 py-2">
+              <div>
+                <Label>Label *</Label>
+                <Input value={createForm.label} onChange={e => setCreateForm(f => ({ ...f, label: e.target.value }))} className="mt-1" />
+              </div>
+              <div>
+                <Label>URL/Path *</Label>
+                <Input value={createForm.href} onChange={e => setCreateForm(f => ({ ...f, href: e.target.value }))} className="mt-1" placeholder="/platform/feature" />
+              </div>
+              <div>
+                <Label>Category</Label>
+                <Select value={createForm.category} onValueChange={v => setCreateForm(f => ({ ...f, category: v as any }))}>
+                  <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {categories.map(c => <SelectItem key={c} value={c}>{c.replace("_", " ")}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label>Description</Label>
+                <Input value={createForm.description} onChange={e => setCreateForm(f => ({ ...f, description: e.target.value }))} className="mt-1" />
+              </div>
+              <div>
+                <Label>Position</Label>
+                <Input type="number" value={createForm.position} onChange={e => setCreateForm(f => ({ ...f, position: parseInt(e.target.value) || 0 }))} className="mt-1 w-24" />
+              </div>
+              <div className="flex items-center gap-2">
+                <Switch checked={createForm.isVisible} onCheckedChange={v => setCreateForm(f => ({ ...f, isVisible: v }))} />
+                <Label>Visible in navigation</Label>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setShowCreate(false)}>Cancel</Button>
+              <Button onClick={() => createNav.mutate(createForm)} disabled={createNav.isPending || !createForm.label || !createForm.href}>
+                {createNav.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <PlusCircle className="w-4 h-4 mr-2" />} Add
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Edit Dialog */}
+      {editItem && (
+        <Dialog open onOpenChange={() => setEditItem(null)}>
+          <DialogContent className="max-w-md">
+            <DialogHeader><DialogTitle>Edit Nav Item</DialogTitle></DialogHeader>
+            <div className="space-y-3 py-2">
+              <div>
+                <Label>Label</Label>
+                <Input defaultValue={editItem.label} onChange={e => setEditItem({ ...editItem, label: e.target.value })} className="mt-1" />
+              </div>
+              <div>
+                <Label>URL/Path</Label>
+                <Input defaultValue={editItem.href} onChange={e => setEditItem({ ...editItem, href: e.target.value })} className="mt-1" />
+              </div>
+              <div>
+                <Label>Description</Label>
+                <Input defaultValue={editItem.description ?? ""} onChange={e => setEditItem({ ...editItem, description: e.target.value })} className="mt-1" />
+              </div>
+              <div>
+                <Label>Position</Label>
+                <Input type="number" defaultValue={editItem.position ?? 0} onChange={e => setEditItem({ ...editItem, position: parseInt(e.target.value) || 0 })} className="mt-1 w-24" />
+              </div>
+              <div className="flex items-center gap-2">
+                <Switch checked={editItem.isVisible} onCheckedChange={v => setEditItem({ ...editItem, isVisible: v })} />
+                <Label>Visible in navigation</Label>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setEditItem(null)}>Cancel</Button>
+              <Button onClick={() => updateNav.mutate({ id: editItem.id, label: editItem.label, href: editItem.href, description: editItem.description, position: editItem.position, isVisible: editItem.isVisible })} disabled={updateNav.isPending}>
+                {updateNav.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />} Save
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+    </div>
+  );
+}
+
+// ─── Section: Approvals ──────────────────────────────────────────────────────
+function ApprovalsSection() {
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-xl font-bold">Approval Queue</h2>
+          <p className="text-sm text-muted-foreground">Review and approve AI-generated content before publishing</p>
+        </div>
+        <Link href="/admin/approvals">
+          <Button className="gap-1.5">
+            <ArrowRight className="w-4 h-4" /> Open Full Approval Center
+          </Button>
+        </Link>
+      </div>
+      <ApprovalsInline />
+    </div>
+  );
+}
+
+function ApprovalsInline() {
+  const workflowsQ = trpc.approval.list.useQuery({ status: "pending" as any, limit: 20, offset: 0 });
+  const statsQ = trpc.approval.stats.useQuery();
+  const advanceMut = trpc.approval.advance.useMutation({ onSuccess: () => { toast.success("Updated"); workflowsQ.refetch(); statsQ.refetch(); } });
+
+  const items = workflowsQ.data?.items ?? [];
+  const stats = statsQ.data;
+
+  return (
+    <div className="space-y-3">
+      {stats && (
+        <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
+          {[
+            { label: "Pending", value: stats.pending, color: "text-yellow-600" },
+            { label: "In Review", value: stats.inReview, color: "text-blue-600" },
+            { label: "Approved", value: stats.approved, color: "text-green-600" },
+            { label: "Rejected", value: stats.rejected, color: "text-red-600" },
+            { label: "Escalated", value: stats.escalated, color: "text-orange-600" },
+            { label: "Auto-Approved", value: stats.autoApproved, color: "text-emerald-600" },
+          ].map(s => (
+            <Card key={s.label}>
+              <CardContent className="p-3 text-center">
+                <p className={`text-2xl font-bold ${s.color}`}>{s.value}</p>
+                <p className="text-xs text-muted-foreground">{s.label}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {workflowsQ.isLoading ? (
+        <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin" /></div>
+      ) : items.length === 0 ? (
+        <Card>
+          <CardContent className="py-8 text-center text-muted-foreground">
+            <CheckCircle2 className="w-10 h-10 mx-auto mb-2 opacity-20" />
+            <p className="font-medium">No pending approvals</p>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="space-y-2">
+          {items.map((w: any) => (
+            <Card key={w.id}>
+              <CardContent className="p-4 flex items-start justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1">
+                    <StatusBadge status={w.status} />
+                    <span className="text-xs text-muted-foreground">{w.stage?.replace(/_/g, " ")}</span>
+                    {w.qualityScore && <span className="text-xs font-medium">Quality: {w.qualityScore}/100</span>}
+                  </div>
+                  <p className="text-sm font-medium">{w.changeSummary ?? `Change #${w.changeId}`}</p>
+                  {w.aiSummary && <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{w.aiSummary}</p>}
+                </div>
+                <div className="flex gap-1.5 shrink-0">
+                  <Button size="sm" className="h-7 text-xs gap-1 bg-green-600 hover:bg-green-700"
+                    onClick={() => advanceMut.mutate({ workflowId: w.id, action: "approve" as any })}>
+                    <CheckCircle className="w-3.5 h-3.5" /> Approve
+                  </Button>
+                  <Button size="sm" variant="destructive" className="h-7 text-xs gap-1"
+                    onClick={() => advanceMut.mutate({ workflowId: w.id, action: "reject" as any })}>
+                    <XCircle className="w-3.5 h-3.5" /> Reject
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── Section: Automation ─────────────────────────────────────────────────────
+function AutomationSection() {
+  const schedulerQ = trpc.automation.schedulerStatus.useQuery(undefined, { refetchInterval: 10000 });
+  const statsQ = trpc.automation.stats.useQuery();
+  const changesQ = trpc.automation.pendingChanges.useQuery({ limit: 20 });
+
+  const triggerManual = trpc.automation.triggerManualRun.useMutation({ onSuccess: () => { toast.success("Full cycle triggered"); } });
+  const triggerBlog = trpc.automation.triggerWeeklyBlogCycle.useMutation({ onSuccess: () => { toast.success("Blog cycle triggered"); } });
+  const triggerBlogGen = trpc.automation.triggerBlogGeneration.useMutation({ onSuccess: (d) => { toast.success(d.message); } });
+  const extractTopics = trpc.automation.extractTopics.useMutation({ onSuccess: (d) => { toast.success(`${d.topicsExtracted} topics extracted`); } });
+  const refreshHP = trpc.automation.refreshHomepage.useMutation({ onSuccess: (d) => { toast.success(`${d.sectionsUpdated} sections updated`); } });
+  const genPages = trpc.automation.generateLandingPages.useMutation({ onSuccess: (d) => { toast.success(`${d.pagesCreated} pages created`); } });
+  const syncNav = trpc.automation.syncNav.useMutation({ onSuccess: (d) => { toast.success(`Nav synced: ${d.added} added`); } });
+  const startSched = trpc.automation.startScheduler.useMutation({ onSuccess: () => { toast.success("Scheduler started"); schedulerQ.refetch(); } });
+  const stopSched = trpc.automation.stopScheduler.useMutation({ onSuccess: () => { toast.success("Scheduler stopped"); schedulerQ.refetch(); } });
+  const seedSources = trpc.automation.seedSources.useMutation({ onSuccess: (d) => { toast.success(`Sources seeded: ${d.seeded} added, ${d.existing} existing`); } });
+  const publishChange = trpc.automation.publishChange.useMutation({ onSuccess: () => { toast.success("Change published"); changesQ.refetch(); } });
+  const rejectChange = trpc.automation.rejectChange.useMutation({ onSuccess: () => { toast.success("Change rejected"); changesQ.refetch(); } });
+
+  const sch = schedulerQ.data;
+  const s = statsQ.data;
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-xl font-bold">Automation Control Center</h2>
+        <p className="text-sm text-muted-foreground">Control all automated content pipelines and scheduling</p>
+      </div>
+
+      {/* Scheduler Card */}
+      <Card className={`border-2 ${sch?.active ? "border-green-300" : "border-orange-200"}`}>
+        <CardHeader className="pb-3">
+          <CardTitle className="flex items-center gap-2 text-base">
+            <div className={`w-2.5 h-2.5 rounded-full ${sch?.active ? "bg-green-500 animate-pulse" : "bg-orange-400"}`} />
+            Daily Scheduler
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+            <div><p className="text-muted-foreground text-xs">Status</p><p className="font-medium">{sch?.active ? "Active" : "Stopped"}</p></div>
+            <div><p className="text-muted-foreground text-xs">Currently</p><p className="font-medium">{sch?.isRunning ? "Running..." : "Idle"}</p></div>
+            <div><p className="text-muted-foreground text-xs">Last Run</p><p className="font-medium text-xs">{sch?.lastRunTime ? new Date(sch.lastRunTime).toLocaleString() : "Never"}</p></div>
+            <div><p className="text-muted-foreground text-xs">Next Run</p><p className="font-medium text-xs">{sch?.nextScheduledRun ? new Date(sch.nextScheduledRun).toLocaleString() : "Not scheduled"}</p></div>
+          </div>
+          <Separator />
+          <div className="flex gap-2 flex-wrap">
+            {sch?.active ? (
+              <Button size="sm" variant="outline" onClick={() => stopSched.mutate()} disabled={stopSched.isPending} className="gap-1.5">
+                <Pause className="w-3.5 h-3.5" /> Stop Scheduler
+              </Button>
+            ) : (
+              <Button size="sm" onClick={() => startSched.mutate()} disabled={startSched.isPending} className="gap-1.5">
+                <Play className="w-3.5 h-3.5" /> Start Scheduler
+              </Button>
+            )}
+            <Button size="sm" variant="secondary" onClick={() => triggerManual.mutate()} disabled={triggerManual.isPending} className="gap-1.5">
+              <Zap className="w-3.5 h-3.5" /> Run Full Cycle Now
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Manual Triggers */}
+      <div>
+        <h3 className="font-semibold mb-3">Manual Triggers</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {[
+            { label: "Generate 3 Blog Posts", desc: "AI-generate 3 new blog articles", icon: Newspaper, action: () => triggerBlogGen.mutate({ count: 3, autoPublish: false }), loading: triggerBlogGen.isPending },
+            { label: "Generate 5 Blog Posts", desc: "AI-generate 5 new blog articles", icon: Newspaper, action: () => triggerBlogGen.mutate({ count: 5, autoPublish: false }), loading: triggerBlogGen.isPending },
+            { label: "Extract Topics", desc: "Mine competitor content for topics", icon: Tag, action: () => extractTopics.mutate(), loading: extractTopics.isPending },
+            { label: "Weekly Blog Cycle", desc: "Topics + generation + refresh", icon: RefreshCw, action: () => triggerBlog.mutate(), loading: triggerBlog.isPending },
+            { label: "Refresh Homepage", desc: "AI-refresh all homepage sections", icon: Home, action: () => refreshHP.mutate(), loading: refreshHP.isPending },
+            { label: "Generate Landing Pages", desc: "Create pages from scraped content", icon: Layers, action: () => genPages.mutate(), loading: genPages.isPending },
+            { label: "Sync Navigation", desc: "Sync nav items with dynamic pages", icon: Navigation, action: () => syncNav.mutate(), loading: syncNav.isPending },
+            { label: "Seed Sources", desc: "Add default scraping sources", icon: Database, action: () => seedSources.mutate(), loading: seedSources.isPending },
+          ].map(item => (
+            <Card key={item.label} className="hover:shadow-sm transition-shadow cursor-pointer" onClick={item.action}>
+              <CardContent className="p-4 flex items-start gap-3">
+                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                  {item.loading ? <Loader2 className="w-4 h-4 animate-spin text-primary" /> : <item.icon className="w-4 h-4 text-primary" />}
+                </div>
+                <div>
+                  <p className="font-medium text-sm">{item.label}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      {/* Pending Changes */}
+      <div>
+        <h3 className="font-semibold mb-3">Pending Content Changes <span className="text-muted-foreground font-normal text-sm">({changesQ.data?.length ?? 0})</span></h3>
+        {changesQ.isLoading ? (
+          <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin" /></div>
+        ) : (changesQ.data ?? []).length === 0 ? (
+          <Card><CardContent className="py-8 text-center text-muted-foreground text-sm">No pending changes</CardContent></Card>
+        ) : (
+          <div className="space-y-2">
+            {(changesQ.data ?? []).map((change: any) => (
+              <Card key={change.id}>
+                <CardContent className="p-4 flex items-start justify-between gap-3">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-1">
+                      <StatusBadge status={change.status} />
+                      <span className="text-xs text-muted-foreground">{change.changeType?.replace(/_/g, " ")}</span>
+                      {change.changePercentage && <span className="text-xs font-medium">{parseFloat(change.changePercentage).toFixed(1)}% changed</span>}
+                    </div>
+                    <p className="text-xs text-muted-foreground line-clamp-2">{change.newContent?.substring(0, 200)}</p>
+                  </div>
+                  <div className="flex gap-1.5 shrink-0">
+                    <Button size="sm" className="h-7 text-xs gap-1 bg-green-600 hover:bg-green-700"
+                      onClick={() => publishChange.mutate({ changeId: change.id })}>
+                      <CheckCircle className="w-3.5 h-3.5" /> Approve
+                    </Button>
+                    <Button size="sm" variant="destructive" className="h-7 text-xs gap-1"
+                      onClick={() => rejectChange.mutate({ changeId: change.id })}>
+                      <XCircle className="w-3.5 h-3.5" /> Reject
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ─── Section: Topics ─────────────────────────────────────────────────────────
+function TopicsSection() {
+  const topicsQ = trpc.automation.listTopics.useQuery();
+  const deleteTopic = trpc.automation.deleteTopic.useMutation({ onSuccess: () => { toast.success("Topic deleted"); topicsQ.refetch(); } });
+  const extractTopics = trpc.automation.extractTopics.useMutation({ onSuccess: (d) => { toast.success(`${d.topicsExtracted} topics extracted`); topicsQ.refetch(); } });
+
+  const topics = topicsQ.data ?? [];
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h2 className="text-xl font-bold">Content Topics</h2>
+          <p className="text-sm text-muted-foreground">{topics.length} topics · {topics.filter((t: any) => !t.isUsed).length} unused</p>
+        </div>
+        <Button size="sm" onClick={() => extractTopics.mutate()} disabled={extractTopics.isPending} className="gap-1.5">
+          <Sparkles className="w-3.5 h-3.5" /> Extract New Topics
+        </Button>
+      </div>
+
+      {topicsQ.isLoading ? (
+        <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin" /></div>
+      ) : topics.length === 0 ? (
+        <Card>
+          <CardContent className="py-12 text-center text-muted-foreground">
+            <Tag className="w-12 h-12 mx-auto mb-3 opacity-20" />
+            <p className="font-medium">No topics yet</p>
+            <p className="text-xs mt-1">Click "Extract New Topics" to mine competitor content for blog ideas.</p>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+          {topics.map((topic: any) => (
+            <Card key={topic.id} className={`hover:shadow-sm transition-shadow ${topic.isUsed ? "opacity-60" : ""}`}>
+              <CardContent className="p-3 flex items-start justify-between gap-2">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1">
+                    {topic.category && <span className="text-xs bg-secondary px-2 py-0.5 rounded">{topic.category}</span>}
+                    {topic.isUsed && <span className="text-xs text-green-600 bg-green-50 border border-green-200 px-2 py-0.5 rounded">Used</span>}
+                    <span className="text-xs text-muted-foreground">Score: {topic.relevanceScore}</span>
+                  </div>
+                  <p className="text-sm font-medium line-clamp-2">{topic.topic}</p>
+                  {topic.source && <p className="text-xs text-muted-foreground mt-0.5">Source: {topic.source}</p>}
+                </div>
+                <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10 shrink-0"
+                  onClick={() => { if (confirm("Delete this topic?")) deleteTopic.mutate({ id: topic.id }); }}>
+                  <Trash2 className="w-3.5 h-3.5" />
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── Section: Jobs ───────────────────────────────────────────────────────────
+function JobsSection() {
+  const jobsQ = trpc.automation.recentJobs.useQuery({ limit: 50 });
+  const jobs = jobsQ.data ?? [];
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-xl font-bold">Job History</h2>
+          <p className="text-sm text-muted-foreground">Recent automation job executions</p>
+        </div>
+        <Button size="sm" variant="outline" onClick={() => jobsQ.refetch()} className="gap-1.5">
+          <RefreshCw className="w-3.5 h-3.5" /> Refresh
+        </Button>
+      </div>
+
+      {jobsQ.isLoading ? (
+        <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin" /></div>
+      ) : jobs.length === 0 ? (
+        <Card><CardContent className="py-12 text-center text-muted-foreground">No jobs run yet</CardContent></Card>
+      ) : (
+        <div className="space-y-2">
+          {jobs.map((job: any) => (
+            <Card key={job.id}>
+              <CardContent className="p-3 flex items-center justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <StatusBadge status={job.status} />
+                    <span className="text-sm font-medium">{job.jobType?.replace(/_/g, " ")}</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                    <span>Created: {new Date(job.createdAt).toLocaleString()}</span>
+                    {job.completedAt && <span>Completed: {new Date(job.completedAt).toLocaleString()}</span>}
+                    {job.errorMessage && <span className="text-red-600 truncate max-w-[200px]">{job.errorMessage}</span>}
+                  </div>
+                </div>
+                {job.summary && (
+                  <div className="text-xs text-muted-foreground shrink-0">
+                    {typeof job.summary === "object" && Object.entries(job.summary as Record<string, unknown>).slice(0, 2).map(([k, v]) => (
+                      <span key={k} className="mr-2">{k}: {String(v)}</span>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── Section: Sources ────────────────────────────────────────────────────────
+function SourcesSection() {
+  const [showCreate, setShowCreate] = useState(false);
+  const [createForm, setCreateForm] = useState({ name: "", sourceType: "other" as const, baseUrl: "", frequency: "daily" as const });
+  const sourcesQ = trpc.automation.sources.useQuery();
+  const createSource = trpc.automation.createSource.useMutation({ onSuccess: () => { toast.success("Source created"); setShowCreate(false); sourcesQ.refetch(); } });
+  const updateSource = trpc.automation.updateSource.useMutation({ onSuccess: () => { toast.success("Source updated"); sourcesQ.refetch(); } });
+  const deleteSource = trpc.automation.deleteSource.useMutation({ onSuccess: () => { toast.success("Source deleted"); sourcesQ.refetch(); } });
+  const seedSources = trpc.automation.seedSources.useMutation({ onSuccess: (d) => { toast.success(`${d.seeded} sources seeded`); sourcesQ.refetch(); } });
+
+  const sources = sourcesQ.data ?? [];
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h2 className="text-xl font-bold">Scraping Sources</h2>
+          <p className="text-sm text-muted-foreground">{sources.length} sources configured</p>
+        </div>
+        <div className="flex gap-2">
+          <Button size="sm" variant="outline" onClick={() => seedSources.mutate()} disabled={seedSources.isPending} className="gap-1.5">
+              <Database className="w-3.5 h-3.5" /> Seed Defaults
+            </Button>       <Button size="sm" onClick={() => setShowCreate(true)} className="gap-1.5">
+            <PlusCircle className="w-3.5 h-3.5" /> Add Source
+          </Button>
+        </div>
+      </div>
+
+      {sourcesQ.isLoading ? (
+        <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin" /></div>
+      ) : sources.length === 0 ? (
+        <Card>
+          <CardContent className="py-12 text-center text-muted-foreground">
+            <Database className="w-12 h-12 mx-auto mb-3 opacity-20" />
+            <p className="font-medium">No scraping sources</p>
+            <p className="text-xs mt-1">Click "Seed Defaults" to add JioCommerce, Fynd, Shopify, and other sources.</p>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="space-y-2">
+          {sources.map((source: any) => (
+            <Card key={source.id}>
+              <CardContent className="p-4 flex items-start justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1">
+                    <StatusBadge status={source.isActive ? "active" : "draft"} />
+                    <span className="text-xs bg-secondary px-2 py-0.5 rounded">{source.sourceType}</span>
+                    <span className="text-xs text-muted-foreground">{source.frequency}</span>
+                  </div>
+                  <p className="font-medium text-sm">{source.name}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{source.baseUrl}</p>
+                  {source.lastScrapedAt && <p className="text-xs text-muted-foreground">Last scraped: {new Date(source.lastScrapedAt).toLocaleString()}</p>}
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <Switch
+                    checked={source.isActive}
+                    onCheckedChange={v => updateSource.mutate({ id: source.id, isActive: v })}
+                    className="scale-75"
+                  />
+                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
+                    onClick={() => { if (confirm("Delete this source?")) deleteSource.mutate({ id: source.id }); }}>
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {showCreate && (
+        <Dialog open onOpenChange={() => setShowCreate(false)}>
+          <DialogContent className="max-w-md">
+            <DialogHeader><DialogTitle>Add Scraping Source</DialogTitle></DialogHeader>
+            <div className="space-y-3 py-2">
+              <div>
+                <Label>Name *</Label>
+                <Input value={createForm.name} onChange={e => setCreateForm(f => ({ ...f, name: e.target.value }))} className="mt-1" />
+              </div>
+              <div>
+                <Label>Type</Label>
+                <Select value={createForm.sourceType} onValueChange={v => setCreateForm(f => ({ ...f, sourceType: v as any }))}>
+                  <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {["jiocommerce", "fynd", "shopify", "bigcommerce", "woocommerce", "other"].map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label>Base URL *</Label>
+                <Input value={createForm.baseUrl} onChange={e => setCreateForm(f => ({ ...f, baseUrl: e.target.value }))} className="mt-1" placeholder="https://example.com" />
+              </div>
+              <div>
+                <Label>Frequency</Label>
+                <Select value={createForm.frequency} onValueChange={v => setCreateForm(f => ({ ...f, frequency: v as any }))}>
+                  <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="daily">Daily</SelectItem>
+                    <SelectItem value="weekly">Weekly</SelectItem>
+                    <SelectItem value="monthly">Monthly</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setShowCreate(false)}>Cancel</Button>
+              <Button onClick={() => createSource.mutate(createForm)} disabled={createSource.isPending || !createForm.name || !createForm.baseUrl}>
+                {createSource.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <PlusCircle className="w-4 h-4 mr-2" />} Add
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+    </div>
+  );
+}
+
+// ─── Section: Users ──────────────────────────────────────────────────────────
+function UsersSection() {
+  const usersQ = trpc.automation.listUsers.useQuery();
+  const updateRole = trpc.automation.updateUserRole.useMutation({ onSuccess: () => { toast.success("Role updated"); usersQ.refetch(); } });
+
+  const users = usersQ.data ?? [];
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <h2 className="text-xl font-bold">Users</h2>
+        <p className="text-sm text-muted-foreground">{users.length} registered users</p>
+      </div>
+
+      {usersQ.isLoading ? (
+        <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin" /></div>
+      ) : users.length === 0 ? (
+        <Card><CardContent className="py-12 text-center text-muted-foreground">No users yet</CardContent></Card>
+      ) : (
+        <div className="space-y-2">
+          {users.map((user: any) => (
+            <Card key={user.id}>
+              <CardContent className="p-4 flex items-center justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <p className="font-medium text-sm">{user.name ?? "Unknown"}</p>
+                    <StatusBadge status={user.role} />
+                  </div>
+                  <p className="text-xs text-muted-foreground">{user.email ?? user.openId}</p>
+                  <p className="text-xs text-muted-foreground">Joined: {new Date(user.createdAt).toLocaleDateString()} · Last sign-in: {new Date(user.lastSignedIn).toLocaleDateString()}</p>
+                </div>
+                <Select value={user.role} onValueChange={v => updateRole.mutate({ userId: user.id, role: v as any })}>
+                  <SelectTrigger className="w-24 h-8 text-xs"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="user">User</SelectItem>
+                    <SelectItem value="admin">Admin</SelectItem>
+                  </SelectContent>
+                </Select>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── Section: System Config ──────────────────────────────────────────────────
+function ConfigSection() {
+  const [editKey, setEditKey] = useState<string | null>(null);
+  const [editValue, setEditValue] = useState("");
+  const [newKey, setNewKey] = useState("");
+  const [newValue, setNewValue] = useState("");
+  const [newDesc, setNewDesc] = useState("");
+
+  const configQ = trpc.automation.getFullConfig.useQuery();
+  const setConfig = trpc.automation.setConfig.useMutation({ onSuccess: () => { toast.success("Config saved"); setEditKey(null); configQ.refetch(); } });
+
+  const configs = configQ.data ?? [];
+
+  // Preset config keys for quick setup
+  const PRESETS = [
+    { key: "scheduler_enabled", value: "true", desc: "Enable daily automation scheduler" },
+    { key: "refresh_interval_hours", value: "24", desc: "Hours between refresh cycles" },
+    { key: "auto_publish_threshold", value: "85", desc: "Quality score threshold for auto-publish (0-100)" },
+    { key: "blog_posts_per_week", value: "5", desc: "Number of blog posts to generate per week" },
+    { key: "blog_auto_publish", value: "false", desc: "Auto-publish generated blog posts" },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-xl font-bold">System Configuration</h2>
+        <p className="text-sm text-muted-foreground">Manage all system configuration keys and values</p>
+      </div>
+
+      {/* Preset Quick Setup */}
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="text-base">Quick Setup Presets</CardTitle>
+          <CardDescription>Apply common configuration presets</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-2">
+          {PRESETS.map(preset => {
+            const existing = configs.find((c: any) => c.configKey === preset.key);
+            return (
+              <div key={preset.key} className="flex items-center justify-between p-2 rounded-md border bg-background">
+                <div>
+                  <p className="text-sm font-mono font-medium">{preset.key}</p>
+                  <p className="text-xs text-muted-foreground">{preset.desc}</p>
+                  {existing && <p className="text-xs text-blue-600 mt-0.5">Current: {existing.configValue}</p>}
+                </div>
+                <Button size="sm" variant="outline" className="h-7 text-xs gap-1"
+                  onClick={() => setConfig.mutate({ key: preset.key, value: preset.value, description: preset.desc })}>
+                  {existing ? "Reset" : "Apply"} ({preset.value})
+                </Button>
+              </div>
+            );
+          })}
+        </CardContent>
+      </Card>
+
+      {/* All Config Keys */}
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="text-base">All Config Keys ({configs.length})</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-2">
+          {configQ.isLoading ? (
+            <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin" /></div>
+          ) : configs.length === 0 ? (
+            <p className="text-sm text-muted-foreground text-center py-4">No config keys yet. Apply presets above to get started.</p>
+          ) : (
+            configs.map((cfg: any) => (
+              <div key={cfg.id} className="flex items-start justify-between p-2 rounded-md border bg-background gap-3">
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-mono font-medium">{cfg.configKey}</p>
+                  {cfg.description && <p className="text-xs text-muted-foreground">{cfg.description}</p>}
+                  {editKey === cfg.configKey ? (
+                    <div className="flex items-center gap-2 mt-2">
+                      <Input value={editValue} onChange={e => setEditValue(e.target.value)} className="h-7 text-sm font-mono" />
+                      <Button size="sm" className="h-7 text-xs" onClick={() => setConfig.mutate({ key: cfg.configKey, value: editValue })} disabled={setConfig.isPending}>
+                        <Save className="w-3.5 h-3.5" />
+                      </Button>
+                      <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => setEditKey(null)}>
+                        <X className="w-3.5 h-3.5" />
+                      </Button>
+                    </div>
+                  ) : (
+                    <p className="text-sm font-mono text-blue-600 mt-0.5">{cfg.configValue}</p>
+                  )}
+                </div>
+                {editKey !== cfg.configKey && (
+                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0 shrink-0"
+                    onClick={() => { setEditKey(cfg.configKey); setEditValue(cfg.configValue ?? ""); }}>
+                    <Edit2 className="w-3.5 h-3.5" />
+                  </Button>
+                )}
+              </div>
+            ))
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Add New Key */}
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="text-base">Add Custom Config Key</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <Label className="text-xs">Key</Label>
+              <Input value={newKey} onChange={e => setNewKey(e.target.value)} className="mt-1 font-mono text-sm" placeholder="my_config_key" />
+            </div>
+            <div>
+              <Label className="text-xs">Value</Label>
+              <Input value={newValue} onChange={e => setNewValue(e.target.value)} className="mt-1 font-mono text-sm" placeholder="value" />
+            </div>
+            <div>
+              <Label className="text-xs">Description</Label>
+              <Input value={newDesc} onChange={e => setNewDesc(e.target.value)} className="mt-1 text-sm" placeholder="Optional description" />
+            </div>
+          </div>
+          <Button size="sm" className="mt-3 gap-1.5" onClick={() => { setConfig.mutate({ key: newKey, value: newValue, description: newDesc }); setNewKey(""); setNewValue(""); setNewDesc(""); }} disabled={setConfig.isPending || !newKey || !newValue}>
+            <PlusCircle className="w-3.5 h-3.5" /> Add Config Key
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+// ─── Main Admin Dashboard ────────────────────────────────────────────────────
 export default function AdminDashboard() {
-  const { user } = useAuth();
-  const [selectedTab, setSelectedTab] = useState("overview");
+  const { user, loading } = useAuth();
+  const [activeSection, setActiveSection] = useState("overview");
 
-  // ─── Core Queries ─────────────────────────────────────────────────
-  const statsQuery = trpc.automation.stats.useQuery();
-  const jobsQuery = trpc.automation.recentJobs.useQuery({ limit: 10 });
-  const changesQuery = trpc.automation.pendingChanges.useQuery({ limit: 20 });
-  const sourcesQuery = trpc.automation.sources.useQuery();
-  const schedulerQuery = trpc.automation.schedulerStatus.useQuery(undefined, { refetchInterval: 30000 });
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
 
-  // ─── Blog & Content Queries ───────────────────────────────────────
-  const blogStatsQuery = trpc.automation.blogStats.useQuery();
-  const blogsQuery = trpc.automation.listBlogs.useQuery({ limit: 20 });
-  const pageStatsQuery = trpc.automation.pageStats.useQuery();
-  const pagesQuery = trpc.automation.listPages.useQuery({ limit: 20 });
-
-  // ─── Mutations ────────────────────────────────────────────────────
-  const triggerCycleMutation = trpc.automation.triggerCycle.useMutation({
-    onSuccess: () => { toast.success("Automation cycle triggered"); statsQuery.refetch(); jobsQuery.refetch(); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const publishChangeMutation = trpc.automation.publishChange.useMutation({
-    onSuccess: () => { toast.success("Change published"); changesQuery.refetch(); statsQuery.refetch(); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const rejectChangeMutation = trpc.automation.rejectChange.useMutation({
-    onSuccess: () => { toast.success("Change rejected"); changesQuery.refetch(); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const triggerManualRun = trpc.automation.triggerManualRun.useMutation({
-    onSuccess: () => { toast.success("Full daily cycle triggered (running in background)"); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const startScheduler = trpc.automation.startScheduler.useMutation({
-    onSuccess: () => { toast.success("Scheduler started"); schedulerQuery.refetch(); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const stopScheduler = trpc.automation.stopScheduler.useMutation({
-    onSuccess: () => { toast.success("Scheduler stopped"); schedulerQuery.refetch(); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-
-  // Blog mutations
-  const triggerBlogGen = trpc.automation.triggerBlogGeneration.useMutation({
-    onSuccess: (d) => { toast.success(d.message); setTimeout(() => { blogsQuery.refetch(); blogStatsQuery.refetch(); }, 5000); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const triggerWeeklyBlog = trpc.automation.triggerWeeklyBlogCycle.useMutation({
-    onSuccess: (d) => { toast.success(d.message); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const extractTopics = trpc.automation.extractTopics.useMutation({
-    onSuccess: (d) => { toast.success(`${d.topicsExtracted} topics extracted`); blogStatsQuery.refetch(); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const refreshBlogs = trpc.automation.refreshBlogs.useMutation({
-    onSuccess: (d) => { toast.success(`${d.refreshed} blogs refreshed`); blogsQuery.refetch(); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const updateBlogStatus = trpc.automation.updateBlogStatus.useMutation({
-    onSuccess: () => { toast.success("Blog status updated"); blogsQuery.refetch(); blogStatsQuery.refetch(); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const deleteBlog = trpc.automation.deleteBlog.useMutation({
-    onSuccess: () => { toast.success("Blog deleted"); blogsQuery.refetch(); blogStatsQuery.refetch(); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-
-  // Content mutations
-  const refreshHomepage = trpc.automation.refreshHomepage.useMutation({
-    onSuccess: (d) => { toast.success(`${d.sectionsUpdated} homepage sections updated`); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const generatePages = trpc.automation.generateLandingPages.useMutation({
-    onSuccess: (d) => { toast.success(`${d.pagesCreated} pages created, ${d.navItemsAdded} nav items added`); pagesQuery.refetch(); pageStatsQuery.refetch(); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const refreshPages = trpc.automation.refreshPages.useMutation({
-    onSuccess: (d) => { toast.success(`${d.refreshed} pages refreshed`); pagesQuery.refetch(); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const syncNav = trpc.automation.syncNav.useMutation({
-    onSuccess: (d) => { toast.success(`Nav synced: ${d.added} added, ${d.removed} removed`); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const updatePageStatus = trpc.automation.updatePageStatus.useMutation({
-    onSuccess: () => { toast.success("Page status updated"); pagesQuery.refetch(); pageStatsQuery.refetch(); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-  const deletePage = trpc.automation.deletePage.useMutation({
-    onSuccess: () => { toast.success("Page deleted"); pagesQuery.refetch(); pageStatsQuery.refetch(); },
-    onError: (e) => toast.error(`Failed: ${e.message}`),
-  });
-
-  if (user?.role !== "admin") {
+  if (!user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Shield className="w-5 h-5" /> Access Denied</CardTitle>
-            <CardDescription>You need admin privileges to access this dashboard.</CardDescription>
+            <CardTitle className="flex items-center gap-2"><Shield className="w-5 h-5" /> Sign In Required</CardTitle>
+            <CardDescription>Please sign in to access the admin dashboard.</CardDescription>
           </CardHeader>
+          <CardContent>
+            <Link href="/"><Button variant="outline" className="w-full">Back to Site</Button></Link>
+          </CardContent>
         </Card>
       </div>
     );
   }
 
-  const scheduler = schedulerQuery.data;
-  const blogStats = blogStatsQuery.data;
-  const pageStats = pageStatsQuery.data;
+  if (user.role !== "admin") {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Card className="w-full max-w-md">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-destructive"><Shield className="w-5 h-5" /> Access Denied</CardTitle>
+            <CardDescription>You need admin privileges to access this dashboard. Contact the site owner to get admin access.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/"><Button variant="outline" className="w-full">Back to Site</Button></Link>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  const currentNav = NAV_SECTIONS.find(n => n.id === activeSection);
+
+  const sectionComponents: Record<string, React.ReactNode> = {
+    overview: <OverviewSection />,
+    blogs: <BlogsSection />,
+    pages: <PagesSection />,
+    homepage: <HomepageSection />,
+    nav: <NavigationSection />,
+    approvals: <ApprovalsSection />,
+    automation: <AutomationSection />,
+    topics: <TopicsSection />,
+    jobs: <JobsSection />,
+    sources: <SourcesSection />,
+    users: <UsersSection />,
+    config: <ConfigSection />,
+  };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <div className="border-b bg-card">
-        <div className="max-w-7xl mx-auto px-6 py-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-foreground">Automation Command Center</h1>
-              <p className="text-muted-foreground mt-1">Full autonomous control over content, blogs, pages, and scraping</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <Link href="/admin/approvals">
-                <Button variant="outline" size="sm" className="gap-1.5">
-                  <Shield className="w-4 h-4" /> Approval Queue
-                </Button>
-              </Link>
-              <Link href="/">
-                <Button variant="ghost" size="sm" className="gap-1.5">
-                  <Globe className="w-4 h-4" /> View Site
-                </Button>
-              </Link>
-            </div>
-          </div>
-
-          {/* Scheduler Status Bar */}
-          <div className="mt-4 flex items-center gap-4 p-3 rounded-lg bg-secondary/50 border border-border/50">
+    <div className="min-h-screen bg-background flex">
+      {/* Sidebar */}
+      <aside className="w-60 shrink-0 border-r bg-card flex flex-col h-screen sticky top-0">
+        {/* Logo */}
+        <div className="px-4 py-4 border-b">
+          <Link href="/">
             <div className="flex items-center gap-2">
-              <div className={`w-2.5 h-2.5 rounded-full ${scheduler?.active ? "bg-green-500 animate-pulse" : "bg-red-500"}`} />
-              <span className="text-sm font-medium">{scheduler?.active ? "Scheduler Active" : "Scheduler Stopped"}</span>
+              <div className="w-7 h-7 rounded-md bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center text-white font-bold text-xs">JC</div>
+              <div>
+                <p className="text-sm font-bold leading-tight">JioCommerce</p>
+                <p className="text-[10px] text-muted-foreground leading-tight">Admin Dashboard</p>
+              </div>
             </div>
-            <span className="text-xs text-muted-foreground">|</span>
-            <span className="text-xs text-muted-foreground">
-              {scheduler?.isRunning ? "Currently running..." : scheduler?.lastRunTime ? `Last run: ${new Date(scheduler.lastRunTime).toLocaleString()}` : "Never run"}
-            </span>
-            <span className="text-xs text-muted-foreground">|</span>
-            <span className="text-xs text-muted-foreground">
-              Next: {scheduler?.nextScheduledRun ? new Date(scheduler.nextScheduledRun).toLocaleString() : "Not scheduled"}
-            </span>
-            <span className="text-xs text-muted-foreground">|</span>
-            <span className="text-xs text-muted-foreground">
-              Blog: {scheduler?.blogEngine?.nextRun ? new Date(scheduler.blogEngine.nextRun).toLocaleString() : "Not scheduled"}
-            </span>
-            <div className="ml-auto flex gap-2">
-              {scheduler?.active ? (
-                <Button size="sm" variant="outline" onClick={() => stopScheduler.mutate()} disabled={stopScheduler.isPending} className="h-7 text-xs gap-1">
-                  <Pause className="w-3 h-3" /> Stop
-                </Button>
-              ) : (
-                <Button size="sm" onClick={() => startScheduler.mutate()} disabled={startScheduler.isPending} className="h-7 text-xs gap-1">
-                  <Play className="w-3 h-3" /> Start
-                </Button>
-              )}
-              <Button size="sm" variant="secondary" onClick={() => triggerManualRun.mutate()} disabled={triggerManualRun.isPending} className="h-7 text-xs gap-1">
-                <Zap className="w-3 h-3" /> Run Now
-              </Button>
+          </Link>
+        </div>
+
+        {/* Nav */}
+        <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
+          {NAV_SECTIONS.map(item => {
+            const Icon = item.icon;
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => setActiveSection(item.id)}
+                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors text-left ${
+                  isActive
+                    ? "bg-primary text-primary-foreground font-medium"
+                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                }`}
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Footer */}
+        <div className="px-4 py-3 border-t">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-xs font-bold text-primary">
+              {user.name?.charAt(0) ?? "A"}
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-medium truncate">{user.name ?? "Admin"}</p>
+              <p className="text-[10px] text-muted-foreground">Administrator</p>
             </div>
           </div>
+          <div className="flex gap-1.5 mt-2">
+            <Link href="/" className="flex-1">
+              <Button variant="ghost" size="sm" className="w-full h-7 text-xs gap-1">
+                <Globe className="w-3.5 h-3.5" /> Site
+              </Button>
+            </Link>
+            <Link href="/admin/approvals" className="flex-1">
+              <Button variant="ghost" size="sm" className="w-full h-7 text-xs gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" /> Approvals
+              </Button>
+            </Link>
+          </div>
         </div>
-      </div>
+      </aside>
 
-      <div className="max-w-7xl mx-auto px-6 py-6">
-        {/* Quick Stats Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3 mb-6">
-          <Card className="col-span-1">
-            <CardContent className="p-3 text-center">
-              <p className="text-2xl font-bold text-jio-blue">{statsQuery.data?.totalJobs || 0}</p>
-              <p className="text-[10px] text-muted-foreground mt-0.5">Pages Scraped</p>
-            </CardContent>
-          </Card>
-          <Card className="col-span-1">
-            <CardContent className="p-3 text-center">
-              <p className="text-2xl font-bold text-yellow-600">{statsQuery.data?.pendingChanges || 0}</p>
-              <p className="text-[10px] text-muted-foreground mt-0.5">Pending Review</p>
-            </CardContent>
-          </Card>
-          <Card className="col-span-1">
-            <CardContent className="p-3 text-center">
-              <p className="text-2xl font-bold text-green-600">{statsQuery.data?.completedJobs || 0}</p>
-              <p className="text-[10px] text-muted-foreground mt-0.5">Success Rate</p>
-            </CardContent>
-          </Card>
-          <Card className="col-span-1">
-            <CardContent className="p-3 text-center">
-              <p className="text-2xl font-bold text-purple-600">{blogStats?.total || 0}</p>
-              <p className="text-[10px] text-muted-foreground mt-0.5">Blog Posts</p>
-            </CardContent>
-          </Card>
-          <Card className="col-span-1">
-            <CardContent className="p-3 text-center">
-              <p className="text-2xl font-bold text-emerald-600">{blogStats?.published || 0}</p>
-              <p className="text-[10px] text-muted-foreground mt-0.5">Published Blogs</p>
-            </CardContent>
-          </Card>
-          <Card className="col-span-1">
-            <CardContent className="p-3 text-center">
-              <p className="text-2xl font-bold text-orange-600">{blogStats?.avgSeoScore || 0}</p>
-              <p className="text-[10px] text-muted-foreground mt-0.5">Avg SEO Score</p>
-            </CardContent>
-          </Card>
-          <Card className="col-span-1">
-            <CardContent className="p-3 text-center">
-              <p className="text-2xl font-bold text-teal-600">{pageStats?.totalPages || 0}</p>
-              <p className="text-[10px] text-muted-foreground mt-0.5">Dynamic Pages</p>
-            </CardContent>
-          </Card>
-          <Card className="col-span-1">
-            <CardContent className="p-3 text-center">
-              <p className="text-2xl font-bold text-indigo-600">{sourcesQuery.data?.length || 0}</p>
-              <p className="text-[10px] text-muted-foreground mt-0.5">Active Sources</p>
-            </CardContent>
-          </Card>
+      {/* Main Content */}
+      <main className="flex-1 min-w-0 overflow-y-auto">
+        <div className="max-w-5xl mx-auto px-6 py-6">
+          {sectionComponents[activeSection] ?? <OverviewSection />}
         </div>
-
-        {/* Main Tabs */}
-        <Tabs value={selectedTab} onValueChange={setSelectedTab}>
-          <TabsList className="mb-4 flex-wrap h-auto gap-1">
-            <TabsTrigger value="overview" className="gap-1.5"><BarChart3 className="w-3.5 h-3.5" /> Overview</TabsTrigger>
-            <TabsTrigger value="blogs" className="gap-1.5"><Newspaper className="w-3.5 h-3.5" /> Blog Engine</TabsTrigger>
-            <TabsTrigger value="pages" className="gap-1.5"><Layers className="w-3.5 h-3.5" /> Dynamic Pages</TabsTrigger>
-            <TabsTrigger value="pending" className="gap-1.5"><AlertCircle className="w-3.5 h-3.5" /> Pending</TabsTrigger>
-            <TabsTrigger value="jobs" className="gap-1.5"><Clock className="w-3.5 h-3.5" /> Jobs</TabsTrigger>
-            <TabsTrigger value="sources" className="gap-1.5"><Globe className="w-3.5 h-3.5" /> Sources</TabsTrigger>
-          </TabsList>
-
-          {/* ═══ Overview Tab ═══ */}
-          <TabsContent value="overview">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Quick Actions */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Quick Actions</CardTitle>
-                  <CardDescription>Trigger automation pipelines manually</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="grid grid-cols-2 gap-3">
-                    <Button variant="outline" className="h-auto py-3 flex-col gap-1.5" onClick={() => triggerManualRun.mutate()} disabled={triggerManualRun.isPending}>
-                      <Zap className="w-5 h-5 text-jio-blue" />
-                      <span className="text-xs">Full Daily Cycle</span>
-                    </Button>
-                    <Button variant="outline" className="h-auto py-3 flex-col gap-1.5" onClick={() => triggerWeeklyBlog.mutate()} disabled={triggerWeeklyBlog.isPending}>
-                      <BookOpen className="w-5 h-5 text-purple-600" />
-                      <span className="text-xs">Weekly Blog Cycle</span>
-                    </Button>
-                    <Button variant="outline" className="h-auto py-3 flex-col gap-1.5" onClick={() => refreshHomepage.mutate()} disabled={refreshHomepage.isPending}>
-                      <RefreshCw className="w-5 h-5 text-emerald-600" />
-                      <span className="text-xs">Refresh Homepage</span>
-                    </Button>
-                    <Button variant="outline" className="h-auto py-3 flex-col gap-1.5" onClick={() => generatePages.mutate()} disabled={generatePages.isPending}>
-                      <Layers className="w-5 h-5 text-orange-600" />
-                      <span className="text-xs">Generate Pages</span>
-                    </Button>
-                    <Button variant="outline" className="h-auto py-3 flex-col gap-1.5" onClick={() => syncNav.mutate()} disabled={syncNav.isPending}>
-                      <Globe className="w-5 h-5 text-teal-600" />
-                      <span className="text-xs">Sync Navigation</span>
-                    </Button>
-                    <Button variant="outline" className="h-auto py-3 flex-col gap-1.5" onClick={() => extractTopics.mutate()} disabled={extractTopics.isPending}>
-                      <Sparkles className="w-5 h-5 text-yellow-600" />
-                      <span className="text-xs">Extract Topics</span>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Pipeline Status */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Autonomous Pipeline</CardTitle>
-                  <CardDescription>Current state of all automation systems</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="space-y-2">
-                    {[
-                      { label: "Web Scraper", status: scheduler?.active ? "active" : "stopped", detail: `${sourcesQuery.data?.length || 0} sources` },
-                      { label: "Homepage Refresh", status: scheduler?.active ? "active" : "stopped", detail: "Daily" },
-                      { label: "Landing Page Generator", status: scheduler?.active ? "active" : "stopped", detail: `${pageStats?.totalPages || 0} pages` },
-                      { label: "Blog Engine", status: scheduler?.active ? "active" : "stopped", detail: `${blogStats?.total || 0} posts, weekly` },
-                      { label: "Navigation Sync", status: scheduler?.active ? "active" : "stopped", detail: `${pageStats?.navItems || 0} items` },
-                      { label: "Content Approval", status: "active", detail: `${statsQuery.data?.pendingChanges || 0} pending` },
-                    ].map((item, i) => (
-                      <div key={i} className="flex items-center justify-between p-2.5 rounded-lg bg-secondary/30 border border-border/30">
-                        <div className="flex items-center gap-2.5">
-                          <div className={`w-2 h-2 rounded-full ${item.status === "active" ? "bg-green-500" : "bg-red-500"}`} />
-                          <span className="text-sm font-medium">{item.label}</span>
-                        </div>
-                        <span className="text-xs text-muted-foreground">{item.detail}</span>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
-
-          {/* ═══ Blog Engine Tab ═══ */}
-          <TabsContent value="blogs">
-            <div className="space-y-6">
-              {/* Blog Stats */}
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-                {[
-                  { label: "Total Posts", value: blogStats?.total || 0, color: "text-foreground" },
-                  { label: "Published", value: blogStats?.published || 0, color: "text-green-600" },
-                  { label: "In Review", value: blogStats?.review || 0, color: "text-yellow-600" },
-                  { label: "Avg SEO", value: blogStats?.avgSeoScore || 0, color: "text-jio-blue" },
-                  { label: "Unused Topics", value: blogStats?.unusedTopics || 0, color: "text-purple-600" },
-                ].map((stat, i) => (
-                  <Card key={i}>
-                    <CardContent className="p-3 text-center">
-                      <p className={`text-2xl font-bold ${stat.color}`}>{stat.value}</p>
-                      <p className="text-[10px] text-muted-foreground">{stat.label}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-
-              {/* Blog Actions */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg flex items-center gap-2"><Newspaper className="w-5 h-5" /> Blog Generation Controls</CardTitle>
-                  <CardDescription>Generate, refresh, and manage AI-powered blog posts</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-3 mb-6">
-                    <Button onClick={() => triggerBlogGen.mutate({ count: 3, autoPublish: true })} disabled={triggerBlogGen.isPending} className="gap-1.5">
-                      {triggerBlogGen.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                      Generate 3 Posts
-                    </Button>
-                    <Button variant="outline" onClick={() => triggerBlogGen.mutate({ count: 1, autoPublish: false })} disabled={triggerBlogGen.isPending} className="gap-1.5">
-                      <FileText className="w-4 h-4" /> Generate 1 (Draft)
-                    </Button>
-                    <Button variant="outline" onClick={() => extractTopics.mutate()} disabled={extractTopics.isPending} className="gap-1.5">
-                      <TrendingUp className="w-4 h-4" /> Extract Topics
-                    </Button>
-                    <Button variant="outline" onClick={() => refreshBlogs.mutate()} disabled={refreshBlogs.isPending} className="gap-1.5">
-                      <RefreshCw className="w-4 h-4" /> Refresh Stale Posts
-                    </Button>
-                    <Button variant="secondary" onClick={() => triggerWeeklyBlog.mutate()} disabled={triggerWeeklyBlog.isPending} className="gap-1.5">
-                      <Zap className="w-4 h-4" /> Full Weekly Cycle
-                    </Button>
-                  </div>
-
-                  {/* Blog List */}
-                  {blogsQuery.isLoading ? (
-                    <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin" /></div>
-                  ) : blogsQuery.data && blogsQuery.data.length > 0 ? (
-                    <div className="space-y-3">
-                      {blogsQuery.data.map((blog: any) => (
-                        <div key={blog.id} className="border rounded-lg p-4">
-                          <div className="flex items-start justify-between gap-4">
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 mb-1">
-                                <Badge variant={blog.status === "published" ? "default" : blog.status === "review" ? "secondary" : "outline"} className="text-[10px]">
-                                  {blog.status}
-                                </Badge>
-                                {blog.isAutoGenerated && <Badge variant="outline" className="text-[10px] border-purple-300 text-purple-600">AI Generated</Badge>}
-                                {blog.category && <Badge variant="outline" className="text-[10px]">{blog.category}</Badge>}
-                              </div>
-                              <h3 className="font-semibold text-sm truncate">{blog.title}</h3>
-                              <p className="text-xs text-muted-foreground mt-1 line-clamp-1">{blog.excerpt}</p>
-                              <div className="flex items-center gap-3 mt-2 text-[10px] text-muted-foreground">
-                                <span>SEO: {blog.seoScore || 0}/100</span>
-                                <span>{blog.wordCount || 0} words</span>
-                                <span>{blog.readTimeMinutes || 0} min read</span>
-                                <span>{blog.geoRelevance || "global"}</span>
-                                <span>{new Date(blog.createdAt).toLocaleDateString()}</span>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              <Link href={`/blog/${blog.slug}`}>
-                                <Button size="sm" variant="ghost" className="h-7 w-7 p-0"><Eye className="w-3.5 h-3.5" /></Button>
-                              </Link>
-                              {blog.status !== "published" && (
-                                <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-green-600" onClick={() => updateBlogStatus.mutate({ id: blog.id, status: "published" })}>
-                                  <CheckCircle className="w-3.5 h-3.5" />
-                                </Button>
-                              )}
-                              {blog.status === "published" && (
-                                <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-yellow-600" onClick={() => updateBlogStatus.mutate({ id: blog.id, status: "archived" })}>
-                                  <Pause className="w-3.5 h-3.5" />
-                                </Button>
-                              )}
-                              <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive" onClick={() => { if (confirm("Delete this blog post?")) deleteBlog.mutate({ id: blog.id }); }}>
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </Button>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="text-center py-8 text-muted-foreground">
-                      <Newspaper className="w-12 h-12 mx-auto mb-3 opacity-20" />
-                      <p className="font-medium">No blog posts yet</p>
-                      <p className="text-xs mt-1">Click "Generate 3 Posts" to create your first AI-powered blog articles</p>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
-
-          {/* ═══ Dynamic Pages Tab ═══ */}
-          <TabsContent value="pages">
-            <div className="space-y-6">
-              {/* Page Stats */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                {[
-                  { label: "Total Pages", value: pageStats?.totalPages || 0, color: "text-foreground" },
-                  { label: "Published", value: pageStats?.published || 0, color: "text-green-600" },
-                  { label: "Draft", value: pageStats?.draft || 0, color: "text-yellow-600" },
-                  { label: "Nav Items", value: pageStats?.navItems || 0, color: "text-jio-blue" },
-                ].map((stat, i) => (
-                  <Card key={i}>
-                    <CardContent className="p-3 text-center">
-                      <p className={`text-2xl font-bold ${stat.color}`}>{stat.value}</p>
-                      <p className="text-[10px] text-muted-foreground">{stat.label}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-
-              {/* Page Actions */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg flex items-center gap-2"><Layers className="w-5 h-5" /> Landing Page Management</CardTitle>
-                  <CardDescription>Auto-generated pages from scraped content, published under appropriate navigation headers</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-3 mb-6">
-                    <Button onClick={() => generatePages.mutate()} disabled={generatePages.isPending} className="gap-1.5">
-                      {generatePages.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                      Generate New Pages
-                    </Button>
-                    <Button variant="outline" onClick={() => refreshPages.mutate()} disabled={refreshPages.isPending} className="gap-1.5">
-                      <RefreshCw className="w-4 h-4" /> Refresh Existing
-                    </Button>
-                    <Button variant="outline" onClick={() => syncNav.mutate()} disabled={syncNav.isPending} className="gap-1.5">
-                      <Globe className="w-4 h-4" /> Sync Navigation
-                    </Button>
-                    <Button variant="outline" onClick={() => refreshHomepage.mutate()} disabled={refreshHomepage.isPending} className="gap-1.5">
-                      <RefreshCw className="w-4 h-4" /> Refresh Homepage
-                    </Button>
-                  </div>
-
-                  {/* Pages List */}
-                  {pagesQuery.isLoading ? (
-                    <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin" /></div>
-                  ) : pagesQuery.data && pagesQuery.data.length > 0 ? (
-                    <div className="space-y-3">
-                      {pagesQuery.data.map((page: any) => (
-                        <div key={page.id} className="border rounded-lg p-4">
-                          <div className="flex items-start justify-between gap-4">
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 mb-1">
-                                <Badge variant={page.status === "published" ? "default" : "outline"} className="text-[10px]">{page.status}</Badge>
-                                {page.navCategory && <Badge variant="outline" className="text-[10px] capitalize">{page.navCategory}</Badge>}
-                                {page.isAutoGenerated && <Badge variant="outline" className="text-[10px] border-purple-300 text-purple-600">Auto</Badge>}
-                              </div>
-                              <h3 className="font-semibold text-sm">{page.title}</h3>
-                              <p className="text-xs text-muted-foreground mt-1">/page/{page.slug}</p>
-                            </div>
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              <Link href={`/page/${page.slug}`}>
-                                <Button size="sm" variant="ghost" className="h-7 w-7 p-0"><Eye className="w-3.5 h-3.5" /></Button>
-                              </Link>
-                              {page.status !== "published" && (
-                                <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-green-600" onClick={() => updatePageStatus.mutate({ id: page.id, status: "published" })}>
-                                  <CheckCircle className="w-3.5 h-3.5" />
-                                </Button>
-                              )}
-                              <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive" onClick={() => { if (confirm("Delete this page?")) deletePage.mutate({ id: page.id }); }}>
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </Button>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="text-center py-8 text-muted-foreground">
-                      <Layers className="w-12 h-12 mx-auto mb-3 opacity-20" />
-                      <p className="font-medium">No dynamic pages yet</p>
-                      <p className="text-xs mt-1">Click "Generate New Pages" to auto-create landing pages from scraped content</p>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
-
-          {/* ═══ Pending Changes Tab ═══ */}
-          <TabsContent value="pending">
-            <Card>
-              <CardHeader>
-                <CardTitle>Pending Changes</CardTitle>
-                <CardDescription>Review and approve content changes before publishing</CardDescription>
-              </CardHeader>
-              <CardContent>
-                {changesQuery.isLoading ? (
-                  <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin" /></div>
-                ) : changesQuery.data && changesQuery.data.length > 0 ? (
-                  <div className="space-y-4">
-                    {changesQuery.data.map((change: any) => (
-                      <div key={change.id} className="border rounded-lg p-4 space-y-3">
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <p className="font-medium">Change #{change.id}</p>
-                            <p className="text-sm text-muted-foreground">{change.changeType?.replace(/_/g, " ")}</p>
-                          </div>
-                          <Badge variant="outline">{change.changePercentage?.toFixed(1)}% changed</Badge>
-                        </div>
-                        <p className="text-sm text-muted-foreground line-clamp-2">{change.newContent?.substring(0, 200)}...</p>
-                        <div className="flex gap-2">
-                          <Button size="sm" onClick={() => publishChangeMutation.mutate({ changeId: change.id })} disabled={publishChangeMutation.isPending}>
-                            <CheckCircle className="w-4 h-4 mr-1" /> Approve
-                          </Button>
-                          <Button size="sm" variant="destructive" onClick={() => rejectChangeMutation.mutate({ changeId: change.id })} disabled={rejectChangeMutation.isPending}>
-                            <AlertCircle className="w-4 h-4 mr-1" /> Reject
-                          </Button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-8 text-muted-foreground">No pending changes</div>
-                )}
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          {/* ═══ Jobs Tab ═══ */}
-          <TabsContent value="jobs">
-            <Card>
-              <CardHeader>
-                <CardTitle>Recent Automation Jobs</CardTitle>
-                <CardDescription>History of automation cycle executions</CardDescription>
-              </CardHeader>
-              <CardContent>
-                {jobsQuery.isLoading ? (
-                  <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin" /></div>
-                ) : jobsQuery.data && jobsQuery.data.length > 0 ? (
-                  <div className="space-y-3">
-                    {jobsQuery.data.map((job: any) => (
-                      <div key={job.id} className="border rounded-lg p-3 flex items-center justify-between">
-                        <div>
-                          <p className="font-medium text-sm">{job.jobType?.replace(/_/g, " ")}</p>
-                          <p className="text-xs text-muted-foreground">{new Date(job.createdAt).toLocaleString()}</p>
-                        </div>
-                        <Badge variant={job.status === "completed" ? "default" : job.status === "failed" ? "destructive" : "secondary"}>
-                          {job.status}
-                        </Badge>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-8 text-muted-foreground">No jobs yet</div>
-                )}
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          {/* ═══ Sources Tab ═══ */}
-          <TabsContent value="sources">
-            <Card>
-              <CardHeader>
-                <CardTitle>Scraping Sources</CardTitle>
-                <CardDescription>Manage content sources for automation</CardDescription>
-              </CardHeader>
-              <CardContent>
-                {sourcesQuery.isLoading ? (
-                  <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin" /></div>
-                ) : sourcesQuery.data && sourcesQuery.data.length > 0 ? (
-                  <div className="space-y-3">
-                    {sourcesQuery.data.map((source: any) => (
-                      <div key={source.id} className="border rounded-lg p-4 flex items-center justify-between">
-                        <div>
-                          <p className="font-medium">{source.name}</p>
-                          <p className="text-sm text-muted-foreground">{source.sourceType} &middot; {source.frequency}</p>
-                          <p className="text-xs text-muted-foreground mt-1">{source.baseUrl}</p>
-                        </div>
-                        <Badge variant={source.isActive ? "default" : "secondary"}>
-                          {source.isActive ? "Active" : "Inactive"}
-                        </Badge>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-8 text-muted-foreground">No sources configured</div>
-                )}
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
-      </div>
+      </main>
     </div>
   );
 }
