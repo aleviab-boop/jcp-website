@@ -17,6 +17,7 @@ export default function EcommerceSolutions() {
           { value: "50M+", label: "Monthly Transactions" },
           { value: "99.9%", label: "Uptime SLA" },
         ]}
+          heroImageKey="ecommerce-solutions"
       />
       <FeatureGrid
         badge="Capabilities"

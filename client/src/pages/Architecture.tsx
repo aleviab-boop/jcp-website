@@ -18,6 +18,7 @@ export default function Architecture() {
           { value: "10B+", label: "API Calls/Month" },
         ]}
         gradient="navy"
+          heroImageKey="architecture"
       />
       <FeatureGrid
         badge="Architecture Principles"

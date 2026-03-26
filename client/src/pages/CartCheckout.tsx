@@ -16,6 +16,7 @@ export default function CartCheckout() {
           { value: "50+", label: "Payment Methods" },
           { value: "<2s", label: "Checkout Speed" },
         ]}
+          heroImageKey="cart-checkout"
       />
       <FeatureGrid
         badge="Features"

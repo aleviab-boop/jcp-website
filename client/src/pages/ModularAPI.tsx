@@ -17,6 +17,7 @@ export default function ModularAPI() {
           { value: "99.99%", label: "API Uptime" },
           { value: "<50ms", label: "Avg Response Time" },
         ]}
+          heroImageKey="modular-api"
       />
       <FeatureGrid
         badge="API Capabilities"

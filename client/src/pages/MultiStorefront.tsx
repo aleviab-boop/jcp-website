@@ -17,6 +17,7 @@ export default function MultiStorefront() {
           { value: "70%", label: "Ops Cost Reduction" },
           { value: "10x", label: "Faster Launch" },
         ]}
+          heroImageKey="multi-storefront"
       />
       <FeatureGrid
         badge="Multi-Storefront Capabilities"

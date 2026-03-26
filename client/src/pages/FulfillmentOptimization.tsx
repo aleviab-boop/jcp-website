@@ -16,6 +16,7 @@ export default function FulfillmentOptimization() {
           { value: "25%", label: "Cost Savings" },
           { value: "99%", label: "SLA Compliance" },
         ]}
+          heroImageKey="fulfillment-optimization"
       />
       <FeatureGrid
         badge="Features"

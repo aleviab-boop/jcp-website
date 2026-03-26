@@ -101,3 +101,13 @@
 - [x] Show live step-by-step progress feedback during scrape & refresh
 - [x] Ensure blog generation always uses freshly scraped topics first
 - [x] Test end-to-end: TypeScript clean, vitest passing, server running
+
+## Hero Images for All Landing Pages
+- [x] Catalog all 33 landing pages and define unique SaaS-style prompts per page theme
+- [x] Generate 33 hero images (16:9, 2752x1536px) with enterprise SaaS aesthetic
+- [x] Upload all images to CDN via manus-upload-file --webdev
+- [x] Create heroImages.ts CDN URL map for all pages
+- [x] Add heroImageKey prop to HeroSection component in LandingPageSections.tsx
+- [x] Inject heroImageKey into 26 pages using HeroSection component
+- [x] Inject hero image background into 7 pages using custom section tags (AboutUs, CaseStudies, ContactUs, Editions2024, Editions2025, Solutions, Pricing)
+- [x] TypeScript 0 errors, vitest 1 passed, all 33 pages have hero images

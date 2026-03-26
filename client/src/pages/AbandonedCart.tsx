@@ -18,6 +18,7 @@ export default function AbandonedCart() {
           { value: "$2M+", label: "Revenue Recovered" },
         ]}
         gradient="teal"
+          heroImageKey="abandoned-cart"
       />
       <FeatureGrid
         badge="Recovery Tools"

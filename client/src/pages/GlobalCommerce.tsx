@@ -16,6 +16,7 @@ export default function GlobalCommerce() {
           { value: "30+", label: "Currencies" },
           { value: "20+", label: "Languages" },
         ]}
+          heroImageKey="global-commerce"
       />
       <FeatureGrid
         badge="Features"

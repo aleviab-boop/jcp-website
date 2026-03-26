@@ -18,6 +18,7 @@ export default function AIForCommerce() {
           { value: "25%", label: "Revenue Uplift" },
         ]}
         gradient="teal"
+          heroImageKey="ai-commerce"
       />
       <FeatureGrid
         badge="AI Capabilities"

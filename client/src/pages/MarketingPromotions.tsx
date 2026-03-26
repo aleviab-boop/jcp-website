@@ -17,6 +17,7 @@ export default function MarketingPromotions() {
           { value: "45%", label: "Cart Recovery Rate" },
           { value: "60%", label: "Email Open Rate" },
         ]}
+          heroImageKey="marketing-promotions"
       />
       <FeatureGrid
         badge="Marketing Capabilities"

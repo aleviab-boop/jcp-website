@@ -4,6 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Link } from "wouter";
 import type { LucideIcon } from "lucide-react";
+import { heroImages } from "@/lib/heroImages";
 
 /* ─── Hero Section ─────────────────────────────────────────────────────────── */
 
@@ -16,13 +17,35 @@ interface HeroProps {
   secondaryCta?: { label: string; href: string };
   stats?: { value: string; label: string }[];
   gradient?: "navy" | "blue" | "teal";
+  /** Key from heroImages map — renders the CDN image as a right-side background */
+  heroImageKey?: string;
 }
 
-export function HeroSection({ badge, title, highlight, subtitle, primaryCta, secondaryCta, stats, gradient = "navy" }: HeroProps) {
+export function HeroSection({ badge, title, highlight, subtitle, primaryCta, secondaryCta, stats, gradient = "navy", heroImageKey }: HeroProps) {
   const gradientClass = gradient === "navy" ? "jio-gradient-hero" : gradient === "blue" ? "jio-gradient-blue" : "jio-gradient-teal";
+  const imageUrl = heroImageKey ? heroImages[heroImageKey] : undefined;
   return (
     <section className={`${gradientClass} text-white relative overflow-hidden`}>
+      {/* Radial glow */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(79,70,229,0.3)_0%,_transparent_60%)]" />
+      {/* Hero image — right 55%, fades to transparent on the left */}
+      {imageUrl && (
+        <>
+          <div
+            className="absolute inset-0 bg-cover bg-right bg-no-repeat"
+            style={{ backgroundImage: `url(${imageUrl})` }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to right, rgba(10,15,40,0.97) 0%, rgba(10,15,40,0.88) 38%, rgba(10,15,40,0.55) 60%, rgba(10,15,40,0.15) 100%)",
+            }}
+            aria-hidden="true"
+          />
+        </>
+      )}
       <div className="container relative py-20 md:py-28 lg:py-32">
         <div className="max-w-3xl">
           {badge && (

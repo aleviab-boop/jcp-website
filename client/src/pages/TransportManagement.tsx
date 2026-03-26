@@ -17,6 +17,7 @@ export default function TransportManagement() {
           { value: "25%", label: "Freight Cost Savings" },
           { value: "50+", label: "Carrier Partners" },
         ]}
+          heroImageKey="transport-management"
       />
       <FeatureGrid
         badge="TMS Capabilities"

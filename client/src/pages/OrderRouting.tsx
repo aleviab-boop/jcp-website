@@ -17,6 +17,7 @@ export default function OrderRouting() {
           { value: "2x", label: "Faster Delivery" },
           { value: "99%", label: "Routing Accuracy" },
         ]}
+          heroImageKey="order-routing"
       />
       <FeatureGrid
         badge="Routing Capabilities"

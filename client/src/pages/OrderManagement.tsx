@@ -17,6 +17,7 @@ export default function OrderManagement() {
           { value: "35%", label: "Faster Fulfillment" },
           { value: "20%", label: "Cost Reduction" },
         ]}
+          heroImageKey="order-management"
       />
       <FeatureGrid
         badge="Core Capabilities"

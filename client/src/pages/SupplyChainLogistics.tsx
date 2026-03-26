@@ -17,6 +17,7 @@ export default function SupplyChainLogistics() {
           { value: "30%", label: "Inventory Reduction" },
           { value: "25%", label: "Supply Chain Cost Savings" },
         ]}
+          heroImageKey="supply-chain"
       />
       <FeatureGrid
         badge="Supply Chain Capabilities"

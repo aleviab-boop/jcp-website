@@ -61,6 +61,17 @@ export default function Editions2024() {
     <SiteLayout>
       {/* Hero */}
       <section className="jio-gradient-hero text-white relative overflow-hidden">
+      {/* Hero image background */}
+      <div
+        className="absolute inset-0 bg-cover bg-right bg-no-repeat"
+        style={{ backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-editions-2024-EUjR8cPXppzyi829XUwpmh.png)` }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(to right, rgba(10,15,40,0.97) 0%, rgba(10,15,40,0.88) 38%, rgba(10,15,40,0.55) 60%, rgba(10,15,40,0.15) 100%)" }}
+        aria-hidden="true"
+      />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(79,70,229,0.3)_0%,_transparent_60%)]" />
         <div className="container relative py-20 md:py-28">
           <div className="max-w-3xl">

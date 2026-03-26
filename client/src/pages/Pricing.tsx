@@ -76,7 +76,18 @@ export default function Pricing() {
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-jio-navy via-jio-navy/90 to-jio-blue/20 text-white py-20 px-6">
+      <section className="relative overflow-hidden bg-gradient-to-br from-jio-navy via-jio-navy/90 to-jio-blue/20 text-white py-20 px-6">
+      {/* Hero image background */}
+      <div
+        className="absolute inset-0 bg-cover bg-right bg-no-repeat"
+        style={{ backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-pricing-QPLQQHT9H6qA6momdUzZd7.png)` }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(to right, rgba(10,15,40,0.97) 0%, rgba(10,15,40,0.88) 38%, rgba(10,15,40,0.55) 60%, rgba(10,15,40,0.15) 100%)" }}
+        aria-hidden="true"
+      />
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm mb-6">
             <Zap className="w-4 h-4 text-jio-gold" />

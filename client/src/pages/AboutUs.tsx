@@ -30,7 +30,18 @@ const stats = [
 export default function AboutUs() {
   return (
     <SiteLayout>
-      <section className="jio-gradient-hero text-white py-16 md:py-24">
+      <section className="relative overflow-hidden jio-gradient-hero text-white py-16 md:py-24">
+      {/* Hero image background */}
+      <div
+        className="absolute inset-0 bg-cover bg-right bg-no-repeat"
+        style={{ backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-about-us-93hKnjZcFqm7akFCikRLS2.png)` }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(to right, rgba(10,15,40,0.97) 0%, rgba(10,15,40,0.88) 38%, rgba(10,15,40,0.55) 60%, rgba(10,15,40,0.15) 100%)" }}
+        aria-hidden="true"
+      />
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>

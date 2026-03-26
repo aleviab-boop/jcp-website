@@ -17,6 +17,7 @@ export default function ReturnRefund() {
           { value: "85%", label: "Customer Retention" },
           { value: "40%", label: "Cost Reduction" },
         ]}
+          heroImageKey="return-refund"
       />
       <FeatureGrid
         badge="Returns Capabilities"

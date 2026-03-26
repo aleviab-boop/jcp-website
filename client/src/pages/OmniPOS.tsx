@@ -17,6 +17,7 @@ export default function OmniPOS() {
           { value: "99.9%", label: "Uptime" },
           { value: "50+", label: "Payment Methods" },
         ]}
+          heroImageKey="omnipos"
       />
       <FeatureGrid
         badge="OmniPOS Capabilities"

@@ -18,6 +18,7 @@ export default function CoPilot() {
           { value: "24/7", label: "Available" },
         ]}
         gradient="teal"
+          heroImageKey="copilot"
       />
       <FeatureGrid
         badge="AI Capabilities"

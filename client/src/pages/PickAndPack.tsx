@@ -17,6 +17,7 @@ export default function PickAndPack() {
           { value: "40%", label: "Faster Picking" },
           { value: "30%", label: "Error Reduction" },
         ]}
+          heroImageKey="pick-pack"
       />
       <FeatureGrid
         badge="Pick & Pack Capabilities"

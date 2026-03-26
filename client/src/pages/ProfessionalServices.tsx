@@ -17,6 +17,7 @@ export default function ProfessionalServices() {
           { value: "6 weeks", label: "Avg Go-Live" },
           { value: "98%", label: "CSAT Score" },
         ]}
+          heroImageKey="professional-services"
       />
       <FeatureGrid
         badge="Our Services"

@@ -17,6 +17,7 @@ export default function CatalogManagement() {
           { value: "60%", label: "Faster Cataloging" },
           { value: "100+", label: "Channels Supported" },
         ]}
+          heroImageKey="catalog-management"
       />
       <FeatureGrid
         badge="Features"

@@ -17,6 +17,7 @@ export default function InStoreCommerce() {
           { value: "35%", label: "Higher Satisfaction" },
           { value: "25%", label: "Revenue Uplift" },
         ]}
+          heroImageKey="instore-commerce"
       />
       <FeatureGrid
         badge="Smart Checkout"

@@ -18,6 +18,7 @@ export default function EndlessAisle() {
           { value: "100%", label: "Catalog Access" },
         ]}
         gradient="blue"
+          heroImageKey="endless-aisle"
       />
       <FeatureGrid
         badge="Capabilities"

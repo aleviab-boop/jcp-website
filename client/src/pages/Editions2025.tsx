@@ -19,6 +19,17 @@ export default function Editions2025() {
   return (
     <SiteLayout>
       <section className="jio-gradient-hero text-white py-16 md:py-24 relative overflow-hidden">
+      {/* Hero image background */}
+      <div
+        className="absolute inset-0 bg-cover bg-right bg-no-repeat"
+        style={{ backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-editions-2025-TfgPr5KmBYoKDehNFJi2Tq.png)` }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(to right, rgba(10,15,40,0.97) 0%, rgba(10,15,40,0.88) 38%, rgba(10,15,40,0.55) 60%, rgba(10,15,40,0.15) 100%)" }}
+        aria-hidden="true"
+      />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(20,184,166,0.2)_0%,_transparent_60%)]" />
         <div className="container relative text-center">
           <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-jio-gold/20 text-jio-gold border border-jio-gold/30 mb-6">

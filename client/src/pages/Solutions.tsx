@@ -22,7 +22,18 @@ const solutions = [
 export default function Solutions() {
   return (
     <SiteLayout>
-      <section className="bg-gradient-to-br from-jio-navy via-jio-navy/90 to-jio-blue/20 text-white py-20 px-6">
+      <section className="relative overflow-hidden bg-gradient-to-br from-jio-navy via-jio-navy/90 to-jio-blue/20 text-white py-20 px-6">
+      {/* Hero image background */}
+      <div
+        className="absolute inset-0 bg-cover bg-right bg-no-repeat"
+        style={{ backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-solutions-THFVg73tnXyXgbZGSmgovP.png)` }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(to right, rgba(10,15,40,0.97) 0%, rgba(10,15,40,0.88) 38%, rgba(10,15,40,0.55) 60%, rgba(10,15,40,0.15) 100%)" }}
+        aria-hidden="true"
+      />
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Commerce Solutions</h1>
           <p className="text-xl text-white/70 max-w-2xl mx-auto">

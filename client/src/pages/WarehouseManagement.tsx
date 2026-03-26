@@ -17,6 +17,7 @@ export default function WarehouseManagement() {
           { value: "40%", label: "Faster Picking" },
           { value: "30%", label: "Space Utilization" },
         ]}
+          heroImageKey="warehouse-management"
       />
       <FeatureGrid
         badge="WMS Capabilities"

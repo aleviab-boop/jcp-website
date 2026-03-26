@@ -16,6 +16,7 @@ export default function InventoryAggregation() {
           { value: "30%", label: "Stockout Reduction" },
           { value: "Real-time", label: "Sync Speed" },
         ]}
+          heroImageKey="inventory-aggregation"
       />
       <FeatureGrid
         badge="Features"

@@ -18,6 +18,7 @@ export default function Channels() {
           { value: "1B+", label: "Customer Reach" },
         ]}
         gradient="blue"
+          heroImageKey="channels"
       />
       <FeatureGrid
         badge="Channels"

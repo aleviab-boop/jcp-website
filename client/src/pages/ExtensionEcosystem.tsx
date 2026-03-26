@@ -18,6 +18,7 @@ export default function ExtensionEcosystem() {
           { value: "1-Click", label: "Installation" },
         ]}
         gradient="navy"
+          heroImageKey="extension-ecosystem"
       />
       <FeatureGrid
         badge="Marketplace"
