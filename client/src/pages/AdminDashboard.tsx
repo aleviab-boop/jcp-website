@@ -974,6 +974,116 @@ function ApprovalsInline() {
 }
 
 // ─── Section: Automation ─────────────────────────────────────────────────────
+function ScrapeRefreshPanel() {
+  const [result, setResult] = useState<any>(null);
+  const [options, setOptions] = useState({ generatePosts: true, postsToGenerate: 3, autoPublish: false, refreshHomepage: true, syncNav: true });
+
+  const scrapeRefresh = trpc.automation.scrapeAndRefreshAll.useMutation({
+    onSuccess: (d) => {
+      setResult(d);
+      toast.success(d.summary);
+    },
+    onError: (e) => toast.error(e.message),
+  });
+
+  const scrapeOnly = trpc.automation.triggerScrapeOnly.useMutation({
+    onSuccess: (d) => {
+      toast.success(d.summary);
+      setResult({ steps: d.sources.map((s: any) => ({ step: s.name, status: s.errors > 0 ? 'error' : 'ok', detail: `${s.pages} pages scraped` })), summary: d.summary });
+    },
+    onError: (e) => toast.error(e.message),
+  });
+
+  const isRunning = scrapeRefresh.isPending || scrapeOnly.isPending;
+
+  return (
+    <Card className="border-2 border-jio-blue/30 bg-gradient-to-br from-jio-navy/5 to-jio-blue/5 shadow-md">
+      <CardHeader className="pb-3">
+        <CardTitle className="flex items-center gap-2 text-base">
+          <Globe className="w-5 h-5 text-jio-blue" />
+          Scrape &amp; Refresh All
+          <Badge variant="secondary" className="ml-auto text-xs">Manual Trigger</Badge>
+        </CardTitle>
+        <CardDescription className="text-xs">
+          Scrapes JioCommerce, Fynd, Shopify, BigCommerce &amp; all configured sources for fresh content, then extracts topics, generates blog posts, refreshes homepage, and syncs navigation.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {/* Options */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked={options.generatePosts} onChange={e => setOptions(o => ({ ...o, generatePosts: e.target.checked }))} className="w-4 h-4 accent-jio-blue" />
+            <span>Generate Blog Posts</span>
+          </label>
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked={options.refreshHomepage} onChange={e => setOptions(o => ({ ...o, refreshHomepage: e.target.checked }))} className="w-4 h-4 accent-jio-blue" />
+            <span>Refresh Homepage</span>
+          </label>
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked={options.syncNav} onChange={e => setOptions(o => ({ ...o, syncNav: e.target.checked }))} className="w-4 h-4 accent-jio-blue" />
+            <span>Sync Navigation</span>
+          </label>
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked={options.autoPublish} onChange={e => setOptions(o => ({ ...o, autoPublish: e.target.checked }))} className="w-4 h-4 accent-jio-blue" />
+            <span>Auto-Publish Posts</span>
+          </label>
+          {options.generatePosts && (
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground">Posts to generate:</span>
+              <select value={options.postsToGenerate} onChange={e => setOptions(o => ({ ...o, postsToGenerate: Number(e.target.value) }))} className="text-xs border rounded px-2 py-1 bg-background">
+                {[1,2,3,5,7,10].map(n => <option key={n} value={n}>{n}</option>)}
+              </select>
+            </div>
+          )}
+        </div>
+
+        {/* Action buttons */}
+        <div className="flex gap-2 flex-wrap">
+          <Button
+            onClick={() => scrapeRefresh.mutate(options)}
+            disabled={isRunning}
+            className="gap-2 bg-jio-blue hover:bg-jio-blue/90 text-white font-semibold px-5"
+          >
+            {scrapeRefresh.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Globe className="w-4 h-4" />}
+            {scrapeRefresh.isPending ? "Running pipeline…" : "Scrape & Refresh All"}
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => scrapeOnly.mutate()}
+            disabled={isRunning}
+            className="gap-2"
+          >
+            {scrapeOnly.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
+            Scrape Sources Only
+          </Button>
+        </div>
+
+        {/* Live results */}
+        {result && (
+          <div className="mt-2 space-y-2">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Pipeline Results</p>
+            <div className="space-y-1.5">
+              {result.steps?.map((s: any, i: number) => (
+                <div key={i} className={`flex items-start gap-2 text-xs rounded-md px-3 py-2 ${
+                  s.status === 'ok' ? 'bg-green-50 text-green-800 border border-green-200' :
+                  s.status === 'error' ? 'bg-red-50 text-red-800 border border-red-200' :
+                  'bg-gray-50 text-gray-600 border border-gray-200'
+                }`}>
+                  {s.status === 'ok' ? <CheckCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" /> :
+                   s.status === 'error' ? <XCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" /> :
+                   <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />}
+                  <span><strong>{s.step}:</strong> {s.detail}</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground pt-1 border-t">{result.summary}</p>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 function AutomationSection() {
   const schedulerQ = trpc.automation.schedulerStatus.useQuery(undefined, { refetchInterval: 10000 });
   const statsQ = trpc.automation.stats.useQuery();
@@ -1002,6 +1112,9 @@ function AutomationSection() {
         <h2 className="text-xl font-bold">Automation Control Center</h2>
         <p className="text-sm text-muted-foreground">Control all automated content pipelines and scheduling</p>
       </div>
+
+      {/* Primary Scrape & Refresh trigger */}
+      <ScrapeRefreshPanel />
 
       {/* Scheduler Card */}
       <Card className={`border-2 ${sch?.active ? "border-green-300" : "border-orange-200"}`}>

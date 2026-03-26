@@ -1,4 +1,5 @@
 import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
+import { scrapeAllSources } from "./scraper";
 import { z } from "zod";
 import {
   executeAutomationCycle,
@@ -995,5 +996,138 @@ export const automationRouter = router({
       const { users } = await import("../../drizzle/schema");
       await db.update(users).set({ role: input.role }).where(eq(users.id, input.userId));
       return { success: true };
+    }),
+
+  /**
+   * Scrape all active sources only (no generation)
+   */
+  triggerScrapeOnly: adminProcedure.mutation(async () => {
+    const result = await scrapeAllSources();
+    return {
+      success: result.totalErrors === 0 || result.totalPages > 0,
+      pagesScraped: result.totalPages,
+      errors: result.totalErrors,
+      sources: result.sources.map(s => ({ name: s.sourceName, pages: s.pagesScraped, errors: s.errors.length })),
+      summary: result.summary,
+    };
+  }),
+
+  /**
+   * Full pipeline: Scrape competitors → Extract topics → Generate blog posts → Refresh homepage → Sync nav
+   * This is the main "Scrape & Refresh All" trigger.
+   */
+  scrapeAndRefreshAll: adminProcedure
+    .input(
+      z.object({
+        generatePosts: z.boolean().default(true),
+        postsToGenerate: z.number().min(1).max(10).default(3),
+        autoPublish: z.boolean().default(false),
+        refreshHomepage: z.boolean().default(true),
+        syncNav: z.boolean().default(true),
+      })
+    )
+    .mutation(async ({ input }) => {
+      const steps: { step: string; status: "ok" | "error" | "skipped"; detail: string }[] = [];
+
+      // Step 1: Scrape all active sources
+      console.log("[ScrapeRefresh] Step 1: Scraping all sources...");
+      let scrapeResult;
+      try {
+        scrapeResult = await scrapeAllSources();
+        steps.push({
+          step: "Scrape Sources",
+          status: scrapeResult.totalPages > 0 ? "ok" : "error",
+          detail: scrapeResult.summary,
+        });
+      } catch (e: any) {
+        steps.push({ step: "Scrape Sources", status: "error", detail: e.message });
+        scrapeResult = { totalPages: 0, totalErrors: 1, sources: [], summary: e.message };
+      }
+
+      // Step 2: Extract topics from freshly scraped content
+      console.log("[ScrapeRefresh] Step 2: Extracting topics...");
+      let topicsExtracted = 0;
+      try {
+        const topics = await extractTopicsFromScrapedContent();
+        topicsExtracted = topics.length;
+        steps.push({
+          step: "Extract Topics",
+          status: topicsExtracted > 0 ? "ok" : "error",
+          detail: `${topicsExtracted} new topics extracted from competitor content`,
+        });
+      } catch (e: any) {
+        steps.push({ step: "Extract Topics", status: "error", detail: e.message });
+      }
+
+      // Step 3: Generate blog posts (if enabled)
+      let blogsGenerated = 0;
+      let blogsPublished = 0;
+      if (input.generatePosts) {
+        console.log(`[ScrapeRefresh] Step 3: Generating ${input.postsToGenerate} blog posts...`);
+        try {
+          const blogResult = await runBlogGenerationPipeline({
+            count: input.postsToGenerate,
+            autoPublish: input.autoPublish,
+          });
+          blogsGenerated = blogResult.generated;
+          blogsPublished = blogResult.published;
+          steps.push({
+            step: "Generate Blog Posts",
+            status: blogsGenerated > 0 ? "ok" : "error",
+            detail: `${blogsGenerated} posts generated (${blogsPublished} published, ${blogsGenerated - blogsPublished} in review)`,
+          });
+        } catch (e: any) {
+          steps.push({ step: "Generate Blog Posts", status: "error", detail: e.message });
+        }
+      } else {
+        steps.push({ step: "Generate Blog Posts", status: "skipped", detail: "Skipped by user" });
+      }
+
+      // Step 4: Refresh homepage sections (if enabled)
+      if (input.refreshHomepage) {
+        console.log("[ScrapeRefresh] Step 4: Refreshing homepage...");
+        try {
+          const hpResult = await refreshHomepageContent();
+          steps.push({
+            step: "Refresh Homepage",
+            status: "ok",
+            detail: `${hpResult.sectionsUpdated} homepage sections refreshed`,
+          });
+        } catch (e: any) {
+          steps.push({ step: "Refresh Homepage", status: "error", detail: e.message });
+        }
+      } else {
+        steps.push({ step: "Refresh Homepage", status: "skipped", detail: "Skipped by user" });
+      }
+
+      // Step 5: Sync navigation (if enabled)
+      if (input.syncNav) {
+        console.log("[ScrapeRefresh] Step 5: Syncing navigation...");
+        try {
+          const navResult = await syncNavigation();
+          steps.push({
+            step: "Sync Navigation",
+            status: "ok",
+            detail: `${navResult.added} items added, ${navResult.removed} removed`,
+          });
+        } catch (e: any) {
+          steps.push({ step: "Sync Navigation", status: "error", detail: e.message });
+        }
+      } else {
+        steps.push({ step: "Sync Navigation", status: "skipped", detail: "Skipped by user" });
+      }
+
+      const okSteps = steps.filter(s => s.status === "ok").length;
+      const errorSteps = steps.filter(s => s.status === "error").length;
+
+      return {
+        success: okSteps > 0,
+        steps,
+        summary: `${okSteps} steps completed, ${errorSteps} errors — ${scrapeResult.totalPages} pages scraped, ${topicsExtracted} topics extracted, ${blogsGenerated} posts generated`,
+        pagesScraped: scrapeResult.totalPages,
+        topicsExtracted,
+        blogsGenerated,
+        blogsPublished,
+      };
     }),
 });

@@ -91,3 +91,13 @@
 - [x] Test Seed Defaults button end-to-end (TypeScript clean, tests pass)
 - [x] Test Generate 5 Blog Posts button end-to-end (synchronous, real feedback)
 - [x] Blog posts will appear on /blog page after generation (status=review or published)
+
+## Live Scraping & Manual Trigger
+- [x] Audit existing scraper.ts and blogEngine topic extraction
+- [x] Build robust multi-source scraper: JioCommerce, Fynd, Shopify, BigCommerce blog/news pages
+- [x] Wire scraping into blog generation pipeline: scrape → extract topics → generate posts
+- [x] Add scrapeAndRefreshAll tRPC procedure (scrape all → topics → blogs → homepage → nav)
+- [x] Add prominent "Scrape & Refresh All" button in Admin Dashboard Automation section
+- [x] Show live step-by-step progress feedback during scrape & refresh
+- [x] Ensure blog generation always uses freshly scraped topics first
+- [x] Test end-to-end: TypeScript clean, vitest passing, server running
