@@ -1,6 +1,7 @@
 /**
  * Newsletter Email Template Generator
  * Creates a professional HTML email with JCP branding and performance metrics.
+ * Matches the real Tira_Standard_Dashboard-Prod.csv structure.
  */
 
 import type { PerformanceMetrics } from "./newsletterSlackWatcher";
@@ -13,36 +14,53 @@ const JCP_DARK = "#0A1628";
 const JCP_ACCENT = "#00C7FF";
 
 function formatCurrency(val: number): string {
-  if (val >= 10000000) return `₹${(val / 10000000).toFixed(2)} Cr`;
-  if (val >= 100000) return `₹${(val / 100000).toFixed(2)} L`;
-  if (val >= 1000) return `₹${(val / 1000).toFixed(1)} K`;
+  if (!val || isNaN(val)) return "₹0";
+  if (val >= 10_000_000) return `₹${(val / 10_000_000).toFixed(2)} Cr`;
+  if (val >= 100_000) return `₹${(val / 100_000).toFixed(2)} L`;
+  if (val >= 1_000) return `₹${(val / 1_000).toFixed(1)} K`;
   return `₹${val.toFixed(0)}`;
 }
 
 function formatNumber(val: number): string {
-  if (val >= 10000000) return `${(val / 10000000).toFixed(2)} Cr`;
-  if (val >= 100000) return `${(val / 100000).toFixed(2)} L`;
-  if (val >= 1000) return `${(val / 1000).toFixed(1)} K`;
+  if (!val || isNaN(val)) return "0";
+  if (val >= 10_000_000) return `${(val / 10_000_000).toFixed(2)} Cr`;
+  if (val >= 100_000) return `${(val / 100_000).toFixed(2)} L`;
+  if (val >= 1_000) return `${(val / 1_000).toFixed(1)} K`;
   return val.toLocaleString("en-IN");
 }
 
-function metricCard(label: string, value: string, color = JCP_PRIMARY): string {
-  return `
-    <td style="padding:8px;text-align:center;width:20%;">
-      <div style="background:#f0f4ff;border-radius:8px;padding:12px 8px;border-top:3px solid ${color};">
-        <div style="font-size:18px;font-weight:700;color:${color};">${value}</div>
-        <div style="font-size:11px;color:#666;margin-top:4px;">${label}</div>
-      </div>
-    </td>`;
+function sectionTitle(title: string, color: string, emoji: string): string {
+  return `<div style="font-size:13px;font-weight:700;color:${JCP_DARK};text-transform:uppercase;
+    letter-spacing:0.6px;border-bottom:2px solid ${color};padding-bottom:8px;margin-bottom:14px;">
+    ${emoji}&nbsp; ${title}
+  </div>`;
 }
 
-function tableRow(label: string, value: string | number, isAlt = false): string {
+function metricCard(label: string, value: string, sub: string, color: string): string {
+  return `<td style="padding:6px;text-align:center;width:25%;">
+    <div style="background:#f4f7ff;border-radius:8px;padding:14px 8px;border-top:3px solid ${color};">
+      <div style="font-size:17px;font-weight:700;color:${color};">${value}</div>
+      ${sub ? `<div style="font-size:11px;color:#888;margin-top:2px;">${sub}</div>` : ""}
+      <div style="font-size:11px;color:#555;margin-top:4px;">${label}</div>
+    </div>
+  </td>`;
+}
+
+function summaryRow(label: string, grossVal: string, netVal: string, isAlt = false): string {
   const bg = isAlt ? "#f8faff" : "#ffffff";
-  return `
-    <tr style="background:${bg};">
-      <td style="padding:10px 16px;font-size:13px;color:#333;border-bottom:1px solid #eee;">${label}</td>
-      <td style="padding:10px 16px;font-size:13px;font-weight:600;color:${JCP_DARK};text-align:right;border-bottom:1px solid #eee;">${value}</td>
-    </tr>`;
+  return `<tr style="background:${bg};">
+    <td style="padding:9px 14px;font-size:13px;color:#444;border-bottom:1px solid #eee;width:40%;">${label}</td>
+    <td style="padding:9px 14px;font-size:13px;font-weight:600;color:${JCP_PRIMARY};text-align:right;border-bottom:1px solid #eee;width:30%;">${grossVal}</td>
+    <td style="padding:9px 14px;font-size:13px;font-weight:600;color:#1a7f37;text-align:right;border-bottom:1px solid #eee;width:30%;">${netVal}</td>
+  </tr>`;
+}
+
+function detailRow(label: string, value: string, isAlt = false, color = JCP_DARK): string {
+  const bg = isAlt ? "#f8faff" : "#ffffff";
+  return `<tr style="background:${bg};">
+    <td style="padding:9px 14px;font-size:13px;color:#444;border-bottom:1px solid #eee;">${label}</td>
+    <td style="padding:9px 14px;font-size:13px;font-weight:600;color:${color};text-align:right;border-bottom:1px solid #eee;">${value}</td>
+  </tr>`;
 }
 
 /** Safe zero-value defaults so the template never crashes on missing parsedData */
@@ -75,7 +93,6 @@ export function generateNewsletterHtml(
   siteUrl = "https://jiocommerce.io",
   trackingPixelUrl?: string
 ): string {
-  // Merge with empty defaults so no field is ever undefined
   const metrics: PerformanceMetrics = {
     ...EMPTY_METRICS,
     ...(metricsRaw ?? {}),
@@ -86,19 +103,16 @@ export function generateNewsletterHtml(
   };
 
   const isPending = !metricsRaw;
-
   const period = metrics.periodLabel ?? "Performance Summary";
   const now = new Date().toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
+    day: "numeric", month: "long", year: "numeric",
   });
 
-  const hasGross = !isPending && (metrics.gross.revenue > 0 || metrics.gross.orders > 0);
-  const hasNet = !isPending && (metrics.net.revenue > 0 || metrics.net.orders > 0);
-  const hasOrderWise =
-    !isPending && (metrics.orderWise.completelyFulfilled > 0 || metrics.orderWise.shipped > 0);
-  const hasBagWise = !isPending && (metrics.bagWise.placed > 0 || metrics.bagWise.delivered > 0);
+  const hasData = !isPending && (metrics.gross.revenue > 0 || metrics.gross.orders > 0);
+  const hasOrderWise = hasData && (metrics.orderWise.completelyFulfilled > 0 || metrics.orderWise.shipped > 0);
+  const hasBagWise = hasData && (metrics.bagWise.placed > 0 || metrics.bagWise.delivered > 0);
+  const hasSource = hasData && !!metrics.sourceWise && (metrics.sourceWise.web.orders > 0 || metrics.sourceWise.app.orders > 0);
+  const hasMtd = hasData && !!metrics.mtd && (metrics.mtd.grossRevenue > 0 || metrics.mtd.grossOrders > 0);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -106,197 +120,202 @@ export function generateNewsletterHtml(
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${subject}</title>
-  <!--[if mso]><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->
 </head>
-<body style="margin:0;padding:0;background:#f0f2f5;font-family:'Segoe UI',Arial,sans-serif;">
+<body style="margin:0;padding:0;background:#eef1f6;font-family:'Segoe UI',Arial,sans-serif;">
 
-  <!-- Email wrapper -->
-  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f0f2f5;padding:24px 0;">
-    <tr><td align="center">
-      <table width="620" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;width:100%;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef1f6;padding:24px 0;">
+<tr><td align="center">
+<table width="620" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;width:100%;">
 
-        <!-- ── HEADER ── -->
-        <tr>
-          <td style="background:${JCP_DARK};border-radius:12px 12px 0 0;padding:28px 32px;">
-            <table width="100%" cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td>
-                  <img src="${JCP_LOGO_URL}" alt="JioCommerce Platform" height="36"
-                       style="display:block;height:36px;max-height:36px;" />
-                  <div style="color:#aac4e8;font-size:11px;margin-top:6px;letter-spacing:1px;text-transform:uppercase;">
-                    Performance Newsletter
-                  </div>
-                </td>
-                <td align="right" style="vertical-align:top;">
-                  <div style="color:#ffffff;font-size:13px;font-weight:600;">${period}</div>
-                  <div style="color:#aac4e8;font-size:11px;margin-top:3px;">Sent ${now}</div>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
+  <!-- HEADER -->
+  <tr>
+    <td style="background:${JCP_DARK};border-radius:12px 12px 0 0;padding:24px 32px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td>
+          <img src="${JCP_LOGO_URL}" alt="JioCommerce Platform" height="34"
+               style="display:block;height:34px;" />
+          <div style="color:#7fa8d0;font-size:10px;margin-top:5px;letter-spacing:1.2px;text-transform:uppercase;">
+            Performance Newsletter
+          </div>
+        </td>
+        <td align="right" style="vertical-align:top;">
+          <div style="color:#ffffff;font-size:12px;font-weight:600;">${period}</div>
+          <div style="color:#7fa8d0;font-size:11px;margin-top:3px;">Sent ${now}</div>
+        </td>
+      </tr></table>
+    </td>
+  </tr>
 
-        <!-- ── HERO BANNER ── -->
-        <tr>
-          <td style="background:linear-gradient(135deg,${JCP_PRIMARY} 0%,#003a99 100%);padding:24px 32px;">
-            <div style="color:#ffffff;font-size:22px;font-weight:700;line-height:1.3;">
-              ${subject}
-            </div>
-            <div style="color:#cce0ff;font-size:13px;margin-top:8px;line-height:1.6;">
-              Here's a snapshot of your platform's performance metrics for the period.
-              Review the data below and take action where needed.
-            </div>
-          </td>
-        </tr>
+  <!-- HERO -->
+  <tr>
+    <td style="background:linear-gradient(135deg,${JCP_PRIMARY} 0%,#003a99 100%);padding:22px 32px;">
+      <div style="color:#ffffff;font-size:20px;font-weight:700;line-height:1.3;">${subject}</div>
+      <div style="color:#cce0ff;font-size:12px;margin-top:6px;line-height:1.6;">
+        Platform performance snapshot for the period. Review the data below and take action where needed.
+      </div>
+    </td>
+  </tr>
 
-        <!-- ── BODY ── -->
-        <tr>
-          <td style="background:#ffffff;padding:28px 32px;">
+  <!-- BODY -->
+  <tr><td style="background:#ffffff;padding:28px 32px;">
 
-            ${
-              hasGross
-                ? `
-            <!-- GROSS METRICS -->
-            <div style="margin-bottom:24px;">
-              <div style="font-size:14px;font-weight:700;color:${JCP_DARK};text-transform:uppercase;letter-spacing:0.5px;border-bottom:2px solid ${JCP_PRIMARY};padding-bottom:8px;margin-bottom:16px;">
-                📊 Gross Performance
-              </div>
-              <table width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  ${metricCard("Revenue", formatCurrency(metrics.gross.revenue), JCP_PRIMARY)}
-                  ${metricCard("Orders", formatNumber(metrics.gross.orders), "#1a7f37")}
-                  ${metricCard("Users", formatNumber(metrics.gross.users), "#7c3aed")}
-                  ${metricCard("AOV", formatCurrency(metrics.gross.aov), "#d97706")}
-                  ${metricCard("ASP", formatCurrency(metrics.gross.asp), "#0891b2")}
-                </tr>
-              </table>
-            </div>`
-                : ""
-            }
+${hasData ? `
 
-            ${
-              hasNet
-                ? `
-            <!-- NET METRICS -->
-            <div style="margin-bottom:24px;">
-              <div style="font-size:14px;font-weight:700;color:${JCP_DARK};text-transform:uppercase;letter-spacing:0.5px;border-bottom:2px solid #1a7f37;padding-bottom:8px;margin-bottom:16px;">
-                ✅ Net Performance
-              </div>
-              <table width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  ${metricCard("Revenue", formatCurrency(metrics.net.revenue), "#1a7f37")}
-                  ${metricCard("Orders", formatNumber(metrics.net.orders), "#1a7f37")}
-                  ${metricCard("Users", formatNumber(metrics.net.users), "#7c3aed")}
-                  ${metricCard("AOV", formatCurrency(metrics.net.aov), "#d97706")}
-                  ${metricCard("ASP", formatCurrency(metrics.net.asp), "#0891b2")}
-                </tr>
-              </table>
-            </div>`
-                : ""
-            }
+    <!-- ── ORDER SUMMARY (Gross vs Net side-by-side) ── -->
+    ${sectionTitle("Order Summary", JCP_PRIMARY, "📊")}
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:6px;">
+      <tr>
+        <td style="padding:0 0 8px 0;width:40%;"></td>
+        <td style="padding:0 0 8px 0;text-align:right;width:30%;">
+          <span style="background:${JCP_PRIMARY};color:#fff;font-size:10px;font-weight:700;
+            padding:3px 10px;border-radius:12px;letter-spacing:0.5px;">GROSS</span>
+        </td>
+        <td style="padding:0 0 8px 0;text-align:right;width:30%;">
+          <span style="background:#1a7f37;color:#fff;font-size:10px;font-weight:700;
+            padding:3px 10px;border-radius:12px;letter-spacing:0.5px;">NET</span>
+        </td>
+      </tr>
+      ${summaryRow("Revenue", formatCurrency(metrics.gross.revenue), formatCurrency(metrics.net.revenue), false)}
+      ${summaryRow("Orders", formatNumber(metrics.gross.orders), formatNumber(metrics.net.orders), true)}
+      ${summaryRow("Users", formatNumber(metrics.gross.users), formatNumber(metrics.net.users), false)}
+      ${summaryRow("Units", formatNumber(metrics.gross.units ?? 0), formatNumber(metrics.net.units ?? 0), true)}
+      ${summaryRow("Discount", metrics.gross.discount ?? "0%", metrics.net.discount ?? "0%", false)}
+      ${summaryRow("AOV", formatCurrency(metrics.gross.aov), formatCurrency(metrics.net.aov), true)}
+      ${summaryRow("ASP", formatCurrency(metrics.gross.asp), formatCurrency(metrics.net.asp), false)}
+      ${summaryRow("UPT", (metrics.gross.upt ?? 0).toFixed(2), (metrics.net.upt ?? 0).toFixed(2), true)}
+    </table>
 
-            ${
-              hasOrderWise
-                ? `
-            <!-- ORDER-WISE BREAKDOWN -->
-            <div style="margin-bottom:24px;">
-              <div style="font-size:14px;font-weight:700;color:${JCP_DARK};text-transform:uppercase;letter-spacing:0.5px;border-bottom:2px solid #d97706;padding-bottom:8px;margin-bottom:0;">
-                📦 Order-Wise Breakdown
-              </div>
-              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:8px;overflow:hidden;margin-top:12px;">
-                ${tableRow("Completely Fulfilled", formatNumber(metrics.orderWise.completelyFulfilled), false)}
-                ${tableRow("Completely Unfulfilled", formatNumber(metrics.orderWise.completelyUnfulfilled), true)}
-                ${tableRow("Partial Fulfilled", formatNumber(metrics.orderWise.partialFulfilled), false)}
-                ${tableRow("Partial Unfulfilled", formatNumber(metrics.orderWise.partialUnfulfilled), true)}
-                ${tableRow("Shipped", formatNumber(metrics.orderWise.shipped), false)}
-              </table>
-            </div>`
-                : ""
-            }
+    <!-- ── METRIC CARDS ── -->
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0 24px;">
+      <tr>
+        ${metricCard("Gross Revenue", formatCurrency(metrics.gross.revenue), "MTD", JCP_PRIMARY)}
+        ${metricCard("Net Revenue", formatCurrency(metrics.net.revenue), "MTD", "#1a7f37")}
+        ${metricCard("Gross Orders", formatNumber(metrics.gross.orders), "MTD", "#7c3aed")}
+        ${metricCard("Net Orders", formatNumber(metrics.net.orders), "MTD", "#d97706")}
+      </tr>
+    </table>
 
-            ${
-              hasBagWise
-                ? `
-            <!-- BAG-WISE BREAKDOWN -->
-            <div style="margin-bottom:24px;">
-              <div style="font-size:14px;font-weight:700;color:${JCP_DARK};text-transform:uppercase;letter-spacing:0.5px;border-bottom:2px solid #7c3aed;padding-bottom:8px;margin-bottom:0;">
-                🛍️ Bag-Wise Breakdown
-              </div>
-              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:8px;overflow:hidden;margin-top:12px;">
-                ${tableRow("Placed", formatNumber(metrics.bagWise.placed), false)}
-                ${tableRow("In Transit", formatNumber(metrics.bagWise.inTransit), true)}
-                ${tableRow("Cancelled by Customer", formatNumber(metrics.bagWise.cancelledByCustomer), false)}
-                ${tableRow("Cancelled by Seller", formatNumber(metrics.bagWise.cancelledBySeller), true)}
-                ${tableRow("RET / RTO", formatNumber(metrics.bagWise.retRto), false)}
-                ${tableRow("Refunds", formatNumber(metrics.bagWise.refunds), true)}
-                ${tableRow("Delivered", formatNumber(metrics.bagWise.delivered), false)}
-              </table>
-            </div>`
-                : ""
-            }
+${hasOrderWise ? `
+    <!-- ── ORDER WISE SUMMARY ── -->
+    ${sectionTitle("Order-Wise Breakdown", "#d97706", "📦")}
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:24px;">
+      ${detailRow("Total Orders", formatNumber(metrics.orderWise.totalOrders ?? metrics.gross.orders), false)}
+      ${detailRow("Completely Fulfilled", formatNumber(metrics.orderWise.completelyFulfilled), true, "#1a7f37")}
+      ${detailRow("Completely Unfulfilled", formatNumber(metrics.orderWise.completelyUnfulfilled), false, "#dc2626")}
+      ${detailRow("Partial Fulfilled", formatNumber(metrics.orderWise.partialFulfilled), true, "#d97706")}
+      ${detailRow("Partial Unfulfilled", formatNumber(metrics.orderWise.partialUnfulfilled), false, "#dc2626")}
+      ${detailRow("Shipped", formatNumber(metrics.orderWise.shipped), true, "#0891b2")}
+    </table>` : ""}
 
-            ${
-              !hasGross && !hasNet && !hasOrderWise && !hasBagWise
-                ? `
-            <!-- FALLBACK: Pending or Empty Data Notice -->
-            <div style="background:#fff8e1;border:1px solid #ffc107;border-radius:8px;padding:20px;margin-bottom:24px;text-align:center;">
-              <div style="font-size:22px;margin-bottom:8px;">📊</div>
-              <div style="font-size:15px;font-weight:600;color:#856404;margin-bottom:6px;">
-                ${isPending ? "CSV Data Pending" : "No Metrics Available"}
-              </div>
-              <div style="font-size:13px;color:#856404;">
-                ${isPending
-                  ? "This campaign was detected from Slack but the CSV data has not been uploaded yet. Upload the CSV in the admin panel to populate performance metrics."
-                  : "The CSV was uploaded but no metrics could be parsed. Please check the CSV format in the admin panel."
-                }
-              </div>
-            </div>`
-                : ""
-            }
+${hasBagWise ? `
+    <!-- ── BAG WISE SUMMARY ── -->
+    ${sectionTitle("Bag-Wise Breakdown", "#7c3aed", "🛍️")}
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:24px;">
+      ${detailRow("Placed", formatNumber(metrics.bagWise.placed), false)}
+      ${detailRow("In Transit", formatNumber(metrics.bagWise.inTransit), true, "#0891b2")}
+      ${detailRow("Cancelled by Customer", formatNumber(metrics.bagWise.cancelledByCustomer), false, "#dc2626")}
+      ${detailRow("Cancelled by Seller", formatNumber(metrics.bagWise.cancelledBySeller), true, "#dc2626")}
+      ${detailRow("RET / RTO", formatNumber(metrics.bagWise.retRto), false, "#d97706")}
+      ${detailRow("Refunds", formatNumber(metrics.bagWise.refunds), true, "#d97706")}
+      ${detailRow("Delivered", formatNumber(metrics.bagWise.delivered), false, "#1a7f37")}
+    </table>` : ""}
 
-            <!-- CTA BUTTON -->
-            <div style="text-align:center;margin:28px 0 8px;">
-              <a href="${siteUrl}/update-log"
-                 style="display:inline-block;background:${JCP_PRIMARY};color:#ffffff;text-decoration:none;
-                        font-size:14px;font-weight:600;padding:12px 28px;border-radius:6px;letter-spacing:0.3px;">
-                View Full Update Log →
-              </a>
-            </div>
+${hasSource ? `
+    <!-- ── SOURCE WISE SUMMARY ── -->
+    ${sectionTitle("Source-Wise Summary", "#0891b2", "🌐")}
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:24px;">
+      <tr style="background:#f0f4ff;">
+        <td style="padding:8px 14px;font-size:11px;font-weight:700;color:#555;text-transform:uppercase;border-bottom:1px solid #dde4f0;">Source</td>
+        <td style="padding:8px 14px;font-size:11px;font-weight:700;color:#555;text-transform:uppercase;text-align:right;border-bottom:1px solid #dde4f0;">Users</td>
+        <td style="padding:8px 14px;font-size:11px;font-weight:700;color:#555;text-transform:uppercase;text-align:right;border-bottom:1px solid #dde4f0;">Orders</td>
+        <td style="padding:8px 14px;font-size:11px;font-weight:700;color:#555;text-transform:uppercase;text-align:right;border-bottom:1px solid #dde4f0;">Order %</td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="padding:9px 14px;font-size:13px;color:#333;border-bottom:1px solid #eee;">🌍 Web</td>
+        <td style="padding:9px 14px;font-size:13px;font-weight:600;color:${JCP_DARK};text-align:right;border-bottom:1px solid #eee;">${formatNumber(metrics.sourceWise!.web.users)}</td>
+        <td style="padding:9px 14px;font-size:13px;font-weight:600;color:${JCP_DARK};text-align:right;border-bottom:1px solid #eee;">${formatNumber(metrics.sourceWise!.web.orders)}</td>
+        <td style="padding:9px 14px;font-size:13px;font-weight:600;color:${JCP_PRIMARY};text-align:right;border-bottom:1px solid #eee;">${metrics.sourceWise!.web.orderPct}</td>
+      </tr>
+      <tr style="background:#f8faff;">
+        <td style="padding:9px 14px;font-size:13px;color:#333;border-bottom:1px solid #eee;">📱 App</td>
+        <td style="padding:9px 14px;font-size:13px;font-weight:600;color:${JCP_DARK};text-align:right;border-bottom:1px solid #eee;">${formatNumber(metrics.sourceWise!.app.users)}</td>
+        <td style="padding:9px 14px;font-size:13px;font-weight:600;color:${JCP_DARK};text-align:right;border-bottom:1px solid #eee;">${formatNumber(metrics.sourceWise!.app.orders)}</td>
+        <td style="padding:9px 14px;font-size:13px;font-weight:600;color:${JCP_PRIMARY};text-align:right;border-bottom:1px solid #eee;">${metrics.sourceWise!.app.orderPct}</td>
+      </tr>
+    </table>` : ""}
 
-          </td>
-        </tr>
+${hasMtd ? `
+    <!-- ── MTD HIGHLIGHTS ── -->
+    ${sectionTitle("MTD Highlights", "#dc2626", "📅")}
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:24px;">
+      <tr style="background:#f0f4ff;">
+        <td style="padding:8px 14px;font-size:11px;font-weight:700;color:#555;text-transform:uppercase;border-bottom:1px solid #dde4f0;">Metric</td>
+        <td style="padding:8px 14px;font-size:11px;font-weight:700;color:${JCP_PRIMARY};text-transform:uppercase;text-align:right;border-bottom:1px solid #dde4f0;">Gross MTD</td>
+        <td style="padding:8px 14px;font-size:11px;font-weight:700;color:#1a7f37;text-transform:uppercase;text-align:right;border-bottom:1px solid #dde4f0;">Net MTD</td>
+      </tr>
+      ${summaryRow("MRP", formatCurrency(metrics.mtd!.grossMrp), formatCurrency(metrics.mtd!.netMrp), false)}
+      ${summaryRow("Revenue", formatCurrency(metrics.mtd!.grossRevenue), formatCurrency(metrics.mtd!.netRevenue), true)}
+      ${summaryRow("Orders", formatNumber(metrics.mtd!.grossOrders), formatNumber(metrics.mtd!.netOrders), false)}
+      ${detailRow("Discount %", metrics.mtd!.discountPct, true)}
+      ${detailRow("AOV", formatCurrency(metrics.mtd!.aov), false)}
+      ${detailRow("ASP", formatCurrency(metrics.mtd!.asp), true)}
+      ${detailRow("UPT", metrics.mtd!.upt.toFixed(2), false)}
+    </table>` : ""}
 
-        <!-- ── FOOTER ── -->
-        <tr>
-          <td style="background:${JCP_DARK};border-radius:0 0 12px 12px;padding:24px 32px;">
-            <table width="100%" cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td>
-                  <div style="color:#aac4e8;font-size:12px;line-height:1.7;">
-                    <strong style="color:#ffffff;">JioCommerce Platform</strong><br />
-                    Powered by Fynd · Reliance Retail<br />
-                    <a href="${siteUrl}" style="color:${JCP_ACCENT};text-decoration:none;">${siteUrl}</a>
-                  </div>
-                </td>
-                <td align="right" style="vertical-align:top;">
-                  <div style="color:#aac4e8;font-size:11px;line-height:1.7;text-align:right;">
-                    You received this because you're subscribed<br />
-                    to JCP performance updates.<br />
-                    <a href="${unsubscribeUrl}" style="color:#aac4e8;text-decoration:underline;">Unsubscribe</a>
-                  </div>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
+` : `
+    <!-- FALLBACK: Pending or Empty Data Notice -->
+    <div style="background:#fff8e1;border:1px solid #ffc107;border-radius:8px;padding:24px;margin-bottom:24px;text-align:center;">
+      <div style="font-size:28px;margin-bottom:10px;">📊</div>
+      <div style="font-size:15px;font-weight:700;color:#856404;margin-bottom:8px;">
+        ${isPending ? "CSV Data Pending" : "No Metrics Available"}
+      </div>
+      <div style="font-size:13px;color:#856404;line-height:1.6;">
+        ${isPending
+          ? "This campaign was detected from Slack but the CSV has not been uploaded yet.<br/>Upload the CSV in the admin panel to populate performance metrics."
+          : "The CSV was uploaded but no metrics could be parsed.<br/>Please check the CSV format in the admin panel."
+        }
+      </div>
+    </div>
+`}
 
-      </table>
-    </td></tr>
-  </table>
+    <!-- CTA BUTTON -->
+    <div style="text-align:center;margin:24px 0 8px;">
+      <a href="${siteUrl}/update-log"
+         style="display:inline-block;background:${JCP_PRIMARY};color:#ffffff;text-decoration:none;
+                font-size:14px;font-weight:600;padding:12px 32px;border-radius:6px;letter-spacing:0.3px;">
+        View Full Update Log →
+      </a>
+    </div>
 
-${trackingPixelUrl ? `
-  <!-- Open-tracking pixel (1×1 transparent GIF) -->
-  <img src="${trackingPixelUrl}" width="1" height="1" alt="" style="display:none;width:1px;height:1px;border:0;" />` : ""}
+  </td></tr>
+
+  <!-- FOOTER -->
+  <tr>
+    <td style="background:${JCP_DARK};border-radius:0 0 12px 12px;padding:22px 32px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td>
+          <div style="color:#7fa8d0;font-size:12px;line-height:1.8;">
+            <strong style="color:#ffffff;">JioCommerce Platform</strong><br />
+            Powered by Fynd · Reliance Retail<br />
+            <a href="${siteUrl}" style="color:${JCP_ACCENT};text-decoration:none;">${siteUrl}</a>
+          </div>
+        </td>
+        <td align="right" style="vertical-align:top;">
+          <div style="color:#7fa8d0;font-size:11px;line-height:1.8;text-align:right;">
+            You received this because you're subscribed<br />
+            to JCP performance updates.<br />
+            <a href="${unsubscribeUrl}" style="color:#7fa8d0;text-decoration:underline;">Unsubscribe</a>
+          </div>
+        </td>
+      </tr></table>
+    </td>
+  </tr>
+
+</table>
+</td></tr>
+</table>
+
+${trackingPixelUrl ? `<img src="${trackingPixelUrl}" width="1" height="1" alt="" style="display:none;width:1px;height:1px;border:0;" />` : ""}
 </body>
 </html>`;
 }

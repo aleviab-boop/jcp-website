@@ -228,3 +228,19 @@
 - [x] Fixed all 3 parsedData casts in newsletterSender.ts to use null-safe coalesce
 - [x] Updated newsletter.test.ts assertions to match new fallback message text
 - [x] All 16 vitest tests pass, 0 TypeScript errors, checkpoint saved
+
+## Newsletter CSV Parser Fix (Real Format)
+- [ ] Fetch actual CSV from Slack #for-jcpnewsletter to inspect real structure
+- [ ] Fix CSV parser to match the real Tira_Standard_Dashboard-Prod.csv format
+- [ ] Update email template to render metrics correctly from real data
+- [ ] Test: parse real CSV → preview email shows correct metrics → send test email
+- [ ] TypeScript 0 errors, all tests pass, checkpoint saved
+
+## Newsletter CSV Parser Fix (Real Format)
+- [x] Fetched real Tira_Standard_Dashboard-Prod.csv from user (47 rows, 12 cols)
+- [x] Inspected all sections: Order Summary (rows 2-5), Order Wise (6-11), Bag Wise (12-16), Source Wise (17-21), MTD (22-46)
+- [x] Fixed all column indices: Order Wise (cols 4,5,7,9,11), Bag Wise (cols 5,6,8,9,10), Source Wise (cols 9,10 for %)
+- [x] Fixed period label: col 9 of row 0 = 'Mar 1, 2026 - Mar 17, 2026'
+- [x] Rewrote email template: Gross/Net side-by-side table with GROSS/NET badges, metric cards, Order Wise, Bag Wise, Source Wise, MTD sections
+- [x] Updated vitest tests with real CSV mock data and correct assertions
+- [x] All 18 tests pass, 0 TypeScript errors, checkpoint saved
