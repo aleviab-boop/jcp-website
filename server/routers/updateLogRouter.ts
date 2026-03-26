@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { desc, eq, like, and } from "drizzle-orm";
+import { desc, eq, like, and, sql } from "drizzle-orm";
 import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { getDb } from "../db";
@@ -32,7 +32,7 @@ export const updateLogRouter = router({
       const allEntries = await db
         .select()
         .from(updateLogEntries)
-        .where(eq(updateLogEntries.isPublished, true))
+        .where(sql`${updateLogEntries.isPublished} = 1`)
         .orderBy(desc(updateLogEntries.publishedAt));
 
       // Filter in memory for simplicity (category + search)
@@ -70,7 +70,7 @@ export const updateLogRouter = router({
       const rows = await db
         .select()
         .from(updateLogEntries)
-        .where(and(eq(updateLogEntries.id, input.id), eq(updateLogEntries.isPublished, true)))
+        .where(and(eq(updateLogEntries.id, input.id), sql`${updateLogEntries.isPublished} = 1`))
         .limit(1);
 
       if (!rows[0]) throw new TRPCError({ code: "NOT_FOUND" });

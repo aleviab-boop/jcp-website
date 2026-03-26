@@ -1,0 +1,14 @@
+{
+  "query": "SELECT id, title FROM update_log_entries WHERE id = 4;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT id, title FROM update_log_entries WHERE id = 4;",
+  "rows": [
+    {
+      "id": "4",
+      "title": "Token-based Metering for All Boltic Out-of-the-Box Services \\nWe’ve introduced automatic token deduction for Boltic integrations in workflows — aligned with our pricing model and with zero impact on e"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\n4\tToken-based Metering for All Boltic Out-of-the-Box Services \\nWe’ve introduced automatic token deduction for Boltic integrations in workflows — aligned with our pricing model and with zero impact on e\n",
+  "stderr": "",
+  "execution_time_ms": 1523
+}

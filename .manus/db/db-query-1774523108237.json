@@ -1,0 +1,16 @@
+{
+  "query": "SELECT id, LENGTH(title) as title_len, LOCATE('\\n', title) as newline_pos, LOCATE('\\\\n', title) as escaped_n_pos FROM update_log_entries ORDER BY id DESC LIMIT 3;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT id, LENGTH(title) as title_len, LOCATE('\\n', title) as newline_pos, LOCATE('\\\\n', title) as escaped_n_pos FROM update_log_entries ORDER BY id DESC LIMIT 3;",
+  "rows": [
+    {
+      "id": "4",
+      "title_len": "204",
+      "newline_pos": "0",
+      "escaped_n_pos": "61"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle_len\tnewline_pos\tescaped_n_pos\n4\t204\t0\t61\n",
+  "stderr": "",
+  "execution_time_ms": 1629
+}

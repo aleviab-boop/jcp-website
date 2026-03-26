@@ -1,0 +1,16 @@
+{
+  "query": "SELECT id, title, summary, isPublished FROM update_log_entries LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT id, title, summary, isPublished FROM update_log_entries LIMIT 5;",
+  "rows": [
+    {
+      "id": "1",
+      "title": "Token-based Metering for All Boltic Out-of-the-Box Services \\nWe\\u2019ve introduced automatic token deduction for Boltic integrations in workflows \\u2014 aligned with our pricing model and with zero i",
+      "summary": "new:\\n\\n\\u2022  AI Assistant \\u2014 \\u2318K \\/ Ctrl+K, describe changes in plain words, done\\n    \\u25e6 Before: Manually hunt through menus, configure each setting one by one\\n    \\u25e6 Now: Describe what you want in plain words \\u2014 fewer clicks, less menu navigation\\n\\n\\u2022  AI Image Generation \\u2014 generate images from text prompts inside the editor\\n    \\u25e6 Before: Leave editor \\u21",
+      "isPublished": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tsummary\tisPublished\n1\tToken-based Metering for All Boltic Out-of-the-Box Services \\nWe\\u2019ve introduced automatic token deduction for Boltic integrations in workflows \\u2014 aligned with our pricing model and with zero i\tnew:\\n\\n\\u2022  AI Assistant \\u2014 \\u2318K \\/ Ctrl+K, describe changes in plain words, done\\n    \\u25e6 Before: Manually hunt through menus, configure each setting one by one\\n    \\u25e6 Now: Describe what you want in plain words \\u2014 fewer clicks, less menu navigation\\n\\n\\u2022  AI Image Generation \\u2014 generate images from text prompts inside the editor\\n    \\u25e6 Before: Leave editor \\u21\t1\n",
+  "stderr": "",
+  "execution_time_ms": 1594
+}

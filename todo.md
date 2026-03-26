@@ -121,3 +121,11 @@
 - [x] Added Update Log section to Admin Dashboard sidebar + Sync button in Automation triggers
 - [x] Wired Slack sync into daily scheduler as Step 6/6 (runs automatically every 24 hours)
 - [x] TypeScript 0 errors, vitest 1 passed, dev server running
+
+## Update Log Bug Fixes
+- [x] Fix public UpdateLog page showing 0 entries despite published entries in admin
+- [x] Fix unicode escape sequences (\u2019, \u2014, etc.) showing raw in admin entry text
+- [x] Fix isPublished filter mismatch between DB storage and query (MySQL TINYINT vs boolean)
+- [x] Fix literal \n escape sequences in Slack message text (decode \n, \t, \r)
+- [x] Fix title extraction to stop at first newline (split on \n)
+- [x] Test end-to-end: sync → clean title → appears on public page (1 entry, isPublished: True)

@@ -68,12 +68,18 @@ async function fetchSlackReleaseNotes(limit = 50): Promise<SlackMessage[]> {
     if (tsMatch && textMatch) {
       const text = textMatch[1].trim();
       // Only include messages that look like release notes
+      const textLower = text.toLowerCase();
       if (
-        text.toLowerCase().includes("release note") ||
-        text.toLowerCase().includes("what's new") ||
-        text.toLowerCase().includes("we've launched") ||
-        text.toLowerCase().includes("we've introduced") ||
-        text.toLowerCase().includes("introducing")
+        textLower.includes("release note") ||
+        textLower.includes("what\u2019s new") ||
+        textLower.includes("what's new") ||
+        textLower.includes("we\u2019ve launched") ||
+        textLower.includes("we've launched") ||
+        textLower.includes("we\u2019ve introduced") ||
+        textLower.includes("we've introduced") ||
+        textLower.includes("introducing") ||
+        textLower.includes("what\\u2019s new") ||
+        textLower.includes("we\\u2019ve")
       ) {
         messages.push({
           ts: tsMatch[1],
@@ -108,8 +114,20 @@ interface ParsedReleaseNote {
   slackPermalink: string | null;
 }
 
-function cleanSlackText(text: string): string {
+function decodeUnicodeEscapes(text: string): string {
+  // Decode JSON-style unicode escapes like \u2019 → ' and \u2014 → —
+  // Also decode common escape sequences like \n, \t, \r
   return text
+    .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex) =>
+      String.fromCharCode(parseInt(hex, 16))
+    )
+    .replace(/\\n/g, "\n")
+    .replace(/\\t/g, "\t")
+    .replace(/\\r/g, "");
+}
+
+function cleanSlackText(text: string): string {
+  return decodeUnicodeEscapes(text)
     .replace(/<@[A-Z0-9]+\|([^>]+)>/g, "@$1") // User mentions
     .replace(/<@[A-Z0-9]+>/g, "@user") // User mentions without name
     .replace(/<!channel>/g, "@channel")
@@ -125,12 +143,13 @@ function cleanSlackText(text: string): string {
 }
 
 function extractTitle(text: string): string {
+  text = decodeUnicodeEscapes(text);
   // Try to find "Release Note: <title>" or "Release Note - <title>"
   const releaseNoteMatch = text.match(
     /Release Note[:\-–]\s*(?::[a-z_]+:)*\s*([^\n:]+)/i
   );
   if (releaseNoteMatch) {
-    return cleanSlackText(releaseNoteMatch[1]).trim().replace(/^[:\-–\s]+/, "").substring(0, 200);
+    return cleanSlackText(releaseNoteMatch[1]).trim().replace(/^[:\-–\s]+/, "").split("\n")[0].trim().substring(0, 200);
   }
 
   // Try "Introducing <feature>"
@@ -228,6 +247,7 @@ function extractTags(text: string, title: string, product: string | null): strin
 }
 
 function extractSummary(text: string): string {
+  text = decodeUnicodeEscapes(text);
   // Try to find "What's new" section
   const whatsNewMatch = text.match(/What['']s new[:\s]*([\s\S]+?)(?=\n\n:|\n:white_check_mark:|Team:|$)/i);
   if (whatsNewMatch) {
