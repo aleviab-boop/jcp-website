@@ -5,6 +5,7 @@ import { publicProcedure, router } from "./_core/trpc";
 import { contentRouter } from "./routers/contentRouter";
 import { approvalRouter } from "./routers/approvalRouter";
 import { automationRouter } from "./services/automation";
+import { updateLogRouter } from "./routers/updateLogRouter";
 
 export const appRouter = router({
   system: systemRouter,
@@ -21,6 +22,7 @@ export const appRouter = router({
   content: contentRouter,
   approval: approvalRouter,
   automation: automationRouter,
+  updateLog: updateLogRouter,
 });
 
 export type AppRouter = typeof appRouter;

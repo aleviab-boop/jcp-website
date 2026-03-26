@@ -111,3 +111,13 @@
 - [x] Inject heroImageKey into 26 pages using HeroSection component
 - [x] Inject hero image background into 7 pages using custom section tags (AboutUs, CaseStudies, ContactUs, Editions2024, Editions2025, Solutions, Pricing)
 - [x] TypeScript 0 errors, vitest 1 passed, all 33 pages have hero images
+
+## Slack Update Log Automation
+- [x] Explored Slack MCP tools - found #general (C024F70G3) packed with release notes
+- [x] Added update_log_entries table (slackMessageTs, title, summary, category, product, team, links, tags, isPublished)
+- [x] Built slackUpdateLog.ts: fetches, parses, deduplicates, and stores Slack release notes via MCP
+- [x] Added updateLogRouter.ts: syncFromSlack, adminList, list, stats, togglePublish, delete
+- [x] Rebuilt UpdateLog.tsx: live DB data, timeline by month, category filters, search, detail modal
+- [x] Added Update Log section to Admin Dashboard sidebar + Sync button in Automation triggers
+- [x] Wired Slack sync into daily scheduler as Step 6/6 (runs automatically every 24 hours)
+- [x] TypeScript 0 errors, vitest 1 passed, dev server running

@@ -14,6 +14,7 @@ import {
   refreshLandingPages,
   syncNavigation,
 } from "./dynamicContent";
+import { syncSlackReleaseNotes } from "./slackUpdateLog";
 
 /**
  * Daily Scheduler - Manages the complete autonomous pipeline:
@@ -289,12 +290,21 @@ async function runDailyCycle(): Promise<void> {
     }
 
     // ── Step 5: Sync navigation ─────────────────────────────────
-    console.log("[DailyScheduler] Step 5/5: Syncing navigation...");
+    console.log("[DailyScheduler] Step 5/6: Syncing navigation...");
     try {
       const navResult = await syncNavigation();
       report.push(`Navigation: ${navResult.added} added, ${navResult.removed} removed`);
     } catch (e: any) {
       report.push(`Navigation sync failed: ${e.message}`);
+    }
+
+    // ── Step 6: Sync Slack release notes ────────────────────────
+    console.log("[DailyScheduler] Step 6/6: Syncing Slack release notes...");
+    try {
+      const slackResult = await syncSlackReleaseNotes(50);
+      report.push(`Slack sync: ${slackResult.inserted} new release notes from #general (${slackResult.skipped} already stored)`);
+    } catch (e: any) {
+      report.push(`Slack sync failed: ${e.message}`);
     }
 
     lastRunTime = new Date();

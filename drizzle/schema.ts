@@ -329,3 +329,29 @@ export type DynamicPage = typeof dynamicPages.$inferSelect;
 export type HomepageContent = typeof homepageContent.$inferSelect;
 export type NavItem = typeof navItems.$inferSelect;
 export type EmailDigest = typeof emailDigests.$inferSelect;
+
+// Update Log Entries - synced from Slack #general release notes
+export const updateLogEntries = mysqlTable("update_log_entries", {
+  id: int("id").autoincrement().primaryKey(),
+  slackMessageTs: varchar("slackMessageTs", { length: 64 }).notNull().unique(),
+  slackChannelId: varchar("slackChannelId", { length: 64 }).notNull().default("C024F70G3"),
+  slackPermalink: text("slackPermalink"),
+  title: varchar("title", { length: 512 }).notNull(),
+  summary: text("summary").notNull(),
+  fullContent: longtext("fullContent").notNull(),
+  category: varchar("category", { length: 128 }).notNull().default("Product Update"),
+  product: varchar("product", { length: 256 }),
+  version: varchar("version", { length: 64 }),
+  author: varchar("author", { length: 256 }),
+  authorSlackId: varchar("authorSlackId", { length: 64 }),
+  team: json("team"),
+  links: json("links"),
+  tags: json("tags"),
+  publishedAt: timestamp("publishedAt").notNull(),
+  isPublished: boolean("isPublished").notNull().default(true),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type UpdateLogEntry = typeof updateLogEntries.$inferSelect;
+export type InsertUpdateLogEntry = typeof updateLogEntries.$inferInsert;

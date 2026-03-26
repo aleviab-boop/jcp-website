@@ -1,0 +1,402 @@
+/**
+ * Slack Update Log Sync Service
+ * Fetches release notes from Slack #general channel (C024F70G3),
+ * parses them into structured entries, and stores them in the DB.
+ */
+
+import { execSync } from "child_process";
+import { eq, desc } from "drizzle-orm";
+import { getDb } from "../db";
+import { updateLogEntries, InsertUpdateLogEntry } from "../../drizzle/schema";
+
+const SLACK_CHANNEL_ID = "C024F70G3";
+const SLACK_CHANNEL_NAME = "#general";
+
+// ─── MCP Caller ─────────────────────────────────────────────────────────────
+
+function callSlackMCP(tool: string, input: Record<string, unknown>): string {
+  try {
+    const inputJson = JSON.stringify(input).replace(/'/g, "'\\''");
+    const result = execSync(
+      `manus-mcp-cli tool call ${tool} --server slack --input '${inputJson}'`,
+      { encoding: "utf8", timeout: 30000, maxBuffer: 10 * 1024 * 1024 }
+    );
+    // Extract JSON result from the output
+    const jsonMatch = result.match(/Tool execution result:\n([\s\S]+)/);
+    return jsonMatch ? jsonMatch[1].trim() : result;
+  } catch (err: unknown) {
+    const error = err as { stdout?: string; stderr?: string; message?: string };
+    console.error(`[SlackSync] MCP call failed for ${tool}:`, error?.message);
+    return error?.stdout || "";
+  }
+}
+
+// ─── Slack Message Fetcher ───────────────────────────────────────────────────
+
+interface SlackMessage {
+  ts: string;
+  text: string;
+  user: string;
+  userName: string;
+  permalink?: string;
+  replyCount?: number;
+}
+
+async function fetchSlackReleaseNotes(limit = 50): Promise<SlackMessage[]> {
+  console.log(`[SlackSync] Fetching messages from ${SLACK_CHANNEL_NAME}...`);
+
+  // Search for release notes specifically
+  const searchResult = callSlackMCP("slack_search_public", {
+    query: `Release Note in:${SLACK_CHANNEL_NAME}`,
+    limit,
+    sort: "timestamp",
+    sort_dir: "desc",
+    include_context: false,
+  });
+
+  const messages: SlackMessage[] = [];
+
+  // Parse the markdown-formatted search results
+  const messageBlocks = searchResult.split(/---\n/).filter((b) => b.trim());
+
+  for (const block of messageBlocks) {
+    const tsMatch = block.match(/Message_ts:\s*([\d.]+)/);
+    const fromMatch = block.match(/From:\s*(.+?)\s*\(ID:\s*(U[A-Z0-9]+)\)/);
+    const permalinkMatch = block.match(/Permalink:\s*\[link\]\(([^)]+)\)/);
+    const textMatch = block.match(/Text:\s*([\s\S]+?)(?=\n---|\n###|$)/);
+
+    if (tsMatch && textMatch) {
+      const text = textMatch[1].trim();
+      // Only include messages that look like release notes
+      if (
+        text.toLowerCase().includes("release note") ||
+        text.toLowerCase().includes("what's new") ||
+        text.toLowerCase().includes("we've launched") ||
+        text.toLowerCase().includes("we've introduced") ||
+        text.toLowerCase().includes("introducing")
+      ) {
+        messages.push({
+          ts: tsMatch[1],
+          text,
+          user: fromMatch?.[2] || "unknown",
+          userName: fromMatch?.[1] || "Unknown",
+          permalink: permalinkMatch?.[1],
+        });
+      }
+    }
+  }
+
+  console.log(`[SlackSync] Found ${messages.length} release note messages`);
+  return messages;
+}
+
+// ─── Message Parser ──────────────────────────────────────────────────────────
+
+interface ParsedReleaseNote {
+  title: string;
+  summary: string;
+  fullContent: string;
+  category: string;
+  product: string | null;
+  version: string | null;
+  author: string;
+  authorSlackId: string;
+  team: { role: string; name: string }[];
+  links: { label: string; url: string }[];
+  tags: string[];
+  publishedAt: Date;
+  slackPermalink: string | null;
+}
+
+function cleanSlackText(text: string): string {
+  return text
+    .replace(/<@[A-Z0-9]+\|([^>]+)>/g, "@$1") // User mentions
+    .replace(/<@[A-Z0-9]+>/g, "@user") // User mentions without name
+    .replace(/<!channel>/g, "@channel")
+    .replace(/<!here>/g, "@here")
+    .replace(/<([^|>]+)\|([^>]+)>/g, "$2") // Links with label
+    .replace(/<(https?:\/\/[^>]+)>/g, "$1") // Plain links
+    .replace(/:[a-z_]+:/g, "") // Emoji codes
+    .replace(/\*([^*]+)\*/g, "$1") // Bold
+    .replace(/_([^_]+)_/g, "$1") // Italic
+    .replace(/`([^`]+)`/g, "$1") // Code
+    .replace(/\n{3,}/g, "\n\n") // Multiple newlines
+    .trim();
+}
+
+function extractTitle(text: string): string {
+  // Try to find "Release Note: <title>" or "Release Note - <title>"
+  const releaseNoteMatch = text.match(
+    /Release Note[:\-–]\s*(?::[a-z_]+:)*\s*([^\n:]+)/i
+  );
+  if (releaseNoteMatch) {
+    return cleanSlackText(releaseNoteMatch[1]).trim().replace(/^[:\-–\s]+/, "").substring(0, 200);
+  }
+
+  // Try "Introducing <feature>"
+  const introducingMatch = text.match(/Introducing\s+([^\n]+)/i);
+  if (introducingMatch) {
+    return cleanSlackText(introducingMatch[1]).trim().substring(0, 200);
+  }
+
+  // Try first non-empty line
+  const firstLine = text.split("\n").find((l) => l.trim().length > 10);
+  return cleanSlackText(firstLine || "Product Update").substring(0, 200);
+}
+
+function extractProduct(text: string, title: string): string | null {
+  // Common Fynd products
+  const products = [
+    "Boltic", "Store OS", "Kaily", "Fynd Academy", "Theme Editor",
+    "Magic Canvas", "Pixelbin", "Retail Account", "JCP", "JioCommerce",
+    "OmniPOS", "Endless Aisle", "Fynd Create", "Fynd Snap",
+    "Inventory", "Order Management", "Catalog", "Warehouse",
+  ];
+  const combined = `${title} ${text}`.toLowerCase();
+  for (const product of products) {
+    if (combined.includes(product.toLowerCase())) return product;
+  }
+  return null;
+}
+
+function extractCategory(text: string, title: string): string {
+  const combined = `${title} ${text}`.toLowerCase();
+  if (combined.includes("ai") || combined.includes("machine learning") || combined.includes("llm")) return "AI & ML";
+  if (combined.includes("security") || combined.includes("mdm") || combined.includes("compliance")) return "Security";
+  if (combined.includes("api") || combined.includes("integration") || combined.includes("sdk")) return "API & Integrations";
+  if (combined.includes("performance") || combined.includes("uptime") || combined.includes("latency")) return "Performance";
+  if (combined.includes("billing") || combined.includes("pricing") || combined.includes("token") || combined.includes("plan")) return "Billing & Plans";
+  if (combined.includes("ui") || combined.includes("design") || combined.includes("editor") || combined.includes("theme")) return "UI/UX";
+  if (combined.includes("analytics") || combined.includes("dashboard") || combined.includes("report")) return "Analytics";
+  if (combined.includes("order") || combined.includes("fulfillment") || combined.includes("shipping")) return "Order Management";
+  if (combined.includes("inventory") || combined.includes("warehouse") || combined.includes("stock")) return "Inventory";
+  if (combined.includes("store") || combined.includes("pos") || combined.includes("in-store")) return "In-Store Commerce";
+  return "Product Update";
+}
+
+function extractTeam(text: string): { role: string; name: string }[] {
+  const team: { role: string; name: string }[] = [];
+  const teamSection = text.match(/Team[:\s]*([\s\S]+?)(?=\n\n|\n:|\nSpecial|$)/i);
+  if (!teamSection) return team;
+
+  const lines = teamSection[1].split("\n");
+  for (const line of lines) {
+    const roleMatch = line.match(/([A-Za-z\s]+):\s*<@[A-Z0-9]+\|([^>]+)>/);
+    if (roleMatch) {
+      team.push({ role: roleMatch[1].trim(), name: roleMatch[2].trim() });
+    }
+  }
+  return team;
+}
+
+function extractLinks(text: string): { label: string; url: string }[] {
+  const links: { label: string; url: string }[] = [];
+  const linkRegex = /<([^|>]+)\|([^>]+)>/g;
+  let match;
+  while ((match = linkRegex.exec(text)) !== null) {
+    const url = match[1];
+    const label = match[2];
+    if (url.startsWith("http") && !url.includes("slack.com")) {
+      links.push({ label: cleanSlackText(label), url });
+    }
+  }
+  // Also plain URLs
+  const plainUrlRegex = /<(https?:\/\/[^>]+)>/g;
+  while ((match = plainUrlRegex.exec(text)) !== null) {
+    const url = match[1];
+    if (!url.includes("slack.com") && !links.find((l) => l.url === url)) {
+      links.push({ label: url.replace(/https?:\/\//, "").split("/")[0], url });
+    }
+  }
+  return links.slice(0, 10);
+}
+
+function extractTags(text: string, title: string, product: string | null): string[] {
+  const tags = new Set<string>();
+  if (product) tags.add(product);
+
+  const keywords = [
+    "AI", "automation", "API", "integration", "performance", "security",
+    "billing", "analytics", "mobile", "dashboard", "editor", "theme",
+    "order", "inventory", "fulfillment", "store", "POS", "checkout",
+  ];
+  const combined = `${title} ${text}`.toLowerCase();
+  for (const kw of keywords) {
+    if (combined.includes(kw.toLowerCase())) tags.add(kw);
+  }
+  return Array.from(tags).slice(0, 8);
+}
+
+function extractSummary(text: string): string {
+  // Try to find "What's new" section
+  const whatsNewMatch = text.match(/What['']s new[:\s]*([\s\S]+?)(?=\n\n:|\n:white_check_mark:|Team:|$)/i);
+  if (whatsNewMatch) {
+    const summary = cleanSlackText(whatsNewMatch[1]).substring(0, 400);
+    return summary || cleanSlackText(text).substring(0, 300);
+  }
+
+  // Use first paragraph after title
+  const lines = cleanSlackText(text).split("\n").filter((l) => l.trim().length > 20);
+  return lines.slice(1, 3).join(" ").substring(0, 300) || lines[0]?.substring(0, 300) || "Product update from Fynd.";
+}
+
+function parseSlackMessage(msg: SlackMessage): ParsedReleaseNote {
+  const title = extractTitle(msg.text);
+  const product = extractProduct(msg.text, title);
+  const category = extractCategory(msg.text, title);
+  const team = extractTeam(msg.text);
+  const links = extractLinks(msg.text);
+  const tags = extractTags(msg.text, title, product);
+  const summary = extractSummary(msg.text);
+  const fullContent = cleanSlackText(msg.text);
+
+  // Parse timestamp to Date
+  const publishedAt = new Date(parseFloat(msg.ts) * 1000);
+
+  return {
+    title,
+    summary,
+    fullContent,
+    category,
+    product,
+    version: null,
+    author: msg.userName,
+    authorSlackId: msg.user,
+    team,
+    links,
+    tags,
+    publishedAt,
+    slackPermalink: msg.permalink || null,
+  };
+}
+
+// ─── DB Sync ─────────────────────────────────────────────────────────────────
+
+export interface SlackSyncResult {
+  fetched: number;
+  inserted: number;
+  skipped: number;
+  errors: number;
+  entries: Array<{ title: string; publishedAt: Date; isNew: boolean }>;
+}
+
+export async function syncSlackReleaseNotes(limit = 50): Promise<SlackSyncResult> {
+  const result: SlackSyncResult = {
+    fetched: 0,
+    inserted: 0,
+    skipped: 0,
+    errors: 0,
+    entries: [],
+  };
+
+  try {
+    const db = await getDb();
+    if (!db) throw new Error("Database not available");
+
+    const messages = await fetchSlackReleaseNotes(limit);
+    result.fetched = messages.length;
+
+    for (const msg of messages) {
+      try {
+        // Check if already synced
+        const existing = await db
+          .select({ id: updateLogEntries.id })
+          .from(updateLogEntries)
+          .where(eq(updateLogEntries.slackMessageTs, msg.ts))
+          .limit(1);
+
+        if (existing.length > 0) {
+          result.skipped++;
+          result.entries.push({
+            title: extractTitle(msg.text),
+            publishedAt: new Date(parseFloat(msg.ts) * 1000),
+            isNew: false,
+          });
+          continue;
+        }
+
+        const parsed = parseSlackMessage(msg);
+
+        const entry: InsertUpdateLogEntry = {
+          slackMessageTs: msg.ts,
+          slackChannelId: SLACK_CHANNEL_ID,
+          slackPermalink: parsed.slackPermalink,
+          title: parsed.title,
+          summary: parsed.summary,
+          fullContent: parsed.fullContent,
+          category: parsed.category,
+          product: parsed.product,
+          version: parsed.version,
+          author: parsed.author,
+          authorSlackId: parsed.authorSlackId,
+          team: parsed.team as unknown as null,
+          links: parsed.links as unknown as null,
+          tags: parsed.tags as unknown as null,
+          publishedAt: parsed.publishedAt,
+          isPublished: true,
+        };
+
+        await db.insert(updateLogEntries).values(entry);
+        result.inserted++;
+        result.entries.push({
+          title: parsed.title,
+          publishedAt: parsed.publishedAt,
+          isNew: true,
+        });
+
+        console.log(`[SlackSync] Inserted: "${parsed.title}"`);
+      } catch (err) {
+        console.error(`[SlackSync] Error processing message ${msg.ts}:`, err);
+        result.errors++;
+      }
+    }
+
+    console.log(
+      `[SlackSync] Done. Fetched: ${result.fetched}, Inserted: ${result.inserted}, Skipped: ${result.skipped}, Errors: ${result.errors}`
+    );
+  } catch (err) {
+    console.error("[SlackSync] Fatal error:", err);
+    result.errors++;
+  }
+
+  return result;
+}
+
+// ─── DB Queries ──────────────────────────────────────────────────────────────
+
+export async function getUpdateLogEntries(options?: {
+  limit?: number;
+  offset?: number;
+  category?: string;
+  publishedOnly?: boolean;
+}) {
+  const db = await getDb();
+  if (!db) return [];
+
+  const query = db
+    .select()
+    .from(updateLogEntries)
+    .orderBy(desc(updateLogEntries.publishedAt))
+    .limit(options?.limit ?? 50)
+    .offset(options?.offset ?? 0);
+
+  return query;
+}
+
+export async function getUpdateLogStats() {
+  const db = await getDb();
+  if (!db) return { total: 0, categories: [] };
+
+  const all = await db
+    .select({
+      id: updateLogEntries.id,
+      category: updateLogEntries.category,
+      publishedAt: updateLogEntries.publishedAt,
+    })
+    .from(updateLogEntries)
+    .orderBy(desc(updateLogEntries.publishedAt));
+
+  const categorySet = new Set(all.map((e) => e.category));
+  const categories = Array.from(categorySet);
+  return { total: all.length, categories };
+}

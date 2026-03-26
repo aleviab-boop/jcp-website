@@ -17,7 +17,7 @@ import {
   Newspaper, FileText, Layers, Settings, Users, Navigation, Home,
   ChevronRight, PlusCircle, Edit2, ArrowRight, Database, Activity,
   CheckCircle2, XCircle, ArrowUpCircle, Info, List, Search, Filter,
-  LayoutDashboard, Bot, Tag, Link as LinkIcon, Save, X, ExternalLink,
+  LayoutDashboard, Bot, Tag, Link as LinkIcon, Save, X, ExternalLink, MessageSquare,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { BlogEditor, FeaturedImageUploader, SeoTipsPanel } from "@/components/BlogEditor";
@@ -38,6 +38,7 @@ const NAV_SECTIONS = [
   { id: "sources",     label: "Scraping Sources", icon: Database },
   { id: "users",       label: "Users",            icon: Users },
   { id: "config",      label: "System Config",    icon: Settings },
+  { id: "updatelog",   label: "Update Log",       icon: MessageSquare },
 ];
 
 // ─── Status Badge ────────────────────────────────────────────────────────────
@@ -1102,6 +1103,7 @@ function AutomationSection() {
   const seedDefaults = trpc.automation.seedDefaults.useMutation({ onSuccess: (d) => { toast.success(d.message || 'Defaults seeded!'); } });
   const publishChange = trpc.automation.publishChange.useMutation({ onSuccess: () => { toast.success("Change published"); changesQ.refetch(); } });
   const rejectChange = trpc.automation.rejectChange.useMutation({ onSuccess: () => { toast.success("Change rejected"); changesQ.refetch(); } });
+  const syncSlack = trpc.updateLog.syncFromSlack.useMutation({ onSuccess: (d) => { toast.success(d.message); } });
 
   const sch = schedulerQ.data;
   const s = statsQ.data;
@@ -1163,6 +1165,7 @@ function AutomationSection() {
             { label: "Sync Navigation", desc: "Sync nav items with dynamic pages", icon: Navigation, action: () => syncNav.mutate(), loading: syncNav.isPending },
             { label: "Seed Defaults", desc: "Seed sources, topics, config & homepage", icon: Database, action: () => seedDefaults.mutate(), loading: seedDefaults.isPending },
             { label: "Seed Sources Only", desc: "Add default scraping sources only", icon: Database, action: () => seedSources.mutate(), loading: seedSources.isPending },
+            { label: "Sync Slack Release Notes", desc: "Pull latest release notes from #general", icon: MessageSquare, action: () => syncSlack.mutate({ limit: 100 }), loading: syncSlack.isPending },
           ].map(item => (
             <Card key={item.label} className="hover:shadow-sm transition-shadow cursor-pointer" onClick={item.action}>
               <CardContent className="p-4 flex items-start gap-3">
@@ -1494,6 +1497,141 @@ function UsersSection() {
   );
 }
 
+// ─── Section: Update Log ────────────────────────────────────────────────────
+function UpdateLogSection() {
+  const [limit, setLimit] = useState(50);
+  const listQ = trpc.updateLog.adminList.useQuery({ limit, offset: 0 });
+  const syncMut = trpc.updateLog.syncFromSlack.useMutation({
+    onSuccess: (d) => {
+      toast.success(d.message);
+      listQ.refetch();
+    },
+    onError: (e) => toast.error(e.message),
+  });
+  const toggleMut = trpc.updateLog.togglePublish.useMutation({
+    onSuccess: () => { toast.success("Visibility updated"); listQ.refetch(); },
+  });
+  const deleteMut = trpc.updateLog.delete.useMutation({
+    onSuccess: () => { toast.success("Entry deleted"); listQ.refetch(); },
+  });
+
+  const entries = listQ.data?.entries ?? [];
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-bold">Update Log</h2>
+          <p className="text-sm text-muted-foreground">Sync release notes from Slack #general and manage what's visible on the public Update Log page.</p>
+        </div>
+        <Button
+          onClick={() => syncMut.mutate({ limit: 100 })}
+          disabled={syncMut.isPending}
+          className="gap-2 shrink-0 bg-[#4a154b] hover:bg-[#611f69] text-white"
+        >
+          {syncMut.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <MessageSquare className="w-4 h-4" />}
+          {syncMut.isPending ? "Syncing..." : "Sync from Slack #general"}
+        </Button>
+      </div>
+
+      {syncMut.data && (
+        <Card className="border-green-200 bg-green-50">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-2 text-green-800 text-sm">
+              <CheckCircle className="w-4 h-4" />
+              <span className="font-medium">{syncMut.data.message}</span>
+            </div>
+            {syncMut.data.newEntries.length > 0 && (
+              <div className="mt-2 text-xs text-green-700">
+                New entries: {syncMut.data.newEntries.slice(0, 5).join(" · ")}
+                {syncMut.data.newEntries.length > 5 && ` +${syncMut.data.newEntries.length - 5} more`}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
+      <Card>
+        <CardHeader className="pb-3">
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-base">All Entries ({entries.length})</CardTitle>
+            <Button variant="ghost" size="sm" onClick={() => listQ.refetch()} className="gap-1">
+              <RefreshCw className="w-3.5 h-3.5" /> Refresh
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {listQ.isLoading ? (
+            <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin" /></div>
+          ) : entries.length === 0 ? (
+            <div className="text-center py-12 text-muted-foreground">
+              <MessageSquare className="w-10 h-10 mx-auto mb-3 opacity-30" />
+              <p className="text-sm">No entries yet. Click "Sync from Slack #general" to pull release notes.</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {entries.map((entry: any) => (
+                <div key={entry.id} className="flex items-start gap-3 p-3 rounded-lg border hover:bg-muted/30 transition-colors">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-1 flex-wrap">
+                      <StatusBadge status={entry.isPublished ? "published" : "draft"} />
+                      <Badge variant="outline" className="text-xs">{entry.category}</Badge>
+                      {entry.product && <Badge variant="secondary" className="text-xs">{entry.product}</Badge>}
+                      <span className="text-xs text-muted-foreground ml-auto">
+                        {new Date(entry.publishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                      </span>
+                    </div>
+                    <p className="text-sm font-medium line-clamp-1">{entry.title}</p>
+                    <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{entry.summary}</p>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="h-7 px-2 text-xs"
+                      onClick={() => toggleMut.mutate({ id: entry.id, isPublished: !entry.isPublished })}
+                      disabled={toggleMut.isPending}
+                    >
+                      {entry.isPublished ? <XCircle className="w-3.5 h-3.5 text-orange-500" /> : <CheckCircle className="w-3.5 h-3.5 text-green-500" />}
+                      {entry.isPublished ? "Unpublish" : "Publish"}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="h-7 px-2 text-red-500 hover:text-red-700"
+                      onClick={() => { if (confirm("Delete this entry?")) deleteMut.mutate({ id: entry.id }); }}
+                      disabled={deleteMut.isPending}
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card className="bg-[#4a154b]/5 border-[#4a154b]/20">
+        <CardContent className="p-4">
+          <div className="flex items-start gap-3">
+            <MessageSquare className="w-5 h-5 text-[#4a154b] mt-0.5 shrink-0" />
+            <div className="text-sm">
+              <p className="font-medium text-[#4a154b] mb-1">How it works</p>
+              <p className="text-muted-foreground text-xs leading-relaxed">
+                Clicking "Sync from Slack #general" fetches the latest messages from your Slack workspace's #general channel,
+                uses AI to identify and parse release notes, and stores them in the database.
+                Only entries marked as <strong>Published</strong> appear on the public <a href="/update-log" target="_blank" className="underline">Update Log page</a>.
+                Sync regularly or set up the daily scheduler to auto-sync.
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
 // ─── Section: System Config ──────────────────────────────────────────────────
 function ConfigSection() {
   const [editKey, setEditKey] = useState<string | null>(null);
@@ -1688,6 +1826,7 @@ export default function AdminDashboard() {
     sources: <SourcesSection />,
     users: <UsersSection />,
     config: <ConfigSection />,
+    updatelog: <UpdateLogSection />,
   };
 
   return (
