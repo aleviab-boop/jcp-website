@@ -95,8 +95,8 @@ function Router() {
       <Route path="/inventory-aggregation" component={InventoryAggregation} />
       <Route path="/global-commerce" component={GlobalCommerce} />
       <Route path="/supply-chain-logistics" component={SupplyChainLogistics} />
-      <Route path="/cart-and-checkout" component={CartCheckout} />
-      <Route path="/returns-and-refunds" component={ReturnRefund} />
+      <Route path="/cart-checkout" component={CartCheckout} />
+      <Route path="/return-refund" component={ReturnRefund} />
       <Route path="/fulfillment-optimization" component={FulfillmentOptimization} />
       <Route path="/abandoned-cart" component={AbandonedCart} />
       <Route path="/endless-aisle" component={EndlessAisle} />

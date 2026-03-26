@@ -180,3 +180,11 @@
 - [x] Added animate-marquee keyframe to index.css
 - [x] Added Trusted Brands admin section to AdminDashboard sidebar with logo grid, toggle active, edit/delete, add brand dialog
 - [x] TypeScript 0 errors, vitest 1 passed, checkpoint saved
+
+## Cart & Checkout + Returns & Refunds Page Rebuild
+- [x] Diagnosed 404: nav links to /cart-checkout & /return-refund but App.tsx had /cart-and-checkout & /returns-and-refunds
+- [x] Fixed route slugs in App.tsx to match nav links
+- [x] Scraped jiocommerce.io for both pages (features, metrics, FAQs, CTAs)
+- [x] Rebuilt CartCheckout.tsx: 9 features, 4 metrics, 6 benefits, 5 FAQs, dual CTAs, cart-checkout hero image
+- [x] Rebuilt ReturnRefund.tsx: 9 features, 4 metrics, 6 benefits, 5 FAQs, dual CTAs, return-refund hero image
+- [x] Both routes return HTTP 200, TypeScript 0 errors, vitest 1 passed, checkpoint saved
