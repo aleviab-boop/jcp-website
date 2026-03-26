@@ -23,6 +23,7 @@ import { useState, useEffect } from "react";
 import { BlogEditor, FeaturedImageUploader, SeoTipsPanel } from "@/components/BlogEditor";
 import { toast } from "sonner";
 import { Link } from "wouter";
+import AdminNewsletter from "./AdminNewsletter";
 
 // ─── Sidebar Nav Config ──────────────────────────────────────────────────────
 const NAV_SECTIONS = [
@@ -40,6 +41,7 @@ const NAV_SECTIONS = [
   { id: "config",      label: "System Config",    icon: Settings },
   { id: "updatelog",   label: "Update Log",       icon: MessageSquare },
   { id: "trustedbrands", label: "Trusted Brands",  icon: Globe },
+  { id: "newsletter",    label: "Newsletter",       icon: Newspaper },
 ];
 
 // ─── Status Badge ────────────────────────────────────────────────────────────
@@ -1897,6 +1899,11 @@ function TrustedBrandsSection() {
   );
 }
 
+// ─── Newsletter Section ─────────────────────────────────────────────────────
+function NewsletterSection() {
+  return <AdminNewsletter />;
+}
+
 // ─── Main Admin Dashboard ────────────────────────────────────────────────────
 export default function AdminDashboard() {
   const { user, loading } = useAuth();
@@ -1967,6 +1974,7 @@ export default function AdminDashboard() {
     config: <ConfigSection />,
     updatelog: <UpdateLogSection />,
     trustedbrands: <TrustedBrandsSection />,
+    newsletter: <NewsletterSection />,
   };
 
   return (

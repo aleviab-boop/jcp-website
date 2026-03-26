@@ -369,3 +369,51 @@ export const trustedBrands = mysqlTable("trusted_brands", {
 });
 export type TrustedBrand = typeof trustedBrands.$inferSelect;
 export type InsertTrustedBrand = typeof trustedBrands.$inferInsert;
+
+// ─── Newsletter Subscribers ────────────────────────────────────────────────────
+export const newsletterSubscribers = mysqlTable("newsletter_subscribers", {
+  id: int("id").autoincrement().primaryKey(),
+  email: varchar("email", { length: 320 }).notNull().unique(),
+  name: varchar("name", { length: 255 }),
+  isActive: boolean("isActive").notNull().default(true),
+  unsubscribeToken: varchar("unsubscribeToken", { length: 128 }).notNull(),
+  subscribedAt: timestamp("subscribedAt").defaultNow().notNull(),
+  unsubscribedAt: timestamp("unsubscribedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
+export type InsertNewsletterSubscriber = typeof newsletterSubscribers.$inferInsert;
+
+// ─── Newsletter Campaigns ──────────────────────────────────────────────────────
+export const newsletterCampaigns = mysqlTable("newsletter_campaigns", {
+  id: int("id").autoincrement().primaryKey(),
+  subject: varchar("subject", { length: 500 }).notNull(),
+  periodLabel: varchar("periodLabel", { length: 128 }),   // e.g. "Mar 1–15, 2026"
+  csvSlackTs: varchar("csvSlackTs", { length: 64 }),       // Slack message ts of the CSV upload
+  csvFileName: varchar("csvFileName", { length: 255 }),
+  parsedData: json("parsedData"),                          // structured metrics from CSV
+  htmlContent: longtext("htmlContent"),                    // rendered email HTML
+  status: mysqlEnum("status", ["draft", "sending", "sent", "failed"]).notNull().default("draft"),
+  recipientCount: int("recipientCount").default(0),
+  sentCount: int("sentCount").default(0),
+  failedCount: int("failedCount").default(0),
+  scheduledFor: timestamp("scheduledFor"),
+  sentAt: timestamp("sentAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type NewsletterCampaign = typeof newsletterCampaigns.$inferSelect;
+export type InsertNewsletterCampaign = typeof newsletterCampaigns.$inferInsert;
+
+// ─── Newsletter Send Log ───────────────────────────────────────────────────────
+export const newsletterSendLog = mysqlTable("newsletter_send_log", {
+  id: int("id").autoincrement().primaryKey(),
+  campaignId: int("campaignId").notNull(),
+  subscriberId: int("subscriberId").notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  status: mysqlEnum("status", ["sent", "failed", "bounced"]).notNull().default("sent"),
+  errorMessage: text("errorMessage"),
+  sentAt: timestamp("sentAt").defaultNow().notNull(),
+});
+export type NewsletterSendLog = typeof newsletterSendLog.$inferSelect;

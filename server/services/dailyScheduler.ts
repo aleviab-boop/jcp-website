@@ -1,6 +1,6 @@
 import { getDb } from "../db";
-import { scrapingSources, automationJobs, systemConfig } from "../../drizzle/schema";
-import { eq, and } from "drizzle-orm";
+import { scrapingSources, automationJobs, systemConfig, newsletterCampaigns } from "../../drizzle/schema";
+import { eq, and, desc } from "drizzle-orm";
 import { executeAutomationCycle } from "./scheduler";
 import { notifyOwner } from "../_core/notification";
 import {
@@ -15,6 +15,9 @@ import {
   syncNavigation,
 } from "./dynamicContent";
 import { syncSlackReleaseNotes } from "./slackUpdateLog";
+import { watchNewsletterChannel } from "./newsletterSlackWatcher";
+import { sendCampaign } from "./newsletterSender";
+
 
 /**
  * Daily Scheduler - Manages the complete autonomous pipeline:
@@ -35,6 +38,9 @@ import { syncSlackReleaseNotes } from "./slackUpdateLog";
 
 let schedulerInterval: ReturnType<typeof setInterval> | null = null;
 let weeklyBlogInterval: ReturnType<typeof setInterval> | null = null;
+let biweeklyNewsletterInterval: ReturnType<typeof setInterval> | null = null;
+let lastNewsletterRun: Date | null = null;
+let nextNewsletterRun: Date | null = null;
 let isRunning = false;
 let lastRunTime: Date | null = null;
 let lastRunStatus: "success" | "failed" | "running" | null = null;
@@ -50,6 +56,11 @@ export interface SchedulerStatus {
   nextScheduledRun: string | null;
   intervalMs: number;
   blogEngine: {
+    lastRunTime: string | null;
+    nextRun: string | null;
+    intervalMs: number;
+  };
+  newsletter: {
     lastRunTime: string | null;
     nextRun: string | null;
     intervalMs: number;
@@ -465,8 +476,13 @@ export async function startDailyScheduler(): Promise<void> {
   const weeklyMs = 7 * 24 * 60 * 60 * 1000;
   nextBlogRun = new Date(Date.now() + weeklyMs);
 
+  // Bi-weekly newsletter interval (15 days)
+  const biweeklyMs = 15 * 24 * 60 * 60 * 1000;
+  nextNewsletterRun = new Date(Date.now() + biweeklyMs);
+
   console.log(`[DailyScheduler] ✓ Daily cycle interval: ${intervalMs / (60 * 60 * 1000)}h → Next: ${nextScheduledRun.toISOString()}`);
   console.log(`[DailyScheduler] ✓ Weekly blog interval: 7d → Next: ${nextBlogRun.toISOString()}`);
+  console.log(`[DailyScheduler] ✓ Bi-weekly newsletter interval: 15d → Next: ${nextNewsletterRun.toISOString()}`);
 
   // Set up the recurring daily interval
   schedulerInterval = setInterval(async () => {
@@ -477,6 +493,11 @@ export async function startDailyScheduler(): Promise<void> {
   weeklyBlogInterval = setInterval(async () => {
     await runWeeklyBlogCycle();
   }, weeklyMs);
+
+  // Set up the bi-weekly newsletter interval
+  biweeklyNewsletterInterval = setInterval(async () => {
+    await runBiweeklyNewsletterCycle();
+  }, biweeklyMs);
 
   // Run initial connectivity check after 30s
   setTimeout(async () => {
@@ -501,8 +522,13 @@ export function stopDailyScheduler(): void {
     clearInterval(weeklyBlogInterval);
     weeklyBlogInterval = null;
   }
+  if (biweeklyNewsletterInterval) {
+    clearInterval(biweeklyNewsletterInterval);
+    biweeklyNewsletterInterval = null;
+  }
   nextScheduledRun = null;
   nextBlogRun = null;
+  nextNewsletterRun = null;
   console.log("[DailyScheduler] All schedulers stopped");
 }
 
@@ -522,7 +548,85 @@ export function getSchedulerStatus(): SchedulerStatus {
       nextRun: nextBlogRun?.toISOString() || null,
       intervalMs: 7 * 24 * 60 * 60 * 1000,
     },
+    newsletter: {
+      lastRunTime: lastNewsletterRun?.toISOString() || null,
+      nextRun: nextNewsletterRun?.toISOString() || null,
+      intervalMs: 15 * 24 * 60 * 60 * 1000,
+    },
   };
+}
+
+/**
+ * Run the BI-WEEKLY newsletter cycle
+ * 1. Polls #for-jcpnewsletter Slack channel for new CSV uploads
+ * 2. Creates campaign drafts from new CSVs
+ * 3. Sends the latest draft to all active subscribers
+ */
+async function runBiweeklyNewsletterCycle(): Promise<void> {
+  const enabled = await isSchedulerEnabled();
+  if (!enabled) {
+    console.log("[DailyScheduler] Scheduler disabled, skipping newsletter cycle...");
+    return;
+  }
+
+  console.log("[DailyScheduler] ═══ Starting BI-WEEKLY newsletter cycle ═══");
+  const report: string[] = [];
+
+  try {
+    // Step 1: Sync new CSVs from Slack
+    const syncResult = await watchNewsletterChannel();
+    report.push(`Slack CSV sync: found=${syncResult.found}, created=${syncResult.created}, skipped=${syncResult.skipped}`);
+    if (syncResult.errors.length > 0) {
+      report.push(`  Sync errors: ${syncResult.errors.join("; ")}`);
+    }
+
+    // Step 2: Find the latest draft campaign and send it
+    const db = await getDb();
+    if (!db) throw new Error("DB not available");
+
+    const [latestDraft] = await db
+      .select({ id: newsletterCampaigns.id, subject: newsletterCampaigns.subject })
+      .from(newsletterCampaigns)
+      .where(eq(newsletterCampaigns.status, "draft"))
+      .orderBy(desc(newsletterCampaigns.createdAt))
+      .limit(1);
+
+    if (latestDraft) {
+      console.log(`[DailyScheduler] Sending newsletter campaign #${latestDraft.id}: "${latestDraft.subject}"`);
+      const sendResult = await sendCampaign(latestDraft.id);
+      report.push(`Newsletter sent: sent=${sendResult.sent}, failed=${sendResult.failed}, skipped=${sendResult.skipped}`);
+      if (sendResult.errors.length > 0) {
+        report.push(`  Send errors: ${sendResult.errors.slice(0, 3).join("; ")}`);
+      }
+    } else {
+      report.push("No draft campaigns found to send");
+    }
+
+    lastNewsletterRun = new Date();
+    nextNewsletterRun = new Date(Date.now() + 15 * 24 * 60 * 60 * 1000);
+
+    console.log(`[DailyScheduler] ═══ Bi-weekly newsletter cycle completed ═══`);
+
+    await notifyOwner({
+      title: `Bi-Weekly Newsletter Report - ${lastNewsletterRun.toLocaleDateString()}`,
+      content: `Newsletter cycle completed.\n\n${report.join("\n")}\n\nNext newsletter: ${nextNewsletterRun.toISOString()}`,
+    });
+  } catch (error) {
+    const errorMsg = error instanceof Error ? error.message : String(error);
+    console.error(`[DailyScheduler] Newsletter cycle failed: ${errorMsg}`);
+    await notifyOwner({
+      title: "Bi-Weekly Newsletter FAILED",
+      content: `Newsletter cycle failed: ${errorMsg}\n\nPartial report:\n${report.join("\n")}`,
+    });
+  }
+}
+
+/**
+ * Manually trigger the bi-weekly newsletter cycle (for admin use)
+ */
+export async function triggerManualNewsletterCycle(): Promise<void> {
+  console.log("[DailyScheduler] Manual newsletter cycle trigger requested");
+  await runBiweeklyNewsletterCycle();
 }
 
 /**

@@ -56,6 +56,7 @@ import ProfessionalServices from "./pages/ProfessionalServices";
 import DynamicLandingPage from "./pages/DynamicLandingPage";
 import AdminDashboard from "./pages/AdminDashboard";
 import ApprovalWorkflow from "./pages/ApprovalWorkflow";
+import Unsubscribe from "./pages/Unsubscribe";
 
 function Router() {
   return (
@@ -95,8 +96,8 @@ function Router() {
       <Route path="/inventory-aggregation" component={InventoryAggregation} />
       <Route path="/global-commerce" component={GlobalCommerce} />
       <Route path="/supply-chain-logistics" component={SupplyChainLogistics} />
-      <Route path="/cart-checkout" component={CartCheckout} />
-      <Route path="/return-refund" component={ReturnRefund} />
+      <Route path="/cart-and-checkout" component={CartCheckout} />
+      <Route path="/returns-and-refunds" component={ReturnRefund} />
       <Route path="/fulfillment-optimization" component={FulfillmentOptimization} />
       <Route path="/abandoned-cart" component={AbandonedCart} />
       <Route path="/endless-aisle" component={EndlessAisle} />
@@ -111,6 +112,7 @@ function Router() {
       <Route path="/landing/:slug" component={DynamicLandingPage} />
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/admin/approval" component={ApprovalWorkflow} />
+      <Route path="/unsubscribe" component={Unsubscribe} />
 
       {/* Fallback */}
       <Route path="/404" component={NotFound} />

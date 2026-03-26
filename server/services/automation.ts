@@ -12,6 +12,7 @@ import {
   getSchedulerStatus,
   triggerManualCycle,
   triggerManualBlogCycle,
+  triggerManualNewsletterCycle,
   startDailyScheduler,
   stopDailyScheduler,
   seedScrapingSources,
@@ -496,6 +497,16 @@ export const automationRouter = router({
       console.error("[Automation] Weekly blog cycle failed:", err);
     });
     return { success: true, message: "Weekly blog cycle triggered" };
+  }),
+
+  /**
+   * Trigger the bi-weekly newsletter cycle (Slack CSV sync + send)
+   */
+  triggerNewsletterCycle: adminProcedure.mutation(async () => {
+    triggerManualNewsletterCycle().catch((err) => {
+      console.error("[Automation] Newsletter cycle failed:", err);
+    });
+    return { success: true, message: "Bi-weekly newsletter cycle triggered" };
   }),
 
   /**

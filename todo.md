@@ -181,10 +181,14 @@
 - [x] Added Trusted Brands admin section to AdminDashboard sidebar with logo grid, toggle active, edit/delete, add brand dialog
 - [x] TypeScript 0 errors, vitest 1 passed, checkpoint saved
 
-## Cart & Checkout + Returns & Refunds Page Rebuild
-- [x] Diagnosed 404: nav links to /cart-checkout & /return-refund but App.tsx had /cart-and-checkout & /returns-and-refunds
-- [x] Fixed route slugs in App.tsx to match nav links
-- [x] Scraped jiocommerce.io for both pages (features, metrics, FAQs, CTAs)
-- [x] Rebuilt CartCheckout.tsx: 9 features, 4 metrics, 6 benefits, 5 FAQs, dual CTAs, cart-checkout hero image
-- [x] Rebuilt ReturnRefund.tsx: 9 features, 4 metrics, 6 benefits, 5 FAQs, dual CTAs, return-refund hero image
-- [x] Both routes return HTTP 200, TypeScript 0 errors, vitest 1 passed, checkpoint saved
+## Newsletter Automation System
+- [x] DB schema: newsletter_subscribers, newsletter_campaigns, newsletter_send_log tables
+- [x] tRPC procedures: subscribe/unsubscribe (public), listSubscribers/addSubscriber/addSubscribersBulk/toggleSubscriber/deleteSubscriber/listCampaigns/sendTest/sendToAll/getPreviewHtml/getStats (admin)
+- [x] Slack CSV watcher: poll #for-jcpnewsletter channel for new CSV file attachments
+- [x] CSV parser: extract Gross/Net metrics, Order Wise Summary, Bag Wise Summary
+- [x] Branded HTML email template: JCP header (logo + badge + title), performance data sections, footer with unsubscribe
+- [x] Email send service: Gmail SMTP via nodemailer with App Password
+- [x] 15-day scheduler: bi-weekly auto-trigger wired into dailyScheduler.ts
+- [x] Admin UI: subscriber list (single/bulk add, toggle, delete), campaign list (preview, test send, send to all, delete), stats cards
+- [x] Unsubscribe page: /unsubscribe?token=... one-click unsubscribe
+- [x] TypeScript 0 errors, 4 vitest tests passing, checkpoint saved
