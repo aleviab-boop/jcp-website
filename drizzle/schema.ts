@@ -1,17 +1,19 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import {
+  boolean,
+  decimal,
+  int,
+  json,
+  longtext,
+  mysqlEnum,
+  mysqlTable,
+  text,
+  timestamp,
+  varchar,
+} from "drizzle-orm/mysql-core";
 
-/**
- * Core user table backing auth flow.
- * Extend this file with additional tables as your product grows.
- * Columns use camelCase to match both database fields and generated types.
- */
+// ─── Core Users ────────────────────────────────────────────────────────────────
 export const users = mysqlTable("users", {
-  /**
-   * Surrogate primary key. Auto-incremented numeric value managed by the database.
-   * Use this for relations between tables.
-   */
   id: int("id").autoincrement().primaryKey(),
-  /** Manus OAuth identifier (openId) returned from the OAuth callback. Unique per user. */
   openId: varchar("openId", { length: 64 }).notNull().unique(),
   name: text("name"),
   email: varchar("email", { length: 320 }),
@@ -25,4 +27,305 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+// ─── Scraping Sources ──────────────────────────────────────────────────────────
+export const scrapingSources = mysqlTable("scraping_sources", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  sourceType: mysqlEnum("sourceType", ["jiocommerce", "fynd", "shopify", "bigcommerce", "woocommerce", "other"]).notNull(),
+  baseUrl: varchar("baseUrl", { length: 2048 }).notNull(),
+  scrapingRules: json("scrapingRules"),
+  isActive: boolean("isActive").default(true),
+  frequency: mysqlEnum("frequency", ["daily", "weekly", "monthly"]).default("daily"),
+  lastScrapedAt: timestamp("lastScrapedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+// ─── Content Pages ─────────────────────────────────────────────────────────────
+export const contentPages = mysqlTable("content_pages", {
+  id: int("id").autoincrement().primaryKey(),
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  content: longtext("content"),
+  htmlContent: longtext("htmlContent"),
+  pageType: mysqlEnum("pageType", ["homepage", "solution", "edition", "case_study", "extension", "update_log", "contact", "legal", "other"]).notNull(),
+  sourceUrl: varchar("sourceUrl", { length: 2048 }),
+  lastScrapedAt: timestamp("lastScrapedAt"),
+  publishedAt: timestamp("publishedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+// ─── Detected Changes ──────────────────────────────────────────────────────────
+export const detectedChanges = mysqlTable("detected_changes", {
+  id: int("id").autoincrement().primaryKey(),
+  pageId: int("pageId").notNull(),
+  sourceId: int("sourceId").notNull(),
+  changeType: mysqlEnum("changeType", ["new_content", "updated_content", "removed_content", "structural_change"]).notNull(),
+  oldContent: longtext("oldContent"),
+  newContent: longtext("newContent"),
+  changePercentage: decimal("changePercentage", { precision: 5, scale: 2 }),
+  status: mysqlEnum("status", ["pending", "approved", "rejected", "published"]).default("pending"),
+  reviewedBy: int("reviewedBy"),
+  reviewedAt: timestamp("reviewedAt"),
+  publishedAt: timestamp("publishedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+// ─── Approval Workflows ────────────────────────────────────────────────────────
+export const approvalWorkflows = mysqlTable("approval_workflows", {
+  id: int("id").autoincrement().primaryKey(),
+  changeId: int("changeId").notNull(),
+  stage: mysqlEnum("stage", ["quality_check", "content_review", "final_approval"]).notNull(),
+  status: mysqlEnum("status", ["pending", "in_review", "approved", "rejected", "escalated", "auto_approved"]).default("pending"),
+  assignedTo: int("assignedTo"),
+  qualityScore: int("qualityScore"),
+  reviewNotes: longtext("reviewNotes"),
+  aiSummary: longtext("aiSummary"),
+  validationResults: json("validationResults"),
+  startedAt: timestamp("startedAt"),
+  completedAt: timestamp("completedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+// ─── Approval Comments ─────────────────────────────────────────────────────────
+export const approvalComments = mysqlTable("approval_comments", {
+  id: int("id").autoincrement().primaryKey(),
+  workflowId: int("workflowId").notNull(),
+  authorId: int("authorId").notNull(),
+  content: longtext("content").notNull(),
+  parentId: int("parentId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+// ─── Audit Trail ───────────────────────────────────────────────────────────────
+export const auditTrail = mysqlTable("audit_trail", {
+  id: int("id").autoincrement().primaryKey(),
+  workflowId: int("workflowId").notNull(),
+  changeId: int("changeId").notNull(),
+  action: mysqlEnum("action", ["submitted", "quality_checked", "reviewed", "approved", "rejected", "escalated", "published", "reverted", "auto_approved", "comment_added", "reassigned"]).notNull(),
+  performedBy: int("performedBy"),
+  previousStage: varchar("previousStage", { length: 64 }),
+  newStage: varchar("newStage", { length: 64 }),
+  previousStatus: varchar("previousStatus", { length: 64 }),
+  newStatus: varchar("newStatus", { length: 64 }),
+  notes: longtext("notes"),
+  metadata: json("metadata"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+// ─── Automation Jobs ───────────────────────────────────────────────────────────
+export const automationJobs = mysqlTable("automation_jobs", {
+  id: int("id").autoincrement().primaryKey(),
+  jobType: mysqlEnum("jobType", ["daily_refresh", "scrape_source", "process_images", "generate_content", "publish_changes"]).notNull(),
+  status: mysqlEnum("status", ["scheduled", "running", "completed", "failed"]).default("scheduled"),
+  scheduledFor: timestamp("scheduledFor"),
+  startedAt: timestamp("startedAt"),
+  completedAt: timestamp("completedAt"),
+  summary: json("summary"),
+  errorMessage: text("errorMessage"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+// ─── Scraping Jobs ─────────────────────────────────────────────────────────────
+export const scrapingJobs = mysqlTable("scraping_jobs", {
+  id: int("id").autoincrement().primaryKey(),
+  sourceId: int("sourceId").notNull(),
+  status: mysqlEnum("status", ["pending", "running", "completed", "failed", "partial"]).default("pending"),
+  itemsScraped: int("itemsScraped").default(0),
+  itemsFailed: int("itemsFailed").default(0),
+  errorMessage: text("errorMessage"),
+  startedAt: timestamp("startedAt"),
+  completedAt: timestamp("completedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+// ─── Images ────────────────────────────────────────────────────────────────────
+export const images = mysqlTable("images", {
+  id: int("id").autoincrement().primaryKey(),
+  pageId: int("pageId"),
+  sourceUrl: varchar("sourceUrl", { length: 2048 }),
+  s3Key: varchar("s3Key", { length: 2048 }),
+  s3Url: varchar("s3Url", { length: 2048 }),
+  altText: text("altText"),
+  width: int("width"),
+  height: int("height"),
+  mimeType: varchar("mimeType", { length: 64 }),
+  fileSize: int("fileSize"),
+  isGenerated: boolean("isGenerated").default(false),
+  processingStatus: mysqlEnum("processingStatus", ["pending", "processing", "completed", "failed", "generated"]).default("pending"),
+  errorMessage: text("errorMessage"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+// ─── System Config ─────────────────────────────────────────────────────────────
+export const systemConfig = mysqlTable("system_config", {
+  id: int("id").autoincrement().primaryKey(),
+  configKey: varchar("configKey", { length: 255 }).notNull().unique(),
+  configValue: longtext("configValue"),
+  description: text("description"),
+  updatedBy: int("updatedBy"),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+// ─── Blog Posts ────────────────────────────────────────────────────────────────
+export const blogPosts = mysqlTable("blog_posts", {
+  id: int("id").autoincrement().primaryKey(),
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  title: varchar("title", { length: 500 }).notNull(),
+  excerpt: text("excerpt"),
+  content: longtext("content").notNull(),
+  htmlContent: longtext("htmlContent"),
+  featuredImageUrl: varchar("featuredImageUrl", { length: 2048 }),
+  category: varchar("category", { length: 128 }),
+  tags: json("tags"),
+  author: varchar("author", { length: 255 }).default("JioCommerce Team"),
+  metaTitle: varchar("metaTitle", { length: 255 }),
+  metaDescription: varchar("metaDescription", { length: 500 }),
+  keywords: json("keywords"),
+  seoScore: int("seoScore").default(0),
+  geoTargets: json("geoTargets"),
+  geoRelevance: varchar("geoRelevance", { length: 128 }),
+  faqSchema: json("faqSchema"),
+  answerSnippets: json("answerSnippets"),
+  structuredData: json("structuredData"),
+  sourceTopics: json("sourceTopics"),
+  sourceUrls: json("sourceUrls"),
+  generationPrompt: longtext("generationPrompt"),
+  isAutoGenerated: boolean("isAutoGenerated").default(true),
+  readTimeMinutes: int("readTimeMinutes").default(5),
+  wordCount: int("wordCount").default(0),
+  status: mysqlEnum("status", ["draft", "review", "scheduled", "published", "archived"]).default("draft"),
+  scheduledFor: timestamp("scheduledFor"),
+  publishedAt: timestamp("publishedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+// ─── Content Topics ────────────────────────────────────────────────────────────
+export const contentTopics = mysqlTable("content_topics", {
+  id: int("id").autoincrement().primaryKey(),
+  topic: varchar("topic", { length: 500 }).notNull(),
+  category: varchar("category", { length: 128 }),
+  source: varchar("source", { length: 255 }),
+  sourceUrl: varchar("sourceUrl", { length: 2048 }),
+  relevanceScore: int("relevanceScore").default(50),
+  keywords: json("keywords"),
+  competitorContent: longtext("competitorContent"),
+  isUsed: boolean("isUsed").default(false),
+  usedAt: timestamp("usedAt"),
+  usedInBlogId: int("usedInBlogId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+// ─── Dynamic Pages ─────────────────────────────────────────────────────────────
+export const dynamicPages = mysqlTable("dynamic_pages", {
+  id: int("id").autoincrement().primaryKey(),
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  title: varchar("title", { length: 500 }).notNull(),
+  navCategory: mysqlEnum("navCategory", ["platform", "solutions", "resources", "editions", "company"]).notNull(),
+  heroTitle: varchar("heroTitle", { length: 500 }),
+  heroHighlight: varchar("heroHighlight", { length: 255 }),
+  heroSubtitle: text("heroSubtitle"),
+  heroBadge: varchar("heroBadge", { length: 128 }),
+  heroGradient: varchar("heroGradient", { length: 64 }).default("blue"),
+  heroStats: json("heroStats"),
+  sectionsJson: json("sectionsJson"),
+  metaTitle: varchar("metaTitle", { length: 255 }),
+  metaDescription: varchar("metaDescription", { length: 500 }),
+  keywords: json("keywords"),
+  structuredData: json("structuredData"),
+  sourceUrl: varchar("sourceUrl", { length: 2048 }),
+  isAutoGenerated: boolean("isAutoGenerated").default(true),
+  status: mysqlEnum("status", ["draft", "review", "published", "archived"]).default("draft"),
+  publishedAt: timestamp("publishedAt"),
+  lastRefreshedAt: timestamp("lastRefreshedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+// ─── Homepage Content ──────────────────────────────────────────────────────────
+export const homepageContent = mysqlTable("homepage_content", {
+  id: int("id").autoincrement().primaryKey(),
+  sectionKey: varchar("sectionKey", { length: 128 }).notNull().unique(),
+  sectionType: mysqlEnum("sectionType", ["hero", "stats", "product_tabs", "services", "extensions", "blog_carousel", "newsletter", "testimonials", "cta"]).notNull(),
+  title: varchar("title", { length: 500 }),
+  subtitle: text("subtitle"),
+  contentJson: json("contentJson"),
+  isActive: boolean("isActive").default(true),
+  position: int("position").default(0),
+  lastRefreshedAt: timestamp("lastRefreshedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+// ─── Nav Items ─────────────────────────────────────────────────────────────────
+export const navItems = mysqlTable("nav_items", {
+  id: int("id").autoincrement().primaryKey(),
+  label: varchar("label", { length: 255 }).notNull(),
+  href: varchar("href", { length: 255 }).notNull(),
+  category: mysqlEnum("category", ["platform", "solutions", "resources", "editions", "company", "top_level"]).notNull(),
+  parentId: int("parentId"),
+  position: int("position").default(0),
+  description: text("description"),
+  icon: varchar("icon", { length: 64 }),
+  isAutoGenerated: boolean("isAutoGenerated").default(false),
+  isVisible: boolean("isVisible").default(true),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+// ─── Email Digests ─────────────────────────────────────────────────────────────
+export const emailDigests = mysqlTable("email_digests", {
+  id: int("id").autoincrement().primaryKey(),
+  recipientEmail: varchar("recipientEmail", { length: 320 }).notNull(),
+  digestType: mysqlEnum("digestType", ["daily_summary", "error_alert", "success_report"]).notNull(),
+  subject: varchar("subject", { length: 255 }).notNull(),
+  content: longtext("content"),
+  metadata: json("metadata"),
+  sentAt: timestamp("sentAt"),
+  deliveredAt: timestamp("deliveredAt"),
+  failedAt: timestamp("failedAt"),
+  failureReason: text("failureReason"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+// ─── Insert Types ──────────────────────────────────────────────────────────────
+export type InsertScrapingSource = typeof scrapingSources.$inferInsert;
+export type InsertContentPage = typeof contentPages.$inferInsert;
+export type InsertDetectedChange = typeof detectedChanges.$inferInsert;
+export type InsertApprovalWorkflow = typeof approvalWorkflows.$inferInsert;
+export type InsertApprovalComment = typeof approvalComments.$inferInsert;
+export type InsertAuditTrail = typeof auditTrail.$inferInsert;
+export type InsertAutomationJob = typeof automationJobs.$inferInsert;
+export type InsertScrapingJob = typeof scrapingJobs.$inferInsert;
+export type InsertImage = typeof images.$inferInsert;
+export type InsertSystemConfig = typeof systemConfig.$inferInsert;
+export type InsertBlogPost = typeof blogPosts.$inferInsert;
+export type InsertContentTopic = typeof contentTopics.$inferInsert;
+export type InsertDynamicPage = typeof dynamicPages.$inferInsert;
+export type InsertHomepageContent = typeof homepageContent.$inferInsert;
+export type InsertNavItem = typeof navItems.$inferInsert;
+export type InsertEmailDigest = typeof emailDigests.$inferInsert;
+
+// ─── Select Types ──────────────────────────────────────────────────────────────
+export type ScrapingSource = typeof scrapingSources.$inferSelect;
+export type ContentPage = typeof contentPages.$inferSelect;
+export type DetectedChange = typeof detectedChanges.$inferSelect;
+export type ApprovalWorkflow = typeof approvalWorkflows.$inferSelect;
+export type ApprovalComment = typeof approvalComments.$inferSelect;
+export type AuditTrailEntry = typeof auditTrail.$inferSelect;
+export type AutomationJob = typeof automationJobs.$inferSelect;
+export type ScrapingJob = typeof scrapingJobs.$inferSelect;
+export type Image = typeof images.$inferSelect;
+export type SystemConfig = typeof systemConfig.$inferSelect;
+export type BlogPost = typeof blogPosts.$inferSelect;
+export type ContentTopic = typeof contentTopics.$inferSelect;
+export type DynamicPage = typeof dynamicPages.$inferSelect;
+export type HomepageContent = typeof homepageContent.$inferSelect;
+export type NavItem = typeof navItems.$inferSelect;
+export type EmailDigest = typeof emailDigests.$inferSelect;

@@ -1,0 +1,194 @@
+import { Link, useParams } from "wouter";
+import SiteLayout from "@/components/SiteLayout";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { trpc } from "@/lib/trpc";
+import { Streamdown } from "streamdown";
+import {
+  ArrowLeft,
+  Calendar,
+  Clock,
+  Tag,
+  Share2,
+  BarChart3,
+  Loader2,
+  User,
+} from "lucide-react";
+
+export default function BlogDetail() {
+  const params = useParams<{ slug: string }>();
+  const slug = params.slug || "";
+
+  const { data: post, isLoading, error } = trpc.content.getBlogPost.useQuery(
+    { slug },
+    { enabled: !!slug }
+  );
+
+  if (isLoading) {
+    return (
+      <SiteLayout>
+        <div className="min-h-[60vh] flex items-center justify-center">
+          <Loader2 className="w-8 h-8 animate-spin text-jio-blue" />
+          <span className="ml-3 text-muted-foreground">Loading article...</span>
+        </div>
+      </SiteLayout>
+    );
+  }
+
+  if (error || !post) {
+    return (
+      <SiteLayout>
+        <div className="min-h-[60vh] flex flex-col items-center justify-center">
+          <BarChart3 className="w-16 h-16 text-muted-foreground/30 mb-4" />
+          <h2 className="text-2xl font-bold text-foreground mb-2">Article Not Found</h2>
+          <p className="text-muted-foreground mb-6">The article you're looking for doesn't exist or has been removed.</p>
+          <Link href="/blog">
+            <Button variant="outline" className="gap-2">
+              <ArrowLeft className="w-4 h-4" /> Back to Blog
+            </Button>
+          </Link>
+        </div>
+      </SiteLayout>
+    );
+  }
+
+  const tags = post.tags && Array.isArray(post.tags) ? (post.tags as string[]) : [];
+
+  return (
+    <SiteLayout>
+      {/* Hero */}
+      <section className="jio-gradient-hero text-white py-12 md:py-16">
+        <div className="container">
+          <Link href="/blog" className="inline-flex items-center text-sm text-white/60 hover:text-white mb-6 gap-1">
+            <ArrowLeft className="w-4 h-4" /> Back to Blog
+          </Link>
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3 mb-4 flex-wrap">
+              {post.category && (
+                <span className="text-xs font-medium text-jio-blue bg-white/90 px-3 py-1 rounded-full">
+                  {post.category}
+                </span>
+              )}
+              {post.publishedAt && (
+                <span className="text-xs text-white/60 flex items-center gap-1">
+                  <Calendar className="w-3 h-3" />
+                  {new Date(post.publishedAt).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
+                </span>
+              )}
+              {post.readTimeMinutes && (
+                <span className="text-xs text-white/60 flex items-center gap-1">
+                  <Clock className="w-3 h-3" /> {post.readTimeMinutes} min read
+                </span>
+              )}
+            </div>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
+              {post.title}
+            </h1>
+            {post.excerpt && (
+              <p className="text-lg text-white/70 leading-relaxed">{post.excerpt}</p>
+            )}
+            <div className="flex items-center gap-4 mt-6">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                  <User className="w-4 h-4 text-white" />
+                </div>
+                <span className="text-sm text-white/80">{post.author || "JioCommerce Team"}</span>
+              </div>
+              {post.seoScore && (
+                <div className="flex items-center gap-2">
+                  <div className="h-2 w-16 bg-white/20 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${post.seoScore >= 70 ? "bg-green-400" : post.seoScore >= 40 ? "bg-yellow-400" : "bg-red-400"}`}
+                      style={{ width: `${post.seoScore}%` }}
+                    />
+                  </div>
+                  <span className="text-xs text-white/60">SEO {post.seoScore}/100</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Image */}
+      {post.featuredImageUrl && (
+        <section className="bg-background -mt-8 relative z-10">
+          <div className="container">
+            <div className="max-w-4xl mx-auto">
+              <img
+                src={post.featuredImageUrl}
+                alt={post.title}
+                className="w-full rounded-2xl shadow-xl border border-border/50 object-cover max-h-[500px]"
+              />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Article Content */}
+      <section className="py-12 bg-background">
+        <div className="container">
+          <div className="max-w-3xl mx-auto">
+            <article className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-jio-blue prose-strong:text-foreground prose-li:text-muted-foreground">
+              <Streamdown>{post.htmlContent || post.content || ""}</Streamdown>
+            </article>
+
+            {/* Tags */}
+            {tags.length > 0 && (
+              <div className="mt-10 pt-6 border-t border-border/50">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <Tag className="w-4 h-4 text-muted-foreground" />
+                  {tags.map((tag) => (
+                    <span key={tag} className="text-xs bg-secondary px-3 py-1 rounded-full text-muted-foreground hover:bg-secondary/80 transition-colors">
+                      {String(tag)}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Share */}
+            <div className="mt-6 pt-6 border-t border-border/50 flex items-center justify-between">
+              <span className="text-sm text-muted-foreground">Share this article</span>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" className="gap-1" onClick={() => navigator.clipboard.writeText(window.location.href)}>
+                  <Share2 className="w-3.5 h-3.5" /> Copy Link
+                </Button>
+              </div>
+            </div>
+
+            {/* SEO Metadata (visible for admin) */}
+            {(post.metaTitle || post.metaDescription) && (
+              <Card className="mt-8 border-jio-blue/20 bg-jio-blue/5">
+                <CardContent className="p-4">
+                  <h4 className="text-sm font-semibold text-jio-blue mb-2">SEO Metadata</h4>
+                  {post.metaTitle && (
+                    <p className="text-xs text-muted-foreground mb-1"><strong>Title:</strong> {post.metaTitle}</p>
+                  )}
+                  {post.metaDescription && (
+                    <p className="text-xs text-muted-foreground"><strong>Description:</strong> {post.metaDescription}</p>
+                  )}
+                </CardContent>
+              </Card>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="jio-section jio-gradient-blue text-white">
+        <div className="container text-center">
+          <h2 className="jio-heading-lg text-white mb-4">Want More Insights?</h2>
+          <p className="jio-body text-white/70 mb-8 max-w-2xl mx-auto">
+            Explore our full library of commerce insights, technology deep-dives, and industry analysis.
+          </p>
+          <Link href="/blog">
+            <Button size="lg" className="bg-white text-jio-blue hover:bg-white/90 gap-2">
+              Browse All Articles <ArrowLeft className="w-4 h-4 rotate-180" />
+            </Button>
+          </Link>
+        </div>
+      </section>
+    </SiteLayout>
+  );
+}

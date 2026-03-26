@@ -1,0 +1,183 @@
+import SiteLayout from "@/components/SiteLayout";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { CheckCircle2, ArrowRight, Zap, Building2, Globe } from "lucide-react";
+
+const plans = [
+  {
+    name: "Growth",
+    icon: Zap,
+    price: "Custom",
+    description: "For growing brands ready to scale their commerce operations.",
+    color: "text-jio-teal",
+    borderColor: "border-jio-teal/30",
+    features: [
+      "Up to 3 storefronts",
+      "eCommerce & catalog management",
+      "Order management system",
+      "Basic analytics & reporting",
+      "Email & chat support",
+      "Standard integrations (50+)",
+      "99.9% uptime SLA",
+      "Mobile-first storefronts",
+    ],
+    cta: "Get Started",
+    href: "/contact-us",
+    featured: false,
+  },
+  {
+    name: "Enterprise",
+    icon: Building2,
+    price: "Custom",
+    description: "For enterprise retailers requiring full omnichannel capabilities.",
+    color: "text-jio-blue",
+    borderColor: "border-jio-blue/50",
+    features: [
+      "Unlimited storefronts",
+      "Full omnichannel suite",
+      "In-store & OmniPOS",
+      "AI-powered recommendations",
+      "Advanced analytics & BI",
+      "Dedicated success manager",
+      "24/7 priority support",
+      "Custom integrations",
+      "SLA guarantees",
+      "Approval workflows",
+    ],
+    cta: "Request a Demo",
+    href: "/contact-us",
+    featured: true,
+  },
+  {
+    name: "Global",
+    icon: Globe,
+    price: "Custom",
+    description: "For multinational retailers with complex cross-border requirements.",
+    color: "text-jio-gold",
+    borderColor: "border-jio-gold/30",
+    features: [
+      "Everything in Enterprise",
+      "Multi-currency & multi-language",
+      "Cross-border compliance",
+      "Global logistics network",
+      "Regional data residency",
+      "Dedicated infrastructure",
+      "White-glove onboarding",
+      "Executive business reviews",
+    ],
+    cta: "Contact Sales",
+    href: "/contact-us",
+    featured: false,
+  },
+];
+
+export default function Pricing() {
+  return (
+    <SiteLayout>
+      {/* Hero */}
+      <section className="bg-gradient-to-br from-jio-navy via-jio-navy/90 to-jio-blue/20 text-white py-20 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm mb-6">
+            <Zap className="w-4 h-4 text-jio-gold" />
+            <span>Flexible Pricing for Every Scale</span>
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+            Commerce Platform Pricing
+          </h1>
+          <p className="text-xl text-white/70 max-w-2xl mx-auto">
+            All plans include core commerce capabilities. Pricing is tailored to your GMV, number of storefronts, and feature requirements.
+          </p>
+        </div>
+      </section>
+
+      {/* Plans */}
+      <section className="py-16 px-6 bg-gray-50">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-6">
+            {plans.map((plan) => {
+              const Icon = plan.icon;
+              return (
+                <Card
+                  key={plan.name}
+                  className={`relative ${plan.featured ? "border-2 border-jio-blue shadow-xl shadow-jio-blue/10 scale-105" : "border"} ${plan.borderColor}`}
+                >
+                  {plan.featured && (
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                      <span className="bg-jio-blue text-white text-xs font-semibold px-4 py-1 rounded-full">
+                        Most Popular
+                      </span>
+                    </div>
+                  )}
+                  <CardHeader className="pb-4">
+                    <div className={`w-10 h-10 rounded-lg bg-current/10 flex items-center justify-center mb-3 ${plan.color}`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-xl font-bold">{plan.name}</h3>
+                    <p className="text-muted-foreground text-sm">{plan.description}</p>
+                    <div className="mt-3">
+                      <span className={`text-3xl font-bold ${plan.color}`}>{plan.price}</span>
+                      <span className="text-muted-foreground text-sm ml-1">/ tailored to your needs</span>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2.5 mb-6">
+                      {plan.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href={plan.href}>
+                      <Button
+                        className={`w-full ${plan.featured ? "bg-jio-blue hover:bg-jio-blue/90 text-white" : ""}`}
+                        variant={plan.featured ? "default" : "outline"}
+                      >
+                        {plan.cta}
+                        <ArrowRight className="w-4 h-4 ml-1" />
+                      </Button>
+                    </Link>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-16 px-6 bg-white">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-10">Pricing FAQ</h2>
+          <div className="space-y-6">
+            {[
+              { q: "How is pricing calculated?", a: "Pricing is based on your annual GMV (Gross Merchandise Value), number of storefronts, and the specific modules you need. We work with you to build a package that fits your business." },
+              { q: "Is there a free trial?", a: "We offer a guided proof-of-concept engagement for qualified enterprise prospects. Contact our sales team to discuss a tailored evaluation." },
+              { q: "What's included in support?", a: "All plans include access to our documentation, community forums, and email support. Enterprise and Global plans include dedicated success managers and 24/7 priority support." },
+              { q: "Can I start small and scale up?", a: "Absolutely. Many of our customers start with the Growth plan and expand to Enterprise as their business scales. Upgrades are seamless with no data migration required." },
+            ].map((item) => (
+              <div key={item.q} className="border-b pb-6">
+                <h3 className="font-semibold mb-2">{item.q}</h3>
+                <p className="text-muted-foreground text-sm">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 px-6 bg-gradient-to-r from-jio-blue to-jio-teal text-white text-center">
+        <h2 className="text-3xl font-bold mb-4">Ready to Get Started?</h2>
+        <p className="text-white/80 mb-8 max-w-xl mx-auto">
+          Talk to our commerce experts to find the right plan for your business.
+        </p>
+        <Link href="/contact-us">
+          <Button size="lg" className="bg-white text-jio-blue hover:bg-white/90">
+            Request a Demo <ArrowRight className="w-4 h-4 ml-2" />
+          </Button>
+        </Link>
+      </section>
+    </SiteLayout>
+  );
+}
