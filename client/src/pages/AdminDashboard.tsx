@@ -989,6 +989,7 @@ function AutomationSection() {
   const startSched = trpc.automation.startScheduler.useMutation({ onSuccess: () => { toast.success("Scheduler started"); schedulerQ.refetch(); } });
   const stopSched = trpc.automation.stopScheduler.useMutation({ onSuccess: () => { toast.success("Scheduler stopped"); schedulerQ.refetch(); } });
   const seedSources = trpc.automation.seedSources.useMutation({ onSuccess: (d) => { toast.success(`Sources seeded: ${d.seeded} added, ${d.existing} existing`); } });
+  const seedDefaults = trpc.automation.seedDefaults.useMutation({ onSuccess: (d) => { toast.success(d.message || 'Defaults seeded!'); } });
   const publishChange = trpc.automation.publishChange.useMutation({ onSuccess: () => { toast.success("Change published"); changesQ.refetch(); } });
   const rejectChange = trpc.automation.rejectChange.useMutation({ onSuccess: () => { toast.success("Change rejected"); changesQ.refetch(); } });
 
@@ -1047,7 +1048,8 @@ function AutomationSection() {
             { label: "Refresh Homepage", desc: "AI-refresh all homepage sections", icon: Home, action: () => refreshHP.mutate(), loading: refreshHP.isPending },
             { label: "Generate Landing Pages", desc: "Create pages from scraped content", icon: Layers, action: () => genPages.mutate(), loading: genPages.isPending },
             { label: "Sync Navigation", desc: "Sync nav items with dynamic pages", icon: Navigation, action: () => syncNav.mutate(), loading: syncNav.isPending },
-            { label: "Seed Sources", desc: "Add default scraping sources", icon: Database, action: () => seedSources.mutate(), loading: seedSources.isPending },
+            { label: "Seed Defaults", desc: "Seed sources, topics, config & homepage", icon: Database, action: () => seedDefaults.mutate(), loading: seedDefaults.isPending },
+            { label: "Seed Sources Only", desc: "Add default scraping sources only", icon: Database, action: () => seedSources.mutate(), loading: seedSources.isPending },
           ].map(item => (
             <Card key={item.label} className="hover:shadow-sm transition-shadow cursor-pointer" onClick={item.action}>
               <CardContent className="p-4 flex items-start gap-3">
@@ -1223,6 +1225,7 @@ function SourcesSection() {
   const updateSource = trpc.automation.updateSource.useMutation({ onSuccess: () => { toast.success("Source updated"); sourcesQ.refetch(); } });
   const deleteSource = trpc.automation.deleteSource.useMutation({ onSuccess: () => { toast.success("Source deleted"); sourcesQ.refetch(); } });
   const seedSources = trpc.automation.seedSources.useMutation({ onSuccess: (d) => { toast.success(`${d.seeded} sources seeded`); sourcesQ.refetch(); } });
+  const seedDefaultsSrc = trpc.automation.seedDefaults.useMutation({ onSuccess: (d) => { toast.success(d.message || 'Defaults seeded!'); sourcesQ.refetch(); } });
 
   const sources = sourcesQ.data ?? [];
 
@@ -1234,7 +1237,7 @@ function SourcesSection() {
           <p className="text-sm text-muted-foreground">{sources.length} sources configured</p>
         </div>
         <div className="flex gap-2">
-          <Button size="sm" variant="outline" onClick={() => seedSources.mutate()} disabled={seedSources.isPending} className="gap-1.5">
+          <Button size="sm" variant="outline" onClick={() => seedDefaultsSrc.mutate()} disabled={seedDefaultsSrc.isPending} className="gap-1.5">
               <Database className="w-3.5 h-3.5" /> Seed Defaults
             </Button>       <Button size="sm" onClick={() => setShowCreate(true)} className="gap-1.5">
             <PlusCircle className="w-3.5 h-3.5" /> Add Source

@@ -82,3 +82,12 @@
 - [x] Fix admin route guard (redirect to login if not authenticated, show error if not admin)
 - [x] Promote owner user to admin role in database
 - [x] Add direct /admin link in footer or a floating admin button for easy access
+
+## Seed Defaults & Blog Generation Fix
+- [x] Audit seedDefaults and generateBlogs tRPC procedures
+- [x] Fix seedDefaults: insert scraping sources, system config presets, homepage sections
+- [x] Fix generateBlogs: run synchronously, return real results with success/error counts
+- [x] Seed initial content topics (10 default commerce topics) via seedDefaults
+- [x] Test Seed Defaults button end-to-end (TypeScript clean, tests pass)
+- [x] Test Generate 5 Blog Posts button end-to-end (synchronous, real feedback)
+- [x] Blog posts will appear on /blog page after generation (status=review or published)

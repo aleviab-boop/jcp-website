@@ -354,6 +354,114 @@ export const automationRouter = router({
     return { success: true, ...result };
   }),
 
+  /**
+   * Full seed: sources + system config + content topics + homepage sections
+   */
+  seedDefaults: adminProcedure.mutation(async () => {
+    const db = await getDb();
+    if (!db) return { success: false, message: "Database unavailable" };
+
+    const results: string[] = [];
+
+    // 1. Seed scraping sources
+    const sourcesResult = await seedScrapingSources();
+    results.push(`Sources: ${sourcesResult.seeded} seeded, ${sourcesResult.existing} existing`);
+
+    // 2. Seed system config
+    const configDefaults = [
+      { configKey: "scheduler_enabled", configValue: "true", description: "Enable/disable the daily automation scheduler" },
+      { configKey: "refresh_interval_hours", configValue: "24", description: "How often to run the daily cycle (hours)" },
+      { configKey: "blog_posts_per_week", configValue: "5", description: "Number of blog posts to generate per week" },
+      { configKey: "blog_auto_publish", configValue: "false", description: "Auto-publish generated blog posts" },
+      { configKey: "auto_publish_threshold", configValue: "75", description: "Minimum SEO score to auto-publish" },
+      { configKey: "max_landing_pages", configValue: "50", description: "Maximum number of dynamic landing pages" },
+    ];
+    let configSeeded = 0;
+    for (const cfg of configDefaults) {
+      const existing = await db.select().from(systemConfig).where(eq(systemConfig.configKey, cfg.configKey)).limit(1);
+      if (existing.length === 0) {
+        await db.insert(systemConfig).values(cfg);
+        configSeeded++;
+      }
+    }
+    results.push(`Config: ${configSeeded} keys seeded`);
+
+    // 3. Seed content topics for blog generation
+    const defaultTopics = [
+      { topic: "AI-Powered Commerce: How Machine Learning is Transforming Retail", category: "ai", keywords: ["AI commerce", "machine learning retail", "personalization"], relevanceScore: 95 },
+      { topic: "Omnichannel Retail Strategy: Unifying Online and In-Store Experiences", category: "omnichannel", keywords: ["omnichannel", "unified commerce", "BOPIS"], relevanceScore: 92 },
+      { topic: "Inventory Aggregation: The Key to Never Running Out of Stock", category: "inventory", keywords: ["inventory management", "stock aggregation", "supply chain"], relevanceScore: 90 },
+      { topic: "OmniPOS: The Future of Point-of-Sale Systems for Modern Retailers", category: "pos", keywords: ["POS system", "point of sale", "retail technology"], relevanceScore: 88 },
+      { topic: "How to Reduce Cart Abandonment with Smart Checkout Optimization", category: "ecommerce", keywords: ["cart abandonment", "checkout optimization", "conversion rate"], relevanceScore: 87 },
+      { topic: "Enterprise E-Commerce Platform Selection Guide for 2025", category: "ecommerce", keywords: ["enterprise ecommerce", "platform comparison", "B2B commerce"], relevanceScore: 85 },
+      { topic: "Supply Chain Visibility: Real-Time Tracking for Modern Retailers", category: "supply-chain", keywords: ["supply chain", "real-time tracking", "logistics"], relevanceScore: 84 },
+      { topic: "Global Commerce Expansion: Localization Strategies for Indian Brands", category: "global", keywords: ["global commerce", "localization", "international retail"], relevanceScore: 83 },
+      { topic: "Warehouse Management Systems: Automating Fulfillment Operations", category: "warehouse", keywords: ["WMS", "warehouse automation", "fulfillment"], relevanceScore: 82 },
+      { topic: "Returns Management: Turning a Cost Center into a Competitive Advantage", category: "returns", keywords: ["returns management", "reverse logistics", "customer experience"], relevanceScore: 80 },
+    ];
+    let topicsSeeded = 0;
+    for (const t of defaultTopics) {
+      const existing = await db.select().from(contentTopics).where(eq(contentTopics.topic, t.topic)).limit(1);
+      if (existing.length === 0) {
+        await db.insert(contentTopics).values({ ...t, isUsed: false });
+        topicsSeeded++;
+      }
+    }
+    results.push(`Topics: ${topicsSeeded} seeded`);
+
+    // 4. Seed homepage sections with static defaults
+    type SectionType = "hero" | "product_tabs" | "services" | "extensions" | "blog_carousel" | "newsletter" | "testimonials" | "stats" | "cta";
+    const homepageSections: { sectionKey: string; sectionType: SectionType; title: string; subtitle: string; contentJson: Record<string, unknown>; isActive: boolean; displayOrder: number }[] = [
+      {
+        sectionKey: "hero",
+        sectionType: "hero" as SectionType,
+        title: "The Commerce Platform for Enterprise Scale",
+        subtitle: "Power your retail transformation with AI-driven commerce solutions. From online storefronts to in-store experiences, manage everything from a single unified platform.",
+        contentJson: { badge: "Editions 2025 Now Live", stats: [{ value: "100+", label: "Brands Powered" }, { value: "150+", label: "Integrations" }, { value: "99.9%", label: "Uptime SLA" }, { value: "24/7", label: "Expert Support" }] },
+        isActive: true,
+        displayOrder: 1,
+      },
+      {
+        sectionKey: "product_tabs",
+        sectionType: "product_tabs",
+        title: "One Platform. Every Channel.",
+        subtitle: "From online storefronts to physical stores, manage your entire commerce operation from a single unified platform.",
+        contentJson: { tabs: [{ id: "ecommerce", label: "E-Commerce", icon: "ShoppingCart", headline: "Sell More Online", description: "Launch and scale your online store with AI-powered product discovery, smart promotions, and seamless checkout." }, { id: "instore", label: "In-Store", icon: "Store", headline: "Modernize Physical Retail", description: "Transform your stores with smart checkout, BOPIS, and real-time inventory visibility across all locations." }, { id: "omnipos", label: "OmniPOS", icon: "Monitor", headline: "Unified Point of Sale", description: "A single POS system that works online and offline, syncing inventory and orders in real time." }] },
+        isActive: true,
+        displayOrder: 2,
+      },
+      {
+        sectionKey: "services_grid",
+        sectionType: "services" as SectionType,
+        title: "Everything You Need to Scale",
+        subtitle: "A comprehensive suite of commerce tools built for enterprise retailers.",
+        contentJson: { services: [{ title: "Order Management", description: "Intelligent order routing and fulfillment across all channels.", icon: "Package" }, { title: "Inventory Aggregation", description: "Real-time stock visibility across warehouses and stores.", icon: "BarChart3" }, { title: "AI for Commerce", description: "Machine learning that personalizes every customer interaction.", icon: "Brain" }, { title: "Global Commerce", description: "Sell internationally with localized pricing and tax compliance.", icon: "Globe" }] },
+        isActive: true,
+        displayOrder: 3,
+      },
+      {
+        sectionKey: "cta",
+        sectionType: "cta",
+        title: "Ready to Transform Your Commerce?",
+        subtitle: "Join 100+ brands already powering their retail transformation with JioCommerce.",
+        contentJson: { primaryCta: { label: "Request a Demo", href: "/contact-us" }, secondaryCta: { label: "View Pricing", href: "/pricing" } },
+        isActive: true,
+        displayOrder: 5,
+      },
+    ];
+    let sectionsSeeded = 0;
+    for (const section of homepageSections) {
+      const existing = await db.select().from(homepageContent).where(eq(homepageContent.sectionKey, section.sectionKey)).limit(1);
+      if (existing.length === 0) {
+        await db.insert(homepageContent).values(section);
+        sectionsSeeded++;
+      }
+    }
+    results.push(`Homepage sections: ${sectionsSeeded} seeded`);
+
+    return { success: true, message: results.join(" | "), details: results };
+  }),
+
   // ─── Blog Engine Controls ───────────────────────────────────────
 
   /**
@@ -367,14 +475,15 @@ export const automationRouter = router({
       })
     )
     .mutation(async ({ input }) => {
-      // Run in background
-      runBlogGenerationPipeline({
+      // Run synchronously so UI gets real results
+      const result = await runBlogGenerationPipeline({
         count: input.count,
         autoPublish: input.autoPublish,
-      }).catch((err) => {
-        console.error("[Automation] Blog generation failed:", err);
       });
-      return { success: true, message: `Blog generation triggered (${input.count} posts)` };
+      const msg = result.generated > 0
+        ? `Generated ${result.generated} blog post${result.generated !== 1 ? 's' : ''} (${result.published} published, ${result.generated - result.published} in review)`
+        : `No posts generated. ${result.errors.length > 0 ? 'Errors: ' + result.errors.slice(0, 2).join('; ') : 'No topics available — try Seed Defaults first.'}`;
+      return { success: result.generated > 0, message: msg, ...result };
     }),
 
   /**
