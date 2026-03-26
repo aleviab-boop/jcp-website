@@ -1,4 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
+import { getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -1518,14 +1519,22 @@ export default function AdminDashboard() {
 
   if (!user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <Card className="w-full max-w-md">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Shield className="w-5 h-5" /> Sign In Required</CardTitle>
-            <CardDescription>Please sign in to access the admin dashboard.</CardDescription>
+      <div className="min-h-screen flex items-center justify-center bg-[#0f172a]">
+        <Card className="w-full max-w-md border-white/10 bg-white/5 text-white">
+          <CardHeader className="text-center pb-2">
+            <div className="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center mx-auto mb-3">
+              <Shield className="w-6 h-6 text-white" />
+            </div>
+            <CardTitle className="text-white text-xl">Admin Dashboard</CardTitle>
+            <CardDescription className="text-white/60">Sign in with your Manus account to access the admin panel.</CardDescription>
           </CardHeader>
-          <CardContent>
-            <Link href="/"><Button variant="outline" className="w-full">Back to Site</Button></Link>
+          <CardContent className="space-y-3 pt-2">
+            <a href={getLoginUrl()} className="block">
+              <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white gap-2">
+                <Shield className="w-4 h-4" /> Sign In to Access Admin
+              </Button>
+            </a>
+            <Link href="/"><Button variant="ghost" className="w-full text-white/60 hover:text-white hover:bg-white/10">← Back to Site</Button></Link>
           </CardContent>
         </Card>
       </div>

@@ -75,3 +75,10 @@
 - [x] Integrate BlogEditor into blog edit dialog (full-width 5xl dialog)
 - [x] Add live stats bar (word count, read time, char count, SEO score 0-100, actionable tips)
 - [x] TypeScript 0 errors, vitest passing, server restarted with multer upload routes
+
+## Admin Dashboard Access
+- [x] Diagnose why /admin is inaccessible
+- [x] Add Admin link in site header (visible to admin users)
+- [x] Fix admin route guard (redirect to login if not authenticated, show error if not admin)
+- [x] Promote owner user to admin role in database
+- [x] Add direct /admin link in footer or a floating admin button for easy access

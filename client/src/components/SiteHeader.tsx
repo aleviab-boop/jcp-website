@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, Menu, X, ArrowRight, ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain, Globe, Layers, Cpu, RefreshCw, ShoppingBag, Infinity, Grid3X3, Code2, Puzzle, Radio, BookOpen, Calendar, Newspaper, Settings, Users, Briefcase, Activity } from "lucide-react";
+import { ChevronDown, Menu, X, ArrowRight, ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain, Globe, Layers, Cpu, RefreshCw, ShoppingBag, Infinity, Grid3X3, Code2, Puzzle, Radio, BookOpen, Calendar, Newspaper, Settings, Users, Briefcase, Activity, LayoutDashboard, LogIn } from "lucide-react";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { getLoginUrl } from "@/const";
 
 const NAV_ITEMS = {
   Platform: {
@@ -115,6 +117,7 @@ function NavDropdown({ label, items, isOpen, onToggle, onClose }: DropdownProps)
 export default function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { user } = useAuth();
   const [, setLocation] = useLocation();
 
   const toggle = (label: string) => setOpenMenu(prev => prev === label ? null : label);
@@ -156,6 +159,19 @@ export default function SiteHeader() {
 
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-3">
+            {user?.role === "admin" ? (
+              <Link href="/admin">
+                <Button variant="outline" className="gap-1.5 border-jio-blue/40 text-jio-blue hover:bg-jio-blue/10" size="sm">
+                  <LayoutDashboard className="w-3.5 h-3.5" /> Admin
+                </Button>
+              </Link>
+            ) : !user ? (
+              <a href={getLoginUrl()}>
+                <Button variant="ghost" className="gap-1.5 text-foreground/70 hover:text-foreground" size="sm">
+                  <LogIn className="w-3.5 h-3.5" /> Sign In
+                </Button>
+              </a>
+            ) : null}
             <Link href="/contact-us">
               <Button className="bg-jio-blue hover:bg-jio-blue/90 text-white gap-1.5 shadow-sm">
                 Request a Demo <ArrowRight className="w-3.5 h-3.5" />
@@ -206,7 +222,21 @@ export default function SiteHeader() {
             <Link href="/pricing" onClick={() => setMobileOpen(false)}>
               <div className="px-3 py-2.5 text-sm font-medium text-foreground rounded-lg hover:bg-secondary">Pricing</div>
             </Link>
-            <div className="pt-3 border-t border-border">
+            <div className="pt-3 border-t border-border space-y-2">
+              {user?.role === "admin" && (
+                <Link href="/admin" onClick={() => setMobileOpen(false)}>
+                  <Button variant="outline" className="w-full gap-2 border-jio-blue/40 text-jio-blue">
+                    <LayoutDashboard className="w-4 h-4" /> Admin Dashboard
+                  </Button>
+                </Link>
+              )}
+              {!user && (
+                <a href={getLoginUrl()} className="block">
+                  <Button variant="outline" className="w-full gap-2">
+                    <LogIn className="w-4 h-4" /> Sign In
+                  </Button>
+                </a>
+              )}
               <Link href="/contact-us" onClick={() => setMobileOpen(false)}>
                 <Button className="w-full bg-jio-blue hover:bg-jio-blue/90 text-white">Request a Demo</Button>
               </Link>
