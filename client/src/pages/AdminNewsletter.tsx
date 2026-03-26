@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,10 +37,8 @@ import {
   Plus,
   Eye,
   CheckCircle,
-  XCircle,
-  Clock,
-  BarChart3,
   Upload,
+  FileUp,
 } from "lucide-react";
 
 // ─── Subscriber Management ─────────────────────────────────────────────────────
@@ -142,7 +140,7 @@ function SubscriberSection() {
                 </p>
                 <textarea
                   className="w-full h-40 border rounded p-2 text-sm font-mono bg-background"
-                  placeholder="sandeep@company.com&#10;priya@company.com&#10;..."
+                  placeholder={"sandeep@company.com\npriya@company.com\n..."}
                   value={bulkEmails}
                   onChange={(e) => setBulkEmails(e.target.value)}
                 />
@@ -219,18 +217,136 @@ function SubscriberSection() {
   );
 }
 
+// ─── CSV File Upload Component ────────────────────────────────────────────────
+
+function CsvFileUploader({
+  campaignId,
+  onSuccess,
+}: {
+  campaignId: number;
+  onSuccess: () => void;
+}) {
+  const [isDragging, setIsDragging] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [fileName, setFileName] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleUpload = useCallback(
+    async (file: File) => {
+      if (!file.name.toLowerCase().endsWith(".csv")) {
+        toast.error("Only CSV files are accepted");
+        return;
+      }
+      setUploading(true);
+      setFileName(file.name);
+
+      try {
+        const formData = new FormData();
+        formData.append("csv", file);
+        formData.append("campaignId", String(campaignId));
+
+        const res = await fetch("/api/upload/newsletter-csv", {
+          method: "POST",
+          body: formData,
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          toast.error(data.error ?? "Upload failed");
+          return;
+        }
+
+        toast.success(`CSV parsed — ${data.subject}`);
+        onSuccess();
+      } catch (err: any) {
+        toast.error(err.message ?? "Upload failed");
+      } finally {
+        setUploading(false);
+      }
+    },
+    [campaignId, onSuccess]
+  );
+
+  const handleDrop = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault();
+      setIsDragging(false);
+      const file = e.dataTransfer.files[0];
+      if (file) handleUpload(file);
+    },
+    [handleUpload]
+  );
+
+  const handleFileSelect = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (file) handleUpload(file);
+      // Reset input so the same file can be re-selected
+      e.target.value = "";
+    },
+    [handleUpload]
+  );
+
+  return (
+    <div
+      className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors cursor-pointer ${
+        isDragging
+          ? "border-blue-500 bg-blue-50 dark:bg-blue-950/20"
+          : "border-muted-foreground/25 hover:border-muted-foreground/50"
+      }`}
+      onDragOver={(e) => {
+        e.preventDefault();
+        setIsDragging(true);
+      }}
+      onDragLeave={() => setIsDragging(false)}
+      onDrop={handleDrop}
+      onClick={() => fileInputRef.current?.click()}
+    >
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".csv"
+        className="hidden"
+        onChange={handleFileSelect}
+      />
+
+      {uploading ? (
+        <div className="space-y-2">
+          <RefreshCw className="w-8 h-8 mx-auto text-blue-500 animate-spin" />
+          <p className="text-sm text-muted-foreground">
+            Parsing <span className="font-mono text-xs">{fileName}</span>...
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-2">
+          <FileUp className="w-8 h-8 mx-auto text-muted-foreground" />
+          <p className="text-sm font-medium">
+            {isDragging ? "Drop CSV file here" : "Drag & drop CSV file here"}
+          </p>
+          <p className="text-xs text-muted-foreground">
+            or click to browse — accepts <code>.csv</code> files (Tira Standard Dashboard format)
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ─── Campaign Management ───────────────────────────────────────────────────────
 
 function CampaignSection() {
   const [testEmail, setTestEmail] = useState("sandeepjana@gofynd.com");
   const [previewCampaignId, setPreviewCampaignId] = useState<number | null>(null);
+  const [csvUploadCampaignId, setCsvUploadCampaignId] = useState<number | null>(null);
 
   const utils = trpc.useUtils();
   const { data: campaigns = [], isLoading } = trpc.newsletter.listCampaigns.useQuery();
 
   const syncMut = trpc.newsletter.syncFromSlack.useMutation({
     onSuccess: (data) => {
-      toast.success(`Slack sync complete — Found ${data.found} CSVs, created ${data.created} campaigns, skipped ${data.skipped}`);
+      toast.success(
+        `Slack sync complete — Found ${data.found} CSVs, created ${data.created} campaigns, skipped ${data.skipped}`
+      );
       utils.newsletter.listCampaigns.invalidate();
     },
     onError: (e) => toast.error(`Sync error: ${e.message}`),
@@ -245,7 +361,9 @@ function CampaignSection() {
 
   const sendAllMut = trpc.newsletter.sendToAll.useMutation({
     onSuccess: (data) => {
-      toast.success(`Campaign sent! Sent: ${data.sent}, Failed: ${data.failed}, Skipped: ${data.skipped}`);
+      toast.success(
+        `Campaign sent! Sent: ${data.sent}, Failed: ${data.failed}, Skipped: ${data.skipped}`
+      );
       utils.newsletter.listCampaigns.invalidate();
     },
     onError: (e) => toast.error(`Send error: ${e.message}`),
@@ -258,26 +376,16 @@ function CampaignSection() {
     },
   });
 
-  const [csvUploadCampaignId, setCsvUploadCampaignId] = useState<number | null>(null);
-  const [csvText, setCsvText] = useState("");
-
-  const uploadCsvMut = trpc.newsletter.uploadCsvForCampaign.useMutation({
-    onSuccess: (data) => {
-      toast.success(`CSV parsed — subject: "${data.subject}"`);
-      setCsvUploadCampaignId(null);
-      setCsvText("");
-      utils.newsletter.listCampaigns.invalidate();
-    },
-    onError: (e) => toast.error(`CSV error: ${e.message}`),
-  });
-
   const { data: previewData } = trpc.newsletter.getPreviewHtml.useQuery(
     { campaignId: previewCampaignId! },
     { enabled: previewCampaignId !== null }
   );
 
   function statusBadge(status: string) {
-    const map: Record<string, { label: string; variant: "default" | "secondary" | "destructive" | "outline" }> = {
+    const map: Record<
+      string,
+      { label: string; variant: "default" | "secondary" | "destructive" | "outline" }
+    > = {
       draft: { label: "Draft", variant: "secondary" },
       sending: { label: "Sending…", variant: "default" },
       sent: { label: "Sent", variant: "default" },
@@ -286,6 +394,9 @@ function CampaignSection() {
     const s = map[status] ?? { label: status, variant: "outline" as const };
     return <Badge variant={s.variant}>{s.label}</Badge>;
   }
+
+  const isPending = (subject: string | null) =>
+    subject?.includes("[Pending CSV Parse]") ?? false;
 
   return (
     <div className="space-y-4">
@@ -333,7 +444,14 @@ function CampaignSection() {
               <TableBody>
                 {campaigns.map((c) => (
                   <TableRow key={c.id}>
-                    <TableCell className="text-sm max-w-[200px] truncate">{c.subject}</TableCell>
+                    <TableCell className="text-sm max-w-[200px] truncate">
+                      {c.subject}
+                      {isPending(c.subject) && (
+                        <Badge variant="outline" className="ml-2 text-amber-600 border-amber-300">
+                          Needs CSV
+                        </Badge>
+                      )}
+                    </TableCell>
                     <TableCell className="text-xs text-muted-foreground">
                       {c.periodLabel ?? "—"}
                     </TableCell>
@@ -347,12 +465,11 @@ function CampaignSection() {
                     <TableCell>
                       <div className="flex gap-1">
                         {/* Upload CSV (for placeholder campaigns) */}
-                        {c.subject?.includes("[Pending CSV Parse]") && (
+                        {isPending(c.subject) && (
                           <Dialog
                             open={csvUploadCampaignId === c.id}
                             onOpenChange={(open) => {
                               setCsvUploadCampaignId(open ? c.id : null);
-                              if (!open) setCsvText("");
                             }}
                           >
                             <DialogTrigger asChild>
@@ -360,34 +477,29 @@ function CampaignSection() {
                                 variant="ghost"
                                 size="icon"
                                 className="text-amber-600 hover:text-amber-700"
-                                title="Upload CSV data"
+                                title="Upload CSV file"
                               >
-                                <Upload className="w-4 h-4" />
+                                <FileUp className="w-4 h-4" />
                               </Button>
                             </DialogTrigger>
-                            <DialogContent className="max-w-2xl">
+                            <DialogContent className="max-w-lg">
                               <DialogHeader>
                                 <DialogTitle>Upload CSV for Campaign #{c.id}</DialogTitle>
                               </DialogHeader>
                               <p className="text-sm text-muted-foreground">
-                                Paste the contents of <code className="bg-muted px-1 rounded text-xs">{c.csvFileName}</code> below.
-                                The CSV will be parsed to extract performance metrics.
+                                Upload the{" "}
+                                <code className="bg-muted px-1 rounded text-xs">
+                                  {c.csvFileName}
+                                </code>{" "}
+                                file to parse performance metrics.
                               </p>
-                              <textarea
-                                className="w-full h-64 text-xs font-mono border rounded p-2 bg-muted resize-none focus:outline-none focus:ring-2 focus:ring-ring"
-                                placeholder="Paste CSV content here…"
-                                value={csvText}
-                                onChange={(e) => setCsvText(e.target.value)}
+                              <CsvFileUploader
+                                campaignId={c.id}
+                                onSuccess={() => {
+                                  setCsvUploadCampaignId(null);
+                                  utils.newsletter.listCampaigns.invalidate();
+                                }}
                               />
-                              <Button
-                                onClick={() =>
-                                  uploadCsvMut.mutate({ campaignId: c.id, csvContent: csvText })
-                                }
-                                disabled={uploadCsvMut.isPending || csvText.trim().length === 0}
-                              >
-                                <Upload className="w-4 h-4 mr-2" />
-                                {uploadCsvMut.isPending ? "Parsing…" : "Parse & Save"}
-                              </Button>
                             </DialogContent>
                           </Dialog>
                         )}

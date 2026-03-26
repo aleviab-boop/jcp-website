@@ -244,3 +244,12 @@
 - [x] Rewrote email template: Gross/Net side-by-side table with GROSS/NET badges, metric cards, Order Wise, Bag Wise, Source Wise, MTD sections
 - [x] Updated vitest tests with real CSV mock data and correct assertions
 - [x] All 18 tests pass, 0 TypeScript errors, checkpoint saved
+
+## Newsletter Auto-Parse & Clean Summary
+- [x] Added CSV file upload endpoint (POST /api/upload/newsletter-csv) with multipart form + auto-parse
+- [x] Added drag-drop CSV file upload in admin UI (replaces manual paste workflow)
+- [x] Auto-parse on upload: immediately parses CSV, updates campaign subject + period + parsedData
+- [x] Rewrote email template: Gross/Net side-by-side, metric cards, Order Wise, Bag Wise, Source Wise, MTD
+- [x] Null-safe fallback: campaigns without CSV show 'No Metrics Available' message
+- [x] Test end-to-end: upload CSV → campaign updated → send test → email delivered with full data
+- [x] All 18 tests pass, 0 TypeScript errors, checkpoint saved

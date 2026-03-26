@@ -3,6 +3,10 @@ import type { Express } from "express";
 import multer from "multer";
 import { storagePut } from "../storage";
 import { createContext } from "../_core/context";
+import { parseNewsletterCsv } from "../services/newsletterSlackWatcher";
+import { getDb } from "../db";
+import { newsletterCampaigns } from "../../drizzle/schema";
+import { eq } from "drizzle-orm";
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -13,6 +17,19 @@ const upload = multer({
       cb(null, true);
     } else {
       cb(new Error(`Unsupported file type: ${file.mimetype}`));
+    }
+  },
+});
+
+const csvUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
+  fileFilter: (_req, file, cb) => {
+    const allowed = ["text/csv", "application/vnd.ms-excel", "text/plain"];
+    if (allowed.includes(file.mimetype) || file.originalname.endsWith(".csv")) {
+      cb(null, true);
+    } else {
+      cb(new Error(`Unsupported file type: ${file.mimetype}. Only CSV files are accepted.`));
     }
   },
 });
@@ -83,6 +100,67 @@ export function registerUploadRoutes(app: Express) {
       } catch (err: any) {
         console.error("[Upload] Error:", err);
         res.status(500).json({ error: err.message ?? "Upload failed" });
+      }
+    }
+  );
+
+  // POST /api/upload/newsletter-csv — upload and parse a CSV file for a newsletter campaign
+  uploadRouter.post(
+    "/newsletter-csv",
+    csvUpload.single("csv"),
+    async (req, res) => {
+      try {
+        const ctx = await createContext({ req, res } as any);
+        if (!ctx.user) {
+          res.status(401).json({ error: "Unauthorized" });
+          return;
+        }
+
+        if (!req.file) {
+          res.status(400).json({ error: "No CSV file uploaded" });
+          return;
+        }
+
+        const csvText = req.file.buffer.toString("utf-8");
+        const campaignId = parseInt(req.body?.campaignId ?? "0");
+
+        // Parse the CSV
+        let metrics;
+        try {
+          metrics = parseNewsletterCsv(csvText);
+        } catch (e: any) {
+          res.status(400).json({ error: `CSV parse error: ${e.message}` });
+          return;
+        }
+
+        // If campaignId provided, update the campaign
+        if (campaignId > 0) {
+          const db = await getDb();
+          if (db) {
+            const periodLabel = metrics.periodLabel || `Uploaded ${new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric" })}`;
+            const subject = `JCP Newsletter — ${periodLabel}`;
+            await db
+              .update(newsletterCampaigns)
+              .set({
+                parsedData: metrics as unknown as Record<string, unknown>,
+                periodLabel,
+                subject,
+                status: "draft",
+              })
+              .where(eq(newsletterCampaigns.id, campaignId));
+          }
+        }
+
+        res.json({
+          ok: true,
+          metrics,
+          subject: `JCP Newsletter — ${metrics.periodLabel || "Performance Summary"}`,
+          periodLabel: metrics.periodLabel,
+          fileName: req.file.originalname,
+        });
+      } catch (err: any) {
+        console.error("[Upload] CSV error:", err);
+        res.status(500).json({ error: err.message ?? "CSV upload failed" });
       }
     }
   );
