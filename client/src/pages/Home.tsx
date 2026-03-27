@@ -147,10 +147,10 @@ const FEATURES = [
 ];
 
 const PLATFORM_TABS = [
-  { id: "ecommerce", label: "E-Commerce", icon: ShoppingCart, headline: "Build storefronts that convert", sub: "From headless PWAs to fully managed stores, JCP gives you the flexibility to build the exact experience your customers expect.", points: ["Headless & composable architecture", "One-click checkout optimisation", "AI-powered search & discovery", "Real-time inventory sync"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ecommerce-saas-JqXCgzLUHvDCoHrgE5Qu8Y.webp", stat: { value: "3.2×", label: "avg. conversion lift" }, href: "/ecommerce-solutions" },
-  { id: "instore", label: "In-Store", icon: Store, headline: "Bring digital intelligence to every store", sub: "Smart POS, BOPIS, queue-busting mobile checkout, and real-time inventory visibility — all connected to your central platform.", points: ["Smart POS with offline mode", "Buy Online, Pick Up In-Store", "Mobile-assisted selling", "Staff performance dashboards"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-instore-saas-Fa34XripRJMxFiEQN75amE.webp", stat: { value: "40%", label: "faster checkout" }, href: "/in-store-commerce" },
-  { id: "orders", label: "Order Management", icon: Package, headline: "Orchestrate orders at enterprise scale", sub: "Route orders intelligently across warehouses, dark stores, and third-party fulfilment centres — all with SLA guarantees.", points: ["Rule-based order routing", "Multi-warehouse fulfilment", "Real-time order tracking", "Automated returns processing"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-orders-saas-gYusH9sZ4xHJ5PSqp8nZsi.webp", stat: { value: "99.2%", label: "on-time delivery" }, href: "/order-management-system" },
-  { id: "catalog", label: "Catalog", icon: Layers, headline: "Manage millions of products effortlessly", sub: "AI-assisted content enrichment, bulk editing, and real-time syndication to every channel — without the spreadsheet chaos.", points: ["AI-powered content enrichment", "Bulk import & export tools", "Multi-channel syndication", "Variant & bundle management"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-catalog-saas-BjGNnELrtXCs8wUvqxbPPH.webp", stat: { value: "10×", label: "faster time-to-shelf" }, href: "/catalog-management" },
+  { id: "ecommerce", label: "E-Commerce", icon: ShoppingCart, headline: "Build storefronts that convert", sub: "From headless PWAs to fully managed stores, JCP gives you the flexibility to build the exact experience your customers expect.", points: ["Headless & composable architecture", "One-click checkout optimisation", "AI-powered search & discovery", "Real-time inventory sync"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-tab-P23WQ3FMwT78FoKEhbbswe.webp", stat: { value: "3.2×", label: "avg. conversion lift" }, href: "/ecommerce-solutions" },
+  { id: "instore", label: "In-Store", icon: Store, headline: "Bring digital intelligence to every store", sub: "Smart POS, BOPIS, queue-busting mobile checkout, and real-time inventory visibility — all connected to your central platform.", points: ["Smart POS with offline mode", "Buy Online, Pick Up In-Store", "Mobile-assisted selling", "Staff performance dashboards"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-tab-PPkDdnDz73TKtJuyTAyavo.webp", stat: { value: "40%", label: "faster checkout" }, href: "/in-store-commerce" },
+  { id: "orders", label: "Order Management", icon: Package, headline: "Orchestrate orders at enterprise scale", sub: "Route orders intelligently across warehouses, dark stores, and third-party fulfilment centres — all with SLA guarantees.", points: ["Rule-based order routing", "Multi-warehouse fulfilment", "Real-time order tracking", "Automated returns processing"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/order-management-tab-Hx2nNZbDjSh5pgn6Dhg3sR.webp", stat: { value: "99.2%", label: "on-time delivery" }, href: "/order-management-system" },
+  { id: "catalog", label: "Catalog", icon: Layers, headline: "Manage millions of products effortlessly", sub: "AI-assisted content enrichment, bulk editing, and real-time syndication to every channel — without the spreadsheet chaos.", points: ["AI-powered content enrichment", "Bulk import & export tools", "Multi-channel syndication", "Variant & bundle management"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-tab-4Jayfa39MzumyfVVR463Mn.webp", stat: { value: "10×", label: "faster time-to-shelf" }, href: "/catalog-management" },
 ];
 
 const TESTIMONIALS = [
@@ -415,7 +415,7 @@ export default function Home() {
               <TiltCard intensity={5}>
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: "rgba(54,53,241,0.12)" }}>
                   <img
-                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-hero-dashboard-optimized-BqfWxJLkHvDCoHrgE5Qu8Y.png"
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-dashboard-KcgEXmTN8ACYMXRYLDfqRL.webp"
                     alt="JCP Platform Dashboard"
                     className="w-full h-auto"
                     onError={(e) => { (e.target as HTMLImageElement).src = "https://placehold.co/800x500/EEF0FE/3635F1?text=JCP+Platform"; }}
@@ -562,7 +562,7 @@ export default function Home() {
               <TiltCard intensity={4}>
                 <div className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: "rgba(54,53,241,0.1)" }}>
                   <img
-                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ai-engine-optimized-DpgYxKMnJwEFbHsiR7Tv3L.png"
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-commerce-Yr5XBGgZcHK84p4j9pwVpF.webp"
                     alt="JCP AI Commerce Engine"
                     className="w-full h-auto"
                     onError={(e) => { (e.target as HTMLImageElement).src = "https://placehold.co/700x450/EEF0FE/3635F1?text=AI+Commerce+Engine"; }}

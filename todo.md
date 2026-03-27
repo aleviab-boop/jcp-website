@@ -326,13 +326,13 @@
 - [x] TypeScript 0 errors, checkpoint saved
 
 ## Homepage Graphics Regeneration (SaaS Style)
-- [ ] Generate hero graphic: person at laptop with floating ecommerce dashboard cards
-- [ ] Generate eCommerce tab graphic: person shopping on phone with product card + checkout UI floating
-- [ ] Generate Brick & Mortar tab graphic: retail associate with tablet, floating POS + inventory card
-- [ ] Generate Order Management tab graphic: logistics person with floating order tracking + route map card
-- [ ] Generate Catalog tab graphic: person browsing product catalog on tablet with floating product card
-- [ ] Generate AI Commerce graphic: person at desk with floating AI recommendation + analytics card
-- [ ] Upload all 6 images to CDN and update Home.tsx URLs
+- [x] Generate hero graphic: person at laptop with floating ecommerce dashboard cards
+- [x] Generate eCommerce tab graphic: person shopping on phone with product card + checkout UI floating
+- [x] Generate Brick & Mortar tab graphic: retail associate with tablet, floating POS + inventory card
+- [x] Generate Order Management tab graphic: logistics person with floating order tracking + route map card
+- [x] Generate Catalog tab graphic: person browsing product catalog on tablet with floating product card
+- [x] Generate AI Commerce graphic: person at desk with floating AI recommendation + analytics card
+- [x] Upload all 6 images to CDN and update Home.tsx URLs (hero, AI, and all 4 platform tabs)
 
 ## Missing Brand Logos Fix
 - [x] Find official logos for ONDC, Netmeds, Tira, Ajio, Azorte and other brands with missing/broken logos
@@ -490,3 +490,9 @@
 - [x] Update SiteHeader for light theme (white bg, dark text, indigo CTA, dark logo text)
 - [x] Update SiteFooter for light theme (#F7F8FA bg, dark text, indigo hover, gray social icons)
 - [x] Verified: 18/18 tests passing, 0 TypeScript errors, all sections render correctly
+
+## Homepage SaaS Graphics Generation
+- [ ] Generate 6 SaaS-style homepage graphics in parallel
+- [ ] Upload all 6 images to CDN
+- [ ] Update Home.tsx with new CDN image URLs
+- [ ] Test, verify, checkpoint saved
