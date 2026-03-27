@@ -37,7 +37,7 @@ export function ChapterNav({ chapters }: ChapterNavProps) {
 
   return (
     <div
-      className="editions-chapter-nav"
+      className="liquis-chapter-nav"
       style={{
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? "translateY(0)" : "translateY(-12px)",
@@ -56,7 +56,7 @@ export function ChapterNav({ chapters }: ChapterNavProps) {
               key={chapter.id}
               data-chapter={chapter.id}
               onClick={() => scrollTo(chapter.id)}
-              className={`editions-chapter-nav-item flex-shrink-0 ${
+              className={`liquis-chapter-nav-item flex-shrink-0 ${
                 activeId === chapter.id ? "active" : ""
               }`}
               aria-current={activeId === chapter.id ? "true" : undefined}

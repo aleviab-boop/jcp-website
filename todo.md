@@ -477,3 +477,16 @@
 - [x] Mobile responsive: single column grids, responsive breakpoints
 - [x] Performance: transform/opacity only animations via Framer Motion
 - [x] Test all sections render correctly, 0 TypeScript errors, 18/18 tests passing
+
+## Liquis-Style Redesign — Light Theme (jiocommerce.io Colors)
+- [x] Update index.css: switch to light theme (#FFFFFF bg, #141414 text, #3635F1 accent), add Playfair Display italic serif font
+- [x] Update client/index.html: add Playfair Display + Inter Google Fonts CDN link
+- [x] Rewrite hero section: large italic serif "AI-native commerce that runs your business end-to-end." with indigo gradient, paint blob decorations
+- [x] Add category pill row below hero (Sell / Fulfil / Optimise / AI-First)
+- [x] Transform platform features to accordion-style expandable cards with indigo bg
+- [x] Add horizontal rule separators between sections
+- [x] Add colored circle bullet markers for value props / metrics
+- [x] Update all section headings to large italic serif style
+- [x] Update SiteHeader for light theme (white bg, dark text, indigo CTA, dark logo text)
+- [x] Update SiteFooter for light theme (#F7F8FA bg, dark text, indigo hover, gray social icons)
+- [x] Verified: 18/18 tests passing, 0 TypeScript errors, all sections render correctly

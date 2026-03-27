@@ -39,7 +39,7 @@ const FOOTER_LINKS = {
 
 export default function SiteFooter() {
   return (
-    <footer style={{ background: "#070A14" }} className="text-white border-t border-white/[0.06]">
+    <footer style={{ background: "#F7F8FA" }} className="text-gray-800 border-t border-gray-200">
       <div className="container py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 mb-12">
           {/* Brand */}
@@ -60,22 +60,22 @@ export default function SiteFooter() {
                   </clipPath>
                 </defs>
               </svg>
-              <span className="font-bold text-base text-white">Jio Commerce <span style={{ color: "#3635F1" }}>Platform</span></span>
+              <span className="font-bold text-base text-gray-900">Jio Commerce <span style={{ color: "#3635F1" }}>Platform</span></span>
             </Link>
-            <p className="text-sm text-white/60 leading-relaxed mb-6 max-w-xs">
+            <p className="text-sm text-gray-500 leading-relaxed mb-6 max-w-xs">
               The enterprise commerce platform powering India's fastest-growing retail brands. AI-driven, omnichannel, and built for scale.
             </p>
             <div className="flex items-center gap-3">
-              <a href="https://twitter.com/jiocommerce" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+              <a href="https://twitter.com/jiocommerce" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-gray-200 hover:bg-[#3635F1] hover:text-white flex items-center justify-center transition-colors text-gray-600">
                 <Twitter className="w-4 h-4" />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-gray-200 hover:bg-[#3635F1] hover:text-white flex items-center justify-center transition-colors text-gray-600">
                 <Linkedin className="w-4 h-4" />
               </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-gray-200 hover:bg-[#3635F1] hover:text-white flex items-center justify-center transition-colors text-gray-600">
                 <Youtube className="w-4 h-4" />
               </a>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-gray-200 hover:bg-[#3635F1] hover:text-white flex items-center justify-center transition-colors text-gray-600">
                 <Github className="w-4 h-4" />
               </a>
             </div>
@@ -84,11 +84,11 @@ export default function SiteFooter() {
           {/* Link Columns */}
           {Object.entries(FOOTER_LINKS).map(([category, links]) => (
             <div key={category}>
-              <h4 className="text-sm font-semibold text-white mb-4">{category}</h4>
+              <h4 className="text-sm font-semibold text-gray-900 mb-4">{category}</h4>
               <ul className="space-y-2.5">
                 {links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-white/60 hover:text-white transition-colors">
+                    <Link href={link.href} className="text-sm text-gray-500 hover:text-[#3635F1] transition-colors">
                       {link.label}
                     </Link>
                   </li>
@@ -99,7 +99,7 @@ export default function SiteFooter() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="pt-8 border-t border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <svg className="h-5 w-auto" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g clipPath="url(#jcp-copyright-clip)">
@@ -116,13 +116,13 @@ export default function SiteFooter() {
                 </clipPath>
               </defs>
             </svg>
-            <p className="text-sm text-white/40">
+            <p className="text-sm text-gray-400">
               Copyright © {new Date().getFullYear()} Shopsense Retail Technologies Limited
             </p>
           </div>
           <div className="flex items-center gap-6">
-            <a href="#" className="text-sm text-white/40 hover:text-white/70 transition-colors">Privacy Policy</a>
-            <a href="#" className="text-sm text-white/40 hover:text-white/70 transition-colors">Terms & Conditions</a>
+            <a href="#" className="text-sm text-gray-400 hover:text-[#3635F1] transition-colors">Privacy Policy</a>
+            <a href="#" className="text-sm text-gray-400 hover:text-[#3635F1] transition-colors">Terms & Conditions</a>
           </div>
         </div>
       </div>
