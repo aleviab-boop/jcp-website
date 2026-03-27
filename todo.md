@@ -582,3 +582,10 @@
 - [ ] GlobalExpansion hero: world region highlights cycling, currency ticker updating, timezone clocks ticking
 - [ ] AICommerceEngine hero: recommendation score bars animating, search relevance meter sweeping, inference progress ring
 - [ ] 0 TypeScript errors, all tests pass, checkpoint saved
+
+## Hero Dashboard Fix
+- [x] Fix revenue trend bars invisible (bars not rendering height)
+- [x] Slow down all intervals: GMV/orders every 4s, bar chart every 8s, order feed every 4s, speedometer every 5s
+- [x] Stabilise order feed — always shows 2 rows, cycles top row every 4s with smooth slide
+- [x] Ensure speedometer needle animates smoothly between values (1.5s easeInOut)
+- [x] 0 TypeScript errors, checkpoint saved

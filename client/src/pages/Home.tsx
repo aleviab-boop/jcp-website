@@ -824,13 +824,15 @@ const BAR_LABELS = ["J","F","M","A","M","J","J","A","S","O","N","D"];
 
 function AnimatedBar({ height, delay, color }: { height: number; delay: number; color: string }) {
   return (
-    <motion.div
-      className="flex-1 rounded-t-sm"
-      style={{ background: color, minHeight: 4, transformOrigin: "bottom" }}
-      animate={{ scaleY: [0.3, 1, 0.7, 1, 0.85, 1] }}
-      transition={{ duration: 6, delay, repeat: Infinity, ease: "easeInOut", times: [0, 0.2, 0.4, 0.6, 0.8, 1] }}
-      initial={{ scaleY: 0.3 }}
-    />
+    <div className="flex-1 flex flex-col justify-end" style={{ height: "100%" }}>
+      <motion.div
+        className="w-full rounded-t-sm"
+        style={{ background: color, minHeight: 2 }}
+        animate={{ height: [`${height * 0.6}%`, `${height}%`, `${height * 0.8}%`, `${height}%`] }}
+        transition={{ duration: 8, delay, repeat: Infinity, ease: "easeInOut" }}
+        initial={{ height: `${height * 0.6}%` }}
+      />
+    </div>
   );
 }
 
@@ -848,27 +850,30 @@ function SpeedometerNeedle({ value }: { value: number }) {
 }
 
 function LiveOrderFeed() {
-  const orders = [
+  const allOrders = [
     { id: "#8841", status: "Dispatched", city: "Mumbai", color: "#10B981" },
     { id: "#8840", status: "Processing", city: "Delhi", color: "#3635F1" },
     { id: "#8839", status: "Delivered", city: "Bengaluru", color: "#059669" },
     { id: "#8838", status: "Pending", city: "Chennai", color: "#F59E0B" },
     { id: "#8837", status: "Dispatched", city: "Kolkata", color: "#10B981" },
   ];
-  const [visibleCount, setVisibleCount] = useState(1);
+  const [offset, setOffset] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => setVisibleCount(c => c < orders.length ? c + 1 : 1), 1200);
+    // Cycle the top order every 4 seconds — calm, readable
+    const t = setInterval(() => setOffset(o => (o + 1) % allOrders.length), 4000);
     return () => clearInterval(t);
   }, []);
+  // Always show exactly 2 orders — stable layout, no height jumping
+  const visible = [allOrders[offset % allOrders.length], allOrders[(offset + 1) % allOrders.length]];
   return (
     <div className="flex flex-col gap-1.5">
-      <AnimatePresence>
-        {orders.slice(0, visibleCount).map((o, i) => (
-          <motion.div key={o.id + visibleCount}
-            initial={{ opacity: 0, x: -20, height: 0 }}
-            animate={{ opacity: 1, x: 0, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.35 }}
+      <AnimatePresence mode="popLayout">
+        {visible.map((o) => (
+          <motion.div key={o.id}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
             className="flex items-center gap-2 bg-white rounded-lg px-3 py-2 border border-gray-100 shadow-sm">
             <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: o.color }} />
             <span className="text-xs font-mono font-bold text-gray-500 w-14 shrink-0">{o.id}</span>
@@ -882,27 +887,25 @@ function LiveOrderFeed() {
 }
 
 function TickingCounter({ target, suffix = "", prefix = "" }: { target: number; suffix?: string; prefix?: string }) {
-  const [val, setVal] = useState(Math.floor(target * 0.85));
+  const [val, setVal] = useState(target);
   useEffect(() => {
-    const step = Math.ceil((target - Math.floor(target * 0.85)) / 40);
+    // Gently increment every 4 seconds — calm, not frantic
     const t = setInterval(() => {
-      setVal(v => {
-        if (v >= target) { setTimeout(() => setVal(Math.floor(target * 0.85)), 2000); return target; }
-        return Math.min(v + step, target);
-      });
-    }, 60);
+      setVal(v => v + Math.floor(Math.random() * 3 + 1));
+    }, 4000);
     return () => clearInterval(t);
   }, [target]);
   return <span>{prefix}{val.toLocaleString()}{suffix}</span>;
 }
 
 function LiveDashboardPanel() {
-  const [speedVal, setSpeedVal] = useState(72);
+  const [speedVal, setSpeedVal] = useState(84);
   useEffect(() => {
+    // Slow, smooth needle sweep — changes every 5 seconds
     const t = setInterval(() => setSpeedVal(v => {
-      const next = v + (Math.random() > 0.5 ? 3 : -3);
-      return Math.max(45, Math.min(98, next));
-    }), 1800);
+      const next = v + (Math.random() > 0.5 ? 4 : -4);
+      return Math.max(60, Math.min(96, next));
+    }), 5000);
     return () => clearInterval(t);
   }, []);
 
@@ -929,11 +932,9 @@ function LiveDashboardPanel() {
         {/* Bar chart */}
         <div className="flex-1 bg-white rounded-xl border border-gray-100 shadow-sm p-3 flex flex-col">
           <div className="text-[10px] font-semibold text-gray-400 mb-1">Revenue trend</div>
-          <div className="flex-1 flex items-end gap-0.5" style={{ transformOrigin: "bottom" }}>
+          <div className="flex-1 flex items-end gap-0.5" style={{ minHeight: 80 }}>
             {BAR_DATA.map((h, i) => (
-              <div key={i} className="flex-1 flex flex-col items-center gap-0.5" style={{ height: "100%", justifyContent: "flex-end" }}>
-                <AnimatedBar height={h} delay={i * 0.1} color={`hsl(${240 + i * 3}, 80%, ${50 + i}%)`} />
-              </div>
+              <AnimatedBar key={i} height={h} delay={i * 0.4} color={`hsl(${240 + i * 3}, 80%, ${50 + i}%)`} />
             ))}
           </div>
           <div className="flex justify-between mt-1">
