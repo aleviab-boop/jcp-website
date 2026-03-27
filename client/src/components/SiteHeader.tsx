@@ -128,14 +128,12 @@ export default function SiteHeader() {
       <div className="container">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-jio-blue flex items-center justify-center">
-              <span className="text-white font-bold text-sm">JC</span>
-            </div>
-            <span className="font-bold text-base">
-              <span className="text-foreground">Jio</span>
-              <span className="text-jio-blue"> Commerce</span>
-            </span>
+          <Link href="/" className="flex items-center shrink-0">
+            <img
+              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo_9b67847b.svg"
+              alt="Jio Commerce Platform"
+              className="h-10 w-auto"
+            />
           </Link>
 
           {/* Desktop Nav */}

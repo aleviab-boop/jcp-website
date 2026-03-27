@@ -283,3 +283,9 @@
 - [x] Removed broken 'Open Full Approval Center' link from ApprovalsSection header
 - [x] View Site button correctly links to / (homepage) — no change needed
 - [x] 0 TypeScript errors, checkpoint saved
+
+## Official Logo Placement
+- [x] Upload JCPLogo.svg to CDN
+- [x] Replace homepage navbar placeholder with official logo
+- [x] Replace newsletter email header logo with official logo
+- [x] 0 TypeScript errors, checkpoint saved
