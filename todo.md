@@ -276,3 +276,10 @@
 - [x] tRPC procedures: listHighlights, getNextHighlight, seedHighlights, toggleHighlight, updateHighlight, previewHighlightEmail
 - [x] Admin UI: Highlights section in sidebar with card grid (thumbnail + content + stats), toggle, edit dialog, email preview, next-in-rotation banner
 - [x] All 18 tests pass, 0 TypeScript errors, checkpoint saved
+
+## Admin Dashboard Approvals Button 404 Fix
+- [x] Fixed Approvals button in Overview scheduler card: now calls onNavigate('approvals') via prop
+- [x] Fixed Approvals button in sidebar footer: now calls setActiveSection('approvals') directly
+- [x] Removed broken 'Open Full Approval Center' link from ApprovalsSection header
+- [x] View Site button correctly links to / (homepage) — no change needed
+- [x] 0 TypeScript errors, checkpoint saved

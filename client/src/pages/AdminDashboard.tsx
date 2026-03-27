@@ -88,7 +88,7 @@ function StatCard({ label, value, sub, color = "text-foreground" }: { label: str
 }
 
 // ─── Section: Overview ───────────────────────────────────────────────────────
-function OverviewSection() {
+function OverviewSection({ onNavigate }: { onNavigate?: (section: string) => void }) {
   const statsQ = trpc.automation.stats.useQuery();
   const blogStatsQ = trpc.automation.blogStats.useQuery();
   const pageStatsQ = trpc.automation.pageStats.useQuery();
@@ -122,11 +122,9 @@ function OverviewSection() {
             </div>
           </div>
           <div className="flex gap-2">
-            <Link href="/admin/approvals">
-              <Button size="sm" variant="outline" className="gap-1.5 h-8">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Approvals {as?.pending ? <Badge className="ml-1 h-4 text-[10px]">{as.pending}</Badge> : null}
-              </Button>
-            </Link>
+            <Button size="sm" variant="outline" className="gap-1.5 h-8" onClick={() => onNavigate?.("approvals")}>
+              <CheckCircle2 className="w-3.5 h-3.5" /> Approvals {as?.pending ? <Badge className="ml-1 h-4 text-[10px]">{as.pending}</Badge> : null}
+            </Button>
             <Link href="/" target="_blank">
               <Button size="sm" variant="ghost" className="gap-1.5 h-8">
                 <ExternalLink className="w-3.5 h-3.5" /> View Site
@@ -898,11 +896,7 @@ function ApprovalsSection() {
           <h2 className="text-xl font-bold">Approval Queue</h2>
           <p className="text-sm text-muted-foreground">Review and approve AI-generated content before publishing</p>
         </div>
-        <Link href="/admin/approvals">
-          <Button className="gap-1.5">
-            <ArrowRight className="w-4 h-4" /> Open Full Approval Center
-          </Button>
-        </Link>
+
       </div>
       <ApprovalsInline />
     </div>
@@ -1964,7 +1958,7 @@ export default function AdminDashboard() {
   const currentNav = NAV_SECTIONS.find(n => n.id === activeSection);
 
   const sectionComponents: Record<string, React.ReactNode> = {
-    overview: <OverviewSection />,
+    overview: <OverviewSection onNavigate={setActiveSection} />,
     blogs: <BlogsSection />,
     pages: <PagesSection />,
     homepage: <HomepageSection />,
@@ -2039,11 +2033,14 @@ export default function AdminDashboard() {
                 <Globe className="w-3.5 h-3.5" /> Site
               </Button>
             </Link>
-            <Link href="/admin/approvals" className="flex-1">
+            <button
+              onClick={() => setActiveSection("approvals")}
+              className="flex-1"
+            >
               <Button variant="ghost" size="sm" className="w-full h-7 text-xs gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Approvals
               </Button>
-            </Link>
+            </button>
           </div>
         </div>
       </aside>
