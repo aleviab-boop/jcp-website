@@ -207,9 +207,9 @@ export default function SiteHeader() {
               </a>
             ) : null}
             <Link href="/contact-us">
-              <Button className="text-white gap-1.5 shadow-sm rounded-lg" style={{ background: "#95BF47" }}
-                onMouseEnter={e => (e.currentTarget.style.background = "#5E8E3E")}
-                onMouseLeave={e => (e.currentTarget.style.background = "#95BF47")}>
+              <Button className="text-white gap-1.5 shadow-sm rounded-lg" style={{ background: "#3635F1" }}
+                onMouseEnter={e => (e.currentTarget.style.background = "#2A29C0")}
+                onMouseLeave={e => (e.currentTarget.style.background = "#3635F1")}>
                 Request a Demo <ArrowRight className="w-3.5 h-3.5" />
               </Button>
             </Link>

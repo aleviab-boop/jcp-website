@@ -111,7 +111,7 @@ function MetricCard({ value, suffix, label }: { value: number; suffix: string; l
    ═══════════════════════════════════════════════════════════════════════════ */
 
 const FEATURES = [
-  { icon: ShoppingCart, title: "Omnichannel Commerce", desc: "Unified online, in-store, and mobile selling from a single platform. Sync inventory, orders, and customers in real time.", color: "bg-green-50 text-green-700" },
+  { icon: ShoppingCart, title: "Omnichannel Commerce", desc: "Unified online, in-store, and mobile selling from a single platform. Sync inventory, orders, and customers in real time.", color: "bg-indigo-50 text-indigo-700" },
   { icon: Brain, title: "AI-Powered Intelligence", desc: "Machine learning that personalises every touchpoint — product recommendations, dynamic pricing, demand forecasting.", color: "bg-blue-50 text-blue-700" },
   { icon: Package, title: "Smart Order Management", desc: "Intelligent routing, multi-warehouse fulfilment, and SLA compliance monitoring built for enterprise scale.", color: "bg-purple-50 text-purple-700" },
   { icon: Layers, title: "Catalog at Scale", desc: "Manage millions of SKUs with AI-assisted enrichment, variant management, and real-time sync across all channels.", color: "bg-amber-50 text-amber-700" },
@@ -120,7 +120,7 @@ const FEATURES = [
 ];
 
 const PLATFORM_TABS = [
-  { id: "ecommerce", label: "E-Commerce", icon: ShoppingCart, headline: "Build storefronts that convert", sub: "From headless PWAs to fully managed stores, JCP gives you the flexibility to build the exact experience your customers expect.", points: ["Headless & composable architecture", "One-click checkout optimisation", "AI-powered search & discovery", "Real-time inventory sync"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ecommerce-saas-JqXCgzLUHvDCoHrgE5Qu8Y.webp", stat: { value: "3.2×", label: "avg. conversion lift" }, href: "/ecommerce-solutions", gradient: "from-green-500 to-emerald-600" },
+  { id: "ecommerce", label: "E-Commerce", icon: ShoppingCart, headline: "Build storefronts that convert", sub: "From headless PWAs to fully managed stores, JCP gives you the flexibility to build the exact experience your customers expect.", points: ["Headless & composable architecture", "One-click checkout optimisation", "AI-powered search & discovery", "Real-time inventory sync"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ecommerce-saas-JqXCgzLUHvDCoHrgE5Qu8Y.webp", stat: { value: "3.2×", label: "avg. conversion lift" }, href: "/ecommerce-solutions", gradient: "from-indigo-500 to-indigo-600" },
   { id: "instore", label: "In-Store", icon: Store, headline: "Bring digital intelligence to every store", sub: "Smart POS, BOPIS, queue-busting mobile checkout, and real-time inventory visibility — all connected to your central platform.", points: ["Smart POS with offline mode", "Buy Online, Pick Up In-Store", "Mobile-assisted selling", "Staff performance dashboards"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-instore-saas-Fa34XripRJMxFiEQN75amE.webp", stat: { value: "40%", label: "faster checkout" }, href: "/in-store-commerce", gradient: "from-blue-500 to-indigo-600" },
   { id: "orders", label: "Order Management", icon: Package, headline: "Orchestrate orders at enterprise scale", sub: "Route orders intelligently across warehouses, dark stores, and third-party fulfilment centres — all with SLA guarantees.", points: ["Rule-based order routing", "Multi-warehouse fulfilment", "Real-time order tracking", "Automated returns processing"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-orders-saas-gYusH9sZ4xHJ5PSqp8nZsi.webp", stat: { value: "99.2%", label: "on-time delivery" }, href: "/order-management", gradient: "from-purple-500 to-violet-600" },
   { id: "catalog", label: "Catalog", icon: Layers, headline: "Manage millions of products effortlessly", sub: "AI-assisted content enrichment, bulk editing, and real-time syndication to every channel — without the spreadsheet chaos.", points: ["AI-powered content enrichment", "Bulk import & export tools", "Multi-channel syndication", "Variant & bundle management"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-catalog-saas-BjGNnELrtXCs8wUvqxbPPH.webp", stat: { value: "10×", label: "faster time-to-shelf" }, href: "/catalog-management", gradient: "from-amber-500 to-orange-600" },
@@ -143,20 +143,20 @@ const INTEGRATIONS = [
 ];
 
 const AI_VALUE_ITEMS = [
-  { icon: TrendingUp, title: "Predict & optimise inventory", desc: "Predict demand and optimise inventory automatically — reduce stockouts by up to 40%.", color: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+  { icon: TrendingUp, title: "Predict & optimise inventory", desc: "Predict demand and optimise inventory automatically — reduce stockouts by up to 40%.", color: "bg-indigo-50 text-indigo-700 border-indigo-200" },
   { icon: Truck, title: "Auto-route for SLA at lowest cost", desc: "Auto-route orders to hit SLA at the lowest cost — saving 15–25% on logistics spend.", color: "bg-blue-50 text-blue-700 border-blue-200" },
   { icon: Sparkles, title: "Generate catalog content at scale", desc: "Generate and enrich catalog content at scale — 10× faster time-to-shelf with AI copywriting.", color: "bg-purple-50 text-purple-700 border-purple-200" },
   { icon: Target, title: "Personalise journeys in real time", desc: "Personalise journeys and offers in real time — driving 2× higher conversion rates.", color: "bg-amber-50 text-amber-700 border-amber-200" },
 ];
 
 const SCROLL_STORY_CARDS = [
-  { icon: ShoppingBag, title: "Commerce", subtitle: "Sell", desc: "Storefronts + checkout that converts. Build beautiful, high-performance storefronts with one-click checkout, AI search, and real-time inventory across every channel.", color: "#95BF47", metrics: ["3.2× conversion lift", "Sub-second page loads"] },
+  { icon: ShoppingBag, title: "Commerce", subtitle: "Sell", desc: "Storefronts + checkout that converts. Build beautiful, high-performance storefronts with one-click checkout, AI search, and real-time inventory across every channel.", color: "#3635F1", metrics: ["3.2× conversion lift", "Sub-second page loads"] },
   { icon: Package, title: "Operations", subtitle: "Fulfil", desc: "Orders, inventory, warehouse, transport, and returns in one control plane. Orchestrate your entire supply chain with intelligent routing and SLA guarantees.", color: "#479CCF", metrics: ["99.2% on-time delivery", "40% faster fulfilment"] },
   { icon: BarChart3, title: "Growth", subtitle: "Optimise", desc: "Insights + automation that continuously improve revenue and efficiency. AI-driven analytics, personalised marketing, and dynamic pricing that learn and adapt.", color: "#8B5CF6", metrics: ["2.8× ROAS improvement", "34% higher AOV"] },
 ];
 
 const USE_CASES = [
-  { icon: Store, title: "Omnichannel Retail", desc: "Unify online and offline channels into a seamless customer experience. Sync inventory, orders, and loyalty across every touchpoint.", link: "/solutions/omnichannel-retail", color: "from-green-500 to-emerald-600" },
+  { icon: Store, title: "Omnichannel Retail", desc: "Unify online and offline channels into a seamless customer experience. Sync inventory, orders, and loyalty across every touchpoint.", link: "/solutions/omnichannel-retail", color: "from-indigo-500 to-indigo-600" },
   { icon: Globe, title: "Marketplace Scale", desc: "Power multi-vendor marketplaces with seller management, commission engines, and automated payouts at any scale.", link: "/solutions/marketplace", color: "from-blue-500 to-indigo-600" },
   { icon: Clock, title: "Hyperlocal / Quick Commerce", desc: "Enable 10-minute delivery with dark store management, real-time rider allocation, and hyperlocal inventory optimisation.", link: "/solutions/quick-commerce", color: "from-amber-500 to-orange-600" },
   { icon: MapPin, title: "Global Expansion", desc: "Launch in new markets with multi-currency checkout, localised storefronts, cross-border logistics, and tax compliance built in.", link: "/solutions/global-expansion", color: "from-purple-500 to-violet-600" },
@@ -191,7 +191,7 @@ function AnimatedHeadline() {
       {line2.map((word, i) => (
         <motion.span key={`l2-${i}`} className="inline-block mr-[0.3em]" initial={{ opacity: 0, y: 40, rotateX: -40 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ duration: 0.6, delay: 0.55 + i * 0.1, ease: EASE }}>{word}</motion.span>
       ))}
-      <motion.span className="inline-block" style={{ color: "#95BF47" }} initial={{ opacity: 0, y: 40, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.8, delay: 0.8, ease: EASE }}>
+      <motion.span className="inline-block" style={{ color: "#3635F1" }} initial={{ opacity: 0, y: 40, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.8, delay: 0.8, ease: EASE }}>
         end-to-end.
       </motion.span>
     </h1>
@@ -223,7 +223,7 @@ function ScrollStorySection() {
       <div className="sticky top-0 h-screen flex items-center overflow-hidden bg-white">
         {/* Parallax background */}
         <motion.div className="absolute inset-0 pointer-events-none" style={{ y: bgY, scale: bgScale }}>
-          <div className="absolute top-20 left-10 w-72 h-72 rounded-full blur-3xl" style={{ background: "rgba(149,191,71,0.06)" }} />
+          <div className="absolute top-20 left-10 w-72 h-72 rounded-full blur-3xl" style={{ background: "rgba(54,53,241,0.06)" }} />
           <div className="absolute bottom-20 right-10 w-96 h-96 rounded-full blur-3xl" style={{ background: "rgba(71,156,207,0.06)" }} />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full blur-2xl" style={{ background: "rgba(139,92,246,0.04)" }} />
         </motion.div>
@@ -315,7 +315,7 @@ function HorizontalScrollSection() {
     <div ref={containerRef} className="py-24 bg-[#F7F7F8] overflow-hidden">
       <div className="container mb-12">
         <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }}>
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border" style={{ background: "#95BF4710", color: "#5E8E3E", borderColor: "#95BF4730" }}>
+          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border" style={{ background: "#3635F110", color: "#3635F1", borderColor: "#3635F130" }}>
             <Rocket className="w-3.5 h-3.5" /> Use Cases
           </span>
           <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 tracking-tight">Built for how you sell</h2>
@@ -334,9 +334,9 @@ function HorizontalScrollSection() {
                     <motion.div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${uc.color} flex items-center justify-center mb-6 text-white`} whileHover={{ rotate: 12, scale: 1.1 }} transition={{ type: "spring" }}>
                       <Icon className="w-7 h-7" />
                     </motion.div>
-                    <h3 className="text-2xl font-extrabold text-gray-900 mb-3 group-hover:text-[#95BF47] transition-colors">{uc.title}</h3>
+                    <h3 className="text-2xl font-extrabold text-gray-900 mb-3 group-hover:text-[#3635F1] transition-colors">{uc.title}</h3>
                     <p className="text-gray-500 leading-relaxed mb-6">{uc.desc}</p>
-                    <div className="flex items-center gap-2 font-semibold text-sm" style={{ color: "#95BF47" }}>
+                    <div className="flex items-center gap-2 font-semibold text-sm" style={{ color: "#3635F1" }}>
                       Explore <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
                     </div>
                   </div>
@@ -414,8 +414,8 @@ export default function Home() {
       <section ref={heroRef} className="relative overflow-hidden bg-white pt-20 pb-16 md:pt-28 md:pb-24" onMouseMove={handleHeroMouse}>
         {/* Parallax blobs — move with scroll */}
         <motion.div className="absolute inset-0 pointer-events-none overflow-hidden" style={{ scale: heroBlobScale, opacity: heroBlobOpacity }}>
-          <motion.div className="absolute -top-40 -right-40 w-[700px] h-[700px] rounded-full" style={{ background: "radial-gradient(circle, #95BF4730 0%, transparent 70%)" }} animate={{ x: [0, 30, 0], y: [0, -20, 0], scale: [1, 1.05, 1] }} transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }} />
-          <motion.div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full" style={{ background: "radial-gradient(circle, #95BF4720 0%, transparent 70%)" }} animate={{ x: [0, -20, 0], y: [0, 15, 0], scale: [1, 1.08, 1] }} transition={{ repeat: Infinity, duration: 10, ease: "easeInOut" }} />
+          <motion.div className="absolute -top-40 -right-40 w-[700px] h-[700px] rounded-full" style={{ background: "radial-gradient(circle, #3635F130 0%, transparent 70%)" }} animate={{ x: [0, 30, 0], y: [0, -20, 0], scale: [1, 1.05, 1] }} transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }} />
+          <motion.div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full" style={{ background: "radial-gradient(circle, #3635F120 0%, transparent 70%)" }} animate={{ x: [0, -20, 0], y: [0, 15, 0], scale: [1, 1.08, 1] }} transition={{ repeat: Infinity, duration: 10, ease: "easeInOut" }} />
           <motion.div className="absolute top-1/3 left-1/3 w-[300px] h-[300px] rounded-full" style={{ background: "radial-gradient(circle, #479CCF15 0%, transparent 70%)" }} animate={{ x: [0, 40, 0], y: [0, -30, 0] }} transition={{ repeat: Infinity, duration: 12, ease: "easeInOut" }} />
         </motion.div>
 
@@ -423,7 +423,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left — text with scroll-linked fade */}
             <motion.div style={{ y: heroTextY, opacity: heroTextOpacity }}>
-              <motion.span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-6 border" style={{ background: "#95BF4710", color: "#5E8E3E", borderColor: "#95BF4730" }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.05 }}>
+              <motion.span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-6 border" style={{ background: "#3635F110", color: "#3635F1", borderColor: "#3635F130" }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.05 }}>
                 <motion.span animate={{ rotate: [0, 15, -15, 0] }} transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}>
                   <Sparkles className="w-3.5 h-3.5" />
                 </motion.span>
@@ -439,7 +439,7 @@ export default function Home() {
               <motion.div className="flex flex-wrap gap-4 mb-6" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 1.0 }}>
                 <Link href="/contact-us">
                   <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
-                    <Button size="lg" className="font-semibold px-8 h-12 rounded-xl text-white group" style={{ background: "#95BF47", boxShadow: "0 8px 24px #95BF4730" }} onMouseEnter={e => (e.currentTarget.style.background = "#5E8E3E")} onMouseLeave={e => (e.currentTarget.style.background = "#95BF47")}>
+                    <Button size="lg" className="font-semibold px-8 h-12 rounded-xl text-white group" style={{ background: "#3635F1", boxShadow: "0 8px 24px #3635F130" }} onMouseEnter={e => (e.currentTarget.style.background = "#2A29C0")} onMouseLeave={e => (e.currentTarget.style.background = "#3635F1")}>
                       Request a Demo <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Button>
                   </motion.div>
@@ -456,7 +456,7 @@ export default function Home() {
                 {["100+ Brands", "1B+ Orders", "15+ Countries", "99.9% Uptime"].map((t, i) => (
                   <motion.div key={t} className="flex items-center gap-1.5" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.3 + i * 0.12 }}>
                     <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 2, delay: i * 0.5 }}>
-                      <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "#95BF47" }} />
+                      <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "#3635F1" }} />
                     </motion.div>
                     <span>{t}</span>
                   </motion.div>
@@ -473,17 +473,17 @@ export default function Home() {
                   <motion.div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%)" }} animate={{ x: ["-100%", "200%"] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut", repeatDelay: 3 }} />
                 </div>
                 {/* Glow behind */}
-                <motion.div className="absolute -inset-4 -z-10 rounded-3xl blur-2xl opacity-20" style={{ background: "linear-gradient(135deg, #95BF47, #479CCF)" }} animate={{ scale: [1, 1.05, 1], opacity: [0.15, 0.25, 0.15] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }} />
+                <motion.div className="absolute -inset-4 -z-10 rounded-3xl blur-2xl opacity-20" style={{ background: "linear-gradient(135deg, #3635F1, #6464FF)" }} animate={{ scale: [1, 1.05, 1], opacity: [0.15, 0.25, 0.15] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }} />
               </TiltCard>
 
               {/* Floating stat cards */}
               <motion.div className="absolute -left-6 top-1/4 bg-white rounded-xl px-4 py-3 shadow-lg border border-gray-100 z-10" style={{ x: springMouseX }} animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }} initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} whileHover={{ scale: 1.08, boxShadow: "0 16px 32px rgba(0,0,0,0.12)" }}>
                 <div className="text-xs text-gray-400 mb-0.5">Avg. AOV Lift</div>
-                <div className="text-xl font-extrabold" style={{ color: "#95BF47" }}>+34%</div>
+                <div className="text-xl font-extrabold" style={{ color: "#3635F1" }}>+34%</div>
               </motion.div>
               <motion.div className="absolute -right-4 bottom-1/4 bg-white rounded-xl px-4 py-3 shadow-lg border border-gray-100 z-10" style={{ x: springMouseY }} animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }} initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} whileHover={{ scale: 1.08, boxShadow: "0 16px 32px rgba(0,0,0,0.12)" }}>
                 <div className="text-xs text-gray-400 mb-0.5">Platform Uptime</div>
-                <div className="text-xl font-extrabold text-emerald-600">99.9%</div>
+                <div className="text-xl font-extrabold text-indigo-600">99.9%</div>
               </motion.div>
             </motion.div>
           </div>
@@ -541,7 +541,7 @@ export default function Home() {
       <ScrollReveal className="py-24 bg-[#F7F7F8]">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border" style={{ background: "#95BF4710", color: "#5E8E3E", borderColor: "#95BF4730" }}>
+            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border" style={{ background: "#3635F110", color: "#3635F1", borderColor: "#3635F130" }}>
               <motion.div animate={{ rotate: [0, 360] }} transition={{ repeat: Infinity, duration: 4, ease: "linear" }}>
                 <Brain className="w-3.5 h-3.5" />
               </motion.div>
@@ -559,7 +559,7 @@ export default function Home() {
                   <motion.div className={`w-12 h-12 rounded-xl ${item.color.split(" ").slice(0, 2).join(" ")} flex items-center justify-center mb-5`} whileHover={{ rotate: 360, scale: 1.15 }} transition={{ duration: 0.6, type: "spring" }}>
                     <Icon className="w-6 h-6" />
                   </motion.div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#95BF47] transition-colors">{item.title}</h3>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#3635F1] transition-colors">{item.title}</h3>
                   <p className="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
                 </motion.div>
               );
@@ -569,7 +569,7 @@ export default function Home() {
           <div className="text-center mt-12">
             <Link href="/ai-for-commerce">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                <Button className="text-white rounded-xl px-8 h-12 font-semibold group" style={{ background: "#95BF47", boxShadow: "0 8px 24px #95BF4730" }} onMouseEnter={e => (e.currentTarget.style.background = "#5E8E3E")} onMouseLeave={e => (e.currentTarget.style.background = "#95BF47")}>
+                <Button className="text-white rounded-xl px-8 h-12 font-semibold group" style={{ background: "#3635F1", boxShadow: "0 8px 24px #3635F130" }} onMouseEnter={e => (e.currentTarget.style.background = "#2A29C0")} onMouseLeave={e => (e.currentTarget.style.background = "#3635F1")}>
                   Explore AI Capabilities <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </motion.div>
@@ -589,7 +589,7 @@ export default function Home() {
       <ScrollReveal className="py-24 bg-[#F7F7F8]">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border" style={{ background: "#95BF4710", color: "#5E8E3E", borderColor: "#95BF4730" }}>
+            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border" style={{ background: "#3635F110", color: "#3635F1", borderColor: "#3635F130" }}>
               Platform Capabilities
             </span>
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 tracking-tight">Everything you need to sell at scale</h2>
@@ -603,9 +603,9 @@ export default function Home() {
                   <motion.div className={`w-12 h-12 rounded-xl ${f.color} flex items-center justify-center mb-5`} whileHover={{ rotate: 360, scale: 1.15 }} transition={{ duration: 0.6, type: "spring" }}>
                     <Icon className="w-6 h-6" />
                   </motion.div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#95BF47] transition-colors">{f.title}</h3>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#3635F1] transition-colors">{f.title}</h3>
                   <p className="text-gray-500 text-sm leading-relaxed">{f.desc}</p>
-                  <div className="mt-4 flex items-center text-sm font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-1" style={{ color: "#95BF47" }}>
+                  <div className="mt-4 flex items-center text-sm font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-1" style={{ color: "#3635F1" }}>
                     Learn more <ChevronRight className="w-4 h-4 ml-1" />
                   </div>
                 </motion.div>
@@ -653,7 +653,7 @@ export default function Home() {
                   {tab.points.map((p, pi) => (
                     <motion.li key={p} className="flex items-center gap-3 text-gray-700" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + pi * 0.08 }}>
                       <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.15 + pi * 0.08 }}>
-                        <CheckCircle2 className="w-5 h-5 shrink-0" style={{ color: "#95BF47" }} />
+                        <CheckCircle2 className="w-5 h-5 shrink-0" style={{ color: "#3635F1" }} />
                       </motion.div>
                       <span className="font-medium">{p}</span>
                     </motion.li>
@@ -666,7 +666,7 @@ export default function Home() {
                   </motion.div>
                   <Link href={tab.href}>
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                      <Button className="text-white rounded-xl px-6 h-11 group" style={{ background: "#95BF47" }} onMouseEnter={e => (e.currentTarget.style.background = "#5E8E3E")} onMouseLeave={e => (e.currentTarget.style.background = "#95BF47")}>
+                      <Button className="text-white rounded-xl px-6 h-11 group" style={{ background: "#3635F1" }} onMouseEnter={e => (e.currentTarget.style.background = "#2A29C0")} onMouseLeave={e => (e.currentTarget.style.background = "#3635F1")}>
                         Explore {tab.label} <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </Button>
                     </motion.div>
@@ -680,7 +680,7 @@ export default function Home() {
                     <motion.img src={tab.image} alt={tab.headline} className="w-full h-auto" whileHover={{ scale: 1.04 }} transition={{ duration: 0.5 }} />
                     <motion.div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%)" }} animate={{ x: ["-100%", "200%"] }} transition={{ repeat: Infinity, duration: 5, ease: "easeInOut", repeatDelay: 4 }} />
                   </div>
-                  <motion.div className="absolute -inset-4 -z-10 rounded-3xl blur-2xl opacity-20" style={{ background: `linear-gradient(135deg, ${tab.gradient.includes("green") ? "#95BF47" : tab.gradient.includes("blue") ? "#479CCF" : tab.gradient.includes("purple") ? "#8B5CF6" : tab.gradient.includes("amber") ? "#F59E0B" : "#F43F5E"}, transparent)` }} animate={{ scale: [1, 1.05, 1], opacity: [0.15, 0.25, 0.15] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }} />
+                  <motion.div className="absolute -inset-4 -z-10 rounded-3xl blur-2xl opacity-20" style={{ background: `linear-gradient(135deg, ${tab.gradient.includes("indigo") ? "#3635F1" : tab.gradient.includes("blue") ? "#479CCF" : tab.gradient.includes("purple") ? "#8B5CF6" : tab.gradient.includes("amber") ? "#F59E0B" : "#F43F5E"}, transparent)` }} animate={{ scale: [1, 1.05, 1], opacity: [0.15, 0.25, 0.15] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }} />
                 </TiltCard>
               </motion.div>
             </motion.div>
@@ -688,7 +688,7 @@ export default function Home() {
 
           <div className="flex justify-center gap-2 mt-10">
             {PLATFORM_TABS.map((_, i) => (
-              <motion.button key={i} onClick={() => setActiveTab(i)} className="h-1.5 rounded-full" animate={{ width: activeTab === i ? "2rem" : "0.375rem", background: activeTab === i ? "#95BF47" : "#E5E7EB" }} whileHover={{ scale: 1.3 }} transition={{ duration: 0.3 }} />
+              <motion.button key={i} onClick={() => setActiveTab(i)} className="h-1.5 rounded-full" animate={{ width: activeTab === i ? "2rem" : "0.375rem", background: activeTab === i ? "#3635F1" : "#E5E7EB" }} whileHover={{ scale: 1.3 }} transition={{ duration: 0.3 }} />
             ))}
           </div>
         </div>
@@ -757,7 +757,7 @@ export default function Home() {
               </StaggerReveal>
               <Link href="/ai-for-commerce">
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                  <Button className="text-white rounded-xl px-6 h-11 group" style={{ background: "#95BF47" }} onMouseEnter={e => (e.currentTarget.style.background = "#5E8E3E")} onMouseLeave={e => (e.currentTarget.style.background = "#95BF47")}>
+                  <Button className="text-white rounded-xl px-6 h-11 group" style={{ background: "#3635F1" }} onMouseEnter={e => (e.currentTarget.style.background = "#2A29C0")} onMouseLeave={e => (e.currentTarget.style.background = "#3635F1")}>
                     Explore AI Commerce <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </motion.div>
@@ -788,7 +788,7 @@ export default function Home() {
       <ScrollReveal className="py-24 bg-[#F7F7F8]">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border" style={{ background: "#95BF4710", color: "#5E8E3E", borderColor: "#95BF4730" }}>
+            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border" style={{ background: "#3635F110", color: "#3635F1", borderColor: "#3635F130" }}>
               <Award className="w-3.5 h-3.5" /> Customer Success
             </span>
             <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 tracking-tight">Trusted by India's biggest brands</h2>
@@ -798,15 +798,15 @@ export default function Home() {
             {CASE_STUDIES.map((cs, i) => (
               <motion.div key={i} variants={fadeUp} whileHover={{ y: -10, boxShadow: "0 24px 48px rgba(0,0,0,0.1)", scale: 1.03 }} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm cursor-pointer group">
                 <div className="flex items-center gap-3 mb-4">
-                  <motion.div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-white font-bold text-sm" whileHover={{ rotate: 12 }} transition={{ type: "spring" }}>
+                  <motion.div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center text-white font-bold text-sm" whileHover={{ rotate: 12 }} transition={{ type: "spring" }}>
                     {cs.brand.charAt(0)}
                   </motion.div>
-                  <h3 className="font-bold text-gray-900 text-lg group-hover:text-[#95BF47] transition-colors">{cs.brand}</h3>
+                  <h3 className="font-bold text-gray-900 text-lg group-hover:text-[#3635F1] transition-colors">{cs.brand}</h3>
                 </div>
                 <p className="text-gray-500 text-sm leading-relaxed mb-5">{cs.outcome}</p>
                 <div className="flex flex-wrap gap-2">
                   {cs.metrics.map((m, mi) => (
-                    <motion.span key={mi} className="text-xs font-semibold px-2.5 py-1 rounded-full bg-gray-50 text-gray-600 border border-gray-100" whileHover={{ scale: 1.1, backgroundColor: "#95BF4715", color: "#5E8E3E" }} transition={{ duration: 0.2 }}>
+                    <motion.span key={mi} className="text-xs font-semibold px-2.5 py-1 rounded-full bg-gray-50 text-gray-600 border border-gray-100" whileHover={{ scale: 1.1, backgroundColor: "#3635F115", color: "#3635F1" }} transition={{ duration: 0.2 }}>
                       {m}
                     </motion.span>
                   ))}
@@ -829,8 +829,8 @@ export default function Home() {
           <div className="max-w-3xl mx-auto">
             <AnimatePresence mode="wait">
               <motion.div key={activeTestimonial} className="bg-gray-50 rounded-3xl p-10 shadow-sm border border-gray-100 relative overflow-hidden" initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -20, scale: 0.97 }} transition={{ duration: 0.5, ease: EASE }}>
-                <motion.div className="absolute top-0 right-0 w-32 h-32 rounded-bl-full opacity-10" style={{ background: "linear-gradient(135deg, #95BF47, transparent)" }} animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }} />
-                <Quote className="w-10 h-10 text-green-100 absolute top-8 left-8" />
+                <motion.div className="absolute top-0 right-0 w-32 h-32 rounded-bl-full opacity-10" style={{ background: "linear-gradient(135deg, #3635F1, transparent)" }} animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }} />
+                <Quote className="w-10 h-10 text-indigo-100 absolute top-8 left-8" />
                 <div className="relative z-10">
                   <p className="text-xl text-gray-700 leading-relaxed mb-8 italic">"{TESTIMONIALS[activeTestimonial].quote}"</p>
                   <div className="flex items-center justify-between">
@@ -849,7 +849,7 @@ export default function Home() {
             </AnimatePresence>
             <div className="flex justify-center gap-2 mt-6">
               {TESTIMONIALS.map((_, i) => (
-                <motion.button key={i} onClick={() => setActiveTestimonial(i)} className="h-2 rounded-full" animate={{ width: activeTestimonial === i ? "2rem" : "0.5rem", background: activeTestimonial === i ? "#95BF47" : "#E5E7EB" }} whileHover={{ scale: 1.5 }} transition={{ duration: 0.3 }} />
+                <motion.button key={i} onClick={() => setActiveTestimonial(i)} className="h-2 rounded-full" animate={{ width: activeTestimonial === i ? "2rem" : "0.5rem", background: activeTestimonial === i ? "#3635F1" : "#E5E7EB" }} whileHover={{ scale: 1.5 }} transition={{ duration: 0.3 }} />
               ))}
             </div>
           </div>
@@ -863,7 +863,7 @@ export default function Home() {
         <motion.div className="absolute inset-0 opacity-[0.04] pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
         <div className="container relative">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border" style={{ background: "rgba(149,191,71,0.15)", color: "#95BF47", borderColor: "rgba(149,191,71,0.3)" }}>
+            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border" style={{ background: "rgba(54,53,241,0.15)", color: "#3635F1", borderColor: "rgba(54,53,241,0.3)" }}>
               <Lock className="w-3.5 h-3.5" /> Enterprise Grade
             </span>
             <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">Enterprise reliability, without enterprise drag.</h2>
@@ -877,8 +877,8 @@ export default function Home() {
                 <motion.div key={i} variants={fadeUp}>
                   <TiltCard className="h-full" intensity={6}>
                     <motion.div className="bg-white/5 border border-white/10 rounded-2xl p-7 h-full group cursor-pointer" whileHover={{ y: -8, backgroundColor: "rgba(255,255,255,0.1)", boxShadow: "0 24px 48px rgba(0,0,0,0.3)" }} transition={{ duration: 0.3 }}>
-                      <motion.div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: "rgba(149,191,71,0.15)" }} whileHover={{ rotate: 360, scale: 1.15 }} transition={{ duration: 0.6, type: "spring" }}>
-                        <Icon className="w-6 h-6" style={{ color: "#95BF47" }} />
+                      <motion.div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: "rgba(54,53,241,0.15)" }} whileHover={{ rotate: 360, scale: 1.15 }} transition={{ duration: 0.6, type: "spring" }}>
+                        <Icon className="w-6 h-6" style={{ color: "#3635F1" }} />
                       </motion.div>
                       <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
                       <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
@@ -893,7 +893,7 @@ export default function Home() {
             <p className="text-center text-xs font-semibold text-gray-500 uppercase tracking-widest mb-6">Compliant & Certified</p>
             <div className="flex justify-center gap-8 flex-wrap">
               {["SOC 2 Type II", "PCI DSS L1", "GDPR", "ISO 27001", "HIPAA Ready"].map((cert, i) => (
-                <motion.div key={cert} className="flex items-center gap-2 text-gray-400 text-sm" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 * i }} whileHover={{ color: "#95BF47", scale: 1.05 }}>
+                <motion.div key={cert} className="flex items-center gap-2 text-gray-400 text-sm" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 * i }} whileHover={{ color: "#3635F1", scale: 1.05 }}>
                   <Shield className="w-4 h-4" />
                   <span className="font-medium">{cert}</span>
                 </motion.div>
@@ -929,7 +929,7 @@ export default function Home() {
           <div className="text-center mt-8">
             <Link href="/extension-ecosystem">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                <Button variant="outline" className="border-gray-200 text-gray-600 rounded-xl px-6 hover:border-[#95BF47] hover:text-[#5E8E3E] transition-colors">
+                <Button variant="outline" className="border-gray-200 text-gray-600 rounded-xl px-6 hover:border-[#3635F1] hover:text-[#3635F1] transition-colors">
                   View all integrations <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               </motion.div>
@@ -943,7 +943,7 @@ export default function Home() {
          ══════════════════════════════════════════════════════════════════════ */}
       <ScrollReveal className="py-20 bg-gray-900 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <motion.div className="absolute top-0 left-1/4 w-96 h-96 rounded-full blur-3xl" style={{ background: "rgba(149,191,71,0.08)" }} animate={{ x: [0, 40, 0], y: [0, -30, 0], scale: [1, 1.1, 1] }} transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }} />
+          <motion.div className="absolute top-0 left-1/4 w-96 h-96 rounded-full blur-3xl" style={{ background: "rgba(54,53,241,0.08)" }} animate={{ x: [0, 40, 0], y: [0, -30, 0], scale: [1, 1.1, 1] }} transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }} />
           <motion.div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full blur-3xl" style={{ background: "rgba(71,156,207,0.08)" }} animate={{ x: [0, -40, 0], y: [0, 30, 0], scale: [1, 1.15, 1] }} transition={{ repeat: Infinity, duration: 10, ease: "easeInOut" }} />
           <motion.div className="absolute top-1/2 left-1/2 w-48 h-48 rounded-full blur-2xl" style={{ background: "rgba(255,255,255,0.03)" }} animate={{ x: [0, 60, -30, 0], y: [0, -40, 20, 0] }} transition={{ repeat: Infinity, duration: 14, ease: "easeInOut" }} />
         </div>
@@ -954,7 +954,7 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-2 gap-8">
             {[
-              { year: "2025", tag: "Latest", desc: "150+ new features including Gen AI, Sell Everywhere, and advanced analytics.", href: "/editions-2025", color: "#95BF47" },
+              { year: "2025", tag: "Latest", desc: "150+ new features including Gen AI, Sell Everywhere, and advanced analytics.", href: "/editions-2025", color: "#3635F1" },
               { year: "2024", tag: "Previous", desc: "Foundational upgrades to catalog, checkout, fulfilment, and marketing.", href: "/editions-2024", color: "#479CCF" },
             ].map((ed, i) => (
               <motion.div key={ed.year} initial={{ opacity: 0, x: i === 0 ? -40 : 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE, delay: i * 0.15 }}>
@@ -988,7 +988,7 @@ export default function Home() {
         <div className="container">
           <div className="flex items-end justify-between mb-10">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border" style={{ background: "#95BF4710", color: "#5E8E3E", borderColor: "#95BF4730" }}>
+              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border" style={{ background: "#3635F110", color: "#3635F1", borderColor: "#3635F130" }}>
                 Insights
               </span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">Latest from our blog</h2>
@@ -1004,7 +1004,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {blogPosts.slice(blogIndex, blogIndex + 3).map((post: any, i: number) => {
-              const gradients = ["from-green-50 to-emerald-100", "from-blue-50 to-indigo-100", "from-amber-50 to-orange-100"];
+              const gradients = ["from-indigo-50 to-blue-100", "from-blue-50 to-indigo-100", "from-amber-50 to-orange-100"];
               return (
                 <motion.div key={post.title} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.6, ease: EASE }}>
                   <Link href={post.slug ? `/blog/${post.slug}` : "/blog"}>
@@ -1019,15 +1019,15 @@ export default function Home() {
                               <span className="text-xs font-medium text-gray-500 uppercase tracking-widest">{post.category}</span>
                             </motion.div>
                           )}
-                          <motion.div className="absolute bottom-0 inset-x-0 h-1" style={{ background: "linear-gradient(to right, #95BF47, #479CCF, transparent)" }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 + i * 0.1 }} />
+                          <motion.div className="absolute bottom-0 inset-x-0 h-1" style={{ background: "linear-gradient(to right, #3635F1, #6464FF, transparent)" }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 + i * 0.1 }} />
                         </div>
                         <CardContent className="p-5">
                           <div className="flex items-center gap-2 mb-3">
-                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: "#95BF4715", color: "#5E8E3E" }}>{post.category}</span>
+                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: "#3635F115", color: "#3635F1" }}>{post.category}</span>
                             <span className="text-xs text-gray-400">{post.date}</span>
                             {post.readTime && <span className="text-xs text-gray-400">{post.readTime} min read</span>}
                           </div>
-                          <h3 className="font-bold text-gray-900 mb-2 group-hover:text-[#5E8E3E] transition-colors line-clamp-2">{post.title}</h3>
+                          <h3 className="font-bold text-gray-900 mb-2 group-hover:text-[#3635F1] transition-colors line-clamp-2">{post.title}</h3>
                           <p className="text-sm text-gray-500 line-clamp-2">{post.excerpt}</p>
                         </CardContent>
                       </Card>
@@ -1040,7 +1040,7 @@ export default function Home() {
           <div className="text-center mt-8">
             <Link href="/blog">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                <Button variant="outline" className="border-gray-200 text-gray-600 rounded-xl px-6 hover:border-[#95BF47] hover:text-[#5E8E3E] transition-colors">
+                <Button variant="outline" className="border-gray-200 text-gray-600 rounded-xl px-6 hover:border-[#3635F1] hover:text-[#3635F1] transition-colors">
                   View All Articles <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               </motion.div>
@@ -1053,7 +1053,7 @@ export default function Home() {
           FINAL CTA
          ══════════════════════════════════════════════════════════════════════ */}
       <ScrollReveal className="py-28 relative overflow-hidden">
-        <div className="absolute inset-0" style={{ background: "#95BF47" }}>
+        <div className="absolute inset-0" style={{ background: "#3635F1" }}>
           <motion.div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-white/10 blur-3xl" animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.25, 0.1], x: [0, 30, 0], y: [0, -20, 0] }} transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }} />
           <motion.div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-white/10 blur-3xl" animate={{ scale: [1, 1.4, 1], opacity: [0.1, 0.2, 0.1], x: [0, -20, 0], y: [0, 30, 0] }} transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }} />
           <motion.div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 rounded-full bg-white/5 blur-2xl" animate={{ scale: [1, 1.5, 1], opacity: [0.05, 0.15, 0.05] }} transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }} />
@@ -1069,7 +1069,7 @@ export default function Home() {
           <motion.div className="flex flex-wrap justify-center gap-4" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.2, ease: EASE }}>
             <Link href="/contact-us">
               <motion.div whileHover={{ scale: 1.08, y: -3 }} whileTap={{ scale: 0.95 }}>
-                <Button size="lg" className="bg-white font-bold px-10 h-14 rounded-xl shadow-xl text-base" style={{ color: "#5E8E3E" }}>
+                <Button size="lg" className="bg-white font-bold px-10 h-14 rounded-xl shadow-xl text-base" style={{ color: "#3635F1" }}>
                   Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </motion.div>

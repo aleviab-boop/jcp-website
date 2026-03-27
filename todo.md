@@ -429,3 +429,11 @@
 - [x] Fix hero dashboard image (optimized and re-uploaded to CDN)
 - [x] Fix AI Commerce Engine image (optimized and re-uploaded to CDN)
 - [x] Fix trusted brands marquee (fixed 6 broken logos: Tira recolored for visibility, Netmeds/JioMart SVG→PNG, Yousta/JioMart Digital cropped, Jio Games replaced; removed grayscale filter; added fallback text on error)
+
+## Homepage Color Scheme — Match jiocommerce.io Original
+- [x] Scrape and analyze jiocommerce.io original color palette (primary #3635F1, secondary #6464FF, text #141414, bg #F1F3F5)
+- [x] Update index.css CSS variables and theme colors to match original indigo/blue scheme (OKLCH values)
+- [x] Update Home.tsx component colors: 57 replacements across all sections (buttons, gradients, accents, cards, badges, hover states)
+- [x] Update SiteHeader CTA button from green to indigo (#3635F1)
+- [x] Update SiteFooter "Platform" accent from green to indigo (#3635F1)
+- [x] Verified: 0 remaining green (#95BF47/#5E8E3E) references, 0 TypeScript errors, 18 vitest tests passing

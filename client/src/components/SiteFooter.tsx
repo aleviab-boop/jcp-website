@@ -54,7 +54,7 @@ export default function SiteFooter() {
                 <path fill="#1ecaae" d="M271.6,87.3v62.8l-54.4,31.4v62.8l86.5-49.9c13.8-8,22.3-22.7,22.3-38.7V55.9l-54.4,31.4Z"/>
                 <path fill="#7ae9d7" d="M271.6,87.3l-108.8-62.8,32.1-18.5c13.8-8,30.8-8,44.6,0l86.5,49.9-54.4,31.4"/>
               </svg>
-              <span className="font-bold text-base text-white">Jio Commerce <span style={{ color: "#95BF47" }}>Platform</span></span>
+              <span className="font-bold text-base text-white">Jio Commerce <span style={{ color: "#3635F1" }}>Platform</span></span>
             </Link>
             <p className="text-sm text-white/60 leading-relaxed mb-6 max-w-xs">
               The enterprise commerce platform powering India's fastest-growing retail brands. AI-driven, omnichannel, and built for scale.
