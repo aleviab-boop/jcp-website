@@ -298,3 +298,19 @@
 ## Hero Video Section
 - [x] Find hero video URL from jiocommerce.io (YouTube: WWkdeqrfQFU)
 - [x] Add video section below hero banner in Home.tsx with 16:9 iframe embed
+
+## Editions 2024 & 2025 Integration
+- [ ] Scrape Editions 2024 content from jiocommerce.io
+- [ ] Scrape Editions 2025 content from jiocommerce.io
+- [ ] Add editions table to DB schema and seed content
+- [ ] Build /editions listing page
+- [ ] Build /editions/2024 and /editions/2025 detail pages
+- [ ] Wire Editions nav link in SiteHeader
+
+## Editions 2024 & 2025 Integration (Real Content)
+- [x] Scrape Editions 2025 all 6 pillars from jiocommerce.io (Market Smarter, Create Without Limits, Move Efficiently, Build & Scale, Gen AI, Sell Everywhere)
+- [x] Scrape Editions 2024 all sections from jiocommerce.io (Create, Catalog, Checkout, Fulfillment, Marketing)
+- [x] Rebuild Editions2025.tsx with interactive pillar tabs and actual feature content
+- [x] Rebuild Editions2024.tsx with interactive pillar tabs and actual feature content
+- [x] Both pages: sticky pillar navigation, feature cards with tags, overview grid, CTA section
+- [x] Editions nav in SiteHeader already links to /editions-2025 and /editions-2024
