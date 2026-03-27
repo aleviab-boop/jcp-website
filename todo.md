@@ -547,3 +547,15 @@
 - [x] Wire all four into App.tsx routes
 - [x] Update use-cases section in Home.tsx to link to new pages (links already set in USE_CASES data)
 - [x] 0 TypeScript errors, all 18 tests pass, checkpoint saved
+
+## AI Engine Landing Page
+- [x] AIEngine.tsx — hero with animated neural network visual
+- [x] Animated SVG flow diagram (data ingestion → model layer → decision engine → output)
+- [x] CSS-animated "live inference" cards (recommendation stream, pricing pulse, demand forecast wave)
+- [x] 6-feature grid with spiral animations
+- [x] Count-up metrics section
+- [x] How it works step-by-step section
+- [x] Testimonials + FAQ
+- [x] Wire /ai-commerce-engine route in App.tsx
+- [x] "Explore AI Engine" buttons already linked to /ai-commerce-engine
+- [x] 0 TypeScript errors, all 18 tests pass, checkpoint saved

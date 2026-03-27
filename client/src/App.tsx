@@ -52,6 +52,9 @@ import Editions2025 from "./pages/Editions2025";
 import Editions2024 from "./pages/Editions2024";
 import ProfessionalServices from "./pages/ProfessionalServices";
 
+// AI Engine page
+import AICommerceEngine from "./pages/AICommerceEngine";
+
 // Use-case landing pages
 import OmnichannelRetail from "./pages/OmnichannelRetail";
 import MarketplaceScale from "./pages/MarketplaceScale";
@@ -113,6 +116,9 @@ function Router() {
       <Route path="/editions-2025" component={Editions2025} />
       <Route path="/editions-2024" component={Editions2024} />
       <Route path="/professional-services" component={ProfessionalServices} />
+
+      {/* AI Engine */}
+      <Route path="/ai-commerce-engine" component={AICommerceEngine} />
 
       {/* Use-case landing pages */}
       <Route path="/solutions/omnichannel-retail" component={OmnichannelRetail} />
