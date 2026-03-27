@@ -450,3 +450,10 @@
 - [x] Remove "Marketing & Promotions" from SiteFooter.tsx Platform links
 - [x] Remove Marketing tab from PLATFORM_TABS in Home.tsx
 - [x] Remove unused Tag import from lucide-react
+
+## Bug: Cart & Checkout and Returns & Refunds pages not visible
+- [x] Investigated: found 4 route mismatches between nav links and App.tsx routes
+- [x] Fixed Cart & Checkout: /cart-checkout → /cart-and-checkout (header, footer)
+- [x] Fixed Returns & Refunds: /return-refund → /returns-and-refunds (header, footer)
+- [x] Fixed Order Management: /order-management → /order-management-system (header, footer, Home.tsx)
+- [x] Fixed Marketing & Promotions: /marketing-promotions → /marketing-and-promotions (header)
