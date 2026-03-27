@@ -1,0 +1,35 @@
+{
+  "query": "\nUPDATE trusted_brands SET logoUrl = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira_41969ff9.svg' WHERE name = 'Tira';\nUPDATE trusted_brands SET logoUrl = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/azorte_9e50dc81.svg' WHERE name = 'Azorte';\nUPDATE trusted_brands SET logoUrl = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ondc_8b75af3e.svg' WHERE name = 'ONDC';\nUPDATE trusted_brands SET logoUrl = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds_d6e0fc5c.svg' WHERE name = 'Netmeds';\nUPDATE trusted_brands SET logoUrl = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio_3458bb4d.svg' WHERE name = 'Ajio';\nSELECT id, name, logoUrl FROM trusted_brands WHERE name IN ('Tira', 'Azorte', 'ONDC', 'Netmeds', 'Ajio');\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute \nUPDATE trusted_brands SET logoUrl = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira_41969ff9.svg' WHERE name = 'Tira';\nUPDATE trusted_brands SET logoUrl = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/azorte_9e50dc81.svg' WHERE name = 'Azorte';\nUPDATE trusted_brands SET logoUrl = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ondc_8b75af3e.svg' WHERE name = 'ONDC';\nUPDATE trusted_brands SET logoUrl = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds_d6e0fc5c.svg' WHERE name = 'Netmeds';\nUPDATE trusted_brands SET logoUrl = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio_3458bb4d.svg' WHERE name = 'Ajio';\nSELECT id, name, logoUrl FROM trusted_brands WHERE name IN ('Tira', 'Azorte', 'ONDC', 'Netmeds', 'Ajio');\n",
+  "rows": [
+    {
+      "id": "2",
+      "name": "Tira",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira_41969ff9.svg"
+    },
+    {
+      "id": "5",
+      "name": "Azorte",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/azorte_9e50dc81.svg"
+    },
+    {
+      "id": "8",
+      "name": "ONDC",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ondc_8b75af3e.svg"
+    },
+    {
+      "id": "10",
+      "name": "Netmeds",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds_d6e0fc5c.svg"
+    },
+    {
+      "id": "11",
+      "name": "Ajio",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio_3458bb4d.svg"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tlogoUrl\n2\tTira\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira_41969ff9.svg\n5\tAzorte\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/azorte_9e50dc81.svg\n8\tONDC\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ondc_8b75af3e.svg\n10\tNetmeds\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds_d6e0fc5c.svg\n11\tAjio\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio_3458bb4d.svg\n",
+  "stderr": "",
+  "execution_time_ms": 2587
+}

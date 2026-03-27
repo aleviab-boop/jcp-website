@@ -1,0 +1,143 @@
+{
+  "query": "SELECT id, name, logoUrl, websiteUrl, isActive FROM trusted_brands ORDER BY displayOrder;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT id, name, logoUrl, websiteUrl, isActive FROM trusted_brands ORDER BY displayOrder;",
+  "rows": [
+    {
+      "id": "1",
+      "name": "JioMart",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart_58782eac.png",
+      "websiteUrl": "https://www.jiomart.com",
+      "isActive": "1"
+    },
+    {
+      "id": "2",
+      "name": "Tira",
+      "logoUrl": "NULL",
+      "websiteUrl": "https://www.tirabeauty.com",
+      "isActive": "1"
+    },
+    {
+      "id": "3",
+      "name": "Urban Ladder",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/urban-ladder_e4ca407f.png",
+      "websiteUrl": "https://www.urbanladder.com",
+      "isActive": "1"
+    },
+    {
+      "id": "4",
+      "name": "7-Eleven",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/7-eleven_a67503b1.png",
+      "websiteUrl": "https://www.7-eleven.com",
+      "isActive": "1"
+    },
+    {
+      "id": "5",
+      "name": "Azorte",
+      "logoUrl": "NULL",
+      "websiteUrl": "https://www.azorte.in",
+      "isActive": "1"
+    },
+    {
+      "id": "6",
+      "name": "Swadesh",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/swadesh_208a2ef0.png",
+      "websiteUrl": "https://www.swadesh.com",
+      "isActive": "1"
+    },
+    {
+      "id": "7",
+      "name": "FreshPik",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/freshpik_ab4a59b8.png",
+      "websiteUrl": "https://www.freshpik.com",
+      "isActive": "1"
+    },
+    {
+      "id": "8",
+      "name": "ONDC",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ondc_5563bd95.svg",
+      "websiteUrl": "https://www.ondc.org",
+      "isActive": "1"
+    },
+    {
+      "id": "9",
+      "name": "Reliance Digital",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/reliance-digital_2c0ad324.webp",
+      "websiteUrl": "https://www.reliancedigital.in",
+      "isActive": "1"
+    },
+    {
+      "id": "10",
+      "name": "Netmeds",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds_74ecf0ea.svg",
+      "websiteUrl": "https://www.netmeds.com",
+      "isActive": "1"
+    },
+    {
+      "id": "11",
+      "name": "Ajio",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio_746765fc.svg",
+      "websiteUrl": "https://www.ajio.com",
+      "isActive": "1"
+    },
+    {
+      "id": "12",
+      "name": "Zivame",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/zivame_c2e13183.png",
+      "websiteUrl": "https://www.zivame.com",
+      "isActive": "1"
+    },
+    {
+      "id": "13",
+      "name": "Clovia",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/clovia_8c9ecd7f.png",
+      "websiteUrl": "https://www.clovia.com",
+      "isActive": "1"
+    },
+    {
+      "id": "14",
+      "name": "Bewakoof",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/bewakoof_46133ffc.svg",
+      "websiteUrl": "https://www.bewakoof.com",
+      "isActive": "1"
+    },
+    {
+      "id": "16",
+      "name": "Nykaa",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/nykaa_c5afef57.png",
+      "websiteUrl": "https://www.nykaa.com",
+      "isActive": "1"
+    },
+    {
+      "id": "17",
+      "name": "Pepperfry",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pepperfry_f380d1c4.png",
+      "websiteUrl": "https://www.pepperfry.com",
+      "isActive": "1"
+    },
+    {
+      "id": "18",
+      "name": "FirstCry",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/firstcry_13ec9669.png",
+      "websiteUrl": "https://www.firstcry.com",
+      "isActive": "1"
+    },
+    {
+      "id": "21",
+      "name": "BigBasket",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/bigbasket_1e4802d1.webp",
+      "websiteUrl": "https://www.bigbasket.com",
+      "isActive": "1"
+    },
+    {
+      "id": "22",
+      "name": "Dunzo",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/dunzo_3e92e3d9.png",
+      "websiteUrl": "https://www.dunzo.com",
+      "isActive": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tlogoUrl\twebsiteUrl\tisActive\n1\tJioMart\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart_58782eac.png\thttps://www.jiomart.com\t1\n2\tTira\tNULL\thttps://www.tirabeauty.com\t1\n3\tUrban Ladder\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/urban-ladder_e4ca407f.png\thttps://www.urbanladder.com\t1\n4\t7-Eleven\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/7-eleven_a67503b1.png\thttps://www.7-eleven.com\t1\n5\tAzorte\tNULL\thttps://www.azorte.in\t1\n6\tSwadesh\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/swadesh_208a2ef0.png\thttps://www.swadesh.com\t1\n7\tFreshPik\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/freshpik_ab4a59b8.png\thttps://www.freshpik.com\t1\n8\tONDC\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ondc_5563bd95.svg\thttps://www.ondc.org\t1\n9\tReliance Digital\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/reliance-digital_2c0ad324.webp\thttps://www.reliancedigital.in\t1\n10\tNetmeds\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds_74ecf0ea.svg\thttps://www.netmeds.com\t1\n11\tAjio\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio_746765fc.svg\thttps://www.ajio.com\t1\n12\tZivame\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/zivame_c2e13183.png\thttps://www.zivame.com\t1\n13\tClovia\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/clovia_8c9ecd7f.png\thttps://www.clovia.com\t1\n14\tBewakoof\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/bewakoof_46133ffc.svg\thttps://www.bewakoof.com\t1\n16\tNykaa\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/nykaa_c5afef57.png\thttps://www.nykaa.com\t1\n17\tPepperfry\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pepperfry_f380d1c4.png\thttps://www.pepperfry.com\t1\n18\tFirstCry\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/firstcry_13ec9669.png\thttps://www.firstcry.com\t1\n21\tBigBasket\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/bigbasket_1e4802d1.webp\thttps://www.bigbasket.com\t1\n22\tDunzo\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/dunzo_3e92e3d9.png\thttps://www.dunzo.com\t1\n",
+  "stderr": "",
+  "execution_time_ms": 1569
+}

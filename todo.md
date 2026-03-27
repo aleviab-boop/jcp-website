@@ -333,3 +333,8 @@
 - [ ] Generate Catalog tab graphic: person browsing product catalog on tablet with floating product card
 - [ ] Generate AI Commerce graphic: person at desk with floating AI recommendation + analytics card
 - [ ] Upload all 6 images to CDN and update Home.tsx URLs
+
+## Missing Brand Logos Fix
+- [x] Find official logos for ONDC, Netmeds, Tira, Ajio, Azorte and other brands with missing/broken logos
+- [x] Download and upload logos to CDN (Tira/Azorte as clean SVG wordmarks; ONDC/Netmeds/Ajio as proper SVGs)
+- [x] Update trusted_brands table with correct CDN URLs for all 5 brands

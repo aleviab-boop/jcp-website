@@ -1,0 +1,8 @@
+{
+  "query": "SELECT id, name, logo_url, website_url, is_active FROM trusted_brands ORDER BY id;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT id, name, logo_url, website_url, is_active FROM trusted_brands ORDER BY id;",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 1: Unknown column 'logo_url' in 'field list'"
+  ]
+}
