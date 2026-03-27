@@ -559,3 +559,15 @@
 - [x] Wire /ai-commerce-engine route in App.tsx
 - [x] "Explore AI Engine" buttons already linked to /ai-commerce-engine
 - [x] 0 TypeScript errors, all 18 tests pass, checkpoint saved
+
+## GIF-Style Animation Overlays
+- [ ] Build AnimatedOverlay component library (OrbitRing, PulseDot, ScanLine, FloatingParticles, RippleCircle, GlowHalo, DataStream)
+- [ ] Homepage hero: add orbit rings + floating particles + scan line over hero image panel
+- [ ] Homepage platform tabs: add pulsing node dots + data stream lines over the tab screenshot
+- [ ] Homepage AI engine section: add neural pulse + orbit rings over AI visual
+- [ ] OmnichannelRetail hero dashboard: add scan line + ripple + pulsing metric dots
+- [ ] MarketplaceScale hero: add orbit rings + floating particles + glow halo
+- [ ] HyperlocalCommerce hero: add scan line + pulsing speed dots + ripple
+- [ ] GlobalExpansion hero markets dashboard: add orbit ring + pulsing country dots
+- [ ] AICommerceEngine hero inference cards: already animated — add orbit ring + glow halo to hero area
+- [ ] 0 TypeScript errors, all tests pass, checkpoint saved

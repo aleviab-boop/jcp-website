@@ -4,6 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import SiteLayout from "@/components/SiteLayout";
 import { ChapterNav } from "@/components/ChapterNav";
+import {
+  OrbitRing, PulseDot, ScanLine, FloatingParticles, GlowHalo,
+  DataStream, CornerBrackets, NetworkNodes, StatusBeacon, HexGrid,
+} from "@/components/AnimatedOverlay";
 import { trpc } from "@/lib/trpc";
 import {
   motion, useScroll, useTransform, useInView as useFMInView,
@@ -734,8 +738,13 @@ function PlatformInAction() {
                     <div className="w-4 h-4 rounded-full" style={{ background: `${tab.color}30` }} />
                   </div>
                   {/* Screen content */}
-                  <div className="h-72 overflow-hidden">
+                  <div className="relative h-72 overflow-hidden">
                     {tab.screen}
+                    <ScanLine color={tab.color} opacity={0.08} speed={3.5} />
+                    <DataStream color={tab.color} columns={4} />
+                    <PulseDot color={tab.color} size={6} x="80%" y="25%" delay={0.3} />
+                    <PulseDot color={tab.color} size={5} x="15%" y="70%" delay={1.1} />
+                    <StatusBeacon label="LIVE" color="#10B981" bottom={8} right={8} />
                   </div>
                 </div>
               </TiltCard>
@@ -1066,6 +1075,15 @@ export default function Home() {
                     className="w-full h-auto"
                     onError={(e) => { (e.target as HTMLImageElement).src = "https://placehold.co/800x500/EEF0FE/3635F1?text=JCP+Platform"; }}
                   />
+                  {/* GIF-style animation overlays */}
+                  <ScanLine color="#3635F1" opacity={0.10} speed={4} />
+                  <HexGrid color="#3635F1" opacity={0.04} />
+                  <DataStream color="#3635F1" columns={5} />
+                  <PulseDot color="#3635F1" size={8} x="22%" y="35%" delay={0} />
+                  <PulseDot color="#8B5CF6" size={6} x="68%" y="55%" delay={0.8} />
+                  <PulseDot color="#10B981" size={7} x="45%" y="20%" delay={1.4} />
+                  <StatusBeacon label="LIVE" color="#10B981" top={12} left={12} />
+                  <CornerBrackets color="#3635F1" size={18} />
                   {/* Floating stat badge */}
                   <motion.div
                     className="absolute bottom-4 left-4 px-4 py-2 rounded-xl shadow-lg border"
@@ -1211,13 +1229,21 @@ export default function Home() {
             </div>
             <div className="relative">
               <TiltCard intensity={4}>
-                <div className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: "rgba(54,53,241,0.1)" }}>
+                <div className="relative rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: "rgba(54,53,241,0.1)" }}>
                   <img
                     src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-commerce-Yr5XBGgZcHK84p4j9pwVpF.webp"
                     alt="JCP AI Commerce Engine"
                     className="w-full h-auto"
                     onError={(e) => { (e.target as HTMLImageElement).src = "https://placehold.co/700x450/EEF0FE/3635F1?text=AI+Commerce+Engine"; }}
                   />
+                  {/* GIF-style AI overlays */}
+                  <NetworkNodes color="#3635F1" nodeCount={6} />
+                  <OrbitRing color="#8B5CF6" size={160} speed={12} opacity={0.18} />
+                  <GlowHalo color="#3635F1" size={280} opacity={0.08} speed={5} />
+                  <ScanLine color="#8B5CF6" opacity={0.08} speed={5} />
+                  <PulseDot color="#F59E0B" size={9} x="75%" y="30%" delay={0.5} />
+                  <PulseDot color="#3635F1" size={7} x="25%" y="65%" delay={1.2} />
+                  <StatusBeacon label="AI ACTIVE" color="#8B5CF6" top={12} right={12} />
                 </div>
               </TiltCard>
               {/* Floating AI badge */}
