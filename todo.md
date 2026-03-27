@@ -373,3 +373,18 @@
 - [x] Interactive hover animations (cards lift, scale, shadow)
 - [x] Animated CTA section with floating blobs
 - [x] 0 TypeScript errors, checkpoint saved
+
+## Homepage Image & Graphic Animations
+- [x] Hero image: parallax Y-offset + scale-on-scroll + 3D TiltCard on hover + shimmer overlay
+- [x] Hero floating stat cards: continuous bobbing (3s/3.5s cycles) + spring entrance + mouse parallax
+- [x] Hero background blobs: continuous drift + pulse + scale transforms (3 blobs)
+- [x] Trusted brands marquee logos: hover scale 1.12 + grayscale-to-color transition
+- [x] Platform tab images: AnimatePresence entrance (scale + rotateY) + 3D TiltCard + shimmer + glow behind
+- [x] Video thumbnail: Ken Burns zoom (12s cycle) + shimmer sweep + dual pulsing play button rings
+- [x] AI section image: continuous float (5s cycle) + 3D TiltCard + shimmer + glow pulse + "Gen AI Ready" badge bounce
+- [x] Feature grid icons: hover rotate 360 + scale 1.15 (spring)
+- [x] Integration grid icons: staggered pop entrance (spring, 0.05s delay each) + hover rotate 360 + bounce
+- [x] Blog card images: hover zoom scale 1.1 + animated bottom gradient bar
+- [x] Editions banner: 3 floating animated gradient orbs + 3D TiltCard on cards
+- [x] CTA section: animated dot grid + 3 floating pulse blobs
+- [x] 0 TypeScript errors, 0 LSP errors, checkpoint saved

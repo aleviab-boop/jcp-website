@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -6,7 +6,7 @@ import SiteLayout from "@/components/SiteLayout";
 import { trpc } from "@/lib/trpc";
 import {
   motion, useScroll, useTransform, useInView as useFMInView,
-  AnimatePresence,
+  AnimatePresence, useMotionValue, useSpring,
 } from "framer-motion";
 import {
   ArrowRight, Play, CheckCircle2, ChevronRight, Star,
@@ -19,12 +19,11 @@ import {
    ANIMATION HELPERS
    ═══════════════════════════════════════════════════════════════════════════ */
 
-// Stagger container + child variants (iventions-style)
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const stagger = {
   hidden: {},
   show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 };
-const EASE = [0.22, 1, 0.36, 1] as const;
 const fadeUp = {
   hidden: { opacity: 0, y: 50 },
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE as any } },
@@ -43,20 +42,50 @@ const scaleIn = {
 };
 
 // Section wrapper with scroll-triggered reveal
-function RevealSection({ children, className = "", id }: { children: React.ReactNode; className?: string; id?: string }) {
+function RevealSection({ children, className = "", id, ...rest }: { children: React.ReactNode; className?: string; id?: string; [k: string]: any }) {
   const ref = useRef<HTMLElement>(null);
   const inView = useFMInView(ref, { once: true, amount: 0.15 });
   return (
-    <motion.section
-      ref={ref}
-      id={id}
-      className={className}
-      initial="hidden"
-      animate={inView ? "show" : "hidden"}
-      variants={stagger}
-    >
+    <motion.section ref={ref} id={id} className={className} initial="hidden" animate={inView ? "show" : "hidden"} variants={stagger} {...rest}>
       {children}
     </motion.section>
+  );
+}
+
+// 3D tilt card on mouse move
+function TiltCard({ children, className = "", intensity = 12, ...rest }: { children: React.ReactNode; className?: string; intensity?: number; [k: string]: any }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const rotateX = useMotionValue(0);
+  const rotateY = useMotionValue(0);
+  const springX = useSpring(rotateX, { stiffness: 200, damping: 20 });
+  const springY = useSpring(rotateY, { stiffness: 200, damping: 20 });
+
+  const handleMouse = useCallback((e: React.MouseEvent) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    rotateY.set(x * intensity);
+    rotateX.set(-y * intensity);
+  }, [intensity, rotateX, rotateY]);
+
+  const handleLeave = useCallback(() => {
+    rotateX.set(0);
+    rotateY.set(0);
+  }, [rotateX, rotateY]);
+
+  return (
+    <motion.div
+      ref={ref}
+      className={className}
+      style={{ perspective: 800, rotateX: springX, rotateY: springY, transformStyle: "preserve-3d" }}
+      onMouseMove={handleMouse}
+      onMouseLeave={handleLeave}
+      {...rest}
+    >
+      {children}
+    </motion.div>
   );
 }
 
@@ -77,21 +106,19 @@ function useCountUp(target: number, duration = 2000, start = false) {
   return count;
 }
 
-// Metric with scroll trigger
 function MetricCard({ value, suffix, label, delay }: { value: number; suffix: string; label: string; delay: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useFMInView(ref, { once: true, amount: 0.5 });
   const count = useCountUp(value, 2000, inView);
   return (
-    <motion.div
-      ref={ref}
-      variants={fadeUp}
-      custom={delay}
-      className="text-center p-8"
-    >
-      <div className="text-5xl md:text-6xl font-extrabold text-gray-900 mb-2 tabular-nums">
+    <motion.div ref={ref} variants={fadeUp} custom={delay} className="text-center p-8" whileHover={{ scale: 1.05 }}>
+      <motion.div
+        className="text-5xl md:text-6xl font-extrabold text-gray-900 mb-2 tabular-nums"
+        animate={inView ? { scale: [1, 1.1, 1] } : {}}
+        transition={{ duration: 0.6, delay: 0.3 }}
+      >
         {count.toLocaleString()}{suffix}
-      </div>
+      </motion.div>
       <div className="text-gray-500 text-base font-medium">{label}</div>
     </motion.div>
   );
@@ -185,7 +212,7 @@ const INTEGRATIONS = [
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   HERO TEXT ANIMATION (iventions-style word-by-word reveal)
+   HERO TEXT ANIMATION (word-by-word reveal)
    ═══════════════════════════════════════════════════════════════════════════ */
 function AnimatedHeadline() {
   const words = ["The", "commerce", "platform", "for"];
@@ -197,7 +224,7 @@ function AnimatedHeadline() {
           className="inline-block mr-[0.3em]"
           initial={{ opacity: 0, y: 40, rotateX: -40 }}
           animate={{ opacity: 1, y: 0, rotateX: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.6, delay: 0.15 + i * 0.1, ease: EASE }}
         >
           {word}
         </motion.span>
@@ -208,7 +235,7 @@ function AnimatedHeadline() {
         style={{ color: "#95BF47" }}
         initial={{ opacity: 0, y: 40, scale: 0.9 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.8, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.8, delay: 0.7, ease: EASE }}
       >
         enterprise scale
       </motion.span>
@@ -228,13 +255,25 @@ export default function Home() {
   const heroRef = useRef<HTMLDivElement>(null);
 
   // Parallax for hero
-  const { scrollYProgress: heroScroll } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
+  const { scrollYProgress: heroScroll } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroImageY = useTransform(heroScroll, [0, 1], [0, 80]);
+  const heroImageScale = useTransform(heroScroll, [0, 1], [1, 1.08]);
   const heroBlobScale = useTransform(heroScroll, [0, 1], [1, 1.3]);
   const heroBlobOpacity = useTransform(heroScroll, [0, 1], [0.12, 0]);
+
+  // Mouse position for hero parallax depth
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const springMouseX = useSpring(mouseX, { stiffness: 50, damping: 20 });
+  const springMouseY = useSpring(mouseY, { stiffness: 50, damping: 20 });
+
+  const handleHeroMouse = useCallback((e: React.MouseEvent) => {
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x * 20);
+    mouseY.set(y * 20);
+  }, [mouseX, mouseY]);
 
   const { data: trustedBrandsData } = trpc.trustedBrands.list.useQuery();
   const { data: blogData } = trpc.content.getBlogPosts.useQuery({ page: 1, limit: 6 });
@@ -284,11 +323,27 @@ export default function Home() {
   return (
     <SiteLayout>
       {/* ── HERO ─────────────────────────────────────────────────────────────── */}
-      <section ref={heroRef} className="relative overflow-hidden bg-white pt-20 pb-16 md:pt-28 md:pb-24">
-        {/* Parallax blobs */}
+      <section ref={heroRef} className="relative overflow-hidden bg-white pt-20 pb-16 md:pt-28 md:pb-24" onMouseMove={handleHeroMouse}>
+        {/* Animated parallax blobs */}
         <motion.div className="absolute inset-0 pointer-events-none overflow-hidden" style={{ scale: heroBlobScale, opacity: heroBlobOpacity }}>
-          <div className="absolute -top-40 -right-40 w-[700px] h-[700px] rounded-full" style={{ background: "radial-gradient(circle, #95BF4730 0%, transparent 70%)" }} />
-          <div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full" style={{ background: "radial-gradient(circle, #95BF4720 0%, transparent 70%)" }} />
+          <motion.div
+            className="absolute -top-40 -right-40 w-[700px] h-[700px] rounded-full"
+            style={{ background: "radial-gradient(circle, #95BF4730 0%, transparent 70%)" }}
+            animate={{ x: [0, 30, 0], y: [0, -20, 0], scale: [1, 1.05, 1] }}
+            transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full"
+            style={{ background: "radial-gradient(circle, #95BF4720 0%, transparent 70%)" }}
+            animate={{ x: [0, -20, 0], y: [0, 15, 0], scale: [1, 1.08, 1] }}
+            transition={{ repeat: Infinity, duration: 10, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="absolute top-1/3 left-1/3 w-[300px] h-[300px] rounded-full"
+            style={{ background: "radial-gradient(circle, #479CCF15 0%, transparent 70%)" }}
+            animate={{ x: [0, 40, 0], y: [0, -30, 0] }}
+            transition={{ repeat: Infinity, duration: 12, ease: "easeInOut" }}
+          />
         </motion.div>
 
         <div className="container relative">
@@ -302,7 +357,9 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.05 }}
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <motion.span animate={{ rotate: [0, 15, -15, 0] }} transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}>
+                  <Sparkles className="w-3.5 h-3.5" />
+                </motion.span>
                 Editions 2025 — 150+ New Features
               </motion.span>
 
@@ -324,17 +381,21 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: 1.0 }}
               >
                 <Link href="/contact-us">
-                  <Button size="lg" className="font-semibold px-8 h-12 rounded-xl text-white group"
-                    style={{ background: "#95BF47", boxShadow: "0 8px 24px #95BF4730" }}
-                    onMouseEnter={e => (e.currentTarget.style.background = "#5E8E3E")}
-                    onMouseLeave={e => (e.currentTarget.style.background = "#95BF47")}>
-                    Request a Demo <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Button>
+                  <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
+                    <Button size="lg" className="font-semibold px-8 h-12 rounded-xl text-white group"
+                      style={{ background: "#95BF47", boxShadow: "0 8px 24px #95BF4730" }}
+                      onMouseEnter={e => (e.currentTarget.style.background = "#5E8E3E")}
+                      onMouseLeave={e => (e.currentTarget.style.background = "#95BF47")}>
+                      Request a Demo <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                  </motion.div>
                 </Link>
-                <Button size="lg" variant="outline" onClick={scrollToVideo}
-                  className="border-gray-200 text-gray-700 hover:border-gray-300 hover:bg-gray-50 font-semibold px-8 h-12 rounded-xl">
-                  <Play className="mr-2 w-4 h-4 fill-current" /> Watch Demo
-                </Button>
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                  <Button size="lg" variant="outline" onClick={scrollToVideo}
+                    className="border-gray-200 text-gray-700 hover:border-gray-300 hover:bg-gray-50 font-semibold px-8 h-12 rounded-xl">
+                    <Play className="mr-2 w-4 h-4 fill-current" /> Watch Demo
+                  </Button>
+                </motion.div>
               </motion.div>
 
               <motion.div
@@ -343,82 +404,121 @@ export default function Home() {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: 1.2 }}
               >
-                {["100+ Enterprise Brands", "1B+ Orders Processed", "99.9% Uptime SLA"].map(t => (
-                  <div key={t} className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "#95BF47" }} />
+                {["100+ Enterprise Brands", "1B+ Orders Processed", "99.9% Uptime SLA"].map((t, i) => (
+                  <motion.div
+                    key={t}
+                    className="flex items-center gap-1.5"
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 1.3 + i * 0.15 }}
+                  >
+                    <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 2, delay: i * 0.5 }}>
+                      <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "#95BF47" }} />
+                    </motion.div>
                     <span>{t}</span>
-                  </div>
+                  </motion.div>
                 ))}
               </motion.div>
             </div>
 
-            {/* Right — hero image with parallax */}
+            {/* Right — hero image with 3D tilt + parallax */}
             <motion.div
               className="relative"
-              style={{ y: heroImageY }}
+              style={{ y: heroImageY, x: springMouseX, scale: heroImageScale }}
               initial={{ opacity: 0, scale: 0.92, y: 40 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.4, ease: EASE }}
             >
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-gray-200 border border-gray-100">
-                <img
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-hero-saas-HmgHLRKyELcdwMjGFnnb9i.webp"
-                  alt="JCP Platform Dashboard"
-                  className="w-full h-auto"
-                />
-              </div>
-              {/* Floating stat cards with spring entrance */}
+              <TiltCard className="relative" intensity={8}>
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-gray-200 border border-gray-100">
+                  <motion.img
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-hero-saas-HmgHLRKyELcdwMjGFnnb9i.webp"
+                    alt="JCP Platform Dashboard"
+                    className="w-full h-auto"
+                    whileHover={{ scale: 1.03 }}
+                    transition={{ duration: 0.6 }}
+                  />
+                  {/* Shimmer overlay */}
+                  <motion.div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{ background: "linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%)" }}
+                    animate={{ x: ["-100%", "200%"] }}
+                    transition={{ repeat: Infinity, duration: 4, ease: "easeInOut", repeatDelay: 3 }}
+                  />
+                </div>
+              </TiltCard>
+
+              {/* Floating stat card 1 — continuous bobbing */}
               <motion.div
-                className="absolute -left-6 top-1/4 bg-white rounded-2xl shadow-xl border border-gray-100 p-4 flex items-center gap-3"
+                className="absolute -left-6 top-1/4 bg-white rounded-2xl shadow-xl border border-gray-100 p-4 flex items-center gap-3 z-10"
                 initial={{ opacity: 0, x: -80, rotate: -8 }}
                 animate={{ opacity: 1, x: 0, rotate: 0 }}
                 transition={{ type: "spring", stiffness: 100, damping: 15, delay: 1.0 }}
-                whileHover={{ scale: 1.05, y: -4 }}
+                style={{ y: springMouseY }}
               >
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "#95BF4715" }}>
-                  <TrendingUp className="w-5 h-5" style={{ color: "#5E8E3E" }} />
-                </div>
-                <div>
-                  <div className="text-lg font-bold text-gray-900">+34%</div>
-                  <div className="text-xs text-gray-400">Avg. Order Value</div>
-                </div>
+                <motion.div
+                  animate={{ y: [0, -6, 0] }}
+                  transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+                  className="flex items-center gap-3"
+                >
+                  <motion.div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center"
+                    style={{ background: "#95BF4715" }}
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.6 }}
+                  >
+                    <TrendingUp className="w-5 h-5" style={{ color: "#5E8E3E" }} />
+                  </motion.div>
+                  <div>
+                    <div className="text-lg font-bold text-gray-900">+34%</div>
+                    <div className="text-xs text-gray-400">Avg. Order Value</div>
+                  </div>
+                </motion.div>
               </motion.div>
+
+              {/* Floating stat card 2 — continuous bobbing (offset phase) */}
               <motion.div
-                className="absolute -right-4 bottom-1/4 bg-white rounded-2xl shadow-xl border border-gray-100 p-4 flex items-center gap-3"
+                className="absolute -right-4 bottom-1/4 bg-white rounded-2xl shadow-xl border border-gray-100 p-4 flex items-center gap-3 z-10"
                 initial={{ opacity: 0, x: 80, rotate: 8 }}
                 animate={{ opacity: 1, x: 0, rotate: 0 }}
                 transition={{ type: "spring", stiffness: 100, damping: 15, delay: 1.2 }}
-                whileHover={{ scale: 1.05, y: -4 }}
               >
-                <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
-                  <Zap className="w-5 h-5 text-blue-600" />
-                </div>
-                <div>
-                  <div className="text-lg font-bold text-gray-900">99.9%</div>
-                  <div className="text-xs text-gray-400">Platform Uptime</div>
-                </div>
+                <motion.div
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut", delay: 0.5 }}
+                  className="flex items-center gap-3"
+                >
+                  <motion.div
+                    className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center"
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.6 }}
+                  >
+                    <Zap className="w-5 h-5 text-blue-600" />
+                  </motion.div>
+                  <div>
+                    <div className="text-lg font-bold text-gray-900">99.9%</div>
+                    <div className="text-xs text-gray-400">Platform Uptime</div>
+                  </div>
+                </motion.div>
               </motion.div>
             </motion.div>
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <motion.div
-          className="flex justify-center mt-16"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-        >
+        <motion.div className="flex justify-center mt-16" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}>
           <button onClick={() => document.getElementById("brands")?.scrollIntoView({ behavior: "smooth" })}
             className="flex flex-col items-center gap-2 text-gray-300 hover:text-gray-400 transition-colors">
             <span className="text-xs tracking-widest uppercase">Scroll</span>
-            <ChevronDown className="w-5 h-5 animate-bounce" />
+            <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}>
+              <ChevronDown className="w-5 h-5" />
+            </motion.div>
           </button>
         </motion.div>
       </section>
 
-      {/* ── TRUSTED BRANDS MARQUEE ───────────────────────────────────────────── */}
-      <RevealSection id="brands" className="py-14 border-y border-gray-100 overflow-hidden" style-bg>
+      {/* ── TRUSTED BRANDS MARQUEE (grayscale-to-color + scale on hover) ────── */}
+      <RevealSection id="brands" className="py-14 border-y border-gray-100 overflow-hidden">
         <motion.div variants={fadeUp} className="container mb-6">
           <p className="text-center text-sm font-semibold text-gray-400 uppercase tracking-widest">
             Trusted by India's leading brands
@@ -427,20 +527,28 @@ export default function Home() {
         <div className="relative overflow-hidden">
           <div className="flex gap-6 animate-marquee" style={{ width: "max-content" }}>
             {[...brands, ...brands].map((brand: any, i: number) => (
-              <div key={`${brand.id}-${i}`}
-                className="flex items-center justify-center h-14 px-6 bg-white rounded-xl border border-gray-100 shadow-sm shrink-0 min-w-[120px] hover:shadow-md hover:-translate-y-0.5 transition-all">
+              <motion.div
+                key={`${brand.id}-${i}`}
+                className="flex items-center justify-center h-14 px-6 bg-white rounded-xl border border-gray-100 shadow-sm shrink-0 min-w-[120px] transition-all"
+                whileHover={{ scale: 1.12, y: -4, boxShadow: "0 12px 24px rgba(0,0,0,0.08)" }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              >
                 {brand.logoUrl ? (
-                  <img src={brand.logoUrl} alt={brand.name} className="h-7 w-auto object-contain grayscale hover:grayscale-0 transition-all" />
+                  <img
+                    src={brand.logoUrl}
+                    alt={brand.name}
+                    className="h-7 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-500"
+                  />
                 ) : (
-                  <span className="text-sm font-semibold text-gray-400">{brand.name}</span>
+                  <span className="text-sm font-semibold text-gray-400 hover:text-gray-700 transition-colors">{brand.name}</span>
                 )}
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </RevealSection>
 
-      {/* ── METRICS (scroll-triggered count-up) ─────────────────────────────── */}
+      {/* ── METRICS (scroll-triggered count-up + pulse) ───────────────────────── */}
       <RevealSection className="py-20 bg-white">
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-gray-100">
@@ -452,7 +560,7 @@ export default function Home() {
         </div>
       </RevealSection>
 
-      {/* ── FEATURES GRID (staggered entrance) ──────────────────────────────── */}
+      {/* ── FEATURES GRID (icon spin + hover lift) ───────────────────────────── */}
       <RevealSection className="py-24" style-bg>
         <div className="container" style={{ background: "#F5F5F5" }}>
           <motion.div variants={fadeUp} className="text-center max-w-2xl mx-auto mb-16 pt-24">
@@ -474,17 +582,31 @@ export default function Home() {
                 <motion.div
                   key={i}
                   variants={fadeUp}
-                  whileHover={{ y: -8, boxShadow: "0 20px 40px rgba(0,0,0,0.08)" }}
+                  whileHover={{ y: -10, boxShadow: "0 24px 48px rgba(0,0,0,0.1)", scale: 1.02 }}
                   className="bg-white rounded-2xl p-7 border border-gray-100 shadow-sm transition-colors group cursor-pointer"
                 >
-                  <div className={`w-12 h-12 rounded-xl ${f.color} flex items-center justify-center mb-5`}>
+                  <motion.div
+                    className={`w-12 h-12 rounded-xl ${f.color} flex items-center justify-center mb-5`}
+                    whileHover={{ rotate: 360, scale: 1.15 }}
+                    transition={{ duration: 0.6, type: "spring" }}
+                  >
                     <Icon className="w-6 h-6" />
-                  </div>
+                  </motion.div>
                   <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#95BF47] transition-colors">
                     {f.title}
                   </h3>
                   <p className="text-gray-500 text-sm leading-relaxed">{f.desc}</p>
-                  <div className="mt-4 flex items-center text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#95BF47" }}>
+                  <motion.div
+                    className="mt-4 flex items-center text-sm font-medium"
+                    style={{ color: "#95BF47" }}
+                    initial={{ opacity: 0, x: -10 }}
+                    whileHover={{ x: 4 }}
+                    animate={{ opacity: 0 }}
+                    whileInView={{ opacity: 0 }}
+                  >
+                    Learn more <ChevronRight className="w-4 h-4 ml-1" />
+                  </motion.div>
+                  <div className="mt-4 flex items-center text-sm font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-1" style={{ color: "#95BF47" }}>
                     Learn more <ChevronRight className="w-4 h-4 ml-1" />
                   </div>
                 </motion.div>
@@ -494,7 +616,7 @@ export default function Home() {
         </div>
       </RevealSection>
 
-      {/* ── PLATFORM TABS (animated content swap) ────────────────────────────── */}
+      {/* ── PLATFORM TABS (3D tilt image + animated swap) ────────────────────── */}
       <RevealSection className="py-24 bg-white overflow-hidden">
         <div className="container">
           <motion.div variants={fadeUp} className="text-center max-w-2xl mx-auto mb-12">
@@ -518,8 +640,8 @@ export default function Home() {
                   style={activeTab === i
                     ? { background: "#1a1a1a", color: "#fff" }
                     : { background: "#F5F5F5", color: "#555" }}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.97 }}
+                  whileHover={{ scale: 1.08, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   <Icon className="w-4 h-4" />
                   {t.label}
@@ -536,12 +658,17 @@ export default function Home() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.5, ease: EASE }}
             >
               <div className="order-2 lg:order-1">
-                <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r ${tab.gradient} text-white text-sm font-semibold mb-6`}>
+                <motion.div
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r ${tab.gradient} text-white text-sm font-semibold mb-6`}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.1 }}
+                >
                   {tab.label}
-                </div>
+                </motion.div>
                 <h3 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">{tab.headline}</h3>
                 <p className="text-gray-500 text-lg mb-8 leading-relaxed">{tab.sub}</p>
                 <ul className="space-y-3 mb-8">
@@ -553,7 +680,13 @@ export default function Home() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.1 + pi * 0.08 }}
                     >
-                      <CheckCircle2 className="w-5 h-5 shrink-0" style={{ color: "#95BF47" }} />
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ type: "spring", delay: 0.15 + pi * 0.08 }}
+                      >
+                        <CheckCircle2 className="w-5 h-5 shrink-0" style={{ color: "#95BF47" }} />
+                      </motion.div>
                       <span className="font-medium">{p}</span>
                     </motion.li>
                   ))}
@@ -564,29 +697,56 @@ export default function Home() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.4 }}
+                    whileHover={{ scale: 1.05 }}
                   >
                     <div className="text-3xl font-extrabold text-gray-900">{tab.stat.value}</div>
                     <div className="text-sm text-gray-400">{tab.stat.label}</div>
                   </motion.div>
                   <Link href={tab.href}>
-                    <Button className="text-white rounded-xl px-6 h-11 group"
-                      style={{ background: "#95BF47" }}
-                      onMouseEnter={e => (e.currentTarget.style.background = "#5E8E3E")}
-                      onMouseLeave={e => (e.currentTarget.style.background = "#95BF47")}>
-                      Explore {tab.label} <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </Button>
+                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                      <Button className="text-white rounded-xl px-6 h-11 group"
+                        style={{ background: "#95BF47" }}
+                        onMouseEnter={e => (e.currentTarget.style.background = "#5E8E3E")}
+                        onMouseLeave={e => (e.currentTarget.style.background = "#95BF47")}>
+                        Explore {tab.label} <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </Button>
+                    </motion.div>
                   </Link>
                 </div>
               </div>
+
+              {/* Tab image with 3D tilt + entrance */}
               <motion.div
                 className="order-1 lg:order-2 relative"
-                initial={{ opacity: 0, scale: 0.9, rotate: 2 }}
-                animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, scale: 0.88, rotateY: -8 }}
+                animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                transition={{ duration: 0.7, ease: EASE }}
               >
-                <div className="rounded-2xl overflow-hidden shadow-2xl shadow-gray-100 border border-gray-100">
-                  <img src={tab.image} alt={tab.headline} className="w-full h-auto" />
-                </div>
+                <TiltCard className="relative" intensity={10}>
+                  <div className="rounded-2xl overflow-hidden shadow-2xl shadow-gray-100 border border-gray-100">
+                    <motion.img
+                      src={tab.image}
+                      alt={tab.headline}
+                      className="w-full h-auto"
+                      whileHover={{ scale: 1.04 }}
+                      transition={{ duration: 0.5 }}
+                    />
+                    {/* Shimmer */}
+                    <motion.div
+                      className="absolute inset-0 pointer-events-none"
+                      style={{ background: "linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%)" }}
+                      animate={{ x: ["-100%", "200%"] }}
+                      transition={{ repeat: Infinity, duration: 5, ease: "easeInOut", repeatDelay: 4 }}
+                    />
+                  </div>
+                  {/* Floating glow behind image */}
+                  <motion.div
+                    className="absolute -inset-4 -z-10 rounded-3xl blur-2xl opacity-20"
+                    style={{ background: `linear-gradient(135deg, ${tab.gradient.includes("green") ? "#95BF47" : tab.gradient.includes("blue") ? "#479CCF" : tab.gradient.includes("purple") ? "#8B5CF6" : tab.gradient.includes("amber") ? "#F59E0B" : "#F43F5E"}, transparent)` }}
+                    animate={{ scale: [1, 1.05, 1], opacity: [0.15, 0.25, 0.15] }}
+                    transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                  />
+                </TiltCard>
               </motion.div>
             </motion.div>
           </AnimatePresence>
@@ -602,6 +762,7 @@ export default function Home() {
                   width: activeTab === i ? "2rem" : "0.375rem",
                   background: activeTab === i ? "#95BF47" : "#E5E7EB",
                 }}
+                whileHover={{ scale: 1.3 }}
                 transition={{ duration: 0.3 }}
               />
             ))}
@@ -609,10 +770,14 @@ export default function Home() {
         </div>
       </RevealSection>
 
-      {/* ── VIDEO SECTION (clip-path reveal) ─────────────────────────────────── */}
+      {/* ── VIDEO SECTION (Ken Burns + shimmer + pulsing play) ────────────────── */}
       <RevealSection className="py-24 bg-gray-900 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 pointer-events-none"
-          style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "40px 40px" }} />
+        <motion.div
+          className="absolute inset-0 opacity-10 pointer-events-none"
+          style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "40px 40px" }}
+          animate={{ backgroundPosition: ["0px 0px", "40px 40px"] }}
+          transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
+        />
         <div className="container relative text-center" ref={videoRef}>
           <motion.span variants={fadeUp} className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-6 border"
             style={{ background: "rgba(255,255,255,0.1)", color: "#fff", borderColor: "rgba(255,255,255,0.2)" }}>
@@ -624,10 +789,7 @@ export default function Home() {
           <motion.p variants={fadeUp} className="text-gray-400 text-lg mb-10 max-w-xl mx-auto">
             Watch how India's leading brands use JCP to unify their commerce operations and accelerate growth.
           </motion.p>
-          <motion.div
-            variants={scaleIn}
-            className="relative max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-white/10"
-          >
+          <motion.div variants={scaleIn} className="relative max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-white/10">
             {videoOpen ? (
               <iframe
                 className="w-full aspect-video"
@@ -638,37 +800,63 @@ export default function Home() {
               />
             ) : (
               <motion.div
-                className="relative aspect-video bg-gray-800 flex items-center justify-center cursor-pointer group"
+                className="relative aspect-video bg-gray-800 flex items-center justify-center cursor-pointer group overflow-hidden"
                 onClick={() => setVideoOpen(true)}
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.3 }}
               >
-                <img
+                {/* Ken Burns zoom on thumbnail */}
+                <motion.img
                   src="https://img.youtube.com/vi/WWkdeqrfQFU/maxresdefault.jpg"
                   alt="JCP Demo Video"
                   className="absolute inset-0 w-full h-full object-cover opacity-60"
+                  animate={{ scale: [1, 1.08, 1] }}
+                  transition={{ repeat: Infinity, duration: 12, ease: "easeInOut" }}
                 />
+                {/* Shimmer sweep */}
                 <motion.div
-                  className="relative z-10 w-20 h-20 rounded-full bg-white/90 flex items-center justify-center shadow-2xl"
-                  whileHover={{ scale: 1.15 }}
-                  animate={{ boxShadow: ["0 0 0 0 rgba(255,255,255,0.3)", "0 0 0 20px rgba(255,255,255,0)", "0 0 0 0 rgba(255,255,255,0.3)"] }}
-                  transition={{ boxShadow: { repeat: Infinity, duration: 2 } }}
-                >
-                  <Play className="w-8 h-8 text-gray-900 fill-current ml-1" />
-                </motion.div>
+                  className="absolute inset-0 pointer-events-none"
+                  style={{ background: "linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.1) 50%, transparent 65%)" }}
+                  animate={{ x: ["-100%", "200%"] }}
+                  transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut", repeatDelay: 2 }}
+                />
+                {/* Pulsing play button with rings */}
+                <div className="relative z-10">
+                  <motion.div
+                    className="absolute inset-0 rounded-full bg-white/20"
+                    animate={{ scale: [1, 1.8, 1.8], opacity: [0.4, 0, 0] }}
+                    transition={{ repeat: Infinity, duration: 2, ease: "easeOut" }}
+                    style={{ width: 80, height: 80 }}
+                  />
+                  <motion.div
+                    className="absolute inset-0 rounded-full bg-white/15"
+                    animate={{ scale: [1, 2.2, 2.2], opacity: [0.3, 0, 0] }}
+                    transition={{ repeat: Infinity, duration: 2, ease: "easeOut", delay: 0.4 }}
+                    style={{ width: 80, height: 80 }}
+                  />
+                  <motion.div
+                    className="relative w-20 h-20 rounded-full bg-white/90 flex items-center justify-center shadow-2xl"
+                    whileHover={{ scale: 1.15, backgroundColor: "rgba(255,255,255,1)" }}
+                  >
+                    <Play className="w-8 h-8 text-gray-900 fill-current ml-1" />
+                  </motion.div>
+                </div>
               </motion.div>
             )}
           </motion.div>
         </div>
       </RevealSection>
 
-      {/* ── AI SECTION (split reveal) ────────────────────────────────────────── */}
+      {/* ── AI SECTION (3D tilt image + float + glow) ───────────────────────── */}
       <RevealSection className="py-24 bg-white">
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <motion.span variants={fadeUp} className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold mb-6 border bg-purple-50 text-purple-700 border-purple-200">
-                <Brain className="w-3.5 h-3.5" /> AI-Powered Commerce
+                <motion.div animate={{ rotate: [0, 360] }} transition={{ repeat: Infinity, duration: 4, ease: "linear" }}>
+                  <Brain className="w-3.5 h-3.5" />
+                </motion.div>
+                AI-Powered Commerce
               </motion.span>
               <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 tracking-tight">
                 Intelligence at every touchpoint
@@ -682,52 +870,91 @@ export default function Home() {
                   { value: "2×", label: "Conversion Lift" },
                   { value: "99.2%", label: "Fraud Detection Rate" },
                   { value: "91%", label: "Demand Forecast Accuracy" },
-                ].map(s => (
+                ].map((s, i) => (
                   <motion.div
                     key={s.label}
                     variants={fadeUp}
-                    whileHover={{ y: -4, boxShadow: "0 12px 24px rgba(0,0,0,0.06)" }}
-                    className="bg-gray-50 rounded-2xl p-5 border border-gray-100 transition-shadow"
+                    whileHover={{ y: -6, boxShadow: "0 16px 32px rgba(0,0,0,0.08)", scale: 1.03 }}
+                    className="bg-gray-50 rounded-2xl p-5 border border-gray-100 transition-shadow cursor-pointer"
                   >
-                    <div className="text-3xl font-extrabold text-gray-900 mb-1">{s.value}</div>
+                    <motion.div
+                      className="text-3xl font-extrabold text-gray-900 mb-1"
+                      initial={{ opacity: 0, scale: 0.5 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ type: "spring", delay: 0.1 * i }}
+                    >
+                      {s.value}
+                    </motion.div>
                     <div className="text-sm text-gray-400">{s.label}</div>
                   </motion.div>
                 ))}
               </motion.div>
               <motion.div variants={fadeUp}>
                 <Link href="/ai-for-commerce">
-                  <Button className="text-white rounded-xl px-6 h-11 group"
-                    style={{ background: "#95BF47" }}
-                    onMouseEnter={e => (e.currentTarget.style.background = "#5E8E3E")}
-                    onMouseLeave={e => (e.currentTarget.style.background = "#95BF47")}>
-                    Explore AI Commerce <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Button>
+                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                    <Button className="text-white rounded-xl px-6 h-11 group"
+                      style={{ background: "#95BF47" }}
+                      onMouseEnter={e => (e.currentTarget.style.background = "#5E8E3E")}
+                      onMouseLeave={e => (e.currentTarget.style.background = "#95BF47")}>
+                      Explore AI Commerce <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                  </motion.div>
                 </Link>
               </motion.div>
             </div>
-            <motion.div variants={fadeLeft} className="relative">
+
+            {/* AI image with 3D tilt + continuous float + glow */}
+            <motion.div className="relative" variants={fadeLeft}>
               <motion.div
-                className="rounded-2xl overflow-hidden shadow-2xl border border-gray-100"
-                whileHover={{ scale: 1.02, rotate: -1 }}
-                transition={{ duration: 0.4 }}
+                animate={{ y: [0, -10, 0] }}
+                transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
               >
-                <img
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ai-saas-UgibBgbaJb3KMJFYqmwynF.webp"
-                  alt="AI Commerce Engine"
-                  className="w-full h-auto"
-                />
+                <TiltCard className="relative" intensity={10}>
+                  <div className="rounded-2xl overflow-hidden shadow-2xl border border-gray-100">
+                    <motion.img
+                      src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ai-saas-UgibBgbaJb3KMJFYqmwynF.webp"
+                      alt="AI Commerce Engine"
+                      className="w-full h-auto"
+                      whileHover={{ scale: 1.04 }}
+                      transition={{ duration: 0.5 }}
+                    />
+                    {/* Shimmer */}
+                    <motion.div
+                      className="absolute inset-0 pointer-events-none"
+                      style={{ background: "linear-gradient(105deg, transparent 40%, rgba(149,191,71,0.1) 50%, transparent 60%)" }}
+                      animate={{ x: ["-100%", "200%"] }}
+                      transition={{ repeat: Infinity, duration: 4, ease: "easeInOut", repeatDelay: 3 }}
+                    />
+                  </div>
+                  {/* Glow behind */}
+                  <motion.div
+                    className="absolute -inset-6 -z-10 rounded-3xl blur-3xl"
+                    style={{ background: "linear-gradient(135deg, #8B5CF640, #95BF4730)" }}
+                    animate={{ scale: [1, 1.08, 1], opacity: [0.2, 0.35, 0.2] }}
+                    transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                  />
+                </TiltCard>
               </motion.div>
+
+              {/* Floating "Gen AI Ready" badge with bounce */}
               <motion.div
-                className="absolute -top-4 -right-4 bg-purple-600 text-white rounded-2xl px-4 py-3 shadow-xl"
+                className="absolute -top-4 -right-4 bg-purple-600 text-white rounded-2xl px-4 py-3 shadow-xl z-10"
                 initial={{ opacity: 0, scale: 0.5, rotate: 12 }}
                 whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 120, damping: 12, delay: 0.3 }}
               >
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4" />
+                <motion.div
+                  className="flex items-center gap-2"
+                  animate={{ y: [0, -4, 0] }}
+                  transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+                >
+                  <motion.div animate={{ rotate: [0, 15, -15, 0] }} transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}>
+                    <Sparkles className="w-4 h-4" />
+                  </motion.div>
                   <span className="text-sm font-bold">Gen AI Ready</span>
-                </div>
+                </motion.div>
               </motion.div>
             </motion.div>
           </div>
@@ -746,7 +973,17 @@ export default function Home() {
               Trusted by teams that move fast
             </h2>
             <div className="flex items-center justify-center gap-1 mt-3">
-              {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />)}
+              {[...Array(5)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, scale: 0 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.1 * i, type: "spring" }}
+                >
+                  <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
+                </motion.div>
+              ))}
               <span className="ml-2 text-gray-500 text-sm">4.9/5 from 200+ reviews</span>
             </div>
           </motion.div>
@@ -755,12 +992,19 @@ export default function Home() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTestimonial}
-                className="bg-white rounded-3xl p-10 shadow-sm border border-gray-100 relative"
+                className="bg-white rounded-3xl p-10 shadow-sm border border-gray-100 relative overflow-hidden"
                 initial={{ opacity: 0, y: 30, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -20, scale: 0.97 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.5, ease: EASE }}
               >
+                {/* Decorative gradient corner */}
+                <motion.div
+                  className="absolute top-0 right-0 w-32 h-32 rounded-bl-full opacity-10"
+                  style={{ background: "linear-gradient(135deg, #95BF47, transparent)" }}
+                  animate={{ scale: [1, 1.2, 1] }}
+                  transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                />
                 <Quote className="w-10 h-10 text-green-100 absolute top-8 left-8" />
                 <div className="relative z-10">
                   <p className="text-xl text-gray-700 leading-relaxed mb-8 italic">
@@ -790,6 +1034,7 @@ export default function Home() {
                     width: activeTestimonial === i ? "2rem" : "0.5rem",
                     background: activeTestimonial === i ? "#95BF47" : "#E5E7EB",
                   }}
+                  whileHover={{ scale: 1.5 }}
                   transition={{ duration: 0.3 }}
                 />
               ))}
@@ -798,7 +1043,7 @@ export default function Home() {
         </div>
       </RevealSection>
 
-      {/* ── INTEGRATIONS (staggered grid) ────────────────────────────────────── */}
+      {/* ── INTEGRATIONS (staggered pop + spin icons + bounce hover) ──────── */}
       <RevealSection className="py-24 bg-white">
         <div className="container">
           <motion.div variants={fadeUp} className="text-center max-w-2xl mx-auto mb-14">
@@ -816,13 +1061,20 @@ export default function Home() {
             {INTEGRATIONS.map((intg, i) => (
               <motion.div
                 key={i}
-                variants={fadeUp}
-                whileHover={{ y: -6, boxShadow: "0 16px 32px rgba(0,0,0,0.08)" }}
+                initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
+                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                viewport={{ once: true }}
+                transition={{ type: "spring", stiffness: 200, damping: 15, delay: i * 0.05 }}
+                whileHover={{ y: -8, scale: 1.08, boxShadow: "0 16px 32px rgba(0,0,0,0.08)" }}
                 className="flex flex-col items-center justify-center p-4 rounded-2xl border border-gray-100 bg-gray-50 hover:bg-white transition-all cursor-pointer"
               >
-                <div className="w-10 h-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center mb-2 shadow-sm">
+                <motion.div
+                  className="w-10 h-10 rounded-xl bg-white border border-gray-100 flex items-center justify-center mb-2 shadow-sm"
+                  whileHover={{ rotate: 360 }}
+                  transition={{ duration: 0.5 }}
+                >
                   <Code2 className="w-5 h-5 text-gray-400" />
-                </div>
+                </motion.div>
                 <span className="text-xs font-semibold text-gray-700 text-center leading-tight">{intg.name}</span>
                 <span className="text-[10px] text-gray-400 mt-0.5">{intg.category}</span>
               </motion.div>
@@ -830,28 +1082,37 @@ export default function Home() {
           </div>
           <motion.div variants={fadeUp} className="text-center mt-8">
             <Link href="/extension-ecosystem">
-              <Button variant="outline" className="border-gray-200 text-gray-600 rounded-xl px-6 hover:border-[#95BF47] hover:text-[#5E8E3E] transition-colors">
-                View all integrations <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                <Button variant="outline" className="border-gray-200 text-gray-600 rounded-xl px-6 hover:border-[#95BF47] hover:text-[#5E8E3E] transition-colors">
+                  View all integrations <ArrowRight className="ml-2 w-4 h-4" />
+                </Button>
+              </motion.div>
             </Link>
           </motion.div>
         </div>
       </RevealSection>
 
-      {/* ── EDITIONS BANNER ──────────────────────────────────────────────────── */}
+      {/* ── EDITIONS BANNER (floating orbs + 3D tilt cards) ─────────────────── */}
       <RevealSection className="py-20 bg-gray-900 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <motion.div
             className="absolute top-0 left-1/4 w-96 h-96 rounded-full blur-3xl"
             style={{ background: "rgba(149,191,71,0.08)" }}
-            animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
+            animate={{ x: [0, 40, 0], y: [0, -30, 0], scale: [1, 1.1, 1] }}
             transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
           />
           <motion.div
             className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full blur-3xl"
             style={{ background: "rgba(71,156,207,0.08)" }}
-            animate={{ x: [0, -30, 0], y: [0, 20, 0] }}
+            animate={{ x: [0, -40, 0], y: [0, 30, 0], scale: [1, 1.15, 1] }}
             transition={{ repeat: Infinity, duration: 10, ease: "easeInOut" }}
+          />
+          {/* Extra floating particle */}
+          <motion.div
+            className="absolute top-1/2 left-1/2 w-48 h-48 rounded-full blur-2xl"
+            style={{ background: "rgba(255,255,255,0.03)" }}
+            animate={{ x: [0, 60, -30, 0], y: [0, -40, 20, 0] }}
+            transition={{ repeat: Infinity, duration: 14, ease: "easeInOut" }}
           />
         </div>
         <div className="container relative">
@@ -866,21 +1127,29 @@ export default function Home() {
             ].map((ed, i) => (
               <motion.div key={ed.year} variants={i === 0 ? fadeRight : fadeLeft}>
                 <Link href={ed.href}>
-                  <motion.div
-                    className="group relative bg-white/5 border border-white/10 rounded-3xl p-8 cursor-pointer"
-                    whileHover={{ y: -8, backgroundColor: "rgba(255,255,255,0.1)" }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4 text-white"
-                      style={{ background: ed.color }}>
-                      <Sparkles className="w-3 h-3" /> Editions {ed.year} — {ed.tag}
-                    </span>
-                    <h3 className="text-2xl font-extrabold text-white mb-3">What's new in {ed.year}</h3>
-                    <p className="text-gray-400 mb-6">{ed.desc}</p>
-                    <div className="flex items-center gap-2 text-white font-semibold group-hover:gap-3 transition-all">
-                      Explore Editions {ed.year} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </motion.div>
+                  <TiltCard className="group relative" intensity={6}>
+                    <motion.div
+                      className="bg-white/5 border border-white/10 rounded-3xl p-8 cursor-pointer"
+                      whileHover={{ y: -8, backgroundColor: "rgba(255,255,255,0.1)" }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <motion.span
+                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4 text-white"
+                        style={{ background: ed.color }}
+                        whileHover={{ scale: 1.1 }}
+                      >
+                        <motion.div animate={{ rotate: [0, 360] }} transition={{ repeat: Infinity, duration: 3, ease: "linear" }}>
+                          <Sparkles className="w-3 h-3" />
+                        </motion.div>
+                        Editions {ed.year} — {ed.tag}
+                      </motion.span>
+                      <h3 className="text-2xl font-extrabold text-white mb-3">What's new in {ed.year}</h3>
+                      <p className="text-gray-400 mb-6">{ed.desc}</p>
+                      <div className="flex items-center gap-2 text-white font-semibold group-hover:gap-3 transition-all">
+                        Explore Editions {ed.year} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </div>
+                    </motion.div>
+                  </TiltCard>
                 </Link>
               </motion.div>
             ))}
@@ -888,7 +1157,7 @@ export default function Home() {
         </div>
       </RevealSection>
 
-      {/* ── BLOG (staggered cards) ───────────────────────────────────────────── */}
+      {/* ── BLOG (hover zoom + parallax shift) ──────────────────────────────── */}
       <RevealSection className="py-24 bg-white">
         <div className="container">
           <motion.div variants={fadeUp} className="flex items-end justify-between mb-10">
@@ -900,37 +1169,71 @@ export default function Home() {
               <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">Latest from our blog</h2>
             </div>
             <div className="hidden md:flex gap-2">
-              <button onClick={() => setBlogIndex(Math.max(0, blogIndex - 1))} disabled={blogIndex === 0}
-                className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 disabled:opacity-30 transition-colors">
+              <motion.button
+                onClick={() => setBlogIndex(Math.max(0, blogIndex - 1))}
+                disabled={blogIndex === 0}
+                className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 disabled:opacity-30 transition-colors"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+              >
                 <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button onClick={() => setBlogIndex(Math.min(blogPosts.length - 3, blogIndex + 1))} disabled={blogIndex >= blogPosts.length - 3}
-                className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 disabled:opacity-30 transition-colors">
+              </motion.button>
+              <motion.button
+                onClick={() => setBlogIndex(Math.min(blogPosts.length - 3, blogIndex + 1))}
+                disabled={blogIndex >= blogPosts.length - 3}
+                className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 disabled:opacity-30 transition-colors"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+              >
                 <ChevronRight className="w-4 h-4" />
-              </button>
+              </motion.button>
             </div>
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {blogPosts.slice(blogIndex, blogIndex + 3).map((post: any, i: number) => {
               const gradients = ["from-green-50 to-emerald-100", "from-blue-50 to-indigo-100", "from-amber-50 to-orange-100"];
               return (
-                <motion.div key={post.title} variants={fadeUp}>
+                <motion.div
+                  key={post.title}
+                  variants={fadeUp}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                >
                   <Link href={post.slug ? `/blog/${post.slug}` : "/blog"}>
                     <motion.div
-                      whileHover={{ y: -8, boxShadow: "0 20px 40px rgba(0,0,0,0.08)" }}
+                      whileHover={{ y: -10, boxShadow: "0 24px 48px rgba(0,0,0,0.1)" }}
                       transition={{ duration: 0.3 }}
                     >
                       <Card className="group border-gray-100 overflow-hidden cursor-pointer h-full transition-shadow">
                         <div className={`h-44 bg-gradient-to-br ${gradients[i % 3]} flex items-center justify-center overflow-hidden relative`}>
                           {post.featuredImageUrl ? (
-                            <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            <motion.img
+                              src={post.featuredImageUrl}
+                              alt={post.title}
+                              className="w-full h-full object-cover"
+                              whileHover={{ scale: 1.1 }}
+                              transition={{ duration: 0.6 }}
+                            />
                           ) : (
-                            <div className="flex flex-col items-center gap-2 opacity-40">
+                            <motion.div
+                              className="flex flex-col items-center gap-2 opacity-40"
+                              whileHover={{ scale: 1.1, opacity: 0.6 }}
+                              transition={{ duration: 0.3 }}
+                            >
                               <BarChart3 className="w-10 h-10 text-gray-500" />
                               <span className="text-xs font-medium text-gray-500 uppercase tracking-widest">{post.category}</span>
-                            </div>
+                            </motion.div>
                           )}
-                          <div className="absolute bottom-0 inset-x-0 h-0.5" style={{ background: "linear-gradient(to right, #95BF47, #479CCF, transparent)" }} />
+                          <motion.div
+                            className="absolute bottom-0 inset-x-0 h-1"
+                            style={{ background: "linear-gradient(to right, #95BF47, #479CCF, transparent)" }}
+                            initial={{ scaleX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.8, delay: 0.2 + i * 0.1 }}
+                          />
                         </div>
                         <CardContent className="p-5">
                           <div className="flex items-center gap-2 mb-3">
@@ -954,26 +1257,40 @@ export default function Home() {
           </div>
           <motion.div variants={fadeUp} className="text-center mt-8">
             <Link href="/blog">
-              <Button variant="outline" className="border-gray-200 text-gray-600 rounded-xl px-6 hover:border-[#95BF47] hover:text-[#5E8E3E] transition-colors">
-                View All Articles <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                <Button variant="outline" className="border-gray-200 text-gray-600 rounded-xl px-6 hover:border-[#95BF47] hover:text-[#5E8E3E] transition-colors">
+                  View All Articles <ArrowRight className="ml-2 w-4 h-4" />
+                </Button>
+              </motion.div>
             </Link>
           </motion.div>
         </div>
       </RevealSection>
 
-      {/* ── FINAL CTA (parallax + pulse) ─────────────────────────────────────── */}
-      <RevealSection className="py-28 relative overflow-hidden" style-bg>
+      {/* ── FINAL CTA (animated particles + pulse blobs) ─────────────────────── */}
+      <RevealSection className="py-28 relative overflow-hidden">
         <div className="absolute inset-0" style={{ background: "#95BF47" }}>
           <motion.div
             className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-white/10 blur-3xl"
-            animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
+            animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.25, 0.1], x: [0, 30, 0], y: [0, -20, 0] }}
             transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
           />
           <motion.div
             className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-white/10 blur-3xl"
-            animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.15, 0.1] }}
+            animate={{ scale: [1, 1.4, 1], opacity: [0.1, 0.2, 0.1], x: [0, -20, 0], y: [0, 30, 0] }}
             transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 rounded-full bg-white/5 blur-2xl"
+            animate={{ scale: [1, 1.5, 1], opacity: [0.05, 0.15, 0.05] }}
+            transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
+          />
+          {/* Animated dot grid */}
+          <motion.div
+            className="absolute inset-0 opacity-[0.06]"
+            style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }}
+            animate={{ backgroundPosition: ["0px 0px", "32px 32px"] }}
+            transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
           />
         </div>
         <div className="container relative text-center">
@@ -985,7 +1302,7 @@ export default function Home() {
           </motion.p>
           <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-4">
             <Link href="/contact-us">
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+              <motion.div whileHover={{ scale: 1.08, y: -3 }} whileTap={{ scale: 0.95 }}>
                 <Button size="lg" className="bg-white font-bold px-10 h-14 rounded-xl shadow-xl text-base"
                   style={{ color: "#5E8E3E" }}>
                   Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
@@ -993,7 +1310,7 @@ export default function Home() {
               </motion.div>
             </Link>
             <Link href="/contact-us">
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+              <motion.div whileHover={{ scale: 1.08, y: -3 }} whileTap={{ scale: 0.95 }}>
                 <Button size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/10 font-semibold px-10 h-14 rounded-xl text-base">
                   Talk to Sales
                 </Button>
