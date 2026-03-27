@@ -205,6 +205,35 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Hero Video ───────────────────────────────────────────────── */}
+      <section className="py-16 md:py-24 bg-background">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-jio-blue/10 text-jio-blue mb-4">
+              Platform Overview
+            </span>
+            <h2 className="jio-heading-lg text-foreground mb-4">
+              See Jio Commerce Platform in Action
+            </h2>
+            <p className="jio-body text-muted-foreground">
+              Watch how leading enterprises use JCP to unify their commerce operations across every channel.
+            </p>
+          </div>
+          {/* 16:9 YouTube embed with rounded corners and shadow */}
+          <div className="relative mx-auto max-w-4xl rounded-2xl overflow-hidden shadow-2xl ring-1 ring-border/50">
+            <div className="aspect-video">
+              <iframe
+                src="https://www.youtube.com/embed/WWkdeqrfQFU?rel=0&modestbranding=1&color=white"
+                title="Jio Commerce Platform — Overview"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="w-full h-full"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── Trusted By ───────────────────────────────────────────────── */}
       <section className="py-10 border-b border-border/50 bg-secondary/30 overflow-hidden">
         <div className="container">

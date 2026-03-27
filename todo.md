@@ -294,3 +294,7 @@
 - [x] Remove duplicate brands from the Trusted Brands section on homepage
 - [x] Replace static grid with smooth auto-scrolling marquee animation (top strip + two-row ecosystem)
 - [x] Ensure single row of unique brands scrolling continuously
+
+## Hero Video Section
+- [x] Find hero video URL from jiocommerce.io (YouTube: WWkdeqrfQFU)
+- [x] Add video section below hero banner in Home.tsx with 16:9 iframe embed
