@@ -25,8 +25,20 @@ import {
   ChevronRight,
   CheckCircle2,
   Sparkles,
-  Loader2,
 } from "lucide-react";
+
+/* ─── Tab image map ────────────────────────────────────────────────── */
+const TAB_IMAGES: Record<string, string> = {
+  "eCommerce": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ecommerce-tab-Ph7BaBPGoErSCiXDNTwYCe.webp",
+  "Brick & Mortar": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-instore-tab-Bg9VRKX3ygd8A5c6NVZBsV.webp",
+  "Order Management": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-order-management-P4m5kArc9ZZsnMJhBD93yP.webp",
+  "Catalog": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-catalog-tab-QRQybiWzqR75bAkYrQSpaw.webp",
+  "Marketing": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-marketing-tab-o7RzEnUxZAU9sb3xVKCWn3.webp",
+};
+
+const HERO_DASHBOARD = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-hero-dashboard-93gjJgq5HnoBWmNaCRizWt.webp";
+const METRICS_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-metrics-bg-5P3GnidGCdtL5vDtdwB4gM.webp";
+const AI_COMMERCE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ai-commerce-YfeqQHFBDZmRVCNWHQnmym.webp";
 
 /* ─── Icon Map for dynamic content ────────────────────────────────── */
 const iconMap: Record<string, any> = {
@@ -70,7 +82,6 @@ const fallbackServices: Record<string, any>[] = [
   { name: "Global Commerce", description: "Multi-currency, multi-language cross-border capabilities.", icon: "Globe", link: "/global-commerce" },
 ];
 
-// brandNames kept as fallback for the Ecosystem section only
 const brandNames = [
   "JioMart", "Tira", "Urban Ladder", "7-Eleven", "Azorte", "Swadesh",
   "FreshPik", "ONDC", "Reliance Digital", "Netmeds", "Ajio", "Zivame",
@@ -79,17 +90,14 @@ const brandNames = [
 ];
 
 /* ─── Home Page Component ─────────────────────────────────────────── */
-
 export default function Home() {
   const [activeTab, setActiveTab] = useState(0);
   const [blogIndex, setBlogIndex] = useState(0);
 
-  // Fetch dynamic content from DB
   const { data: sections } = trpc.content.getHomepageSections.useQuery();
   const { data: blogData } = trpc.content.getBlogPosts.useQuery({ page: 1, limit: 6 });
   const { data: trustedBrandsData } = trpc.trustedBrands.list.useQuery();
 
-  // Extract sections by key, falling back to static data
   const hero = useMemo((): Record<string, any> => {
     const s = sections?.find((s: any) => s.sectionKey === "hero");
     return (s?.contentJson as Record<string, any>) || fallbackHero;
@@ -117,7 +125,6 @@ export default function Home() {
     return (s?.contentJson as Record<string, any>) || { title: "Ready to Transform Your Commerce?", subtitle: "Join 100+ enterprise brands that trust Jio Commerce.", primaryButton: "Request a Demo", secondaryButton: "View Pricing" };
   }, [sections]);
 
-  // Blog posts from DB or fallback
   const blogPosts = useMemo(() => {
     if (blogData?.posts && blogData.posts.length > 0) {
       return blogData.posts.map((p: any) => ({
@@ -140,6 +147,7 @@ export default function Home() {
   }, [blogData]);
 
   const activeProduct = productTabs[activeTab] || productTabs[0];
+  const activeTabImage = TAB_IMAGES[activeProduct.name] || TAB_IMAGES["eCommerce"];
 
   return (
     <SiteLayout>
@@ -173,32 +181,17 @@ export default function Home() {
                 </Button>
               </div>
             </div>
+            {/* Hero graphic — branded JCP dashboard illustration */}
             <div className="hidden lg:block">
-              <div className="relative">
-                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 shadow-2xl">
-                  <div className="grid grid-cols-2 gap-4">
-                    {(hero.stats || []).slice(0, 4).map((stat: any, i: number) => (
-                      <div key={i} className="bg-white/10 rounded-xl p-4 text-center">
-                        <p className={`text-3xl font-extrabold ${i === 0 ? "text-jio-teal" : i === 1 ? "text-jio-gold" : i === 2 ? "text-jio-blue" : "text-white"}`}>{stat.value}</p>
-                        <p className="text-xs text-white/60 mt-1">{stat.label}</p>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-4 bg-white/10 rounded-xl p-4">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                      <span className="text-xs text-white/60">Live Platform Status</span>
-                    </div>
-                    <div className="space-y-2">
-                      {["Orders Processing", "Inventory Sync", "AI Engine"].map((s) => (
-                        <div key={s} className="flex items-center justify-between text-xs">
-                          <span className="text-white/70">{s}</span>
-                          <span className="text-green-400 font-medium">Operational</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10">
+                <img
+                  src={HERO_DASHBOARD}
+                  alt="Jio Commerce Platform Dashboard"
+                  className="w-full h-auto object-cover"
+                  loading="eager"
+                />
+                {/* Overlay gradient to blend bottom edge into section */}
+                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0a0f28] to-transparent" />
               </div>
             </div>
           </div>
@@ -219,7 +212,6 @@ export default function Home() {
               Watch how leading enterprises use JCP to unify their commerce operations across every channel.
             </p>
           </div>
-          {/* 16:9 YouTube embed with rounded corners and shadow */}
           <div className="relative mx-auto max-w-4xl rounded-2xl overflow-hidden shadow-2xl ring-1 ring-border/50">
             <div className="aspect-video">
               <iframe
@@ -241,7 +233,6 @@ export default function Home() {
             Trusted by leading brands worldwide
           </p>
         </div>
-        {/* Marquee strip — single deduplicated list, cloned once for seamless loop */}
         {(() => {
           const brands = trustedBrandsData && trustedBrandsData.length > 0
             ? trustedBrandsData
@@ -330,24 +321,68 @@ export default function Home() {
                 </Button>
               </Link>
             </div>
-            <div className="bg-gradient-to-br from-jio-blue/5 to-jio-teal/5 rounded-2xl p-8 border border-border/50">
-              <div className="grid grid-cols-2 gap-4">
-                {(activeProduct.features || []).slice(0, 4).map((f: string, i: number) => (
-                  <div key={i} className="bg-background rounded-xl p-4 border border-border/50 shadow-sm">
-                    <div className={`w-8 h-8 rounded-lg mb-3 flex items-center justify-center ${i % 2 === 0 ? "bg-jio-blue/10" : "bg-jio-teal/10"}`}>
-                      <CheckCircle2 className={`w-4 h-4 ${i % 2 === 0 ? "text-jio-blue" : "text-jio-teal"}`} />
-                    </div>
-                    <p className="text-xs font-medium text-foreground leading-snug">{f}</p>
+            {/* Branded tab illustration */}
+            <div className="relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-border/50 bg-[#0a0f28]">
+              <img
+                key={activeProduct.name}
+                src={activeTabImage}
+                alt={`${activeProduct.name} platform illustration`}
+                className="w-full h-auto object-cover transition-opacity duration-300"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── AI Commerce Engine Feature ───────────────────────────────── */}
+      <section className="jio-section bg-secondary/30 overflow-hidden">
+        <div className="container">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Branded AI illustration */}
+            <div className="relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-border/50 order-2 lg:order-1">
+              <img
+                src={AI_COMMERCE}
+                alt="AI Commerce Engine — neural network visualization"
+                className="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div className="order-1 lg:order-2">
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-jio-teal/10 text-jio-teal mb-4">
+                AI-Powered Commerce
+              </span>
+              <h2 className="jio-heading-lg text-foreground mb-4">
+                Intelligence at Every Touchpoint
+              </h2>
+              <p className="jio-body text-muted-foreground mb-6">
+                JCP's AI Commerce Engine continuously learns from billions of interactions to deliver hyper-personalized experiences, smarter pricing, and predictive fulfillment.
+              </p>
+              <div className="grid grid-cols-2 gap-4 mb-8">
+                {[
+                  { label: "Recommendation Accuracy", value: "94%" },
+                  { label: "Conversion Lift", value: "2×" },
+                  { label: "Fraud Detection Rate", value: "99.2%" },
+                  { label: "Demand Forecast Accuracy", value: "91%" },
+                ].map((stat) => (
+                  <div key={stat.label} className="bg-background rounded-xl p-4 border border-border/50 shadow-sm">
+                    <p className="text-2xl font-extrabold text-jio-blue mb-1">{stat.value}</p>
+                    <p className="text-xs text-muted-foreground leading-snug">{stat.label}</p>
                   </div>
                 ))}
               </div>
+              <Link href="/ai-for-commerce">
+                <Button className="bg-jio-teal hover:bg-jio-teal/90 text-white gap-2">
+                  Explore AI Commerce <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── Central Services ─────────────────────────────────────────── */}
-      <section className="jio-section bg-secondary/30">
+      <section className="jio-section bg-background">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-jio-teal/10 text-jio-teal mb-4">
@@ -364,7 +399,7 @@ export default function Home() {
             {services.map((service: any) => {
               const Icon = iconMap[service.icon] || Database;
               return (
-                <Card key={service.name} className="group hover:shadow-lg transition-all duration-300 border-border/50 bg-background">
+                <Card key={service.name} className="group hover:shadow-lg transition-all duration-300 border-border/50 bg-background overflow-hidden">
                   <CardContent className="p-6">
                     <div className="w-12 h-12 rounded-xl bg-jio-blue/10 flex items-center justify-center mb-4 group-hover:bg-jio-blue group-hover:text-white transition-all duration-300">
                       <Icon className="w-6 h-6 text-jio-blue group-hover:text-white transition-colors" />
@@ -383,7 +418,7 @@ export default function Home() {
       </section>
 
       {/* ── Extensions Gallery ───────────────────────────────────────── */}
-      <section className="jio-section bg-background overflow-hidden">
+      <section className="jio-section bg-secondary/30 overflow-hidden">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-jio-gold/10 text-jio-gold mb-4">
@@ -397,7 +432,6 @@ export default function Home() {
             </p>
           </div>
         </div>
-        {/* Two-row marquee: row 1 scrolls left, row 2 scrolls right */}
         {(() => {
           const brands = trustedBrandsData && trustedBrandsData.length > 0
             ? trustedBrandsData
@@ -411,8 +445,7 @@ export default function Home() {
               href={brand.websiteUrl || '#'}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex flex-col items-center justify-center gap-1.5 h-16 px-5 rounded-xl border border-border/50 bg-secondary/30 hover:bg-secondary/60 hover:border-jio-blue/20 transition-all duration-200 shrink-0 min-w-[110px]"
-              aria-hidden={suffix.includes('clone') ? 'true' : undefined}
+              className="inline-flex flex-col items-center justify-center gap-1.5 w-28 h-20 rounded-xl bg-background border border-border/50 hover:border-jio-blue/30 hover:shadow-md transition-all duration-200 shrink-0 p-3"
             >
               {brand.logoUrl ? (
                 <img
@@ -427,14 +460,12 @@ export default function Home() {
           );
           return (
             <div className="space-y-4">
-              {/* Row 1: left → */}
               <div className="relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
                 <div className="flex gap-4 animate-marquee">
                   {row1.map((b: any) => <BrandTile key={`${b.id}-r1`} brand={b} suffix="r1" />)}
                   {row1.map((b: any) => <BrandTile key={`${b.id}-r1c`} brand={b} suffix="r1c" />)}
                 </div>
               </div>
-              {/* Row 2: ← right (reverse) */}
               <div className="relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
                 <div className="flex gap-4 animate-marquee-reverse">
                   {row2.map((b: any) => <BrandTile key={`${b.id}-r2`} brand={b} suffix="r2" />)}
@@ -447,17 +478,22 @@ export default function Home() {
       </section>
 
       {/* ── Metrics ──────────────────────────────────────────────────── */}
-      <section className="jio-section jio-gradient-hero text-white">
-        <div className="container">
+      <section
+        className="jio-section text-white relative overflow-hidden"
+        style={{ backgroundImage: `url(${METRICS_BG})`, backgroundSize: "cover", backgroundPosition: "center" }}
+      >
+        {/* Dark overlay to ensure text readability */}
+        <div className="absolute inset-0 bg-[#0a0f28]/75" />
+        <div className="container relative">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { value: "100+", label: "Enterprise Brands" },
-              { value: "150+", label: "Integrations" },
-              { value: "1B+", label: "Orders Processed" },
-              { value: "99.9%", label: "Platform Uptime" },
+              { value: "100+", label: "Enterprise Brands", color: "text-jio-teal" },
+              { value: "150+", label: "Integrations", color: "text-jio-gold" },
+              { value: "1B+", label: "Orders Processed", color: "text-jio-blue" },
+              { value: "99.9%", label: "Platform Uptime", color: "text-white" },
             ].map((m) => (
-              <div key={m.label}>
-                <p className="text-4xl md:text-5xl font-extrabold text-white mb-2">{m.value}</p>
+              <div key={m.label} className="group">
+                <p className={`text-4xl md:text-5xl font-extrabold mb-2 ${m.color}`}>{m.value}</p>
                 <p className="text-sm text-white/60">{m.label}</p>
               </div>
             ))}
@@ -465,7 +501,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Blog Carousel (Dynamic from DB) ──────────────────────────── */}
+      {/* ── Blog Carousel ────────────────────────────────────────────── */}
       <section className="jio-section bg-background">
         <div className="container">
           <div className="flex items-end justify-between mb-10">
@@ -493,34 +529,47 @@ export default function Home() {
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {blogPosts.slice(blogIndex, blogIndex + 3).map((post: any) => (
-              <Link key={post.title} href={post.slug ? `/blog/${post.slug}` : "/blog"}>
-                <Card className="group hover:shadow-lg transition-all duration-300 border-border/50 overflow-hidden cursor-pointer h-full">
-                  <div className="h-40 bg-gradient-to-br from-jio-blue/10 to-jio-teal/10 flex items-center justify-center overflow-hidden">
-                    {post.featuredImageUrl ? (
-                      <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover" />
-                    ) : (
-                      <BarChart3 className="w-12 h-12 text-jio-blue/30" />
-                    )}
-                  </div>
-                  <CardContent className="p-5">
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="text-xs font-medium text-jio-blue bg-jio-blue/10 px-2 py-0.5 rounded-full">
-                        {post.category}
-                      </span>
-                      <span className="text-xs text-muted-foreground">{post.date}</span>
-                      {post.readTime && (
-                        <span className="text-xs text-muted-foreground">{post.readTime} min read</span>
+            {blogPosts.slice(blogIndex, blogIndex + 3).map((post: any, i: number) => {
+              // Cycle through branded gradient patterns for posts without featured images
+              const gradients = [
+                "from-jio-blue/20 via-jio-navy/40 to-jio-teal/20",
+                "from-jio-teal/20 via-jio-navy/40 to-jio-blue/20",
+                "from-jio-gold/10 via-jio-navy/40 to-jio-blue/20",
+              ];
+              return (
+                <Link key={post.title} href={post.slug ? `/blog/${post.slug}` : "/blog"}>
+                  <Card className="group hover:shadow-lg transition-all duration-300 border-border/50 overflow-hidden cursor-pointer h-full">
+                    <div className={`h-44 bg-gradient-to-br ${gradients[i % 3]} flex items-center justify-center overflow-hidden relative`}>
+                      {post.featuredImageUrl ? (
+                        <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="flex flex-col items-center gap-2 opacity-40">
+                          <BarChart3 className="w-10 h-10 text-jio-blue" />
+                          <span className="text-xs font-medium text-jio-blue uppercase tracking-widest">{post.category}</span>
+                        </div>
                       )}
+                      {/* Subtle brand accent line at bottom */}
+                      <div className="absolute bottom-0 inset-x-0 h-0.5 bg-gradient-to-r from-jio-blue via-jio-teal to-transparent" />
                     </div>
-                    <h3 className="font-semibold text-foreground mb-2 group-hover:text-jio-blue transition-colors line-clamp-2">
-                      {post.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground line-clamp-2">{post.excerpt}</p>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
+                    <CardContent className="p-5">
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="text-xs font-medium text-jio-blue bg-jio-blue/10 px-2 py-0.5 rounded-full">
+                          {post.category}
+                        </span>
+                        <span className="text-xs text-muted-foreground">{post.date}</span>
+                        {post.readTime && (
+                          <span className="text-xs text-muted-foreground">{post.readTime} min read</span>
+                        )}
+                      </div>
+                      <h3 className="font-semibold text-foreground mb-2 group-hover:text-jio-blue transition-colors line-clamp-2">
+                        {post.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground line-clamp-2">{post.excerpt}</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
           </div>
           <div className="text-center mt-8">
             <Link href="/blog">
@@ -532,7 +581,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── CTA Section (Dynamic) ────────────────────────────────────── */}
+      {/* ── CTA Section ──────────────────────────────────────────────── */}
       <section className="jio-section jio-gradient-blue text-white">
         <div className="container text-center">
           <h2 className="jio-heading-lg text-white mb-4">{cta.title}</h2>

@@ -314,3 +314,13 @@
 - [x] Rebuild Editions2024.tsx with interactive pillar tabs and actual feature content
 - [x] Both pages: sticky pillar navigation, feature cards with tags, overview grid, CTA section
 - [x] Editions nav in SiteHeader already links to /editions-2025 and /editions-2024
+
+## Homepage Graphics Redesign
+- [x] Audit all homepage graphics/illustrations
+- [x] Generate 8 branded JCP visuals (hero dashboard, ecommerce, order management, catalog, marketing, in-store, AI engine, metrics bg)
+- [x] Replace hero right panel with branded dashboard illustration (navy/blue/teal/gold)
+- [x] Replace product tab generic grids with per-tab branded illustrations (5 tabs)
+- [x] Add dedicated AI Commerce Engine section with neural network visual
+- [x] Replace metrics section with branded circuit-board background
+- [x] Replace blog card placeholders with branded gradient patterns
+- [x] TypeScript 0 errors, checkpoint saved
