@@ -324,3 +324,12 @@
 - [x] Replace metrics section with branded circuit-board background
 - [x] Replace blog card placeholders with branded gradient patterns
 - [x] TypeScript 0 errors, checkpoint saved
+
+## Homepage Graphics Regeneration (SaaS Style)
+- [ ] Generate hero graphic: person at laptop with floating ecommerce dashboard cards
+- [ ] Generate eCommerce tab graphic: person shopping on phone with product card + checkout UI floating
+- [ ] Generate Brick & Mortar tab graphic: retail associate with tablet, floating POS + inventory card
+- [ ] Generate Order Management tab graphic: logistics person with floating order tracking + route map card
+- [ ] Generate Catalog tab graphic: person browsing product catalog on tablet with floating product card
+- [ ] Generate AI Commerce graphic: person at desk with floating AI recommendation + analytics card
+- [ ] Upload all 6 images to CDN and update Home.tsx URLs

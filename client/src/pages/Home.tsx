@@ -29,16 +29,16 @@ import {
 
 /* ─── Tab image map ────────────────────────────────────────────────── */
 const TAB_IMAGES: Record<string, string> = {
-  "eCommerce": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ecommerce-tab-Ph7BaBPGoErSCiXDNTwYCe.webp",
-  "Brick & Mortar": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-instore-tab-Bg9VRKX3ygd8A5c6NVZBsV.webp",
-  "Order Management": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-order-management-P4m5kArc9ZZsnMJhBD93yP.webp",
-  "Catalog": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-catalog-tab-QRQybiWzqR75bAkYrQSpaw.webp",
-  "Marketing": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-marketing-tab-o7RzEnUxZAU9sb3xVKCWn3.webp",
+  "eCommerce": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ecommerce-saas-JqXCgzLUHvDCoHrgE5Qu8Y.webp",
+  "Brick & Mortar": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-instore-saas-Fa34XripRJMxFiEQN75amE.webp",
+  "Order Management": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-orders-saas-gYusH9sZ4xHJ5PSqp8nZsi.webp",
+  "Catalog": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-catalog-saas-BjGNnELrtXCs8wUvqxbPPH.webp",
+  "Marketing": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-marketing-saas-7SnWiHGEtMpSRu66PAnSyF.webp",
 };
 
-const HERO_DASHBOARD = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-hero-dashboard-93gjJgq5HnoBWmNaCRizWt.webp";
+const HERO_DASHBOARD = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-hero-saas-HmgHLRKyELcdwMjGFnnb9i.webp";
 const METRICS_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-metrics-bg-5P3GnidGCdtL5vDtdwB4gM.webp";
-const AI_COMMERCE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ai-commerce-YfeqQHFBDZmRVCNWHQnmym.webp";
+const AI_COMMERCE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ai-saas-UgibBgbaJb3KMJFYqmwynF.webp";
 
 /* ─── Icon Map for dynamic content ────────────────────────────────── */
 const iconMap: Record<string, any> = {
