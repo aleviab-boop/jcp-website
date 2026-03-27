@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback, useEffect } from "react";
+import { useRef, useState, useCallback, useEffect, useMemo } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -23,11 +23,35 @@ import {
    ═══════════════════════════════════════════════════════════════════════════ */
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const SPRING = { type: "spring" as const, stiffness: 260, damping: 22 };
 const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } } };
+const staggerFast = { hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.02 } } };
 const fadeUp = { hidden: { opacity: 0, y: 40 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE as any } } };
 const fadeRight = { hidden: { opacity: 0, x: -50 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE as any } } };
 const fadeLeft = { hidden: { opacity: 0, x: 50 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE as any } } };
 const scaleIn = { hidden: { opacity: 0, scale: 0.88 }, show: { opacity: 1, scale: 1, transition: { duration: 0.6, ease: EASE as any } } };
+/* Spiral/fan card: each card flies in from a different angle */
+const spiralCard = (i: number) => ({
+  hidden: {
+    opacity: 0,
+    scale: 0.6,
+    rotate: (i % 2 === 0 ? -1 : 1) * (15 + i * 8),
+    x: (i % 3 === 0 ? -80 : i % 3 === 1 ? 0 : 80),
+    y: 60 + i * 10,
+  },
+  show: {
+    opacity: 1, scale: 1, rotate: 0, x: 0, y: 0,
+    transition: { duration: 0.7, delay: i * 0.12, ease: EASE as any },
+  },
+});
+/* Cascade: cards drop in from top with stagger */
+const cascadeCard = (i: number) => ({
+  hidden: { opacity: 0, y: -60, scale: 0.85, rotateX: 40 },
+  show: {
+    opacity: 1, y: 0, scale: 1, rotateX: 0,
+    transition: { duration: 0.65, delay: i * 0.09, ease: EASE as any },
+  },
+});
 
 /* Scroll-linked reveal */
 function ScrollReveal({ children, className = "", id, ...rest }: { children: React.ReactNode; className?: string; id?: string; [k: string]: any }) {
@@ -75,6 +99,139 @@ function TiltCard({ children, className = "", intensity = 8, ...rest }: { childr
   );
 }
 
+/* Magnetic button — follows cursor with spring physics */
+function MagneticButton({ children, className = "", strength = 0.35, ...rest }: { children: React.ReactNode; className?: string; strength?: number; [k: string]: any }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 300, damping: 20 });
+  const sy = useSpring(y, { stiffness: 300, damping: 20 });
+  const handleMouse = useCallback((e: React.MouseEvent) => {
+    const el = ref.current; if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    x.set((e.clientX - cx) * strength);
+    y.set((e.clientY - cy) * strength);
+  }, [strength, x, y]);
+  const handleLeave = useCallback(() => { x.set(0); y.set(0); }, [x, y]);
+  return (
+    <motion.div ref={ref} style={{ x: sx, y: sy }} onMouseMove={handleMouse} onMouseLeave={handleLeave} className={className} {...rest}>
+      {children}
+    </motion.div>
+  );
+}
+
+/* Cursor glow orb — follows mouse with spring lag */
+function CursorGlow() {
+  const x = useMotionValue(-200);
+  const y = useMotionValue(-200);
+  const sx = useSpring(x, { stiffness: 80, damping: 18 });
+  const sy = useSpring(y, { stiffness: 80, damping: 18 });
+  useEffect(() => {
+    const move = (e: MouseEvent) => { x.set(e.clientX); y.set(e.clientY); };
+    window.addEventListener("mousemove", move);
+    return () => window.removeEventListener("mousemove", move);
+  }, [x, y]);
+  return (
+    <motion.div
+      className="pointer-events-none fixed z-[9999] hidden md:block"
+      style={{
+        left: sx, top: sy,
+        translateX: "-50%", translateY: "-50%",
+        width: 320, height: 320,
+        borderRadius: "50%",
+        background: "radial-gradient(circle, rgba(54,53,241,0.10) 0%, rgba(139,92,246,0.05) 40%, transparent 70%)",
+        filter: "blur(2px)",
+      }}
+    />
+  );
+}
+
+/* Scroll progress bar */
+function ScrollProgressBar() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
+  return (
+    <motion.div
+      className="fixed top-0 left-0 right-0 z-[9998] origin-left h-[3px]"
+      style={{ scaleX, background: "linear-gradient(90deg, #3635F1, #8B5CF6, #6464FF)" }}
+    />
+  );
+}
+
+/* Floating particle field for hero background */
+function ParticleField() {
+  const particles = useMemo(() => Array.from({ length: 28 }, (_, i) => ({
+    id: i,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    size: 2 + Math.random() * 4,
+    duration: 6 + Math.random() * 10,
+    delay: Math.random() * 8,
+    opacity: 0.15 + Math.random() * 0.25,
+  })), []);
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      {particles.map((p) => (
+        <motion.div
+          key={p.id}
+          className="absolute rounded-full"
+          style={{
+            left: `${p.x}%`, top: `${p.y}%`,
+            width: p.size, height: p.size,
+            background: p.id % 3 === 0 ? "#3635F1" : p.id % 3 === 1 ? "#8B5CF6" : "#6464FF",
+            opacity: p.opacity,
+          }}
+          animate={{
+            y: [0, -30, 0, 20, 0],
+            x: [0, 15, -10, 5, 0],
+            opacity: [p.opacity, p.opacity * 1.8, p.opacity, p.opacity * 0.5, p.opacity],
+            scale: [1, 1.4, 0.8, 1.2, 1],
+          }}
+          transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: "easeInOut" }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* Feature card with cascade animation — extracted to avoid hooks-in-loop */
+function FeatureCard({ feat, i }: { feat: { icon: any; title: string; desc: string }; i: number }) {
+  const Icon = feat.icon;
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useFMInView(ref, { once: true, amount: 0.2 });
+  return (
+    <motion.div
+      ref={ref}
+      initial={cascadeCard(i).hidden}
+      animate={inView ? cascadeCard(i).show : cascadeCard(i).hidden}
+      className="liquis-card p-7 group"
+      style={{ transformStyle: "preserve-3d" }}
+      whileHover={{ y: -10, scale: 1.03, boxShadow: "0 24px 60px rgba(54,53,241,0.14)", borderColor: "#3635F1" }}
+    >
+      <motion.div
+        className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+        style={{ background: "rgba(54,53,241,0.08)" }}
+        whileHover={{ scale: 1.2, rotate: 12, background: "rgba(54,53,241,0.15)" }}
+        transition={{ duration: 0.3 }}
+      >
+        <Icon className="w-6 h-6" style={{ color: "#3635F1" }} />
+      </motion.div>
+      <h3 className="text-lg font-bold mb-2" style={{ color: "#141414" }}>{feat.title}</h3>
+      <p className="liquis-body-sm">{feat.desc}</p>
+      <motion.div
+        className="mt-4 flex items-center gap-1 text-sm font-semibold"
+        style={{ color: "#3635F1" }}
+        initial={{ opacity: 0, x: -8 }}
+        whileHover={{ opacity: 1, x: 0 }}
+      >
+        Learn more <ChevronRight className="w-4 h-4" />
+      </motion.div>
+    </motion.div>
+  );
+}
+
 /* Animated count-up */
 function useCountUp(target: number, duration = 2000, start = false) {
   const [count, setCount] = useState(0);
@@ -92,21 +249,36 @@ function useCountUp(target: number, duration = 2000, start = false) {
   return count;
 }
 
-function MetricCard({ value, suffix, label }: { value: number; suffix: string; label: string }) {
+function MetricCard({ value, suffix, label, index = 0 }: { value: number; suffix: string; label: string; index?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useFMInView(ref, { once: true, amount: 0.5 });
-  const count = useCountUp(value, 2000, inView);
+  const inView = useFMInView(ref, { once: true, amount: 0.4 });
+  const count = useCountUp(value, 2200, inView);
+  /* Spiral entrance: each card comes from a different angle */
+  const angles = [-25, 15, -15, 25];
+  const xOffsets = [-60, 0, 0, 60];
   return (
-    <motion.div ref={ref} className="text-center p-8" whileHover={{ scale: 1.04 }}>
+    <motion.div
+      ref={ref}
+      className="text-center p-8 relative group cursor-default"
+      initial={{ opacity: 0, rotate: angles[index % 4], x: xOffsets[index % 4], y: 50, scale: 0.7 }}
+      animate={inView ? { opacity: 1, rotate: 0, x: 0, y: 0, scale: 1 } : {}}
+      transition={{ duration: 0.75, delay: index * 0.13, ease: EASE }}
+      whileHover={{ scale: 1.08, y: -8, transition: { duration: 0.25 } }}
+    >
+      {/* Hover glow ring */}
       <motion.div
-        className="text-5xl md:text-6xl font-extrabold mb-2 tabular-nums"
+        className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity"
+        style={{ background: "radial-gradient(ellipse at center, rgba(54,53,241,0.08) 0%, transparent 70%)" }}
+      />
+      <motion.div
+        className="text-5xl md:text-6xl font-extrabold mb-2 tabular-nums relative"
         style={{ color: "#3635F1" }}
-        animate={inView ? { scale: [1, 1.08, 1] } : {}}
-        transition={{ duration: 0.6, delay: 0.3 }}
+        animate={inView ? { scale: [0.8, 1.12, 1] } : {}}
+        transition={{ duration: 0.7, delay: 0.3 + index * 0.13 }}
       >
         {count.toLocaleString()}{suffix}
       </motion.div>
-      <div className="text-gray-500 text-base font-medium">{label}</div>
+      <div className="text-gray-500 text-base font-medium relative">{label}</div>
     </motion.div>
   );
 }
@@ -793,6 +965,9 @@ export default function Home() {
 
   return (
     <SiteLayout>
+      {/* Global kinetic polish */}
+      <CursorGlow />
+      <ScrollProgressBar />
 
       {/* ══════════════════════════════════════════════════════════════════════
           HERO — Liquis-style light theme
@@ -802,6 +977,8 @@ export default function Home() {
         <div className="liquis-blob liquis-blob-indigo animate-blob-float" style={{ width: 520, height: 520, top: "-10%", right: "-8%", opacity: 0.18 }} />
         <div className="liquis-blob liquis-blob-violet animate-blob-float-delay" style={{ width: 380, height: 380, bottom: "5%", left: "-6%", opacity: 0.14 }} />
         <div className="liquis-blob liquis-blob-coral" style={{ width: 220, height: 220, top: "30%", left: "20%", opacity: 0.08, filter: "blur(60px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
+        {/* Floating particle field */}
+        <ParticleField />
 
         <div className="container relative z-10 py-24 md:py-32">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -839,18 +1016,22 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 1.15, ease: EASE }}
               >
                 <Link href="/contact-us">
-                  <motion.div whileHover={{ scale: 1.06, y: -2 }} whileTap={{ scale: 0.96 }}>
-                    <Button size="lg" className="liquis-btn-primary h-13 px-8 rounded-xl text-base font-semibold shadow-lg" style={{ background: "#3635F1", color: "#fff" }}>
-                      Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
-                    </Button>
-                  </motion.div>
+                  <MagneticButton strength={0.4}>
+                    <motion.div whileHover={{ scale: 1.06, y: -2 }} whileTap={{ scale: 0.96 }}>
+                      <Button size="lg" className="liquis-btn-primary h-13 px-8 rounded-xl text-base font-semibold shadow-lg" style={{ background: "#3635F1", color: "#fff" }}>
+                        Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
+                      </Button>
+                    </motion.div>
+                  </MagneticButton>
                 </Link>
                 <Link href="/editions-2025">
-                  <motion.div whileHover={{ scale: 1.06, y: -2 }} whileTap={{ scale: 0.96 }}>
-                    <Button size="lg" variant="outline" className="h-13 px-8 rounded-xl text-base font-semibold border-2" style={{ borderColor: "#3635F1", color: "#3635F1", background: "transparent" }}>
-                      <Play className="mr-2 w-4 h-4" /> Explore Editions 2025
-                    </Button>
-                  </motion.div>
+                  <MagneticButton strength={0.3}>
+                    <motion.div whileHover={{ scale: 1.06, y: -2 }} whileTap={{ scale: 0.96 }}>
+                      <Button size="lg" variant="outline" className="h-13 px-8 rounded-xl text-base font-semibold border-2" style={{ borderColor: "#3635F1", color: "#3635F1", background: "transparent" }}>
+                        <Play className="mr-2 w-4 h-4" /> Explore Editions 2025
+                      </Button>
+                    </motion.div>
+                  </MagneticButton>
                 </Link>
               </motion.div>
 
@@ -970,8 +1151,8 @@ export default function Home() {
               { value: 1, suffix: "B+", label: "Orders processed" },
               { value: 99, suffix: ".9%", label: "Platform uptime" },
               { value: 150, suffix: "+", label: "New features in 2025" },
-            ].map((m) => (
-              <MetricCard key={m.label} {...m} />
+            ].map((m, i) => (
+              <MetricCard key={m.label} {...m} index={i} />
             ))}
           </div>
         </div>
@@ -1079,29 +1260,18 @@ export default function Home() {
             </h2>
             <p className="liquis-body max-w-xl mx-auto">A complete suite of commerce capabilities built for enterprise scale — deeply integrated, endlessly extensible.</p>
           </div>
-          <StaggerReveal className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FEATURES.map((feat, i) => {
-              const Icon = feat.icon;
-              return (
-                <motion.div key={feat.title} variants={fadeUp} className="liquis-card p-7 group">
-                  <motion.div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
-                    style={{ background: "rgba(54,53,241,0.08)" }}
-                    whileHover={{ scale: 1.15, rotate: 5 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <Icon className="w-6 h-6" style={{ color: "#3635F1" }} />
-                  </motion.div>
-                  <h3 className="text-lg font-bold mb-2" style={{ color: "#141414" }}>{feat.title}</h3>
-                  <p className="liquis-body-sm">{feat.desc}</p>
-                  <div className="mt-4 flex items-center gap-1 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#3635F1" }}>
-                    Learn more <ChevronRight className="w-4 h-4" />
-                  </div>
-                </motion.div>
-              );
-            })}
+          {/* Cascade 3D grid with perspective */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" style={{ perspective: 1200 }}>
+            {FEATURES.map((feat, i) => (
+              <FeatureCard key={feat.title} feat={feat} i={i} />
+            ))}
             {/* CTA card */}
-            <motion.div variants={scaleIn} className="liquis-card-soft p-7 flex flex-col items-start justify-between">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: FEATURES.length * 0.09, ease: EASE }}
+              className="liquis-card-soft p-7 flex flex-col items-start justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: "rgba(54,53,241,0.08)" }}>
                   <Puzzle className="w-6 h-6" style={{ color: "#3635F1" }} />
@@ -1115,7 +1285,7 @@ export default function Home() {
                 </motion.div>
               </Link>
             </motion.div>
-          </StaggerReveal>
+          </div>
         </div>
       </ScrollReveal>
 
@@ -1328,7 +1498,8 @@ export default function Home() {
             </h2>
             <p className="liquis-body max-w-xl mx-auto">From demand forecasting to real-time personalisation, JCP's AI works silently across your entire operation.</p>
           </div>
-          <StaggerReveal className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Spiral card entrance for AI grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { icon: TrendingUp, title: "Demand Forecasting", desc: "Predict demand with 94% accuracy using historical sales, seasonality, and external signals.", stat: "40% fewer stockouts", color: "#3635F1" },
               { icon: Target, title: "Personalisation Engine", desc: "Serve hyper-relevant product recommendations and dynamic pricing to every shopper.", stat: "2× conversion rate", color: "#6464FF" },
@@ -1338,32 +1509,50 @@ export default function Home() {
               { icon: RefreshCw, title: "Returns Optimisation", desc: "Predict return likelihood and automate disposition decisions to reduce reverse logistics cost.", stat: "30% return cost reduction", color: "#8B5CF6" },
             ].map((item, i) => {
               const Icon = item.icon;
+              const sv = spiralCard(i);
               return (
-                <motion.div key={item.title} variants={fadeUp} className="liquis-card p-6 group">
+                <motion.div
+                  key={item.title}
+                  initial={sv.hidden}
+                  whileInView={sv.show}
+                  viewport={{ once: true, amount: 0.2 }}
+                  className="liquis-card p-6 group"
+                  whileHover={{ y: -8, scale: 1.03, boxShadow: "0 20px 50px rgba(54,53,241,0.13)" }}
+                >
                   <div className="flex items-start gap-4 mb-4">
-                    <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}12` }}>
+                    <motion.div
+                      className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                      style={{ background: `${item.color}12` }}
+                      whileHover={{ scale: 1.2, rotate: 10 }}
+                    >
                       <Icon className="w-5 h-5" style={{ color: item.color }} />
-                    </div>
+                    </motion.div>
                     <div>
                       <h3 className="font-bold text-base mb-1" style={{ color: "#141414" }}>{item.title}</h3>
                       <p className="text-sm text-gray-500">{item.desc}</p>
                     </div>
                   </div>
-                  <div className="px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5" style={{ background: `${item.color}10` }}>
+                  <motion.div
+                    className="px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5"
+                    style={{ background: `${item.color}10` }}
+                    whileHover={{ scale: 1.06, background: `${item.color}20` }}
+                  >
                     <Zap className="w-3.5 h-3.5" style={{ color: item.color }} />
                     <span className="text-xs font-bold" style={{ color: item.color }}>{item.stat}</span>
-                  </div>
+                  </motion.div>
                 </motion.div>
               );
             })}
-          </StaggerReveal>
+          </div>
           <div className="text-center mt-10">
             <Link href="/ai-commerce-engine">
-              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-flex">
-                <Button className="h-12 px-8 rounded-xl font-semibold" style={{ background: "#3635F1", color: "#fff" }}>
-                  Explore AI Engine <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-              </motion.div>
+              <MagneticButton strength={0.4}>
+                <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-flex">
+                  <Button className="h-12 px-8 rounded-xl font-semibold" style={{ background: "#3635F1", color: "#fff" }}>
+                    Explore AI Engine <ArrowRight className="ml-2 w-4 h-4" />
+                  </Button>
+                </motion.div>
+              </MagneticButton>
             </Link>
           </div>
         </div>
@@ -1381,9 +1570,16 @@ export default function Home() {
               <span className="liquis-gradient-text">real brands</span>
             </h2>
           </div>
-          <StaggerReveal className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-6">
             {CASE_STUDIES.map((cs, i) => (
-              <motion.div key={cs.brand} variants={fadeUp} className="liquis-card p-8 group">
+              <motion.div
+                key={cs.brand}
+                initial={spiralCard(i).hidden}
+                whileInView={spiralCard(i).show}
+                viewport={{ once: true, amount: 0.2 }}
+                className="liquis-card p-8 group"
+                whileHover={{ y: -10, scale: 1.02, boxShadow: "0 24px 60px rgba(54,53,241,0.14)", borderColor: "#3635F1" }}
+              >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "rgba(54,53,241,0.08)" }}>
                     <Award className="w-5 h-5" style={{ color: "#3635F1" }} />
@@ -1401,7 +1597,7 @@ export default function Home() {
                 </div>
               </motion.div>
             ))}
-          </StaggerReveal>
+          </div>
         </div>
       </ScrollReveal>
 
@@ -1475,15 +1671,24 @@ export default function Home() {
               <span className="liquis-gradient-text">secured for enterprise</span>
             </h2>
           </div>
-          <StaggerReveal className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {ENTERPRISE_TRUST.map((item) => {
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {ENTERPRISE_TRUST.map((item, i) => {
               const Icon = item.icon;
+              const cv = cascadeCard(i);
               return (
-                <motion.div key={item.title} variants={fadeUp} className="liquis-card p-7 text-center group">
+                <motion.div
+                  key={item.title}
+                  initial={cv.hidden}
+                  whileInView={cv.show}
+                  viewport={{ once: true, amount: 0.2 }}
+                  className="liquis-card p-7 text-center group"
+                  whileHover={{ y: -10, scale: 1.04, boxShadow: "0 20px 50px rgba(54,53,241,0.14)", borderColor: "#3635F1" }}
+                >
                   <motion.div
                     className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5"
                     style={{ background: "rgba(54,53,241,0.08)" }}
-                    whileHover={{ scale: 1.15, rotate: 5 }}
+                    whileHover={{ scale: 1.25, rotate: 15, background: "rgba(54,53,241,0.15)" }}
+                    transition={{ type: "spring", stiffness: 300 }}
                   >
                     <Icon className="w-7 h-7" style={{ color: "#3635F1" }} />
                   </motion.div>
@@ -1492,7 +1697,7 @@ export default function Home() {
                 </motion.div>
               );
             })}
-          </StaggerReveal>
+          </div>
         </div>
       </ScrollReveal>
 
@@ -1509,38 +1714,39 @@ export default function Home() {
             </h2>
             <p className="liquis-body max-w-xl mx-auto">300+ pre-built integrations across payments, logistics, CRM, ERP, and marketing — ready to plug in.</p>
           </div>
-          <StaggerReveal className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
             {INTEGRATIONS.map((intg, i) => (
               <motion.div
                 key={i}
-                variants={fadeUp}
-                whileHover={{ y: -6, scale: 1.06 }}
-                className="flex flex-col items-center justify-center p-4 rounded-2xl border cursor-pointer transition-all"
+                initial={{ opacity: 0, scale: 0.5, rotate: (i % 2 === 0 ? -12 : 12) }}
+                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.5, delay: (i % 12) * 0.04, ease: EASE }}
+                whileHover={{ y: -8, scale: 1.1, boxShadow: "0 12px 30px rgba(54,53,241,0.18)", borderColor: "#3635F1", background: "rgba(54,53,241,0.06)" }}
+                className="flex flex-col items-center justify-center p-4 rounded-2xl border cursor-pointer"
                 style={{ background: "#F7F8FA", borderColor: "#E5E7EB" }}
-                onHoverStart={(e) => {
-                  (e.target as HTMLElement).style.borderColor = "#3635F1";
-                  (e.target as HTMLElement).style.background = "rgba(54,53,241,0.04)";
-                }}
-                onHoverEnd={(e) => {
-                  (e.target as HTMLElement).style.borderColor = "#E5E7EB";
-                  (e.target as HTMLElement).style.background = "#F7F8FA";
-                }}
               >
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-2" style={{ background: "rgba(54,53,241,0.08)" }}>
+                <motion.div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center mb-2"
+                  style={{ background: "rgba(54,53,241,0.08)" }}
+                  whileHover={{ rotate: 20, scale: 1.15 }}
+                >
                   <Code2 className="w-5 h-5" style={{ color: "#3635F1" }} />
-                </div>
+                </motion.div>
                 <span className="text-xs font-semibold text-center leading-tight" style={{ color: "#141414" }}>{intg.name}</span>
                 <span className="text-[10px] text-gray-400 mt-0.5">{intg.category}</span>
               </motion.div>
             ))}
-          </StaggerReveal>
+          </div>
           <div className="text-center mt-8">
             <Link href="/extension-ecosystem">
-              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-flex">
-                <Button variant="outline" className="h-11 px-7 rounded-xl font-semibold border-2" style={{ borderColor: "#3635F1", color: "#3635F1" }}>
-                  View all integrations <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-              </motion.div>
+              <MagneticButton strength={0.3}>
+                <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-flex">
+                  <Button variant="outline" className="h-11 px-7 rounded-xl font-semibold border-2" style={{ borderColor: "#3635F1", color: "#3635F1" }}>
+                    View all integrations <ArrowRight className="ml-2 w-4 h-4" />
+                  </Button>
+                </motion.div>
+              </MagneticButton>
             </Link>
           </div>
         </div>
@@ -1725,18 +1931,22 @@ export default function Home() {
             transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
           >
             <Link href="/contact-us">
-              <motion.div whileHover={{ scale: 1.08, y: -3 }} whileTap={{ scale: 0.95 }}>
-                <Button size="lg" className="bg-white font-bold px-10 h-14 rounded-xl shadow-xl text-base" style={{ color: "#3635F1" }}>
-                  Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
-              </motion.div>
+              <MagneticButton strength={0.45}>
+                <motion.div whileHover={{ scale: 1.08, y: -3 }} whileTap={{ scale: 0.95 }}>
+                  <Button size="lg" className="bg-white font-bold px-10 h-14 rounded-xl shadow-xl text-base" style={{ color: "#3635F1" }}>
+                    Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
+                  </Button>
+                </motion.div>
+              </MagneticButton>
             </Link>
             <Link href="/contact-us">
-              <motion.div whileHover={{ scale: 1.08, y: -3 }} whileTap={{ scale: 0.95 }}>
-                <Button size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/10 font-semibold px-10 h-14 rounded-xl text-base">
-                  Talk to an Expert
-                </Button>
-              </motion.div>
+              <MagneticButton strength={0.3}>
+                <motion.div whileHover={{ scale: 1.08, y: -3 }} whileTap={{ scale: 0.95 }}>
+                  <Button size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/10 font-semibold px-10 h-14 rounded-xl text-base">
+                    Talk to an Expert
+                  </Button>
+                </motion.div>
+              </MagneticButton>
             </Link>
           </motion.div>
           <motion.p

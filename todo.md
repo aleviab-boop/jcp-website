@@ -522,3 +522,19 @@
 - [x] Embed YouTube demo video (jiocommerce.io product tour) in modal with responsive 16:9 iframe
 - [x] Add keyboard accessibility (Escape to close, focus trap)
 - [x] 0 TypeScript errors, all tests pass, checkpoint saved
+
+## Homepage Animation Overhaul — Dynamic & Interactive
+- [x] Add scroll progress bar at top of page (indigo, thin, fixed)
+- [x] Add cursor glow / magnetic cursor effect on desktop
+- [x] Hero: add floating particle field behind hero text (canvas or CSS)
+- [x] Hero: add spring-physics word-by-word text reveal on heading
+- [x] Hero: add parallax depth layers (blobs move at different speeds on scroll)
+- [x] Brand marquee: add hover-pause and per-logo lift animation
+- [x] Metrics section: spiral/fan card entrance (cards fly in from different angles)
+- [x] Features grid: cascading stagger reveal with 3D tilt per card
+- [x] AI Engine grid: spiral card animations
+- [x] Case Studies: fan/spiral entrance
+- [x] Enterprise Trust cards: cascade entrance with spring icon hover
+- [x] Integrations grid: alternating rotate-in entrance
+- [x] MagneticButton on all primary CTAs (AI engine, integrations, CTA section)
+- [x] 0 TypeScript errors, all 18 tests pass, checkpoint saved
