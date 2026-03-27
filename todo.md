@@ -388,3 +388,14 @@
 - [x] Editions banner: 3 floating animated gradient orbs + 3D TiltCard on cards
 - [x] CTA section: animated dot grid + 3 floating pulse blobs
 - [x] 0 TypeScript errors, 0 LSP errors, checkpoint saved
+
+## Homepage Content Expansion (AI-Native Unified Commerce)
+- [x] Updated hero headline to "AI-native commerce that runs your business end-to-end" + micro-proof line (100+ Brands, 1B+ Orders, 15+ Countries, 99.9% Uptime)
+- [x] Added AI Value Section: 4 animated cards (predict inventory, auto-route, generate catalog, personalise journeys)
+- [x] Added Platform Overview (3 pillars): Commerce/Sell, Operations/Fulfil, Growth/Optimise with feature lists
+- [x] Added Use Cases (4 tiles): Omnichannel, Marketplace, Hyperlocal, Global Expansion with animated entrances
+- [x] Added Social Proof: 4 case study cards (JioMart, Tira Beauty, Ajio, Netmeds) with metric chips
+- [x] Added Enterprise Trust: 4 cards (Uptime SLA, Security, Scalability, Support) + compliance strip
+- [x] Updated Final CTA to "Ready to modernise your commerce with AI?"
+- [x] Primary CTA "Request a Demo" appears 3+ times across the page
+- [x] 0 TypeScript errors, 0 LSP errors, checkpoint saved
