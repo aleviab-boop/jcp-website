@@ -7,7 +7,7 @@
 import type { PerformanceMetrics } from "./newsletterSlackWatcher";
 
 const JCP_LOGO_URL =
-  "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo_9b67847b.svg";
+  "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo_c043c676.svg";
 
 const JCP_PRIMARY = "#0052CC";
 const JCP_DARK = "#0A1628";

@@ -130,7 +130,7 @@ export default function SiteHeader() {
           {/* Logo */}
           <Link href="/" className="flex items-center shrink-0">
             <img
-              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo_9b67847b.svg"
+              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo_c043c676.svg"
               alt="Jio Commerce Platform"
               className="h-10 w-auto"
             />
