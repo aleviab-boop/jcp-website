@@ -399,3 +399,16 @@
 - [x] Updated Final CTA to "Ready to modernise your commerce with AI?"
 - [x] Primary CTA "Request a Demo" appears 3+ times across the page
 - [x] 0 TypeScript errors, 0 LSP errors, checkpoint saved
+
+## Wix Studio-Inspired Scroll Animations
+- [x] Analyzed Wix Studio homepage scroll patterns (scroll-linked transforms, sticky sections, horizontal scroll)
+- [x] Built scroll-linked animation system (ScrollReveal with useScroll+useTransform, StaggerReveal, TiltCard with spring physics)
+- [x] Hero: floating stat cards with continuous bobbing + scroll-linked parallax (heroImageY, heroBlobScale, heroTextOpacity) + mouse parallax
+- [x] Sticky Scroll Story section: 300vh container with sticky viewport, 3 platform pillar cards animate in/out based on scrollYProgress, progress bar tracks active card
+- [x] Card Interaction section: StaggerReveal with fadeUp variants + hover lift/shadow/scale on all cards
+- [x] Horizontal Scroll section: Use Cases cards slide horizontally via useTransform tied to vertical scroll
+- [x] Parallax throughout: hero blobs scale with scroll, images have Y-offset transforms, background dot grids animate
+- [x] Smooth section transitions: ScrollReveal wraps every section with opacity+y+scale transforms
+- [x] Micro-interactions: button hover scale+y, icon rotation 360, link underline reveal, card title color change, metric chip hover
+- [x] Performance: only transform/opacity used, GPU-accelerated, no layout-triggering properties
+- [x] 0 TypeScript errors, 0 LSP errors, checkpoint saved
