@@ -412,3 +412,10 @@
 - [x] Micro-interactions: button hover scale+y, icon rotation 360, link underline reveal, card title color change, metric chip hover
 - [x] Performance: only transform/opacity used, GPU-accelerated, no layout-triggering properties
 - [x] 0 TypeScript errors, 0 LSP errors, checkpoint saved
+
+## Replace Trusted Brands (10 Official Brands)
+- [x] Cleared all existing brands from trusted_brands table
+- [x] Downloaded official logos for all 10 brands via parallel subtasks
+- [x] Uploaded all 10 logos to CDN (10/10 success)
+- [x] Inserted 10 new brands with CDN logo URLs into database
+- [x] 0 TypeScript errors, checkpoint saved
