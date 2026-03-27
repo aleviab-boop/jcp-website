@@ -83,25 +83,25 @@ function NavDropdown({ label, items, isOpen, onToggle, onClose }: DropdownProps)
     <div ref={ref} className="relative">
       <button
         onClick={onToggle}
-        className="flex items-center gap-1 text-sm font-medium text-foreground/80 hover:text-foreground transition-colors py-2 px-1"
+        className="flex items-center gap-1 text-sm font-medium text-white/70 hover:text-white transition-colors py-2 px-1"
       >
         {label}
         <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
       </button>
       {isOpen && (
-        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[520px] bg-background border border-border rounded-2xl shadow-2xl shadow-black/10 p-4 z-50">
+        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[520px] bg-[#0D1117]/95 backdrop-blur-xl border border-white/[0.08] rounded-2xl shadow-2xl shadow-black/40 p-4 z-50">
           <div className={`grid ${items.length > 6 ? "grid-cols-2" : "grid-cols-1"} gap-1`}>
             {items.map((item) => {
               const Icon = item.icon;
               return (
                 <Link key={item.href} href={item.href} onClick={onClose}>
-                  <div className="flex items-start gap-3 p-3 rounded-xl hover:bg-secondary transition-colors cursor-pointer group">
+                    <div className="flex items-start gap-3 p-3 rounded-xl hover:bg-white/[0.06] transition-colors cursor-pointer group">
                     <div className="w-8 h-8 rounded-lg bg-jio-blue/10 flex items-center justify-center shrink-0 group-hover:bg-jio-blue/20 transition-colors mt-0.5">
                       <Icon className="w-4 h-4 text-jio-blue" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-foreground">{item.label}</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
+                      <p className="text-sm font-medium text-white">{item.label}</p>
+                      <p className="text-xs text-white/50 mt-0.5">{item.desc}</p>
                     </div>
                   </div>
                 </Link>
@@ -124,14 +124,14 @@ export default function SiteHeader() {
   const close = () => setOpenMenu(null);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <header className="sticky top-0 z-50 bg-[#070A14]/95 backdrop-blur-md border-b border-white/[0.06] shadow-lg shadow-black/20">
       <div className="container">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center shrink-0">
             <svg className="h-9 w-auto" viewBox="0 0 1215.2 370" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <style>{`.jl0{fill:#3635f1}.jl1{fill:#f5a920}.jl2{fill:#6464ff}.jl3{fill:#141414}.jl4{fill:#7ae9d7}.jl5{fill:#fff}.jl6{fill:#ffd747}.jl7{fill:#1ecaae}`}</style>
+                <style>{`.jl0{fill:#3635f1}.jl1{fill:#f5a920}.jl2{fill:#6464ff}.jl3{fill:#ffffff}.jl4{fill:#7ae9d7}.jl5{fill:#fff}.jl6{fill:#ffd747}.jl7{fill:#1ecaae}`}</style>
               </defs>
               <g>
                 <g>
@@ -185,7 +185,7 @@ export default function SiteHeader() {
               />
             ))}
             <Link href="/pricing">
-              <button className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors py-2 px-1">
+              <button className="text-sm font-medium text-white/70 hover:text-white transition-colors py-2 px-1">
                 Pricing
               </button>
             </Link>
@@ -195,13 +195,13 @@ export default function SiteHeader() {
           <div className="hidden lg:flex items-center gap-3">
             {user?.role === "admin" ? (
               <Link href="/admin">
-                <Button variant="outline" className="gap-1.5 border-gray-200 text-gray-700 hover:bg-gray-50" size="sm">
+                <Button variant="outline" className="gap-1.5 border-white/20 text-white/80 hover:bg-white/10" size="sm">
                   <LayoutDashboard className="w-3.5 h-3.5" /> Admin
                 </Button>
               </Link>
             ) : !user ? (
               <a href={getLoginUrl()}>
-                <Button variant="ghost" className="gap-1.5 text-foreground/70 hover:text-foreground" size="sm">
+                    <Button variant="ghost" className="gap-1.5 text-white/70 hover:text-white hover:bg-white/10" size="sm">
                   <LogIn className="w-3.5 h-3.5" /> Sign In
                 </Button>
               </a>
@@ -217,7 +217,7 @@ export default function SiteHeader() {
 
           {/* Mobile toggle */}
           <button
-            className="lg:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
+            className="lg:hidden p-2 rounded-lg hover:bg-white/10 transition-colors text-white"
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -227,13 +227,13 @@ export default function SiteHeader() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-border bg-background max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden border-t border-white/[0.06] bg-[#070A14]/98 backdrop-blur-xl max-h-[80vh] overflow-y-auto">
           <div className="container py-4 space-y-1">
             {Object.entries(NAV_ITEMS).map(([label, { items }]) => (
               <div key={label}>
                 <button
                   onClick={() => toggle(label)}
-                  className="flex items-center justify-between w-full px-3 py-2.5 text-sm font-medium text-foreground rounded-lg hover:bg-secondary"
+                  className="flex items-center justify-between w-full px-3 py-2.5 text-sm font-medium text-white rounded-lg hover:bg-white/[0.06]"
                 >
                   {label}
                   <ChevronDown className={`w-4 h-4 transition-transform ${openMenu === label ? "rotate-180" : ""}`} />
@@ -244,7 +244,7 @@ export default function SiteHeader() {
                       const Icon = item.icon;
                       return (
                         <Link key={item.href} href={item.href} onClick={() => { setMobileOpen(false); close(); }}>
-                          <div className="flex items-center gap-2.5 px-3 py-2 text-sm text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary cursor-pointer">
+                            <div className="flex items-center gap-2.5 px-3 py-2 text-sm text-white/60 hover:text-white rounded-lg hover:bg-white/[0.06] cursor-pointer">
                             <Icon className="w-4 h-4 text-jio-blue shrink-0" />
                             {item.label}
                           </div>
@@ -256,9 +256,9 @@ export default function SiteHeader() {
               </div>
             ))}
             <Link href="/pricing" onClick={() => setMobileOpen(false)}>
-              <div className="px-3 py-2.5 text-sm font-medium text-foreground rounded-lg hover:bg-secondary">Pricing</div>
+              <div className="px-3 py-2.5 text-sm font-medium text-white rounded-lg hover:bg-white/[0.06]">Pricing</div>
             </Link>
-            <div className="pt-3 border-t border-border space-y-2">
+            <div className="pt-3 border-t border-white/[0.06] space-y-2">
               {user?.role === "admin" && (
                 <Link href="/admin" onClick={() => setMobileOpen(false)}>
                   <Button variant="outline" className="w-full gap-2 border-jio-blue/40 text-jio-blue">

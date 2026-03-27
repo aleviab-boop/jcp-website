@@ -457,3 +457,23 @@
 - [x] Fixed Returns & Refunds: /return-refund → /returns-and-refunds (header, footer)
 - [x] Fixed Order Management: /order-management → /order-management-system (header, footer, Home.tsx)
 - [x] Fixed Marketing & Promotions: /marketing-promotions → /marketing-and-promotions (header)
+
+## Visual Redesign — Shopify Editions Summer '25 Style (Content stays intact)
+- [x] Install motion/react (Framer Motion) for scroll-linked animations
+- [x] Update index.css: dark theme tokens (#070A14 bg, #F5F7FF text, #3B2CF5 accent-a, #8B5CF6 accent-b, #00D5FF accent-c)
+- [x] Add global animation keyframes (gradient drift, fade-in, slide-up, marquee)
+- [x] Create ScrollReveal component (IntersectionObserver-based fade+translateY)
+- [x] Create useScrollspy hook for sticky chapter nav active state
+- [x] Create ChapterNav sticky navigation component
+- [x] Transform hero section: animated gradient bg, fade+rise load-in, gradient text
+- [x] Add sticky chapter nav below hero with scrollspy
+- [x] Transform all section headings to letter-spaced display style
+- [x] Transform feature cards to glassmorphic surface style (rgba borders, subtle bg)
+- [x] Add scroll-triggered reveal animations to all sections (staggered cards)
+- [x] Add hover micro-interactions: card lift, media zoom, CTA underline sweep
+- [x] Update SiteHeader for dark theme (dark bg, white text, glassmorphic dropdowns, white logo text)
+- [x] Update SiteFooter for dark theme consistency (#070A14 background)
+- [x] Ensure prefers-reduced-motion fallback (motion component respects reduced-motion)
+- [x] Mobile responsive: single column grids, responsive breakpoints
+- [x] Performance: transform/opacity only animations via Framer Motion
+- [x] Test all sections render correctly, 0 TypeScript errors, 18/18 tests passing

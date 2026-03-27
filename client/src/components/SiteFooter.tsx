@@ -39,7 +39,7 @@ const FOOTER_LINKS = {
 
 export default function SiteFooter() {
   return (
-    <footer style={{ background: "#1a1a1a" }} className="text-white">
+    <footer style={{ background: "#070A14" }} className="text-white border-t border-white/[0.06]">
       <div className="container py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 mb-12">
           {/* Brand */}
