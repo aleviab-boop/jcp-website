@@ -437,3 +437,8 @@
 - [x] Update SiteHeader CTA button from green to indigo (#3635F1)
 - [x] Update SiteFooter "Platform" accent from green to indigo (#3635F1)
 - [x] Verified: 0 remaining green (#95BF47/#5E8E3E) references, 0 TypeScript errors, 18 vitest tests passing
+
+## Footer Logo — Replace with Original jiocommerce.io Logo
+- [x] Identified original footer logo: JCP icon-only SVG (48x48, multicolored geometric) from jiocommerce.io
+- [x] Updated SiteFooter.tsx: replaced old monochrome SVG with original colorful JCP icon, updated copyright to "Shopsense Retail Technologies Limited", added JCP icon in bottom bar, removed Fynd branding
+- [x] Verified footer renders correctly, checkpoint saved

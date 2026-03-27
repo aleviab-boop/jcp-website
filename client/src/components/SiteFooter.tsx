@@ -46,13 +46,20 @@ export default function SiteFooter() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5 mb-4">
-              <svg className="h-8 w-auto brightness-0 invert" viewBox="0 0 400 370" xmlns="http://www.w3.org/2000/svg">
-                <path fill="#3635f1" d="M0,118.7v99.9c0,15.9,8.5,30.7,22.3,38.7l32.1,18.5v-125.6"/>
-                <path fill="#6464ff" d="M217.6,118.7l-86.5-49.9c-13.8-8-30.8-8-44.6,0L0,118.7l54.4,31.4,54.4-31.4,54.4,31.4,54.4-31.4Z"/>
-                <path fill="#f5a920" d="M271.6,338.6l-108.4-62.6v-62.9s-54.4-31.4-54.4-31.4v99.9c0,15.9,8.5,30.7,22.3,38.6l86.1,49.8,54.4-31.4Z"/>
-                <path fill="#ffd747" d="M217.2,307.2v62.8l86.5-49.9c13.8-8,22.3-22.7,22.3-38.7v-37l-108.8,62.8"/>
-                <path fill="#1ecaae" d="M271.6,87.3v62.8l-54.4,31.4v62.8l86.5-49.9c13.8-8,22.3-22.7,22.3-38.7V55.9l-54.4,31.4Z"/>
-                <path fill="#7ae9d7" d="M271.6,87.3l-108.8-62.8,32.1-18.5c13.8-8,30.8-8,44.6,0l86.5,49.9-54.4,31.4"/>
+              <svg className="h-8 w-auto" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clipPath="url(#jcp-footer-clip)">
+                  <path d="M2.85303 15.4043V28.3589C2.85423 30.4277 3.95763 32.3393 5.74983 33.3737L9.91083 35.7761V19.4783" fill="#3635F1"/>
+                  <path d="M31.0824 15.4038L19.8636 8.92619C18.0714 7.89179 15.864 7.89179 14.0718 8.92619L2.85303 15.4044L9.91083 19.4784L16.9692 15.4038L24.0258 19.4772L31.0836 15.4032L31.0824 15.4038Z" fill="#6464FF"/>
+                  <path d="M38.0897 43.9256L24.0245 35.8046V27.6416L16.9673 23.5664V36.524C16.9673 38.5916 18.0689 40.502 19.8587 41.537L31.0325 47.9996L38.0903 43.925L38.0897 43.9256Z" fill="#F5A920"/>
+                  <path d="M31.0322 39.8498V48.0002L42.2516 41.5226C44.0432 40.4882 45.1472 38.5766 45.1472 36.5072V31.7012L31.0322 39.8498" fill="#FFD747"/>
+                  <path d="M38.09 11.3266V19.4764L31.0322 23.5504V31.6996L42.2516 25.222C44.0432 24.1876 45.1472 22.276 45.1472 20.2066V7.25195L38.0894 11.3266H38.09Z" fill="#1ECAAE"/>
+                  <path d="M38.0896 11.3274L23.9746 3.1788L28.1368 0.7758C29.9284 -0.2586 32.1358 -0.2586 33.928 0.7758L45.1474 7.2528L38.0896 11.3274Z" fill="#7AE9D7"/>
+                </g>
+                <defs>
+                  <clipPath id="jcp-footer-clip">
+                    <rect width="48" height="48" fill="white"/>
+                  </clipPath>
+                </defs>
               </svg>
               <span className="font-bold text-base text-white">Jio Commerce <span style={{ color: "#3635F1" }}>Platform</span></span>
             </Link>
@@ -94,16 +101,29 @@ export default function SiteFooter() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-white/40">
-            © {new Date().getFullYear()} Jio Commerce Platform. All rights reserved. Powered by{" "}
-            <a href="https://www.fynd.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 opacity-60 hover:opacity-100 transition-opacity">
-              <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/fynd-logo_2f3dbca6.png" alt="Fynd" className="h-3.5 w-auto brightness-0 invert" />
-            </a>
-          </p>
+          <div className="flex items-center gap-2">
+            <svg className="h-5 w-auto" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g clipPath="url(#jcp-copyright-clip)">
+                <path d="M2.85303 15.4043V28.3589C2.85423 30.4277 3.95763 32.3393 5.74983 33.3737L9.91083 35.7761V19.4783" fill="#3635F1"/>
+                <path d="M31.0824 15.4038L19.8636 8.92619C18.0714 7.89179 15.864 7.89179 14.0718 8.92619L2.85303 15.4044L9.91083 19.4784L16.9692 15.4038L24.0258 19.4772L31.0836 15.4032L31.0824 15.4038Z" fill="#6464FF"/>
+                <path d="M38.0897 43.9256L24.0245 35.8046V27.6416L16.9673 23.5664V36.524C16.9673 38.5916 18.0689 40.502 19.8587 41.537L31.0325 47.9996L38.0903 43.925L38.0897 43.9256Z" fill="#F5A920"/>
+                <path d="M31.0322 39.8498V48.0002L42.2516 41.5226C44.0432 40.4882 45.1472 38.5766 45.1472 36.5072V31.7012L31.0322 39.8498" fill="#FFD747"/>
+                <path d="M38.09 11.3266V19.4764L31.0322 23.5504V31.6996L42.2516 25.222C44.0432 24.1876 45.1472 22.276 45.1472 20.2066V7.25195L38.0894 11.3266H38.09Z" fill="#1ECAAE"/>
+                <path d="M38.0896 11.3274L23.9746 3.1788L28.1368 0.7758C29.9284 -0.2586 32.1358 -0.2586 33.928 0.7758L45.1474 7.2528L38.0896 11.3274Z" fill="#7AE9D7"/>
+              </g>
+              <defs>
+                <clipPath id="jcp-copyright-clip">
+                  <rect width="48" height="48" fill="white"/>
+                </clipPath>
+              </defs>
+            </svg>
+            <p className="text-sm text-white/40">
+              Copyright © {new Date().getFullYear()} Shopsense Retail Technologies Limited
+            </p>
+          </div>
           <div className="flex items-center gap-6">
             <a href="#" className="text-sm text-white/40 hover:text-white/70 transition-colors">Privacy Policy</a>
-            <a href="#" className="text-sm text-white/40 hover:text-white/70 transition-colors">Terms of Service</a>
-            <a href="#" className="text-sm text-white/40 hover:text-white/70 transition-colors">Cookie Policy</a>
+            <a href="#" className="text-sm text-white/40 hover:text-white/70 transition-colors">Terms & Conditions</a>
           </div>
         </div>
       </div>
