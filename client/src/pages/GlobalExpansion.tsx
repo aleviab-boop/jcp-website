@@ -2,12 +2,110 @@ import { useRef, useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/SiteLayout";
-import { motion, useInView } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import {
   ArrowRight, CheckCircle2, Globe, MapPin, CreditCard, Shield,
   BarChart3, Truck, Star, TrendingUp, Package, Users,
   RefreshCw, Zap, Languages, Building2, DollarSign, FileText,
 } from "lucide-react";
+
+/* ── Live Global Dashboard Hero ──────────────────────────────────────────────── */
+function GlobalHeroDashboard() {
+  const A = "#0D9488";
+  const ALL_MARKETS = [
+    { name: "India", flag: "🇮🇳", currency: "INR ₹", status: "Live", gmv: "₹42Cr", pct: 68 },
+    { name: "UAE", flag: "🇦🇪", currency: "AED د.إ", status: "Live", gmv: "₹11Cr", pct: 18 },
+    { name: "UK", flag: "🇬🇧", currency: "GBP £", status: "Live", gmv: "₹5.5Cr", pct: 9 },
+    { name: "USA", flag: "🇺🇸", currency: "USD $", status: "Expanding", gmv: "₹3.1Cr", pct: 5 },
+    { name: "Singapore", flag: "🇸🇬", currency: "SGD S$", status: "Live", gmv: "₹2.8Cr", pct: 4 },
+    { name: "Germany", flag: "🇩🇪", currency: "EUR €", status: "Expanding", gmv: "₹1.9Cr", pct: 3 },
+    { name: "Australia", flag: "🇦🇺", currency: "AUD A$", status: "Live", gmv: "₹1.4Cr", pct: 2 },
+    { name: "Canada", flag: "🇨🇦", currency: "CAD C$", status: "Expanding", gmv: "₹0.9Cr", pct: 1 },
+  ];
+  const [activeMarket, setActiveMarket] = useState(0);
+  const [totalGmv, setTotalGmv] = useState(68.6);
+  const [txCount, setTxCount] = useState(142891);
+  const [barWidths, setBarWidths] = useState([68, 18, 9, 5]);
+  useEffect(() => {
+    const t1 = setInterval(() => setActiveMarket(v => (v + 1) % ALL_MARKETS.length), 1600);
+    const t2 = setInterval(() => {
+      setTotalGmv(v => parseFloat((v + (Math.random() * 0.1 + 0.05)).toFixed(1)));
+      setTxCount(v => v + Math.floor(Math.random() * 8 + 2));
+      setBarWidths(prev => prev.map((w, i) => {
+        const delta = (Math.random() - 0.5) * 2;
+        return Math.max(2, Math.min(i === 0 ? 80 : i === 1 ? 25 : 15, w + delta));
+      }));
+    }, 1800);
+    return () => { clearInterval(t1); clearInterval(t2); };
+  }, []);
+  const REGIONS = [
+    { region: "South Asia", color: A },
+    { region: "Middle East", color: "#0891B2" },
+    { region: "Europe", color: "#7C3AED" },
+    { region: "Americas", color: "#059669" },
+  ];
+  return (
+    <div className="rounded-3xl p-6 border shadow-2xl" style={{ background: "#FFFFFF", borderColor: `${A}15` }}>
+      <div className="flex items-center justify-between mb-5">
+        <div>
+          <div className="font-bold text-sm" style={{ color: "#141414" }}>Global Commerce Dashboard</div>
+          <div className="text-xs text-gray-400">8 active markets · <motion.span key={txCount} initial={{ y: -4, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>{txCount.toLocaleString()}</motion.span> transactions</div>
+        </div>
+        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold" style={{ background: `${A}10`, color: A }}>
+          <Globe className="w-3 h-3" /> 80+ Countries
+        </div>
+      </div>
+      {/* Markets grid */}
+      <div className="grid grid-cols-2 gap-2 mb-4">
+        {ALL_MARKETS.map((m, i) => (
+          <motion.div key={m.name}
+            className="flex items-center gap-2.5 p-2.5 rounded-xl border cursor-default"
+            animate={{
+              borderColor: i === activeMarket ? A : "#E5E7EB",
+              background: i === activeMarket ? `${A}08` : "#F7F8FA",
+              scale: i === activeMarket ? 1.03 : 1,
+            }}
+            transition={{ duration: 0.4 }}>
+            <span className="text-xl">{m.flag}</span>
+            <div className="flex-1 min-w-0">
+              <div className="text-xs font-semibold truncate" style={{ color: "#141414" }}>{m.name}</div>
+              <div className="text-[10px] text-gray-400">{m.currency}</div>
+            </div>
+            <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+              m.status === "Live" ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"
+            }`}>{m.status}</span>
+          </motion.div>
+        ))}
+      </div>
+      {/* Revenue bars */}
+      <div className="text-xs font-semibold text-gray-400 mb-2">Revenue by Region (This Month)</div>
+      {REGIONS.map((r, i) => (
+        <div key={r.region} className="flex items-center gap-2 mb-2">
+          <div className="text-xs text-gray-500 w-24 shrink-0">{r.region}</div>
+          <div className="flex-1 h-2 rounded-full bg-gray-100 overflow-hidden">
+            <motion.div className="h-full rounded-full"
+              style={{ background: `linear-gradient(90deg, ${r.color}, ${r.color}99)` }}
+              animate={{ width: `${barWidths[i] ?? 5}%` }}
+              transition={{ duration: 0.8, ease: "easeInOut" }} />
+          </div>
+          <motion.div className="text-xs font-bold w-14 text-right" style={{ color: r.color }}
+            key={barWidths[i]}
+            initial={{ opacity: 0.6 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+            {ALL_MARKETS[i]?.gmv}
+          </motion.div>
+        </div>
+      ))}
+      {/* Total GMV ticker */}
+      <div className="mt-3 flex items-center justify-between bg-teal-50 rounded-xl px-4 py-2.5">
+        <span className="text-xs font-semibold text-teal-700">Total GMV (Month)</span>
+        <motion.span className="text-sm font-extrabold" style={{ color: A }}
+          key={Math.floor(totalGmv)} initial={{ scale: 1.1, color: "#059669" }} animate={{ scale: 1, color: A }} transition={{ duration: 0.4 }}>
+          ₹{totalGmv}Cr
+        </motion.span>
+      </div>
+    </div>
+  );
+}
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const spiral = (i: number) => ({
@@ -176,58 +274,9 @@ export default function GlobalExpansion() {
               </motion.div>
             </div>
 
-            {/* Hero visual — global markets dashboard */}
+            {/* Hero visual — live global dashboard */}
             <motion.div className="relative" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2, ease: EASE }}>
-              <div className="rounded-3xl p-6 border shadow-2xl" style={{ background: "#FFFFFF", borderColor: `${A}15` }}>
-                <div className="flex items-center justify-between mb-5">
-                  <div>
-                    <div className="font-bold text-sm" style={{ color: "#141414" }}>Global Commerce Dashboard</div>
-                    <div className="text-xs text-gray-400">8 active markets · Updated live</div>
-                  </div>
-                  <div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold"
-                    style={{ background: `${A}10`, color: A }}>
-                    <Globe className="w-3 h-3" /> 80+ Countries
-                  </div>
-                </div>
-
-                {/* Markets grid */}
-                <div className="grid grid-cols-2 gap-2 mb-4">
-                  {MARKETS.map((m, i) => (
-                    <motion.div key={m.name} className="flex items-center gap-2.5 p-2.5 rounded-xl border"
-                      style={{ background: "#F7F8FA", borderColor: "#E5E7EB" }}
-                      initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.4 + i * 0.07 }}
-                      whileHover={{ borderColor: A, background: `${A}05` }}>
-                      <span className="text-xl">{m.flag}</span>
-                      <div className="flex-1 min-w-0">
-                        <div className="text-xs font-semibold truncate" style={{ color: "#141414" }}>{m.name}</div>
-                        <div className="text-[10px] text-gray-400">{m.currency}</div>
-                      </div>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${m.status === "Live" ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"}`}>
-                        {m.status}
-                      </span>
-                    </motion.div>
-                  ))}
-                </div>
-
-                {/* Revenue by region */}
-                <div className="text-xs font-semibold text-gray-400 mb-2">Revenue by Region (This Month)</div>
-                {[
-                  { region: "South Asia", pct: 68, gmv: "₹42Cr" },
-                  { region: "Middle East", pct: 18, gmv: "₹11Cr" },
-                  { region: "Europe", pct: 9, gmv: "₹5.5Cr" },
-                  { region: "Americas", pct: 5, gmv: "₹3.1Cr" },
-                ].map((r, i) => (
-                  <div key={r.region} className="flex items-center gap-2 mb-2">
-                    <div className="text-xs text-gray-500 w-24 shrink-0">{r.region}</div>
-                    <div className="flex-1 h-2 rounded-full bg-gray-100 overflow-hidden">
-                      <motion.div className="h-full rounded-full" style={{ background: `linear-gradient(90deg, ${A}, ${A2})` }}
-                        initial={{ width: 0 }} animate={{ width: `${r.pct}%` }} transition={{ delay: 0.8 + i * 0.1, duration: 0.8, ease: "easeOut" }} />
-                    </div>
-                    <div className="text-xs font-bold w-12 text-right" style={{ color: A }}>{r.gmv}</div>
-                  </div>
-                ))}
-              </div>
+              <GlobalHeroDashboard />
             </motion.div>
           </div>
         </div>

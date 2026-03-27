@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/SiteLayout";
@@ -8,6 +8,58 @@ import {
   RefreshCw, Users, BarChart3, Zap, Shield, Globe, ChevronRight,
   Star, Package, CreditCard, Bell, TrendingUp, Layers,
 } from "lucide-react";
+
+/* ── Live hero components ──────────────────────────────────────────────────── */
+
+function OmnichannelHeroCards() {
+  const CHANNELS = [
+    { icon: Monitor, label: "Web Store", color: "#3635F1", stat: "62% GMV" },
+    { icon: Smartphone, label: "Mobile App", color: "#6464FF", stat: "28% GMV" },
+    { icon: Store, label: "Physical Stores", color: "#8B5CF6", stat: "10% GMV" },
+    { icon: Globe, label: "Marketplace", color: "#3635F1", stat: "Live sync" },
+    { icon: Package, label: "Dark Stores", color: "#6464FF", stat: "Q-commerce" },
+    { icon: ShoppingBag, label: "Social Commerce", color: "#8B5CF6", stat: "Growing" },
+  ];
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [syncCount, setSyncCount] = useState(0);
+  useEffect(() => {
+    const t1 = setInterval(() => setActiveIdx(v => (v + 1) % CHANNELS.length), 1600);
+    const t2 = setInterval(() => setSyncCount(v => v + Math.floor(Math.random() * 3 + 1)), 800);
+    return () => { clearInterval(t1); clearInterval(t2); };
+  }, []);
+  return (
+    <>
+      <div className="grid grid-cols-3 gap-3">
+        {CHANNELS.map((ch, i) => {
+          const Icon = ch.icon;
+          return (
+            <motion.div key={ch.label}
+              className="flex flex-col items-center p-3 rounded-xl border text-center cursor-default"
+              animate={{
+                borderColor: i === activeIdx ? ch.color : "#E5E7EB",
+                background: i === activeIdx ? `${ch.color}08` : "#F7F8FA",
+                scale: i === activeIdx ? 1.05 : 1,
+                y: i === activeIdx ? -3 : 0,
+              }}
+              transition={{ duration: 0.4 }}>
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center mb-1.5" style={{ background: `${ch.color}15` }}>
+                <Icon className="w-4 h-4" style={{ color: ch.color }} />
+              </div>
+              <div className="text-xs font-semibold leading-tight" style={{ color: "#141414" }}>{ch.label}</div>
+              <div className="text-[10px] text-gray-400 mt-0.5">{ch.stat}</div>
+            </motion.div>
+          );
+        })}
+      </div>
+      <motion.div className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold"
+        style={{ color: "#3635F1" }}>
+        <motion.div className="w-2 h-2 rounded-full bg-green-500"
+          animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
+        Real-time sync active — <motion.span key={syncCount} initial={{ y: -6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.2 }}>{syncCount.toLocaleString()}</motion.span> events synced
+      </motion.div>
+    </>
+  );
+}
 
 /* ── Animation helpers ─────────────────────────────────────────────────────── */
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -80,7 +132,6 @@ const FAQS = [
 ];
 
 /* ── Animated count-up ─────────────────────────────────────────────────────── */
-import { useState, useEffect } from "react";
 function CountUp({ target, suffix, label, index }: { target: number; suffix: string; label: string; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
@@ -184,39 +235,8 @@ export default function OmnichannelRetail() {
                   <div className="font-bold text-lg" style={{ color: "#141414" }}>JCP Commerce Hub</div>
                   <div className="text-sm text-gray-400">All channels, one platform</div>
                 </div>
-                {/* Channel cards */}
-                <div className="grid grid-cols-3 gap-3">
-                  {[
-                    { icon: Monitor, label: "Web Store", color: "#3635F1", stat: "62% GMV" },
-                    { icon: Smartphone, label: "Mobile App", color: "#6464FF", stat: "28% GMV" },
-                    { icon: Store, label: "Physical Stores", color: "#8B5CF6", stat: "10% GMV" },
-                    { icon: Globe, label: "Marketplace", color: "#3635F1", stat: "Live sync" },
-                    { icon: Package, label: "Dark Stores", color: "#6464FF", stat: "Q-commerce" },
-                    { icon: ShoppingBag, label: "Social Commerce", color: "#8B5CF6", stat: "Growing" },
-                  ].map((ch, i) => {
-                    const Icon = ch.icon;
-                    return (
-                      <motion.div key={ch.label} className="flex flex-col items-center p-3 rounded-xl border text-center"
-                        style={{ background: "#F7F8FA", borderColor: "#E5E7EB" }}
-                        initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.4 + i * 0.08, duration: 0.4, ease: EASE }}
-                        whileHover={{ y: -4, borderColor: ch.color, background: `${ch.color}08` }}>
-                        <div className="w-8 h-8 rounded-lg flex items-center justify-center mb-1.5" style={{ background: `${ch.color}15` }}>
-                          <Icon className="w-4 h-4" style={{ color: ch.color }} />
-                        </div>
-                        <div className="text-xs font-semibold leading-tight" style={{ color: "#141414" }}>{ch.label}</div>
-                        <div className="text-[10px] text-gray-400 mt-0.5">{ch.stat}</div>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-                {/* Live sync indicator */}
-                <motion.div className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold"
-                  style={{ color: "#3635F1" }}>
-                  <motion.div className="w-2 h-2 rounded-full bg-green-500"
-                    animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
-                  Real-time sync active — 0 discrepancies
-                </motion.div>
+                {/* Channel cards with looping active highlight */}
+                <OmnichannelHeroCards />
               </div>
             </motion.div>
           </div>

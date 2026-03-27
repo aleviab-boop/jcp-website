@@ -2,12 +2,95 @@ import { useRef, useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/SiteLayout";
-import { motion, useInView } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import {
   ArrowRight, CheckCircle2, Globe, Users, BarChart3, Zap,
   Store, CreditCard, Shield, TrendingUp, Package, Star,
   Layers, RefreshCw, Bell, ChevronRight, Award, Truck,
 } from "lucide-react";
+
+/* ── Live Marketplace Hero ─────────────────────────────────────────────────── */
+function MarketplaceHeroDashboard() {
+  const A = "#7C3AED";
+  const ALL_SELLERS = [
+    { name: "Reliance Digital", gmv: "₹1.2Cr", rating: 4.9, status: "Verified", delta: "+8%" },
+    { name: "Croma Electronics", gmv: "₹89L", rating: 4.8, status: "Verified", delta: "+5%" },
+    { name: "Vijay Sales", gmv: "₹67L", rating: 4.7, status: "Verified", delta: "+12%" },
+    { name: "Sangeetha Mobiles", gmv: "₹45L", rating: 4.6, status: "Review", delta: "+3%" },
+    { name: "Poorvika Mobiles", gmv: "₹38L", rating: 4.5, status: "Verified", delta: "+9%" },
+  ];
+  const [sellerIdx, setSellerIdx] = useState(0);
+  const [gmv, setGmv] = useState(8.4);
+  const [sellers, setSellers] = useState(42891);
+  const [payouts, setPayouts] = useState(1.2);
+  useEffect(() => {
+    const t1 = setInterval(() => setSellerIdx(v => (v + 1) % ALL_SELLERS.length), 1800);
+    const t2 = setInterval(() => {
+      setGmv(v => parseFloat((v + (Math.random() * 0.05 + 0.01)).toFixed(2)));
+      setSellers(v => v + Math.floor(Math.random() * 3 + 1));
+      setPayouts(v => parseFloat((v + 0.01).toFixed(2)));
+    }, 1500);
+    return () => { clearInterval(t1); clearInterval(t2); };
+  }, []);
+  const visibleSellers = [
+    ALL_SELLERS[sellerIdx % ALL_SELLERS.length],
+    ALL_SELLERS[(sellerIdx + 1) % ALL_SELLERS.length],
+    ALL_SELLERS[(sellerIdx + 2) % ALL_SELLERS.length],
+    ALL_SELLERS[(sellerIdx + 3) % ALL_SELLERS.length],
+  ];
+  return (
+    <div className="rounded-3xl p-6 border shadow-2xl" style={{ background: "#FFFFFF", borderColor: `${A}15` }}>
+      <div className="flex items-center justify-between mb-5">
+        <div>
+          <div className="font-bold text-sm" style={{ color: "#141414" }}>Marketplace Overview</div>
+          <div className="text-xs text-gray-400">Live · Updated 2s ago</div>
+        </div>
+        <motion.div className="w-2 h-2 rounded-full bg-green-500"
+          animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
+      </div>
+      <div className="grid grid-cols-3 gap-3 mb-5">
+        {[
+          { label: "Active Sellers", value: sellers.toLocaleString(), delta: "+234 today", color: A },
+          { label: "GMV Today", value: `₹${gmv}Cr`, delta: "+12% WoW", color: "#059669" },
+          { label: "Pending Payouts", value: `₹${payouts}Cr`, delta: "Due Friday", color: "#F59E0B" },
+        ].map((s) => (
+          <div key={s.label} className="p-3 rounded-xl border text-center" style={{ background: "#F7F8FA", borderColor: "#E5E7EB" }}>
+            <div className="text-xs text-gray-400 mb-1">{s.label}</div>
+            <motion.div className="font-bold text-sm" style={{ color: s.color }}
+              key={s.value} initial={{ y: -6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.3 }}>
+              {s.value}
+            </motion.div>
+            <div className="text-[10px] font-semibold text-gray-400">{s.delta}</div>
+          </div>
+        ))}
+      </div>
+      <div className="text-xs font-semibold text-gray-400 mb-2">Top Sellers by GMV</div>
+      <div className="space-y-1.5">
+        <AnimatePresence mode="popLayout">
+          {visibleSellers.map((s, i) => (
+            <motion.div key={`${s.name}-${sellerIdx}-${i}`}
+              initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 12 }}
+              transition={{ duration: 0.3, delay: i * 0.05 }}
+              className="flex items-center gap-3 py-2 px-2 rounded-xl border"
+              style={{ background: "#F7F8FA", borderColor: "#E5E7EB" }}>
+              <div className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+                style={{ background: `linear-gradient(135deg, ${A} 0%, #A855F7 100%)` }}>{s.name[0]}</div>
+              <div className="flex-1 min-w-0">
+                <div className="text-xs font-semibold truncate" style={{ color: "#141414" }}>{s.name}</div>
+                <div className="text-[10px] text-gray-400">★ {s.rating}</div>
+              </div>
+              <div className="text-xs font-bold" style={{ color: A }}>{s.gmv}</div>
+              <div className="text-[10px] font-semibold text-green-600">{s.delta}</div>
+              <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+                s.status === "Verified" ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"
+              }`}>{s.status}</span>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const spiral = (i: number) => ({
@@ -164,60 +247,9 @@ export default function MarketplaceScale() {
                 ))}
               </motion.div>
             </div>
-            {/* Hero visual — marketplace dashboard */}
+            {/* Hero visual — live marketplace dashboard */}
             <motion.div className="relative" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2, ease: EASE }}>
-              <div className="rounded-3xl p-6 border shadow-2xl" style={{ background: "#FFFFFF", borderColor: `${A}15` }}>
-                {/* Header */}
-                <div className="flex items-center justify-between mb-5">
-                  <div>
-                    <div className="font-bold text-sm" style={{ color: "#141414" }}>Marketplace Overview</div>
-                    <div className="text-xs text-gray-400">Live · Updated 2s ago</div>
-                  </div>
-                  <motion.div className="w-2 h-2 rounded-full bg-green-500"
-                    animate={{ scale: [1, 1.5, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
-                </div>
-                {/* Stats row */}
-                <div className="grid grid-cols-3 gap-3 mb-5">
-                  {[
-                    { label: "Active Sellers", value: "42,891", delta: "+234 today" },
-                    { label: "GMV Today", value: "₹8.4Cr", delta: "+12% WoW" },
-                    { label: "Pending Payouts", value: "₹1.2Cr", delta: "Due Friday" },
-                  ].map((s, i) => (
-                    <motion.div key={s.label} className="p-3 rounded-xl border text-center"
-                      style={{ background: "#F7F8FA", borderColor: "#E5E7EB" }}
-                      initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + i * 0.1 }}>
-                      <div className="text-xs text-gray-400 mb-1">{s.label}</div>
-                      <div className="font-bold text-sm" style={{ color: "#141414" }}>{s.value}</div>
-                      <div className="text-[10px] font-semibold" style={{ color: A }}>{s.delta}</div>
-                    </motion.div>
-                  ))}
-                </div>
-                {/* Top sellers */}
-                <div className="text-xs font-semibold text-gray-400 mb-2">Top Sellers by GMV</div>
-                {[
-                  { name: "Reliance Digital", gmv: "₹1.2Cr", rating: 4.9, status: "Verified" },
-                  { name: "Croma Electronics", gmv: "₹89L", rating: 4.8, status: "Verified" },
-                  { name: "Vijay Sales", gmv: "₹67L", rating: 4.7, status: "Verified" },
-                  { name: "Sangeetha Mobiles", gmv: "₹45L", rating: 4.6, status: "Review" },
-                ].map((s, i) => (
-                  <motion.div key={s.name} className="flex items-center gap-3 py-2.5 border-b last:border-0"
-                    style={{ borderColor: "#F3F4F6" }}
-                    initial={{ opacity: 0, x: -15 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.7 + i * 0.08 }}>
-                    <div className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-                      style={{ background: `linear-gradient(135deg, ${A} 0%, ${A2} 100%)` }}>
-                      {s.name[0]}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-xs font-semibold truncate" style={{ color: "#141414" }}>{s.name}</div>
-                      <div className="text-[10px] text-gray-400">★ {s.rating}</div>
-                    </div>
-                    <div className="text-xs font-bold" style={{ color: A }}>{s.gmv}</div>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${s.status === "Verified" ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"}`}>
-                      {s.status}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
+              <MarketplaceHeroDashboard />
             </motion.div>
           </div>
         </div>

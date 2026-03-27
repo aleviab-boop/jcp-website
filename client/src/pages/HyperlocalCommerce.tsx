@@ -2,12 +2,107 @@ import { useRef, useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/SiteLayout";
-import { motion, useInView } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import {
   ArrowRight, CheckCircle2, Clock, MapPin, Zap, Package,
   Truck, BarChart3, Store, Users, Star, Shield,
   RefreshCw, Bell, TrendingUp, Navigation, Timer,
 } from "lucide-react";
+
+/* ── Live Dispatch Hero ─────────────────────────────────────────────────────── */
+function HyperlocalHeroDashboard() {
+  const A = "#EA580C";
+  const ALL_ORDERS = [
+    { id: "#QC-4421", item: "Groceries (12 items)", eta: 8, status: "En route", color: "text-green-600 bg-green-50" },
+    { id: "#QC-4420", item: "Pharmacy (3 items)", eta: 11, status: "Picking", color: "text-orange-600 bg-orange-50" },
+    { id: "#QC-4419", item: "Snacks (6 items)", eta: 14, status: "Assigned", color: "text-blue-600 bg-blue-50" },
+    { id: "#QC-4418", item: "Beverages (8 items)", eta: 9, status: "En route", color: "text-green-600 bg-green-50" },
+    { id: "#QC-4417", item: "Dairy (5 items)", eta: 6, status: "En route", color: "text-green-600 bg-green-50" },
+  ];
+  const RIDER_POSITIONS = [
+    [{ x: 30, y: 45 }, { x: 38, y: 40 }, { x: 45, y: 35 }, { x: 50, y: 30 }],
+    [{ x: 65, y: 35 }, { x: 60, y: 42 }, { x: 55, y: 48 }, { x: 50, y: 55 }],
+    [{ x: 45, y: 75 }, { x: 52, y: 68 }, { x: 58, y: 62 }, { x: 65, y: 58 }],
+    [{ x: 80, y: 25 }, { x: 74, y: 32 }, { x: 68, y: 38 }, { x: 62, y: 44 }],
+    [{ x: 15, y: 70 }, { x: 22, y: 64 }, { x: 28, y: 58 }, { x: 35, y: 52 }],
+  ];
+  const [orderIdx, setOrderIdx] = useState(0);
+  const [riderStep, setRiderStep] = useState(0);
+  const [activeOrders, setActiveOrders] = useState(847);
+  const [etaCounters, setEtaCounters] = useState([8, 11, 14]);
+  useEffect(() => {
+    const t1 = setInterval(() => setOrderIdx(v => (v + 1) % ALL_ORDERS.length), 2000);
+    const t2 = setInterval(() => setRiderStep(v => (v + 1) % 4), 1200);
+    const t3 = setInterval(() => {
+      setActiveOrders(v => v + Math.floor(Math.random() * 3));
+      setEtaCounters(prev => prev.map(e => e <= 1 ? Math.floor(Math.random() * 8 + 6) : e - 1));
+    }, 2000);
+    return () => { clearInterval(t1); clearInterval(t2); clearInterval(t3); };
+  }, []);
+  const visibleOrders = [
+    ALL_ORDERS[orderIdx % ALL_ORDERS.length],
+    ALL_ORDERS[(orderIdx + 1) % ALL_ORDERS.length],
+    ALL_ORDERS[(orderIdx + 2) % ALL_ORDERS.length],
+  ];
+  return (
+    <div className="rounded-3xl p-6 border shadow-2xl" style={{ background: "#FFFFFF", borderColor: `${A}15` }}>
+      <div className="flex items-center justify-between mb-4">
+        <div>
+          <div className="font-bold text-sm" style={{ color: "#141414" }}>Live Dispatch Dashboard</div>
+          <div className="text-xs text-gray-400">Mumbai Central Zone · <motion.span key={activeOrders} initial={{ y: -4, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>{activeOrders}</motion.span> active orders</div>
+        </div>
+        <motion.div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold"
+          style={{ background: `${A}10`, color: A }}>
+          <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: A }}
+            animate={{ scale: [1, 1.5, 1] }} transition={{ duration: 1, repeat: Infinity }} />
+          LIVE
+        </motion.div>
+      </div>
+      {/* Animated map */}
+      <div className="relative rounded-2xl overflow-hidden mb-4 h-36" style={{ background: "linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)" }}>
+        <div className="absolute inset-0 opacity-20" style={{
+          backgroundImage: "linear-gradient(rgba(234,88,12,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(234,88,12,0.3) 1px, transparent 1px)",
+          backgroundSize: "30px 30px"
+        }} />
+        {[{ x: "20%", y: "30%" }, { x: "55%", y: "20%" }, { x: "75%", y: "60%" }, { x: "35%", y: "65%" }].map((pos, i) => (
+          <motion.div key={i} className="absolute w-6 h-6 rounded-lg flex items-center justify-center"
+            style={{ left: pos.x, top: pos.y, background: A, transform: "translate(-50%,-50%)" }}
+            animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 2, repeat: Infinity, delay: i * 0.5 }}>
+            <Store className="w-3 h-3 text-white" />
+          </motion.div>
+        ))}
+        {RIDER_POSITIONS.map((path, i) => (
+          <motion.div key={i} className="absolute w-4 h-4 rounded-full border-2 border-white shadow-md"
+            style={{ background: i % 3 === 0 ? "#22C55E" : i % 3 === 1 ? "#3B82F6" : "#F59E0B", transform: "translate(-50%,-50%)" }}
+            animate={{ left: `${path[riderStep].x}%`, top: `${path[riderStep].y}%` }}
+            transition={{ duration: 1.2, ease: "easeInOut" }} />
+        ))}
+      </div>
+      {/* Live orders */}
+      <div className="space-y-1.5">
+        <AnimatePresence mode="popLayout">
+          {visibleOrders.map((o, i) => (
+            <motion.div key={`${o.id}-${orderIdx}-${i}`}
+              initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 10 }}
+              transition={{ duration: 0.3, delay: i * 0.05 }}
+              className="flex items-center gap-3 p-2.5 rounded-xl border"
+              style={{ background: "#F7F8FA", borderColor: "#E5E7EB" }}>
+              <div className="text-xs font-mono font-bold text-gray-400 w-16 shrink-0">{o.id}</div>
+              <div className="flex-1 text-xs text-gray-600 truncate">{o.item}</div>
+              <div className="flex items-center gap-1 text-xs font-bold" style={{ color: A }}>
+                <Clock className="w-3 h-3" />
+                <motion.span key={etaCounters[i % 3]} initial={{ y: -4, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
+                  {etaCounters[i % 3]} min
+                </motion.span>
+              </div>
+              <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${o.color}`}>{o.status}</span>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const spiral = (i: number) => ({
@@ -165,71 +260,9 @@ export default function HyperlocalCommerce() {
               </motion.div>
             </div>
 
-            {/* Hero visual — live dispatch map */}
+            {/* Hero visual — live dispatch dashboard */}
             <motion.div className="relative" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2, ease: EASE }}>
-              <div className="rounded-3xl p-6 border shadow-2xl" style={{ background: "#FFFFFF", borderColor: `${A}15` }}>
-                {/* Header */}
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <div className="font-bold text-sm" style={{ color: "#141414" }}>Live Dispatch Dashboard</div>
-                    <div className="text-xs text-gray-400">Mumbai Central Zone · 847 active orders</div>
-                  </div>
-                  <motion.div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold"
-                    style={{ background: `${A}10`, color: A }}>
-                    <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: A }}
-                      animate={{ scale: [1, 1.5, 1] }} transition={{ duration: 1, repeat: Infinity }} />
-                    LIVE
-                  </motion.div>
-                </div>
-
-                {/* Map placeholder with animated riders */}
-                <div className="relative rounded-2xl overflow-hidden mb-4 h-40" style={{ background: "linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)" }}>
-                  {/* Grid lines */}
-                  <div className="absolute inset-0 opacity-20" style={{
-                    backgroundImage: "linear-gradient(rgba(234,88,12,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(234,88,12,0.3) 1px, transparent 1px)",
-                    backgroundSize: "30px 30px"
-                  }} />
-                  {/* Dark stores */}
-                  {[{ x: "20%", y: "30%" }, { x: "55%", y: "20%" }, { x: "75%", y: "60%" }, { x: "35%", y: "65%" }].map((pos, i) => (
-                    <motion.div key={i} className="absolute w-6 h-6 rounded-lg flex items-center justify-center"
-                      style={{ left: pos.x, top: pos.y, background: A, transform: "translate(-50%,-50%)" }}
-                      animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 2, repeat: Infinity, delay: i * 0.5 }}>
-                      <Store className="w-3 h-3 text-white" />
-                    </motion.div>
-                  ))}
-                  {/* Riders */}
-                  {[{ x: "30%", y: "45%", color: "#22C55E" }, { x: "65%", y: "35%", color: "#3B82F6" }, { x: "45%", y: "75%", color: "#22C55E" }, { x: "80%", y: "25%", color: "#F59E0B" }, { x: "15%", y: "70%", color: "#22C55E" }].map((r, i) => (
-                    <motion.div key={i} className="absolute w-4 h-4 rounded-full border-2 border-white shadow-md"
-                      style={{ left: r.x, top: r.y, background: r.color, transform: "translate(-50%,-50%)" }}
-                      animate={{ x: [0, (i % 2 === 0 ? 8 : -8), 0], y: [0, (i % 3 === 0 ? 6 : -6), 0] }}
-                      transition={{ duration: 3 + i * 0.5, repeat: Infinity, ease: "easeInOut" }} />
-                  ))}
-                  <div className="absolute bottom-2 right-2 text-xs font-semibold px-2 py-1 rounded-lg"
-                    style={{ background: "rgba(255,255,255,0.9)", color: A }}>
-                    ● Dark Store &nbsp; ● Rider
-                  </div>
-                </div>
-
-                {/* Active orders */}
-                <div className="space-y-2">
-                  {[
-                    { id: "#QC-4421", item: "Groceries (12 items)", eta: "8 min", status: "En route", color: "text-green-600 bg-green-50" },
-                    { id: "#QC-4420", item: "Pharmacy (3 items)", eta: "11 min", status: "Picking", color: "text-orange-600 bg-orange-50" },
-                    { id: "#QC-4419", item: "Snacks (6 items)", eta: "14 min", status: "Assigned", color: "text-blue-600 bg-blue-50" },
-                  ].map((o, i) => (
-                    <motion.div key={o.id} className="flex items-center gap-3 p-2.5 rounded-xl border"
-                      style={{ background: "#F7F8FA", borderColor: "#E5E7EB" }}
-                      initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8 + i * 0.1 }}>
-                      <div className="text-xs font-mono font-bold text-gray-400 w-16 shrink-0">{o.id}</div>
-                      <div className="flex-1 text-xs text-gray-600 truncate">{o.item}</div>
-                      <div className="flex items-center gap-1 text-xs font-bold" style={{ color: A }}>
-                        <Clock className="w-3 h-3" /> {o.eta}
-                      </div>
-                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${o.color}`}>{o.status}</span>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
+              <HyperlocalHeroDashboard />
             </motion.div>
           </div>
         </div>

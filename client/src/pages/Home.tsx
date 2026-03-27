@@ -19,7 +19,7 @@ import {
   Globe, Layers, Zap, TrendingUp, Sparkles, ChevronDown,
   Quote, Code2, Puzzle, ChevronLeft, RefreshCw,
   Shield, Server, Headphones, Lock, Target, Rocket,
-  MapPin, ShoppingBag, Clock, Award,
+  MapPin, ShoppingBag, Clock, Award, Activity,
 } from "lucide-react";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -291,6 +291,237 @@ function MetricCard({ value, suffix, label, index = 0 }: { value: number; suffix
    PLATFORM IN ACTION COMPONENT
    ═══════════════════════════════════════════════════════════════════════════ */
 
+/* ─── Platform Tab Screen Components ─────────────────────────────────────── */
+
+function OrdersTabScreen() {
+  const ALL_ORDERS = [
+    { id: "#8841", status: "Dispatched", color: "#10B981", route: "Mumbai → Delhi" },
+    { id: "#8840", status: "Processing", color: "#3635F1", route: "Bengaluru → Pune" },
+    { id: "#8839", status: "Delivered", color: "#059669", route: "Chennai → Hyd" },
+    { id: "#8838", status: "Pending", color: "#F59E0B", route: "Kolkata → Patna" },
+    { id: "#8837", status: "Dispatched", color: "#10B981", route: "Ahmedabad → Surat" },
+  ];
+  const [top, setTop] = useState(3);
+  useEffect(() => {
+    const t = setInterval(() => setTop(v => v >= ALL_ORDERS.length ? 1 : v + 1), 1400);
+    return () => clearInterval(t);
+  }, []);
+  const bars = [60, 80, 55, 90, 75, 95, 70, 85, 65, 100, 78, 88];
+  return (
+    <div className="w-full h-full flex flex-col gap-2 p-4">
+      <div className="flex items-center justify-between">
+        <span className="text-xs font-semibold text-gray-500">Live Orders</span>
+        <motion.span className="text-xs font-bold text-green-600 flex items-center gap-1"
+          animate={{ opacity: [1, 0.4, 1] }} transition={{ duration: 1.5, repeat: Infinity }}>
+          <span className="w-1.5 h-1.5 rounded-full bg-green-500 inline-block" /> LIVE
+        </motion.span>
+      </div>
+      <div className="flex flex-col gap-1.5 flex-1">
+        <AnimatePresence mode="popLayout">
+          {ALL_ORDERS.slice(0, top).map((o) => (
+            <motion.div key={o.id}
+              initial={{ opacity: 0, x: -16, height: 0 }}
+              animate={{ opacity: 1, x: 0, height: "auto" }}
+              exit={{ opacity: 0, x: 16, height: 0 }}
+              transition={{ duration: 0.3 }}
+              className="flex items-center gap-2 bg-white rounded-lg px-3 py-2 border border-gray-100 shadow-sm">
+              <div className="w-2 h-2 rounded-full shrink-0" style={{ background: o.color }} />
+              <span className="text-xs font-mono font-bold text-gray-500 w-14 shrink-0">{o.id}</span>
+              <span className="text-xs text-gray-500 flex-1 truncate">{o.route}</span>
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full shrink-0"
+                style={{ background: o.color + "20", color: o.color }}>{o.status}</span>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+      <div className="flex items-end gap-0.5 h-10 mt-auto">
+        {bars.map((h, i) => (
+          <motion.div key={i} className="flex-1 rounded-t-sm bg-indigo-300"
+            style={{ transformOrigin: "bottom" }}
+            animate={{ scaleY: [0.4, 1, 0.6, 1, 0.8, 1] }}
+            transition={{ duration: 5, delay: i * 0.15, repeat: Infinity, ease: "easeInOut" }}
+            initial={{ scaleY: h / 100 }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CatalogTabScreen() {
+  const [enrichPct, setEnrichPct] = useState(42);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const products = [
+    { name: "Silk Kurta", sku: "SKU-001", status: "Live", img: "from-violet-100 to-indigo-100" },
+    { name: "Denim Jacket", sku: "SKU-002", status: "Draft", img: "from-blue-100 to-cyan-100" },
+    { name: "Sneakers", sku: "SKU-003", status: "Live", img: "from-pink-100 to-rose-100" },
+    { name: "Tote Bag", sku: "SKU-004", status: "Review", img: "from-amber-100 to-yellow-100" },
+    { name: "Sunglasses", sku: "SKU-005", status: "Live", img: "from-emerald-100 to-teal-100" },
+    { name: "Watch", sku: "SKU-006", status: "Draft", img: "from-orange-100 to-red-100" },
+  ];
+  useEffect(() => {
+    const t1 = setInterval(() => setEnrichPct(v => v >= 98 ? 30 : v + 2), 300);
+    const t2 = setInterval(() => setActiveIdx(v => (v + 1) % products.length), 1800);
+    return () => { clearInterval(t1); clearInterval(t2); };
+  }, []);
+  return (
+    <div className="w-full h-full flex flex-col gap-2 p-4">
+      <div className="flex items-center gap-2 mb-1">
+        <span className="text-xs font-semibold text-gray-500">Product Catalog</span>
+        <span className="ml-auto text-xs font-bold text-violet-600">{products.length} SKUs</span>
+      </div>
+      <div className="grid grid-cols-3 gap-2 flex-1">
+        {products.map((p, i) => (
+          <motion.div key={p.sku}
+            className="rounded-xl overflow-hidden border bg-white shadow-sm"
+            animate={{ borderColor: i === activeIdx ? "#7C3AED" : "#F3F4F6", scale: i === activeIdx ? 1.04 : 1 }}
+            transition={{ duration: 0.4 }}>
+            <div className={`h-14 bg-gradient-to-br ${p.img} flex items-center justify-center`}>
+              <ShoppingBag className="w-5 h-5 text-violet-400" />
+            </div>
+            <div className="p-1.5">
+              <div className="text-[10px] font-semibold text-gray-700 truncate">{p.name}</div>
+              <div className={`text-[10px] mt-0.5 font-medium ${
+                p.status === 'Live' ? 'text-green-600' : p.status === 'Draft' ? 'text-gray-400' : 'text-amber-600'
+              }`}>{p.status}</div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+      <div className="flex items-center gap-2 bg-violet-50 rounded-xl px-3 py-2">
+        <Sparkles className="w-3.5 h-3.5 text-violet-500 shrink-0" />
+        <div className="flex-1">
+          <div className="text-[10px] font-semibold text-violet-700">AI enrichment</div>
+          <div className="h-1.5 bg-violet-200 rounded-full mt-1 overflow-hidden">
+            <motion.div className="h-full bg-violet-500 rounded-full"
+              style={{ width: `${enrichPct}%` }}
+              transition={{ duration: 0.3 }} />
+          </div>
+        </div>
+        <div className="text-xs font-bold text-violet-600">{enrichPct}%</div>
+      </div>
+    </div>
+  );
+}
+
+function AnalyticsTabScreen() {
+  const [revenue, setRevenue] = useState(420);
+  const [orders, setOrders] = useState(18420);
+  const barHeights = [40, 55, 45, 70, 60, 80, 65, 90, 75, 95, 85, 100];
+  useEffect(() => {
+    const t = setInterval(() => {
+      setRevenue(v => v + Math.floor(Math.random() * 8 + 2));
+      setOrders(v => v + Math.floor(Math.random() * 5 + 1));
+    }, 1600);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className="w-full h-full flex flex-col gap-2 p-4">
+      <div className="flex items-center gap-2 mb-1">
+        <span className="text-xs font-semibold text-gray-500">Analytics</span>
+        <div className="ml-auto flex gap-1">
+          {["7D", "30D", "90D"].map((t, i) => (
+            <div key={t} className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+              i === 1 ? 'bg-cyan-600 text-white' : 'bg-gray-100 text-gray-500'
+            }`}>{t}</div>
+          ))}
+        </div>
+      </div>
+      <div className="grid grid-cols-3 gap-2">
+        {[
+          { label: "Revenue (L)", val: `₹${revenue}`, color: "#0891B2" },
+          { label: "Orders", val: orders.toLocaleString(), color: "#059669" },
+          { label: "Returns", val: "2.1%", color: "#EF4444" },
+        ].map((k) => (
+          <div key={k.label} className="bg-white rounded-xl p-2.5 border border-gray-100 shadow-sm">
+            <div className="text-[10px] text-gray-400 mb-0.5">{k.label}</div>
+            <motion.div className="text-xs font-extrabold" style={{ color: k.color }}
+              key={k.val} initial={{ y: -6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.3 }}>
+              {k.val}
+            </motion.div>
+          </div>
+        ))}
+      </div>
+      <div className="flex-1 bg-white rounded-xl border border-gray-100 shadow-sm p-3 flex flex-col">
+        <div className="text-[10px] font-semibold text-gray-400 mb-1">Revenue trend</div>
+        <div className="flex-1 flex items-end gap-0.5">
+          {barHeights.map((h, i) => (
+            <motion.div key={i} className="flex-1 rounded-t-sm"
+              style={{ background: "linear-gradient(to top, #0891B2, #67E8F9)", transformOrigin: "bottom" }}
+              animate={{ scaleY: [0.5, 1, 0.7, 1, 0.85, 1] }}
+              transition={{ duration: 5.5, delay: i * 0.12, repeat: Infinity, ease: "easeInOut" }}
+              initial={{ scaleY: h / 100 }} />
+          ))}
+        </div>
+        <div className="flex justify-between mt-1">
+          {["J","F","M","A","M","J","J","A","S","O","N","D"].map((m, idx) => (
+            <div key={idx} className="flex-1 text-center text-[9px] text-gray-300">{m}</div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StorefrontTabScreen() {
+  const [total, setTotal] = useState(7497);
+  const [searchIdx, setSearchIdx] = useState(0);
+  const queries = ["ethnic wear under ₹3000", "running shoes size 10", "gifts for her", "office formals"];
+  useEffect(() => {
+    const t1 = setInterval(() => setTotal(v => v + Math.floor(Math.random() * 200 + 50)), 2000);
+    const t2 = setInterval(() => setSearchIdx(v => (v + 1) % queries.length), 2500);
+    return () => { clearInterval(t1); clearInterval(t2); };
+  }, []);
+  const products = [
+    { name: "Premium Kurta Set", price: "₹2,499", badge: "Bestseller", bc: "bg-emerald-100 text-emerald-700" },
+    { name: "Ethnic Fusion Dress", price: "₹3,199", badge: "New", bc: "bg-blue-100 text-blue-700" },
+    { name: "Casual Linen Shirt", price: "₹1,799", badge: "Sale", bc: "bg-red-100 text-red-700" },
+  ];
+  return (
+    <div className="w-full h-full flex flex-col gap-2 p-4">
+      <div className="flex items-center gap-2 bg-gray-50 rounded-xl px-3 py-2 border border-gray-100">
+        <Sparkles className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+        <AnimatePresence mode="wait">
+          <motion.span key={searchIdx} className="text-xs text-gray-400 flex-1"
+            initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.3 }}>AI: &quot;{queries[searchIdx]}&quot;</motion.span>
+        </AnimatePresence>
+        <span className="text-xs font-semibold text-emerald-600">24 results</span>
+      </div>
+      <div className="flex gap-2 flex-1">
+        <div className="flex-1 flex flex-col gap-1.5">
+          {products.map((p, i) => (
+            <motion.div key={p.name} className="flex items-center gap-2 bg-white rounded-xl p-2 border border-gray-100 shadow-sm"
+              initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1, duration: 0.4 }}>
+              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-100 to-teal-100 flex items-center justify-center shrink-0">
+                <ShoppingBag className="w-4 h-4 text-emerald-500" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="text-[10px] font-semibold text-gray-700 truncate">{p.name}</div>
+                <div className="text-[10px] font-bold text-emerald-600">{p.price}</div>
+              </div>
+              <div className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 ${p.bc}`}>{p.badge}</div>
+            </motion.div>
+          ))}
+        </div>
+        <div className="w-24 bg-white rounded-xl border border-gray-100 shadow-sm p-2.5 flex flex-col gap-1.5">
+          <div className="text-[10px] font-bold text-gray-700">Checkout</div>
+          <motion.div className="text-sm font-extrabold text-gray-800"
+            key={total} initial={{ scale: 1.15, color: "#059669" }} animate={{ scale: 1, color: "#111827" }}
+            transition={{ duration: 0.4 }}>₹{total.toLocaleString()}</motion.div>
+          <div className="h-px bg-gray-100" />
+          <div className="flex gap-1">
+            {["UPI", "Card"].map(m => (
+              <div key={m} className="flex-1 text-center text-[10px] bg-gray-50 rounded-lg py-1 font-medium text-gray-600">{m}</div>
+            ))}
+          </div>
+          <motion.div className="mt-auto bg-emerald-500 text-white text-[10px] font-bold text-center py-1.5 rounded-xl"
+            animate={{ scale: [1, 1.04, 1] }} transition={{ duration: 2, repeat: Infinity }}>Pay Now</motion.div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const DEMO_TABS = [
   {
     id: "orders",
@@ -300,42 +531,7 @@ const DEMO_TABS = [
     headline: "Orchestrate every order, every channel",
     desc: "Route, track, and fulfil millions of orders across warehouses, dark stores, and 3PL partners — all in real time.",
     stats: [{ label: "On-time delivery", value: "99.2%" }, { label: "Avg. fulfilment time", value: "4.2h" }],
-    screen: (
-      <div className="w-full h-full flex flex-col gap-3 p-4">
-        {/* Header bar */}
-        <div className="flex items-center justify-between mb-1">
-          <div className="h-3 w-28 rounded-full bg-indigo-100" />
-          <div className="flex gap-2">
-            <div className="h-6 w-16 rounded-full bg-indigo-600 opacity-80" />
-            <div className="h-6 w-16 rounded-full bg-gray-100" />
-          </div>
-        </div>
-        {/* Order rows */}
-        {[
-          { id: "#ORD-8821", status: "Dispatched", color: "bg-green-100 text-green-700", route: "Mumbai → Delhi", time: "2h ago" },
-          { id: "#ORD-8820", status: "Processing", color: "bg-indigo-100 text-indigo-700", route: "Bengaluru → Pune", time: "5h ago" },
-          { id: "#ORD-8819", status: "Delivered", color: "bg-emerald-100 text-emerald-700", route: "Chennai → Hyderabad", time: "1d ago" },
-          { id: "#ORD-8818", status: "Pending", color: "bg-amber-100 text-amber-700", route: "Kolkata → Patna", time: "1d ago" },
-          { id: "#ORD-8817", status: "Dispatched", color: "bg-green-100 text-green-700", route: "Ahmedabad → Surat", time: "2d ago" },
-        ].map((o, i) => (
-          <motion.div key={o.id} className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-sm border border-gray-100"
-            initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.08, duration: 0.4 }}>
-            <div className="text-xs font-mono font-bold text-gray-500 w-20 shrink-0">{o.id}</div>
-            <div className="flex-1 text-xs text-gray-600">{o.route}</div>
-            <div className={`text-xs font-semibold px-2 py-1 rounded-full ${o.color}`}>{o.status}</div>
-            <div className="text-xs text-gray-400 w-12 text-right shrink-0">{o.time}</div>
-          </motion.div>
-        ))}
-        {/* Bottom chart bar */}
-        <div className="mt-auto flex items-end gap-1 h-12">
-          {[60, 80, 55, 90, 75, 95, 70, 85, 65, 100, 78, 88].map((h, i) => (
-            <motion.div key={i} className="flex-1 rounded-t-sm bg-indigo-200"
-              initial={{ height: 0 }} animate={{ height: `${h}%` }} transition={{ delay: 0.5 + i * 0.04, duration: 0.5, ease: "easeOut" }}
-              style={{ minHeight: 4 }} />
-          ))}
-        </div>
-      </div>
-    ),
+    screen: <OrdersTabScreen />,
   },
   {
     id: "catalog",
@@ -345,48 +541,7 @@ const DEMO_TABS = [
     headline: "Millions of products, zero spreadsheet chaos",
     desc: "AI-enriched product data, bulk editing, and real-time syndication to every channel — from a single source of truth.",
     stats: [{ label: "SKUs managed", value: "10M+" }, { label: "Time-to-shelf", value: "10× faster" }],
-    screen: (
-      <div className="w-full h-full flex flex-col gap-3 p-4">
-        <div className="flex items-center gap-2 mb-1">
-          <div className="h-3 w-24 rounded-full bg-violet-100" />
-          <div className="ml-auto h-6 w-20 rounded-full bg-violet-600 opacity-80" />
-        </div>
-        {/* Product grid */}
-        <div className="grid grid-cols-3 gap-2 flex-1">
-          {[
-            { name: "Silk Kurta", sku: "SKU-001", status: "Live", img: "bg-gradient-to-br from-violet-100 to-indigo-100" },
-            { name: "Denim Jacket", sku: "SKU-002", status: "Draft", img: "bg-gradient-to-br from-blue-100 to-cyan-100" },
-            { name: "Sneakers", sku: "SKU-003", status: "Live", img: "bg-gradient-to-br from-pink-100 to-rose-100" },
-            { name: "Tote Bag", sku: "SKU-004", status: "Review", img: "bg-gradient-to-br from-amber-100 to-yellow-100" },
-            { name: "Sunglasses", sku: "SKU-005", status: "Live", img: "bg-gradient-to-br from-emerald-100 to-teal-100" },
-            { name: "Watch", sku: "SKU-006", status: "Draft", img: "bg-gradient-to-br from-orange-100 to-red-100" },
-          ].map((p, i) => (
-            <motion.div key={p.sku} className="rounded-xl overflow-hidden border border-gray-100 bg-white shadow-sm"
-              initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.07, duration: 0.4 }}>
-              <div className={`h-16 ${p.img} flex items-center justify-center`}>
-                <ShoppingBag className="w-6 h-6 text-violet-400" />
-              </div>
-              <div className="p-2">
-                <div className="text-xs font-semibold text-gray-700 truncate">{p.name}</div>
-                <div className="text-xs text-gray-400">{p.sku}</div>
-                <div className={`text-xs mt-1 font-medium ${p.status === 'Live' ? 'text-green-600' : p.status === 'Draft' ? 'text-gray-400' : 'text-amber-600'}`}>{p.status}</div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-        {/* AI enrichment bar */}
-        <div className="flex items-center gap-2 bg-violet-50 rounded-xl px-3 py-2">
-          <Sparkles className="w-4 h-4 text-violet-500 shrink-0" />
-          <div className="flex-1">
-            <div className="text-xs font-semibold text-violet-700">AI enrichment in progress</div>
-            <div className="h-1.5 bg-violet-200 rounded-full mt-1 overflow-hidden">
-              <motion.div className="h-full bg-violet-500 rounded-full" initial={{ width: 0 }} animate={{ width: "72%" }} transition={{ delay: 0.8, duration: 1.2, ease: "easeOut" }} />
-            </div>
-          </div>
-          <div className="text-xs font-bold text-violet-600">72%</div>
-        </div>
-      </div>
-    ),
+    screen: <CatalogTabScreen />,
   },
   {
     id: "analytics",
@@ -396,50 +551,7 @@ const DEMO_TABS = [
     headline: "Turn commerce data into competitive advantage",
     desc: "Real-time dashboards, predictive demand signals, and AI-powered recommendations — all in one unified view.",
     stats: [{ label: "Data freshness", value: "< 30s" }, { label: "Conversion lift", value: "+34%" }],
-    screen: (
-      <div className="w-full h-full flex flex-col gap-3 p-4">
-        <div className="flex items-center gap-2 mb-1">
-          <div className="h-3 w-28 rounded-full bg-cyan-100" />
-          <div className="ml-auto flex gap-1">
-            {["7D", "30D", "90D"].map((t, i) => (
-              <div key={t} className={`text-xs px-2 py-1 rounded-full font-semibold ${i === 1 ? 'bg-cyan-600 text-white' : 'bg-gray-100 text-gray-500'}`}>{t}</div>
-            ))}
-          </div>
-        </div>
-        {/* KPI cards */}
-        <div className="grid grid-cols-3 gap-2">
-          {[
-            { label: "Revenue", value: "₹4.2Cr", delta: "+12%", up: true },
-            { label: "Orders", value: "18,420", delta: "+8%", up: true },
-            { label: "Returns", value: "2.1%", delta: "-0.4%", up: false },
-          ].map((k, i) => (
-            <motion.div key={k.label} className="bg-white rounded-xl p-3 border border-gray-100 shadow-sm"
-              initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1, duration: 0.4 }}>
-              <div className="text-xs text-gray-400 mb-1">{k.label}</div>
-              <div className="text-sm font-bold text-gray-800">{k.value}</div>
-              <div className={`text-xs font-semibold mt-0.5 ${k.up ? 'text-green-600' : 'text-red-500'}`}>{k.delta}</div>
-            </motion.div>
-          ))}
-        </div>
-        {/* Area chart */}
-        <div className="flex-1 bg-white rounded-xl border border-gray-100 shadow-sm p-3 flex flex-col">
-          <div className="text-xs font-semibold text-gray-500 mb-2">Revenue trend</div>
-          <div className="flex-1 flex items-end gap-1">
-            {[40, 55, 45, 70, 60, 80, 65, 90, 75, 95, 85, 100].map((h, i) => (
-              <motion.div key={i} className="flex-1 rounded-t-sm"
-                style={{ background: `linear-gradient(to top, #0891B2, #67E8F9)` }}
-                initial={{ height: 0 }} animate={{ height: `${h}%` }} transition={{ delay: 0.3 + i * 0.05, duration: 0.5, ease: "easeOut" }}
-                whileHover={{ opacity: 0.8 }} />
-            ))}
-          </div>
-          <div className="flex justify-between mt-1">
-            {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map(m => (
-              <div key={m} className="text-xs text-gray-300 flex-1 text-center">{m[0]}</div>
-            ))}
-          </div>
-        </div>
-      </div>
-    ),
+    screen: <AnalyticsTabScreen />,
   },
   {
     id: "storefront",
@@ -449,60 +561,7 @@ const DEMO_TABS = [
     headline: "Storefronts that convert at every touchpoint",
     desc: "Headless PWAs, one-click checkout, AI-powered search, and personalised product discovery — built for scale.",
     stats: [{ label: "Checkout speed", value: "< 2s" }, { label: "Conversion lift", value: "3.2×" }],
-    screen: (
-      <div className="w-full h-full flex flex-col gap-3 p-4">
-        <div className="flex items-center gap-2 mb-1">
-          <div className="h-3 w-24 rounded-full bg-emerald-100" />
-          <div className="ml-auto h-6 w-20 rounded-full bg-emerald-600 opacity-80" />
-        </div>
-        {/* Storefront preview */}
-        <div className="flex gap-3 flex-1">
-          {/* Product listing */}
-          <div className="flex-1 flex flex-col gap-2">
-            <div className="text-xs font-semibold text-gray-500">Featured Products</div>
-            {[
-              { name: "Premium Kurta Set", price: "₹2,499", badge: "Bestseller", badgeColor: "bg-emerald-100 text-emerald-700" },
-              { name: "Ethnic Fusion Dress", price: "₹3,199", badge: "New", badgeColor: "bg-blue-100 text-blue-700" },
-              { name: "Casual Linen Shirt", price: "₹1,799", badge: "Sale", badgeColor: "bg-red-100 text-red-700" },
-            ].map((p, i) => (
-              <motion.div key={p.name} className="flex items-center gap-2 bg-white rounded-xl p-2 border border-gray-100 shadow-sm"
-                initial={{ opacity: 0, x: -15 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1, duration: 0.4 }}>
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-100 to-teal-100 flex items-center justify-center shrink-0">
-                  <ShoppingBag className="w-5 h-5 text-emerald-500" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="text-xs font-semibold text-gray-700 truncate">{p.name}</div>
-                  <div className="text-xs font-bold text-emerald-600">{p.price}</div>
-                </div>
-                <div className={`text-xs font-semibold px-2 py-0.5 rounded-full shrink-0 ${p.badgeColor}`}>{p.badge}</div>
-              </motion.div>
-            ))}
-          </div>
-          {/* Checkout panel */}
-          <motion.div className="w-28 bg-white rounded-xl border border-gray-100 shadow-sm p-3 flex flex-col gap-2"
-            initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4, duration: 0.5 }}>
-            <div className="text-xs font-bold text-gray-700">Quick Checkout</div>
-            <div className="text-xs text-gray-400">3 items</div>
-            <div className="text-sm font-bold text-gray-800">₹7,497</div>
-            <div className="h-px bg-gray-100" />
-            <div className="text-xs text-gray-400">Payment</div>
-            <div className="flex gap-1">
-              {["UPI", "Card"].map(m => (
-                <div key={m} className="flex-1 text-center text-xs bg-gray-50 rounded-lg py-1 font-medium text-gray-600">{m}</div>
-              ))}
-            </div>
-            <motion.div className="mt-auto bg-emerald-500 text-white text-xs font-bold text-center py-2 rounded-xl cursor-pointer"
-              whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>Pay Now</motion.div>
-          </motion.div>
-        </div>
-        {/* Search bar */}
-        <div className="flex items-center gap-2 bg-gray-50 rounded-xl px-3 py-2 border border-gray-100">
-          <Sparkles className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-          <div className="text-xs text-gray-400">AI search: &quot;ethnic wear under ₹3000&quot;</div>
-          <div className="ml-auto text-xs font-semibold text-emerald-600">24 results</div>
-        </div>
-      </div>
-    ),
+    screen: <StorefrontTabScreen />,
   },
 ];
 
@@ -753,6 +812,176 @@ function PlatformInAction() {
         </div>
       </div>
     </ScrollReveal>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIVE DASHBOARD HERO PANEL
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const BAR_DATA = [62, 78, 55, 90, 71, 95, 68, 88, 74, 100, 82, 91];
+const BAR_LABELS = ["J","F","M","A","M","J","J","A","S","O","N","D"];
+
+function AnimatedBar({ height, delay, color }: { height: number; delay: number; color: string }) {
+  return (
+    <motion.div
+      className="flex-1 rounded-t-sm"
+      style={{ background: color, minHeight: 4, transformOrigin: "bottom" }}
+      animate={{ scaleY: [0.3, 1, 0.7, 1, 0.85, 1] }}
+      transition={{ duration: 6, delay, repeat: Infinity, ease: "easeInOut", times: [0, 0.2, 0.4, 0.6, 0.8, 1] }}
+      initial={{ scaleY: 0.3 }}
+    />
+  );
+}
+
+function SpeedometerNeedle({ value }: { value: number }) {
+  const angle = -135 + (value / 100) * 270;
+  return (
+    <motion.line
+      x1="60" y1="60" x2="60" y2="20"
+      stroke="#3635F1" strokeWidth="3" strokeLinecap="round"
+      style={{ transformOrigin: "60px 60px" }}
+      animate={{ rotate: angle }}
+      transition={{ duration: 1.5, ease: "easeInOut" }}
+    />
+  );
+}
+
+function LiveOrderFeed() {
+  const orders = [
+    { id: "#8841", status: "Dispatched", city: "Mumbai", color: "#10B981" },
+    { id: "#8840", status: "Processing", city: "Delhi", color: "#3635F1" },
+    { id: "#8839", status: "Delivered", city: "Bengaluru", color: "#059669" },
+    { id: "#8838", status: "Pending", city: "Chennai", color: "#F59E0B" },
+    { id: "#8837", status: "Dispatched", city: "Kolkata", color: "#10B981" },
+  ];
+  const [visibleCount, setVisibleCount] = useState(1);
+  useEffect(() => {
+    const t = setInterval(() => setVisibleCount(c => c < orders.length ? c + 1 : 1), 1200);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className="flex flex-col gap-1.5">
+      <AnimatePresence>
+        {orders.slice(0, visibleCount).map((o, i) => (
+          <motion.div key={o.id + visibleCount}
+            initial={{ opacity: 0, x: -20, height: 0 }}
+            animate={{ opacity: 1, x: 0, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.35 }}
+            className="flex items-center gap-2 bg-white rounded-lg px-3 py-2 border border-gray-100 shadow-sm">
+            <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: o.color }} />
+            <span className="text-xs font-mono font-bold text-gray-500 w-14 shrink-0">{o.id}</span>
+            <span className="text-xs text-gray-500 flex-1">{o.city}</span>
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: o.color + "20", color: o.color }}>{o.status}</span>
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function TickingCounter({ target, suffix = "", prefix = "" }: { target: number; suffix?: string; prefix?: string }) {
+  const [val, setVal] = useState(Math.floor(target * 0.85));
+  useEffect(() => {
+    const step = Math.ceil((target - Math.floor(target * 0.85)) / 40);
+    const t = setInterval(() => {
+      setVal(v => {
+        if (v >= target) { setTimeout(() => setVal(Math.floor(target * 0.85)), 2000); return target; }
+        return Math.min(v + step, target);
+      });
+    }, 60);
+    return () => clearInterval(t);
+  }, [target]);
+  return <span>{prefix}{val.toLocaleString()}{suffix}</span>;
+}
+
+function LiveDashboardPanel() {
+  const [speedVal, setSpeedVal] = useState(72);
+  useEffect(() => {
+    const t = setInterval(() => setSpeedVal(v => {
+      const next = v + (Math.random() > 0.5 ? 3 : -3);
+      return Math.max(45, Math.min(98, next));
+    }), 1800);
+    return () => clearInterval(t);
+  }, []);
+
+  return (
+    <div className="w-full h-full bg-gray-50 p-4 flex flex-col gap-3">
+      {/* Top KPI row */}
+      <div className="grid grid-cols-3 gap-2">
+        {[
+          { label: "GMV Today", val: 24871, prefix: "₹", suffix: "", color: "#3635F1" },
+          { label: "Orders", val: 1842, prefix: "", suffix: "", color: "#059669" },
+          { label: "Conversion", val: 32, prefix: "", suffix: "%", color: "#7C3AED" },
+        ].map((k) => (
+          <div key={k.label} className="bg-white rounded-xl p-2.5 border border-gray-100 shadow-sm">
+            <div className="text-[10px] text-gray-400 mb-0.5">{k.label}</div>
+            <div className="text-sm font-extrabold" style={{ color: k.color }}>
+              <TickingCounter target={k.val} prefix={k.prefix} suffix={k.suffix} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Middle: bar chart + speedometer */}
+      <div className="flex gap-3 flex-1 min-h-0">
+        {/* Bar chart */}
+        <div className="flex-1 bg-white rounded-xl border border-gray-100 shadow-sm p-3 flex flex-col">
+          <div className="text-[10px] font-semibold text-gray-400 mb-1">Revenue trend</div>
+          <div className="flex-1 flex items-end gap-0.5" style={{ transformOrigin: "bottom" }}>
+            {BAR_DATA.map((h, i) => (
+              <div key={i} className="flex-1 flex flex-col items-center gap-0.5" style={{ height: "100%", justifyContent: "flex-end" }}>
+                <AnimatedBar height={h} delay={i * 0.1} color={`hsl(${240 + i * 3}, 80%, ${50 + i}%)`} />
+              </div>
+            ))}
+          </div>
+          <div className="flex justify-between mt-1">
+            {BAR_LABELS.map((l, idx) => <div key={idx} className="flex-1 text-center text-[9px] text-gray-300">{l}</div>)}
+          </div>
+        </div>
+
+        {/* Speedometer */}
+        <div className="w-28 bg-white rounded-xl border border-gray-100 shadow-sm p-2 flex flex-col items-center justify-center">
+          <div className="text-[10px] font-semibold text-gray-400 mb-1">Fulfilment</div>
+          <svg width="80" height="50" viewBox="0 0 120 80">
+            {/* Arc background */}
+            <path d="M 10 70 A 50 50 0 0 1 110 70" fill="none" stroke="#E5E7EB" strokeWidth="10" strokeLinecap="round" />
+            {/* Arc fill — animated */}
+            <motion.path
+              d="M 10 70 A 50 50 0 0 1 110 70"
+              fill="none" stroke="#3635F1" strokeWidth="10" strokeLinecap="round"
+              strokeDasharray="157"
+              animate={{ strokeDashoffset: 157 - (speedVal / 100) * 157 }}
+              transition={{ duration: 1.2, ease: "easeInOut" }}
+              initial={{ strokeDashoffset: 80 }}
+            />
+            {/* Needle */}
+            <motion.line
+              x1="60" y1="68" x2="60" y2="28"
+              stroke="#3635F1" strokeWidth="3" strokeLinecap="round"
+              style={{ transformOrigin: "60px 68px" }}
+              animate={{ rotate: -90 + (speedVal / 100) * 180 }}
+              transition={{ duration: 1.5, ease: "easeInOut" }}
+            />
+            <circle cx="60" cy="68" r="5" fill="#3635F1" />
+          </svg>
+          <div className="text-base font-extrabold" style={{ color: "#3635F1" }}>{speedVal}%</div>
+          <div className="text-[9px] text-gray-400">on-time rate</div>
+        </div>
+      </div>
+
+      {/* Live order feed */}
+      <div>
+        <div className="flex items-center gap-1.5 mb-1.5">
+          <motion.div className="w-2 h-2 rounded-full bg-green-500"
+            animate={{ scale: [1, 1.5, 1], opacity: [1, 0.4, 1] }}
+            transition={{ duration: 1.2, repeat: Infinity }} />
+          <span className="text-[10px] font-semibold text-gray-400">Live order feed</span>
+        </div>
+        <LiveOrderFeed />
+      </div>
+    </div>
   );
 }
 
@@ -1068,41 +1297,25 @@ export default function Home() {
               transition={{ duration: 0.9, delay: 0.4, ease: EASE }}
             >
               <TiltCard intensity={5}>
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: "rgba(54,53,241,0.12)" }}>
-                  <img
-                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-dashboard-KcgEXmTN8ACYMXRYLDfqRL.webp"
-                    alt="JCP Platform Dashboard"
-                    className="w-full h-auto"
-                    onError={(e) => { (e.target as HTMLImageElement).src = "https://placehold.co/800x500/EEF0FE/3635F1?text=JCP+Platform"; }}
-                  />
-                  {/* GIF-style animation overlays */}
-                  <ScanLine color="#3635F1" opacity={0.10} speed={4} />
-                  <HexGrid color="#3635F1" opacity={0.04} />
-                  <DataStream color="#3635F1" columns={5} />
-                  <PulseDot color="#3635F1" size={8} x="22%" y="35%" delay={0} />
-                  <PulseDot color="#8B5CF6" size={6} x="68%" y="55%" delay={0.8} />
-                  <PulseDot color="#10B981" size={7} x="45%" y="20%" delay={1.4} />
-                  <StatusBeacon label="LIVE" color="#10B981" top={12} left={12} />
-                  <CornerBrackets color="#3635F1" size={18} />
-                  {/* Floating stat badge */}
-                  <motion.div
-                    className="absolute bottom-4 left-4 px-4 py-2 rounded-xl shadow-lg border"
-                    style={{ background: "rgba(255,255,255,0.95)", borderColor: "rgba(54,53,241,0.15)" }}
-                    animate={{ y: [0, -6, 0] }}
-                    transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-                  >
-                    <div className="text-xs font-semibold text-gray-500">Orders today</div>
-                    <div className="text-xl font-extrabold" style={{ color: "#3635F1" }}>+24,871</div>
-                  </motion.div>
-                  <motion.div
-                    className="absolute top-4 right-4 px-4 py-2 rounded-xl shadow-lg border"
-                    style={{ background: "rgba(255,255,255,0.95)", borderColor: "rgba(54,53,241,0.15)" }}
-                    animate={{ y: [0, -4, 0] }}
-                    transition={{ repeat: Infinity, duration: 4, ease: "easeInOut", delay: 1 }}
-                  >
-                    <div className="text-xs font-semibold text-gray-500">Conversion rate</div>
-                    <div className="text-xl font-extrabold" style={{ color: "#3635F1" }}>3.2×</div>
-                  </motion.div>
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: "rgba(54,53,241,0.12)", height: 380 }}>
+                  {/* Browser chrome */}
+                  <div className="flex items-center gap-2 px-4 py-2.5 border-b" style={{ background: "#FFFFFF", borderColor: "#E5E7EB" }}>
+                    <div className="flex gap-1.5">
+                      <div className="w-3 h-3 rounded-full bg-red-400" />
+                      <div className="w-3 h-3 rounded-full bg-amber-400" />
+                      <div className="w-3 h-3 rounded-full bg-green-400" />
+                    </div>
+                    <div className="flex-1 mx-4 h-5 rounded-full bg-gray-100 flex items-center px-3">
+                      <span className="text-xs text-gray-400">platform.jiocommerce.io / dashboard</span>
+                    </div>
+                    <motion.div className="flex items-center gap-1 text-xs font-semibold text-green-600"
+                      animate={{ opacity: [1, 0.5, 1] }} transition={{ duration: 2, repeat: Infinity }}>
+                      <Activity className="w-3 h-3" /> LIVE
+                    </motion.div>
+                  </div>
+                  <div className="h-full" style={{ height: "calc(100% - 40px)" }}>
+                    <LiveDashboardPanel />
+                  </div>
                 </div>
               </TiltCard>
             </motion.div>

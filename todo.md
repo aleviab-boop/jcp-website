@@ -571,3 +571,14 @@
 - [ ] GlobalExpansion hero markets dashboard: add orbit ring + pulsing country dots
 - [ ] AICommerceEngine hero inference cards: already animated — add orbit ring + glow halo to hero area
 - [ ] 0 TypeScript errors, all tests pass, checkpoint saved
+
+## Rich Element-Level Hero Animations (Live Dashboard Feel)
+- [ ] Homepage hero: replace static dashboard image with animated live-dashboard SVG (animated bar chart bars growing, sweeping speedometer needle, ticking GMV counter, live order feed)
+- [ ] Platform tabs: each tab screen gets domain-specific live animations (orders flowing, inventory bars updating, analytics line drawing itself)
+- [ ] AI engine section: animated confidence score bars filling, recommendation cards cycling, model accuracy ring sweeping
+- [ ] OmnichannelRetail hero: channel sync progress bars animating, GMV donut chart segments filling, live sync counter
+- [ ] MarketplaceScale hero: seller count ticking up, order volume bar chart updating, commission ring filling
+- [ ] HyperlocalCommerce hero: delivery timer countdown, order queue streaming, speed meter needle sweeping
+- [ ] GlobalExpansion hero: world region highlights cycling, currency ticker updating, timezone clocks ticking
+- [ ] AICommerceEngine hero: recommendation score bars animating, search relevance meter sweeping, inference progress ring
+- [ ] 0 TypeScript errors, all tests pass, checkpoint saved

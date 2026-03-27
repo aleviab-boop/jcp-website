@@ -335,7 +335,13 @@ function DemandForecastCard() {
     return () => clearInterval(id);
   }, []);
   const categories = ["Fashion", "Electronics", "Beauty", "Home", "Sports", "Grocery"];
-  const [catVals] = useState([88, 72, 91, 65, 79, 84]);
+  const [catVals, setCatVals] = useState([88, 72, 91, 65, 79, 84]);
+  useEffect(() => {
+    const id2 = setInterval(() => {
+      setCatVals(prev => prev.map(v => Math.max(30, Math.min(99, Math.round(v + (Math.random() - 0.5) * 8)))));
+    }, 2200);
+    return () => clearInterval(id2);
+  }, []);
   return (
     <div className="rounded-2xl border p-5 h-full" style={{ background: "#FAFAFA", borderColor: `${A}15` }}>
       <div className="flex items-center gap-2 mb-4">
@@ -364,8 +370,8 @@ function DemandForecastCard() {
             <div className="flex-1 h-1.5 rounded-full bg-gray-100 overflow-hidden">
               <motion.div className="h-full rounded-full"
                 style={{ background: `linear-gradient(90deg, ${A}, ${A2})` }}
-                initial={{ width: 0 }} animate={{ width: `${catVals[i]}%` }}
-                transition={{ duration: 0.8, delay: i * 0.1 }} />
+                animate={{ width: `${catVals[i]}%` }}
+                transition={{ duration: 0.7, ease: "easeInOut" }} />
             </div>
             <div className="text-[10px] font-bold tabular-nums w-6 text-right" style={{ color: A }}>{catVals[i]}</div>
           </div>
