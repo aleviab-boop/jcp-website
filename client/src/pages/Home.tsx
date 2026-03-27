@@ -945,27 +945,40 @@ function LiveDashboardPanel() {
         {/* Speedometer */}
         <div className="w-28 bg-white rounded-xl border border-gray-100 shadow-sm p-2 flex flex-col items-center justify-center">
           <div className="text-[10px] font-semibold text-gray-400 mb-1">Fulfilment</div>
-          <svg width="80" height="50" viewBox="0 0 120 80">
-            {/* Arc background */}
-            <path d="M 10 70 A 50 50 0 0 1 110 70" fill="none" stroke="#E5E7EB" strokeWidth="10" strokeLinecap="round" />
-            {/* Arc fill — animated */}
+          {/*
+            SVG geometry:
+            - viewBox 0 0 100 60
+            - Centre of arc: cx=50, cy=52
+            - Radius: 38
+            - Arc spans from 180° (left) to 0° (right) — a clean semicircle
+            - Arc path: M 12 52  A 38 38 0 0 1 88 52
+            - Arc length ≈ π * 38 ≈ 119.4 → use strokeDasharray="120"
+            - Needle: line from pivot (50,52) upward to (50,16) — length 36
+              rotated from -90° (left/0%) to +90° (right/100%)
+          */}
+          <svg width="84" height="52" viewBox="0 0 100 60">
+            {/* Track arc */}
+            <path d="M 12 52 A 38 38 0 0 1 88 52"
+              fill="none" stroke="#E5E7EB" strokeWidth="8" strokeLinecap="round" />
+            {/* Filled arc — animates with speedVal */}
             <motion.path
-              d="M 10 70 A 50 50 0 0 1 110 70"
-              fill="none" stroke="#3635F1" strokeWidth="10" strokeLinecap="round"
-              strokeDasharray="157"
-              animate={{ strokeDashoffset: 157 - (speedVal / 100) * 157 }}
-              transition={{ duration: 1.2, ease: "easeInOut" }}
-              initial={{ strokeDashoffset: 80 }}
+              d="M 12 52 A 38 38 0 0 1 88 52"
+              fill="none" stroke="#3635F1" strokeWidth="8" strokeLinecap="round"
+              strokeDasharray="120"
+              animate={{ strokeDashoffset: 120 - (speedVal / 100) * 120 }}
+              initial={{ strokeDashoffset: 120 - (84 / 100) * 120 }}
+              transition={{ duration: 1.8, ease: "easeInOut" }}
             />
-            {/* Needle */}
+            {/* Needle — pivots at (50, 52), tip at (50, 16) */}
             <motion.line
-              x1="60" y1="68" x2="60" y2="28"
-              stroke="#3635F1" strokeWidth="3" strokeLinecap="round"
-              style={{ transformOrigin: "60px 68px" }}
+              x1="50" y1="52" x2="50" y2="16"
+              stroke="#1E1B4B" strokeWidth="2.5" strokeLinecap="round"
               animate={{ rotate: -90 + (speedVal / 100) * 180 }}
-              transition={{ duration: 1.5, ease: "easeInOut" }}
+              transition={{ duration: 1.8, ease: "easeInOut" }}
+              style={{ transformOrigin: "50px 52px" }}
             />
-            <circle cx="60" cy="68" r="5" fill="#3635F1" />
+            {/* Pivot dot */}
+            <circle cx="50" cy="52" r="4" fill="#3635F1" />
           </svg>
           <div className="text-base font-extrabold" style={{ color: "#3635F1" }}>{speedVal}%</div>
           <div className="text-[9px] text-gray-400">on-time rate</div>
