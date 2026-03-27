@@ -16,6 +16,11 @@
   --color-jio-navy: oklch(0.22 0.08 258);
   --color-jio-navy-light: oklch(0.28 0.08 258);
   --color-jio-slate: oklch(0.35 0.05 258);
+  /* Shopify-inspired green palette */
+  --color-jio-green: oklch(0.65 0.18 135);
+  --color-jio-green-dark: oklch(0.50 0.18 135);
+  --color-jio-green-light: oklch(0.78 0.14 135);
+  --color-jio-green-subtle: oklch(0.96 0.04 135);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -248,6 +253,39 @@
   .bg-jio-blue\/20 { background-color: oklch(0.52 0.22 258 / 0.2); }
   .shadow-jio-blue\/30 { --tw-shadow-color: oklch(0.52 0.22 258 / 0.3); }
   .border-jio-blue { border-color: oklch(0.52 0.22 258); }
+  /* Green palette utilities (Shopify-inspired) */
+  .text-jio-green { color: oklch(0.65 0.18 135); }
+  .text-jio-green-dark { color: oklch(0.50 0.18 135); }
+  .bg-jio-green { background-color: oklch(0.65 0.18 135); }
+  .bg-jio-green-dark { background-color: oklch(0.50 0.18 135); }
+  .bg-jio-green-subtle { background-color: oklch(0.96 0.04 135); }
+  .border-jio-green { border-color: oklch(0.65 0.18 135); }
+  .hover\:bg-jio-green-dark:hover { background-color: oklch(0.50 0.18 135); }
+  .ring-jio-green { --tw-ring-color: oklch(0.65 0.18 135); }
+  /* Counter animation */
+  @keyframes count-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-count-up {
+    animation: count-up 0.6s ease-out forwards;
+  }
+  /* Fade-in-up */
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-up {
+    animation: fade-in-up 0.7s ease-out forwards;
+  }
+  /* Slide-in-left */
+  @keyframes slide-in-left {
+    from { opacity: 0; transform: translateX(-24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .animate-slide-in-left {
+    animation: slide-in-left 0.6s ease-out forwards;
+  }
   /* Marquee animation */
   @keyframes marquee {
     0% { transform: translateX(0); }

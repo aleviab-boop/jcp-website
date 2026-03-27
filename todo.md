@@ -338,3 +338,25 @@
 - [x] Find official logos for ONDC, Netmeds, Tira, Ajio, Azorte and other brands with missing/broken logos
 - [x] Download and upload logos to CDN (Tira/Azorte as clean SVG wordmarks; ONDC/Netmeds/Ajio as proper SVGs)
 - [x] Update trusted_brands table with correct CDN URLs for all 5 brands
+
+## Homepage Redesign (Shopify-inspired)
+- [ ] Analyze Shopify homepage design patterns
+- [ ] Update index.css with new green/white color system and Inter/sans-serif typography
+- [ ] Update SiteHeader to match new design (white bg, green accents)
+- [ ] Rebuild hero section: bold headline, green CTA, SaaS-style illustration
+- [ ] Build features grid section (icons + text, 3-col)
+- [ ] Build interactive product tabs section
+- [ ] Build metrics/stats section (animated counters)
+- [ ] Build testimonials/social proof section
+- [ ] Build ecosystem/integrations section
+- [ ] Build final CTA section
+- [ ] Update SiteFooter to match new design
+- [ ] Ensure all sections are dynamic and interactive
+
+## Homepage Redesign (Shopify-Inspired Green Theme)
+- [x] Analyzed Shopify homepage design patterns
+- [x] Updated index.css with green/white color system (#95BF47 primary, #5E8E3E secondary)
+- [x] Rebuilt Home.tsx: hero with floating stat cards + entrance animations, animated count-up metrics, 6-feature grid, 5-tab platform section with auto-rotate + progress dots, dark video section with YouTube thumbnail, AI section with stats grid, testimonials carousel with auto-rotate, integrations grid, Editions dark banner, blog carousel, vibrant green final CTA
+- [x] Updated SiteHeader: white bg, green Request a Demo button, clean gray nav text
+- [x] Updated SiteFooter: dark #1a1a1a bg, inline SVG logo, green Platform accent
+- [x] 0 TypeScript errors, checkpoint saved

@@ -124,7 +124,7 @@ export default function SiteHeader() {
   const close = () => setOpenMenu(null);
 
   return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border/50 shadow-sm">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
       <div className="container">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -185,7 +185,7 @@ export default function SiteHeader() {
               />
             ))}
             <Link href="/pricing">
-              <button className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors py-2 px-1">
+              <button className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors py-2 px-1">
                 Pricing
               </button>
             </Link>
@@ -195,7 +195,7 @@ export default function SiteHeader() {
           <div className="hidden lg:flex items-center gap-3">
             {user?.role === "admin" ? (
               <Link href="/admin">
-                <Button variant="outline" className="gap-1.5 border-jio-blue/40 text-jio-blue hover:bg-jio-blue/10" size="sm">
+                <Button variant="outline" className="gap-1.5 border-gray-200 text-gray-700 hover:bg-gray-50" size="sm">
                   <LayoutDashboard className="w-3.5 h-3.5" /> Admin
                 </Button>
               </Link>
@@ -207,7 +207,9 @@ export default function SiteHeader() {
               </a>
             ) : null}
             <Link href="/contact-us">
-              <Button className="bg-jio-blue hover:bg-jio-blue/90 text-white gap-1.5 shadow-sm">
+              <Button className="text-white gap-1.5 shadow-sm rounded-lg" style={{ background: "#95BF47" }}
+                onMouseEnter={e => (e.currentTarget.style.background = "#5E8E3E")}
+                onMouseLeave={e => (e.currentTarget.style.background = "#95BF47")}>
                 Request a Demo <ArrowRight className="w-3.5 h-3.5" />
               </Button>
             </Link>
