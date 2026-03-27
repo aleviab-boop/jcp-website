@@ -442,3 +442,6 @@
 - [x] Identified original footer logo: JCP icon-only SVG (48x48, multicolored geometric) from jiocommerce.io
 - [x] Updated SiteFooter.tsx: replaced old monochrome SVG with original colorful JCP icon, updated copyright to "Shopsense Retail Technologies Limited", added JCP icon in bottom bar, removed Fynd branding
 - [x] Verified footer renders correctly, checkpoint saved
+
+## Remove Marketing & Promotions from Platform Section
+- [x] Remove "Marketing & Promotions" item from the platform features grid on the homepage

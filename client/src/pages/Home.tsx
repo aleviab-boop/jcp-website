@@ -115,7 +115,6 @@ const FEATURES = [
   { icon: Brain, title: "AI-Powered Intelligence", desc: "Machine learning that personalises every touchpoint — product recommendations, dynamic pricing, demand forecasting.", color: "bg-blue-50 text-blue-700" },
   { icon: Package, title: "Smart Order Management", desc: "Intelligent routing, multi-warehouse fulfilment, and SLA compliance monitoring built for enterprise scale.", color: "bg-purple-50 text-purple-700" },
   { icon: Layers, title: "Catalog at Scale", desc: "Manage millions of SKUs with AI-assisted enrichment, variant management, and real-time sync across all channels.", color: "bg-amber-50 text-amber-700" },
-  { icon: Tag, title: "Marketing & Promotions", desc: "Personalised campaigns, loyalty programmes, and coupon engines that drive repeat purchases and higher AOV.", color: "bg-rose-50 text-rose-700" },
   { icon: Globe, title: "Global Commerce", desc: "Multi-currency, multi-language storefronts with localised checkout, tax compliance, and cross-border logistics.", color: "bg-cyan-50 text-cyan-700" },
 ];
 
