@@ -496,3 +496,11 @@
 - [ ] Upload all 6 images to CDN
 - [ ] Update Home.tsx with new CDN image URLs
 - [ ] Test, verify, checkpoint saved
+
+## Platform in Action — Animated Demo Section
+- [x] Design section layout: tabbed feature screens with animated transitions between tabs
+- [x] Build PlatformInAction component with 4 feature tabs (Orders, Catalog, Analytics, Storefront)
+- [x] Add animated mock UI screens per tab (CSS-based dashboard mockups with Framer Motion)
+- [x] Add scroll-triggered entrance animation and auto-cycling tab behavior (4s interval)
+- [x] Insert section between hero and brand marquee in Home.tsx
+- [x] Verified: 0 TypeScript errors, 18/18 tests pass, checkpoint saved
