@@ -445,3 +445,8 @@
 
 ## Remove Marketing & Promotions from Platform Section
 - [x] Remove "Marketing & Promotions" item from the platform features grid on the homepage
+
+## Remove Marketing & Promotions — Footer & Platform Tabs
+- [x] Remove "Marketing & Promotions" from SiteFooter.tsx Platform links
+- [x] Remove Marketing tab from PLATFORM_TABS in Home.tsx
+- [x] Remove unused Tag import from lucide-react

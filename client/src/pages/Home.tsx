@@ -10,7 +10,7 @@ import {
 } from "framer-motion";
 import {
   ArrowRight, Play, CheckCircle2, ChevronRight, Star,
-  ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain,
+  ShoppingCart, Store, Package, BarChart3, Truck, Brain,
   Globe, Layers, Zap, TrendingUp, Sparkles, ChevronDown,
   Quote, Code2, Puzzle, ChevronLeft, RefreshCw,
   Shield, Server, Headphones, Lock, Target, Rocket,
@@ -123,7 +123,6 @@ const PLATFORM_TABS = [
   { id: "instore", label: "In-Store", icon: Store, headline: "Bring digital intelligence to every store", sub: "Smart POS, BOPIS, queue-busting mobile checkout, and real-time inventory visibility — all connected to your central platform.", points: ["Smart POS with offline mode", "Buy Online, Pick Up In-Store", "Mobile-assisted selling", "Staff performance dashboards"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-instore-saas-Fa34XripRJMxFiEQN75amE.webp", stat: { value: "40%", label: "faster checkout" }, href: "/in-store-commerce", gradient: "from-blue-500 to-indigo-600" },
   { id: "orders", label: "Order Management", icon: Package, headline: "Orchestrate orders at enterprise scale", sub: "Route orders intelligently across warehouses, dark stores, and third-party fulfilment centres — all with SLA guarantees.", points: ["Rule-based order routing", "Multi-warehouse fulfilment", "Real-time order tracking", "Automated returns processing"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-orders-saas-gYusH9sZ4xHJ5PSqp8nZsi.webp", stat: { value: "99.2%", label: "on-time delivery" }, href: "/order-management", gradient: "from-purple-500 to-violet-600" },
   { id: "catalog", label: "Catalog", icon: Layers, headline: "Manage millions of products effortlessly", sub: "AI-assisted content enrichment, bulk editing, and real-time syndication to every channel — without the spreadsheet chaos.", points: ["AI-powered content enrichment", "Bulk import & export tools", "Multi-channel syndication", "Variant & bundle management"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-catalog-saas-BjGNnELrtXCs8wUvqxbPPH.webp", stat: { value: "10×", label: "faster time-to-shelf" }, href: "/catalog-management", gradient: "from-amber-500 to-orange-600" },
-  { id: "marketing", label: "Marketing", icon: Tag, headline: "Acquire, engage, and retain customers", sub: "Personalised campaigns, loyalty programmes, and coupon engines powered by behavioural data from every touchpoint.", points: ["Personalised email & SMS", "Loyalty & rewards engine", "Coupon & discount management", "Customer segmentation AI"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-marketing-saas-7SnWiHGEtMpSRu66PAnSyF.webp", stat: { value: "2.8×", label: "ROAS improvement" }, href: "/marketing-promotions", gradient: "from-rose-500 to-pink-600" },
 ];
 
 const TESTIMONIALS = [

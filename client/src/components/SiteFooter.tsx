@@ -10,7 +10,6 @@ const FOOTER_LINKS = {
     { label: "Catalog Management", href: "/catalog-management" },
     { label: "Warehouse Management", href: "/warehouse-management" },
     { label: "Transport Management", href: "/transport-management" },
-    { label: "Marketing & Promotions", href: "/marketing-promotions" },
   ],
   Solutions: [
     { label: "AI for Commerce", href: "/ai-for-commerce" },
