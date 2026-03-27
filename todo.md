@@ -360,3 +360,16 @@
 - [x] Updated SiteHeader: white bg, green Request a Demo button, clean gray nav text
 - [x] Updated SiteFooter: dark #1a1a1a bg, inline SVG logo, green Platform accent
 - [x] 0 TypeScript errors, checkpoint saved
+
+## Homepage Animations (iventions.com Style)
+- [x] Analyze iventions.com animation patterns: scroll-triggered reveals, parallax, motion graphics, section transitions
+- [x] Install framer-motion, implement scroll-triggered fade-in/slide-in for all sections (RevealSection + stagger)
+- [x] Add parallax effects to hero (blobs, image Y-offset, scale transforms)
+- [x] Word-by-word hero headline with 3D rotateX entrance
+- [x] Spring-physics floating stat cards
+- [x] AnimatePresence tab transitions + testimonial carousel
+- [x] Staggered feature grid + integrations grid entrance
+- [x] Video thumbnail with pulsing play button ring animation
+- [x] Interactive hover animations (cards lift, scale, shadow)
+- [x] Animated CTA section with floating blobs
+- [x] 0 TypeScript errors, checkpoint saved
