@@ -468,7 +468,7 @@ export default function Home() {
             <motion.div className="relative" style={{ y: heroImageY, x: springMouseX, scale: heroImageScale }} initial={{ opacity: 0, scale: 0.92, y: 40 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease: EASE }}>
               <TiltCard className="relative" intensity={10}>
                 <div className="rounded-2xl overflow-hidden shadow-2xl shadow-gray-200/50 border border-gray-100">
-                  <motion.img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-hero-saas-Hs8GbBcxJPVKaFHyFEgxQW.webp" alt="JCP Platform Dashboard" className="w-full h-auto" />
+                  <motion.img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-hero-optimized_08614329.jpg" alt="JCP Platform Dashboard" className="w-full h-auto" />
                   {/* Shimmer overlay */}
                   <motion.div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%)" }} animate={{ x: ["-100%", "200%"] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut", repeatDelay: 3 }} />
                 </div>
@@ -512,10 +512,9 @@ export default function Home() {
             {[...brands, ...brands].map((brand: any, i: number) => (
               <motion.div key={`${brand.id}-${i}`} className="flex items-center justify-center h-14 px-6 bg-white rounded-xl border border-gray-100 shadow-sm shrink-0 min-w-[120px]" whileHover={{ scale: 1.12, y: -4, boxShadow: "0 12px 24px rgba(0,0,0,0.08)" }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
                 {brand.logoUrl ? (
-                  <img src={brand.logoUrl} alt={brand.name} className="h-7 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-500" />
-                ) : (
-                  <span className="text-sm font-semibold text-gray-400 hover:text-gray-700 transition-colors">{brand.name}</span>
-                )}
+                  <img src={brand.logoUrl} alt={brand.name} className="h-8 w-auto max-w-[140px] object-contain opacity-60 hover:opacity-100 transition-all duration-500" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; (e.target as HTMLImageElement).nextElementSibling && ((e.target as HTMLImageElement).nextElementSibling as HTMLElement).style.removeProperty('display'); }} />
+                ) : null}
+                <span className="text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors" style={brand.logoUrl ? { display: 'none' } : undefined}>{brand.name}</span>
               </motion.div>
             ))}
           </div>
@@ -769,7 +768,7 @@ export default function Home() {
               <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}>
                 <TiltCard className="relative" intensity={10}>
                   <div className="rounded-2xl overflow-hidden shadow-2xl border border-gray-100">
-                    <motion.img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ai-saas-2Y4ypQwMjcJE3JLz5GBwBW.webp" alt="AI Commerce Engine" className="w-full h-auto" whileHover={{ scale: 1.04 }} transition={{ duration: 0.5 }} />
+                    <motion.img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-ai-optimized_88a54b25.jpg" alt="AI Commerce Engine" className="w-full h-auto" whileHover={{ scale: 1.04 }} transition={{ duration: 0.5 }} />
                     <motion.div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%)" }} animate={{ x: ["-100%", "200%"] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut", repeatDelay: 3 }} />
                   </div>
                   <motion.div className="absolute -inset-4 -z-10 rounded-3xl blur-2xl" style={{ background: "linear-gradient(135deg, #8B5CF6, transparent)" }} animate={{ scale: [1, 1.05, 1], opacity: [0.1, 0.2, 0.1] }} transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }} />

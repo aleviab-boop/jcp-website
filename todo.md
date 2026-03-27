@@ -419,3 +419,13 @@
 - [x] Uploaded all 10 logos to CDN (10/10 success)
 - [x] Inserted 10 new brands with CDN logo URLs into database
 - [x] 0 TypeScript errors, checkpoint saved
+
+## Bug Fix: tRPC API returning HTML instead of JSON
+- [x] Diagnosed: 502 proxy error (PROXY_SANDBOX_NOT_FOUND) — sandbox hibernation/wake-up delay
+- [x] Not a code bug — transient infrastructure issue, request succeeded on retry 1 min later
+- [x] No code changes needed
+
+## Bug Fix: Broken Homepage Images
+- [x] Fix hero dashboard image (optimized and re-uploaded to CDN)
+- [x] Fix AI Commerce Engine image (optimized and re-uploaded to CDN)
+- [x] Fix trusted brands marquee (fixed 6 broken logos: Tira recolored for visibility, Netmeds/JioMart SVG→PNG, Yousta/JioMart Digital cropped, Jio Games replaced; removed grayscale filter; added fallback text on error)

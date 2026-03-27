@@ -1,0 +1,70 @@
+{
+  "query": "SELECT id, name, \"logoUrl\", \"displayOrder\" FROM trusted_brands ORDER BY \"displayOrder\" ASC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT id, name, \"logoUrl\", \"displayOrder\" FROM trusted_brands ORDER BY \"displayOrder\" ASC;",
+  "rows": [
+    {
+      "id": "30001",
+      "name": "Tira",
+      "logoUrl": "logoUrl",
+      "displayOrder": "displayOrder"
+    },
+    {
+      "id": "30002",
+      "name": "7-Eleven",
+      "logoUrl": "logoUrl",
+      "displayOrder": "displayOrder"
+    },
+    {
+      "id": "30003",
+      "name": "Urban Ladder",
+      "logoUrl": "logoUrl",
+      "displayOrder": "displayOrder"
+    },
+    {
+      "id": "30004",
+      "name": "Netmeds",
+      "logoUrl": "logoUrl",
+      "displayOrder": "displayOrder"
+    },
+    {
+      "id": "30005",
+      "name": "Azorte",
+      "logoUrl": "logoUrl",
+      "displayOrder": "displayOrder"
+    },
+    {
+      "id": "30006",
+      "name": "Ajio",
+      "logoUrl": "logoUrl",
+      "displayOrder": "displayOrder"
+    },
+    {
+      "id": "30007",
+      "name": "Yousta",
+      "logoUrl": "logoUrl",
+      "displayOrder": "displayOrder"
+    },
+    {
+      "id": "30008",
+      "name": "Jio Games",
+      "logoUrl": "logoUrl",
+      "displayOrder": "displayOrder"
+    },
+    {
+      "id": "30009",
+      "name": "JioMart",
+      "logoUrl": "logoUrl",
+      "displayOrder": "displayOrder"
+    },
+    {
+      "id": "30010",
+      "name": "JioMart Digital",
+      "logoUrl": "logoUrl",
+      "displayOrder": "displayOrder"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tlogoUrl\tdisplayOrder\n30001\tTira\tlogoUrl\tdisplayOrder\n30002\t7-Eleven\tlogoUrl\tdisplayOrder\n30003\tUrban Ladder\tlogoUrl\tdisplayOrder\n30004\tNetmeds\tlogoUrl\tdisplayOrder\n30005\tAzorte\tlogoUrl\tdisplayOrder\n30006\tAjio\tlogoUrl\tdisplayOrder\n30007\tYousta\tlogoUrl\tdisplayOrder\n30008\tJio Games\tlogoUrl\tdisplayOrder\n30009\tJioMart\tlogoUrl\tdisplayOrder\n30010\tJioMart Digital\tlogoUrl\tdisplayOrder\n",
+  "stderr": "",
+  "execution_time_ms": 1544
+}

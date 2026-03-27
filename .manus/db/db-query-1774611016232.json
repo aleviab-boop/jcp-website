@@ -1,0 +1,70 @@
+{
+  "query": "SELECT id, name, `logoUrl`, `displayOrder` FROM trusted_brands ORDER BY `displayOrder` ASC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT id, name, `logoUrl`, `displayOrder` FROM trusted_brands ORDER BY `displayOrder` ASC;",
+  "rows": [
+    {
+      "id": "30001",
+      "name": "Tira",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira_f865632c.png",
+      "displayOrder": "1"
+    },
+    {
+      "id": "30002",
+      "name": "7-Eleven",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/7-eleven_cdf701ed.png",
+      "displayOrder": "2"
+    },
+    {
+      "id": "30003",
+      "name": "Urban Ladder",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/urban-ladder_4a1f00f3.webp",
+      "displayOrder": "3"
+    },
+    {
+      "id": "30004",
+      "name": "Netmeds",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds_71d2ad41.svg",
+      "displayOrder": "4"
+    },
+    {
+      "id": "30005",
+      "name": "Azorte",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/azorte_ae45872d.png",
+      "displayOrder": "5"
+    },
+    {
+      "id": "30006",
+      "name": "Ajio",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio_2543f95f.png",
+      "displayOrder": "6"
+    },
+    {
+      "id": "30007",
+      "name": "Yousta",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/yousta_5750aec2.webp",
+      "displayOrder": "7"
+    },
+    {
+      "id": "30008",
+      "name": "Jio Games",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jio-games_24b37da8.png",
+      "displayOrder": "8"
+    },
+    {
+      "id": "30009",
+      "name": "JioMart",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart_d8bbfcb6.svg",
+      "displayOrder": "9"
+    },
+    {
+      "id": "30010",
+      "name": "JioMart Digital",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-digital_25659fa6.png",
+      "displayOrder": "10"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tlogoUrl\tdisplayOrder\n30001\tTira\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira_f865632c.png\t1\n30002\t7-Eleven\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/7-eleven_cdf701ed.png\t2\n30003\tUrban Ladder\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/urban-ladder_4a1f00f3.webp\t3\n30004\tNetmeds\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds_71d2ad41.svg\t4\n30005\tAzorte\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/azorte_ae45872d.png\t5\n30006\tAjio\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio_2543f95f.png\t6\n30007\tYousta\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/yousta_5750aec2.webp\t7\n30008\tJio Games\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jio-games_24b37da8.png\t8\n30009\tJioMart\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart_d8bbfcb6.svg\t9\n30010\tJioMart Digital\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-digital_25659fa6.png\t10\n",
+  "stderr": "",
+  "execution_time_ms": 1521
+}
