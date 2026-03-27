@@ -836,19 +836,6 @@ function AnimatedBar({ height, delay, color }: { height: number; delay: number; 
   );
 }
 
-function SpeedometerNeedle({ value }: { value: number }) {
-  const angle = -135 + (value / 100) * 270;
-  return (
-    <motion.line
-      x1="60" y1="60" x2="60" y2="20"
-      stroke="#3635F1" strokeWidth="3" strokeLinecap="round"
-      style={{ transformOrigin: "60px 60px" }}
-      animate={{ rotate: angle }}
-      transition={{ duration: 1.5, ease: "easeInOut" }}
-    />
-  );
-}
-
 function LiveOrderFeed() {
   const allOrders = [
     { id: "#8841", status: "Dispatched", city: "Mumbai", color: "#10B981" },
@@ -969,16 +956,7 @@ function LiveDashboardPanel() {
               initial={{ strokeDashoffset: 120 - (84 / 100) * 120 }}
               transition={{ duration: 1.8, ease: "easeInOut" }}
             />
-            {/* Needle — pivots at (50, 52), tip at (50, 16) */}
-            <motion.line
-              x1="50" y1="52" x2="50" y2="16"
-              stroke="#1E1B4B" strokeWidth="2.5" strokeLinecap="round"
-              animate={{ rotate: -90 + (speedVal / 100) * 180 }}
-              transition={{ duration: 1.8, ease: "easeInOut" }}
-              style={{ transformOrigin: "50px 52px" }}
-            />
-            {/* Pivot dot */}
-            <circle cx="50" cy="52" r="4" fill="#3635F1" />
+
           </svg>
           <div className="text-base font-extrabold" style={{ color: "#3635F1" }}>{speedVal}%</div>
           <div className="text-[9px] text-gray-400">on-time rate</div>
