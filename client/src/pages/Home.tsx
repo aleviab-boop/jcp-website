@@ -212,51 +212,40 @@ export default function Home() {
             Trusted by leading brands worldwide
           </p>
         </div>
-        {/* Marquee strip */}
-        <div className="relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-          <div className="flex gap-8 animate-marquee whitespace-nowrap">
-            {(trustedBrandsData && trustedBrandsData.length > 0 ? trustedBrandsData : brandNames.map(n => ({ name: n, logoUrl: null, websiteUrl: null, id: n }))).map((brand: any) => (
-              <a
-                key={brand.id}
-                href={brand.websiteUrl || '#'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center h-12 px-5 rounded-lg bg-background border border-border/50 hover:border-jio-blue/30 hover:shadow-sm transition-all duration-200 shrink-0"
-              >
-                {brand.logoUrl ? (
-                  <img
-                    src={brand.logoUrl}
-                    alt={brand.name}
-                    className="h-7 w-auto max-w-[100px] object-contain"
-                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden'); }}
-                  />
-                ) : null}
-                <span className={`text-xs font-semibold text-muted-foreground ${brand.logoUrl ? 'hidden' : ''}`}>{brand.name}</span>
-              </a>
-            ))}
-            {/* Duplicate for seamless loop */}
-            {(trustedBrandsData && trustedBrandsData.length > 0 ? trustedBrandsData : brandNames.map(n => ({ name: n, logoUrl: null, websiteUrl: null, id: `dup-${n}` }))).map((brand: any) => (
-              <a
-                key={`dup-${brand.id}`}
-                href={brand.websiteUrl || '#'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center h-12 px-5 rounded-lg bg-background border border-border/50 hover:border-jio-blue/30 hover:shadow-sm transition-all duration-200 shrink-0"
-                aria-hidden="true"
-              >
-                {brand.logoUrl ? (
-                  <img
-                    src={brand.logoUrl}
-                    alt={brand.name}
-                    className="h-7 w-auto max-w-[100px] object-contain"
-                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden'); }}
-                  />
-                ) : null}
-                <span className={`text-xs font-semibold text-muted-foreground ${brand.logoUrl ? 'hidden' : ''}`}>{brand.name}</span>
-              </a>
-            ))}
-          </div>
-        </div>
+        {/* Marquee strip — single deduplicated list, cloned once for seamless loop */}
+        {(() => {
+          const brands = trustedBrandsData && trustedBrandsData.length > 0
+            ? trustedBrandsData
+            : brandNames.map(n => ({ name: n, logoUrl: null, websiteUrl: null, id: n }));
+          const BrandCard = ({ brand, suffix }: { brand: any; suffix: string }) => (
+            <a
+              key={`${brand.id}-${suffix}`}
+              href={brand.websiteUrl || '#'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center h-12 px-5 rounded-lg bg-background border border-border/50 hover:border-jio-blue/30 hover:shadow-sm transition-all duration-200 shrink-0"
+              aria-hidden={suffix === 'clone' ? 'true' : undefined}
+            >
+              {brand.logoUrl ? (
+                <img
+                  src={brand.logoUrl}
+                  alt={brand.name}
+                  className="h-7 w-auto max-w-[100px] object-contain"
+                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden'); }}
+                />
+              ) : null}
+              <span className={`text-xs font-semibold text-muted-foreground ${brand.logoUrl ? 'hidden' : ''}`}>{brand.name}</span>
+            </a>
+          );
+          return (
+            <div className="relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+              <div className="flex gap-6 animate-marquee">
+                {brands.map((brand: any) => <BrandCard key={`${brand.id}-orig`} brand={brand} suffix="orig" />)}
+                {brands.map((brand: any) => <BrandCard key={`${brand.id}-clone`} brand={brand} suffix="clone" />)}
+              </div>
+            </div>
+          );
+        })()}
       </section>
 
       {/* ── Product Tabs ─────────────────────────────────────────────── */}
@@ -365,7 +354,7 @@ export default function Home() {
       </section>
 
       {/* ── Extensions Gallery ───────────────────────────────────────── */}
-      <section className="jio-section bg-background">
+      <section className="jio-section bg-background overflow-hidden">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-jio-gold/10 text-jio-gold mb-4">
@@ -378,28 +367,54 @@ export default function Home() {
               {extensions.subtitle || "Join the growing ecosystem of leading brands."}
             </p>
           </div>
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
-            {(trustedBrandsData && trustedBrandsData.length > 0 ? trustedBrandsData : brandNames.map(n => ({ name: n, logoUrl: null, websiteUrl: null, id: n }))).map((brand: any) => (
-              <a
-                key={brand.id}
-                href={brand.websiteUrl || '#'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center p-4 rounded-xl border border-border/50 bg-secondary/30 hover:bg-secondary/60 hover:border-jio-blue/20 transition-all duration-200 gap-2"
-              >
-                {brand.logoUrl ? (
-                  <img
-                    src={brand.logoUrl}
-                    alt={brand.name}
-                    className="h-8 w-auto max-w-[80px] object-contain"
-                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden'); }}
-                  />
-                ) : null}
-                <span className={`text-xs font-semibold text-muted-foreground text-center leading-tight ${brand.logoUrl ? 'hidden' : ''}`}>{brand.name}</span>
-              </a>
-            ))}
-          </div>
         </div>
+        {/* Two-row marquee: row 1 scrolls left, row 2 scrolls right */}
+        {(() => {
+          const brands = trustedBrandsData && trustedBrandsData.length > 0
+            ? trustedBrandsData
+            : brandNames.map(n => ({ name: n, logoUrl: null, websiteUrl: null, id: n }));
+          const half = Math.ceil(brands.length / 2);
+          const row1 = brands.slice(0, half);
+          const row2 = brands.slice(half);
+          const BrandTile = ({ brand, suffix }: { brand: any; suffix: string }) => (
+            <a
+              key={`${brand.id}-${suffix}`}
+              href={brand.websiteUrl || '#'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-col items-center justify-center gap-1.5 h-16 px-5 rounded-xl border border-border/50 bg-secondary/30 hover:bg-secondary/60 hover:border-jio-blue/20 transition-all duration-200 shrink-0 min-w-[110px]"
+              aria-hidden={suffix.includes('clone') ? 'true' : undefined}
+            >
+              {brand.logoUrl ? (
+                <img
+                  src={brand.logoUrl}
+                  alt={brand.name}
+                  className="h-7 w-auto max-w-[80px] object-contain"
+                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden'); }}
+                />
+              ) : null}
+              <span className={`text-xs font-semibold text-muted-foreground text-center leading-tight ${brand.logoUrl ? 'hidden' : ''}`}>{brand.name}</span>
+            </a>
+          );
+          return (
+            <div className="space-y-4">
+              {/* Row 1: left → */}
+              <div className="relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+                <div className="flex gap-4 animate-marquee">
+                  {row1.map((b: any) => <BrandTile key={`${b.id}-r1`} brand={b} suffix="r1" />)}
+                  {row1.map((b: any) => <BrandTile key={`${b.id}-r1c`} brand={b} suffix="r1c" />)}
+                </div>
+              </div>
+              {/* Row 2: ← right (reverse) */}
+              <div className="relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+                <div className="flex gap-4 animate-marquee-reverse">
+                  {row2.map((b: any) => <BrandTile key={`${b.id}-r2`} brand={b} suffix="r2" />)}
+                  {row2.map((b: any) => <BrandTile key={`${b.id}-r2c`} brand={b} suffix="r2c" />)}
+                </div>
+              </div>
+            </div>
+          );
+        })()}
       </section>
 
       {/* ── Metrics ──────────────────────────────────────────────────── */}

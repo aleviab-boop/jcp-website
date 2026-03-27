@@ -289,3 +289,8 @@
 - [x] Replace homepage navbar placeholder with official logo
 - [x] Replace newsletter email header logo with official logo
 - [x] 0 TypeScript errors, checkpoint saved
+
+## Trusted Brands Section Fix
+- [x] Remove duplicate brands from the Trusted Brands section on homepage
+- [x] Replace static grid with smooth auto-scrolling marquee animation (top strip + two-row ecosystem)
+- [x] Ensure single row of unique brands scrolling continuously
