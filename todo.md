@@ -492,10 +492,10 @@
 - [x] Verified: 18/18 tests passing, 0 TypeScript errors, all sections render correctly
 
 ## Homepage SaaS Graphics Generation
-- [ ] Generate 6 SaaS-style homepage graphics in parallel
-- [ ] Upload all 6 images to CDN
-- [ ] Update Home.tsx with new CDN image URLs
-- [ ] Test, verify, checkpoint saved
+- [x] Generate 6 SaaS-style homepage graphics in parallel
+- [x] Upload all 6 images to CDN
+- [x] Update Home.tsx with new CDN image URLs
+- [x] Test, verify, checkpoint saved
 
 ## Platform in Action — Animated Demo Section
 - [x] Design section layout: tabbed feature screens with animated transitions between tabs
@@ -504,3 +504,13 @@
 - [x] Add scroll-triggered entrance animation and auto-cycling tab behavior (4s interval)
 - [x] Insert section between hero and brand marquee in Home.tsx
 - [x] Verified: 0 TypeScript errors, 18/18 tests pass, checkpoint saved
+
+## Landing Pages Visual Update — Liquis Light Theme
+- [x] Rewrite LandingPageSections.tsx: HeroSection to light theme (white bg, dark text, Playfair serif heading, indigo accent, hero image right panel)
+- [x] Update FeatureGrid: light cards with indigo icon bg, serif section heading
+- [x] Update BenefitsSection: light bg, indigo checkmarks, serif heading
+- [x] Update MetricsSection: indigo gradient bg (replace dark navy), serif heading
+- [x] Update FAQSection: clean accordion with indigo active state, serif heading
+- [x] Update CTASection: indigo gradient bg, white text, serif heading
+- [x] Verify all 33 landing pages render correctly with new light theme
+- [x] 0 TypeScript errors, all tests pass, checkpoint saved

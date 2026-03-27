@@ -20,7 +20,7 @@ export default function ContactUs() {
 
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden jio-gradient-hero text-white py-16 md:py-20">
+      <section className="relative overflow-hidden relative bg-white py-16 md:py-20">
       {/* Hero image background */}
       <div
         className="absolute inset-0 bg-cover bg-right bg-no-repeat"
@@ -45,19 +45,19 @@ export default function ContactUs() {
         </div>
       </section>
 
-      <section className="jio-section bg-background">
+      <section className="py-16 md:py-20 bg-background">
         <div className="container">
           <div className="grid lg:grid-cols-3 gap-8">
             {/* Contact Info */}
             <div className="space-y-6">
               <div>
-                <h2 className="jio-heading-md text-foreground mb-4">Contact Information</h2>
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Contact Information</h2>
                 <p className="text-muted-foreground text-sm">Reach out to us through any of these channels. Our team typically responds within 24 hours.</p>
               </div>
               <Card className="border-border/50">
                 <CardContent className="p-5 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-jio-blue/10 flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-jio-blue" />
+                  <div className="w-10 h-10 rounded-lg bg-[#3635F1]/10 flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5 text-[#3635F1]" />
                   </div>
                   <div>
                     <h3 className="font-medium text-foreground text-sm">Email</h3>
@@ -67,8 +67,8 @@ export default function ContactUs() {
               </Card>
               <Card className="border-border/50">
                 <CardContent className="p-5 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-jio-teal/10 flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5 text-jio-teal" />
+                  <div className="w-10 h-10 rounded-lg bg-[#6464FF]/10 flex items-center justify-center shrink-0">
+                    <Phone className="w-5 h-5 text-[#6464FF]" />
                   </div>
                   <div>
                     <h3 className="font-medium text-foreground text-sm">Phone</h3>
@@ -78,8 +78,8 @@ export default function ContactUs() {
               </Card>
               <Card className="border-border/50">
                 <CardContent className="p-5 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-jio-gold/10 flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5 text-jio-gold" />
+                  <div className="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center shrink-0">
+                    <MapPin className="w-5 h-5 text-yellow-500" />
                   </div>
                   <div>
                     <h3 className="font-medium text-foreground text-sm">Office</h3>
@@ -167,7 +167,7 @@ export default function ContactUs() {
                         <Label htmlFor="message">Message</Label>
                         <Textarea id="message" placeholder="Tell us about your requirements..." rows={4} />
                       </div>
-                      <Button type="submit" className="w-full bg-jio-blue hover:bg-jio-blue/90 text-white gap-2 h-11">
+                      <Button type="submit" className="w-full bg-[#3635F1] hover:bg-[#2A29C0] text-white gap-2 h-11">
                         Submit Request <ArrowRight className="w-4 h-4" />
                       </Button>
                       <p className="text-xs text-muted-foreground text-center">

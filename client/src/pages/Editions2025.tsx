@@ -253,12 +253,12 @@ export default function Editions2025() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a0f28] via-[#0a0f28]/90 to-transparent" />
         <div className="container relative py-24 md:py-32">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-jio-gold/20 text-jio-gold border border-jio-gold/30 mb-6">
+            <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-yellow-500/20 text-yellow-500 border border-yellow-400/30 mb-6">
               <Sparkles className="w-3 h-3 mr-1.5" /> JCP Edition
             </span>
             <h1 className="text-5xl md:text-7xl font-black tracking-tight text-white leading-none mb-4">
               World's Most<br />
-              <span className="bg-gradient-to-r from-jio-teal to-jio-blue bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#6464FF] to-[#3635F1] bg-clip-text text-transparent">
                 Advanced
               </span>{" "}
               Commerce<br />Platform
@@ -269,7 +269,7 @@ export default function Editions2025() {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/contact-us">
-                <Button size="lg" className="bg-jio-gold hover:bg-jio-gold/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
+                <Button size="lg" className="bg-yellow-500 hover:bg-yellow-500/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
                   Request a Demo <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
@@ -316,7 +316,7 @@ export default function Editions2025() {
                   onClick={() => setActivePillar(p.id)}
                   className={`flex items-center gap-2 px-5 py-4 text-sm font-medium whitespace-nowrap border-b-2 transition-all ${
                     isActive
-                      ? "border-jio-blue text-jio-blue"
+                      ? "border-[#3635F1] text-[#3635F1]"
                       : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"
                   }`}
                 >
@@ -393,7 +393,7 @@ export default function Editions2025() {
       <section className="py-16 md:py-24 bg-background">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-jio-blue/10 text-jio-blue mb-4">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#3635F1]/10 text-[#3635F1] mb-4">
               Editions 2025
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-4">
@@ -431,7 +431,7 @@ export default function Editions2025() {
       </section>
 
       {/* ── CTA ──────────────────────────────────────────────────────── */}
-      <section className="py-16 md:py-24 jio-gradient-hero text-white">
+      <section className="py-16 md:py-24 relative bg-white">
         <div className="container text-center">
           <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
             Ready to Experience Editions 2025?
@@ -441,7 +441,7 @@ export default function Editions2025() {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/contact-us">
-              <Button size="lg" className="bg-jio-gold hover:bg-jio-gold/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
+              <Button size="lg" className="bg-yellow-500 hover:bg-yellow-500/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
                 Request a Demo <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>

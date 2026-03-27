@@ -28,7 +28,7 @@ export default function BlogDetail() {
     return (
       <SiteLayout>
         <div className="min-h-[60vh] flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-jio-blue" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#3635F1]" />
           <span className="ml-3 text-muted-foreground">Loading article...</span>
         </div>
       </SiteLayout>
@@ -57,7 +57,7 @@ export default function BlogDetail() {
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="jio-gradient-hero text-white py-12 md:py-16">
+      <section className="relative bg-white py-12 md:py-16">
         <div className="container">
           <Link href="/blog" className="inline-flex items-center text-sm text-white/60 hover:text-white mb-6 gap-1">
             <ArrowLeft className="w-4 h-4" /> Back to Blog
@@ -65,7 +65,7 @@ export default function BlogDetail() {
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-4 flex-wrap">
               {post.category && (
-                <span className="text-xs font-medium text-jio-blue bg-white/90 px-3 py-1 rounded-full">
+                <span className="text-xs font-medium text-[#3635F1] bg-white/90 px-3 py-1 rounded-full">
                   {post.category}
                 </span>
               )}
@@ -129,7 +129,7 @@ export default function BlogDetail() {
       <section className="py-12 bg-background">
         <div className="container">
           <div className="max-w-3xl mx-auto">
-            <article className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-jio-blue prose-strong:text-foreground prose-li:text-muted-foreground">
+            <article className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-[#3635F1] prose-strong:text-foreground prose-li:text-muted-foreground">
               <Streamdown>{post.htmlContent || post.content || ""}</Streamdown>
             </article>
 
@@ -159,9 +159,9 @@ export default function BlogDetail() {
 
             {/* SEO Metadata (visible for admin) */}
             {(post.metaTitle || post.metaDescription) && (
-              <Card className="mt-8 border-jio-blue/20 bg-jio-blue/5">
+              <Card className="mt-8 border-[#3635F1]/20 bg-[#3635F1]/5">
                 <CardContent className="p-4">
-                  <h4 className="text-sm font-semibold text-jio-blue mb-2">SEO Metadata</h4>
+                  <h4 className="text-sm font-semibold text-[#3635F1] mb-2">SEO Metadata</h4>
                   {post.metaTitle && (
                     <p className="text-xs text-muted-foreground mb-1"><strong>Title:</strong> {post.metaTitle}</p>
                   )}
@@ -176,14 +176,14 @@ export default function BlogDetail() {
       </section>
 
       {/* CTA */}
-      <section className="jio-section jio-gradient-blue text-white">
+      <section className="py-16 md:py-20 text-white">
         <div className="container text-center">
-          <h2 className="jio-heading-lg text-white mb-4">Want More Insights?</h2>
-          <p className="jio-body text-white/70 mb-8 max-w-2xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Want More Insights?</h2>
+          <p className="text-base leading-relaxed text-white/70 mb-8 max-w-2xl mx-auto">
             Explore our full library of commerce insights, technology deep-dives, and industry analysis.
           </p>
           <Link href="/blog">
-            <Button size="lg" className="bg-white text-jio-blue hover:bg-white/90 gap-2">
+            <Button size="lg" className="bg-white text-[#3635F1] hover:bg-white/90 gap-2">
               Browse All Articles <ArrowLeft className="w-4 h-4 rotate-180" />
             </Button>
           </Link>

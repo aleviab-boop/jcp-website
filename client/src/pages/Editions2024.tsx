@@ -223,7 +223,7 @@ export default function Editions2024() {
             </span>
             <h1 className="text-5xl md:text-7xl font-black tracking-tight text-white leading-none mb-4">
               World's Most<br />
-              <span className="bg-gradient-to-r from-jio-teal to-jio-blue bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#6464FF] to-[#3635F1] bg-clip-text text-transparent">
                 Advanced
               </span>{" "}
               Commerce<br />Platform
@@ -234,7 +234,7 @@ export default function Editions2024() {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/editions-2025">
-                <Button size="lg" className="bg-jio-gold hover:bg-jio-gold/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
+                <Button size="lg" className="bg-yellow-500 hover:bg-yellow-500/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
                   See Editions 2025 <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
@@ -251,7 +251,7 @@ export default function Editions2024() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-2xl">
             {stats.map((s) => (
               <div key={s.label}>
-                <p className="text-3xl font-extrabold text-jio-gold">{s.value}</p>
+                <p className="text-3xl font-extrabold text-yellow-500">{s.value}</p>
                 <p className="text-sm text-white/60">{s.label}</p>
               </div>
             ))}
@@ -272,7 +272,7 @@ export default function Editions2024() {
                   onClick={() => setActivePillar(p.id)}
                   className={`flex items-center gap-2 px-5 py-4 text-sm font-medium whitespace-nowrap border-b-2 transition-all ${
                     isActive
-                      ? "border-jio-blue text-jio-blue"
+                      ? "border-[#3635F1] text-[#3635F1]"
                       : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"
                   }`}
                 >
@@ -349,7 +349,7 @@ export default function Editions2024() {
       <section className="py-16 md:py-24 bg-background">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-jio-blue/10 text-jio-blue mb-4">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#3635F1]/10 text-[#3635F1] mb-4">
               Editions 2024
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-4">
@@ -387,7 +387,7 @@ export default function Editions2024() {
       </section>
 
       {/* ── CTA ──────────────────────────────────────────────────────── */}
-      <section className="py-16 md:py-24 jio-gradient-hero text-white">
+      <section className="py-16 md:py-24 relative bg-white">
         <div className="container text-center">
           <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
             Ready for What's Next?
@@ -397,7 +397,7 @@ export default function Editions2024() {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/editions-2025">
-              <Button size="lg" className="bg-jio-gold hover:bg-jio-gold/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
+              <Button size="lg" className="bg-yellow-500 hover:bg-yellow-500/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
                 Editions 2025 <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>

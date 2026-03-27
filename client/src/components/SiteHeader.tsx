@@ -96,8 +96,8 @@ function NavDropdown({ label, items, isOpen, onToggle, onClose }: DropdownProps)
               return (
                 <Link key={item.href} href={item.href} onClick={onClose}>
                     <div className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#F7F8FA] transition-colors cursor-pointer group">
-                    <div className="w-8 h-8 rounded-lg bg-jio-blue/10 flex items-center justify-center shrink-0 group-hover:bg-jio-blue/20 transition-colors mt-0.5">
-                      <Icon className="w-4 h-4 text-jio-blue" />
+                    <div className="w-8 h-8 rounded-lg bg-[#3635F1]/10 flex items-center justify-center shrink-0 group-hover:bg-[#3635F1]/20 transition-colors mt-0.5">
+                      <Icon className="w-4 h-4 text-[#3635F1]" />
                     </div>
                     <div>
                       <p className="text-sm font-medium text-gray-800">{item.label}</p>
@@ -245,7 +245,7 @@ export default function SiteHeader() {
                       return (
                         <Link key={item.href} href={item.href} onClick={() => { setMobileOpen(false); close(); }}>
                             <div className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-500 hover:text-[#3635F1] rounded-lg hover:bg-gray-50 cursor-pointer">
-                            <Icon className="w-4 h-4 text-jio-blue shrink-0" />
+                            <Icon className="w-4 h-4 text-[#3635F1] shrink-0" />
                             {item.label}
                           </div>
                         </Link>
@@ -261,7 +261,7 @@ export default function SiteHeader() {
               <div className="pt-3 border-t border-gray-100 space-y-2">
               {user?.role === "admin" && (
                 <Link href="/admin" onClick={() => setMobileOpen(false)}>
-                  <Button variant="outline" className="w-full gap-2 border-jio-blue/40 text-jio-blue">
+                  <Button variant="outline" className="w-full gap-2 border-[#3635F1]/40 text-[#3635F1]">
                     <LayoutDashboard className="w-4 h-4" /> Admin Dashboard
                   </Button>
                 </Link>
@@ -274,7 +274,7 @@ export default function SiteHeader() {
                 </a>
               )}
               <Link href="/contact-us" onClick={() => setMobileOpen(false)}>
-                <Button className="w-full bg-jio-blue hover:bg-jio-blue/90 text-white">Request a Demo</Button>
+                <Button className="w-full bg-[#3635F1] hover:bg-[#2A29C0] text-white">Request a Demo</Button>
               </Link>
             </div>
           </div>

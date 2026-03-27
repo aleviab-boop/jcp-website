@@ -30,7 +30,7 @@ const stats = [
 export default function AboutUs() {
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden jio-gradient-hero text-white py-16 md:py-24">
+      <section className="relative overflow-hidden relative bg-white py-16 md:py-24">
       {/* Hero image background */}
       <div
         className="absolute inset-0 bg-cover bg-right bg-no-repeat"
@@ -50,7 +50,7 @@ export default function AboutUs() {
               </span>
               <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-6">
                 Building the Future of{" "}
-                <span className="bg-gradient-to-r from-jio-teal to-jio-blue bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#6464FF] to-[#3635F1] bg-clip-text text-transparent">
                   Unified Commerce
                 </span>
               </h1>
@@ -58,7 +58,7 @@ export default function AboutUs() {
                 Jio Commerce, powered by Fynd, is India's leading unified commerce platform. We help enterprise brands transform their retail operations with AI-driven technology that connects every channel, touchpoint, and customer interaction.
               </p>
               <Link href="/contact-us">
-                <Button size="lg" className="bg-jio-blue hover:bg-jio-blue/90 text-white gap-2 h-12 px-6">
+                <Button size="lg" className="bg-[#3635F1] hover:bg-[#2A29C0] text-white gap-2 h-12 px-6">
                   Join Our Journey <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
@@ -78,16 +78,16 @@ export default function AboutUs() {
       </section>
 
       {/* Mission */}
-      <section className="jio-section bg-background">
+      <section className="py-16 md:py-20 bg-background">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-jio-blue/10 text-jio-blue mb-4">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#3635F1]/10 text-[#3635F1] mb-4">
               Our Mission
             </span>
-            <h2 className="jio-heading-lg text-foreground mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-6">
               Democratize Commerce Technology for Every Brand
             </h2>
-            <p className="jio-body text-muted-foreground leading-relaxed">
+            <p className="text-base leading-relaxed text-muted-foreground leading-relaxed">
               We believe every brand—regardless of size—deserves access to world-class commerce technology. Our mission is to build the most comprehensive, AI-powered unified commerce platform that enables brands to deliver exceptional customer experiences across every channel.
             </p>
           </div>
@@ -95,10 +95,10 @@ export default function AboutUs() {
       </section>
 
       {/* Values */}
-      <section className="jio-section bg-secondary/30">
+      <section className="py-16 md:py-20 bg-secondary/30">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="jio-heading-lg text-foreground mb-4">Our Values</h2>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">Our Values</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((value) => {
@@ -106,8 +106,8 @@ export default function AboutUs() {
               return (
                 <Card key={value.title} className="text-center border-border/50">
                   <CardContent className="p-6">
-                    <div className="w-12 h-12 rounded-xl bg-jio-blue/10 flex items-center justify-center mx-auto mb-4">
-                      <Icon className="w-6 h-6 text-jio-blue" />
+                    <div className="w-12 h-12 rounded-xl bg-[#3635F1]/10 flex items-center justify-center mx-auto mb-4">
+                      <Icon className="w-6 h-6 text-[#3635F1]" />
                     </div>
                     <h3 className="font-semibold text-foreground mb-2">{value.title}</h3>
                     <p className="text-sm text-muted-foreground">{value.description}</p>
@@ -120,22 +120,22 @@ export default function AboutUs() {
       </section>
 
       {/* Timeline */}
-      <section className="jio-section bg-background">
+      <section className="py-16 md:py-20 bg-background">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="jio-heading-lg text-foreground mb-4">Our Journey</h2>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">Our Journey</h2>
           </div>
           <div className="max-w-3xl mx-auto">
             {milestones.map((milestone, i) => (
               <div key={milestone.year} className="flex gap-6 mb-8 last:mb-0">
                 <div className="flex flex-col items-center">
-                  <div className="w-12 h-12 rounded-full bg-jio-blue flex items-center justify-center text-white font-bold text-sm shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-[#3635F1] flex items-center justify-center text-white font-bold text-sm shrink-0">
                     {milestone.year.slice(2)}
                   </div>
-                  {i < milestones.length - 1 && <div className="w-0.5 h-full bg-jio-blue/20 mt-2" />}
+                  {i < milestones.length - 1 && <div className="w-0.5 h-full bg-[#3635F1]/20 mt-2" />}
                 </div>
                 <div className="pb-8">
-                  <p className="text-xs font-medium text-jio-blue mb-1">{milestone.year}</p>
+                  <p className="text-xs font-medium text-[#3635F1] mb-1">{milestone.year}</p>
                   <h3 className="font-semibold text-foreground mb-1">{milestone.title}</h3>
                   <p className="text-sm text-muted-foreground">{milestone.description}</p>
                 </div>
@@ -146,27 +146,27 @@ export default function AboutUs() {
       </section>
 
       {/* Powered by Fynd */}
-      <section className="jio-section bg-secondary/30">
+      <section className="py-16 md:py-20 bg-secondary/30">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center">
             <div className="flex items-center justify-center gap-3 mb-6">
-              <Building className="w-8 h-8 text-jio-blue" />
-              <h2 className="jio-heading-lg text-foreground">Powered by Fynd</h2>
+              <Building className="w-8 h-8 text-[#3635F1]" />
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">Powered by Fynd</h2>
             </div>
-            <p className="jio-body text-muted-foreground leading-relaxed mb-6">
+            <p className="text-base leading-relaxed text-muted-foreground leading-relaxed mb-6">
               Jio Commerce is built and operated by Fynd (Shopsense Retail Technologies), India's leading omnichannel platform company. Founded in 2012, Fynd has been at the forefront of retail technology innovation, connecting offline stores to the digital world and building the infrastructure that powers India's largest retail networks.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <div className="flex items-center gap-2 bg-background rounded-lg px-4 py-2 border border-border/50">
-                <Award className="w-4 h-4 text-jio-gold" />
+                <Award className="w-4 h-4 text-yellow-500" />
                 <span className="text-sm font-medium text-foreground">Reliance-backed</span>
               </div>
               <div className="flex items-center gap-2 bg-background rounded-lg px-4 py-2 border border-border/50">
-                <Users className="w-4 h-4 text-jio-blue" />
+                <Users className="w-4 h-4 text-[#3635F1]" />
                 <span className="text-sm font-medium text-foreground">1000+ Engineers</span>
               </div>
               <div className="flex items-center gap-2 bg-background rounded-lg px-4 py-2 border border-border/50">
-                <Sparkles className="w-4 h-4 text-jio-teal" />
+                <Sparkles className="w-4 h-4 text-[#6464FF]" />
                 <span className="text-sm font-medium text-foreground">AI-First Approach</span>
               </div>
             </div>
@@ -175,15 +175,15 @@ export default function AboutUs() {
       </section>
 
       {/* CTA */}
-      <section className="jio-section jio-gradient-blue text-white">
+      <section className="py-16 md:py-20 text-white">
         <div className="container text-center">
-          <h2 className="jio-heading-lg text-white mb-4">Join Our Mission</h2>
-          <p className="jio-body text-white/70 mb-8 max-w-2xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Join Our Mission</h2>
+          <p className="text-base leading-relaxed text-white/70 mb-8 max-w-2xl mx-auto">
             Whether you're a brand looking to transform your commerce or a talented individual looking to make an impact, we'd love to hear from you.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/contact-us">
-              <Button size="lg" className="bg-white text-jio-blue hover:bg-white/90 gap-2 h-12 px-6">
+              <Button size="lg" className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 h-12 px-6">
                 Contact Us <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>

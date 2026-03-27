@@ -132,9 +132,9 @@ function getSectionIcon(type: string, index: number) {
 }
 
 const sectionColors = [
-  { bg: "bg-jio-blue/10", text: "text-jio-blue" },
-  { bg: "bg-jio-teal/10", text: "text-jio-teal" },
-  { bg: "bg-jio-gold/10", text: "text-jio-gold" },
+  { bg: "bg-[#3635F1]/10", text: "text-[#3635F1]" },
+  { bg: "bg-[#6464FF]/10", text: "text-[#6464FF]" },
+  { bg: "bg-yellow-500/10", text: "text-yellow-500" },
   { bg: "bg-purple-100", text: "text-purple-600" },
   { bg: "bg-emerald-100", text: "text-emerald-600" },
   { bg: "bg-rose-100", text: "text-rose-600" },
@@ -153,7 +153,7 @@ export default function DynamicLandingPage() {
     return (
       <SiteLayout>
         <div className="min-h-[60vh] flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-jio-blue" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#3635F1]" />
           <span className="ml-3 text-muted-foreground">Loading page...</span>
         </div>
       </SiteLayout>
@@ -182,8 +182,8 @@ export default function DynamicLandingPage() {
 
   // Determine hero gradient
   const gradientMap: Record<string, string> = {
-    blue: "from-jio-blue via-blue-700 to-blue-900",
-    teal: "from-jio-teal via-teal-700 to-teal-900",
+    blue: "from-[#3635F1] via-blue-700 to-blue-900",
+    teal: "from-[#6464FF] via-teal-700 to-teal-900",
     purple: "from-purple-600 via-purple-700 to-purple-900",
     green: "from-emerald-600 via-emerald-700 to-emerald-900",
   };
@@ -204,7 +204,7 @@ export default function DynamicLandingPage() {
             <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
               {page.heroTitle || page.title}
               {page.heroHighlight && (
-                <span className="text-jio-gold"> {page.heroHighlight as string}</span>
+                <span className="text-yellow-500"> {page.heroHighlight as string}</span>
               )}
             </h1>
             <p className="text-lg text-white/70 leading-relaxed mb-8">
@@ -212,7 +212,7 @@ export default function DynamicLandingPage() {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/contact-us">
-                <Button size="lg" className="bg-white text-jio-blue hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
+                <Button size="lg" className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
                   Get Started <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
@@ -233,7 +233,7 @@ export default function DynamicLandingPage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
               {heroStats.map((stat, i) => (
                 <div key={i}>
-                  <p className="text-3xl md:text-4xl font-extrabold text-jio-blue mb-1">{stat.value}</p>
+                  <p className="text-3xl md:text-4xl font-extrabold text-[#3635F1] mb-1">{stat.value}</p>
                   <p className="text-sm text-muted-foreground">{stat.label}</p>
                 </div>
               ))}
@@ -250,10 +250,10 @@ export default function DynamicLandingPage() {
         // Content section (markdown)
         if (section.type === "content" && section.items[0]?.description) {
           return (
-            <section key={sectionIndex} className="jio-section bg-background">
+            <section key={sectionIndex} className="py-16 md:py-20 bg-background">
               <div className="container">
                 <div className="max-w-4xl mx-auto">
-                  <article className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-jio-blue">
+                  <article className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-[#3635F1]">
                     <Streamdown>{section.items[0].description}</Streamdown>
                   </article>
                 </div>
@@ -265,17 +265,17 @@ export default function DynamicLandingPage() {
         // FAQ section
         if (section.type === "faq") {
           return (
-            <section key={sectionIndex} className={`jio-section ${isAlt ? "bg-secondary/30" : "bg-background"}`}>
+            <section key={sectionIndex} className={`py-16 md:py-20 ${isAlt ? "bg-secondary/30" : "bg-background"}`}>
               <div className="container">
                 <div className="text-center max-w-2xl mx-auto mb-12">
-                  <h2 className="jio-heading-lg text-foreground mb-4">{section.title}</h2>
-                  {section.subtitle && <p className="jio-body text-muted-foreground">{section.subtitle}</p>}
+                  <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">{section.title}</h2>
+                  {section.subtitle && <p className="text-base leading-relaxed text-muted-foreground">{section.subtitle}</p>}
                 </div>
                 <div className="max-w-3xl mx-auto space-y-4">
                   {section.items.map((item, i) => (
                     <div key={i} className="p-5 rounded-xl bg-background border border-border/50">
                       <div className="flex items-start gap-3">
-                        <HelpCircle className="w-5 h-5 text-jio-blue shrink-0 mt-0.5" />
+                        <HelpCircle className="w-5 h-5 text-[#3635F1] shrink-0 mt-0.5" />
                         <div>
                           <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>
                           <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
@@ -292,12 +292,12 @@ export default function DynamicLandingPage() {
         // CTA section
         if (section.type === "cta") {
           return (
-            <section key={sectionIndex} className="jio-section jio-gradient-blue text-white">
+            <section key={sectionIndex} className="py-16 md:py-20 text-white">
               <div className="container text-center">
-                <h2 className="jio-heading-lg text-white mb-4">{section.title}</h2>
-                {section.subtitle && <p className="jio-body text-white/70 mb-8 max-w-2xl mx-auto">{section.subtitle}</p>}
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">{section.title}</h2>
+                {section.subtitle && <p className="text-base leading-relaxed text-white/70 mb-8 max-w-2xl mx-auto">{section.subtitle}</p>}
                 <Link href="/contact-us">
-                  <Button size="lg" className="bg-white text-jio-blue hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
+                  <Button size="lg" className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
                     Get Started <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>
@@ -311,12 +311,12 @@ export default function DynamicLandingPage() {
         const useCards = section.type === "benefits" || section.type === "how_it_works" || section.items.every(i => i.description.length > 60);
 
         return (
-          <section key={sectionIndex} className={`jio-section ${isAlt ? "bg-secondary/30" : "bg-background"}`}>
+          <section key={sectionIndex} className={`py-16 md:py-20 ${isAlt ? "bg-secondary/30" : "bg-background"}`}>
             <div className="container">
               <div className="text-center max-w-2xl mx-auto mb-12">
-                <h2 className="jio-heading-lg text-foreground mb-4">{section.title}</h2>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">{section.title}</h2>
                 {section.subtitle && (
-                  <p className="jio-body text-muted-foreground">{section.subtitle}</p>
+                  <p className="text-base leading-relaxed text-muted-foreground">{section.subtitle}</p>
                 )}
               </div>
 
@@ -358,17 +358,17 @@ export default function DynamicLandingPage() {
       })}
 
       {/* Final CTA (always present) */}
-      <section className="jio-section jio-gradient-blue text-white">
+      <section className="py-16 md:py-20 text-white">
         <div className="container text-center">
-          <h2 className="jio-heading-lg text-white mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">
             Ready to Get Started with {page.title}?
           </h2>
-          <p className="jio-body text-white/70 mb-8 max-w-2xl mx-auto">
+          <p className="text-base leading-relaxed text-white/70 mb-8 max-w-2xl mx-auto">
             Transform your commerce operations with our enterprise-grade solutions. Request a personalized demo today.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/contact-us">
-              <Button size="lg" className="bg-white text-jio-blue hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
+              <Button size="lg" className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
                 Request a Demo <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>

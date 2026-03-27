@@ -10,8 +10,8 @@ const plans = [
     icon: Zap,
     price: "Custom",
     description: "For growing brands ready to scale their commerce operations.",
-    color: "text-jio-teal",
-    borderColor: "border-jio-teal/30",
+    color: "text-[#6464FF]",
+    borderColor: "border-[#6464FF]/30",
     features: [
       "Up to 3 storefronts",
       "eCommerce & catalog management",
@@ -31,8 +31,8 @@ const plans = [
     icon: Building2,
     price: "Custom",
     description: "For enterprise retailers requiring full omnichannel capabilities.",
-    color: "text-jio-blue",
-    borderColor: "border-jio-blue/50",
+    color: "text-[#3635F1]",
+    borderColor: "border-[#3635F1]/50",
     features: [
       "Unlimited storefronts",
       "Full omnichannel suite",
@@ -54,8 +54,8 @@ const plans = [
     icon: Globe,
     price: "Custom",
     description: "For multinational retailers with complex cross-border requirements.",
-    color: "text-jio-gold",
-    borderColor: "border-jio-gold/30",
+    color: "text-yellow-500",
+    borderColor: "border-yellow-400/30",
     features: [
       "Everything in Enterprise",
       "Multi-currency & multi-language",
@@ -76,7 +76,7 @@ export default function Pricing() {
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-jio-navy via-jio-navy/90 to-jio-blue/20 text-white py-20 px-6">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#3635F1] via-[#3635F1]/90 to-[#3635F1]/20 text-white py-20 px-6">
       {/* Hero image background */}
       <div
         className="absolute inset-0 bg-cover bg-right bg-no-repeat"
@@ -90,7 +90,7 @@ export default function Pricing() {
       />
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm mb-6">
-            <Zap className="w-4 h-4 text-jio-gold" />
+            <Zap className="w-4 h-4 text-yellow-500" />
             <span>Flexible Pricing for Every Scale</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
@@ -111,11 +111,11 @@ export default function Pricing() {
               return (
                 <Card
                   key={plan.name}
-                  className={`relative ${plan.featured ? "border-2 border-jio-blue shadow-xl shadow-jio-blue/10 scale-105" : "border"} ${plan.borderColor}`}
+                  className={`relative ${plan.featured ? "border-2 border-[#3635F1] shadow-xl shadow-[#3635F1]/10 scale-105" : "border"} ${plan.borderColor}`}
                 >
                   {plan.featured && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                      <span className="bg-jio-blue text-white text-xs font-semibold px-4 py-1 rounded-full">
+                      <span className="bg-[#3635F1] text-white text-xs font-semibold px-4 py-1 rounded-full">
                         Most Popular
                       </span>
                     </div>
@@ -142,7 +142,7 @@ export default function Pricing() {
                     </ul>
                     <Link href={plan.href}>
                       <Button
-                        className={`w-full ${plan.featured ? "bg-jio-blue hover:bg-jio-blue/90 text-white" : ""}`}
+                        className={`w-full ${plan.featured ? "bg-[#3635F1] hover:bg-[#2A29C0] text-white" : ""}`}
                         variant={plan.featured ? "default" : "outline"}
                       >
                         {plan.cta}
@@ -178,13 +178,13 @@ export default function Pricing() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 px-6 bg-gradient-to-r from-jio-blue to-jio-teal text-white text-center">
+      <section className="py-16 px-6 bg-gradient-to-r from-[#3635F1] to-[#6464FF] text-white text-center">
         <h2 className="text-3xl font-bold mb-4">Ready to Get Started?</h2>
         <p className="text-white/80 mb-8 max-w-xl mx-auto">
           Talk to our commerce experts to find the right plan for your business.
         </p>
         <Link href="/contact-us">
-          <Button size="lg" className="bg-white text-jio-blue hover:bg-white/90">
+          <Button size="lg" className="bg-white text-[#3635F1] hover:bg-white/90">
             Request a Demo <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
         </Link>
