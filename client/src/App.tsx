@@ -52,6 +52,12 @@ import Editions2025 from "./pages/Editions2025";
 import Editions2024 from "./pages/Editions2024";
 import ProfessionalServices from "./pages/ProfessionalServices";
 
+// Use-case landing pages
+import OmnichannelRetail from "./pages/OmnichannelRetail";
+import MarketplaceScale from "./pages/MarketplaceScale";
+import HyperlocalCommerce from "./pages/HyperlocalCommerce";
+import GlobalExpansion from "./pages/GlobalExpansion";
+
 // Dynamic & Admin pages
 import DynamicLandingPage from "./pages/DynamicLandingPage";
 import AdminDashboard from "./pages/AdminDashboard";
@@ -107,6 +113,12 @@ function Router() {
       <Route path="/editions-2025" component={Editions2025} />
       <Route path="/editions-2024" component={Editions2024} />
       <Route path="/professional-services" component={ProfessionalServices} />
+
+      {/* Use-case landing pages */}
+      <Route path="/solutions/omnichannel-retail" component={OmnichannelRetail} />
+      <Route path="/solutions/marketplace" component={MarketplaceScale} />
+      <Route path="/solutions/quick-commerce" component={HyperlocalCommerce} />
+      <Route path="/solutions/global-expansion" component={GlobalExpansion} />
 
       {/* Dynamic & Admin */}
       <Route path="/landing/:slug" component={DynamicLandingPage} />

@@ -538,3 +538,12 @@
 - [x] Integrations grid: alternating rotate-in entrance
 - [x] MagneticButton on all primary CTAs (AI engine, integrations, CTA section)
 - [x] 0 TypeScript errors, all 18 tests pass, checkpoint saved
+
+## Four Use-Case Landing Pages
+- [x] OmnichannelRetail.tsx — hero, features, metrics, benefits, FAQ, CTA
+- [x] MarketplaceScale.tsx — hero, features, metrics, benefits, FAQ, CTA
+- [x] HyperlocalCommerce.tsx — hero, features, metrics, benefits, FAQ, CTA
+- [x] GlobalExpansion.tsx — hero, features, metrics, benefits, FAQ, CTA
+- [x] Wire all four into App.tsx routes
+- [x] Update use-cases section in Home.tsx to link to new pages (links already set in USE_CASES data)
+- [x] 0 TypeScript errors, all 18 tests pass, checkpoint saved
