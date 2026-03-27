@@ -330,9 +330,80 @@ const DEMO_TABS = [
   },
 ];
 
+/* ─── Video Demo Modal ─────────────────────────────────────────────────────── */
+function VideoModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", handleKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen, onClose]);
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          key="video-modal-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8"
+          style={{ background: "rgba(10, 10, 20, 0.88)", backdropFilter: "blur(14px)" }}
+          onClick={onClose}
+        >
+          <motion.div
+            key="video-modal-panel"
+            initial={{ opacity: 0, scale: 0.92, y: 32 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.92, y: 32 }}
+            transition={{ duration: 0.35, ease: EASE }}
+            className="relative w-full max-w-5xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close button */}
+            <button
+              onClick={onClose}
+              aria-label="Close demo video"
+              className="absolute -top-10 right-0 flex items-center gap-1.5 text-white/70 hover:text-white transition-colors text-sm font-medium"
+            >
+              <span>Close</span>
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            {/* Video container — 16:9 aspect ratio */}
+            <div
+              className="relative rounded-2xl overflow-hidden shadow-2xl"
+              style={{ paddingBottom: "56.25%", height: 0, border: "1px solid rgba(255,255,255,0.12)" }}
+            >
+              <iframe
+                className="absolute inset-0 w-full h-full"
+                src="https://www.youtube.com/embed/EnWBBhnEhSo?autoplay=1&rel=0&modestbranding=1&color=white"
+                title="Jio Commerce Platform — Full Walkthrough Demo"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+            {/* Caption */}
+            <p className="mt-3 text-center text-white/50 text-sm">
+              Jio Commerce Platform — Full Walkthrough Demo &nbsp;·&nbsp; Powered by Fynd
+            </p>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 function PlatformInAction() {
   const [activeTab, setActiveTab] = useState(0);
   const [isAutoCycling, setIsAutoCycling] = useState(true);
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
   const inView = useFMInView(sectionRef, { once: false, amount: 0.3 });
 
@@ -355,7 +426,28 @@ function PlatformInAction() {
           <span className="liquis-chapter-label block mb-3">Platform in Action</span>
           <h2 className="liquis-heading-lg" style={{ color: "#141414" }}>See the platform work for you</h2>
           <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">Explore how JCP powers every layer of enterprise commerce — from orders to analytics to storefronts.</p>
+          {/* Watch demo button */}
+          <div className="mt-6 flex justify-center">
+            <motion.button
+              onClick={() => setIsVideoOpen(true)}
+              className="group inline-flex items-center gap-3 px-6 py-3 rounded-full font-semibold text-sm"
+              style={{ background: "#3635F1", color: "#FFFFFF", boxShadow: "0 4px 20px rgba(54,53,241,0.30)" }}
+              whileHover={{ scale: 1.04, boxShadow: "0 6px 28px rgba(54,53,241,0.45)" }}
+              whileTap={{ scale: 0.97 }}
+            >
+              <span
+                className="flex items-center justify-center w-8 h-8 rounded-full transition-transform group-hover:scale-110"
+                style={{ background: "rgba(255,255,255,0.20)" }}
+              >
+                <Play className="w-4 h-4 fill-white text-white ml-0.5" />
+              </span>
+              Watch full platform demo
+              <span className="text-white/60 font-normal text-xs">6 min</span>
+            </motion.button>
+          </div>
         </div>
+        {/* Video modal */}
+        <VideoModal isOpen={isVideoOpen} onClose={() => setIsVideoOpen(false)} />
 
         {/* Tab selector */}
         <div className="flex flex-wrap justify-center gap-2 mb-10">

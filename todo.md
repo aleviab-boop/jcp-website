@@ -514,3 +514,11 @@
 - [x] Update CTASection: indigo gradient bg, white text, serif heading
 - [x] Verify all 33 landing pages render correctly with new light theme
 - [x] 0 TypeScript errors, all tests pass, checkpoint saved
+
+## Video Demo Modal — Platform in Action
+- [x] Add VideoModal component to Home.tsx (Framer Motion AnimatePresence, backdrop blur, close on Escape/click-outside)
+- [x] Add "Watch demo" button to Platform in Action section header (Play icon, indigo style)
+- [x] Wire modal open/close state in PlatformInAction component
+- [x] Embed YouTube demo video (jiocommerce.io product tour) in modal with responsive 16:9 iframe
+- [x] Add keyboard accessibility (Escape to close, focus trap)
+- [x] 0 TypeScript errors, all tests pass, checkpoint saved
