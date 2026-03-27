@@ -434,3 +434,23 @@ export const newsletterScheduledSends = mysqlTable("newsletter_scheduled_sends",
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 export type NewsletterScheduledSend = typeof newsletterScheduledSends.$inferSelect;
+
+// ─── Newsletter Platform Highlights ───────────────────────────────────────────
+export const newsletterPlatformHighlights = mysqlTable("newsletter_platform_highlights", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 255 }).notNull(),
+  subtitle: varchar("subtitle", { length: 255 }),
+  description: text("description").notNull(),
+  imageUrl: text("imageUrl"),                          // CDN URL for the hero image
+  ctaText: varchar("ctaText", { length: 128 }).default("Learn More"),
+  ctaUrl: varchar("ctaUrl", { length: 2048 }),
+  featureKey: varchar("featureKey", { length: 128 }).notNull().unique(), // e.g. "omni-pos", "ai-commerce"
+  displayOrder: int("displayOrder").notNull().default(0),
+  isActive: boolean("isActive").notNull().default(true),
+  usedCount: int("usedCount").notNull().default(0),
+  lastUsedAt: timestamp("lastUsedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type PlatformHighlight = typeof newsletterPlatformHighlights.$inferSelect;
+export type InsertPlatformHighlight = typeof newsletterPlatformHighlights.$inferInsert;

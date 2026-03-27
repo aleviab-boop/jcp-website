@@ -17,7 +17,9 @@ import {
 } from "../../drizzle/schema";
 import { eq, and } from "drizzle-orm";
 import { generateNewsletterHtml } from "./newsletterEmailTemplate";
+import type { PlatformHighlightData } from "./newsletterEmailTemplate";
 import type { PerformanceMetrics } from "./newsletterSlackWatcher";
+import { getNextHighlight, markHighlightUsed } from "./platformHighlights";
 
 const GMAIL_USER = process.env.GMAIL_USER;
 const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD;
@@ -128,6 +130,26 @@ export async function sendCampaign(
     return { sent: 0, failed: 0, skipped: 0, errors: ["No active subscribers found"] };
   }
 
+  // Fetch the next platform highlight (least-recently-used rotation)
+  let platformHighlight: PlatformHighlightData | null = null;
+  try {
+    const h = await getNextHighlight();
+    if (h) {
+      platformHighlight = {
+        title: h.title,
+        subtitle: h.subtitle,
+        description: h.description,
+        imageUrl: h.imageUrl,
+        ctaText: h.ctaText,
+        ctaUrl: h.ctaUrl,
+      };
+      // Mark as used only for production sends (not test)
+      if (!testEmail) await markHighlightUsed(h.id);
+    }
+  } catch (e) {
+    console.warn("[NewsletterSender] Could not load platform highlight:", e);
+  }
+
   // Mark campaign as sending
   if (!testEmail) {
     await db
@@ -163,13 +185,14 @@ export async function sendCampaign(
     const token = !testEmail && recipient.id > 0 ? generateTrackingToken() : undefined;
     const pixelUrl = token ? trackingPixelUrl(token) : undefined;
 
-    // Generate personalised HTML with tracking pixel
+    // Generate personalised HTML with tracking pixel and platform highlight
     const html = generateNewsletterHtml(
       metrics,
       campaign.subject,
       unsubscribeUrl,
       SITE_URL,
-      pixelUrl
+      pixelUrl,
+      platformHighlight
     );
 
     const result = await sendNewsletterEmail(recipient.email, campaign.subject, html);

@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import { Link } from "wouter";
 import AdminNewsletter from "./AdminNewsletter";
 import AdminSmartSchedule from "./AdminSmartSchedule";
+import AdminHighlights from "./AdminHighlights";
 
 // ─── Sidebar Nav Config ──────────────────────────────────────────────────────
 const NAV_SECTIONS = [
@@ -44,6 +45,7 @@ const NAV_SECTIONS = [
   { id: "trustedbrands", label: "Trusted Brands",  icon: Globe },
   { id: "newsletter",    label: "Newsletter",       icon: Newspaper },
   { id: "smartschedule", label: "Smart Scheduling",  icon: Sparkles },
+  { id: "highlights",    label: "Highlights",        icon: Sparkles },
 ];
 
 // ─── Status Badge ────────────────────────────────────────────────────────────
@@ -1978,6 +1980,7 @@ export default function AdminDashboard() {
     trustedbrands: <TrustedBrandsSection />,
     newsletter: <NewsletterSection />,
     smartschedule: <AdminSmartSchedule />,
+    highlights: <AdminHighlights />,
   };
 
   return (

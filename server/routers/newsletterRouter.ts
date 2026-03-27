@@ -15,6 +15,12 @@ import {
 import { eq, desc, and, sql } from "drizzle-orm";
 import { randomBytes } from "crypto";
 import { watchNewsletterChannel, parseNewsletterCsv } from "../services/newsletterSlackWatcher";
+import {
+  listAllHighlights,
+  getNextHighlight,
+  seedPlatformHighlights,
+} from "../services/platformHighlights";
+import { newsletterPlatformHighlights } from "../../drizzle/schema";
 import { sendCampaign, renderCampaignPreview } from "../services/newsletterSender";
 import { analyzeOpenRates } from "../services/smartScheduler";
 import { newsletterScheduledSends } from "../../drizzle/schema";
@@ -421,5 +427,83 @@ export const newsletterRouter = router({
         .where(eq(newsletterCampaigns.id, input.campaignId));
 
       return { ok: true, subject, periodLabel };
+    }),
+
+  // ── Platform Highlights ──────────────────────────────────────────────────────
+
+  listHighlights: protectedProcedure.query(async () => {
+    return listAllHighlights();
+  }),
+
+  getNextHighlight: protectedProcedure.query(async () => {
+    return getNextHighlight();
+  }),
+
+  seedHighlights: protectedProcedure.mutation(async () => {
+    const count = await seedPlatformHighlights();
+    return { inserted: count };
+  }),
+
+  toggleHighlight: protectedProcedure
+    .input(z.object({ id: z.number(), isActive: z.boolean() }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
+      await db
+        .update(newsletterPlatformHighlights)
+        .set({ isActive: input.isActive })
+        .where(eq(newsletterPlatformHighlights.id, input.id));
+      return { ok: true };
+    }),
+
+  updateHighlight: protectedProcedure
+    .input(z.object({
+      id: z.number(),
+      title: z.string().optional(),
+      subtitle: z.string().optional(),
+      description: z.string().optional(),
+      imageUrl: z.string().optional(),
+      ctaText: z.string().optional(),
+      ctaUrl: z.string().optional(),
+    }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
+      const { id, ...updates } = input;
+      await db
+        .update(newsletterPlatformHighlights)
+        .set(updates)
+        .where(eq(newsletterPlatformHighlights.id, id));
+      return { ok: true };
+    }),
+
+  previewHighlightEmail: protectedProcedure
+    .input(z.object({ highlightId: z.number() }))
+    .query(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
+      const [h] = await db
+        .select()
+        .from(newsletterPlatformHighlights)
+        .where(eq(newsletterPlatformHighlights.id, input.highlightId))
+        .limit(1);
+      if (!h) throw new TRPCError({ code: "NOT_FOUND", message: "Highlight not found" });
+      const { generateNewsletterHtml } = await import("../services/newsletterEmailTemplate");
+      const html = generateNewsletterHtml(
+        null,
+        `Platform Spotlight: ${h.title}`,
+        "#",
+        "https://jiocommerce.io",
+        undefined,
+        {
+          title: h.title,
+          subtitle: h.subtitle,
+          description: h.description,
+          imageUrl: h.imageUrl,
+          ctaText: h.ctaText,
+          ctaUrl: h.ctaUrl,
+        }
+      );
+      return { html };
     }),
 });

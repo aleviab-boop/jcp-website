@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE `newsletter_platform_highlights` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`title` varchar(255) NOT NULL,\n\t`subtitle` varchar(255),\n\t`description` text NOT NULL,\n\t`imageUrl` text,\n\t`ctaText` varchar(128) DEFAULT 'Learn More',\n\t`ctaUrl` varchar(2048),\n\t`featureKey` varchar(128) NOT NULL,\n\t`displayOrder` int NOT NULL DEFAULT 0,\n\t`isActive` boolean NOT NULL DEFAULT true,\n\t`usedCount` int NOT NULL DEFAULT 0,\n\t`lastUsedAt` timestamp,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n\tCONSTRAINT `newsletter_platform_highlights_id` PRIMARY KEY(`id`),\n\tCONSTRAINT `newsletter_platform_highlights_featureKey_unique` UNIQUE(`featureKey`)\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute CREATE TABLE `newsletter_platform_highlights` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`title` varchar(255) NOT NULL,\n\t`subtitle` varchar(255),\n\t`description` text NOT NULL,\n\t`imageUrl` text,\n\t`ctaText` varchar(128) DEFAULT 'Learn More',\n\t`ctaUrl` varchar(2048),\n\t`featureKey` varchar(128) NOT NULL,\n\t`displayOrder` int NOT NULL DEFAULT 0,\n\t`isActive` boolean NOT NULL DEFAULT true,\n\t`usedCount` int NOT NULL DEFAULT 0,\n\t`lastUsedAt` timestamp,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n\tCONSTRAINT `newsletter_platform_highlights_id` PRIMARY KEY(`id`),\n\tCONSTRAINT `newsletter_platform_highlights_featureKey_unique` UNIQUE(`featureKey`)\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1690
+}

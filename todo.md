@@ -253,3 +253,26 @@
 - [x] Null-safe fallback: campaigns without CSV show 'No Metrics Available' message
 - [x] Test end-to-end: upload CSV → campaign updated → send test → email delivered with full data
 - [x] All 18 tests pass, 0 TypeScript errors, checkpoint saved
+
+## Newsletter Platform Highlight Section
+- [ ] DB table: newsletter_platform_highlights (id, title, subtitle, description, imageUrl, ctaText, ctaUrl, featureKey, displayOrder, isActive, usedCount, lastUsedAt)
+- [ ] Seed 15+ platform highlights covering all major JCP features (OmniPOS, AI Commerce, Order Management, etc.)
+- [ ] Generate hero images for each highlight (enterprise SaaS style, 600x300 email-safe)
+- [ ] Upload images to CDN via manus-upload-file --webdev
+- [ ] Update email template: add Platform Highlight section with image, headline, description, CTA button
+- [ ] Rotation logic: pick the least-recently-used active highlight for each campaign
+- [ ] Admin UI: manage highlights (list, add, edit, toggle active, preview, reorder)
+- [ ] tRPC procedures: listHighlights, addHighlight, updateHighlight, toggleHighlight, deleteHighlight, getNextHighlight
+- [ ] Test end-to-end: send test email with highlight section rendered
+- [ ] TypeScript 0 errors, vitest passing, checkpoint saved
+
+## Newsletter Platform Highlights Feature
+- [x] DB schema: newsletter_platform_highlights table (title, subtitle, description, imageUrl, ctaText, ctaUrl, isActive, usedCount, lastUsedAt, displayOrder, featureKey)
+- [x] Seeded 15 JCP platform highlights with content (AI Catalog, Smart Inventory, Omnichannel, etc.)
+- [x] Generated 15 hero images (600x300px, enterprise SaaS style) via parallel image generation
+- [x] Uploaded all 15 hero images to CDN via manus-upload-file --webdev
+- [x] Updated email template: Platform Spotlight section with hero image + title + subtitle + description + CTA button
+- [x] Rotation logic: getNextHighlight() returns least-recently-used active highlight; markHighlightUsed() updates lastUsedAt + usedCount
+- [x] tRPC procedures: listHighlights, getNextHighlight, seedHighlights, toggleHighlight, updateHighlight, previewHighlightEmail
+- [x] Admin UI: Highlights section in sidebar with card grid (thumbnail + content + stats), toggle, edit dialog, email preview, next-in-rotation banner
+- [x] All 18 tests pass, 0 TypeScript errors, checkpoint saved

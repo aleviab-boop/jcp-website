@@ -86,12 +86,22 @@ const EMPTY_METRICS: PerformanceMetrics = {
   },
 };
 
+export interface PlatformHighlightData {
+  title: string;
+  subtitle?: string | null;
+  description: string;
+  imageUrl?: string | null;
+  ctaText?: string | null;
+  ctaUrl?: string | null;
+}
+
 export function generateNewsletterHtml(
   metricsRaw: PerformanceMetrics | null | undefined,
   subject: string,
   unsubscribeUrl: string,
   siteUrl = "https://jiocommerce.io",
-  trackingPixelUrl?: string
+  trackingPixelUrl?: string,
+  platformHighlight?: PlatformHighlightData | null
 ): string {
   const metrics: PerformanceMetrics = {
     ...EMPTY_METRICS,
@@ -277,6 +287,37 @@ ${hasMtd ? `
       </div>
     </div>
 `}
+
+    <!-- PLATFORM HIGHLIGHT -->
+${platformHighlight ? `
+    <div style="margin:28px 0 0;">
+      <div style="font-size:13px;font-weight:700;color:${JCP_DARK};text-transform:uppercase;
+        letter-spacing:0.6px;border-bottom:2px solid #d4a843;padding-bottom:8px;margin-bottom:18px;">
+        ✨&nbsp; Platform Spotlight
+      </div>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:10px;overflow:hidden;border:1px solid #e8edf5;">
+        <tr>
+          ${platformHighlight.imageUrl ? `
+          <td width="220" style="vertical-align:top;padding:0;">
+            <img src="${platformHighlight.imageUrl}" width="220" alt="${platformHighlight.title}"
+              style="display:block;width:220px;height:160px;object-fit:cover;border-radius:10px 0 0 10px;" />
+          </td>` : ''}
+          <td style="padding:20px 22px;vertical-align:middle;background:#f8faff;border-radius:${platformHighlight.imageUrl ? '0 10px 10px 0' : '10px'};">
+            <div style="font-size:10px;font-weight:700;color:#d4a843;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Feature Highlight</div>
+            <div style="font-size:17px;font-weight:700;color:${JCP_DARK};line-height:1.3;margin-bottom:4px;">${platformHighlight.title}</div>
+            ${platformHighlight.subtitle ? `<div style="font-size:12px;color:#6b7280;margin-bottom:10px;font-style:italic;">${platformHighlight.subtitle}</div>` : ''}
+            <div style="font-size:13px;color:#374151;line-height:1.65;margin-bottom:14px;">${platformHighlight.description}</div>
+            ${platformHighlight.ctaUrl ? `
+            <a href="${platformHighlight.ctaUrl.startsWith('http') ? platformHighlight.ctaUrl : siteUrl + platformHighlight.ctaUrl}"
+               style="display:inline-block;background:${JCP_PRIMARY};color:#ffffff;text-decoration:none;
+                      font-size:12px;font-weight:600;padding:8px 20px;border-radius:5px;letter-spacing:0.3px;">
+              ${platformHighlight.ctaText ?? 'Learn More'} →
+            </a>` : ''}
+          </td>
+        </tr>
+      </table>
+    </div>
+` : ''}
 
     <!-- CTA BUTTON -->
     <div style="text-align:center;margin:24px 0 8px;">
