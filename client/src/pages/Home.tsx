@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback, useEffect, useMemo } from "react";
+import React, { useRef, useState, useCallback, useEffect, useMemo } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -1013,6 +1013,373 @@ const FEATURES = [
   { icon: Globe, title: "Global Commerce", desc: "Multi-currency, multi-language storefronts with localised checkout, tax compliance, and cross-border logistics." },
 ];
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   PLATFORM TAB ANIMATED SCREENS — "Every channel, one platform"
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+function ECommerceScreen() {
+  const [cartCount, setCartCount] = useState(3);
+  const [checkoutStep, setCheckoutStep] = useState(0);
+  const [searchIdx, setSearchIdx] = useState(0);
+  const queries = ["ethnic wear under ₹3000", "running shoes size 10", "gifts for her", "office formals"];
+  const products = [
+    { name: "Premium Kurta Set", price: "₹2,499", badge: "Bestseller", color: "#059669", stock: 24 },
+    { name: "Ethnic Fusion Dress", price: "₹3,199", badge: "New", color: "#3635F1", stock: 8 },
+    { name: "Casual Linen Shirt", price: "₹1,799", badge: "Sale", color: "#DC2626", stock: 51 },
+    { name: "Silk Saree", price: "₹5,499", badge: "Trending", color: "#7C3AED", stock: 12 },
+  ];
+  const steps = ["Cart", "Address", "Payment", "Confirm"];
+  useEffect(() => {
+    const t1 = setInterval(() => setCartCount(v => v >= 8 ? 1 : v + 1), 2800);
+    const t2 = setInterval(() => setCheckoutStep(v => (v + 1) % 4), 3200);
+    const t3 = setInterval(() => setSearchIdx(v => (v + 1) % queries.length), 2400);
+    return () => { clearInterval(t1); clearInterval(t2); clearInterval(t3); };
+  }, []);
+  return (
+    <div className="w-full h-full flex flex-col gap-3 p-5 bg-white rounded-2xl" style={{ minHeight: 380 }}>
+      {/* Browser bar */}
+      <div className="flex items-center gap-2 bg-gray-50 rounded-xl px-3 py-2 border border-gray-100">
+        <div className="flex gap-1">
+          <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
+          <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+          <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
+        </div>
+        <div className="flex-1 bg-white rounded-lg px-3 py-1 text-[10px] text-gray-400 border border-gray-100 flex items-center gap-1">
+          <Sparkles className="w-3 h-3 text-indigo-400" />
+          <AnimatePresence mode="wait">
+            <motion.span key={searchIdx} initial={{ opacity: 0, y: 3 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -3 }} transition={{ duration: 0.25 }}>
+              {queries[searchIdx]}
+            </motion.span>
+          </AnimatePresence>
+        </div>
+        <motion.div className="relative" animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 0.4, delay: 0 }} key={cartCount}>
+          <ShoppingCart className="w-4 h-4 text-indigo-600" />
+          <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-indigo-600 text-white text-[8px] font-bold flex items-center justify-center">{cartCount}</span>
+        </motion.div>
+      </div>
+      {/* Product grid */}
+      <div className="grid grid-cols-2 gap-2 flex-1">
+        {products.map((p, i) => (
+          <motion.div key={p.name}
+            className="bg-gray-50 rounded-xl p-3 border border-gray-100 flex flex-col gap-1.5 cursor-pointer"
+            whileHover={{ scale: 1.02, borderColor: "#3635F1" }}
+            animate={{ borderColor: i === checkoutStep ? "#3635F1" : "#F3F4F6" }}
+            transition={{ duration: 0.3 }}>
+            <div className="h-16 rounded-lg flex items-center justify-center" style={{ background: p.color + "15" }}>
+              <ShoppingBag className="w-7 h-7" style={{ color: p.color }} />
+            </div>
+            <div className="text-[10px] font-semibold text-gray-800 truncate">{p.name}</div>
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold" style={{ color: p.color }}>{p.price}</span>
+              <span className="text-[9px] px-1.5 py-0.5 rounded-full font-semibold" style={{ background: p.color + "20", color: p.color }}>{p.badge}</span>
+            </div>
+            <div className="text-[9px] text-gray-400">{p.stock} in stock</div>
+          </motion.div>
+        ))}
+      </div>
+      {/* Checkout progress */}
+      <div className="bg-indigo-50 rounded-xl px-4 py-2.5 border border-indigo-100">
+        <div className="flex items-center justify-between mb-1.5">
+          {steps.map((s, i) => (
+            <div key={s} className="flex items-center gap-1">
+              <motion.div className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold"
+                animate={{ background: i <= checkoutStep ? "#3635F1" : "#E5E7EB", color: i <= checkoutStep ? "#fff" : "#9CA3AF" }}
+                transition={{ duration: 0.4 }}>{i + 1}</motion.div>
+              <span className={`text-[9px] font-medium ${i <= checkoutStep ? "text-indigo-700" : "text-gray-400"}`}>{s}</span>
+              {i < 3 && <div className="w-4 h-px bg-gray-200 mx-1" />}
+            </div>
+          ))}
+        </div>
+        <motion.div className="h-1 bg-indigo-200 rounded-full overflow-hidden">
+          <motion.div className="h-full bg-indigo-600 rounded-full"
+            animate={{ width: `${((checkoutStep + 1) / 4) * 100}%` }}
+            transition={{ duration: 0.6, ease: "easeInOut" }} />
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+function InStoreScreen() {
+  const [txIdx, setTxIdx] = useState(0);
+  const [syncPct, setSyncPct] = useState(78);
+  const [staffIdx, setStaffIdx] = useState(0);
+  const transactions = [
+    { id: "TXN-4821", item: "Silk Kurta", amount: "₹2,499", method: "UPI", color: "#059669" },
+    { id: "TXN-4822", item: "Sneakers", amount: "₹4,199", method: "Card", color: "#3635F1" },
+    { id: "TXN-4823", item: "Sunglasses", amount: "₹1,299", method: "Cash", color: "#7C3AED" },
+    { id: "TXN-4824", item: "Tote Bag", amount: "₹899", method: "UPI", color: "#0891B2" },
+    { id: "TXN-4825", item: "Watch", amount: "₹8,999", method: "EMI", color: "#DC2626" },
+  ];
+  const staff = [
+    { name: "Priya S.", sales: "₹24,800", txns: 18, pct: 82 },
+    { name: "Rahul M.", sales: "₹19,200", txns: 14, pct: 64 },
+    { name: "Anita K.", sales: "₹31,500", txns: 23, pct: 100 },
+  ];
+  useEffect(() => {
+    const t1 = setInterval(() => setTxIdx(v => (v + 1) % transactions.length), 1600);
+    const t2 = setInterval(() => setSyncPct(v => v >= 100 ? 45 : v + 3), 400);
+    const t3 = setInterval(() => setStaffIdx(v => (v + 1) % staff.length), 2200);
+    return () => { clearInterval(t1); clearInterval(t2); clearInterval(t3); };
+  }, []);
+  const tx = transactions[txIdx];
+  return (
+    <div className="w-full h-full flex flex-col gap-3 p-5 bg-white rounded-2xl" style={{ minHeight: 380 }}>
+      {/* POS header */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-xl bg-indigo-100 flex items-center justify-center">
+            <Store className="w-4 h-4 text-indigo-600" />
+          </div>
+          <div>
+            <div className="text-xs font-bold text-gray-800">JCP Smart POS</div>
+            <div className="text-[10px] text-gray-400">Store #042 · Mumbai</div>
+          </div>
+        </div>
+        <motion.div className="flex items-center gap-1 text-[10px] font-semibold text-green-600"
+          animate={{ opacity: [1, 0.5, 1] }} transition={{ duration: 1.8, repeat: Infinity }}>
+          <div className="w-1.5 h-1.5 rounded-full bg-green-500" /> ONLINE
+        </motion.div>
+      </div>
+      {/* Live transaction */}
+      <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
+        <div className="text-[10px] font-semibold text-gray-400 mb-2">Latest Transaction</div>
+        <AnimatePresence mode="wait">
+          <motion.div key={tx.id}
+            initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.3 }}
+            className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: tx.color + "15" }}>
+              <ShoppingBag className="w-5 h-5" style={{ color: tx.color }} />
+            </div>
+            <div className="flex-1">
+              <div className="text-xs font-bold text-gray-800">{tx.item}</div>
+              <div className="text-[10px] text-gray-400">{tx.id} · {tx.method}</div>
+            </div>
+            <div className="text-sm font-extrabold" style={{ color: tx.color }}>{tx.amount}</div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      {/* Inventory sync */}
+      <div className="flex items-center gap-3 bg-blue-50 rounded-xl px-3 py-2 border border-blue-100">
+        <RefreshCw className="w-4 h-4 text-blue-500 shrink-0" style={{ animation: "spin 2s linear infinite" }} />
+        <div className="flex-1">
+          <div className="text-[10px] font-semibold text-blue-700">Inventory sync</div>
+          <div className="h-1.5 bg-blue-200 rounded-full mt-1 overflow-hidden">
+            <motion.div className="h-full bg-blue-500 rounded-full" animate={{ width: `${syncPct}%` }} transition={{ duration: 0.3 }} />
+          </div>
+        </div>
+        <div className="text-xs font-bold text-blue-600">{syncPct}%</div>
+      </div>
+      {/* Staff leaderboard */}
+      <div className="flex-1">
+        <div className="text-[10px] font-semibold text-gray-400 mb-2">Staff Performance</div>
+        <div className="flex flex-col gap-1.5">
+          {staff.map((s, i) => (
+            <motion.div key={s.name} className="flex items-center gap-2"
+              animate={{ opacity: i === staffIdx ? 1 : 0.55 }} transition={{ duration: 0.4 }}>
+              <div className="w-6 h-6 rounded-full bg-indigo-100 flex items-center justify-center text-[9px] font-bold text-indigo-600">{s.name[0]}</div>
+              <div className="flex-1">
+                <div className="flex justify-between mb-0.5">
+                  <span className="text-[10px] font-semibold text-gray-700">{s.name}</span>
+                  <span className="text-[10px] font-bold text-indigo-600">{s.sales}</span>
+                </div>
+                <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                  <motion.div className="h-full bg-indigo-400 rounded-full"
+                    animate={{ width: `${s.pct}%` }} transition={{ duration: 0.8, delay: i * 0.1 }} />
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function OrderMgmtScreen() {
+  const [orders, setOrders] = useState([
+    { id: "#9201", item: "Silk Kurta", stage: 0, city: "Mumbai", wh: "WH-North" },
+    { id: "#9202", item: "Sneakers", stage: 1, city: "Delhi", wh: "WH-Central" },
+    { id: "#9203", item: "Sunglasses", stage: 2, city: "Bengaluru", wh: "WH-South" },
+    { id: "#9204", item: "Watch", stage: 3, city: "Chennai", wh: "WH-South" },
+  ]);
+  const [routeIdx, setRouteIdx] = useState(0);
+  const stages = ["Placed", "Packed", "Shipped", "Delivered"];
+  const stageColors = ["#F59E0B", "#3635F1", "#0891B2", "#059669"];
+  const routes = [
+    { from: "WH-North", to: "Delhi", sla: "4.2h", cost: "₹48" },
+    { from: "WH-South", to: "Chennai", sla: "2.8h", cost: "₹32" },
+    { from: "WH-Central", to: "Mumbai", sla: "5.1h", cost: "₹55" },
+  ];
+  useEffect(() => {
+    const t1 = setInterval(() => {
+      setOrders(prev => prev.map(o => ({ ...o, stage: (o.stage + 1) % 4 })));
+    }, 2000);
+    const t2 = setInterval(() => setRouteIdx(v => (v + 1) % routes.length), 2600);
+    return () => { clearInterval(t1); clearInterval(t2); };
+  }, []);
+  const route = routes[routeIdx];
+  return (
+    <div className="w-full h-full flex flex-col gap-3 p-5 bg-white rounded-2xl" style={{ minHeight: 380 }}>
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <span className="text-xs font-bold text-gray-800">Order Routing Engine</span>
+        <motion.span className="text-[10px] font-semibold text-green-600 flex items-center gap-1"
+          animate={{ opacity: [1, 0.4, 1] }} transition={{ duration: 1.5, repeat: Infinity }}>
+          <span className="w-1.5 h-1.5 rounded-full bg-green-500" /> LIVE
+        </motion.span>
+      </div>
+      {/* Order pipeline */}
+      <div className="flex flex-col gap-1.5 flex-1">
+        {orders.map((o) => (
+          <div key={o.id} className="flex items-center gap-2 bg-gray-50 rounded-xl px-3 py-2 border border-gray-100">
+            <span className="text-[10px] font-mono font-bold text-gray-500 w-12 shrink-0">{o.id}</span>
+            <span className="text-[10px] text-gray-600 flex-1 truncate">{o.item} · {o.city}</span>
+            <div className="flex gap-0.5">
+              {stages.map((s, si) => (
+                <motion.div key={s}
+                  className="h-1.5 w-6 rounded-full"
+                  animate={{ background: si <= o.stage ? stageColors[o.stage] : "#E5E7EB" }}
+                  transition={{ duration: 0.4 }} />
+              ))}
+            </div>
+            <AnimatePresence mode="wait">
+              <motion.span key={o.stage}
+                className="text-[9px] font-semibold px-2 py-0.5 rounded-full shrink-0"
+                style={{ background: stageColors[o.stage] + "20", color: stageColors[o.stage] }}
+                initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.25 }}>
+                {stages[o.stage]}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+        ))}
+      </div>
+      {/* AI routing suggestion */}
+      <div className="bg-indigo-50 rounded-xl px-4 py-3 border border-indigo-100">
+        <div className="flex items-center gap-2 mb-2">
+          <Brain className="w-3.5 h-3.5 text-indigo-500" />
+          <span className="text-[10px] font-semibold text-indigo-700">AI Route Optimisation</span>
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.div key={routeIdx}
+            initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.3 }}
+            className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-bold text-indigo-800">{route.from}</span>
+              <ArrowRight className="w-3 h-3 text-indigo-400" />
+              <span className="text-[10px] font-bold text-indigo-800">{route.to}</span>
+            </div>
+            <div className="flex gap-3">
+              <div className="text-center">
+                <div className="text-[10px] font-extrabold text-indigo-700">{route.sla}</div>
+                <div className="text-[9px] text-indigo-400">SLA</div>
+              </div>
+              <div className="text-center">
+                <div className="text-[10px] font-extrabold text-green-600">{route.cost}</div>
+                <div className="text-[9px] text-indigo-400">Cost</div>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+function CatalogMgmtScreen() {
+  const [enrichPct, setEnrichPct] = useState(34);
+  const [activeProduct, setActiveProduct] = useState(0);
+  const [tagIdx, setTagIdx] = useState(0);
+  const products = [
+    { name: "Silk Kurta", sku: "SKU-001", status: "Live", color: "#059669", img: "from-violet-100 to-indigo-100" },
+    { name: "Denim Jacket", sku: "SKU-002", status: "Draft", color: "#6B7280", img: "from-blue-100 to-cyan-100" },
+    { name: "Sneakers", sku: "SKU-003", status: "Live", color: "#059669", img: "from-pink-100 to-rose-100" },
+    { name: "Tote Bag", sku: "SKU-004", status: "Review", color: "#F59E0B", img: "from-amber-100 to-yellow-100" },
+    { name: "Sunglasses", sku: "SKU-005", status: "Live", color: "#059669", img: "from-emerald-100 to-teal-100" },
+    { name: "Watch", sku: "SKU-006", status: "Draft", color: "#6B7280", img: "from-orange-100 to-red-100" },
+  ];
+  const aiTags = ["Occasion: Casual", "Material: Cotton", "Fit: Regular", "Style: Ethnic", "Season: Summer", "Gender: Women"];
+  useEffect(() => {
+    const t1 = setInterval(() => setEnrichPct(v => v >= 100 ? 18 : v + 2), 280);
+    const t2 = setInterval(() => setActiveProduct(v => (v + 1) % products.length), 1800);
+    const t3 = setInterval(() => setTagIdx(v => (v + 1) % aiTags.length), 900);
+    return () => { clearInterval(t1); clearInterval(t2); clearInterval(t3); };
+  }, []);
+  return (
+    <div className="w-full h-full flex flex-col gap-3 p-5 bg-white rounded-2xl" style={{ minHeight: 380 }}>
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <span className="text-xs font-bold text-gray-800">Product Catalog</span>
+        <div className="flex items-center gap-1.5">
+          <span className="text-[10px] font-semibold text-violet-600">{products.length} SKUs</span>
+          <span className="text-[10px] text-gray-400">·</span>
+          <span className="text-[10px] font-semibold text-green-600">3 Live</span>
+        </div>
+      </div>
+      {/* Product grid */}
+      <div className="grid grid-cols-3 gap-2">
+        {products.map((p, i) => (
+          <motion.div key={p.sku}
+            className="rounded-xl overflow-hidden border bg-white shadow-sm"
+            animate={{ borderColor: i === activeProduct ? "#7C3AED" : "#F3F4F6", scale: i === activeProduct ? 1.05 : 1 }}
+            transition={{ duration: 0.4 }}>
+            <div className={`h-12 bg-gradient-to-br ${p.img} flex items-center justify-center`}>
+              <ShoppingBag className="w-4 h-4 text-violet-400" />
+            </div>
+            <div className="p-1.5">
+              <div className="text-[9px] font-semibold text-gray-700 truncate">{p.name}</div>
+              <div className="text-[9px] font-medium mt-0.5" style={{ color: p.color }}>{p.status}</div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+      {/* AI enrichment */}
+      <div className="bg-violet-50 rounded-xl px-3 py-2.5 border border-violet-100">
+        <div className="flex items-center gap-2 mb-1.5">
+          <Sparkles className="w-3.5 h-3.5 text-violet-500" />
+          <span className="text-[10px] font-semibold text-violet-700">AI Content Enrichment</span>
+          <span className="ml-auto text-xs font-bold text-violet-600">{enrichPct}%</span>
+        </div>
+        <div className="h-1.5 bg-violet-200 rounded-full overflow-hidden mb-2">
+          <motion.div className="h-full bg-violet-500 rounded-full" animate={{ width: `${enrichPct}%` }} transition={{ duration: 0.25 }} />
+        </div>
+        <div className="flex flex-wrap gap-1">
+          {aiTags.slice(0, 3).map((tag, i) => (
+            <motion.span key={tag}
+              className="text-[9px] px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 font-medium"
+              animate={{ opacity: i === tagIdx % 3 ? 1 : 0.5, scale: i === tagIdx % 3 ? 1.05 : 1 }}
+              transition={{ duration: 0.3 }}>
+              {tag}
+            </motion.span>
+          ))}
+        </div>
+      </div>
+      {/* Bulk actions */}
+      <div className="flex gap-2">
+        {["Bulk Edit", "Sync Channels", "Export"].map((action, i) => (
+          <motion.button key={action}
+            className="flex-1 text-[10px] font-semibold py-1.5 rounded-lg border"
+            style={{ borderColor: "#E5E7EB", color: "#6B7280" }}
+            animate={{ borderColor: i === activeProduct % 3 ? "#7C3AED" : "#E5E7EB", color: i === activeProduct % 3 ? "#7C3AED" : "#6B7280" }}
+            transition={{ duration: 0.4 }}>
+            {action}
+          </motion.button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const PLATFORM_TAB_SCREENS: Record<string, React.ReactElement> = {
+  ecommerce: <ECommerceScreen />,
+  instore: <InStoreScreen />,
+  orders: <OrderMgmtScreen />,
+  catalog: <CatalogMgmtScreen />,
+};
+
 const PLATFORM_TABS = [
   { id: "ecommerce", label: "E-Commerce", icon: ShoppingCart, headline: "Build storefronts that convert", sub: "From headless PWAs to fully managed stores, JCP gives you the flexibility to build the exact experience your customers expect.", points: ["Headless & composable architecture", "One-click checkout optimisation", "AI-powered search & discovery", "Real-time inventory sync"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-tab-P23WQ3FMwT78FoKEhbbswe.webp", stat: { value: "3.2×", label: "avg. conversion lift" }, href: "/ecommerce-solutions" },
   { id: "instore", label: "In-Store", icon: Store, headline: "Bring digital intelligence to every store", sub: "Smart POS, BOPIS, queue-busting mobile checkout, and real-time inventory visibility — all connected to your central platform.", points: ["Smart POS with offline mode", "Buy Online, Pick Up In-Store", "Mobile-assisted selling", "Staff performance dashboards"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-tab-PPkDdnDz73TKtJuyTAyavo.webp", stat: { value: "40%", label: "faster checkout" }, href: "/in-store-commerce" },
@@ -1849,13 +2216,8 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                <div className="liquis-media-zoom rounded-2xl shadow-xl border" style={{ borderColor: "rgba(54,53,241,0.1)" }}>
-                  <img
-                    src={tab.image}
-                    alt={tab.headline}
-                    className="w-full h-auto rounded-2xl"
-                    onError={(e) => { (e.target as HTMLImageElement).src = `https://placehold.co/700x450/EEF0FE/3635F1?text=${tab.label}`; }}
-                  />
+                <div className="rounded-2xl shadow-xl border overflow-hidden" style={{ borderColor: "rgba(54,53,241,0.1)", background: "#FAFBFF" }}>
+                  {PLATFORM_TAB_SCREENS[tab.id]}
                 </div>
               </motion.div>
             ))}

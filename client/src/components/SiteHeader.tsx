@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, Menu, X, ArrowRight, ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain, Globe, Layers, Cpu, RefreshCw, ShoppingBag, Infinity, Grid3X3, Code2, Puzzle, Radio, BookOpen, Calendar, Newspaper, Settings, Users, Briefcase, Activity, LayoutDashboard, LogIn } from "lucide-react";
+import { ChevronDown, Menu, X, ArrowRight, ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain, Globe, Layers, Cpu, RefreshCw, ShoppingBag, Infinity, Grid3X3, Code2, Puzzle, Radio, BookOpen, Calendar, Newspaper, Settings, Users, Briefcase, Activity, LayoutDashboard, LogIn, MapPin, Zap, Sparkles } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
+import RequestDemoModal from "@/components/RequestDemoModal";
 
 const NAV_ITEMS = {
   Platform: {
@@ -22,9 +23,13 @@ const NAV_ITEMS = {
   Solutions: {
     icon: Brain,
     items: [
-      { label: "AI for Commerce", href: "/ai-for-commerce", icon: Brain, desc: "ML-powered intelligence at every touchpoint" },
+      { label: "Omnichannel Retail", href: "/solutions/omnichannel-retail", icon: Store, desc: "Unified commerce across every channel" },
+      { label: "Marketplace Scale", href: "/solutions/marketplace", icon: Grid3X3, desc: "Launch & grow multi-seller marketplaces" },
+      { label: "Hyperlocal Commerce", href: "/solutions/quick-commerce", icon: MapPin, desc: "10-minute delivery & dark store ops" },
+      { label: "Global Expansion", href: "/solutions/global-expansion", icon: Globe, desc: "Enter new markets with localised commerce" },
+      { label: "AI Commerce Engine", href: "/ai-commerce-engine", icon: Sparkles, desc: "ML-powered intelligence at every touchpoint" },
+      { label: "AI for Commerce", href: "/ai-for-commerce", icon: Brain, desc: "Embedded AI across the platform" },
       { label: "Inventory Aggregation", href: "/inventory-aggregation", icon: Layers, desc: "Unified inventory across all channels" },
-      { label: "Global Commerce", href: "/global-commerce", icon: Globe, desc: "Multi-currency, multi-language storefronts" },
       { label: "Supply Chain & Logistics", href: "/supply-chain-logistics", icon: Truck, desc: "End-to-end supply chain visibility" },
       { label: "Cart & Checkout", href: "/cart-and-checkout", icon: ShoppingCart, desc: "Optimized conversion experiences" },
       { label: "Returns & Refunds", href: "/returns-and-refunds", icon: RefreshCw, desc: "Automated returns management" },
@@ -117,6 +122,7 @@ function NavDropdown({ label, items, isOpen, onToggle, onClose }: DropdownProps)
 export default function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(false);
   const { user } = useAuth();
   const [, setLocation] = useLocation();
 
@@ -206,13 +212,15 @@ export default function SiteHeader() {
                 </Button>
               </a>
             ) : null}
-            <Link href="/contact-us">
-              <Button className="text-white gap-1.5 shadow-sm rounded-lg" style={{ background: "#3635F1" }}
-                onMouseEnter={e => (e.currentTarget.style.background = "#2A29C0")}
-                onMouseLeave={e => (e.currentTarget.style.background = "#3635F1")}>
-                Request a Demo <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
-            </Link>
+            <Button
+              onClick={() => setDemoOpen(true)}
+              className="text-white gap-1.5 shadow-sm rounded-lg cursor-pointer"
+              style={{ background: "#3635F1" }}
+              onMouseEnter={e => (e.currentTarget.style.background = "#2A29C0")}
+              onMouseLeave={e => (e.currentTarget.style.background = "#3635F1")}>
+              Request a Demo <ArrowRight className="w-3.5 h-3.5" />
+            </Button>
+            <RequestDemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
           </div>
 
           {/* Mobile toggle */}

@@ -8,6 +8,7 @@ import { automationRouter } from "./services/automation";
 import { updateLogRouter } from "./routers/updateLogRouter";
 import { trustedBrandsRouter } from "./routers/trustedBrandsRouter";
 import { newsletterRouter } from "./routers/newsletterRouter";
+import { demoRequestRouter } from "./routers/demoRequestRouter";
 
 export const appRouter = router({
   system: systemRouter,
@@ -27,6 +28,7 @@ export const appRouter = router({
   updateLog: updateLogRouter,
   trustedBrands: trustedBrandsRouter,
   newsletter: newsletterRouter,
+  demoRequest: demoRequestRouter,
 });
 
 export type AppRouter = typeof appRouter;

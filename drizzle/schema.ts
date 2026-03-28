@@ -454,3 +454,19 @@ export const newsletterPlatformHighlights = mysqlTable("newsletter_platform_high
 });
 export type PlatformHighlight = typeof newsletterPlatformHighlights.$inferSelect;
 export type InsertPlatformHighlight = typeof newsletterPlatformHighlights.$inferInsert;
+
+// ─── Demo Requests ─────────────────────────────────────────────────────────────
+export const demoRequests = mysqlTable("demo_requests", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  company: varchar("company", { length: 255 }).notNull(),
+  phone: varchar("phone", { length: 32 }),
+  message: text("message"),
+  source: varchar("source", { length: 128 }).default("website"),
+  status: mysqlEnum("status", ["new", "contacted", "qualified", "closed"]).notNull().default("new"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type DemoRequest = typeof demoRequests.$inferSelect;
+export type InsertDemoRequest = typeof demoRequests.$inferInsert;

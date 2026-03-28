@@ -596,3 +596,32 @@
 - [x] Active node (matching scroll position) glows and pulses
 - [x] Insert graphic between subtitle and progress bar in ScrollStorySection
 - [x] 0 TypeScript errors, checkpoint saved
+
+## Platform Tab Animated Screens
+- [ ] E-Commerce tab: live storefront with product grid loading in, cart counter ticking, checkout progress bar
+- [ ] In-Store tab: POS terminal with live transaction stream, inventory sync indicator
+- [ ] Order Management tab: orders routing through stages (Placed → Packed → Shipped → Delivered)
+- [ ] Catalog tab: product cards populating with AI enrichment tags appearing
+- [ ] 0 TypeScript errors, checkpoint saved
+
+## Platform Tab Animated Screens — COMPLETED
+- [x] E-Commerce tab: live storefront with product grid, animated cart counter, checkout progress bar cycling through 4 steps
+- [x] In-Store tab: POS terminal with live transaction stream, inventory sync progress bar, staff leaderboard
+- [x] Order Management tab: orders routing through stages (Placed → Packed → Shipped → Delivered) with AI route optimisation panel
+- [x] Catalog tab: product cards with AI enrichment progress bar, tag cycling, bulk action buttons
+- [x] Replace static CDN img tags with PLATFORM_TAB_SCREENS component map
+- [x] 0 TypeScript errors, 21/21 tests pass, checkpoint saved
+
+## Solutions Nav Dropdown Update
+- [x] Added Omnichannel Retail, Marketplace Scale, Hyperlocal Commerce, Global Expansion, AI Commerce Engine to Solutions dropdown
+- [x] Added MapPin and Sparkles icons for new entries
+
+## Request a Demo Modal
+- [x] Added demo_requests table to drizzle schema (name, email, company, phone, message, source, status)
+- [x] Generated and applied migration SQL via webdev_execute_sql
+- [x] Created demoRequestRouter.ts with submit (public), list (protected), updateStatus (protected)
+- [x] Registered demoRequestRouter in server/routers.ts
+- [x] Built RequestDemoModal.tsx: gradient header, 5-field form, success state, Framer Motion spring animation
+- [x] Wired modal into SiteHeader "Request a Demo" button (replaces Link to /contact-us)
+- [x] Added notifyOwner call on successful submission
+- [x] 21/21 tests pass (3 new demoRequest tests), 0 TypeScript errors
