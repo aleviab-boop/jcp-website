@@ -589,3 +589,10 @@
 - [x] Stabilise order feed — always shows 2 rows, cycles top row every 4s with smooth slide
 - [x] Ensure speedometer needle animates smoothly between values (1.5s easeInOut)
 - [x] 0 TypeScript errors, checkpoint saved
+
+## Commerce Cycle Animated Graphic
+- [x] Build CommerceCycleGraphic component: 3 nodes (Sell/Fulfil/Optimise) connected by animated SVG paths with travelling data packets
+- [x] Each node shows a live mini-metric that updates on a loop (conversion rate, delivery %, ROAS)
+- [x] Active node (matching scroll position) glows and pulses
+- [x] Insert graphic between subtitle and progress bar in ScrollStorySection
+- [x] 0 TypeScript errors, checkpoint saved

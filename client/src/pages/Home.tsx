@@ -1101,6 +1101,197 @@ function AnimatedHeadline() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   COMMERCE CYCLE ANIMATED GRAPHIC
+   ═══════════════════════════════════════════════════════════════════════════ */
+const CYCLE_NODES = [
+  {
+    id: "sell",
+    label: "SELL",
+    title: "Commerce",
+    color: "#3635F1",
+    bg: "#EEF0FF",
+    icon: ShoppingBag,
+    metricLabel: "Conversion",
+    metricValues: ["3.2×", "3.4×", "2.9×", "3.6×", "3.1×"],
+    metricUnit: "lift",
+    cx: 120,
+  },
+  {
+    id: "fulfil",
+    label: "FULFIL",
+    title: "Operations",
+    color: "#6464FF",
+    bg: "#EDEDFF",
+    icon: Package,
+    metricLabel: "On-time",
+    metricValues: ["99.2%", "98.8%", "99.5%", "99.1%", "99.4%"],
+    metricUnit: "delivery",
+    cx: 480,
+  },
+  {
+    id: "optimise",
+    label: "OPTIMISE",
+    title: "Growth",
+    color: "#8B5CF6",
+    bg: "#F3EEFF",
+    icon: BarChart3,
+    metricLabel: "ROAS",
+    metricValues: ["2.8×", "3.1×", "2.6×", "3.3×", "2.9×"],
+    metricUnit: "return",
+    cx: 840,
+  },
+];
+
+// Animated data packet that travels along a cubic bezier path
+function DataPacket({ pathId, color, delay, duration }: { pathId: string; color: string; delay: number; duration: number }) {
+  return (
+    <motion.circle r="5" fill={color} opacity={0.9}
+      initial={{ offsetDistance: "0%", opacity: 0 }}
+      animate={{ offsetDistance: ["0%", "100%"], opacity: [0, 1, 1, 0] }}
+      transition={{ duration, delay, repeat: Infinity, repeatDelay: 0.4, ease: "easeInOut" }}
+      style={{ offsetPath: `path('${pathId}')` } as React.CSSProperties}
+    />
+  );
+}
+
+function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
+  const [metricIdx, setMetricIdx] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setMetricIdx(i => (i + 1) % 5), 2200);
+    return () => clearInterval(t);
+  }, []);
+
+  // SVG viewBox: 960 × 220
+  // Node centres: x=120, x=480, x=840; y=110
+  const nodeY = 110;
+  const nodeR = 52;
+
+  // Cubic bezier paths between nodes (for offsetPath)
+  const path1 = `M ${CYCLE_NODES[0].cx + nodeR} ${nodeY} C ${CYCLE_NODES[0].cx + 180} ${nodeY - 60}, ${CYCLE_NODES[1].cx - 180} ${nodeY - 60}, ${CYCLE_NODES[1].cx - nodeR} ${nodeY}`;
+  const path2 = `M ${CYCLE_NODES[1].cx + nodeR} ${nodeY} C ${CYCLE_NODES[1].cx + 180} ${nodeY - 60}, ${CYCLE_NODES[2].cx - 180} ${nodeY - 60}, ${CYCLE_NODES[2].cx - nodeR} ${nodeY}`;
+  // Return arc (below)
+  const pathReturn = `M ${CYCLE_NODES[2].cx} ${nodeY + nodeR} C ${CYCLE_NODES[2].cx + 40} ${nodeY + 100}, ${CYCLE_NODES[0].cx - 40} ${nodeY + 100}, ${CYCLE_NODES[0].cx} ${nodeY + nodeR}`;
+
+  return (
+    <div className="w-full relative" style={{ maxWidth: 960, margin: "0 auto" }}>
+      <svg viewBox="0 0 960 220" className="w-full" style={{ overflow: "visible" }}>
+        <defs>
+          {/* Gradient lines */}
+          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#3635F1" />
+            <stop offset="100%" stopColor="#6464FF" />
+          </linearGradient>
+          <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#6464FF" />
+            <stop offset="100%" stopColor="#8B5CF6" />
+          </linearGradient>
+          <linearGradient id="gradReturn" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stopColor="#8B5CF6" />
+            <stop offset="100%" stopColor="#3635F1" />
+          </linearGradient>
+          {/* Glow filter */}
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+
+        {/* Connection paths */}
+        <path d={path1} fill="none" stroke="url(#grad1)" strokeWidth="2" strokeDasharray="6 4" opacity={0.5} />
+        <path d={path2} fill="none" stroke="url(#grad2)" strokeWidth="2" strokeDasharray="6 4" opacity={0.5} />
+        <path d={pathReturn} fill="none" stroke="url(#gradReturn)" strokeWidth="1.5" strokeDasharray="4 6" opacity={0.3} />
+
+        {/* Travelling data packets — multiple staggered */}
+        {[0, 0.9, 1.8].map((d, i) => (
+          <motion.circle key={`p1-${i}`} r={i === 0 ? 5 : 3.5} fill="#3635F1" opacity={0.85}
+            animate={{ offsetDistance: ["0%", "100%"], opacity: [0, 0.9, 0.9, 0] }}
+            transition={{ duration: 2.6, delay: d, repeat: Infinity, repeatDelay: 0.6, ease: "easeInOut" }}
+            style={{ offsetPath: `path('${path1}')` } as React.CSSProperties}
+          />
+        ))}
+        {[0.4, 1.3, 2.2].map((d, i) => (
+          <motion.circle key={`p2-${i}`} r={i === 0 ? 5 : 3.5} fill="#6464FF" opacity={0.85}
+            animate={{ offsetDistance: ["0%", "100%"], opacity: [0, 0.9, 0.9, 0] }}
+            transition={{ duration: 2.6, delay: d, repeat: Infinity, repeatDelay: 0.6, ease: "easeInOut" }}
+            style={{ offsetPath: `path('${path2}')` } as React.CSSProperties}
+          />
+        ))}
+        {[0.8, 1.9].map((d, i) => (
+          <motion.circle key={`pr-${i}`} r={3} fill="#8B5CF6" opacity={0.6}
+            animate={{ offsetDistance: ["0%", "100%"], opacity: [0, 0.6, 0.6, 0] }}
+            transition={{ duration: 3.5, delay: d, repeat: Infinity, repeatDelay: 1, ease: "easeInOut" }}
+            style={{ offsetPath: `path('${pathReturn}')` } as React.CSSProperties}
+          />
+        ))}
+
+        {/* Nodes */}
+        {CYCLE_NODES.map((node, i) => {
+          const Icon = node.icon;
+          const isActive = activeIdx === i;
+          return (
+            <g key={node.id}>
+              {/* Outer glow ring when active */}
+              {isActive && (
+                <motion.circle cx={node.cx} cy={nodeY} r={nodeR + 14}
+                  fill="none" stroke={node.color} strokeWidth="1.5" opacity={0.25}
+                  animate={{ r: [nodeR + 14, nodeR + 22, nodeR + 14], opacity: [0.25, 0.08, 0.25] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                />
+              )}
+              {/* Pulse ring */}
+              <motion.circle cx={node.cx} cy={nodeY} r={nodeR + 6}
+                fill="none" stroke={node.color} strokeWidth={isActive ? 2 : 1}
+                opacity={isActive ? 0.4 : 0.15}
+                animate={{ r: [nodeR + 6, nodeR + 12, nodeR + 6], opacity: isActive ? [0.4, 0.1, 0.4] : [0.15, 0.05, 0.15] }}
+                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.5 }}
+              />
+              {/* Node circle */}
+              <motion.circle cx={node.cx} cy={nodeY} r={nodeR}
+                fill={isActive ? node.color : node.bg}
+                stroke={node.color} strokeWidth={isActive ? 0 : 1.5}
+                filter={isActive ? "url(#glow)" : undefined}
+                animate={{ scale: isActive ? 1.08 : 1 }}
+                transition={{ duration: 0.5, ease: EASE }}
+                style={{ transformOrigin: `${node.cx}px ${nodeY}px` }}
+              />
+              {/* Label above */}
+              <text x={node.cx} y={nodeY - nodeR - 16} textAnchor="middle"
+                fontSize="9" fontWeight="700" letterSpacing="1.5"
+                fill={node.color} fontFamily="Inter, sans-serif">
+                {node.label}
+              </text>
+              {/* Title below */}
+              <text x={node.cx} y={nodeY + nodeR + 18} textAnchor="middle"
+                fontSize="11" fontWeight="600" fill="#141414" fontFamily="Inter, sans-serif">
+                {node.title}
+              </text>
+              {/* Metric below title */}
+              <text x={node.cx} y={nodeY + nodeR + 32} textAnchor="middle"
+                fontSize="9" fill="#6B7280" fontFamily="Inter, sans-serif">
+                {node.metricLabel}:
+              </text>
+              {/* Animated metric value */}
+              <AnimatePresence mode="wait">
+                <motion.text key={`${node.id}-${metricIdx}`}
+                  x={node.cx} y={nodeY + nodeR + 44} textAnchor="middle"
+                  fontSize="11" fontWeight="700" fill={node.color} fontFamily="Inter, sans-serif"
+                  initial={{ opacity: 0, y: nodeY + nodeR + 50 }}
+                  animate={{ opacity: 1, y: nodeY + nodeR + 44 }}
+                  exit={{ opacity: 0, y: nodeY + nodeR + 38 }}
+                  transition={{ duration: 0.35 }}
+                >
+                  {node.metricValues[metricIdx]}
+                </motion.text>
+              </AnimatePresence>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    STICKY SCROLL STORY COMPONENT — light theme
    ═══════════════════════════════════════════════════════════════════════════ */
 function ScrollStorySection() {
@@ -1129,6 +1320,11 @@ function ScrollStorySection() {
           <div className="text-center mb-10">
             <h2 className="liquis-heading-lg mb-3" style={{ color: "#141414" }}>One platform. Every commerce motion.</h2>
             <p className="liquis-body max-w-xl mx-auto">Three pillars that cover the entire commerce lifecycle — from storefront to fulfilment to growth.</p>
+          </div>
+
+          {/* Commerce Cycle Graphic */}
+          <div className="mb-8">
+            <CommerceCycleGraphic activeIdx={activeIdx} />
           </div>
 
           {/* Progress bar */}
