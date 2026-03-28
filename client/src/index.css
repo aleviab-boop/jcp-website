@@ -176,7 +176,7 @@
   /* ===== LIQUIS-STYLE SERIF HEADINGS ===== */
   .liquis-heading-hero {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(3rem, 8vw, 7rem);
+    font-size: clamp(2.2rem, 5.5vw, 4.5rem);
     font-weight: 700;
     font-style: italic;
     line-height: 1.0;
