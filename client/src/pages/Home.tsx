@@ -1423,10 +1423,10 @@ const USE_CASES = [
 ];
 
 const CASE_STUDIES = [
-  { brand: "JioMart", outcome: "Scaled to 200+ cities with unified commerce operations and AI-powered demand forecasting.", metrics: ["200+ cities", "3× order growth", "99.9% uptime"] },
-  { brand: "Tira Beauty", outcome: "Launched omnichannel beauty retail with personalised recommendations driving 40% repeat purchases.", metrics: ["40% repeat rate", "2.5× AOV lift", "50+ stores"] },
-  { brand: "Ajio", outcome: "Transformed marketplace operations with intelligent order routing and automated seller management.", metrics: ["10K+ sellers", "99.2% SLA", "25% cost reduction"] },
-  { brand: "Netmeds", outcome: "Enabled hyperlocal pharmacy delivery with real-time inventory sync across 1,000+ partner stores.", metrics: ["1,000+ stores", "30-min delivery", "95% fill rate"] },
+  { brand: "JioMart", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_cc56ebf3.png", logoHeight: 36, outcome: "Scaled to 200+ cities with unified commerce operations and AI-powered demand forecasting.", metrics: ["200+ cities", "3× order growth", "99.9% uptime"] },
+  { brand: "Tira Beauty", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_9105094d.png", logoHeight: 28, outcome: "Launched omnichannel beauty retail with personalised recommendations driving 40% repeat purchases.", metrics: ["40% repeat rate", "2.5× AOV lift", "50+ stores"] },
+  { brand: "Ajio", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b8d7f993.jpg", logoHeight: 32, outcome: "Transformed marketplace operations with intelligent order routing and automated seller management.", metrics: ["10K+ sellers", "99.2% SLA", "25% cost reduction"] },
+  { brand: "Netmeds", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_71a1db42.png", logoHeight: 40, outcome: "Enabled hyperlocal pharmacy delivery with real-time inventory sync across 1,000+ partner stores.", metrics: ["1,000+ stores", "30-min delivery", "95% fill rate"] },
 ];
 
 const ENTERPRISE_TRUST = [
@@ -2369,11 +2369,13 @@ export default function Home() {
                 className="liquis-card p-8 group"
                 whileHover={{ y: -10, scale: 1.02, boxShadow: "0 24px 60px rgba(54,53,241,0.14)", borderColor: "#3635F1" }}
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "rgba(54,53,241,0.08)" }}>
-                    <Award className="w-5 h-5" style={{ color: "#3635F1" }} />
-                  </div>
-                  <h3 className="text-xl font-bold" style={{ color: "#141414" }}>{cs.brand}</h3>
+                <div className="flex items-center mb-4" style={{ minHeight: 48 }}>
+                  <img
+                    src={cs.logo}
+                    alt={cs.brand}
+                    style={{ height: cs.logoHeight, maxWidth: 160, objectFit: "contain" }}
+                    className="block"
+                  />
                 </div>
                 <p className="liquis-body-sm mb-5">{cs.outcome}</p>
                 <div className="flex flex-wrap gap-2">
