@@ -683,3 +683,10 @@
 - [x] Seeded 7 homepage sections (hero, stats, product_tabs, services, testimonials, blog_carousel, cta) into homepage_content table
 - [x] Both panels now show data; edit dialogs open and save correctly
 - [x] 0 TS errors, 21/21 tests pass, checkpoint saved
+
+## Navigation Seeding — nav_items Table
+- [x] Audit nav_items schema and SiteHeader NAV_ITEMS to map full structure
+- [x] Seed top-level items: Platform, Solutions, Resources, Editions, Pricing (5 rows)
+- [x] Seed all sub-items: 8 Platform, 18 Solutions, 5 Resources, 3 Editions (34 rows)
+- [x] Navigation panel shows 39 total items across 6 categories — edit/delete buttons work
+- [x] Checkpoint saved
