@@ -664,3 +664,8 @@
 - [x] /pricing page
 - [x] All 14 solution landing pages (OmnichannelRetail, MarketplaceScale, HyperlocalCommerce, GlobalExpansion, AICommerceEngine, EcommerceSolutions, InStoreCommerce, OrderManagement, CatalogManagement, WarehouseManagement, CartCheckout, ReturnRefund, FulfillmentOptimization, MarketingPromotions)
 - [x] 0 TS errors, 21/21 tests pass, checkpoint saved
+
+## SEO — Individual Blog Post Pages
+- [x] Audit blog post page component and data source
+- [x] Wire useSEO dynamically using post title, excerpt, and tags (priority: metaTitle/metaDescription > title/excerpt > fallback)
+- [x] 0 TS errors, 21/21 tests pass, checkpoint saved

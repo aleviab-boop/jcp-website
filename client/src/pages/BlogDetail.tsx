@@ -1,4 +1,5 @@
 import { Link, useParams } from "wouter";
+import { useSEO } from "@/hooks/useSEO";
 import SiteLayout from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -53,6 +54,33 @@ export default function BlogDetail() {
   }
 
   const tags = post.tags && Array.isArray(post.tags) ? (post.tags as string[]) : [];
+
+  // --- Dynamic SEO ---
+  // Title: prefer metaTitle if stored, else derive from post.title (capped at 60 chars)
+  const seoTitle = (() => {
+    if (post.metaTitle) return post.metaTitle.slice(0, 60);
+    const base = `${post.title} — JCP Blog`;
+    return base.length <= 60 ? base : `${post.title.slice(0, 54)}…`;
+  })();
+
+  // Description: prefer metaDescription, else use excerpt (capped at 160 chars)
+  const seoDescription = (() => {
+    if (post.metaDescription) return post.metaDescription.slice(0, 160);
+    if (post.excerpt) return post.excerpt.slice(0, 160);
+    return `Read "${post.title}" on the JCP Blog — insights on commerce, retail technology, and AI-powered operations.`;
+  })();
+
+  // Keywords: post tags + category + brand terms
+  const seoKeywords = [
+    ...tags.map(t => String(t).toLowerCase()),
+    post.category ? post.category.toLowerCase() : null,
+    "jcp blog",
+    "commerce insights",
+    "retail technology",
+  ].filter(Boolean).join(", ");
+
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  useSEO({ title: seoTitle, description: seoDescription, keywords: seoKeywords });
 
   return (
     <SiteLayout>
