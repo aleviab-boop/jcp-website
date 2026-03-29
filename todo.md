@@ -625,3 +625,9 @@
 - [x] Wired modal into SiteHeader "Request a Demo" button (replaces Link to /contact-us)
 - [x] Added notifyOwner call on successful submission
 - [x] 21/21 tests pass (3 new demoRequest tests), 0 TypeScript errors
+
+## Case Studies Page (/case-studies)
+- [x] Scrape real metrics for JioMart, Tira Beauty, Ajio, Netmeds
+- [x] Build animated CaseStudies page with brand logos and looping graphics (homepage design language)
+- [x] Wire /case-studies route in App.tsx (already existed)
+- [x] 0 TypeScript errors, 21/21 tests pass, checkpoint saved
