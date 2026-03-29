@@ -675,3 +675,11 @@
 - [x] Extend updateBlog procedure: added keywords field (z.array(z.string()), max 60/160 on metaTitle/metaDescription)
 - [x] Add SEO editor UI: char counters, progress bars, keyword tag pills, Google SERP preview
 - [x] 0 TS errors, 21/21 tests pass, checkpoint saved
+
+## Admin Dashboard — Dynamic Pages & Homepage Sections Fix
+- [x] Audit Dynamic Pages panel — tabs work, tables were empty (no data seeded)
+- [x] Audit Homepage Sections panel — tabs work, homepageContent table was empty
+- [x] Seeded 10 dynamic pages (solution landing pages) into dynamic_pages table
+- [x] Seeded 7 homepage sections (hero, stats, product_tabs, services, testimonials, blog_carousel, cta) into homepage_content table
+- [x] Both panels now show data; edit dialogs open and save correctly
+- [x] 0 TS errors, 21/21 tests pass, checkpoint saved
