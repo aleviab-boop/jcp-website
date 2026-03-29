@@ -669,3 +669,9 @@
 - [x] Audit blog post page component and data source
 - [x] Wire useSEO dynamically using post title, excerpt, and tags (priority: metaTitle/metaDescription > title/excerpt > fallback)
 - [x] 0 TS errors, 21/21 tests pass, checkpoint saved
+
+## Admin Blog — SEO Editor
+- [x] Audit Admin Blog panel and blog tRPC router
+- [x] Extend updateBlog procedure: added keywords field (z.array(z.string()), max 60/160 on metaTitle/metaDescription)
+- [x] Add SEO editor UI: char counters, progress bars, keyword tag pills, Google SERP preview
+- [x] 0 TS errors, 21/21 tests pass, checkpoint saved

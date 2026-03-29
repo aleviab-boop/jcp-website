@@ -778,8 +778,9 @@ export const automationRouter = router({
       tags: z.array(z.string()).optional(),
       author: z.string().optional(),
       featuredImageUrl: z.string().optional(),
-      metaTitle: z.string().optional(),
-      metaDescription: z.string().optional(),
+      metaTitle: z.string().max(60).optional(),
+      metaDescription: z.string().max(160).optional(),
+      keywords: z.array(z.string()).optional(),
       status: z.enum(["draft", "review", "published", "archived"]).optional(),
     }))
     .mutation(async ({ input }) => {

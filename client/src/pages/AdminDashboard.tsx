@@ -337,18 +337,106 @@ function BlogsSection() {
                     content={editBlog.content ?? ""}
                     excerpt={editBlog.excerpt ?? ""}
                   />
-                  <div className="space-y-2">
-                    <Label className="text-xs font-medium">SEO Meta Title</Label>
-                    <Input defaultValue={editBlog.metaTitle ?? ""} onChange={e => setEditBlog({ ...editBlog, metaTitle: e.target.value })} className="h-8 text-xs" placeholder="Override page title for SEO" />
-                    <Label className="text-xs font-medium">SEO Meta Description</Label>
-                    <Textarea defaultValue={editBlog.metaDescription ?? ""} onChange={e => setEditBlog({ ...editBlog, metaDescription: e.target.value })} className="text-xs" rows={2} placeholder="Override meta description for SEO" />
+                  {/* ─── SEO Editor ─────────────────────────────── */}
+                  <div className="rounded-xl border border-[#3635F1]/20 bg-[#3635F1]/5 p-3 space-y-3">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-xs font-semibold text-[#3635F1] uppercase tracking-wide">SEO Override</span>
+                      <span className="text-[10px] text-muted-foreground">Leave blank to use auto-derived values</span>
+                    </div>
+
+                    {/* Meta Title */}
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <Label className="text-xs font-medium">Meta Title</Label>
+                        <span className={`text-[10px] tabular-nums ${
+                          (editBlog.metaTitle?.length ?? 0) === 0 ? "text-muted-foreground" :
+                          (editBlog.metaTitle?.length ?? 0) < 30 ? "text-amber-500" :
+                          (editBlog.metaTitle?.length ?? 0) <= 60 ? "text-green-600" : "text-red-500"
+                        }`}>{editBlog.metaTitle?.length ?? 0}/60</span>
+                      </div>
+                      <Input
+                        value={editBlog.metaTitle ?? ""}
+                        onChange={e => setEditBlog({ ...editBlog, metaTitle: e.target.value.slice(0, 60) })}
+                        className="h-8 text-xs"
+                        placeholder={`Auto: "${(editBlog.title ?? "").slice(0, 50)} — JCP Blog"`}
+                      />
+                      <div className="h-1 rounded-full bg-muted overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all ${
+                            (editBlog.metaTitle?.length ?? 0) < 30 ? "bg-amber-400" :
+                            (editBlog.metaTitle?.length ?? 0) <= 60 ? "bg-green-500" : "bg-red-500"
+                          }`}
+                          style={{ width: `${Math.min(100, ((editBlog.metaTitle?.length ?? 0) / 60) * 100)}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Meta Description */}
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <Label className="text-xs font-medium">Meta Description</Label>
+                        <span className={`text-[10px] tabular-nums ${
+                          (editBlog.metaDescription?.length ?? 0) === 0 ? "text-muted-foreground" :
+                          (editBlog.metaDescription?.length ?? 0) < 50 ? "text-amber-500" :
+                          (editBlog.metaDescription?.length ?? 0) <= 160 ? "text-green-600" : "text-red-500"
+                        }`}>{editBlog.metaDescription?.length ?? 0}/160</span>
+                      </div>
+                      <Textarea
+                        value={editBlog.metaDescription ?? ""}
+                        onChange={e => setEditBlog({ ...editBlog, metaDescription: e.target.value.slice(0, 160) })}
+                        className="text-xs resize-none"
+                        rows={2}
+                        placeholder={`Auto: post excerpt (first 160 chars)`}
+                      />
+                      <div className="h-1 rounded-full bg-muted overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all ${
+                            (editBlog.metaDescription?.length ?? 0) < 50 ? "bg-amber-400" :
+                            (editBlog.metaDescription?.length ?? 0) <= 160 ? "bg-green-500" : "bg-red-500"
+                          }`}
+                          style={{ width: `${Math.min(100, ((editBlog.metaDescription?.length ?? 0) / 160) * 100)}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Keywords */}
+                    <div className="space-y-1">
+                      <Label className="text-xs font-medium">Keywords</Label>
+                      <Input
+                        value={Array.isArray(editBlog.keywords) ? editBlog.keywords.join(", ") : (editBlog.keywords ?? "")}
+                        onChange={e => setEditBlog({ ...editBlog, keywords: e.target.value.split(",").map((k: string) => k.trim()).filter(Boolean) })}
+                        className="h-8 text-xs"
+                        placeholder="comma-separated, e.g. omnichannel, AI retail, JCP"
+                      />
+                      {Array.isArray(editBlog.keywords) && editBlog.keywords.length > 0 && (
+                        <div className="flex flex-wrap gap-1 pt-1">
+                          {(editBlog.keywords as string[]).map((kw: string) => (
+                            <span key={kw} className="text-[10px] bg-[#3635F1]/10 text-[#3635F1] px-2 py-0.5 rounded-full">{kw}</span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Google SERP Preview */}
+                    {(editBlog.metaTitle || editBlog.title) && (
+                      <div className="rounded-lg border border-border/50 bg-background p-2.5 space-y-0.5">
+                        <div className="text-[10px] text-muted-foreground uppercase tracking-wide mb-1">Search Preview</div>
+                        <div className="text-[13px] font-medium text-blue-600 leading-tight truncate">
+                          {editBlog.metaTitle || `${(editBlog.title ?? "").slice(0, 54)} — JCP Blog`}
+                        </div>
+                        <div className="text-[10px] text-green-700">jiocommerce-weqayzpd.manus.space/blog/{editBlog.slug}</div>
+                        <div className="text-[11px] text-muted-foreground leading-snug line-clamp-2">
+                          {editBlog.metaDescription || editBlog.excerpt || "No description set."}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setEditBlog(null)}>Cancel</Button>
-              <Button onClick={() => updateBlog.mutate({ id: editBlog.id, title: editBlog.title, slug: editBlog.slug, excerpt: editBlog.excerpt, content: editBlog.content, category: editBlog.category, author: editBlog.author, status: editBlog.status, metaTitle: editBlog.metaTitle, metaDescription: editBlog.metaDescription, featuredImageUrl: editBlog.featuredImage })} disabled={updateBlog.isPending}>
+              <Button onClick={() => updateBlog.mutate({ id: editBlog.id, title: editBlog.title, slug: editBlog.slug, excerpt: editBlog.excerpt, content: editBlog.content, category: editBlog.category, author: editBlog.author, status: editBlog.status, metaTitle: editBlog.metaTitle || undefined, metaDescription: editBlog.metaDescription || undefined, keywords: Array.isArray(editBlog.keywords) ? editBlog.keywords : undefined, featuredImageUrl: editBlog.featuredImage })} disabled={updateBlog.isPending}>
                 {updateBlog.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />} Save Changes
               </Button>
             </DialogFooter>
