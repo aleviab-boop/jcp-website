@@ -61,6 +61,12 @@ import MarketplaceScale from "./pages/MarketplaceScale";
 import HyperlocalCommerce from "./pages/HyperlocalCommerce";
 import GlobalExpansion from "./pages/GlobalExpansion";
 
+// Case study deep-dive pages
+import CaseStudyJioMart from "./pages/CaseStudyJioMart";
+import CaseStudyTira from "./pages/CaseStudyTira";
+import CaseStudyAjio from "./pages/CaseStudyAjio";
+import CaseStudyNetmeds from "./pages/CaseStudyNetmeds";
+
 // Dynamic & Admin pages
 import DynamicLandingPage from "./pages/DynamicLandingPage";
 import AdminDashboard from "./pages/AdminDashboard";
@@ -125,6 +131,12 @@ function Router() {
       <Route path="/solutions/marketplace" component={MarketplaceScale} />
       <Route path="/solutions/quick-commerce" component={HyperlocalCommerce} />
       <Route path="/solutions/global-expansion" component={GlobalExpansion} />
+
+      {/* Case study deep-dives */}
+      <Route path="/case-studies/jiomart" component={CaseStudyJioMart} />
+      <Route path="/case-studies/tira" component={CaseStudyTira} />
+      <Route path="/case-studies/ajio" component={CaseStudyAjio} />
+      <Route path="/case-studies/netmeds" component={CaseStudyNetmeds} />
 
       {/* Dynamic & Admin */}
       <Route path="/landing/:slug" component={DynamicLandingPage} />

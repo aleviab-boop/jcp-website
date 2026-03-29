@@ -758,7 +758,7 @@ function CaseStudyCard({ study, index }: { study: typeof CASE_STUDIES[0]; index:
           </div>
 
           {/* Metrics grid */}
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 gap-3 mb-6">
             {study.metrics.map((m, i) => (
               <motion.div
                 key={m.label}
@@ -774,6 +774,15 @@ function CaseStudyCard({ study, index }: { study: typeof CASE_STUDIES[0]; index:
               </motion.div>
             ))}
           </div>
+          {/* Deep-dive link */}
+          <Link href={`/case-studies/${study.id}`}>
+            <Button variant="outline" className="gap-2 font-semibold border-2 hover:text-white transition-colors"
+              style={{ borderColor: accent.primary, color: accent.primary }}
+              onMouseEnter={e => (e.currentTarget.style.background = accent.primary)}
+              onMouseLeave={e => (e.currentTarget.style.background = "transparent")}>
+              Read Full Story <ArrowRight className="w-4 h-4" />
+            </Button>
+          </Link>
         </div>
 
         {/* Right: animated dashboard */}

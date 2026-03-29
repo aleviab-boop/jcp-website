@@ -631,3 +631,13 @@
 - [x] Build animated CaseStudies page with brand logos and looping graphics (homepage design language)
 - [x] Wire /case-studies route in App.tsx (already existed)
 - [x] 0 TypeScript errors, 21/21 tests pass, checkpoint saved
+
+## Individual Case Study Deep-Dive Pages
+- [x] Shared CaseStudyDetail layout component with hero, timeline, metrics, dashboard, CTA
+- [x] /case-studies/jiomart deep-dive page
+- [x] /case-studies/tira deep-dive page
+- [x] /case-studies/ajio deep-dive page
+- [x] /case-studies/netmeds deep-dive page
+- [x] Wire 4 routes in App.tsx
+- [x] Add "Read Full Story" links from /case-studies index cards
+- [x] 0 TypeScript errors, 21/21 tests pass, checkpoint saved
