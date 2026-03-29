@@ -1,3 +1,4 @@
+import { useSEO } from "@/hooks/useSEO";
 import SiteLayout from "@/components/SiteLayout";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -73,6 +74,12 @@ const plans = [
 ];
 
 export default function Pricing() {
+  useSEO({
+    title: "JCP Pricing — Commerce Platform Plans & Enterprise",
+    description: "Explore JCP's flexible pricing plans for omnichannel commerce — from growth-stage brands to enterprise retailers. Transparent tiers, custom enterprise packages, and a free trial.",
+    keywords: "JCP pricing, commerce platform pricing, omnichannel retail plans, enterprise commerce pricing, order management cost, JCP plans, India commerce platform",
+  });
+
   return (
     <SiteLayout>
       {/* Hero */}

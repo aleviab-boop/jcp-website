@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect, useCallback, useMemo } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/SiteLayout";
@@ -954,6 +955,12 @@ function MetricsBand() {
    MAIN PAGE
    ═══════════════════════════════════════════════════════════════════════════ */
 export default function CaseStudies() {
+  useSEO({
+    title: "Customer Case Studies — JCP Commerce Platform",
+    description: "See how JioMart, Tira Beauty, Ajio, and Netmeds scaled commerce operations with JCP — real metrics, real results, and detailed transformation stories.",
+    keywords: "JCP case studies, JioMart commerce, Tira Beauty omnichannel, Ajio marketplace, Netmeds hyperlocal, retail transformation, commerce platform results, India ecommerce success",
+  });
+
   return (
     <SiteLayout>
       {/* Hero */}

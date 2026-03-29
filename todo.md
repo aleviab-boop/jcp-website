@@ -653,3 +653,14 @@
 - [x] Add meta description: 155 chars
 - [x] Add meta keywords tag: 13 keyword phrases
 - [x] Checkpoint saved
+
+## SEO Expansion — Case Studies, Pricing, Solutions
+- [x] Create shared useSEO hook (client/src/hooks/useSEO.ts)
+- [x] /case-studies index page
+- [x] /case-studies/jiomart deep-dive
+- [x] /case-studies/tira deep-dive
+- [x] /case-studies/ajio deep-dive
+- [x] /case-studies/netmeds deep-dive
+- [x] /pricing page
+- [x] All 14 solution landing pages (OmnichannelRetail, MarketplaceScale, HyperlocalCommerce, GlobalExpansion, AICommerceEngine, EcommerceSolutions, InStoreCommerce, OrderManagement, CatalogManagement, WarehouseManagement, CartCheckout, ReturnRefund, FulfillmentOptimization, MarketingPromotions)
+- [x] 0 TS errors, 21/21 tests pass, checkpoint saved

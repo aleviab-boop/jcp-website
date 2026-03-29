@@ -1,5 +1,6 @@
 import CaseStudyDetailPage, { type CaseStudyData } from "@/components/CaseStudyDetailPage";
 import { useState, useEffect, useMemo } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { RippleCircle, ScanLine, GlowHalo } from "@/components/AnimatedOverlay";
 import { Activity } from "lucide-react";
@@ -188,5 +189,10 @@ const data: CaseStudyData = {
 };
 
 export default function CaseStudyNetmeds() {
+  useSEO({
+    title: "Netmeds Case Study — 24M Users, 95% Fill Rate with JCP",
+    description: "How Netmeds enabled hyperlocal pharmacy delivery across 850+ cities with real-time inventory sync across 1,000+ partner stores, achieving 95% prescription fill rate.",
+    keywords: "Netmeds case study, online pharmacy India, hyperlocal medicine delivery, prescription fulfilment, pharmacy inventory sync, JCP commerce platform, Reliance Netmeds",
+  });
   return <CaseStudyDetailPage data={data} />;
 }

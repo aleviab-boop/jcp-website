@@ -1,5 +1,6 @@
 import CaseStudyDetailPage, { type CaseStudyData } from "@/components/CaseStudyDetailPage";
 import { useState, useEffect, useMemo } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { ScanLine, FloatingParticles, GlowHalo } from "@/components/AnimatedOverlay";
 import { Zap } from "lucide-react";
@@ -179,5 +180,10 @@ const data: CaseStudyData = {
 };
 
 export default function CaseStudyTira() {
+  useSEO({
+    title: "Tira Beauty Case Study — 40% Repeat Rate with JCP",
+    description: "How Tira Beauty launched omnichannel beauty retail with AI-powered personalisation, driving 40% repeat purchase rates and 2.5× average order value lift across 50+ stores.",
+    keywords: "Tira Beauty case study, omnichannel beauty retail, AI personalisation, repeat purchase rate, beauty ecommerce India, JCP commerce platform, Reliance Tira",
+  });
   return <CaseStudyDetailPage data={data} />;
 }

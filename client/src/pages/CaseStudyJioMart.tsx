@@ -1,5 +1,6 @@
 import CaseStudyDetailPage, { type CaseStudyData } from "@/components/CaseStudyDetailPage";
 import { useRef, useState, useEffect, useMemo } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { ScanLine, FloatingParticles, GlowHalo } from "@/components/AnimatedOverlay";
 import { ShoppingCart, MapPin, Globe, Activity } from "lucide-react";
@@ -178,5 +179,10 @@ const data: CaseStudyData = {
 };
 
 export default function CaseStudyJioMart() {
+  useSEO({
+    title: "JioMart Case Study — 1.6M Daily Orders with JCP",
+    description: "How JioMart scaled from zero to 1.6 million daily orders across 1,000+ cities using JCP's unified commerce OS, AI demand forecasting, and intelligent order routing.",
+    keywords: "JioMart case study, quick commerce India, grocery ecommerce scale, O2O commerce, demand forecasting AI, kirana partner network, JCP commerce platform",
+  });
   return <CaseStudyDetailPage data={data} />;
 }

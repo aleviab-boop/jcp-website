@@ -1,5 +1,6 @@
 import CaseStudyDetailPage, { type CaseStudyData } from "@/components/CaseStudyDetailPage";
 import { useState, useEffect, useMemo } from "react";
+import { useSEO } from "@/hooks/useSEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { DataStream, GlowHalo, CornerBrackets } from "@/components/AnimatedOverlay";
 import { Package } from "lucide-react";
@@ -176,5 +177,10 @@ const data: CaseStudyData = {
 };
 
 export default function CaseStudyAjio() {
+  useSEO({
+    title: "Ajio Case Study — $3.3B GMV Marketplace with JCP",
+    description: "How Ajio scaled to a $3.3B GMV fashion marketplace with 10,000+ sellers, 99.2% SLA compliance, and 25% fulfilment cost reduction using JCP's marketplace OS.",
+    keywords: "Ajio case study, fashion marketplace India, marketplace seller management, order routing, catalogue management, JCP commerce platform, Reliance Ajio",
+  });
   return <CaseStudyDetailPage data={data} />;
 }
