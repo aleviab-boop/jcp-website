@@ -647,3 +647,9 @@
 - [x] Source and re-upload white-on-transparent logos to CDN
 - [x] Update all dark-bg contexts to use logoWhite; light-bg cards keep original colour logos
 - [x] Checkpoint saved
+
+## SEO Fixes — Homepage (/)
+- [x] Fix page title: 45 chars — "Jio Commerce Platform — AI-Native Commerce OS"
+- [x] Add meta description: 155 chars
+- [x] Add meta keywords tag: 13 keyword phrases
+- [x] Checkpoint saved

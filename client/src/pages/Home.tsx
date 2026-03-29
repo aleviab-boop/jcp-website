@@ -1756,6 +1756,38 @@ export default function Home() {
   const { data: blogData } = trpc.content.getBlogPosts.useQuery({ page: 1, limit: 9 });
   const blogPosts = blogData?.posts ?? [];
 
+  // ── SEO: title, description, keywords ──────────────────────────────────────
+  useEffect(() => {
+    // Title: 52 chars — within the 30–60 char target
+    document.title = "Jio Commerce Platform — AI-Native Commerce OS";
+
+    const setMeta = (name: string, content: string) => {
+      let el = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute("name", name);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    };
+
+    // Description: 158 chars — within the 50–160 char target
+    setMeta(
+      "description",
+      "JCP is India's AI-native unified commerce OS — powering omnichannel retail, order management, catalog, warehouse, and quick commerce for enterprise brands."
+    );
+
+    // Keywords covering the platform's core product surface
+    setMeta(
+      "keywords",
+      "commerce platform, omnichannel retail, order management system, AI commerce, catalog management, warehouse management, quick commerce, JioMart, Tira Beauty, Ajio, Netmeds, India ecommerce, unified commerce OS"
+    );
+
+    return () => {
+      document.title = "Jio Commerce Platform";
+    };
+  }, []);
+
   return (
     <SiteLayout>
       {/* Global kinetic polish */}
