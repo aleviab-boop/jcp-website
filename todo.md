@@ -641,3 +641,9 @@
 - [x] Wire 4 routes in App.tsx
 - [x] Add "Read Full Story" links from /case-studies index cards
 - [x] 0 TypeScript errors, 21/21 tests pass, checkpoint saved
+
+## Fix Missing Case Study Logos
+- [x] Audit all logo CDN URLs (JioMart, Tira, Ajio, Netmeds) across index and deep-dive pages
+- [x] Source and re-upload white-on-transparent logos to CDN
+- [x] Update all dark-bg contexts to use logoWhite; light-bg cards keep original colour logos
+- [x] Checkpoint saved

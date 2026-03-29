@@ -107,6 +107,7 @@ const data: CaseStudyData = {
   id: "tira",
   brand: "Tira Beauty",
   logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_9105094d.png",
+  logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_e4bc4377.png",
   logoHeight: 26,
   industry: "Omnichannel Beauty Retail",
   accent: { primary: "#FF4B2B", secondary: "#FF7043", bg: "rgba(255,75,43,0.05)", border: "rgba(255,75,43,0.18)" },

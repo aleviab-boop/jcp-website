@@ -61,6 +61,7 @@ export interface CaseStudyData {
   id: string;
   brand: string;
   logo: string;
+  logoWhite?: string;   // white-on-transparent version for dark backgrounds
   logoHeight: number;
   industry: string;
   tagline: string;
@@ -147,8 +148,8 @@ function DetailHero({ data }: { data: CaseStudyData }) {
             {/* Logo */}
             <div className="mb-6 inline-flex items-center justify-center px-5 py-3 rounded-2xl border"
               style={{ background: "rgba(255,255,255,0.07)", borderColor: "rgba(255,255,255,0.15)" }}>
-              <img src={data.logo} alt={data.brand}
-                style={{ height: data.logoHeight, maxWidth: 160, objectFit: "contain", filter: "brightness(0) invert(1)" }} />
+              <img src={data.logoWhite ?? data.logo} alt={data.brand}
+                style={{ height: data.logoHeight, maxWidth: 160, objectFit: "contain" }} />
             </div>
 
             <div className="flex flex-wrap gap-2 mb-4">

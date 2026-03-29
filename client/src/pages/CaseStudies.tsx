@@ -568,6 +568,7 @@ const CASE_STUDIES = [
     id: "jiomart",
     brand: "JioMart",
     logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_cc56ebf3.png",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_d764985b.png",
     logoHeight: 32,
     industry: "Grocery & Quick Commerce",
     accent: BRAND_ACCENT.JioMart,
@@ -595,6 +596,7 @@ const CASE_STUDIES = [
     id: "tira",
     brand: "Tira Beauty",
     logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_9105094d.png",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_e4bc4377.png",
     logoHeight: 26,
     industry: "Omnichannel Beauty Retail",
     accent: BRAND_ACCENT.Tira,
@@ -622,6 +624,7 @@ const CASE_STUDIES = [
     id: "ajio",
     brand: "Ajio",
     logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b8d7f993.jpg",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6.png",
     logoHeight: 28,
     industry: "Fashion E-Commerce Marketplace",
     accent: BRAND_ACCENT.Ajio,
@@ -649,6 +652,7 @@ const CASE_STUDIES = [
     id: "netmeds",
     brand: "Netmeds",
     logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_71a1db42.png",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_b9181a92.png",
     logoHeight: 36,
     industry: "Online Pharmacy & Healthcare",
     accent: BRAND_ACCENT.Netmeds,
@@ -879,8 +883,8 @@ function CaseStudiesHero() {
                 className="flex items-center justify-center px-4 py-2.5 rounded-xl border cursor-pointer"
                 style={{ background: "rgba(255,255,255,0.06)", borderColor: "rgba(255,255,255,0.12)" }}
               >
-                <img src={cs.logo} alt={cs.brand}
-                  style={{ height: cs.logoHeight * 0.75, maxWidth: 100, objectFit: "contain", filter: "brightness(0) invert(1)" }} />
+                <img src={cs.logoWhite ?? cs.logo} alt={cs.brand}
+                  style={{ height: cs.logoHeight * 0.75, maxWidth: 100, objectFit: "contain" }} />
               </motion.a>
             ))}
           </div>
