@@ -746,3 +746,8 @@
 - [x] Ran AI rewrite on all 26 entries (26 updated, 0 failed)
 - [x] Updated card UI: removed line-clamp on title and summary, full paragraph description visible
 - [x] Verified output quality: clean headlines, complete descriptions, no individual names
+
+## Bug Fix: Strip Team Attribution Lines from Update Log
+- [x] Strip Dev:, QA Team:, Collab:, Designer:, EM:, Team:, @mentions from raw summaries in DB (26 updated, 0 failed)
+- [x] Re-run AI rewrite on all entries so displayTitle/displaySummary are fully clean
+- [x] Added stripAttributionLines() to slackUpdateLog.ts parser — future syncs will never store attribution lines

@@ -155,6 +155,60 @@ function cleanSlackText(text: string): string {
     .trim();
 }
 
+/**
+ * Strip team attribution lines from Slack text.
+ * Removes lines like "Dev: @Name", "QA Team: @Name", "Team" section headers,
+ * separator lines (---), and any line that is purely an @mention.
+ */
+function stripAttributionLines(text: string): string {
+  const attributionPrefixes = [
+    /^dev\s*:/i,
+    /^qa\s*(team)?\s*:/i,
+    /^collab\s*:/i,
+    /^designer\s*:/i,
+    /^em\s*:/i,
+    /^pm\s*:/i,
+    /^lead\s*:/i,
+    /^team\s*:/i,
+    /^team\s*$/i,
+    /^research\s*(and\s*development)?\s*:/i,
+    /^ml\s*(engineering)?\s*:/i,
+    /^qc\s*:/i,
+    /^data\s*annotation\s*:/i,
+    /^engineering\s*:/i,
+    /^product\s*(manager|owner)?\s*:/i,
+    /^design\s*:/i,
+    /^backend\s*:/i,
+    /^frontend\s*:/i,
+    /^infra\s*:/i,
+    /^devops\s*:/i,
+    /^testing\s*:/i,
+    /^owner\s*:/i,
+    /^manager\s*:/i,
+    /^architect\s*:/i,
+    /^analyst\s*:/i,
+    /^-{3,}/,          // separator lines ---
+    /^\s*@\w+/,        // lines starting with @mention
+  ];
+
+  const lines = text.split("\n");
+  const filtered = lines.filter(line => {
+    const trimmed = line.trim();
+    return !attributionPrefixes.some(re => re.test(trimmed));
+  });
+
+  // Collapse multiple consecutive blank lines
+  const collapsed: string[] = [];
+  let lastBlank = false;
+  for (const line of filtered) {
+    const isBlank = line.trim() === "";
+    if (isBlank && lastBlank) continue;
+    collapsed.push(line);
+    lastBlank = isBlank;
+  }
+  return collapsed.join("\n").trim();
+}
+
 function extractTitle(text: string): string {
   text = decodeUnicodeEscapes(text);
 
@@ -282,14 +336,16 @@ function extractSummary(text: string): string {
 }
 
 function parseSlackMessage(msg: SlackMessage): ParsedReleaseNote {
-  const title = extractTitle(msg.text);
-  const product = extractProduct(msg.text, title);
-  const category = extractCategory(msg.text, title);
-  const team = extractTeam(msg.text);
-  const links = extractLinks(msg.text);
-  const tags = extractTags(msg.text, title, product);
-  const summary = extractSummary(msg.text);
-  const fullContent = cleanSlackText(msg.text);
+  // Strip attribution lines before any extraction so names never leak into stored fields
+  const cleanedText = stripAttributionLines(msg.text);
+  const title = extractTitle(cleanedText);
+  const product = extractProduct(cleanedText, title);
+  const category = extractCategory(cleanedText, title);
+  const team = extractTeam(msg.text); // keep original for internal team field only
+  const links = extractLinks(cleanedText);
+  const tags = extractTags(cleanedText, title, product);
+  const summary = extractSummary(cleanedText);
+  const fullContent = cleanSlackText(cleanedText);
 
   // Parse timestamp to Date
   const publishedAt = new Date(parseFloat(msg.ts) * 1000);
