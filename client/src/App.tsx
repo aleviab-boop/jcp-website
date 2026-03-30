@@ -67,6 +67,10 @@ import CaseStudyTira from "./pages/CaseStudyTira";
 import CaseStudyAjio from "./pages/CaseStudyAjio";
 import CaseStudyNetmeds from "./pages/CaseStudyNetmeds";
 
+// New standalone pages
+import Demo from "./pages/Demo";
+import Editions from "./pages/Editions";
+
 // Dynamic & Admin pages
 import DynamicLandingPage from "./pages/DynamicLandingPage";
 import AdminDashboard from "./pages/AdminDashboard";
@@ -79,7 +83,11 @@ function Router() {
       {/* Core */}
       <Route path="/" component={Home} />
       <Route path="/about-us" component={AboutUs} />
+      <Route path="/about" component={AboutUs} />
       <Route path="/contact-us" component={ContactUs} />
+      <Route path="/contact" component={ContactUs} />
+      <Route path="/demo" component={Demo} />
+      <Route path="/editions" component={Editions} />
       <Route path="/blog" component={Blog} />
       <Route path="/blog/:slug" component={BlogDetail} />
       <Route path="/case-studies" component={CaseStudies} />

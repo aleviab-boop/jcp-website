@@ -701,3 +701,11 @@
 - [x] Hero dashboard: ₹24.87 Cr GMV, 1.84L orders, 4.2% conversion (enterprise scale)
 - [x] CountUp SEO fix: initialises from target value so search engines see real numbers
 - [x] 0 TS errors, 21/21 tests pass, checkpoint saved
+
+## Fix 404 Pages
+- [x] /demo — full-page 3-step form (use case selector → details → confirmation) with animated hero
+- [x] /about — alias to /about-us (existing full page)
+- [x] /contact — alias to /contact-us (existing full page)
+- [x] /editions — new hub page with animated edition cards linking to /editions-2025 and /editions-2024
+- [x] Wire all four routes in App.tsx
+- [x] 0 TS errors, 21/21 tests pass, checkpoint saved
