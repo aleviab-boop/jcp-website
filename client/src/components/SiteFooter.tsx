@@ -31,7 +31,6 @@ const FOOTER_LINKS = {
   ],
   Company: [
     { label: "About Us", href: "/about-us" },
-    { label: "Pricing", href: "/pricing" },
     { label: "Contact Us", href: "/contact-us" },
     { label: "Products", href: "/products" },
   ],

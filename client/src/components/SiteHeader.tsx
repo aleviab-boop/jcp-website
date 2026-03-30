@@ -190,11 +190,6 @@ export default function SiteHeader() {
                 onClose={close}
               />
             ))}
-            <Link href="/pricing">
-              <button className="text-sm font-medium text-gray-600 hover:text-[#3635F1] transition-colors py-2 px-1">
-                Pricing
-              </button>
-            </Link>
           </nav>
 
           {/* CTA */}
@@ -263,9 +258,7 @@ export default function SiteHeader() {
                 )}
               </div>
             ))}
-            <Link href="/pricing" onClick={() => setMobileOpen(false)}>
-              <div className="px-3 py-2.5 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-50">Pricing</div>
-            </Link>
+
               <div className="pt-3 border-t border-gray-100 space-y-2">
               {user?.role === "admin" && (
                 <Link href="/admin" onClick={() => setMobileOpen(false)}>

@@ -167,6 +167,9 @@ export default function ContactUs() {
                         <Label htmlFor="message">Message</Label>
                         <Textarea id="message" placeholder="Tell us about your requirements..." rows={4} />
                       </div>
+                      <div className="rounded-lg border border-[#3635F1]/20 bg-[#EEF0FF] px-4 py-3 text-sm text-[#3635F1] font-medium">
+                        For pricing information tailored to your business, please submit this form and a member of our team will be in touch.
+                      </div>
                       <Button type="submit" className="w-full bg-[#3635F1] hover:bg-[#2A29C0] text-white gap-2 h-11">
                         Submit Request <ArrowRight className="w-4 h-4" />
                       </Button>

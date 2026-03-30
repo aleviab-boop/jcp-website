@@ -709,3 +709,9 @@
 - [x] /editions — new hub page with animated edition cards linking to /editions-2025 and /editions-2024
 - [x] Wire all four routes in App.tsx
 - [x] 0 TS errors, 21/21 tests pass, checkpoint saved
+
+## Pricing Section Changes
+- [x] Removed Pricing nav link from desktop and mobile SiteHeader
+- [x] Removed Pricing link from SiteFooter Company column
+- [x] Added professional pricing note to ContactUs form (styled info box above submit button)
+- [x] 0 TS errors, 21/21 tests pass, checkpoint saved
