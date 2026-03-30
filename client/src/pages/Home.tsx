@@ -238,7 +238,10 @@ function FeatureCard({ feat, i }: { feat: { icon: any; title: string; desc: stri
 
 /* Animated count-up */
 function useCountUp(target: number, duration = 2000, start = false) {
-  const [count, setCount] = useState(0);
+  // SEO fix: start from the target value so search engines and screen readers
+  // always see the real number. The visual animation is handled by the
+  // scale/opacity entrance on MetricCard, not by counting from 0.
+  const [count, setCount] = useState(target);
   useEffect(() => {
     if (!start) return;
     let startTime: number | null = null;
@@ -280,7 +283,7 @@ function MetricCard({ value, suffix, label, index = 0 }: { value: number; suffix
         animate={inView ? { scale: [0.8, 1.12, 1] } : {}}
         transition={{ duration: 0.7, delay: 0.3 + index * 0.13 }}
       >
-        {count.toLocaleString()}{suffix}
+        {value === 99.9 ? "99.9" : count.toLocaleString()}{suffix}
       </motion.div>
       <div className="text-gray-500 text-base font-medium relative">{label}</div>
     </motion.div>
@@ -874,24 +877,30 @@ function LiveOrderFeed() {
 }
 
 function TickingCounter({ target, suffix = "", prefix = "" }: { target: number; suffix?: string; prefix?: string }) {
+  const isDecimal = target < 100 && !Number.isInteger(target);
   const [val, setVal] = useState(target);
   useEffect(() => {
     // Gently increment every 4 seconds — calm, not frantic
     const t = setInterval(() => {
-      setVal(v => v + Math.floor(Math.random() * 3 + 1));
+      if (isDecimal) {
+        setVal(v => parseFloat((v + (Math.random() * 0.02)).toFixed(2)));
+      } else {
+        setVal(v => v + Math.floor(Math.random() * 3 + 1));
+      }
     }, 4000);
     return () => clearInterval(t);
-  }, [target]);
-  return <span>{prefix}{val.toLocaleString()}{suffix}</span>;
+  }, [target, isDecimal]);
+  const display = isDecimal ? val.toFixed(2) : val.toLocaleString();
+  return <span>{prefix}{display}{suffix}</span>;
 }
 
 function LiveDashboardPanel() {
-  const [speedVal, setSpeedVal] = useState(84);
+  const [speedVal, setSpeedVal] = useState(99.2);
   useEffect(() => {
     // Slow, smooth needle sweep — changes every 5 seconds
     const t = setInterval(() => setSpeedVal(v => {
-      const next = v + (Math.random() > 0.5 ? 4 : -4);
-      return Math.max(60, Math.min(96, next));
+      const next = v + (Math.random() > 0.5 ? 0.2 : -0.2);
+      return Math.max(98.5, Math.min(99.5, parseFloat(next.toFixed(1))));
     }), 5000);
     return () => clearInterval(t);
   }, []);
@@ -901,9 +910,9 @@ function LiveDashboardPanel() {
       {/* Top KPI row */}
       <div className="grid grid-cols-3 gap-2">
         {[
-          { label: "GMV Today", val: 24871, prefix: "₹", suffix: "", color: "#3635F1" },
-          { label: "Orders", val: 1842, prefix: "", suffix: "", color: "#059669" },
-          { label: "Conversion", val: 32, prefix: "", suffix: "%", color: "#7C3AED" },
+          { label: "GMV Today", val: 24.87, prefix: "₹", suffix: " Cr", color: "#3635F1" },
+          { label: "Orders", val: 1.84, prefix: "", suffix: "L", color: "#059669" },
+          { label: "Conversion", val: 4.2, prefix: "", suffix: "%", color: "#7C3AED" },
         ].map((k) => (
           <div key={k.label} className="bg-white rounded-xl p-2.5 border border-gray-100 shadow-sm">
             <div className="text-[10px] text-gray-400 mb-0.5">{k.label}</div>
@@ -953,12 +962,12 @@ function LiveDashboardPanel() {
               fill="none" stroke="#3635F1" strokeWidth="8" strokeLinecap="round"
               strokeDasharray="120"
               animate={{ strokeDashoffset: 120 - (speedVal / 100) * 120 }}
-              initial={{ strokeDashoffset: 120 - (84 / 100) * 120 }}
+              initial={{ strokeDashoffset: 120 - (99.2 / 100) * 120 }}
               transition={{ duration: 1.8, ease: "easeInOut" }}
             />
 
           </svg>
-          <div className="text-base font-extrabold" style={{ color: "#3635F1" }}>{speedVal}%</div>
+          <div className="text-base font-extrabold" style={{ color: "#3635F1" }}>{speedVal.toFixed(1)}%</div>
           <div className="text-[9px] text-gray-400">on-time rate</div>
         </div>
       </div>
@@ -1479,7 +1488,7 @@ const CYCLE_NODES = [
     bg: "#EEF0FF",
     icon: ShoppingBag,
     metricLabel: "Conversion",
-    metricValues: ["3.2×", "3.4×", "2.9×", "3.6×", "3.1×"],
+    metricValues: ["3.2×", "3.1×", "3.3×", "3.2×", "3.0×"],
     metricUnit: "lift",
     cx: 120,
   },
@@ -1491,7 +1500,7 @@ const CYCLE_NODES = [
     bg: "#EDEDFF",
     icon: Package,
     metricLabel: "On-time",
-    metricValues: ["99.2%", "98.8%", "99.5%", "99.1%", "99.4%"],
+    metricValues: ["99.2%", "99.3%", "99.1%", "99.2%", "99.4%"],
     metricUnit: "delivery",
     cx: 480,
   },
@@ -1503,7 +1512,7 @@ const CYCLE_NODES = [
     bg: "#F3EEFF",
     icon: BarChart3,
     metricLabel: "ROAS",
-    metricValues: ["2.8×", "3.1×", "2.6×", "3.3×", "2.9×"],
+    metricValues: ["2.8×", "2.9×", "2.7×", "2.8×", "3.0×"],
     metricUnit: "return",
     cx: 840,
   },
@@ -1967,7 +1976,7 @@ export default function Home() {
             {[
               { value: 100, suffix: "+", label: "Enterprise brands" },
               { value: 1, suffix: "B+", label: "Orders processed" },
-              { value: 99, suffix: ".9%", label: "Platform uptime" },
+              { value: 99.9, suffix: "%", label: "Platform uptime" },
               { value: 150, suffix: "+", label: "New features in 2025" },
             ].map((m, i) => (
               <MetricCard key={m.label} {...m} index={i} />

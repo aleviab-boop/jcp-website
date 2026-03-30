@@ -690,3 +690,14 @@
 - [x] Seed all sub-items: 8 Platform, 18 Solutions, 5 Resources, 3 Editions (34 rows)
 - [x] Navigation panel shows 39 total items across 6 categories — edit/delete buttons work
 - [x] Checkpoint saved
+
+## Metrics Audit — Single Truth Alignment
+- [x] Grep all pages for conflicting metric values
+- [x] Establish single-truth table for all key metrics
+- [x] Uptime SLA: 99.9% on all marketing pages; 99.99% kept only on Architecture/Status (technical subsystem specs)
+- [x] On-time delivery: 99.2% everywhere; hero speedometer now starts at 99.2% and oscillates 98.5–99.5%
+- [x] Conversion lift: 3.2× everywhere; Three Pillars cycling values narrowed to 3.0–3.3×
+- [x] ROAS: 2.8× everywhere; Three Pillars cycling values narrowed to 2.7–3.0×
+- [x] Hero dashboard: ₹24.87 Cr GMV, 1.84L orders, 4.2% conversion (enterprise scale)
+- [x] CountUp SEO fix: initialises from target value so search engines see real numbers
+- [x] 0 TS errors, 21/21 tests pass, checkpoint saved
