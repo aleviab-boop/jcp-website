@@ -15,7 +15,8 @@ const EDITIONS = [
     tag: "Latest",
     tagColor: "#3635F1",
     tagBg: "#EEF0FF",
-    href: "/editions-2025",
+    href: "https://www.jiocommerce.io/editions/2025",
+    external: true,
     headline: "Sell Everywhere. Fulfil Intelligently. Grow with AI.",
     summary: "The most ambitious JCP release yet — 150+ new capabilities spanning Gen AI catalog enrichment, multi-region global commerce, real-time inventory intelligence, and the new AI Commerce Engine.",
     date: "Released January 2025",
@@ -112,16 +113,29 @@ export default function Editions() {
                     JCP {ed.year}
                   </h2>
                 </div>
-                <Link href={ed.href}>
-                  <motion.button
-                    whileHover={{ scale: 1.04 }}
-                    whileTap={{ scale: 0.97 }}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all"
-                    style={{ background: `linear-gradient(135deg, ${ed.gradient.replace("from-[", "").replace("] to-[", ", ").replace("]", "")})` }}
-                  >
-                    Explore Edition <ArrowRight size={14} />
-                  </motion.button>
-                </Link>
+{(ed as { external?: boolean }).external ? (
+                  <a href={ed.href} target="_blank" rel="noopener noreferrer">
+                    <motion.button
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.97 }}
+                      className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all"
+                      style={{ background: `linear-gradient(135deg, ${ed.gradient.replace("from-[", "").replace("] to-[", ", ").replace("]", "")})` }}
+                    >
+                      Explore Edition <ArrowRight size={14} />
+                    </motion.button>
+                  </a>
+                ) : (
+                  <Link href={ed.href}>
+                    <motion.button
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.97 }}
+                      className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all"
+                      style={{ background: `linear-gradient(135deg, ${ed.gradient.replace("from-[", "").replace("] to-[", ", ").replace("]", "")})` }}
+                    >
+                      Explore Edition <ArrowRight size={14} />
+                    </motion.button>
+                  </Link>
+                )}
               </div>
               <p className="text-gray-600 text-base leading-relaxed max-w-2xl">{ed.summary}</p>
             </div>
@@ -142,11 +156,17 @@ export default function Editions() {
             {/* Footer CTA */}
             <div className="px-8 py-5 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
               <span className="text-sm text-gray-500">Full release notes, demos, and changelogs inside</span>
-              <Link href={ed.href}>
-                <button className="text-sm font-semibold flex items-center gap-1.5 hover:gap-2.5 transition-all" style={{ color: ed.tagColor }}>
+{(ed as { external?: boolean }).external ? (
+                <a href={ed.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold flex items-center gap-1.5 hover:gap-2.5 transition-all" style={{ color: ed.tagColor }}>
                   View full edition <ArrowRight size={13} />
-                </button>
-              </Link>
+                </a>
+              ) : (
+                <Link href={ed.href}>
+                  <button className="text-sm font-semibold flex items-center gap-1.5 hover:gap-2.5 transition-all" style={{ color: ed.tagColor }}>
+                    View full edition <ArrowRight size={13} />
+                  </button>
+                </Link>
+              )}
             </div>
           </motion.div>
         ))}

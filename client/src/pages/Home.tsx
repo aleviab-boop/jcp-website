@@ -1858,7 +1858,7 @@ export default function Home() {
                     </motion.div>
                   </MagneticButton>
                 </Link>
-                <Link href="/editions-2025">
+                <a href="https://www.jiocommerce.io/editions/2025" target="_blank" rel="noopener noreferrer">
                   <MagneticButton strength={0.3}>
                     <motion.div whileHover={{ scale: 1.06, y: -2 }} whileTap={{ scale: 0.96 }}>
                       <Button size="lg" variant="outline" className="h-13 px-8 rounded-xl text-base font-semibold border-2" style={{ borderColor: "#3635F1", color: "#3635F1", background: "transparent" }}>
@@ -1866,7 +1866,7 @@ export default function Home() {
                       </Button>
                     </motion.div>
                   </MagneticButton>
-                </Link>
+                </a>
               </motion.div>
 
               {/* Trust row */}
@@ -2599,7 +2599,7 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-2 gap-8">
             {[
-              { year: "2025", tag: "Latest", desc: "150+ new features including Gen AI, Sell Everywhere, and advanced analytics.", href: "/editions-2025", color: "#3635F1" },
+              { year: "2025", tag: "Latest", desc: "150+ new features including Gen AI, Sell Everywhere, and advanced analytics.", href: "https://www.jiocommerce.io/editions/2025", color: "#3635F1", external: true },
               { year: "2024", tag: "Previous", desc: "Foundational upgrades to catalog, checkout, fulfilment, and marketing.", href: "/editions-2024", color: "#8B5CF6" },
             ].map((ed, i) => (
               <motion.div
@@ -2609,25 +2609,39 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, ease: EASE, delay: i * 0.15 }}
               >
-                <Link href={ed.href}>
-                  <TiltCard className="group" intensity={5}>
-                    <motion.div className="liquis-card p-8 cursor-pointer" whileHover={{ y: -6 }} transition={{ duration: 0.3 }}>
-                      <motion.span
-                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4 text-white"
-                        style={{ background: ed.color }}
-                        whileHover={{ scale: 1.08 }}
-                      >
-                        <Sparkles className="w-3 h-3" />
-                        Editions {ed.year} — {ed.tag}
-                      </motion.span>
-                      <h3 className="text-2xl font-extrabold mb-3" style={{ color: "#141414" }}>What's new in {ed.year}</h3>
-                      <p className="liquis-body-sm mb-6">{ed.desc}</p>
-                      <div className="flex items-center gap-2 font-semibold group-hover:gap-3 transition-all" style={{ color: ed.color }}>
-                        Explore Editions {ed.year} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </motion.div>
-                  </TiltCard>
-                </Link>
+                {(ed as { external?: boolean }).external ? (
+                  <a href={ed.href} target="_blank" rel="noopener noreferrer">
+                    <TiltCard className="group" intensity={5}>
+                      <motion.div className="liquis-card p-8 cursor-pointer" whileHover={{ y: -6 }} transition={{ duration: 0.3 }}>
+                        <motion.span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4 text-white" style={{ background: ed.color }} whileHover={{ scale: 1.08 }}>
+                          <Sparkles className="w-3 h-3" />
+                          Editions {ed.year} — {ed.tag}
+                        </motion.span>
+                        <h3 className="text-2xl font-extrabold mb-3" style={{ color: "#141414" }}>What's new in {ed.year}</h3>
+                        <p className="liquis-body-sm mb-6">{ed.desc}</p>
+                        <div className="flex items-center gap-2 font-semibold group-hover:gap-3 transition-all" style={{ color: ed.color }}>
+                          Explore Editions {ed.year} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </motion.div>
+                    </TiltCard>
+                  </a>
+                ) : (
+                  <Link href={ed.href}>
+                    <TiltCard className="group" intensity={5}>
+                      <motion.div className="liquis-card p-8 cursor-pointer" whileHover={{ y: -6 }} transition={{ duration: 0.3 }}>
+                        <motion.span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4 text-white" style={{ background: ed.color }} whileHover={{ scale: 1.08 }}>
+                          <Sparkles className="w-3 h-3" />
+                          Editions {ed.year} — {ed.tag}
+                        </motion.span>
+                        <h3 className="text-2xl font-extrabold mb-3" style={{ color: "#141414" }}>What's new in {ed.year}</h3>
+                        <p className="liquis-body-sm mb-6">{ed.desc}</p>
+                        <div className="flex items-center gap-2 font-semibold group-hover:gap-3 transition-all" style={{ color: ed.color }}>
+                          Explore Editions {ed.year} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </motion.div>
+                    </TiltCard>
+                  </Link>
+                )}
               </motion.div>
             ))}
           </div>
