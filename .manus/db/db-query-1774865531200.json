@@ -1,0 +1,46 @@
+{
+  "query": "SELECT id, displayTitle, LEFT(displaySummary, 250) as displaySummary_preview, product FROM update_log_entries WHERE isPublished = 1 ORDER BY publishedAt DESC LIMIT 6;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT id, displayTitle, LEFT(displaySummary, 250) as displaySummary_preview, product FROM update_log_entries WHERE isPublished = 1 ORDER BY publishedAt DESC LIMIT 6;",
+  "rows": [
+    {
+      "id": "30001",
+      "displayTitle": "Enable Direct PostgreSQL Access for Boltic Databases",
+      "displaySummary_preview": "Boltic now offers direct access to Boltic-managed databases via a standard PostgreSQL connection string. This enhancement allows for seamless integration with external tools, providing greater flexibility while upholding platform-level governance and",
+      "product": "Boltic"
+    },
+    {
+      "id": "83",
+      "displayTitle": "Kaily Chat SDK Now Open for Developers",
+      "displaySummary_preview": "The Kaily Chat SDK framework is now open, providing developers with greater flexibility. This update removes previous restrictions on the predefined chat UI, enabling more customized and integrated chat experiences within applications.",
+      "product": "Kaily"
+    },
+    {
+      "id": "84",
+      "displayTitle": "Enable Token-based Metering for Boltic Services",
+      "displaySummary_preview": "Boltic now automatically deducts tokens for out-of-the-box integrations used in workflows. This update aligns usage with the new pricing model, ensuring accurate billing without affecting execution performance.",
+      "product": "Boltic"
+    },
+    {
+      "id": "85",
+      "displayTitle": "Introducing the AI Native Theme Editor",
+      "displaySummary_preview": "The new AI Native Theme Editor is now live, featuring an AI Assistant that allows users to describe desired changes in plain language for fewer clicks and easier navigation. Additionally, the editor now includes AI Image Generation, enabling users to",
+      "product": "Theme Editor"
+    },
+    {
+      "id": "86",
+      "displayTitle": "Introduce AI Agent Memory for Smarter Conversations",
+      "displaySummary_preview": "Kaily now features AI Agent Memory, allowing AI agents to retain user information across conversations. This enhancement delivers more personalized and contextual responses, improving efficiency and user experience over time. Administrators can defin",
+      "product": "Kaily"
+    },
+    {
+      "id": "87",
+      "displayTitle": "Enable API-First Integration for Retail Account",
+      "displaySummary_preview": "The Retail Account now features an API-first integration approach in production. This enhancement is a crucial step towards unified identity management, providing a more scalable and efficient platform for all users.",
+      "product": "Retail Account"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tdisplayTitle\tdisplaySummary_preview\tproduct\n30001\tEnable Direct PostgreSQL Access for Boltic Databases\tBoltic now offers direct access to Boltic-managed databases via a standard PostgreSQL connection string. This enhancement allows for seamless integration with external tools, providing greater flexibility while upholding platform-level governance and\tBoltic\n83\tKaily Chat SDK Now Open for Developers\tThe Kaily Chat SDK framework is now open, providing developers with greater flexibility. This update removes previous restrictions on the predefined chat UI, enabling more customized and integrated chat experiences within applications.\tKaily\n84\tEnable Token-based Metering for Boltic Services\tBoltic now automatically deducts tokens for out-of-the-box integrations used in workflows. This update aligns usage with the new pricing model, ensuring accurate billing without affecting execution performance.\tBoltic\n85\tIntroducing the AI Native Theme Editor\tThe new AI Native Theme Editor is now live, featuring an AI Assistant that allows users to describe desired changes in plain language for fewer clicks and easier navigation. Additionally, the editor now includes AI Image Generation, enabling users to\tTheme Editor\n86\tIntroduce AI Agent Memory for Smarter Conversations\tKaily now features AI Agent Memory, allowing AI agents to retain user information across conversations. This enhancement delivers more personalized and contextual responses, improving efficiency and user experience over time. Administrators can defin\tKaily\n87\tEnable API-First Integration for Retail Account\tThe Retail Account now features an API-first integration approach in production. This enhancement is a crucial step towards unified identity management, providing a more scalable and efficient platform for all users.\tRetail Account\n",
+  "stderr": "",
+  "execution_time_ms": 1598
+}

@@ -212,14 +212,19 @@ export const updateLogRouter = router({
               {
                 role: "system",
                 content:
-                  "You are a product marketing writer for JioCommerce Platform. " +
-                  "Given a raw Slack release note, produce a clean marketing-friendly title (max 80 chars) " +
-                  "and a one-sentence description (max 140 chars). " +
+                  "You are a product marketing writer for the JioCommerce Platform team. " +
+                  "Your job is to rewrite raw Slack release notes into polished public-facing product update cards. " +
+                  "Rules:\n" +
+                  "1. Title: concise, action-oriented headline (max 80 chars). Start with a verb or the feature name. No 'Release Note:' prefix.\n" +
+                  "2. Summary: 2-3 complete sentences (60-180 chars total) describing WHAT changed, WHY it matters, and the key benefit. Must be a full, readable paragraph — not a bullet list, not a fragment.\n" +
+                  "3. NEVER mention any individual person's name, Slack handle, team name, or internal codename.\n" +
+                  "4. Write in third-person present tense ('The platform now supports...', 'Users can now...').\n" +
+                  "5. Remove all emoji, bullet points, and markdown formatting from the output.\n" +
                   "Return ONLY valid JSON: {\"title\": \"...\", \"summary\": \"...\"}",
               },
               {
                 role: "user",
-                content: `Product: ${row.product ?? "JioCommerce"}\nRaw title: ${row.title}\nRaw summary: ${row.summary.slice(0, 400)}`,
+                content: `Product: ${row.product ?? "JioCommerce"}\nRaw title: ${row.title}\nRaw content:\n${row.summary.slice(0, 800)}`,
               },
             ],
             response_format: {
@@ -246,7 +251,7 @@ export const updateLogRouter = router({
               .update(updateLogEntries)
               .set({
                 displayTitle: parsed.title?.slice(0, 512) ?? row.title,
-                displaySummary: parsed.summary?.slice(0, 500) ?? row.summary.slice(0, 200),
+                displaySummary: parsed.summary?.slice(0, 600) ?? row.summary.slice(0, 300),
               })
               .where(eq(updateLogEntries.id, row.id));
             updated++;

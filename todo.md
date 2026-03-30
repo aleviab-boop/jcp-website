@@ -740,3 +740,9 @@
 - [x] Fix: fetch all 100 entries once, filter client-side by mapProductToCategory() result
 - [x] Expanded mapProductToCategory to cover all DB products (Pixelbin→Media & Design, JCP/JioCommerce/Order Mgmt/Retail Account→Commerce, Kaily/Boltic/Ratl→AI & ML, Fynd→Platform)
 - [x] 0 TS errors, 21/21 tests pass
+
+## Update Log Cards — AI Rewrite for Clean Headers & Descriptions
+- [x] Improved aiRewriteAll prompt: 2-3 complete sentences, no names, third-person present tense, no bullets/emoji
+- [x] Ran AI rewrite on all 26 entries (26 updated, 0 failed)
+- [x] Updated card UI: removed line-clamp on title and summary, full paragraph description visible
+- [x] Verified output quality: clean headlines, complete descriptions, no individual names

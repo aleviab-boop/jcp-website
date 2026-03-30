@@ -1900,11 +1900,11 @@ function WhatsNewSection() {
                     >
                       <TiltCard intensity={4} className="h-full">
                         <div
-                          className="liquis-card p-6 h-full flex flex-col"
+                          className="liquis-card p-6 h-full flex flex-col gap-3"
                           style={{ borderTop: `3px solid ${catColor}` }}
                         >
                           {/* Category badge + date */}
-                          <div className="flex items-center justify-between mb-4">
+                          <div className="flex items-center justify-between">
                             <span
                               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-white"
                               style={{ background: catColor }}
@@ -1915,16 +1915,16 @@ function WhatsNewSection() {
                             <span className="text-xs text-gray-400">{formatRelativeDate(entry.publishedAt)}</span>
                           </div>
 
-                          {/* Title */}
+                          {/* Title — full, no clamp */}
                           <h3
-                            className="text-base font-bold mb-2 leading-snug line-clamp-2"
+                            className="text-[15px] font-bold leading-snug"
                             style={{ color: "#141414" }}
                           >
                             {displayTitle}
                           </h3>
 
-                          {/* Summary */}
-                          <p className="text-sm text-gray-500 leading-relaxed line-clamp-3 flex-1">
+                          {/* Summary — full paragraph, no clamp */}
+                          <p className="text-sm text-gray-600 leading-relaxed flex-1">
                             {displaySummary}
                           </p>
 

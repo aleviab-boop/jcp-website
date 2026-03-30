@@ -1,0 +1,58 @@
+{
+  "query": "SELECT id, title, LEFT(summary, 300) as summary_preview, product FROM update_log_entries WHERE isPublished = 1 ORDER BY publishedAt DESC LIMIT 8;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT id, title, LEFT(summary, 300) as summary_preview, product FROM update_log_entries WHERE isPublished = 1 ORDER BY publishedAt DESC LIMIT 8;",
+  "rows": [
+    {
+      "id": "30001",
+      "title": "Introducing Direct PostgreSQL Access for Boltic Databases through Connection strings",
+      "summary_preview": "We are excited to introduce Direct Boltic database Access, a new capability that allows users to connect directly to their Boltic-managed databases using a standard Postgres connection string. This enables seamless integration with external tools while maintaining platform-level governance, security",
+      "product": "Boltic"
+    },
+    {
+      "id": "83",
+      "title": "Release Note : @kaily-ai\\/chat-sdk",
+      "summary_preview": "We’re excited to announce a major update — the Kaily Chat SDK framework is now open  Developers are no longer restricted to a predefined chat UI.",
+      "product": "Kaily"
+    },
+    {
+      "id": "84",
+      "title": "Token-based Metering for All Boltic Out-of-the-Box Services",
+      "summary_preview": "We’ve introduced automatic token deduction for Boltic integrations in workflows — aligned with our pricing model and with zero impact on execution. • Tokens are now deducted per usage based on integration type:",
+      "product": "Boltic"
+    },
+    {
+      "id": "86",
+      "title": "AI Agent Memory — Smarter, Context-Aware Conversations in Kaily",
+      "summary_preview": "We are excited to introduce AI Agent Memory, a new capability that enables AI agents to retain meaningful user information across conversations. This enhancement allows agents to deliver more personalized, contextual, and efficient responses over time. AI Agent Memory allows administrators to define",
+      "product": "Kaily"
+    },
+    {
+      "id": "87",
+      "title": "Release Note -    Unified Customer Platform",
+      "summary_preview": "Taking a key step towards unified identity management and platform scalability, we have successfully rolled out Retail Account’s API-first integration approach into production.  API-First Integration for Retail Account",
+      "product": "Retail Account"
+    },
+    {
+      "id": "88",
+      "title": "Release Note - Magic Canvas: Meet Pixie",
+      "summary_preview": " Magic Canvas: Your New AI Creative Director Has Arrived   We’ve significantly upgraded Magic Canvas with a powerful new capability. Front and center is the introduction of Pixie Agent, your conversational AI Creative Director designed to partner with you to plan, structure, and execute complete vis",
+      "product": "Kaily"
+    },
+    {
+      "id": "89",
+      "title": "Smart Survey Builder & Analytics for Jio Venues",
+      "summary_preview": "The NMACC team wanted a simple, scalable way to measure customer experience across venues, not just an NPS score, but also what’s working, what needs attention, and why visitors feel the way they do. I started vibe coding this, and what began as a quick hack evolved into a production-ready platform ",
+      "product": "JioCommerce"
+    }
+  ],
+  "messages": [
+    "85\tThe New AI Native Theme Editor is Live\tnew:",
+    "•  AI Assistant — ⌘K \\/ Ctrl+K, describe changes in plain words, done",
+    "    ◦ Before: Manually hunt through menus, configure each setting one by one",
+    "    ◦ Now: Describe what you want in plain words — fewer clicks, less menu navigation",
+    "•  AI Image Generation — generate images from text prompts i\tTheme Editor"
+  ],
+  "stdout": "id\ttitle\tsummary_preview\tproduct\n30001\tIntroducing Direct PostgreSQL Access for Boltic Databases through Connection strings\tWe are excited to introduce Direct Boltic database Access, a new capability that allows users to connect directly to their Boltic-managed databases using a standard Postgres connection string. This enables seamless integration with external tools while maintaining platform-level governance, security\tBoltic\n83\tRelease Note : @kaily-ai\\/chat-sdk\tWe’re excited to announce a major update — the Kaily Chat SDK framework is now open  Developers are no longer restricted to a predefined chat UI.\tKaily\n84\tToken-based Metering for All Boltic Out-of-the-Box Services\tWe’ve introduced automatic token deduction for Boltic integrations in workflows — aligned with our pricing model and with zero impact on execution. • Tokens are now deducted per usage based on integration type:\tBoltic\n85\tThe New AI Native Theme Editor is Live\tnew:\n\n•  AI Assistant — ⌘K \\/ Ctrl+K, describe changes in plain words, done\n    ◦ Before: Manually hunt through menus, configure each setting one by one\n    ◦ Now: Describe what you want in plain words — fewer clicks, less menu navigation\n\n•  AI Image Generation — generate images from text prompts i\tTheme Editor\n86\tAI Agent Memory — Smarter, Context-Aware Conversations in Kaily\tWe are excited to introduce AI Agent Memory, a new capability that enables AI agents to retain meaningful user information across conversations. This enhancement allows agents to deliver more personalized, contextual, and efficient responses over time. AI Agent Memory allows administrators to define\tKaily\n87\tRelease Note -    Unified Customer Platform\tTaking a key step towards unified identity management and platform scalability, we have successfully rolled out Retail Account’s API-first integration approach into production.  API-First Integration for Retail Account\tRetail Account\n88\tRelease Note - Magic Canvas: Meet Pixie\t Magic Canvas: Your New AI Creative Director Has Arrived   We’ve significantly upgraded Magic Canvas with a powerful new capability. Front and center is the introduction of Pixie Agent, your conversational AI Creative Director designed to partner with you to plan, structure, and execute complete vis\tKaily\n89\tSmart Survey Builder & Analytics for Jio Venues\tThe NMACC team wanted a simple, scalable way to measure customer experience across venues, not just an NPS score, but also what’s working, what needs attention, and why visitors feel the way they do. I started vibe coding this, and what began as a quick hack evolved into a production-ready platform \tJioCommerce\n",
+  "stderr": "",
+  "execution_time_ms": 1568
+}
