@@ -758,3 +758,6 @@
 - [x] Replaced placeholder </> Code2 icons with real logo <img> tags in integration cards
 - [x] Cards now show white logo container with subtle shadow + object-contain sizing
 - [x] 0 TS errors, 21/21 tests pass
+
+## Editions Dropdown — Add Editions 2026
+- [x] Add "Editions 2026" entry to the Editions dropdown in SiteHeader linking to https://jiocommerce-v2.webflow.io/editions/playground
