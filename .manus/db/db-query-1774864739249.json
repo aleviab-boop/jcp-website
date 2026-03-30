@@ -1,0 +1,65 @@
+{
+  "query": "SELECT DISTINCT category, product, COUNT(*) as cnt FROM update_log_entries WHERE isPublished = 1 GROUP BY category, product ORDER BY category, cnt DESC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT DISTINCT category, product, COUNT(*) as cnt FROM update_log_entries WHERE isPublished = 1 GROUP BY category, product ORDER BY category, cnt DESC;",
+  "rows": [
+    {
+      "category": "AI & ML",
+      "product": "Pixelbin",
+      "cnt": "6"
+    },
+    {
+      "category": "AI & ML",
+      "product": "NULL",
+      "cnt": "4"
+    },
+    {
+      "category": "AI & ML",
+      "product": "Kaily",
+      "cnt": "3"
+    },
+    {
+      "category": "AI & ML",
+      "product": "Boltic",
+      "cnt": "3"
+    },
+    {
+      "category": "AI & ML",
+      "product": "Theme Editor",
+      "cnt": "2"
+    },
+    {
+      "category": "AI & ML",
+      "product": "Magic Canvas",
+      "cnt": "2"
+    },
+    {
+      "category": "AI & ML",
+      "product": "JCP",
+      "cnt": "2"
+    },
+    {
+      "category": "AI & ML",
+      "product": "Retail Account",
+      "cnt": "1"
+    },
+    {
+      "category": "AI & ML",
+      "product": "Order Management",
+      "cnt": "1"
+    },
+    {
+      "category": "AI & ML",
+      "product": "JioCommerce",
+      "cnt": "1"
+    },
+    {
+      "category": "Performance",
+      "product": "Pixelbin",
+      "cnt": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "category\tproduct\tcnt\nAI & ML\tPixelbin\t6\nAI & ML\tNULL\t4\nAI & ML\tKaily\t3\nAI & ML\tBoltic\t3\nAI & ML\tTheme Editor\t2\nAI & ML\tMagic Canvas\t2\nAI & ML\tJCP\t2\nAI & ML\tRetail Account\t1\nAI & ML\tOrder Management\t1\nAI & ML\tJioCommerce\t1\nPerformance\tPixelbin\t1\n",
+  "stderr": "",
+  "execution_time_ms": 1643
+}

@@ -734,3 +734,9 @@
 - [x] "View all updates" link to /update-log page
 - [x] Chapter nav label updated from "Editions" to "Updates"
 - [x] 0 TS errors, 21/21 tests pass
+
+## Bug Fix: What's New Category Tabs Empty
+- [x] All DB entries have category="AI & ML"; frontend tabs send "Commerce" etc. → server returns 0 results
+- [x] Fix: fetch all 100 entries once, filter client-side by mapProductToCategory() result
+- [x] Expanded mapProductToCategory to cover all DB products (Pixelbin→Media & Design, JCP/JioCommerce/Order Mgmt/Retail Account→Commerce, Kaily/Boltic/Ratl→AI & ML, Fynd→Platform)
+- [x] 0 TS errors, 21/21 tests pass

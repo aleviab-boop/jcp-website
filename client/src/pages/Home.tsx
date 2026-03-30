@@ -1767,13 +1767,20 @@ const UPDATE_CATEGORIES = [
 ];
 
 // Map product names to display categories
-function mapProductToCategory(product: string | null, category: string): string {
-  if (!product) return category;
+// DB stores all entries as "AI & ML"; we re-classify by product name client-side
+function mapProductToCategory(product: string | null, _category: string): string {
+  if (!product || product === "NULL") return "AI & ML";
   const p = product.toLowerCase();
-  if (["kaily", "boltic", "ratl.ai"].some((k) => p.includes(k))) return "AI & ML";
+  // Media & Design: image/creative tools
   if (["pixelbin", "magic canvas", "theme editor"].some((k) => p.includes(k))) return "Media & Design";
+  // Commerce: storefront, orders, retail
   if (["jiocommerce", "jcp", "order management", "retail account"].some((k) => p.includes(k))) return "Commerce";
-  return category;
+  // AI & Automation: AI agents, workflow automation, testing
+  if (["kaily", "boltic", "ratl"].some((k) => p.includes(k))) return "AI & ML";
+  // Platform: infrastructure, SDKs, integrations
+  if (["fynd", "platform", "sdk", "api"].some((k) => p.includes(k))) return "Platform";
+  // Default: keep as AI & ML since that's what the DB stores
+  return "AI & ML";
 }
 
 function formatRelativeDate(date: Date | string): string {
@@ -1789,12 +1796,23 @@ function formatRelativeDate(date: Date | string): string {
 
 function WhatsNewSection() {
   const [activeCategory, setActiveCategory] = useState("all");
+
+  // Fetch ALL published entries once — filtering is done client-side
+  // because the DB stores everything under "AI & ML" regardless of product;
+  // the frontend maps products → display categories (Commerce, Media & Design, etc.)
   const { data, isLoading } = trpc.updateLog.list.useQuery(
-    { limit: 9, offset: 0, category: activeCategory === "all" ? undefined : activeCategory },
+    { limit: 100, offset: 0 },
     { staleTime: 5 * 60 * 1000 }
   );
 
-  const entries = data?.entries ?? [];
+  const allEntries = data?.entries ?? [];
+
+  // Client-side filter by mapped display category
+  const entries = activeCategory === "all"
+    ? allEntries.slice(0, 9)
+    : allEntries
+        .filter((e) => mapProductToCategory(e.product ?? null, e.category) === activeCategory)
+        .slice(0, 9);
 
   const getCategoryColor = (catId: string) =>
     UPDATE_CATEGORIES.find((c) => c.id === catId)?.color ?? "#3635F1";
