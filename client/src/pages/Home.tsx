@@ -1402,13 +1402,20 @@ const TESTIMONIALS = [
   { quote: "The AI-powered recommendations alone drove a 34% increase in average order value. JCP's platform is genuinely enterprise-grade.", name: "Rahul Mehta", title: "Head of Digital, JioMart", rating: 5 },
 ];
 
+const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ";
 const INTEGRATIONS = [
-  { name: "Razorpay", category: "Payments" }, { name: "Shiprocket", category: "Logistics" },
-  { name: "Salesforce", category: "CRM" }, { name: "SAP", category: "ERP" },
-  { name: "Google Analytics", category: "Analytics" }, { name: "WhatsApp Business", category: "Messaging" },
-  { name: "Delhivery", category: "Logistics" }, { name: "PayU", category: "Payments" },
-  { name: "Clevertap", category: "Marketing" }, { name: "Unicommerce", category: "Inventory" },
-  { name: "ONDC", category: "Network" }, { name: "Meta Ads", category: "Advertising" },
+  { name: "Razorpay",         category: "Payments",   logo: `${CDN}/razorpay_98f0cf80.webp` },
+  { name: "Shiprocket",       category: "Logistics",  logo: `${CDN}/shiprocket_c08a3e3c.png` },
+  { name: "Salesforce",       category: "CRM",        logo: `${CDN}/salesforce_f9488b54.png` },
+  { name: "SAP",              category: "ERP",        logo: `${CDN}/sap_e95d9dda.png` },
+  { name: "Google Analytics", category: "Analytics",  logo: `${CDN}/google-analytics_96b7aee9.png` },
+  { name: "WhatsApp Business",category: "Messaging",  logo: `${CDN}/whatsapp-business_b3d8845f.webp` },
+  { name: "Delhivery",        category: "Logistics",  logo: `${CDN}/delhivery_fd6c7365.png` },
+  { name: "PayU",             category: "Payments",   logo: `${CDN}/payu_8cdaa61f.png` },
+  { name: "CleverTap",        category: "Marketing",  logo: `${CDN}/clevertap_a926bb89.jpg` },
+  { name: "Unicommerce",      category: "Inventory",  logo: `${CDN}/unicommerce_a9eb2ab7.png` },
+  { name: "ONDC",             category: "Network",    logo: `${CDN}/ondc_e18dee5c.jpg` },
+  { name: "Meta Ads",         category: "Advertising",logo: `${CDN}/meta-ads_f6d1aea7.png` },
 ];
 
 const AI_VALUE_ITEMS = [
@@ -2769,11 +2776,16 @@ export default function Home() {
                 style={{ background: "#F7F8FA", borderColor: "#E5E7EB" }}
               >
                 <motion.div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center mb-2"
-                  style={{ background: "rgba(54,53,241,0.08)" }}
-                  whileHover={{ rotate: 20, scale: 1.15 }}
+                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-2 overflow-hidden bg-white"
+                  style={{ boxShadow: "0 1px 6px rgba(0,0,0,0.08)" }}
+                  whileHover={{ scale: 1.12 }}
                 >
-                  <Code2 className="w-5 h-5" style={{ color: "#3635F1" }} />
+                  <img
+                    src={intg.logo}
+                    alt={intg.name}
+                    className="w-10 h-10 object-contain"
+                    loading="lazy"
+                  />
                 </motion.div>
                 <span className="text-xs font-semibold text-center leading-tight" style={{ color: "#141414" }}>{intg.name}</span>
                 <span className="text-[10px] text-gray-400 mt-0.5">{intg.category}</span>

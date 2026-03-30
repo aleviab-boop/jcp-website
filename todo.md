@@ -751,3 +751,10 @@
 - [x] Strip Dev:, QA Team:, Collab:, Designer:, EM:, Team:, @mentions from raw summaries in DB (26 updated, 0 failed)
 - [x] Re-run AI rewrite on all entries so displayTitle/displaySummary are fully clean
 - [x] Added stripAttributionLines() to slackUpdateLog.ts parser — future syncs will never store attribution lines
+
+## Integration Section — Official Logos
+- [x] Downloaded official logos for all 12 partners
+- [x] Uploaded all 12 logos to CDN (12/12 success)
+- [x] Replaced placeholder </> Code2 icons with real logo <img> tags in integration cards
+- [x] Cards now show white logo container with subtle shadow + object-contain sizing
+- [x] 0 TS errors, 21/21 tests pass
