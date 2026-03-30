@@ -761,3 +761,6 @@
 
 ## Editions Dropdown — Add Editions 2026
 - [x] Add "Editions 2026" entry to the Editions dropdown in SiteHeader linking to https://jiocommerce-v2.webflow.io/editions/playground
+
+## Hero Graphic — Remove Fake URL Bar
+- [x] Removed "platform.jiocommerce.io / dashboard" fake browser URL bar from both hero dashboard graphic and platform tabs section

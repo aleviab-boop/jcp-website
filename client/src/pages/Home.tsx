@@ -794,9 +794,7 @@ function PlatformInAction() {
                       <div className="w-3 h-3 rounded-full bg-amber-400" />
                       <div className="w-3 h-3 rounded-full bg-green-400" />
                     </div>
-                    <div className="flex-1 mx-4 h-6 rounded-full bg-gray-100 flex items-center px-3">
-                      <span className="text-xs text-gray-400">platform.jiocommerce.io / {tab.id}</span>
-                    </div>
+                    <div className="flex-1" />
                     <div className="w-4 h-4 rounded-full" style={{ background: `${tab.color}30` }} />
                   </div>
                   {/* Screen content */}
@@ -2118,9 +2116,7 @@ export default function Home() {
                       <div className="w-3 h-3 rounded-full bg-amber-400" />
                       <div className="w-3 h-3 rounded-full bg-green-400" />
                     </div>
-                    <div className="flex-1 mx-4 h-5 rounded-full bg-gray-100 flex items-center px-3">
-                      <span className="text-xs text-gray-400">platform.jiocommerce.io / dashboard</span>
-                    </div>
+                    <div className="flex-1" />
                     <motion.div className="flex items-center gap-1 text-xs font-semibold text-green-600"
                       animate={{ opacity: [1, 0.5, 1] }} transition={{ duration: 2, repeat: Infinity }}>
                       <Activity className="w-3 h-3" /> LIVE
