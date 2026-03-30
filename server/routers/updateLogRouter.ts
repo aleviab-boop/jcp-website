@@ -5,6 +5,7 @@ import { TRPCError } from "@trpc/server";
 import { getDb } from "../db";
 import { updateLogEntries, systemConfig } from "../../drizzle/schema";
 import { syncSlackReleaseNotes, getUpdateLogStats } from "../services/slackUpdateLog";
+import { invokeLLM } from "../_core/llm";
 
 const AUTO_PUBLISH_KEY = "slack_update_log_auto_publish";
 
@@ -186,5 +187,74 @@ export const updateLogRouter = router({
         .onDuplicateKeyUpdate({ set: { configValue: String(input.autoPublish) } });
 
       return { success: true, autoPublish: input.autoPublish };
+    }),
+
+  // ── Admin: AI-rewrite display titles and summaries ───────────────────────
+  aiRewriteAll: adminProcedure
+    .input(z.object({ force: z.boolean().default(false) }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+      // Fetch entries that need rewriting (null displayTitle or force=true)
+      const rows = await db
+        .select()
+        .from(updateLogEntries)
+        .where(input.force ? sql`1=1` : sql`${updateLogEntries.displayTitle} IS NULL`)
+        .orderBy(desc(updateLogEntries.publishedAt))
+        .limit(50);
+
+      let updated = 0;
+      for (const row of rows) {
+        try {
+          const resp = await invokeLLM({
+            messages: [
+              {
+                role: "system",
+                content:
+                  "You are a product marketing writer for JioCommerce Platform. " +
+                  "Given a raw Slack release note, produce a clean marketing-friendly title (max 80 chars) " +
+                  "and a one-sentence description (max 140 chars). " +
+                  "Return ONLY valid JSON: {\"title\": \"...\", \"summary\": \"...\"}",
+              },
+              {
+                role: "user",
+                content: `Product: ${row.product ?? "JioCommerce"}\nRaw title: ${row.title}\nRaw summary: ${row.summary.slice(0, 400)}`,
+              },
+            ],
+            response_format: {
+              type: "json_schema",
+              json_schema: {
+                name: "rewrite",
+                strict: true,
+                schema: {
+                  type: "object",
+                  properties: {
+                    title: { type: "string" },
+                    summary: { type: "string" },
+                  },
+                  required: ["title", "summary"],
+                  additionalProperties: false,
+                },
+              },
+            },
+          });
+          const content = resp.choices?.[0]?.message?.content;
+          if (content) {
+            const parsed = JSON.parse(typeof content === "string" ? content : JSON.stringify(content));
+            await db
+              .update(updateLogEntries)
+              .set({
+                displayTitle: parsed.title?.slice(0, 512) ?? row.title,
+                displaySummary: parsed.summary?.slice(0, 500) ?? row.summary.slice(0, 200),
+              })
+              .where(eq(updateLogEntries.id, row.id));
+            updated++;
+          }
+        } catch {
+          // Skip individual failures
+        }
+      }
+      return { success: true, updated, total: rows.length };
     }),
 });

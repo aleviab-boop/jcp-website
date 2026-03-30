@@ -1,0 +1,213 @@
+{
+  "query": "SELECT id, title, summary, category, product, publishedAt FROM update_log_entries WHERE isPublished = 1 ORDER BY publishedAt DESC LIMIT 30;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT id, title, summary, category, product, publishedAt FROM update_log_entries WHERE isPublished = 1 ORDER BY publishedAt DESC LIMIT 30;",
+  "rows": [
+    {
+      "id": "30001",
+      "title": "Introducing Direct PostgreSQL Access for Boltic Databases through Connection strings",
+      "summary": "We are excited to introduce Direct Boltic database Access, a new capability that allows users to connect directly to their Boltic-managed databases using a standard Postgres connection string. This enables seamless integration with external tools while maintaining platform-level governance, security",
+      "category": "AI & ML",
+      "product": "Boltic",
+      "publishedAt": "2026-03-27 08:58:12"
+    },
+    {
+      "id": "83",
+      "title": "Release Note : @kaily-ai\\/chat-sdk",
+      "summary": "We’re excited to announce a major update — the Kaily Chat SDK framework is now open  Developers are no longer restricted to a predefined chat UI.",
+      "category": "AI & ML",
+      "product": "Kaily",
+      "publishedAt": "2026-03-26 11:21:18"
+    },
+    {
+      "id": "84",
+      "title": "Token-based Metering for All Boltic Out-of-the-Box Services",
+      "summary": "We’ve introduced automatic token deduction for Boltic integrations in workflows — aligned with our pricing model and with zero impact on execution. • Tokens are now deducted per usage based on integration type:",
+      "category": "AI & ML",
+      "product": "Boltic",
+      "publishedAt": "2026-03-26 05:57:50"
+    },
+    {
+      "id": "86",
+      "title": "AI Agent Memory — Smarter, Context-Aware Conversations in Kaily",
+      "summary": "We are excited to introduce AI Agent Memory, a new capability that enables AI agents to retain meaningful user information across conversations. This enhancement allows agents to deliver more personalized, contextual, and efficient responses over time. AI Agent Memory allows administrators to define",
+      "category": "AI & ML",
+      "product": "Kaily",
+      "publishedAt": "2026-03-25 12:56:40"
+    },
+    {
+      "id": "87",
+      "title": "Release Note -    Unified Customer Platform",
+      "summary": "Taking a key step towards unified identity management and platform scalability, we have successfully rolled out Retail Account’s API-first integration approach into production.  API-First Integration for Retail Account",
+      "category": "AI & ML",
+      "product": "Retail Account",
+      "publishedAt": "2026-03-24 11:32:45"
+    },
+    {
+      "id": "88",
+      "title": "Release Note - Magic Canvas: Meet Pixie",
+      "summary": " Magic Canvas: Your New AI Creative Director Has Arrived   We’ve significantly upgraded Magic Canvas with a powerful new capability. Front and center is the introduction of Pixie Agent, your conversational AI Creative Director designed to partner with you to plan, structure, and execute complete vis",
+      "category": "AI & ML",
+      "product": "Kaily",
+      "publishedAt": "2026-03-17 14:57:24"
+    },
+    {
+      "id": "89",
+      "title": "Smart Survey Builder & Analytics for Jio Venues",
+      "summary": "The NMACC team wanted a simple, scalable way to measure customer experience across venues, not just an NPS score, but also what’s working, what needs attention, and why visitors feel the way they do. I started vibe coding this, and what began as a quick hack evolved into a production-ready platform ",
+      "category": "AI & ML",
+      "product": "JioCommerce",
+      "publishedAt": "2026-03-17 13:14:17"
+    },
+    {
+      "id": "91",
+      "title": "Release Note",
+      "summary": "What’s New: Transform Your Releases with AI-Powered Intelligence!  We’re excited to introduce Agentic Release Intelligence in ratl.ai, a major upgrade that converts raw test execution data into meaningful, actionable release insights.",
+      "category": "AI & ML",
+      "product": "NULL",
+      "publishedAt": "2026-02-18 03:34:24"
+    },
+    {
+      "id": "92",
+      "title": "Reliance TRENDS Valentine’s Day Campaign – Tune with TRENDS",
+      "summary": "Release Note: Reliance TRENDS Valentine’s Day Campaign – Tune with TRENDS   Love just got a whole new soundtrack!  We’re excited to announce the launch of the Tune with TRENDS: Say It With a Song Valentine’s Day Campaign — a fun, interactive microsite experience brought to life from concept to live ",
+      "category": "AI & ML",
+      "product": "NULL",
+      "publishedAt": "2026-02-14 07:35:05"
+    },
+    {
+      "id": "93",
+      "title": "Release Note | New videos in Fynd Partners Course on Fynd Academy!",
+      "summary": "We’ve added new byte-sized learning videos  to the Fynd Partners Course on Fynd Academy — designed to be quick, practical, super easy to consume and perfect for learning without long theory sessions  Module: Payment & Logistics Extensions: <https:\\/\\/classroom.fynd.academy\\/courses\\/fynd-partners>",
+      "category": "AI & ML",
+      "product": "Boltic",
+      "publishedAt": "2026-02-04 10:05:08"
+    },
+    {
+      "id": "94",
+      "title": "Release Note - Magic Canvas Updates",
+      "summary": " Magic Canvas: More Control, Less Friction   We’ve upgraded Magic Canvas with clearer controls and faster workflows, letting you focus purely on creating.",
+      "category": "AI & ML",
+      "product": "Magic Canvas",
+      "publishedAt": "2026-01-30 07:24:44"
+    },
+    {
+      "id": "95",
+      "title": "Release Note - Pixelbin",
+      "summary": " Pixelbin: AI Image + Video Generator inside Video Editor  We’ve integrated Image Generator and Video Generator directly into the Pixelbin Video Editor. You can now generate creative assets without leaving the editor and add them straight into your project’s Media library.",
+      "category": "AI & ML",
+      "product": "Pixelbin",
+      "publishedAt": "2026-01-23 05:06:08"
+    },
+    {
+      "id": "96",
+      "title": "Release Note - PixelBin",
+      "summary": " Google Imagen 4 model family is now available in AI Image Generator & PixelBin API  You can now generate images using the Imagen 4 model family in Pixelbin’s AI Image Generator:",
+      "category": "AI & ML",
+      "product": "Pixelbin",
+      "publishedAt": "2026-01-21 08:59:41"
+    },
+    {
+      "id": "97",
+      "title": "Model Selection & Advanced Filters in AI Editor!",
+      "summary": " Introducing Model Selection & Advanced Filters in AI Editor! We’ve enhanced the AI Editor in Pixelbin to give you more control over image generation and edits. You can now choose the AI model that best fits your use case and fine-tune results using new generation filters. ",
+      "category": "AI & ML",
+      "product": "Pixelbin",
+      "publishedAt": "2026-01-20 09:55:52"
+    },
+    {
+      "id": "98",
+      "title": "Video Editor in Pixelbin!",
+      "summary": " Introducing Video Editor in Pixelbin! We’ve launched Video Editor inside Pixelbin, a project-based timeline + canvas editor for quick video editing with auto-save and export ",
+      "category": "Performance",
+      "product": "Pixelbin",
+      "publishedAt": "2026-01-15 04:43:11"
+    },
+    {
+      "id": "99",
+      "title": "Release Note - Magic Canvas",
+      "summary": " Magic Canvas is now available in Pixelbin   We’ve launched Magic Canvas, an infinite workspace that fuses AI generation with spatial organization. It moves beyond linear editing, giving you an unlimited surface to brainstorm, generate, and arrange mixed media side-by-side.",
+      "category": "AI & ML",
+      "product": "Magic Canvas",
+      "publishedAt": "2026-01-14 06:44:31"
+    },
+    {
+      "id": "100",
+      "title": "Release Note - PixelBin",
+      "summary": " AI Image Generator is now available in Pixelbin   We’ve launched AI Image Generator inside Pixelbin — create fresh visuals from text prompts and reference images in just a few clicks.",
+      "category": "AI & ML",
+      "product": "Pixelbin",
+      "publishedAt": "2026-01-14 05:43:53"
+    },
+    {
+      "id": "101",
+      "title": "Release Note",
+      "summary": " Video Generator is now available in PixelBin.            1.  Open PixelBin Video Generation from any entry point (Studio, Home, or the Convert to Video CTA in the AI Editor).",
+      "category": "AI & ML",
+      "product": "Pixelbin",
+      "publishedAt": "2026-01-06 10:26:49"
+    },
+    {
+      "id": "102",
+      "title": "Pixelbin -  Erase.bg - Logo Segmentation - v1.0.7 Release",
+      "summary": " Release Note:   Pixelbin -  Erase.bg - Logo Segmentation - v1.0.7 Release  ========================================================================",
+      "category": "AI & ML",
+      "product": "Pixelbin",
+      "publishedAt": "2025-11-27 12:15:01"
+    },
+    {
+      "id": "103",
+      "title": "Release Note — FYND Kio",
+      "summary": " We’re super excited to announce that FYND Kio — a fully homegrown self-checkout solution — has been officially shipped and is now LIVE at Fashion Factory, Mumbai!  This marks a major milestone for us — envisioned, built, and deployed entirely by the FYND team.",
+      "category": "AI & ML",
+      "product": "JCP",
+      "publishedAt": "2025-11-06 11:08:49"
+    },
+    {
+      "id": "104",
+      "title": "Fynd Commerce | Feature Release Note",
+      "summary": "We're thrilled to share our Feature Enhancement Release Note for Fynd Commerce!  Improved Serviceability & TAT Management ",
+      "category": "AI & ML",
+      "product": "NULL",
+      "publishedAt": "2025-07-09 06:42:51"
+    },
+    {
+      "id": "105",
+      "title": "Fynd Commerce | Feature Release Note",
+      "summary": "We're thrilled to share our Feature Enhancement Release Note for Fynd Commerce!  Streamlined Return Request Approval with Enhanced Media and Flexible Actions ",
+      "category": "AI & ML",
+      "product": "NULL",
+      "publishedAt": "2025-07-03 06:58:55"
+    },
+    {
+      "id": "30002",
+      "title": "version\\/2.0.0 | Fynd Platform Public",
+      "summary": "  We are thrilled to announce the successful release of v2.0.0 on Fynd Platform Public  • As a part of our Payment Experience Improvements, Payment Failure Retry Experience in Webstore Checkout is now improved.",
+      "category": "AI & ML",
+      "product": "Theme Editor",
+      "publishedAt": "2024-12-03 06:24:22"
+    },
+    {
+      "id": "106",
+      "title": "DP extensions release",
+      "summary": "This note includes work done as part of Serviceability team in 1.9 version (+1.9.4) Introducing serviceability features on to Fynd Platform ",
+      "category": "AI & ML",
+      "product": "JCP",
+      "publishedAt": "2024-10-04 11:43:14"
+    }
+  ],
+  "messages": [
+    "85\tThe New AI Native Theme Editor is Live\tnew:",
+    "•  AI Assistant — ⌘K \\/ Ctrl+K, describe changes in plain words, done",
+    "    ◦ Before: Manually hunt through menus, configure each setting one by one",
+    "    ◦ Now: Describe what you want in plain words — fewer clicks, less menu navigation",
+    "•  AI Image Generation — generate images from text prompts inside the editor",
+    "    ◦ Before: Leave editor → find\\/create images externally → upload → resize",
+    "    ◦\tAI & ML\tTheme Editor\t2026-03-25 13:06:52",
+    "90\tFynd Storefront Commerce MCP Server v1.0\trobot_face: AI-Powered Storefront Interactions",
+    "Use natural language for end-to-end shopping flows through any MCP-compatible AI client.",
+    "-------------------------\tAI & ML\tOrder Management\t2026-03-14 04:30:01"
+  ],
+  "stdout": "id\ttitle\tsummary\tcategory\tproduct\tpublishedAt\n30001\tIntroducing Direct PostgreSQL Access for Boltic Databases through Connection strings\tWe are excited to introduce Direct Boltic database Access, a new capability that allows users to connect directly to their Boltic-managed databases using a standard Postgres connection string. This enables seamless integration with external tools while maintaining platform-level governance, security\tAI & ML\tBoltic\t2026-03-27 08:58:12\n83\tRelease Note : @kaily-ai\\/chat-sdk\tWe’re excited to announce a major update — the Kaily Chat SDK framework is now open  Developers are no longer restricted to a predefined chat UI.\tAI & ML\tKaily\t2026-03-26 11:21:18\n84\tToken-based Metering for All Boltic Out-of-the-Box Services\tWe’ve introduced automatic token deduction for Boltic integrations in workflows — aligned with our pricing model and with zero impact on execution. • Tokens are now deducted per usage based on integration type:\tAI & ML\tBoltic\t2026-03-26 05:57:50\n85\tThe New AI Native Theme Editor is Live\tnew:\n\n•  AI Assistant — ⌘K \\/ Ctrl+K, describe changes in plain words, done\n    ◦ Before: Manually hunt through menus, configure each setting one by one\n    ◦ Now: Describe what you want in plain words — fewer clicks, less menu navigation\n\n•  AI Image Generation — generate images from text prompts inside the editor\n    ◦ Before: Leave editor → find\\/create images externally → upload → resize\n    ◦\tAI & ML\tTheme Editor\t2026-03-25 13:06:52\n86\tAI Agent Memory — Smarter, Context-Aware Conversations in Kaily\tWe are excited to introduce AI Agent Memory, a new capability that enables AI agents to retain meaningful user information across conversations. This enhancement allows agents to deliver more personalized, contextual, and efficient responses over time. AI Agent Memory allows administrators to define\tAI & ML\tKaily\t2026-03-25 12:56:40\n87\tRelease Note -    Unified Customer Platform\tTaking a key step towards unified identity management and platform scalability, we have successfully rolled out Retail Account’s API-first integration approach into production.  API-First Integration for Retail Account\tAI & ML\tRetail Account\t2026-03-24 11:32:45\n88\tRelease Note - Magic Canvas: Meet Pixie\t Magic Canvas: Your New AI Creative Director Has Arrived   We’ve significantly upgraded Magic Canvas with a powerful new capability. Front and center is the introduction of Pixie Agent, your conversational AI Creative Director designed to partner with you to plan, structure, and execute complete vis\tAI & ML\tKaily\t2026-03-17 14:57:24\n89\tSmart Survey Builder & Analytics for Jio Venues\tThe NMACC team wanted a simple, scalable way to measure customer experience across venues, not just an NPS score, but also what’s working, what needs attention, and why visitors feel the way they do. I started vibe coding this, and what began as a quick hack evolved into a production-ready platform \tAI & ML\tJioCommerce\t2026-03-17 13:14:17\n90\tFynd Storefront Commerce MCP Server v1.0\trobot_face: AI-Powered Storefront Interactions\nUse natural language for end-to-end shopping flows through any MCP-compatible AI client.\n\n-------------------------\tAI & ML\tOrder Management\t2026-03-14 04:30:01\n91\tRelease Note\tWhat’s New: Transform Your Releases with AI-Powered Intelligence!  We’re excited to introduce Agentic Release Intelligence in ratl.ai, a major upgrade that converts raw test execution data into meaningful, actionable release insights.\tAI & ML\tNULL\t2026-02-18 03:34:24\n92\tReliance TRENDS Valentine’s Day Campaign – Tune with TRENDS\tRelease Note: Reliance TRENDS Valentine’s Day Campaign – Tune with TRENDS   Love just got a whole new soundtrack!  We’re excited to announce the launch of the Tune with TRENDS: Say It With a Song Valentine’s Day Campaign — a fun, interactive microsite experience brought to life from concept to live \tAI & ML\tNULL\t2026-02-14 07:35:05\n93\tRelease Note | New videos in Fynd Partners Course on Fynd Academy!\tWe’ve added new byte-sized learning videos  to the Fynd Partners Course on Fynd Academy — designed to be quick, practical, super easy to consume and perfect for learning without long theory sessions  Module: Payment & Logistics Extensions: <https:\\/\\/classroom.fynd.academy\\/courses\\/fynd-partners>\tAI & ML\tBoltic\t2026-02-04 10:05:08\n94\tRelease Note - Magic Canvas Updates\t Magic Canvas: More Control, Less Friction   We’ve upgraded Magic Canvas with clearer controls and faster workflows, letting you focus purely on creating.\tAI & ML\tMagic Canvas\t2026-01-30 07:24:44\n95\tRelease Note - Pixelbin\t Pixelbin: AI Image + Video Generator inside Video Editor  We’ve integrated Image Generator and Video Generator directly into the Pixelbin Video Editor. You can now generate creative assets without leaving the editor and add them straight into your project’s Media library.\tAI & ML\tPixelbin\t2026-01-23 05:06:08\n96\tRelease Note - PixelBin\t Google Imagen 4 model family is now available in AI Image Generator & PixelBin API  You can now generate images using the Imagen 4 model family in Pixelbin’s AI Image Generator:\tAI & ML\tPixelbin\t2026-01-21 08:59:41\n97\tModel Selection & Advanced Filters in AI Editor!\t Introducing Model Selection & Advanced Filters in AI Editor! We’ve enhanced the AI Editor in Pixelbin to give you more control over image generation and edits. You can now choose the AI model that best fits your use case and fine-tune results using new generation filters. \tAI & ML\tPixelbin\t2026-01-20 09:55:52\n98\tVideo Editor in Pixelbin!\t Introducing Video Editor in Pixelbin! We’ve launched Video Editor inside Pixelbin, a project-based timeline + canvas editor for quick video editing with auto-save and export \tPerformance\tPixelbin\t2026-01-15 04:43:11\n99\tRelease Note - Magic Canvas\t Magic Canvas is now available in Pixelbin   We’ve launched Magic Canvas, an infinite workspace that fuses AI generation with spatial organization. It moves beyond linear editing, giving you an unlimited surface to brainstorm, generate, and arrange mixed media side-by-side.\tAI & ML\tMagic Canvas\t2026-01-14 06:44:31\n100\tRelease Note - PixelBin\t AI Image Generator is now available in Pixelbin   We’ve launched AI Image Generator inside Pixelbin — create fresh visuals from text prompts and reference images in just a few clicks.\tAI & ML\tPixelbin\t2026-01-14 05:43:53\n101\tRelease Note\t Video Generator is now available in PixelBin.            1.  Open PixelBin Video Generation from any entry point (Studio, Home, or the Convert to Video CTA in the AI Editor).\tAI & ML\tPixelbin\t2026-01-06 10:26:49\n102\tPixelbin -  Erase.bg - Logo Segmentation - v1.0.7 Release\t Release Note:   Pixelbin -  Erase.bg - Logo Segmentation - v1.0.7 Release  ========================================================================\tAI & ML\tPixelbin\t2025-11-27 12:15:01\n103\tRelease Note — FYND Kio\t We’re super excited to announce that FYND Kio — a fully homegrown self-checkout solution — has been officially shipped and is now LIVE at Fashion Factory, Mumbai!  This marks a major milestone for us — envisioned, built, and deployed entirely by the FYND team.\tAI & ML\tJCP\t2025-11-06 11:08:49\n104\tFynd Commerce | Feature Release Note\tWe're thrilled to share our Feature Enhancement Release Note for Fynd Commerce!  Improved Serviceability & TAT Management \tAI & ML\tNULL\t2025-07-09 06:42:51\n105\tFynd Commerce | Feature Release Note\tWe're thrilled to share our Feature Enhancement Release Note for Fynd Commerce!  Streamlined Return Request Approval with Enhanced Media and Flexible Actions \tAI & ML\tNULL\t2025-07-03 06:58:55\n30002\tversion\\/2.0.0 | Fynd Platform Public\t  We are thrilled to announce the successful release of v2.0.0 on Fynd Platform Public  • As a part of our Payment Experience Improvements, Payment Failure Retry Experience in Webstore Checkout is now improved.\tAI & ML\tTheme Editor\t2024-12-03 06:24:22\n106\tDP extensions release\tThis note includes work done as part of Serviceability team in 1.9 version (+1.9.4) Introducing serviceability features on to Fynd Platform \tAI & ML\tJCP\t2024-10-04 11:43:14\n",
+  "stderr": "",
+  "execution_time_ms": 1587
+}

@@ -349,6 +349,8 @@ export const updateLogEntries = mysqlTable("update_log_entries", {
   tags: json("tags"),
   publishedAt: timestamp("publishedAt").notNull(),
   isPublished: boolean("isPublished").notNull().default(true),
+  displayTitle: varchar("displayTitle", { length: 512 }),
+  displaySummary: text("displaySummary"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });

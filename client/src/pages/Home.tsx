@@ -1005,7 +1005,7 @@ const CHAPTERS = [
   { id: "testimonials", label: "Testimonials" },
   { id: "enterprise", label: "Enterprise" },
   { id: "integrations", label: "Integrations" },
-  { id: "editions", label: "Editions" },
+  { id: "editions", label: "Updates" },
   { id: "blog", label: "Blog" },
   { id: "cta", label: "Get Started" },
 ];
@@ -1749,6 +1749,196 @@ function ScrollStorySection() {
         </div>
       </div>
     </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   WHAT'S NEW SECTION — CATEGORY-TABBED UPDATE LOG
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+// Category definitions with product groupings
+const UPDATE_CATEGORIES = [
+  { id: "all", label: "All Updates", color: "#3635F1" },
+  { id: "AI & ML", label: "AI & Automation", color: "#7C3AED" },
+  { id: "Commerce", label: "Commerce", color: "#0EA5E9" },
+  { id: "Media & Design", label: "Media & Design", color: "#EC4899" },
+  { id: "Platform", label: "Platform", color: "#10B981" },
+  { id: "Performance", label: "Performance", color: "#F59E0B" },
+];
+
+// Map product names to display categories
+function mapProductToCategory(product: string | null, category: string): string {
+  if (!product) return category;
+  const p = product.toLowerCase();
+  if (["kaily", "boltic", "ratl.ai"].some((k) => p.includes(k))) return "AI & ML";
+  if (["pixelbin", "magic canvas", "theme editor"].some((k) => p.includes(k))) return "Media & Design";
+  if (["jiocommerce", "jcp", "order management", "retail account"].some((k) => p.includes(k))) return "Commerce";
+  return category;
+}
+
+function formatRelativeDate(date: Date | string): string {
+  const d = new Date(date);
+  const now = new Date();
+  const diff = Math.floor((now.getTime() - d.getTime()) / 1000);
+  if (diff < 60) return "just now";
+  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+  if (diff < 7 * 86400) return `${Math.floor(diff / 86400)}d ago`;
+  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+}
+
+function WhatsNewSection() {
+  const [activeCategory, setActiveCategory] = useState("all");
+  const { data, isLoading } = trpc.updateLog.list.useQuery(
+    { limit: 9, offset: 0, category: activeCategory === "all" ? undefined : activeCategory },
+    { staleTime: 5 * 60 * 1000 }
+  );
+
+  const entries = data?.entries ?? [];
+
+  const getCategoryColor = (catId: string) =>
+    UPDATE_CATEGORIES.find((c) => c.id === catId)?.color ?? "#3635F1";
+
+  const getCategoryLabel = (entry: { product: string | null; category: string }) => {
+    const mapped = mapProductToCategory(entry.product, entry.category);
+    return UPDATE_CATEGORIES.find((c) => c.id === mapped)?.label ?? entry.category;
+  };
+
+  const getCategoryColorForEntry = (entry: { product: string | null; category: string }) => {
+    const mapped = mapProductToCategory(entry.product, entry.category);
+    return getCategoryColor(mapped);
+  };
+
+  return (
+    <ScrollReveal id="editions" className="py-20 relative overflow-hidden" style={{ background: "#F7F8FA" }}>
+      {/* Decorative blobs */}
+      <div className="liquis-blob liquis-blob-indigo" style={{ width: 500, height: 500, top: "-20%", left: "5%", opacity: 0.06, filter: "blur(100px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
+      <div className="liquis-blob liquis-blob-violet" style={{ width: 350, height: 350, bottom: "-10%", right: "5%", opacity: 0.05, filter: "blur(80px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
+
+      <div className="container relative">
+        {/* Header */}
+        <div className="text-center mb-10">
+          <span className="liquis-chapter-label block mb-3">What's New</span>
+          <h2 className="liquis-heading-lg mb-4" style={{ color: "#141414" }}>What's new in JCP</h2>
+          <p className="liquis-body max-w-xl mx-auto">The latest product launches and feature updates from the JioCommerce Platform team.</p>
+        </div>
+
+        {/* Category tabs */}
+        <div className="flex flex-wrap justify-center gap-2 mb-10">
+          {UPDATE_CATEGORIES.map((cat) => (
+            <motion.button
+              key={cat.id}
+              onClick={() => setActiveCategory(cat.id)}
+              className="px-4 py-2 rounded-full text-sm font-semibold border transition-all"
+              style={{
+                background: activeCategory === cat.id ? cat.color : "transparent",
+                color: activeCategory === cat.id ? "#fff" : "#555",
+                borderColor: activeCategory === cat.id ? cat.color : "#D1D5DB",
+              }}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              {cat.label}
+            </motion.button>
+          ))}
+        </div>
+
+        {/* Entry cards */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCategory}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.35, ease: EASE }}
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {isLoading
+              ? Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="liquis-card p-6 animate-pulse">
+                    <div className="h-4 w-24 bg-gray-200 rounded mb-4" />
+                    <div className="h-5 w-full bg-gray-200 rounded mb-2" />
+                    <div className="h-4 w-3/4 bg-gray-200 rounded" />
+                  </div>
+                ))
+              : entries.length === 0
+              ? (
+                  <div className="col-span-3 text-center py-16 text-gray-400">
+                    <Sparkles className="w-10 h-10 mx-auto mb-3 opacity-30" />
+                    <p>No updates in this category yet.</p>
+                  </div>
+                )
+              : entries.map((entry, i) => {
+                  const catColor = getCategoryColorForEntry(entry);
+                  const catLabel = getCategoryLabel(entry);
+                  const displayTitle = (entry as any).displayTitle || entry.title;
+                  const displaySummary = (entry as any).displaySummary || entry.summary;
+                  return (
+                    <motion.div
+                      key={entry.id}
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.45, delay: i * 0.07, ease: EASE }}
+                    >
+                      <TiltCard intensity={4} className="h-full">
+                        <div
+                          className="liquis-card p-6 h-full flex flex-col"
+                          style={{ borderTop: `3px solid ${catColor}` }}
+                        >
+                          {/* Category badge + date */}
+                          <div className="flex items-center justify-between mb-4">
+                            <span
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-white"
+                              style={{ background: catColor }}
+                            >
+                              <Sparkles className="w-3 h-3" />
+                              {catLabel}
+                            </span>
+                            <span className="text-xs text-gray-400">{formatRelativeDate(entry.publishedAt)}</span>
+                          </div>
+
+                          {/* Title */}
+                          <h3
+                            className="text-base font-bold mb-2 leading-snug line-clamp-2"
+                            style={{ color: "#141414" }}
+                          >
+                            {displayTitle}
+                          </h3>
+
+                          {/* Summary */}
+                          <p className="text-sm text-gray-500 leading-relaxed line-clamp-3 flex-1">
+                            {displaySummary}
+                          </p>
+
+                          {/* Product tag */}
+                          {entry.product && entry.product !== "NULL" && (
+                            <div className="mt-4 pt-3 border-t border-gray-100">
+                              <span className="text-xs font-medium text-gray-400">{entry.product}</span>
+                            </div>
+                          )}
+                        </div>
+                      </TiltCard>
+                    </motion.div>
+                  );
+                })}
+          </motion.div>
+        </AnimatePresence>
+
+        {/* View all link */}
+        <div className="text-center mt-10">
+          <Link href="/update-log">
+            <motion.button
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm border-2 transition-all"
+              style={{ borderColor: "#3635F1", color: "#3635F1" }}
+              whileHover={{ background: "#3635F1", color: "#fff", scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              View all updates <ArrowRight className="w-4 h-4" />
+            </motion.button>
+          </Link>
+        </div>
+      </div>
+    </ScrollReveal>
   );
 }
 
@@ -2587,68 +2777,9 @@ export default function Home() {
       </ScrollReveal>
 
       {/* ══════════════════════════════════════════════════════════════════════
-          EDITIONS BANNER
+          WHAT'S NEW — CATEGORY-TABBED UPDATE LOG
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="editions" className="py-20 relative overflow-hidden" style={{ background: "#F7F8FA" }}>
-        {/* Decorative blobs */}
-        <div className="liquis-blob liquis-blob-indigo" style={{ width: 400, height: 400, top: "-20%", left: "10%", opacity: 0.07, filter: "blur(80px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
-        <div className="liquis-blob liquis-blob-violet" style={{ width: 300, height: 300, bottom: "-10%", right: "5%", opacity: 0.06, filter: "blur(80px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
-        <div className="container relative">
-          <div className="text-center mb-12">
-            <span className="liquis-chapter-label block mb-3">What's New</span>
-            <h2 className="liquis-heading-lg mb-4" style={{ color: "#141414" }}>What's new in JCP</h2>
-            <p className="liquis-body max-w-xl mx-auto">Explore the latest product launches and feature updates across our platform.</p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-8">
-            {[
-              { year: "2025", tag: "Latest", desc: "150+ new features including Gen AI, Sell Everywhere, and advanced analytics.", href: "https://www.jiocommerce.io/editions/2025", color: "#3635F1", external: true },
-              { year: "2024", tag: "Previous", desc: "Foundational upgrades to catalog, checkout, fulfilment, and marketing.", href: "https://www.jiocommerce.io/editions/2024", color: "#8B5CF6", external: true },
-            ].map((ed, i) => (
-              <motion.div
-                key={ed.year}
-                initial={{ opacity: 0, x: i === 0 ? -40 : 40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, ease: EASE, delay: i * 0.15 }}
-              >
-                {(ed as { external?: boolean }).external ? (
-                  <a href={ed.href} target="_blank" rel="noopener noreferrer">
-                    <TiltCard className="group" intensity={5}>
-                      <motion.div className="liquis-card p-8 cursor-pointer" whileHover={{ y: -6 }} transition={{ duration: 0.3 }}>
-                        <motion.span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4 text-white" style={{ background: ed.color }} whileHover={{ scale: 1.08 }}>
-                          <Sparkles className="w-3 h-3" />
-                          Editions {ed.year} — {ed.tag}
-                        </motion.span>
-                        <h3 className="text-2xl font-extrabold mb-3" style={{ color: "#141414" }}>What's new in {ed.year}</h3>
-                        <p className="liquis-body-sm mb-6">{ed.desc}</p>
-                        <div className="flex items-center gap-2 font-semibold group-hover:gap-3 transition-all" style={{ color: ed.color }}>
-                          Explore Editions {ed.year} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </div>
-                      </motion.div>
-                    </TiltCard>
-                  </a>
-                ) : (
-                  <Link href={ed.href}>
-                    <TiltCard className="group" intensity={5}>
-                      <motion.div className="liquis-card p-8 cursor-pointer" whileHover={{ y: -6 }} transition={{ duration: 0.3 }}>
-                        <motion.span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4 text-white" style={{ background: ed.color }} whileHover={{ scale: 1.08 }}>
-                          <Sparkles className="w-3 h-3" />
-                          Editions {ed.year} — {ed.tag}
-                        </motion.span>
-                        <h3 className="text-2xl font-extrabold mb-3" style={{ color: "#141414" }}>What's new in {ed.year}</h3>
-                        <p className="liquis-body-sm mb-6">{ed.desc}</p>
-                        <div className="flex items-center gap-2 font-semibold group-hover:gap-3 transition-all" style={{ color: ed.color }}>
-                          Explore Editions {ed.year} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </div>
-                      </motion.div>
-                    </TiltCard>
-                  </Link>
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </ScrollReveal>
+      <WhatsNewSection />
 
       {/* ══════════════════════════════════════════════════════════════════════
           BLOG

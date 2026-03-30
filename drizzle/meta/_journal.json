@@ -43,6 +43,13 @@
       "when": 1774686362113,
       "tag": "0005_narrow_iron_man",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1774864098962,
+      "tag": "0006_freezing_roland_deschain",
+      "breakpoints": true
     }
   ]
 }

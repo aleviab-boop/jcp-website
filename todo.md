@@ -722,3 +722,15 @@
 - [x] Covers: SiteHeader nav dropdown, SiteFooter Resources column, Home.tsx hero badge + editions cards, Editions.tsx hub page
 - [x] All external links open in new tab with rel=noopener noreferrer
 - [x] 0 TS errors, checkpoint saved
+
+## What's New Section — Category-Tabbed Update Log
+- [x] Removed Editions 2025/2024 cards from What's New section
+- [x] Added WhatsNewSection component with category tabs (All, AI & Automation, Commerce, Media & Design, Platform, Performance)
+- [x] Fetches from updateLog.list tRPC procedure (Slack-sourced entries)
+- [x] Added displayTitle/displaySummary columns to update_log_entries table (migration applied)
+- [x] Added aiRewriteAll admin procedure to batch-rewrite titles/summaries via LLM
+- [x] Cards show: category badge, relative date, clean title, short summary, product tag
+- [x] Animated tab switching with AnimatePresence, loading skeleton, empty state
+- [x] "View all updates" link to /update-log page
+- [x] Chapter nav label updated from "Editions" to "Updates"
+- [x] 0 TS errors, 21/21 tests pass
