@@ -56,8 +56,8 @@ const NAV_ITEMS = {
   Editions: {
     icon: Calendar,
     items: [
-      { label: "Editions 2025", href: "/editions-2025", icon: Calendar, desc: "Latest product updates & launches" },
-      { label: "Editions 2024", href: "/editions-2024", icon: Calendar, desc: "Previous year highlights" },
+      { label: "Editions 2025", href: "https://www.jiocommerce.io/editions/2025", icon: Calendar, desc: "Latest product updates & launches", external: true },
+      { label: "Editions 2024", href: "https://www.jiocommerce.io/editions/2024", icon: Calendar, desc: "Previous year highlights", external: true },
       { label: "Update Log", href: "/update-log", icon: Newspaper, desc: "Detailed changelog" },
     ],
   },
@@ -65,7 +65,7 @@ const NAV_ITEMS = {
 
 interface DropdownProps {
   label: string;
-  items: { label: string; href: string; icon: React.ElementType; desc: string }[];
+  items: { label: string; href: string; icon: React.ElementType; desc: string; external?: boolean }[];
   isOpen: boolean;
   onToggle: () => void;
   onClose: () => void;
@@ -98,18 +98,21 @@ function NavDropdown({ label, items, isOpen, onToggle, onClose }: DropdownProps)
           <div className={`grid ${items.length > 6 ? "grid-cols-2" : "grid-cols-1"} gap-1`}>
             {items.map((item) => {
               const Icon = item.icon;
-              return (
-                <Link key={item.href} href={item.href} onClick={onClose}>
-                    <div className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#F7F8FA] transition-colors cursor-pointer group">
-                    <div className="w-8 h-8 rounded-lg bg-[#3635F1]/10 flex items-center justify-center shrink-0 group-hover:bg-[#3635F1]/20 transition-colors mt-0.5">
-                      <Icon className="w-4 h-4 text-[#3635F1]" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-gray-800">{item.label}</p>
-                      <p className="text-xs text-gray-400 mt-0.5">{item.desc}</p>
-                    </div>
+              const inner = (
+                <div className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#F7F8FA] transition-colors cursor-pointer group">
+                  <div className="w-8 h-8 rounded-lg bg-[#3635F1]/10 flex items-center justify-center shrink-0 group-hover:bg-[#3635F1]/20 transition-colors mt-0.5">
+                    <Icon className="w-4 h-4 text-[#3635F1]" />
                   </div>
-                </Link>
+                  <div>
+                    <p className="text-sm font-medium text-gray-800">{item.label}</p>
+                    <p className="text-xs text-gray-400 mt-0.5">{item.desc}</p>
+                  </div>
+                </div>
+              );
+              return item.external ? (
+                <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" onClick={onClose}>{inner}</a>
+              ) : (
+                <Link key={item.href} href={item.href} onClick={onClose}>{inner}</Link>
               );
             })}
           </div>

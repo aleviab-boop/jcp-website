@@ -26,7 +26,8 @@ const FOOTER_LINKS = {
     { label: "Case Studies", href: "/case-studies" },
     { label: "Architecture", href: "/architecture" },
     { label: "Professional Services", href: "/professional-services" },
-    { label: "Editions 2025", href: "/editions-2025" },
+    { label: "Editions 2025", href: "https://www.jiocommerce.io/editions/2025", external: true },
+    { label: "Editions 2024", href: "https://www.jiocommerce.io/editions/2024", external: true },
     { label: "Status", href: "/status" },
   ],
   Company: [
@@ -87,9 +88,15 @@ export default function SiteFooter() {
               <ul className="space-y-2.5">
                 {links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-gray-500 hover:text-[#3635F1] transition-colors">
-                      {link.label}
-                    </Link>
+                    {(link as { external?: boolean }).external ? (
+                      <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-sm text-gray-500 hover:text-[#3635F1] transition-colors">
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link href={link.href} className="text-sm text-gray-500 hover:text-[#3635F1] transition-colors">
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

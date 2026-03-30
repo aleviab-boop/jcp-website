@@ -1819,18 +1819,20 @@ export default function Home() {
             {/* Left: text */}
             <div>
               {/* Eyebrow badge */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: EASE }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border"
-                style={{ background: "rgba(54,53,241,0.06)", borderColor: "rgba(54,53,241,0.18)", color: "#3635F1" }}
-              >
-                <motion.div animate={{ rotate: [0, 360] }} transition={{ repeat: Infinity, duration: 4, ease: "linear" }}>
-                  <Sparkles className="w-4 h-4" />
+              <a href="https://www.jiocommerce.io/editions/2025" target="_blank" rel="noopener noreferrer">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border cursor-pointer hover:opacity-80 transition-opacity"
+                  style={{ background: "rgba(54,53,241,0.06)", borderColor: "rgba(54,53,241,0.18)", color: "#3635F1" }}
+                >
+                  <motion.div animate={{ rotate: [0, 360] }} transition={{ repeat: Infinity, duration: 4, ease: "linear" }}>
+                    <Sparkles className="w-4 h-4" />
+                  </motion.div>
+                  <span className="text-sm font-semibold">Introducing JCP 2025 Edition</span>
                 </motion.div>
-                <span className="text-sm font-semibold">Introducing JCP 2025 Edition</span>
-              </motion.div>
+              </a>
 
               <AnimatedHeadline />
 
@@ -2600,7 +2602,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-8">
             {[
               { year: "2025", tag: "Latest", desc: "150+ new features including Gen AI, Sell Everywhere, and advanced analytics.", href: "https://www.jiocommerce.io/editions/2025", color: "#3635F1", external: true },
-              { year: "2024", tag: "Previous", desc: "Foundational upgrades to catalog, checkout, fulfilment, and marketing.", href: "/editions-2024", color: "#8B5CF6" },
+              { year: "2024", tag: "Previous", desc: "Foundational upgrades to catalog, checkout, fulfilment, and marketing.", href: "https://www.jiocommerce.io/editions/2024", color: "#8B5CF6", external: true },
             ].map((ed, i) => (
               <motion.div
                 key={ed.year}

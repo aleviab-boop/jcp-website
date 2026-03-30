@@ -715,3 +715,10 @@
 - [x] Removed Pricing link from SiteFooter Company column
 - [x] Added professional pricing note to ContactUs form (styled info box above submit button)
 - [x] 0 TS errors, 21/21 tests pass, checkpoint saved
+
+## Editions External Links
+- [x] Replace all /editions-2025 internal links with https://www.jiocommerce.io/editions/2025
+- [x] Replace all /editions-2024 internal links with https://www.jiocommerce.io/editions/2024
+- [x] Covers: SiteHeader nav dropdown, SiteFooter Resources column, Home.tsx hero badge + editions cards, Editions.tsx hub page
+- [x] All external links open in new tab with rel=noopener noreferrer
+- [x] 0 TS errors, checkpoint saved
