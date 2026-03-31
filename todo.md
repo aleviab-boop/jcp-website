@@ -773,3 +773,16 @@
 - [x] Added fridaySlackSync field to SchedulerStatus interface and getSchedulerStatus()
 - [x] Cleanup in stopDailyScheduler() — clears fridaySlackInterval
 - [x] 0 TS errors, 21/21 tests pass
+
+## Smart Scheduler — Time-Based Schedules
+- [x] Monday 09:00 IST: blog generation cycle — runMondayBlogCycle() (topics → 5 posts → refresh stale)
+- [x] Friday 09:00 IST: update log Slack sync + AI rewrite — runFridaySlackSync() (existing + consolidated)
+- [x] 1st of month 02:00 IST: full website content refresh — runMonthlyContentRefresh() (scrape → homepage → landing pages → nav)
+- [x] Added getNextMondayAt9IST() and getNextFirstOfMonthAt2IST() helpers
+- [x] Wired mondayBlogInterval + monthlyContentInterval into startDailyScheduler() (hourly check pattern)
+- [x] Cleanup in stopDailyScheduler() for all three new intervals
+- [x] Added triggerManualMondayBlogCycle, triggerManualMonthlyContentRefresh, triggerManualFridaySlackSync exports
+- [x] Added 3 new admin procedures to automation.ts: triggerMondayBlogCycle, triggerMonthlyContentRefresh, triggerFridaySlackSync
+- [x] Admin Dashboard → Automation → "Time-Based Schedules" section with 3 cards (last run, next run, Run Now)
+- [x] Owner notified after each scheduled run with step-by-step summary report
+- [x] 0 TS errors, 21/21 tests pass

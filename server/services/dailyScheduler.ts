@@ -41,10 +41,16 @@ let schedulerInterval: ReturnType<typeof setInterval> | null = null;
 let weeklyBlogInterval: ReturnType<typeof setInterval> | null = null;
 let biweeklyNewsletterInterval: ReturnType<typeof setInterval> | null = null;
 let fridaySlackInterval: ReturnType<typeof setInterval> | null = null;
+let mondayBlogInterval: ReturnType<typeof setInterval> | null = null;
+let monthlyContentInterval: ReturnType<typeof setInterval> | null = null;
 let lastNewsletterRun: Date | null = null;
 let nextNewsletterRun: Date | null = null;
 let lastFridaySlackRun: Date | null = null;
 let nextFridaySlackRun: Date | null = null;
+let lastMondayBlogRun: Date | null = null;
+let nextMondayBlogRun: Date | null = null;
+let lastMonthlyContentRun: Date | null = null;
+let nextMonthlyContentRun: Date | null = null;
 let isRunning = false;
 let lastRunTime: Date | null = null;
 let lastRunStatus: "success" | "failed" | "running" | null = null;
@@ -70,6 +76,14 @@ export interface SchedulerStatus {
     intervalMs: number;
   };
   fridaySlackSync: {
+    lastRunTime: string | null;
+    nextRun: string | null;
+  };
+  mondayBlogSync: {
+    lastRunTime: string | null;
+    nextRun: string | null;
+  };
+  monthlyContentRefresh: {
     lastRunTime: string | null;
     nextRun: string | null;
   };
@@ -490,11 +504,17 @@ export async function startDailyScheduler(): Promise<void> {
 
   // Friday Slack sync — compute ms until next Friday 09:00 IST (UTC+5:30)
   nextFridaySlackRun = getNextFridayAt9IST();
+  // Monday blog — compute ms until next Monday 09:00 IST
+  nextMondayBlogRun = getNextMondayAt9IST();
+  // Monthly content refresh — 1st of next month at 02:00 IST
+  nextMonthlyContentRun = getNextFirstOfMonthAt2IST();
 
   console.log(`[DailyScheduler] ✓ Daily cycle interval: ${intervalMs / (60 * 60 * 1000)}h → Next: ${nextScheduledRun.toISOString()}`);
   console.log(`[DailyScheduler] ✓ Weekly blog interval: 7d → Next: ${nextBlogRun.toISOString()}`);
   console.log(`[DailyScheduler] ✓ Bi-weekly newsletter interval: 15d → Next: ${nextNewsletterRun.toISOString()}`);
   console.log(`[DailyScheduler] ✓ Friday Slack sync: every Friday 09:00 IST → Next: ${nextFridaySlackRun.toISOString()}`);
+  console.log(`[DailyScheduler] ✓ Monday blog sync: every Monday 09:00 IST → Next: ${nextMondayBlogRun.toISOString()}`);
+  console.log(`[DailyScheduler] ✓ Monthly content refresh: 1st of month 02:00 IST → Next: ${nextMonthlyContentRun.toISOString()}`);
 
   // Set up the recurring daily interval
   schedulerInterval = setInterval(async () => {
@@ -517,6 +537,24 @@ export async function startDailyScheduler(): Promise<void> {
       await runFridaySlackSync();
       nextFridaySlackRun = getNextFridayAt9IST();
       console.log(`[FridaySlackSync] Next run scheduled: ${nextFridaySlackRun.toISOString()}`);
+    }
+  }, 60 * 60 * 1000); // check every hour
+
+  // Set up the Monday blog cycle — check every hour if it's time to run
+  mondayBlogInterval = setInterval(async () => {
+    if (nextMondayBlogRun && Date.now() >= nextMondayBlogRun.getTime()) {
+      await runMondayBlogCycle();
+      nextMondayBlogRun = getNextMondayAt9IST();
+      console.log(`[MondayBlog] Next run scheduled: ${nextMondayBlogRun.toISOString()}`);
+    }
+  }, 60 * 60 * 1000); // check every hour
+
+  // Set up the monthly content refresh — check every hour if it's time to run
+  monthlyContentInterval = setInterval(async () => {
+    if (nextMonthlyContentRun && Date.now() >= nextMonthlyContentRun.getTime()) {
+      await runMonthlyContentRefresh();
+      nextMonthlyContentRun = getNextFirstOfMonthAt2IST();
+      console.log(`[MonthlyContent] Next run scheduled: ${nextMonthlyContentRun.toISOString()}`);
     }
   }, 60 * 60 * 1000); // check every hour
 
@@ -562,10 +600,20 @@ export function stopDailyScheduler(): void {
     clearInterval(fridaySlackInterval);
     fridaySlackInterval = null;
   }
+  if (mondayBlogInterval) {
+    clearInterval(mondayBlogInterval);
+    mondayBlogInterval = null;
+  }
+  if (monthlyContentInterval) {
+    clearInterval(monthlyContentInterval);
+    monthlyContentInterval = null;
+  }
   nextScheduledRun = null;
   nextBlogRun = null;
   nextNewsletterRun = null;
   nextFridaySlackRun = null;
+  nextMondayBlogRun = null;
+  nextMonthlyContentRun = null;
   console.log("[DailyScheduler] All schedulers stopped");
 }
 
@@ -593,6 +641,14 @@ export function getSchedulerStatus(): SchedulerStatus {
     fridaySlackSync: {
       lastRunTime: lastFridaySlackRun?.toISOString() || null,
       nextRun: nextFridaySlackRun?.toISOString() || null,
+    },
+    mondayBlogSync: {
+      lastRunTime: lastMondayBlogRun?.toISOString() || null,
+      nextRun: nextMondayBlogRun?.toISOString() || null,
+    },
+    monthlyContentRefresh: {
+      lastRunTime: lastMonthlyContentRun?.toISOString() || null,
+      nextRun: nextMonthlyContentRun?.toISOString() || null,
     },
   };
 }
@@ -758,4 +814,206 @@ export async function triggerManualCycle(): Promise<void> {
 export async function triggerManualBlogCycle(): Promise<void> {
   console.log("[DailyScheduler] Manual blog cycle trigger requested");
   await runWeeklyBlogCycle();
+}
+
+/**
+ * Returns the next Monday at 09:00 IST.
+ * If today is Monday and before 09:00 IST, returns today at 09:00 IST.
+ */
+function getNextMondayAt9IST(): Date {
+  const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+  const now = new Date();
+  const nowIST = new Date(now.getTime() + IST_OFFSET_MS);
+  const dayIST = nowIST.getUTCDay(); // 0=Sun, 1=Mon
+  const hourIST = nowIST.getUTCHours();
+  const minuteIST = nowIST.getUTCMinutes();
+
+  let daysUntilMonday = (1 - dayIST + 7) % 7;
+  if (daysUntilMonday === 0 && (hourIST > 9 || (hourIST === 9 && minuteIST > 0))) {
+    daysUntilMonday = 7;
+  }
+
+  const targetIST = new Date(nowIST);
+  targetIST.setUTCDate(targetIST.getUTCDate() + daysUntilMonday);
+  targetIST.setUTCHours(9, 0, 0, 0);
+  return new Date(targetIST.getTime() - IST_OFFSET_MS);
+}
+
+/**
+ * Returns the 1st of the next month at 02:00 IST.
+ * If today is the 1st and before 02:00 IST, returns today at 02:00 IST.
+ */
+function getNextFirstOfMonthAt2IST(): Date {
+  const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+  const now = new Date();
+  const nowIST = new Date(now.getTime() + IST_OFFSET_MS);
+  const dateIST = nowIST.getUTCDate();
+  const hourIST = nowIST.getUTCHours();
+  const minuteIST = nowIST.getUTCMinutes();
+
+  const targetIST = new Date(nowIST);
+  if (dateIST === 1 && (hourIST < 2 || (hourIST === 2 && minuteIST === 0))) {
+    // Today is the 1st and we haven't passed 02:00 yet
+    targetIST.setUTCHours(2, 0, 0, 0);
+  } else {
+    // Move to 1st of next month
+    targetIST.setUTCMonth(targetIST.getUTCMonth() + 1, 1);
+    targetIST.setUTCHours(2, 0, 0, 0);
+  }
+  return new Date(targetIST.getTime() - IST_OFFSET_MS);
+}
+
+/**
+ * Monday Blog Cycle:
+ * 1. Extract topics from scraped content
+ * 2. Run blog generation pipeline (5 posts)
+ * 3. Refresh stale existing blogs
+ * 4. Notify owner with summary
+ */
+async function runMondayBlogCycle(): Promise<void> {
+  console.log("[MondayBlog] ═══ Starting weekly Monday blog cycle ═══");
+  lastMondayBlogRun = new Date();
+  const report: string[] = [];
+
+  try {
+    // Step 1: Extract topics
+    console.log("[MondayBlog] Step 1/3: Extracting topics...");
+    try {
+      const topics = await extractTopicsFromScrapedContent();
+      report.push(`Topics extracted: ${topics.length}`);
+    } catch (e: any) {
+      report.push(`Topic extraction failed: ${e.message}`);
+    }
+
+    // Step 2: Generate blog posts
+    console.log("[MondayBlog] Step 2/3: Generating blog posts...");
+    try {
+      const blogResult = await runBlogGenerationPipeline({ count: 5, autoPublish: false });
+      report.push(`Blog posts generated: ${blogResult.generated}, published: ${blogResult.published}`);
+    } catch (e: any) {
+      report.push(`Blog generation failed: ${e.message}`);
+    }
+
+    // Step 3: Refresh stale blogs
+    console.log("[MondayBlog] Step 3/3: Refreshing stale blogs...");
+    try {
+      const refreshResult = await refreshExistingBlogs();
+      report.push(`Blogs refreshed: ${refreshResult.refreshed}, errors: ${refreshResult.errors.length}`);
+    } catch (e: any) {
+      report.push(`Blog refresh failed: ${e.message}`);
+    }
+
+    await notifyOwner({
+      title: `Monday Blog Cycle — ${lastMondayBlogRun.toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}`,
+      content: `Weekly Monday blog generation cycle completed.\n\n${report.join("\n")}\n\nNext run: ${getNextMondayAt9IST().toISOString()}`,
+    });
+    console.log("[MondayBlog] ═══ Monday blog cycle completed ═══");
+  } catch (error) {
+    const errorMsg = error instanceof Error ? error.message : String(error);
+    console.error(`[MondayBlog] Cycle failed: ${errorMsg}`);
+    await notifyOwner({
+      title: "Monday Blog Cycle FAILED",
+      content: `Weekly Monday blog cycle failed.\n\nError: ${errorMsg}\n\nPartial report:\n${report.join("\n")}`,
+    });
+  }
+}
+
+/**
+ * Monthly Content Refresh (1st of every month at 02:00 IST):
+ * 1. Scrape all sources for fresh content
+ * 2. Refresh homepage sections
+ * 3. Generate new landing pages from scraped content
+ * 4. Refresh stale landing pages
+ * 5. Sync navigation
+ * 6. Notify owner with summary
+ */
+async function runMonthlyContentRefresh(): Promise<void> {
+  console.log("[MonthlyContent] ═══ Starting monthly full website content refresh ═══");
+  lastMonthlyContentRun = new Date();
+  const report: string[] = [];
+
+  try {
+    // Step 1: Scrape all sources
+    console.log("[MonthlyContent] Step 1/5: Scraping all sources...");
+    try {
+      const { scrapeAllSources } = await import("./scraper");
+      const scrapeResult = await scrapeAllSources();
+      report.push(`Scraped: ${scrapeResult.totalPages} pages from ${scrapeResult.sources.length} sources`);
+    } catch (e: any) {
+      report.push(`Scraping failed: ${e.message}`);
+    }
+
+    // Step 2: Refresh homepage content
+    console.log("[MonthlyContent] Step 2/5: Refreshing homepage...");
+    try {
+      const hpResult = await refreshHomepageContent();
+      report.push(`Homepage sections refreshed: ${hpResult.sectionsUpdated}`);
+    } catch (e: any) {
+      report.push(`Homepage refresh failed: ${e.message}`);
+    }
+
+    // Step 3: Generate new landing pages
+    console.log("[MonthlyContent] Step 3/5: Generating landing pages...");
+    try {
+      const lpResult = await generateLandingPagesFromScrapedContent();
+      report.push(`Landing pages generated: ${lpResult.pagesCreated}`);
+    } catch (e: any) {
+      report.push(`Landing page generation failed: ${e.message}`);
+    }
+
+    // Step 4: Refresh stale landing pages
+    console.log("[MonthlyContent] Step 4/5: Refreshing stale landing pages...");
+    try {
+      const refreshResult = await refreshLandingPages();
+      report.push(`Landing pages refreshed: ${refreshResult.refreshed}`);
+    } catch (e: any) {
+      report.push(`Landing page refresh failed: ${e.message}`);
+    }
+
+    // Step 5: Sync navigation
+    console.log("[MonthlyContent] Step 5/5: Syncing navigation...");
+    try {
+      const navResult = await syncNavigation();
+      report.push(`Navigation: ${navResult.added} items added, ${navResult.removed} removed`);
+    } catch (e: any) {
+      report.push(`Navigation sync failed: ${e.message}`);
+    }
+
+    await notifyOwner({
+      title: `Monthly Content Refresh — ${lastMonthlyContentRun.toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })}`,
+      content: `Full website content refresh completed.\n\n${report.join("\n")}\n\nNext run: ${getNextFirstOfMonthAt2IST().toISOString()}`,
+    });
+    console.log("[MonthlyContent] ═══ Monthly content refresh completed ═══");
+  } catch (error) {
+    const errorMsg = error instanceof Error ? error.message : String(error);
+    console.error(`[MonthlyContent] Refresh failed: ${errorMsg}`);
+    await notifyOwner({
+      title: "Monthly Content Refresh FAILED",
+      content: `Monthly content refresh failed.\n\nError: ${errorMsg}\n\nPartial report:\n${report.join("\n")}`,
+    });
+  }
+}
+
+/**
+ * Manually trigger the Monday blog cycle (for admin use)
+ */
+export async function triggerManualMondayBlogCycle(): Promise<void> {
+  console.log("[DailyScheduler] Manual Monday blog cycle trigger requested");
+  await runMondayBlogCycle();
+}
+
+/**
+ * Manually trigger the monthly content refresh (for admin use)
+ */
+export async function triggerManualMonthlyContentRefresh(): Promise<void> {
+  console.log("[DailyScheduler] Manual monthly content refresh trigger requested");
+  await runMonthlyContentRefresh();
+}
+
+/**
+ * Manually trigger the Friday Slack sync (for admin use)
+ */
+export async function triggerManualFridaySlackSync(): Promise<void> {
+  console.log("[DailyScheduler] Manual Friday Slack sync trigger requested");
+  await runFridaySlackSync();
 }

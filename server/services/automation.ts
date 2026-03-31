@@ -13,6 +13,9 @@ import {
   triggerManualCycle,
   triggerManualBlogCycle,
   triggerManualNewsletterCycle,
+  triggerManualMondayBlogCycle,
+  triggerManualMonthlyContentRefresh,
+  triggerManualFridaySlackSync,
   startDailyScheduler,
   stopDailyScheduler,
   seedScrapingSources,
@@ -330,6 +333,36 @@ export const automationRouter = router({
       console.error("[Automation] Manual trigger failed:", err);
     });
     return { success: true, message: "Manual cycle triggered" };
+  }),
+
+  /**
+   * Manually trigger the Monday blog cycle
+   */
+  triggerMondayBlogCycle: adminProcedure.mutation(async () => {
+    triggerManualMondayBlogCycle().catch((err) => {
+      console.error("[Automation] Monday blog trigger failed:", err);
+    });
+    return { success: true, message: "Monday blog cycle triggered" };
+  }),
+
+  /**
+   * Manually trigger the monthly content refresh
+   */
+  triggerMonthlyContentRefresh: adminProcedure.mutation(async () => {
+    triggerManualMonthlyContentRefresh().catch((err) => {
+      console.error("[Automation] Monthly content refresh trigger failed:", err);
+    });
+    return { success: true, message: "Monthly content refresh triggered" };
+  }),
+
+  /**
+   * Manually trigger the Friday Slack sync
+   */
+  triggerFridaySlackSync: adminProcedure.mutation(async () => {
+    triggerManualFridaySlackSync().catch((err) => {
+      console.error("[Automation] Friday Slack sync trigger failed:", err);
+    });
+    return { success: true, message: "Friday Slack sync triggered" };
   }),
 
   /**

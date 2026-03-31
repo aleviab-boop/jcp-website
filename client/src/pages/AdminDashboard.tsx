@@ -1193,8 +1193,10 @@ function AutomationSection() {
   const publishChange = trpc.automation.publishChange.useMutation({ onSuccess: () => { toast.success("Change published"); changesQ.refetch(); } });
   const rejectChange = trpc.automation.rejectChange.useMutation({ onSuccess: () => { toast.success("Change rejected"); changesQ.refetch(); } });
   const syncSlack = trpc.updateLog.syncFromSlack.useMutation({ onSuccess: (d) => { toast.success(d.message); } });
-
-  const sch = schedulerQ.data;
+  const triggerMondayBlog = trpc.automation.triggerMondayBlogCycle.useMutation({ onSuccess: () => { toast.success("Monday blog cycle triggered"); schedulerQ.refetch(); } });
+  const triggerMonthlyContent = trpc.automation.triggerMonthlyContentRefresh.useMutation({ onSuccess: () => { toast.success("Monthly content refresh triggered"); schedulerQ.refetch(); } });
+  const triggerFridaySlack = trpc.automation.triggerFridaySlackSync.useMutation({ onSuccess: () => { toast.success("Friday Slack sync triggered"); schedulerQ.refetch(); } });
+  const sch = schedulerQ.data;;
   const s = statsQ.data;
 
   return (
@@ -1239,6 +1241,72 @@ function AutomationSection() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Time-Based Schedules */}
+      <div>
+        <h3 className="font-semibold mb-3">Time-Based Schedules</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Monday Blog */}
+          <Card className="border">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Newspaper className="w-4 h-4 text-blue-500" />
+                Monday Blog Generation
+              </CardTitle>
+              <CardDescription className="text-xs">Every Monday at 09:00 IST — topics, 5 posts, refresh stale</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div><p className="text-muted-foreground">Last Run</p><p className="font-medium">{sch?.mondayBlogSync?.lastRunTime ? new Date(sch.mondayBlogSync.lastRunTime).toLocaleString() : "Never"}</p></div>
+                <div><p className="text-muted-foreground">Next Run</p><p className="font-medium">{sch?.mondayBlogSync?.nextRun ? new Date(sch.mondayBlogSync.nextRun).toLocaleString() : "Not scheduled"}</p></div>
+              </div>
+              <Button size="sm" variant="outline" className="w-full gap-1.5" onClick={() => triggerMondayBlog.mutate()} disabled={triggerMondayBlog.isPending}>
+                {triggerMondayBlog.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />} Run Now
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Friday Slack Sync */}
+          <Card className="border">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <MessageSquare className="w-4 h-4 text-green-500" />
+                Friday Slack Sync
+              </CardTitle>
+              <CardDescription className="text-xs">Every Friday at 09:00 IST — sync #general, AI-rewrite new entries</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div><p className="text-muted-foreground">Last Run</p><p className="font-medium">{sch?.fridaySlackSync?.lastRunTime ? new Date(sch.fridaySlackSync.lastRunTime).toLocaleString() : "Never"}</p></div>
+                <div><p className="text-muted-foreground">Next Run</p><p className="font-medium">{sch?.fridaySlackSync?.nextRun ? new Date(sch.fridaySlackSync.nextRun).toLocaleString() : "Not scheduled"}</p></div>
+              </div>
+              <Button size="sm" variant="outline" className="w-full gap-1.5" onClick={() => triggerFridaySlack.mutate()} disabled={triggerFridaySlack.isPending}>
+                {triggerFridaySlack.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />} Run Now
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Monthly Content Refresh */}
+          <Card className="border">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <RefreshCw className="w-4 h-4 text-purple-500" />
+                Monthly Content Refresh
+              </CardTitle>
+              <CardDescription className="text-xs">1st of every month at 02:00 IST — full site scrape, homepage, pages, nav</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div><p className="text-muted-foreground">Last Run</p><p className="font-medium">{sch?.monthlyContentRefresh?.lastRunTime ? new Date(sch.monthlyContentRefresh.lastRunTime).toLocaleString() : "Never"}</p></div>
+                <div><p className="text-muted-foreground">Next Run</p><p className="font-medium">{sch?.monthlyContentRefresh?.nextRun ? new Date(sch.monthlyContentRefresh.nextRun).toLocaleString() : "Not scheduled"}</p></div>
+              </div>
+              <Button size="sm" variant="outline" className="w-full gap-1.5" onClick={() => triggerMonthlyContent.mutate()} disabled={triggerMonthlyContent.isPending}>
+                {triggerMonthlyContent.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />} Run Now
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
 
       {/* Manual Triggers */}
       <div>
