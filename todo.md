@@ -786,3 +786,10 @@
 - [x] Admin Dashboard → Automation → "Time-Based Schedules" section with 3 cards (last run, next run, Run Now)
 - [x] Owner notified after each scheduled run with step-by-step summary report
 - [x] 0 TS errors, 21/21 tests pass
+
+## Bug Fix: Smart Scheduling Section Not Showing Schedule Cards
+- [x] Root cause: cards were added to AutomationSection but Smart Scheduling sidebar maps to AdminSmartSchedule.tsx
+- [x] Fixed nested <button><Button> issue in AdminDashboard.tsx (line 2192)
+- [x] Added time-based schedule hooks + 3 cards directly into AdminSmartSchedule.tsx
+- [x] Cards show: Last Run, Next Run, Run Now button for Monday Blog / Friday Slack / Monthly Content
+- [x] 0 TS errors, 21/21 tests pass

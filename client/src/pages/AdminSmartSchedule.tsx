@@ -36,7 +36,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { CalendarClock, Sparkles, TrendingUp, Clock, CheckCircle2, XCircle, Loader2 } from "lucide-react";
+import { CalendarClock, Sparkles, TrendingUp, Clock, CheckCircle2, XCircle, Loader2, Newspaper, MessageSquare, RefreshCw, Play } from "lucide-react";
+import { CardDescription } from "@/components/ui/card";
 
 // ─── Constants ─────────────────────────────────────────────────────────────────
 
@@ -210,6 +211,19 @@ export default function AdminSmartSchedule() {
     [campaigns]
   );
 
+  // ── Time-based schedule hooks ──────────────────────────────────────────────
+  const schedulerQ = trpc.automation.schedulerStatus.useQuery(undefined, { refetchInterval: 15000 });
+  const sch = schedulerQ.data;
+  const triggerMondayBlog = trpc.automation.triggerMondayBlogCycle.useMutation({
+    onSuccess: () => { toast.success("Monday blog cycle triggered"); schedulerQ.refetch(); },
+  });
+  const triggerFridaySlack = trpc.automation.triggerFridaySlackSync.useMutation({
+    onSuccess: () => { toast.success("Friday Slack sync triggered"); schedulerQ.refetch(); },
+  });
+  const triggerMonthlyContent = trpc.automation.triggerMonthlyContentRefresh.useMutation({
+    onSuccess: () => { toast.success("Monthly content refresh triggered"); schedulerQ.refetch(); },
+  });
+
   return (
     <div className="space-y-6 p-6">
       <div className="flex items-center gap-3">
@@ -217,9 +231,152 @@ export default function AdminSmartSchedule() {
         <div>
           <h2 className="text-xl font-bold text-white">Smart Scheduling</h2>
           <p className="text-sm text-slate-400">
-            AI-powered send-time recommendations based on historical open rates
+            Automated content pipeline schedules and AI-powered newsletter send-time recommendations
           </p>
         </div>
+      </div>
+
+      {/* ── Time-Based Content Schedules ─────────────────────────────────────── */}
+      <div>
+        <h3 className="text-base font-semibold text-white mb-1">Automated Content Schedules</h3>
+        <p className="text-xs text-slate-400 mb-4">These pipelines run automatically on a fixed cadence. Use "Run Now" to trigger manually.</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+          {/* Monday Blog */}
+          <Card className="bg-slate-900 border-slate-700">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-slate-300 flex items-center gap-2">
+                <Newspaper className="h-4 w-4 text-blue-400" />
+                Monday Blog Generation
+              </CardTitle>
+              <CardDescription className="text-xs text-slate-500 mt-1">Every Monday at 09:00 IST — extract topics, generate 5 posts, refresh stale</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <p className="text-slate-500 mb-0.5">Last Run</p>
+                  <p className="text-slate-200 font-medium">
+                    {sch?.mondayBlogSync?.lastRunTime
+                      ? new Date(sch.mondayBlogSync.lastRunTime).toLocaleString()
+                      : "Never"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-slate-500 mb-0.5">Next Run</p>
+                  <p className="text-slate-200 font-medium">
+                    {sch?.mondayBlogSync?.nextRun
+                      ? new Date(sch.mondayBlogSync.nextRun).toLocaleString()
+                      : "—"}
+                  </p>
+                </div>
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                className="w-full gap-1.5 border-slate-600 text-slate-300 hover:bg-slate-800"
+                onClick={() => triggerMondayBlog.mutate()}
+                disabled={triggerMondayBlog.isPending}
+              >
+                {triggerMondayBlog.isPending
+                  ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  : <Play className="w-3.5 h-3.5" />}
+                Run Now
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Friday Slack Sync */}
+          <Card className="bg-slate-900 border-slate-700">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-slate-300 flex items-center gap-2">
+                <MessageSquare className="h-4 w-4 text-green-400" />
+                Friday Slack Sync
+              </CardTitle>
+              <CardDescription className="text-xs text-slate-500 mt-1">Every Friday at 09:00 IST — sync #general, AI-rewrite new update log entries</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <p className="text-slate-500 mb-0.5">Last Run</p>
+                  <p className="text-slate-200 font-medium">
+                    {sch?.fridaySlackSync?.lastRunTime
+                      ? new Date(sch.fridaySlackSync.lastRunTime).toLocaleString()
+                      : "Never"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-slate-500 mb-0.5">Next Run</p>
+                  <p className="text-slate-200 font-medium">
+                    {sch?.fridaySlackSync?.nextRun
+                      ? new Date(sch.fridaySlackSync.nextRun).toLocaleString()
+                      : "—"}
+                  </p>
+                </div>
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                className="w-full gap-1.5 border-slate-600 text-slate-300 hover:bg-slate-800"
+                onClick={() => triggerFridaySlack.mutate()}
+                disabled={triggerFridaySlack.isPending}
+              >
+                {triggerFridaySlack.isPending
+                  ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  : <Play className="w-3.5 h-3.5" />}
+                Run Now
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Monthly Content Refresh */}
+          <Card className="bg-slate-900 border-slate-700">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-slate-300 flex items-center gap-2">
+                <RefreshCw className="h-4 w-4 text-purple-400" />
+                Monthly Content Refresh
+              </CardTitle>
+              <CardDescription className="text-xs text-slate-500 mt-1">1st of every month at 02:00 IST — full scrape, homepage, landing pages, nav</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <p className="text-slate-500 mb-0.5">Last Run</p>
+                  <p className="text-slate-200 font-medium">
+                    {sch?.monthlyContentRefresh?.lastRunTime
+                      ? new Date(sch.monthlyContentRefresh.lastRunTime).toLocaleString()
+                      : "Never"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-slate-500 mb-0.5">Next Run</p>
+                  <p className="text-slate-200 font-medium">
+                    {sch?.monthlyContentRefresh?.nextRun
+                      ? new Date(sch.monthlyContentRefresh.nextRun).toLocaleString()
+                      : "—"}
+                  </p>
+                </div>
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                className="w-full gap-1.5 border-slate-600 text-slate-300 hover:bg-slate-800"
+                onClick={() => triggerMonthlyContent.mutate()}
+                disabled={triggerMonthlyContent.isPending}
+              >
+                {triggerMonthlyContent.isPending
+                  ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  : <Play className="w-3.5 h-3.5" />}
+                Run Now
+              </Button>
+            </CardContent>
+          </Card>
+
+        </div>
+      </div>
+
+      {/* ── Divider before Newsletter section ───────────────────────────────── */}
+      <div className="border-t border-slate-700 pt-2">
+        <h3 className="text-base font-semibold text-white mb-4">Newsletter Send-Time Optimizer</h3>
       </div>
 
       {/* ── Recommendation Card ──────────────────────────────────────────────── */}

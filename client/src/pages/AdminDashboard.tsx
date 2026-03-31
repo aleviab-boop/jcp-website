@@ -2189,14 +2189,14 @@ export default function AdminDashboard() {
                 <Globe className="w-3.5 h-3.5" /> Site
               </Button>
             </Link>
-            <button
+            <Button
+              variant="ghost"
+              size="sm"
+              className="flex-1 h-7 text-xs gap-1"
               onClick={() => setActiveSection("approvals")}
-              className="flex-1"
             >
-              <Button variant="ghost" size="sm" className="w-full h-7 text-xs gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Approvals
-              </Button>
-            </button>
+              <CheckCircle2 className="w-3.5 h-3.5" /> Approvals
+            </Button>
           </div>
         </div>
       </aside>
