@@ -105,6 +105,8 @@ interface UpdateEntry {
   title: string;
   summary: string;
   fullContent: string;
+  displayTitle: string | null;
+  displaySummary: string | null;
   category: string;
   product: string | null;
   author: string;
@@ -164,12 +166,12 @@ function EntryCard({
 
           {/* Title */}
           <h3 className="text-white font-semibold text-base leading-snug mb-2 group-hover:text-[#0ea5e9] transition-colors line-clamp-2">
-            {entry.title}
+            {entry.displayTitle || entry.title}
           </h3>
 
           {/* Summary */}
-          <p className="text-white/55 text-sm leading-relaxed line-clamp-2 mb-3">
-            {entry.summary}
+          <p className="text-white/55 text-sm leading-relaxed line-clamp-3 mb-3">
+            {entry.displaySummary || entry.summary}
           </p>
 
           {/* Tags + link */}
@@ -202,8 +204,8 @@ function EntryCard({
       {/* Footer */}
       <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
         <span className="text-xs text-white/35 flex items-center gap-1">
-          <Users className="w-3 h-3" />
-          {entry.author}
+          <Slack className="w-3 h-3" />
+          Synced from Slack
         </span>
         {entry.slackPermalink && (
           <a
@@ -264,33 +266,21 @@ function EntryModal({
             </span>
           </div>
           <DialogTitle className="text-white text-xl leading-snug">
-            {entry.title}
+            {entry.displayTitle || entry.title}
           </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-5 mt-2">
-          <div className="bg-white/5 rounded-xl p-4 text-sm text-white/75 leading-relaxed whitespace-pre-wrap max-h-72 overflow-y-auto">
+          {/* AI-rewritten summary */}
+          {(entry.displaySummary || entry.summary) && (
+            <p className="text-white/75 text-sm leading-relaxed">
+              {entry.displaySummary || entry.summary}
+            </p>
+          )}
+          {/* Full raw content (collapsible) */}
+          <div className="bg-white/5 rounded-xl p-4 text-sm text-white/55 leading-relaxed whitespace-pre-wrap max-h-56 overflow-y-auto">
             {entry.fullContent}
           </div>
-
-          {team.length > 0 && (
-            <div>
-              <h4 className="text-xs font-semibold text-white/40 uppercase tracking-wider mb-2 flex items-center gap-1">
-                <Users className="w-3.5 h-3.5" /> Team
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {team.map((m, i) => (
-                  <span
-                    key={i}
-                    className="text-xs bg-white/5 border border-white/10 rounded-full px-3 py-1 text-white/70"
-                  >
-                    <span className="text-white/40">{m.role}: </span>
-                    {m.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
 
           {links.length > 0 && (
             <div>
@@ -330,8 +320,8 @@ function EntryModal({
 
           <div className="flex items-center justify-between pt-2 border-t border-white/5">
             <span className="text-xs text-white/35 flex items-center gap-1">
-              <Users className="w-3 h-3" />
-              Posted by {entry.author}
+              <Slack className="w-3 h-3" />
+              Synced from Slack #general
             </span>
             {entry.slackPermalink && (
               <a
@@ -359,12 +349,15 @@ export default function UpdateLog() {
   const [selectedEntry, setSelectedEntry] = useState<UpdateEntry | null>(null);
   const [showAll, setShowAll] = useState(false);
 
-  const { data, isLoading } = trpc.updateLog.list.useQuery({
-    limit: 100,
-    offset: 0,
-    category: activeCategory ?? undefined,
-    search: search.trim() || undefined,
-  });
+  const { data, isLoading } = trpc.updateLog.list.useQuery(
+    {
+      limit: 100,
+      offset: 0,
+      category: activeCategory ?? undefined,
+      search: search.trim() || undefined,
+    },
+    { refetchInterval: 30000 }
+  );
 
   const entries = (data?.entries ?? []) as UpdateEntry[];
   const categories = data?.categories ?? [];

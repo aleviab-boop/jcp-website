@@ -799,3 +799,12 @@
 - [x] Added pulsing green "LIVE" pill badge next to the Job History heading
 - [x] Refresh button now shows a spinning icon while fetching and is disabled during fetch
 - [x] 0 TS errors, 21/21 tests pass
+
+## Update Log Page — Slack Sync & Real-Time
+- [x] Audited UpdateLog.tsx — was using raw title/summary, no polling, author attribution showing
+- [x] Updated EntryCard and EntryModal to use displayTitle || title and displaySummary || summary
+- [x] Removed author/team attribution from card footer and modal footer — replaced with "Synced from Slack #general"
+- [x] Modal now shows AI-rewritten summary paragraph above the raw content block
+- [x] Added refetchInterval: 30000 to updateLog.list query — auto-polls every 30 seconds
+- [x] Sorting is already newest-first (server-side ORDER BY publishedAt DESC)
+- [x] 0 TS errors, 21/21 tests pass
