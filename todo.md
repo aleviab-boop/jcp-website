@@ -869,3 +869,7 @@
 - [x] Restyle rich icon cards: 278×171px, 24px corner radius, 24px internal padding, 16px icon-text gap, 32px icon, 1px border #C5C9D2 on white bg
 - [x] Apply image ratios: 16:5 (1184×370px, r=32px), 5:4 (580×464px, r=32px), 3:2 as appropriate
 - [x] Run tests, save checkpoint
+
+## Scroll-to-Top Fix
+- [x] Add ScrollToTop component that calls window.scrollTo(0,0) on every route change
+- [x] Wire ScrollToTop inside the router in App.tsx so it fires on all page navigations
