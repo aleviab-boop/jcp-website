@@ -764,3 +764,12 @@
 
 ## Hero Graphic — Remove Fake URL Bar
 - [x] Removed "platform.jiocommerce.io / dashboard" fake browser URL bar from both hero dashboard graphic and platform tabs section
+
+## Weekly Friday Scheduler — What's New Auto-Sync
+- [x] Added rewriteNewEntries() service function to slackUpdateLog.ts (reusable outside tRPC)
+- [x] Added getNextFridayAt9IST() helper to compute next Friday 09:00 IST
+- [x] Added runFridaySlackSync() function: sync Slack → AI-rewrite new entries → notify owner
+- [x] Wired fridaySlackInterval into startDailyScheduler() — checks every hour, fires on Friday 09:00 IST
+- [x] Added fridaySlackSync field to SchedulerStatus interface and getSchedulerStatus()
+- [x] Cleanup in stopDailyScheduler() — clears fridaySlackInterval
+- [x] 0 TS errors, 21/21 tests pass

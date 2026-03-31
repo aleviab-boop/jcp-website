@@ -536,3 +536,82 @@ export async function getUpdateLogStats() {
   const categories = Array.from(categorySet);
   return { total: all.length, categories };
 }
+
+/**
+ * AI-rewrite any entries that don't yet have a displayTitle.
+ * Called automatically after each Friday Slack sync.
+ */
+export async function rewriteNewEntries(): Promise<{ updated: number; failed: number }> {
+  const { invokeLLM } = await import("../_core/llm");
+  const { sql } = await import("drizzle-orm");
+  const db = await getDb();
+  if (!db) return { updated: 0, failed: 0 };
+
+  const rows = await db
+    .select()
+    .from(updateLogEntries)
+    .where(sql`${updateLogEntries.displayTitle} IS NULL`)
+    .orderBy(desc(updateLogEntries.publishedAt))
+    .limit(50);
+
+  let updated = 0;
+  let failed = 0;
+
+  for (const row of rows) {
+    try {
+      const resp = await invokeLLM({
+        messages: [
+          {
+            role: "system",
+            content:
+              "You are a product marketing writer for the JioCommerce Platform team. " +
+              "Your job is to rewrite raw Slack release notes into polished public-facing product update cards. " +
+              "Rules:\n" +
+              "1. Title: concise, action-oriented headline (max 80 chars). Start with a verb or the feature name. No 'Release Note:' prefix.\n" +
+              "2. Summary: 2-3 complete sentences (60-180 chars total) describing WHAT changed, WHY it matters, and the key benefit. Must be a full, readable paragraph — not a bullet list, not a fragment.\n" +
+              "3. NEVER mention any individual person's name, Slack handle, team name, or internal codename.\n" +
+              "4. Write in third-person present tense ('The platform now supports...', 'Users can now...').\n" +
+              "5. Remove all emoji, bullet points, and markdown formatting from the output.\n" +
+              'Return ONLY valid JSON: {"title": "...", "summary": "..."}',
+          },
+          {
+            role: "user",
+            content: `Product: ${row.product ?? "JioCommerce"}\nRaw title: ${row.title}\nRaw content:\n${row.summary.slice(0, 800)}`,
+          },
+        ],
+        response_format: {
+          type: "json_schema",
+          json_schema: {
+            name: "rewrite",
+            strict: true,
+            schema: {
+              type: "object",
+              properties: {
+                title: { type: "string" },
+                summary: { type: "string" },
+              },
+              required: ["title", "summary"],
+              additionalProperties: false,
+            },
+          },
+        },
+      });
+      const content = resp.choices?.[0]?.message?.content;
+      if (content) {
+        const parsed = JSON.parse(typeof content === "string" ? content : JSON.stringify(content));
+        await db
+          .update(updateLogEntries)
+          .set({
+            displayTitle: parsed.title?.slice(0, 512) ?? row.title,
+            displaySummary: parsed.summary?.slice(0, 600) ?? row.summary.slice(0, 300),
+          })
+          .where(eq(updateLogEntries.id, row.id));
+        updated++;
+      }
+    } catch {
+      failed++;
+    }
+  }
+
+  return { updated, failed };
+}

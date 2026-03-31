@@ -14,7 +14,7 @@ import {
   refreshLandingPages,
   syncNavigation,
 } from "./dynamicContent";
-import { syncSlackReleaseNotes } from "./slackUpdateLog";
+import { syncSlackReleaseNotes, rewriteNewEntries } from "./slackUpdateLog";
 import { watchNewsletterChannel } from "./newsletterSlackWatcher";
 import { sendCampaign } from "./newsletterSender";
 import { runScheduledSends } from "./smartScheduler";
@@ -40,8 +40,11 @@ import { runScheduledSends } from "./smartScheduler";
 let schedulerInterval: ReturnType<typeof setInterval> | null = null;
 let weeklyBlogInterval: ReturnType<typeof setInterval> | null = null;
 let biweeklyNewsletterInterval: ReturnType<typeof setInterval> | null = null;
+let fridaySlackInterval: ReturnType<typeof setInterval> | null = null;
 let lastNewsletterRun: Date | null = null;
 let nextNewsletterRun: Date | null = null;
+let lastFridaySlackRun: Date | null = null;
+let nextFridaySlackRun: Date | null = null;
 let isRunning = false;
 let lastRunTime: Date | null = null;
 let lastRunStatus: "success" | "failed" | "running" | null = null;
@@ -65,6 +68,10 @@ export interface SchedulerStatus {
     lastRunTime: string | null;
     nextRun: string | null;
     intervalMs: number;
+  };
+  fridaySlackSync: {
+    lastRunTime: string | null;
+    nextRun: string | null;
   };
 }
 
@@ -481,9 +488,13 @@ export async function startDailyScheduler(): Promise<void> {
   const biweeklyMs = 15 * 24 * 60 * 60 * 1000;
   nextNewsletterRun = new Date(Date.now() + biweeklyMs);
 
+  // Friday Slack sync — compute ms until next Friday 09:00 IST (UTC+5:30)
+  nextFridaySlackRun = getNextFridayAt9IST();
+
   console.log(`[DailyScheduler] ✓ Daily cycle interval: ${intervalMs / (60 * 60 * 1000)}h → Next: ${nextScheduledRun.toISOString()}`);
   console.log(`[DailyScheduler] ✓ Weekly blog interval: 7d → Next: ${nextBlogRun.toISOString()}`);
   console.log(`[DailyScheduler] ✓ Bi-weekly newsletter interval: 15d → Next: ${nextNewsletterRun.toISOString()}`);
+  console.log(`[DailyScheduler] ✓ Friday Slack sync: every Friday 09:00 IST → Next: ${nextFridaySlackRun.toISOString()}`);
 
   // Set up the recurring daily interval
   schedulerInterval = setInterval(async () => {
@@ -499,6 +510,15 @@ export async function startDailyScheduler(): Promise<void> {
   biweeklyNewsletterInterval = setInterval(async () => {
     await runBiweeklyNewsletterCycle();
   }, biweeklyMs);
+
+  // Set up the Friday Slack sync — check every hour if it's time to run
+  fridaySlackInterval = setInterval(async () => {
+    if (nextFridaySlackRun && Date.now() >= nextFridaySlackRun.getTime()) {
+      await runFridaySlackSync();
+      nextFridaySlackRun = getNextFridayAt9IST();
+      console.log(`[FridaySlackSync] Next run scheduled: ${nextFridaySlackRun.toISOString()}`);
+    }
+  }, 60 * 60 * 1000); // check every hour
 
   // Run initial connectivity check after 30s
   setTimeout(async () => {
@@ -538,9 +558,14 @@ export function stopDailyScheduler(): void {
     clearInterval(biweeklyNewsletterInterval);
     biweeklyNewsletterInterval = null;
   }
+  if (fridaySlackInterval) {
+    clearInterval(fridaySlackInterval);
+    fridaySlackInterval = null;
+  }
   nextScheduledRun = null;
   nextBlogRun = null;
   nextNewsletterRun = null;
+  nextFridaySlackRun = null;
   console.log("[DailyScheduler] All schedulers stopped");
 }
 
@@ -565,7 +590,85 @@ export function getSchedulerStatus(): SchedulerStatus {
       nextRun: nextNewsletterRun?.toISOString() || null,
       intervalMs: 15 * 24 * 60 * 60 * 1000,
     },
+    fridaySlackSync: {
+      lastRunTime: lastFridaySlackRun?.toISOString() || null,
+      nextRun: nextFridaySlackRun?.toISOString() || null,
+    },
   };
+}
+
+/**
+ * Returns the next Friday at 09:00 IST (UTC+5:30 = UTC+3:30 offset).
+ * If today is Friday and it's before 09:00 IST, returns today at 09:00 IST.
+ */
+function getNextFridayAt9IST(): Date {
+  const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000; // UTC+5:30
+  const now = new Date();
+  const nowIST = new Date(now.getTime() + IST_OFFSET_MS);
+
+  // Day of week in IST (0=Sun, 5=Fri)
+  const dayIST = nowIST.getUTCDay();
+  const hourIST = nowIST.getUTCHours();
+  const minuteIST = nowIST.getUTCMinutes();
+
+  // Days until next Friday
+  let daysUntilFriday = (5 - dayIST + 7) % 7;
+  // If today is Friday but we've already passed 09:00 IST, go to next Friday
+  if (daysUntilFriday === 0 && (hourIST > 9 || (hourIST === 9 && minuteIST > 0))) {
+    daysUntilFriday = 7;
+  }
+
+  const targetIST = new Date(nowIST);
+  targetIST.setUTCDate(targetIST.getUTCDate() + daysUntilFriday);
+  targetIST.setUTCHours(9, 0, 0, 0); // 09:00 IST
+
+  // Convert back to UTC
+  return new Date(targetIST.getTime() - IST_OFFSET_MS);
+}
+
+/**
+ * Weekly Friday Slack sync:
+ * 1. Fetch new release notes from Slack #general
+ * 2. AI-rewrite any entries that don't yet have a displayTitle/displaySummary
+ * 3. Notify the owner with a summary
+ */
+async function runFridaySlackSync(): Promise<void> {
+  console.log("[FridaySlackSync] ═══ Starting weekly Friday Slack sync ═══");
+  lastFridaySlackRun = new Date();
+  const report: string[] = [];
+
+  try {
+    // Step 1: Sync new entries from Slack #general
+    const slackResult = await syncSlackReleaseNotes(50);
+    report.push(
+      `Slack sync: fetched=${slackResult.fetched}, inserted=${slackResult.inserted}, skipped=${slackResult.skipped}, errors=${slackResult.errors}`
+    );
+    console.log(`[FridaySlackSync] Slack sync done: ${slackResult.inserted} new entries`);
+
+    // Step 2: AI-rewrite new entries (only those without displayTitle)
+    if (slackResult.inserted > 0) {
+      const rewriteResult = await rewriteNewEntries();
+      report.push(`AI rewrite: updated=${rewriteResult.updated}, failed=${rewriteResult.failed}`);
+      console.log(`[FridaySlackSync] AI rewrite done: ${rewriteResult.updated} entries rewritten`);
+    } else {
+      report.push("AI rewrite: skipped (no new entries)");
+    }
+
+    // Step 3: Notify owner
+    await notifyOwner({
+      title: `Friday Update Log Sync — ${lastFridaySlackRun.toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}`,
+      content: `The weekly Friday Slack sync completed successfully.\n\n${report.join("\n")}\n\nNext sync: ${getNextFridayAt9IST().toISOString()}`,
+    });
+
+    console.log("[FridaySlackSync] ═══ Friday sync completed ═══");
+  } catch (error) {
+    const errorMsg = error instanceof Error ? error.message : String(error);
+    console.error(`[FridaySlackSync] Sync failed: ${errorMsg}`);
+    await notifyOwner({
+      title: "Friday Slack Sync FAILED",
+      content: `The weekly Friday Slack sync failed.\n\nError: ${errorMsg}\n\nPartial report:\n${report.join("\n")}`,
+    });
+  }
 }
 
 /**
