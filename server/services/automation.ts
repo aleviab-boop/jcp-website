@@ -7,6 +7,9 @@ import {
   getPendingChanges,
   publishChange,
   getAutomationStats,
+  logJob,
+  completeJob,
+  failJob,
 } from "../services/scheduler";
 import {
   getSchedulerStatus,
@@ -196,8 +199,14 @@ export const automationRouter = router({
       })
     )
     .mutation(async ({ input }) => {
-      await publishChange(input.changeId);
-
+      const jobId = await logJob({ actor: "admin", actionType: "Publish Change", jobType: "publish_changes", details: { changeId: input.changeId } });
+      try {
+        await publishChange(input.changeId);
+        await completeJob(jobId, { changeId: input.changeId });
+      } catch (err: any) {
+        await failJob(jobId, err.message);
+        throw err;
+      }
       return { success: true };
     }),
 
@@ -214,14 +223,12 @@ export const automationRouter = router({
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
-
+      const jobId = await logJob({ actor: "admin", actionType: "Reject Change", jobType: "publish_changes", details: { changeId: input.changeId, reason: input.reason } });
       await db
         .update(detectedChanges)
-        .set({
-          status: "rejected",
-        })
+        .set({ status: "rejected" })
         .where(eq(detectedChanges.id, input.changeId));
-
+      await completeJob(jobId, { changeId: input.changeId });
       return { success: true };
     }),
 
@@ -329,10 +336,10 @@ export const automationRouter = router({
    * Manually trigger a full automation cycle
    */
   triggerManualRun: adminProcedure.mutation(async () => {
-    // Run in background, don't await
-    triggerManualCycle().catch((err) => {
-      console.error("[Automation] Manual trigger failed:", err);
-    });
+    const jobId = await logJob({ actor: "admin", actionType: "Manual Automation Cycle", jobType: "daily_refresh" });
+    triggerManualCycle()
+      .then(() => completeJob(jobId, { triggered: true }))
+      .catch((err) => { failJob(jobId, err.message); console.error("[Automation] Manual trigger failed:", err); });
     return { success: true, message: "Manual cycle triggered" };
   }),
 
@@ -340,9 +347,10 @@ export const automationRouter = router({
    * Manually trigger the Monday blog cycle
    */
   triggerMondayBlogCycle: adminProcedure.mutation(async () => {
-    triggerManualMondayBlogCycle().catch((err) => {
-      console.error("[Automation] Monday blog trigger failed:", err);
-    });
+    const jobId = await logJob({ actor: "admin", actionType: "Run Now: Monday Blog Cycle", jobType: "generate_content" });
+    triggerManualMondayBlogCycle()
+      .then(() => completeJob(jobId, { triggered: true }))
+      .catch((err) => { failJob(jobId, err.message); console.error("[Automation] Monday blog trigger failed:", err); });
     return { success: true, message: "Monday blog cycle triggered" };
   }),
 
@@ -350,9 +358,10 @@ export const automationRouter = router({
    * Manually trigger the monthly content refresh
    */
   triggerMonthlyContentRefresh: adminProcedure.mutation(async () => {
-    triggerManualMonthlyContentRefresh().catch((err) => {
-      console.error("[Automation] Monthly content refresh trigger failed:", err);
-    });
+    const jobId = await logJob({ actor: "admin", actionType: "Run Now: Monthly Content Refresh", jobType: "daily_refresh" });
+    triggerManualMonthlyContentRefresh()
+      .then(() => completeJob(jobId, { triggered: true }))
+      .catch((err) => { failJob(jobId, err.message); console.error("[Automation] Monthly content refresh trigger failed:", err); });
     return { success: true, message: "Monthly content refresh triggered" };
   }),
 
@@ -360,9 +369,10 @@ export const automationRouter = router({
    * Manually trigger the Friday Slack sync
    */
   triggerFridaySlackSync: adminProcedure.mutation(async () => {
-    triggerManualFridaySlackSync().catch((err) => {
-      console.error("[Automation] Friday Slack sync trigger failed:", err);
-    });
+    const jobId = await logJob({ actor: "admin", actionType: "Run Now: Friday Slack Sync", jobType: "generate_content" });
+    triggerManualFridaySlackSync()
+      .then(() => completeJob(jobId, { triggered: true }))
+      .catch((err) => { failJob(jobId, err.message); console.error("[Automation] Friday Slack sync trigger failed:", err); });
     return { success: true, message: "Friday Slack sync triggered" };
   }),
 
@@ -376,6 +386,8 @@ export const automationRouter = router({
     }))
     .mutation(async ({ input }) => {
       setScheduleEnabled(input.schedule, input.enabled);
+      const jobId = await logJob({ actor: "admin", actionType: `Schedule ${input.enabled ? "Enabled" : "Disabled"}: ${input.schedule}`, jobType: "daily_refresh", details: { schedule: input.schedule, enabled: input.enabled } });
+      await completeJob(jobId, { schedule: input.schedule, enabled: input.enabled });
       return { success: true, status: getSchedulerStatus() };
     }),
 
@@ -525,11 +537,15 @@ export const automationRouter = router({
       })
     )
     .mutation(async ({ input }) => {
-      // Run synchronously so UI gets real results
-      const result = await runBlogGenerationPipeline({
-        count: input.count,
-        autoPublish: input.autoPublish,
-      });
+      const jobId = await logJob({ actor: "admin", actionType: "Generate Blog Posts", jobType: "generate_content", details: { count: input.count, autoPublish: input.autoPublish } });
+      let result;
+      try {
+        result = await runBlogGenerationPipeline({ count: input.count, autoPublish: input.autoPublish });
+        await completeJob(jobId, { generated: result.generated, published: result.published });
+      } catch (err: any) {
+        await failJob(jobId, err.message);
+        throw err;
+      }
       const msg = result.generated > 0
         ? `Generated ${result.generated} blog post${result.generated !== 1 ? 's' : ''} (${result.published} published, ${result.generated - result.published} in review)`
         : `No posts generated. ${result.errors.length > 0 ? 'Errors: ' + result.errors.slice(0, 2).join('; ') : 'No topics available — try Seed Defaults first.'}`;
@@ -540,9 +556,10 @@ export const automationRouter = router({
    * Trigger the full weekly blog cycle (topics + generation + refresh)
    */
   triggerWeeklyBlogCycle: adminProcedure.mutation(async () => {
-    triggerManualBlogCycle().catch((err) => {
-      console.error("[Automation] Weekly blog cycle failed:", err);
-    });
+    const jobId = await logJob({ actor: "admin", actionType: "Weekly Blog Cycle", jobType: "generate_content" });
+    triggerManualBlogCycle()
+      .then(() => completeJob(jobId, { triggered: true }))
+      .catch((err) => { failJob(jobId, err.message); console.error("[Automation] Weekly blog cycle failed:", err); });
     return { success: true, message: "Weekly blog cycle triggered" };
   }),
 
@@ -550,9 +567,10 @@ export const automationRouter = router({
    * Trigger the bi-weekly newsletter cycle (Slack CSV sync + send)
    */
   triggerNewsletterCycle: adminProcedure.mutation(async () => {
-    triggerManualNewsletterCycle().catch((err) => {
-      console.error("[Automation] Newsletter cycle failed:", err);
-    });
+    const jobId = await logJob({ actor: "admin", actionType: "Newsletter Cycle", jobType: "generate_content" });
+    triggerManualNewsletterCycle()
+      .then(() => completeJob(jobId, { triggered: true }))
+      .catch((err) => { failJob(jobId, err.message); console.error("[Automation] Newsletter cycle failed:", err); });
     return { success: true, message: "Bi-weekly newsletter cycle triggered" };
   }),
 
@@ -560,7 +578,15 @@ export const automationRouter = router({
    * Extract trending topics from competitor content
    */
   extractTopics: adminProcedure.mutation(async () => {
-    const topics = await extractTopicsFromScrapedContent();
+    const jobId = await logJob({ actor: "admin", actionType: "Extract Topics", jobType: "scrape_source" });
+    let topics;
+    try {
+      topics = await extractTopicsFromScrapedContent();
+      await completeJob(jobId, { topicsExtracted: topics.length });
+    } catch (err: any) {
+      await failJob(jobId, err.message);
+      throw err;
+    }
     return { success: true, topicsExtracted: topics.length, topics };
   }),
 
@@ -568,7 +594,15 @@ export const automationRouter = router({
    * Refresh stale blog posts
    */
   refreshBlogs: adminProcedure.mutation(async () => {
-    const result = await refreshExistingBlogs();
+    const jobId = await logJob({ actor: "admin", actionType: "Refresh Stale Blogs", jobType: "generate_content" });
+    let result;
+    try {
+      result = await refreshExistingBlogs();
+      await completeJob(jobId, result as Record<string, unknown>);
+    } catch (err: any) {
+      await failJob(jobId, err.message);
+      throw err;
+    }
     return { success: true, ...result };
   }),
 
@@ -632,13 +666,12 @@ export const automationRouter = router({
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
-
+      const actionLabel = input.status === "published" ? "Publish Blog Post" : input.status === "archived" ? "Archive Blog Post" : `Set Blog to ${input.status}`;
+      const jobId = await logJob({ actor: "admin", actionType: actionLabel, jobType: "publish_changes", details: { blogId: input.id, status: input.status } });
       const updates: Record<string, unknown> = { status: input.status };
-      if (input.status === "published") {
-        updates.publishedAt = new Date();
-      }
-
+      if (input.status === "published") updates.publishedAt = new Date();
       await db.update(blogPosts).set(updates).where(eq(blogPosts.id, input.id));
+      await completeJob(jobId, { blogId: input.id, status: input.status });
       return { success: true };
     }),
 
@@ -650,8 +683,9 @@ export const automationRouter = router({
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new Error("Database connection failed");
-
+      const jobId = await logJob({ actor: "admin", actionType: "Delete Blog Post", jobType: "publish_changes", details: { blogId: input.id } });
       await db.delete(blogPosts).where(eq(blogPosts.id, input.id));
+      await completeJob(jobId, { blogId: input.id });
       return { success: true };
     }),
 
@@ -661,7 +695,15 @@ export const automationRouter = router({
    * Trigger homepage content refresh
    */
   refreshHomepage: adminProcedure.mutation(async () => {
-    const result = await refreshHomepageContent();
+    const jobId = await logJob({ actor: "admin", actionType: "Refresh Homepage Content", jobType: "generate_content" });
+    let result;
+    try {
+      result = await refreshHomepageContent();
+      await completeJob(jobId, result as Record<string, unknown>);
+    } catch (err: any) {
+      await failJob(jobId, err.message);
+      throw err;
+    }
     return { success: true, ...result };
   }),
 
@@ -669,7 +711,15 @@ export const automationRouter = router({
    * Trigger landing page generation from scraped content
    */
   generateLandingPages: adminProcedure.mutation(async () => {
-    const result = await generateLandingPagesFromScrapedContent();
+    const jobId = await logJob({ actor: "admin", actionType: "Generate Landing Pages", jobType: "generate_content" });
+    let result;
+    try {
+      result = await generateLandingPagesFromScrapedContent();
+      await completeJob(jobId, result as Record<string, unknown>);
+    } catch (err: any) {
+      await failJob(jobId, err.message);
+      throw err;
+    }
     return { success: true, ...result };
   }),
 
@@ -677,7 +727,15 @@ export const automationRouter = router({
    * Refresh existing landing pages
    */
   refreshPages: adminProcedure.mutation(async () => {
-    const result = await refreshLandingPages();
+    const jobId = await logJob({ actor: "admin", actionType: "Refresh Landing Pages", jobType: "generate_content" });
+    let result;
+    try {
+      result = await refreshLandingPages();
+      await completeJob(jobId, result as Record<string, unknown>);
+    } catch (err: any) {
+      await failJob(jobId, err.message);
+      throw err;
+    }
     return { success: true, ...result };
   }),
 
@@ -685,7 +743,15 @@ export const automationRouter = router({
    * Sync navigation items
    */
   syncNav: adminProcedure.mutation(async () => {
-    const result = await syncNavigation();
+    const jobId = await logJob({ actor: "admin", actionType: "Sync Navigation", jobType: "generate_content" });
+    let result;
+    try {
+      result = await syncNavigation();
+      await completeJob(jobId, result as Record<string, unknown>);
+    } catch (err: any) {
+      await failJob(jobId, err.message);
+      throw err;
+    }
     return { success: true, ...result };
   }),
 
@@ -1062,7 +1128,15 @@ export const automationRouter = router({
    * Scrape all active sources only (no generation)
    */
   triggerScrapeOnly: adminProcedure.mutation(async () => {
-    const result = await scrapeAllSources();
+    const jobId = await logJob({ actor: "admin", actionType: "Scrape Sources Only", jobType: "scrape_source" });
+    let result;
+    try {
+      result = await scrapeAllSources();
+      await completeJob(jobId, { pagesScraped: result.totalPages, errors: result.totalErrors, summary: result.summary });
+    } catch (err: any) {
+      await failJob(jobId, err.message);
+      throw err;
+    }
     return {
       success: result.totalErrors === 0 || result.totalPages > 0,
       pagesScraped: result.totalPages,
@@ -1087,6 +1161,7 @@ export const automationRouter = router({
       })
     )
     .mutation(async ({ input }) => {
+      const jobId = await logJob({ actor: "admin", actionType: "Scrape & Refresh All", jobType: "daily_refresh", details: { generatePosts: input.generatePosts, postsToGenerate: input.postsToGenerate } });
       const steps: { step: string; status: "ok" | "error" | "skipped"; detail: string }[] = [];
 
       // Step 1: Scrape all active sources
@@ -1179,11 +1254,16 @@ export const automationRouter = router({
 
       const okSteps = steps.filter(s => s.status === "ok").length;
       const errorSteps = steps.filter(s => s.status === "error").length;
-
+      const summaryText = `${okSteps} steps completed, ${errorSteps} errors — ${scrapeResult.totalPages} pages scraped, ${topicsExtracted} topics extracted, ${blogsGenerated} posts generated`;
+      if (errorSteps > 0 && okSteps === 0) {
+        await failJob(jobId, `All steps failed. ${summaryText}`);
+      } else {
+        await completeJob(jobId, { pagesScraped: scrapeResult.totalPages, topicsExtracted, blogsGenerated, blogsPublished, okSteps, errorSteps });
+      }
       return {
         success: okSteps > 0,
         steps,
-        summary: `${okSteps} steps completed, ${errorSteps} errors — ${scrapeResult.totalPages} pages scraped, ${topicsExtracted} topics extracted, ${blogsGenerated} posts generated`,
+        summary: summaryText,
         pagesScraped: scrapeResult.totalPages,
         topicsExtracted,
         blogsGenerated,

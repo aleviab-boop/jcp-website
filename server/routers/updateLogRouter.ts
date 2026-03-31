@@ -6,6 +6,7 @@ import { getDb } from "../db";
 import { updateLogEntries, systemConfig } from "../../drizzle/schema";
 import { syncSlackReleaseNotes, getUpdateLogStats } from "../services/slackUpdateLog";
 import { invokeLLM } from "../_core/llm";
+import { logJob, completeJob, failJob } from "../services/scheduler";
 
 const AUTO_PUBLISH_KEY = "slack_update_log_auto_publish";
 
@@ -94,7 +95,15 @@ export const updateLogRouter = router({
     )
     .mutation(async ({ input }) => {
       console.log("[UpdateLog] Starting Slack sync...");
-      const result = await syncSlackReleaseNotes(input.limit);
+      const jobId = await logJob({ actor: "admin", actionType: "Sync Update Log from Slack", jobType: "scrape_source", details: { limit: input.limit } });
+      let result;
+      try {
+        result = await syncSlackReleaseNotes(input.limit);
+        await completeJob(jobId, { fetched: result.fetched, inserted: result.inserted, skipped: result.skipped, errors: result.errors });
+      } catch (err: any) {
+        await failJob(jobId, err.message);
+        throw err;
+      }
       return {
         success: true,
         fetched: result.fetched,
@@ -134,12 +143,13 @@ export const updateLogRouter = router({
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
-
+      const actionLabel = input.isPublished ? "Publish Update Log Entry" : "Unpublish Update Log Entry";
+      const jobId = await logJob({ actor: "admin", actionType: actionLabel, jobType: "publish_changes", details: { entryId: input.id, isPublished: input.isPublished } });
       await db
         .update(updateLogEntries)
         .set({ isPublished: input.isPublished })
         .where(eq(updateLogEntries.id, input.id));
-
+      await completeJob(jobId, { entryId: input.id, isPublished: input.isPublished });
       return { success: true };
     }),
 
@@ -149,8 +159,9 @@ export const updateLogRouter = router({
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
-
+      const jobId = await logJob({ actor: "admin", actionType: "Delete Update Log Entry", jobType: "publish_changes", details: { entryId: input.id } });
       await db.delete(updateLogEntries).where(eq(updateLogEntries.id, input.id));
+      await completeJob(jobId, { entryId: input.id });
       return { success: true };
     }),
 
@@ -195,6 +206,7 @@ export const updateLogRouter = router({
     .mutation(async ({ input }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const jobId = await logJob({ actor: "admin", actionType: "AI Rewrite Update Log Entries", jobType: "generate_content", details: { force: input.force } });
 
       // Fetch entries that need rewriting (null displayTitle or force=true)
       const rows = await db
@@ -260,6 +272,7 @@ export const updateLogRouter = router({
           // Skip individual failures
         }
       }
+      await completeJob(jobId, { updated, total: rows.length });
       return { success: true, updated, total: rows.length };
     }),
 });

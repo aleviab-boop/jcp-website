@@ -1465,30 +1465,52 @@ function JobsSection() {
         <Card><CardContent className="py-12 text-center text-muted-foreground">No jobs run yet</CardContent></Card>
       ) : (
         <div className="space-y-2">
-          {jobs.map((job: any) => (
-            <Card key={job.id}>
-              <CardContent className="p-3 flex items-center justify-between gap-3">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-0.5">
-                    <StatusBadge status={job.status} />
-                    <span className="text-sm font-medium">{job.jobType?.replace(/_/g, " ")}</span>
+          {jobs.map((job: any) => {
+            const durationMs = job.completedAt ? new Date(job.completedAt).getTime() - new Date(job.createdAt).getTime() : null;
+            const durationLabel = durationMs !== null ? (durationMs < 1000 ? `${durationMs}ms` : `${(durationMs / 1000).toFixed(1)}s`) : null;
+            return (
+              <Card key={job.id} className={job.status === "failed" ? "border-red-200" : job.status === "running" ? "border-blue-200" : ""}>
+                <CardContent className="p-3 flex items-center justify-between gap-3">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-0.5 flex-wrap">
+                      <StatusBadge status={job.status} />
+                      {job.actor && (
+                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wide ${
+                          job.actor === "scheduler" ? "bg-blue-100 text-blue-700 border border-blue-200" :
+                          job.actor === "admin" ? "bg-amber-100 text-amber-700 border border-amber-200" :
+                          "bg-slate-100 text-slate-600 border border-slate-200"
+                        }`}>{job.actor}</span>
+                      )}
+                      <span className="text-sm font-semibold truncate">
+                        {job.actionType || job.jobType?.replace(/_/g, " ")}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
+                      <span>{new Date(job.createdAt).toLocaleString()}</span>
+                      {durationLabel && (
+                        <span className="text-green-600 font-medium">⏱ {durationLabel}</span>
+                      )}
+                      {job.status === "running" && (
+                        <span className="flex items-center gap-1 text-blue-600">
+                          <Loader2 className="w-3 h-3 animate-spin" /> In progress…
+                        </span>
+                      )}
+                      {job.errorMessage && (
+                        <span className="text-red-600 truncate max-w-[280px]">{job.errorMessage}</span>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                    <span>Created: {new Date(job.createdAt).toLocaleString()}</span>
-                    {job.completedAt && <span>Completed: {new Date(job.completedAt).toLocaleString()}</span>}
-                    {job.errorMessage && <span className="text-red-600 truncate max-w-[200px]">{job.errorMessage}</span>}
-                  </div>
-                </div>
-                {job.summary && (
-                  <div className="text-xs text-muted-foreground shrink-0">
-                    {typeof job.summary === "object" && Object.entries(job.summary as Record<string, unknown>).slice(0, 2).map(([k, v]) => (
-                      <span key={k} className="mr-2">{k}: {String(v)}</span>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          ))}
+                  {job.summary && typeof job.summary === "object" && Object.keys(job.summary as object).length > 0 && (
+                    <div className="text-xs text-muted-foreground shrink-0 text-right space-y-0.5">
+                      {Object.entries(job.summary as Record<string, unknown>).slice(0, 3).map(([k, v]) => (
+                        <div key={k}><span className="text-slate-400">{k}:</span> <span className="font-medium">{String(v)}</span></div>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       )}
     </div>

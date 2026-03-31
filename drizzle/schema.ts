@@ -120,12 +120,17 @@ export const auditTrail = mysqlTable("audit_trail", {
 // ─── Automation Jobs ───────────────────────────────────────────────────────────
 export const automationJobs = mysqlTable("automation_jobs", {
   id: int("id").autoincrement().primaryKey(),
-  jobType: mysqlEnum("jobType", ["daily_refresh", "scrape_source", "process_images", "generate_content", "publish_changes"]).notNull(),
+  // actor: 'admin' | 'scheduler' | 'system'
+  actor: varchar("actor", { length: 50 }).notNull().default("system"),
+  // actionType: human-readable label e.g. 'Scrape & Refresh All', 'Generate Blogs', 'Publish Blog Post'
+  actionType: varchar("actionType", { length: 100 }).notNull().default(""),
+  jobType: mysqlEnum("jobType", ["daily_refresh", "scrape_source", "process_images", "generate_content", "publish_changes"]).notNull().default("generate_content"),
   status: mysqlEnum("status", ["scheduled", "running", "completed", "failed"]).default("scheduled"),
   scheduledFor: timestamp("scheduledFor"),
   startedAt: timestamp("startedAt"),
   completedAt: timestamp("completedAt"),
   summary: json("summary"),
+  details: json("details"),
   errorMessage: text("errorMessage"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });

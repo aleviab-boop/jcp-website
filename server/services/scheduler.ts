@@ -37,11 +37,13 @@ export async function executeAutomationCycle(): Promise<AutomationCycleResult> {
 
   // Create job record
   const [jobResult] = await db.insert(automationJobs).values({
+    actor: "scheduler",
+    actionType: "Scrape & Refresh All",
     jobType: "daily_refresh",
     status: "running",
     startedAt: new Date(),
     scheduledFor: new Date(),
-  });
+  } as any);
   const jobId = (jobResult as any).insertId || 0;
 
   try {
@@ -71,7 +73,7 @@ export async function executeAutomationCycle(): Promise<AutomationCycleResult> {
         status: "completed",
         completedAt: new Date(),
         summary: { sourcesScraped, changesDetected, errors },
-      })
+      } as any)
       .where(eq(automationJobs.id, jobId));
 
   } catch (err) {
@@ -81,7 +83,7 @@ export async function executeAutomationCycle(): Promise<AutomationCycleResult> {
         status: "failed",
         completedAt: new Date(),
         errorMessage: err instanceof Error ? err.message : String(err),
-      })
+      } as any)
       .where(eq(automationJobs.id, jobId));
     throw err;
   }
@@ -181,4 +183,61 @@ export async function getAutomationStats() {
     runningJobs: stats.running || 0,
     pendingChanges: Number(pendingCount[0]?.count || 0),
   };
+}
+
+// ─── Universal Job Logger ─────────────────────────────────────────────────────
+/**
+ * Log any admin action or scheduler run to the automation_jobs table.
+ *
+ * Usage:
+ *   const jobId = await logJob({ actor: "admin", actionType: "Publish Blog Post", details: { postId, title } });
+ *   // ... do work ...
+ *   await completeJob(jobId, { postsPublished: 1 });
+ *   // or on error:
+ *   await failJob(jobId, error.message);
+ */
+export async function logJob(params: {
+  actor: "admin" | "scheduler" | "system";
+  actionType: string;
+  jobType?: "daily_refresh" | "scrape_source" | "process_images" | "generate_content" | "publish_changes";
+  details?: Record<string, unknown>;
+}): Promise<number> {
+  const db = await getDb();
+  if (!db) return 0;
+  try {
+    const [result] = await db.insert(automationJobs).values({
+      actor: params.actor,
+      actionType: params.actionType,
+      jobType: params.jobType ?? "generate_content",
+      status: "running",
+      startedAt: new Date(),
+      details: params.details ?? null,
+    } as any);
+    return (result as any).insertId ?? 0;
+  } catch {
+    return 0;
+  }
+}
+
+export async function completeJob(
+  jobId: number,
+  summary?: Record<string, unknown>
+): Promise<void> {
+  if (!jobId) return;
+  const db = await getDb();
+  if (!db) return;
+  await db
+    .update(automationJobs)
+    .set({ status: "completed", completedAt: new Date(), summary: summary ?? null } as any)
+    .where(eq(automationJobs.id, jobId));
+}
+
+export async function failJob(jobId: number, errorMessage: string): Promise<void> {
+  if (!jobId) return;
+  const db = await getDb();
+  if (!db) return;
+  await db
+    .update(automationJobs)
+    .set({ status: "failed", completedAt: new Date(), errorMessage } as any)
+    .where(eq(automationJobs.id, jobId));
 }

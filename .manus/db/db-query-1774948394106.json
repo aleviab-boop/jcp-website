@@ -1,0 +1,9 @@
+{
+  "query": "\nALTER TABLE automation_jobs ADD COLUMN actor VARCHAR(50) NOT NULL DEFAULT 'system';\nALTER TABLE automation_jobs ADD COLUMN actionType VARCHAR(100) NOT NULL DEFAULT '';\nALTER TABLE automation_jobs ADD COLUMN details JSON NULL;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute \nALTER TABLE automation_jobs ADD COLUMN actor VARCHAR(50) NOT NULL DEFAULT 'system';\nALTER TABLE automation_jobs ADD COLUMN actionType VARCHAR(100) NOT NULL DEFAULT '';\nALTER TABLE automation_jobs ADD COLUMN details JSON NULL;\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 981
+}

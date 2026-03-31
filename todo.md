@@ -849,3 +849,13 @@
 - [x] Added isNew helper (publishedAt within last 7 days) to EntryCard in UpdateLog.tsx
 - [x] Added green "New" badge next to entry title in card header
 - [x] Added isNew check to WhatsNew section cards in Home.tsx
+
+## Job History — Universal Persistent Logging
+- [x] Audit current automation_jobs table schema and recentJobs tRPC procedure
+- [x] Extend automation_jobs with: actor (admin/scheduler/system), actionType (free-form), details JSON, summary JSON columns via ALTER TABLE
+- [x] Build logJob()/completeJob()/failJob() helpers in scheduler.ts (start/complete/fail pattern)
+- [x] Instrument all manual admin triggers in automation.ts: publishChange, rejectChange, triggerManualRun, triggerMondayBlogCycle, triggerMonthlyContentRefresh, triggerFridaySlackSync, setScheduleEnabled, triggerBlogGeneration, triggerWeeklyBlogCycle, triggerNewsletterCycle, extractTopics, refreshBlogs, updateBlogStatus, deleteBlog, refreshHomepage, generateLandingPages, refreshPages, syncNav, triggerScrapeOnly, scrapeAndRefreshAll
+- [x] Instrument updateLogRouter.ts: syncFromSlack, togglePublish, delete, aiRewriteAll
+- [x] Job History UI auto-polls every 5 s and shows: timestamp, actor badge (amber=admin, blue=scheduler), actionType, status badge, duration, summary key-value pairs
+- [x] Failed jobs show red border; running jobs show blue border + spinner
+- [x] 0 TS errors, 21/21 tests pass
