@@ -793,3 +793,9 @@
 - [x] Added time-based schedule hooks + 3 cards directly into AdminSmartSchedule.tsx
 - [x] Cards show: Last Run, Next Run, Run Now button for Monday Blog / Friday Slack / Monthly Content
 - [x] 0 TS errors, 21/21 tests pass
+
+## Job History — Real-Time Auto-Polling
+- [x] Added refetchInterval: 5000 to recentJobs query — auto-polls every 5 seconds
+- [x] Added pulsing green "LIVE" pill badge next to the Job History heading
+- [x] Refresh button now shows a spinning icon while fetching and is disabled during fetch
+- [x] 0 TS errors, 21/21 tests pass

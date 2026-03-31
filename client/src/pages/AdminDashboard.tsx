@@ -1438,18 +1438,24 @@ function TopicsSection() {
 
 // ─── Section: Jobs ───────────────────────────────────────────────────────────
 function JobsSection() {
-  const jobsQ = trpc.automation.recentJobs.useQuery({ limit: 50 });
+  const jobsQ = trpc.automation.recentJobs.useQuery({ limit: 50 }, { refetchInterval: 5000 });
   const jobs = jobsQ.data ?? [];
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-bold">Job History</h2>
-          <p className="text-sm text-muted-foreground">Recent automation job executions</p>
+        <div className="flex items-center gap-3">
+          <div>
+            <h2 className="text-xl font-bold">Job History</h2>
+            <p className="text-sm text-muted-foreground">Recent automation job executions</p>
+          </div>
+          <span className="flex items-center gap-1.5 text-xs font-medium text-green-600 bg-green-50 border border-green-200 px-2 py-0.5 rounded-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+            LIVE
+          </span>
         </div>
-        <Button size="sm" variant="outline" onClick={() => jobsQ.refetch()} className="gap-1.5">
-          <RefreshCw className="w-3.5 h-3.5" /> Refresh
+        <Button size="sm" variant="outline" onClick={() => jobsQ.refetch()} disabled={jobsQ.isFetching} className="gap-1.5">
+          <RefreshCw className={`w-3.5 h-3.5 ${jobsQ.isFetching ? "animate-spin" : ""}`} /> Refresh
         </Button>
       </div>
 
