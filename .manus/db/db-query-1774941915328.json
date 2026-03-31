@@ -1,0 +1,66 @@
+{
+  "query": "SELECT id, slackMessageTs, title, displayTitle, DATE(publishedAt) as date FROM update_log_entries ORDER BY publishedAt DESC LIMIT 8;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4FEt3gKaQ1VG5es.root --database WeQayzpDdkKxCNFyfFfroZ --execute SELECT id, slackMessageTs, title, displayTitle, DATE(publishedAt) as date FROM update_log_entries ORDER BY publishedAt DESC LIMIT 8;",
+  "rows": [
+    {
+      "id": "30001",
+      "slackMessageTs": "1774601892.255549",
+      "title": "Introducing Direct PostgreSQL Access for Boltic Databases through Connection strings",
+      "displayTitle": "Direct PostgreSQL Access for Boltic Databases",
+      "date": "2026-03-27"
+    },
+    {
+      "id": "83",
+      "slackMessageTs": "1774524078.440639",
+      "title": "Release Note : @kaily-ai\\/chat-sdk",
+      "displayTitle": "Kaily Chat SDK Framework Now Open",
+      "date": "2026-03-26"
+    },
+    {
+      "id": "84",
+      "slackMessageTs": "1774504669.998139",
+      "title": "Token-based Metering for All Boltic Out-of-the-Box Services",
+      "displayTitle": "Enable Token-based Metering for Boltic Services",
+      "date": "2026-03-26"
+    },
+    {
+      "id": "85",
+      "slackMessageTs": "1774444012.467139",
+      "title": "The New AI Native Theme Editor is Live",
+      "displayTitle": "Introducing the AI-Native Theme Editor",
+      "date": "2026-03-25"
+    },
+    {
+      "id": "86",
+      "slackMessageTs": "1774443399.656009",
+      "title": "AI Agent Memory — Smarter, Context-Aware Conversations in Kaily",
+      "displayTitle": "Introduce AI Agent Memory for Smarter Conversations",
+      "date": "2026-03-25"
+    },
+    {
+      "id": "87",
+      "slackMessageTs": "1774351964.714779",
+      "title": "Release Note -    Unified Customer Platform",
+      "displayTitle": "Enable API-First Integration for Retail Account",
+      "date": "2026-03-24"
+    },
+    {
+      "id": "88",
+      "slackMessageTs": "1773759444.316579",
+      "title": "Release Note - Magic Canvas: Meet Pixie",
+      "displayTitle": "Magic Canvas: Meet Pixie, Your AI Creative Director",
+      "date": "2026-03-17"
+    },
+    {
+      "id": "89",
+      "slackMessageTs": "1773753256.521919",
+      "title": "Smart Survey Builder & Analytics for Jio Venues",
+      "displayTitle": "Introduce Smart Survey Builder & Analytics",
+      "date": "2026-03-17"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tslackMessageTs\ttitle\tdisplayTitle\tdate\n30001\t1774601892.255549\tIntroducing Direct PostgreSQL Access for Boltic Databases through Connection strings\tDirect PostgreSQL Access for Boltic Databases\t2026-03-27\n83\t1774524078.440639\tRelease Note : @kaily-ai\\/chat-sdk\tKaily Chat SDK Framework Now Open\t2026-03-26\n84\t1774504669.998139\tToken-based Metering for All Boltic Out-of-the-Box Services\tEnable Token-based Metering for Boltic Services\t2026-03-26\n85\t1774444012.467139\tThe New AI Native Theme Editor is Live\tIntroducing the AI-Native Theme Editor\t2026-03-25\n86\t1774443399.656009\tAI Agent Memory — Smarter, Context-Aware Conversations in Kaily\tIntroduce AI Agent Memory for Smarter Conversations\t2026-03-25\n87\t1774351964.714779\tRelease Note -    Unified Customer Platform\tEnable API-First Integration for Retail Account\t2026-03-24\n88\t1773759444.316579\tRelease Note - Magic Canvas: Meet Pixie\tMagic Canvas: Meet Pixie, Your AI Creative Director\t2026-03-17\n89\t1773753256.521919\tSmart Survey Builder & Analytics for Jio Venues\tIntroduce Smart Survey Builder & Analytics\t2026-03-17\n",
+  "stderr": "",
+  "execution_time_ms": 432
+}

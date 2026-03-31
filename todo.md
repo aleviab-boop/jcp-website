@@ -808,3 +808,13 @@
 - [x] Added refetchInterval: 30000 to updateLog.list query — auto-polls every 30 seconds
 - [x] Sorting is already newest-first (server-side ORDER BY publishedAt DESC)
 - [x] 0 TS errors, 21/21 tests pass
+
+## Bug Fix: Slack Sync Missing Entries After March 27th
+- [x] Root cause: search API returned same top-50 results by relevance (no date filter) — all already in DB
+- [x] Fixed fetchSlackReleaseNotes() to query latest synced entry's timestamp and pass after:YYYY-MM-DD to all search queries
+- [x] Added channel_types, sort, sort_dir, include_context params to all search calls
+- [x] Broadened isReleaseNote filter to catch "Release Update", "New Integration", "What's changed", "What's new"
+- [x] Manually inserted 2 missed entries: Salla Integration (March 30) + Boltic Workflow Version (March 31)
+- [x] AI-rewritten both: "Boltic Integrates with Salla for Enhanced E-commerce" + "Streamline Workflow Execution with Single Active Versions"
+- [x] Future syncs will automatically use after: date filter — only new messages fetched each run
+- [x] 0 TS errors, 21/21 tests pass

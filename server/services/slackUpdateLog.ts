@@ -42,15 +42,30 @@ interface SlackMessage {
   replyCount?: number;
 }
 
-async function fetchSlackReleaseNotes(limit = 50): Promise<SlackMessage[]> {
+async function fetchSlackReleaseNotes(limit = 50, afterTs?: number): Promise<SlackMessage[]> {
   console.log(`[SlackSync] Fetching messages from ${SLACK_CHANNEL_NAME}...`);
 
+  // Build after date string for Slack search (YYYY-MM-DD)
+  let afterDate: string | undefined;
+  if (afterTs) {
+    const d = new Date(afterTs * 1000);
+    afterDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    console.log(`[SlackSync] Fetching messages after: ${afterDate}`);
+  }
+
   // Use slack_search_public_and_private to access all channels
-  // Run two queries to maximise coverage: with and without emoji in the title
-  const queries = [
+  // Run multiple queries to maximise coverage across different release note formats
+  const baseQueries = [
     `Release Note in:${SLACK_CHANNEL_NAME}`,
-    `"Release Note" in:${SLACK_CHANNEL_NAME}`,
+    `"Release Update" in:${SLACK_CHANNEL_NAME}`,
+    `"New Integration" in:${SLACK_CHANNEL_NAME}`,
+    `"What's New" in:${SLACK_CHANNEL_NAME}`,
+    `Introducing in:${SLACK_CHANNEL_NAME}`,
   ];
+  // Append after: date filter to each query when provided
+  const queries = afterDate
+    ? baseQueries.map((q) => `${q} after:${afterDate}`)
+    : baseQueries;
 
   const seenTs = new Set<string>();
   const messages: SlackMessage[] = [];
@@ -58,7 +73,11 @@ async function fetchSlackReleaseNotes(limit = 50): Promise<SlackMessage[]> {
   for (const query of queries) {
     const searchResult = callSlackMCP("slack_search_public_and_private", {
       query,
-      count: limit,
+      channel_types: "public_channel,private_channel",
+      sort: "timestamp",
+      sort_dir: "desc",
+      limit: Math.ceil(limit / baseQueries.length),
+      include_context: false,
     });
 
     // The MCP returns a markdown string; split on ### Result N of M headers
@@ -406,7 +425,23 @@ export async function syncSlackReleaseNotes(limit = 50): Promise<SlackSyncResult
     }
     console.log(`[SlackSync] Auto-publish: ${autoPublish}`);
 
-    const messages = await fetchSlackReleaseNotes(limit);
+    // Get the latest synced entry's Slack timestamp to use as after filter
+    let afterTs: number | undefined;
+    try {
+      const latestEntry = await db
+        .select({ slackMessageTs: updateLogEntries.slackMessageTs })
+        .from(updateLogEntries)
+        .orderBy(desc(updateLogEntries.publishedAt))
+        .limit(1);
+      if (latestEntry.length > 0 && latestEntry[0].slackMessageTs) {
+        afterTs = parseFloat(latestEntry[0].slackMessageTs);
+        console.log(`[SlackSync] Latest synced entry ts: ${afterTs} (${new Date(afterTs * 1000).toISOString()})`);
+      }
+    } catch {
+      // If we can't get the latest entry, fetch without date filter
+    }
+
+    const messages = await fetchSlackReleaseNotes(limit, afterTs);
     result.fetched = messages.length;
 
     for (const msg of messages) {
@@ -414,19 +449,35 @@ export async function syncSlackReleaseNotes(limit = 50): Promise<SlackSyncResult
       const textLower = msg.text.toLowerCase();
       const isReleaseNote =
         textLower.includes("release note") ||
+        textLower.includes("release update") ||
         textLower.includes("what\u2019s new") ||
         textLower.includes("what's new") ||
+        textLower.includes("what\u2019s changed") ||
+        textLower.includes("what's changed") ||
         textLower.includes("we\u2019ve introduced") ||
         textLower.includes("we've introduced") ||
         textLower.includes("we\u2019ve launched") ||
         textLower.includes("we've launched") ||
+        textLower.includes("we\u2019re excited to announce") ||
+        textLower.includes("we're excited to announce") ||
+        textLower.includes("we\u2019re thrilled to announce") ||
+        textLower.includes("we're thrilled to announce") ||
+        textLower.includes("new integration") ||
+        textLower.includes("now live") ||
         textLower.includes("introducing ") ||
-        textLower.includes("feature release");
-      // Also skip messages that are clearly not product updates (questions, requests, etc.)
+        textLower.includes("feature release") ||
+        textLower.includes("now supports") ||
+        textLower.includes("we\u2019ve updated") ||
+        textLower.includes("we've updated");
+      // Also skip messages that are clearly not product updates
       const isNoise =
         textLower.startsWith("please share") ||
         textLower.includes("please share all") ||
-        (textLower.includes("bnpl") && !textLower.includes("release note"));
+        textLower.includes("wifi?") ||
+        textLower.includes("weworkwifi") ||
+        textLower.includes("added to review") ||
+        (textLower.length < 200 && !textLower.includes("release") && !textLower.includes("introducing")) ||
+        (textLower.includes("bnpl") && !textLower.includes("release"));
       if (!isReleaseNote || isNoise) {
         console.log(`[SlackSync] Skipping non-release-note message: ${msg.ts}`);
         result.skipped++;
