@@ -42,17 +42,65 @@ export function HeroImage({ pageKey, children, className = "", overlayOpacity = 
 }
 
 /**
- * Standalone hero image for right-column use (no background, just an <img>).
+ * Standalone hero image for right-column use.
+ * ratio prop controls the aspect ratio:
+ *   "16:5"  → 1184×370px banner  (corner radius 32px)
+ *   "5:4"   → 580×464px card     (corner radius 32px)
+ *   "3:2"   → standard landscape (corner radius 24px)
+ *   "1:1"   → square             (corner radius 24px)
  */
-export function HeroImageRight({ pageKey, alt = "", className = "" }: { pageKey: string; alt?: string; className?: string }) {
+export function HeroImageRight({
+  pageKey,
+  alt = "",
+  className = "",
+  ratio = "5:4",
+}: {
+  pageKey: string;
+  alt?: string;
+  className?: string;
+  /** Jio design system image ratio — controls aspect ratio and corner radius */
+  ratio?: "16:5" | "5:4" | "3:2" | "1:1";
+}) {
+  const imageUrl = heroImages[pageKey];
+  if (!imageUrl) return null;
+
+  const ratioMap: Record<string, { aspect: string; radius: string }> = {
+    "16:5": { aspect: "1184 / 370", radius: "32px" },
+    "5:4":  { aspect: "5 / 4",     radius: "32px" },
+    "3:2":  { aspect: "3 / 2",     radius: "24px" },
+    "1:1":  { aspect: "1 / 1",     radius: "24px" },
+  };
+
+  const { aspect, radius } = ratioMap[ratio] ?? ratioMap["5:4"];
+
+  return (
+    <div
+      style={{ aspectRatio: aspect, borderRadius: radius, overflow: "hidden" }}
+      className={`w-full shadow-2xl ${className}`}
+    >
+      <img
+        src={imageUrl}
+        alt={alt}
+        className="w-full h-full object-cover"
+        loading="lazy"
+      />
+    </div>
+  );
+}
+
+/**
+ * Wide banner image — 16:5 ratio (1184×370px), 32px corner radius.
+ * Use for full-width section banners.
+ */
+export function HeroBanner({ pageKey, alt = "", className = "" }: { pageKey: string; alt?: string; className?: string }) {
   const imageUrl = heroImages[pageKey];
   if (!imageUrl) return null;
   return (
-    <img
-      src={imageUrl}
-      alt={alt}
-      className={`w-full h-full object-cover rounded-2xl shadow-2xl ${className}`}
-      loading="lazy"
-    />
+    <div
+      style={{ aspectRatio: "1184 / 370", borderRadius: "32px", overflow: "hidden" }}
+      className={`w-full shadow-lg ${className}`}
+    >
+      <img src={imageUrl} alt={alt} className="w-full h-full object-cover" loading="lazy" />
+    </div>
   );
 }

@@ -44,25 +44,56 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
           {/* Left: text content */}
           <div className="max-w-2xl">
             {badge && (
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#3635F1]/8 text-[#3635F1] border border-[#3635F1]/15 mb-6 tracking-wide uppercase">
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#3635F1]/8 text-[#3635F1] border border-[#3635F1]/15 mb-6 tracking-wide uppercase"
+                style={{ fontFamily: "'Jio Type', system-ui, sans-serif" }}>
                 {badge}
               </span>
             )}
+            {/* Hero heading: 48px / Medium / Jio Type / 120% / -2% / #131313 */}
             <h1
-              className="mb-6 leading-[1.05] tracking-tight text-[#141414]"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: "italic", fontSize: "clamp(2.4rem, 5vw, 3.8rem)", fontWeight: 700 }}
+              className="mb-6"
+              style={{
+                fontFamily: "'Jio Type', system-ui, sans-serif",
+                fontSize: "clamp(2.5rem, 5vw, 3rem)",
+                fontWeight: 500,
+                lineHeight: 1.2,
+                letterSpacing: "-0.02em",
+                color: "#131313",
+              }}
             >
               {title}
               {highlight && <span style={{ color: "#3635F1" }}> {highlight}</span>}
             </h1>
-            <p className="text-lg text-[#4a4a4a] mb-8 leading-relaxed max-w-xl">{subtitle}</p>
+            {/* Body copy: 16px / Regular / Jio Type / 150% / -1% / #4B4F56 */}
+            <p style={{
+              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontSize: "1rem",
+              fontWeight: 400,
+              lineHeight: 1.5,
+              letterSpacing: "-0.01em",
+              color: "#4B4F56",
+              marginBottom: "2rem",
+              maxWidth: "36rem",
+            }}>{subtitle}</p>
             <div className="flex flex-wrap gap-3">
               {primaryCta && (
                 <Link href={primaryCta.href}>
                   <Button
-                    size="lg"
-                    className="gap-2 shadow-sm font-semibold"
-                    style={{ background: "#3635F1", color: "#fff" }}
+                    size="default"
+                    className="gap-2"
+                    style={{
+                      height: "40px",
+                      padding: "12px 16px",
+                      background: "#3635F1",
+                      color: "#FFFFFF",
+                      fontFamily: "'Jio Type', system-ui, sans-serif",
+                      fontSize: "1rem",
+                      fontWeight: 500,
+                      lineHeight: 1.2,
+                      letterSpacing: "-0.01em",
+                      borderRadius: "0.5rem",
+                      border: "none",
+                    }}
                   >
                     {primaryCta.label} <ArrowRight className="w-4 h-4" />
                   </Button>
@@ -71,9 +102,20 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
               {secondaryCta && (
                 <Link href={secondaryCta.href}>
                   <Button
-                    size="lg"
+                    size="default"
                     variant="outline"
-                    className="font-semibold border-[#3635F1]/30 text-[#3635F1] hover:bg-[#3635F1]/5 bg-transparent"
+                    style={{
+                      height: "40px",
+                      padding: "12px 16px",
+                      fontFamily: "'Jio Type', system-ui, sans-serif",
+                      fontSize: "1rem",
+                      fontWeight: 500,
+                      lineHeight: 1.2,
+                      letterSpacing: "-0.01em",
+                      borderColor: "rgba(54,53,241,0.30)",
+                      color: "#3635F1",
+                    }}
+                    className="bg-transparent hover:bg-[#3635F1]/5"
                   >
                     {secondaryCta.label}
                   </Button>
@@ -84,15 +126,15 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
               <div className="flex flex-wrap gap-8 mt-12 pt-8 border-t border-gray-100">
                 {stats.map((s) => (
                   <div key={s.label}>
-                    <p className="text-3xl font-extrabold text-[#141414]">{s.value}</p>
-                    <p className="text-sm text-[#6b7280] mt-1">{s.label}</p>
+                    <p style={{ fontFamily: "'Jio Type', system-ui, sans-serif", fontSize: "1.875rem", fontWeight: 700, color: "#131313", lineHeight: 1.2 }}>{s.value}</p>
+                    <p style={{ fontFamily: "'Jio Type', system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 400, color: "#4B4F56", marginTop: "0.25rem" }}>{s.label}</p>
                   </div>
                 ))}
               </div>
             )}
           </div>
 
-          {/* Right: hero image */}
+          {/* Right: hero image — 5:4 ratio (580×464px), 32px corner radius */}
           {imageUrl && (
             <div className="hidden lg:flex items-center justify-end">
               <div className="relative w-full max-w-lg">
@@ -102,12 +144,14 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
                   style={{ background: "linear-gradient(135deg, rgba(54,53,241,0.08) 0%, rgba(100,100,255,0.04) 100%)" }}
                   aria-hidden="true"
                 />
-                <img
-                  src={imageUrl}
-                  alt={`${badge ?? "Platform"} illustration`}
-                  className="relative rounded-2xl shadow-xl w-full object-cover"
-                  style={{ border: "1px solid rgba(54,53,241,0.10)" }}
-                />
+                {/* 5:4 ratio image */}
+                <div style={{ aspectRatio: "5/4", borderRadius: "32px", overflow: "hidden", border: "1px solid rgba(54,53,241,0.10)" }}>
+                  <img
+                    src={imageUrl}
+                    alt={`${badge ?? "Platform"} illustration`}
+                    className="relative w-full h-full object-cover"
+                  />
+                </div>
               </div>
             </div>
           )}
@@ -140,39 +184,97 @@ export function FeatureGrid({ badge, title, subtitle, features, columns = 3 }: F
         {/* Section header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           {badge && (
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#3635F1]/8 text-[#3635F1] border border-[#3635F1]/15 mb-5 tracking-wide uppercase">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#3635F1]/8 text-[#3635F1] border border-[#3635F1]/15 mb-5 tracking-wide uppercase"
+              style={{ fontFamily: "'Jio Type', system-ui, sans-serif" }}>
               {badge}
             </span>
           )}
+          {/* Section heading: 40px / Medium / Jio Type / 120% / -2% / #131313 */}
           <h2
-            className="mb-4 leading-tight text-[#141414]"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: "italic", fontSize: "clamp(1.9rem, 3.5vw, 2.8rem)", fontWeight: 700 }}
+            className="mb-4"
+            style={{
+              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
+              fontWeight: 500,
+              lineHeight: 1.2,
+              letterSpacing: "-0.02em",
+              color: "#131313",
+            }}
           >
             {title}
           </h2>
-          {subtitle && <p className="text-base text-[#6b7280] leading-relaxed">{subtitle}</p>}
+          {subtitle && (
+            <p style={{
+              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontSize: "1rem",
+              fontWeight: 400,
+              lineHeight: 1.5,
+              letterSpacing: "-0.01em",
+              color: "#4B4F56",
+            }}>{subtitle}</p>
+          )}
         </div>
 
         {/* Horizontal rule */}
         <div className="w-16 h-0.5 bg-[#3635F1] mx-auto mb-12 rounded-full" />
 
-        <div className={`grid grid-cols-1 md:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""} gap-6`}>
+        {/* Rich icon cards: 278×171px | 24px radius | 24px padding | 16px gap | 32px icon | 1px border #C5C9D2 */}
+        <div className={`grid grid-cols-1 md:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""} gap-6 justify-items-center`}>
           {features.map((f) => {
             const Icon = f.icon;
             return (
               <div
                 key={f.title}
-                className="group p-6 rounded-2xl border border-gray-100 bg-white hover:border-[#3635F1]/20 hover:shadow-md transition-all duration-300"
-                style={{ boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}
+                className="group hover:shadow-md transition-all duration-300"
+                style={{
+                  width: "100%",
+                  maxWidth: "278px",
+                  minHeight: "171px",
+                  borderRadius: "24px",
+                  padding: "24px",
+                  background: "#FFFFFF",
+                  border: "1px solid #C5C9D2",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "16px",
+                }}
               >
                 <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 group-hover:scale-105 transition-transform"
-                  style={{ background: "rgba(54,53,241,0.08)" }}
+                  style={{
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "4px",
+                    background: "rgba(54,53,241,0.08)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                  className="group-hover:scale-105 transition-transform"
                 >
-                  <Icon className="w-5 h-5" style={{ color: "#3635F1" }} />
+                  <Icon className="w-4 h-4" style={{ color: "#3635F1" }} />
                 </div>
-                <h3 className="text-base font-semibold text-[#141414] mb-2">{f.title}</h3>
-                <p className="text-sm text-[#6b7280] leading-relaxed">{f.description}</p>
+                {/* Feature title: 18px / Medium / 140% / -2% / #1C1E21 */}
+                <div>
+                  <h3 style={{
+                    fontFamily: "'Jio Type', system-ui, sans-serif",
+                    fontSize: "1.125rem",
+                    fontWeight: 500,
+                    lineHeight: 1.4,
+                    letterSpacing: "-0.02em",
+                    color: "#1C1E21",
+                    marginBottom: "0.5rem",
+                  }}>{f.title}</h3>
+                  {/* Body copy: 14px / Regular / 150% / -1% / #4B4F56 */}
+                  <p style={{
+                    fontFamily: "'Jio Type', system-ui, sans-serif",
+                    fontSize: "0.875rem",
+                    fontWeight: 400,
+                    lineHeight: 1.5,
+                    letterSpacing: "-0.01em",
+                    color: "#4B4F56",
+                  }}>{f.description}</p>
+                </div>
               </div>
             );
           })}
@@ -201,12 +303,28 @@ export function BenefitsSection({ title, subtitle, benefits }: BenefitsSectionPr
       <div className="container">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <h2
-            className="mb-4 leading-tight text-[#141414]"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: "italic", fontSize: "clamp(1.9rem, 3.5vw, 2.8rem)", fontWeight: 700 }}
+            className="mb-4"
+            style={{
+              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
+              fontWeight: 500,
+              lineHeight: 1.2,
+              letterSpacing: "-0.02em",
+              color: "#131313",
+            }}
           >
             {title}
           </h2>
-          {subtitle && <p className="text-base text-[#6b7280] leading-relaxed">{subtitle}</p>}
+          {subtitle && (
+            <p style={{
+              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontSize: "1rem",
+              fontWeight: 400,
+              lineHeight: 1.5,
+              letterSpacing: "-0.01em",
+              color: "#4B4F56",
+            }}>{subtitle}</p>
+          )}
         </div>
 
         <div className="w-16 h-0.5 bg-[#3635F1] mx-auto mb-12 rounded-full" />
@@ -221,8 +339,25 @@ export function BenefitsSection({ title, subtitle, benefits }: BenefitsSectionPr
                 <CheckCircle2 className="w-5 h-5" style={{ color: "#3635F1" }} />
               </div>
               <div>
-                <h3 className="font-semibold text-[#141414] mb-1">{b.title}</h3>
-                <p className="text-sm text-[#6b7280] leading-relaxed">{b.description}</p>
+                {/* Feature pointer: 18px / Medium / 140% / -2% / #1C1E21 */}
+                <h3 style={{
+                  fontFamily: "'Jio Type', system-ui, sans-serif",
+                  fontSize: "1.125rem",
+                  fontWeight: 500,
+                  lineHeight: 1.4,
+                  letterSpacing: "-0.02em",
+                  color: "#1C1E21",
+                  marginBottom: "0.25rem",
+                }}>{b.title}</h3>
+                {/* Body copy: 14px / Regular / 150% / -1% / #4B4F56 */}
+                <p style={{
+                  fontFamily: "'Jio Type', system-ui, sans-serif",
+                  fontSize: "0.875rem",
+                  fontWeight: 400,
+                  lineHeight: 1.5,
+                  letterSpacing: "-0.01em",
+                  color: "#4B4F56",
+                }}>{b.description}</p>
               </div>
             </div>
           ))}
@@ -255,12 +390,28 @@ export function MetricsSection({ title, subtitle, metrics }: MetricsSectionProps
       <div className="container">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <h2
-            className="mb-4 leading-tight text-white"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: "italic", fontSize: "clamp(1.9rem, 3.5vw, 2.8rem)", fontWeight: 700 }}
+            className="mb-4"
+            style={{
+              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
+              fontWeight: 500,
+              lineHeight: 1.2,
+              letterSpacing: "-0.02em",
+              color: "#FFFFFF",
+            }}
           >
             {title}
           </h2>
-          {subtitle && <p className="text-base text-white/70 leading-relaxed">{subtitle}</p>}
+          {subtitle && (
+            <p style={{
+              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontSize: "1rem",
+              fontWeight: 400,
+              lineHeight: 1.5,
+              letterSpacing: "-0.01em",
+              color: "rgba(255,255,255,0.75)",
+            }}>{subtitle}</p>
+          )}
         </div>
 
         <div className="w-16 h-0.5 bg-white/40 mx-auto mb-12 rounded-full" />
@@ -268,9 +419,28 @@ export function MetricsSection({ title, subtitle, metrics }: MetricsSectionProps
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {metrics.map((m) => (
             <div key={m.label} className="text-center">
-              <p className="text-4xl md:text-5xl font-extrabold text-white mb-2">{m.value}</p>
-              <p className="text-sm font-medium text-white/80">{m.label}</p>
-              {m.description && <p className="text-xs text-white/50 mt-1">{m.description}</p>}
+              <p style={{
+                fontFamily: "'Jio Type', system-ui, sans-serif",
+                fontSize: "clamp(2rem, 4vw, 3rem)",
+                fontWeight: 700,
+                color: "#FFFFFF",
+                lineHeight: 1.2,
+                marginBottom: "0.5rem",
+              }}>{m.value}</p>
+              <p style={{
+                fontFamily: "'Jio Type', system-ui, sans-serif",
+                fontSize: "0.875rem",
+                fontWeight: 500,
+                color: "rgba(255,255,255,0.80)",
+              }}>{m.label}</p>
+              {m.description && (
+                <p style={{
+                  fontFamily: "'Jio Type', system-ui, sans-serif",
+                  fontSize: "0.75rem",
+                  color: "rgba(255,255,255,0.50)",
+                  marginTop: "0.25rem",
+                }}>{m.description}</p>
+              )}
             </div>
           ))}
         </div>
@@ -298,12 +468,28 @@ export function FAQSection({ title = "Frequently Asked Questions", subtitle, faq
       <div className="container">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <h2
-            className="mb-4 leading-tight text-[#141414]"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: "italic", fontSize: "clamp(1.9rem, 3.5vw, 2.8rem)", fontWeight: 700 }}
+            className="mb-4"
+            style={{
+              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
+              fontWeight: 500,
+              lineHeight: 1.2,
+              letterSpacing: "-0.02em",
+              color: "#131313",
+            }}
           >
             {title}
           </h2>
-          {subtitle && <p className="text-base text-[#6b7280] leading-relaxed">{subtitle}</p>}
+          {subtitle && (
+            <p style={{
+              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontSize: "1rem",
+              fontWeight: 400,
+              lineHeight: 1.5,
+              letterSpacing: "-0.01em",
+              color: "#4B4F56",
+            }}>{subtitle}</p>
+          )}
         </div>
 
         <div className="w-16 h-0.5 bg-[#3635F1] mx-auto mb-12 rounded-full" />
@@ -316,10 +502,30 @@ export function FAQSection({ title = "Frequently Asked Questions", subtitle, faq
                 value={`faq-${i}`}
                 className="border border-gray-100 rounded-2xl px-5 bg-white hover:border-[#3635F1]/20 transition-colors"
               >
-                <AccordionTrigger className="text-left font-medium text-[#141414] hover:no-underline py-4 hover:text-[#3635F1] transition-colors">
+                <AccordionTrigger
+                  className="text-left hover:no-underline py-4 hover:text-[#3635F1] transition-colors"
+                  style={{
+                    fontFamily: "'Jio Type', system-ui, sans-serif",
+                    fontSize: "1.125rem",
+                    fontWeight: 500,
+                    lineHeight: 1.4,
+                    letterSpacing: "-0.02em",
+                    color: "#1C1E21",
+                  }}
+                >
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-[#6b7280] pb-4 leading-relaxed">
+                <AccordionContent
+                  className="pb-4"
+                  style={{
+                    fontFamily: "'Jio Type', system-ui, sans-serif",
+                    fontSize: "1rem",
+                    fontWeight: 400,
+                    lineHeight: 1.5,
+                    letterSpacing: "-0.01em",
+                    color: "#4B4F56",
+                  }}
+                >
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -354,19 +560,52 @@ export function CTASection({ title, subtitle, primaryCta, secondaryCta }: CTASec
       />
       <div className="container text-center relative">
         <h2
-          className="mb-4 leading-tight text-white"
-          style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: "italic", fontSize: "clamp(1.9rem, 3.5vw, 2.8rem)", fontWeight: 700 }}
+          className="mb-4"
+          style={{
+            fontFamily: "'Jio Type', system-ui, sans-serif",
+            fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
+            fontWeight: 500,
+            lineHeight: 1.2,
+            letterSpacing: "-0.02em",
+            color: "#FFFFFF",
+          }}
         >
           {title}
         </h2>
-        {subtitle && <p className="text-base text-white/75 mb-8 max-w-2xl mx-auto leading-relaxed">{subtitle}</p>}
+        {subtitle && (
+          <p style={{
+            fontFamily: "'Jio Type', system-ui, sans-serif",
+            fontSize: "1rem",
+            fontWeight: 400,
+            lineHeight: 1.5,
+            letterSpacing: "-0.01em",
+            color: "rgba(255,255,255,0.75)",
+            marginBottom: "2rem",
+            maxWidth: "42rem",
+            marginLeft: "auto",
+            marginRight: "auto",
+          }}>{subtitle}</p>
+        )}
         <div className="flex flex-wrap justify-center gap-3">
           {primaryCta && (
             <Link href={primaryCta.href}>
               <Button
-                size="lg"
-                className="gap-2 shadow-lg font-semibold"
-                style={{ background: "#fff", color: "#3635F1" }}
+                size="default"
+                className="gap-2"
+                style={{
+                  height: "40px",
+                  padding: "12px 16px",
+                  background: "#FFFFFF",
+                  color: "#3635F1",
+                  fontFamily: "'Jio Type', system-ui, sans-serif",
+                  fontSize: "1rem",
+                  fontWeight: 500,
+                  lineHeight: 1.2,
+                  letterSpacing: "-0.01em",
+                  borderRadius: "0.5rem",
+                  border: "none",
+                  boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
+                }}
               >
                 {primaryCta.label} <ArrowRight className="w-4 h-4" />
               </Button>
@@ -375,9 +614,20 @@ export function CTASection({ title, subtitle, primaryCta, secondaryCta }: CTASec
           {secondaryCta && (
             <Link href={secondaryCta.href}>
               <Button
-                size="lg"
+                size="default"
                 variant="outline"
-                className="border-white/40 text-white hover:bg-white/10 bg-transparent font-semibold"
+                style={{
+                  height: "40px",
+                  padding: "12px 16px",
+                  fontFamily: "'Jio Type', system-ui, sans-serif",
+                  fontSize: "1rem",
+                  fontWeight: 500,
+                  lineHeight: 1.2,
+                  letterSpacing: "-0.01em",
+                  borderColor: "rgba(255,255,255,0.40)",
+                  color: "#FFFFFF",
+                }}
+                className="bg-transparent hover:bg-white/10"
               >
                 {secondaryCta.label}
               </Button>

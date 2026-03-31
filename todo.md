@@ -859,3 +859,13 @@
 - [x] Job History UI auto-polls every 5 s and shows: timestamp, actor badge (amber=admin, blue=scheduler), actionType, status badge, duration, summary key-value pairs
 - [x] Failed jobs show red border; running jobs show blue border + spinner
 - [x] 0 TS errors, 21/21 tests pass
+
+## Jio Type Design System Implementation
+- [x] Load Jio Type font (Google Fonts or self-hosted) and define CSS design tokens in index.css
+- [x] Apply header typography: 48px / Medium / Jio Type / 120% line-height / -2% letter-spacing / #131313
+- [x] Apply feature/pointer typography: 18px / Medium / Jio Type / 140% line-height / -2% letter-spacing / #1C1E21
+- [x] Apply body copy typography: 14px (cards) and 16px (general) / Regular / Jio Type / 150% / -1% / #4B4F56
+- [x] Restyle primary buttons: 40px height, 16px horiz / 12px vert padding, #3635F1 bg, white 16px Medium text
+- [x] Restyle rich icon cards: 278×171px, 24px corner radius, 24px internal padding, 16px icon-text gap, 32px icon, 1px border #C5C9D2 on white bg
+- [x] Apply image ratios: 16:5 (1184×370px, r=32px), 5:4 (580×464px, r=32px), 3:2 as appropriate
+- [x] Run tests, save checkpoint
