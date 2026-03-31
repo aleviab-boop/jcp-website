@@ -146,7 +146,7 @@ export default function BlogDetail() {
               <img
                 src={post.featuredImageUrl}
                 alt={post.title}
-                className="w-full rounded-2xl shadow-xl border border-border/50 object-cover max-h-[500px]"
+                className="w-full h-auto rounded-2xl shadow-xl border border-border/50 block"
               />
             </div>
           </div>

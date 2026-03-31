@@ -144,12 +144,13 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
                   style={{ background: "linear-gradient(135deg, rgba(54,53,241,0.08) 0%, rgba(100,100,255,0.04) 100%)" }}
                   aria-hidden="true"
                 />
-                {/* 5:4 ratio image */}
-                <div style={{ aspectRatio: "5/4", borderRadius: "32px", overflow: "hidden", border: "1px solid rgba(54,53,241,0.10)" }}>
+                {/* 5:4 ratio image — object-contain so no part of the image is cropped */}
+                <div style={{ borderRadius: "32px", overflow: "hidden", border: "1px solid rgba(54,53,241,0.10)", background: "rgba(54,53,241,0.03)" }}>
                   <img
                     src={imageUrl}
                     alt={`${badge ?? "Platform"} illustration`}
-                    className="relative w-full h-full object-cover"
+                    className="w-full h-auto block"
+                    style={{ display: "block" }}
                   />
                 </div>
               </div>

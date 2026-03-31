@@ -873,3 +873,7 @@
 ## Scroll-to-Top Fix
 - [x] Add ScrollToTop component that calls window.scrollTo(0,0) on every route change
 - [x] Wire ScrollToTop inside the router in App.tsx so it fires on all page navigations
+
+## Image Cropping Fix
+- [x] Audit all image containers in LandingPageSections, HeroImage, and landing pages for cropping issues
+- [x] Fix hero/section images so they display fully without being cut off (switched from fixed-height+object-cover to w-full h-auto block across LandingPageSections, HeroImage, HeroBanner, BlogDetail, Blog, Home WhatsNew cards)

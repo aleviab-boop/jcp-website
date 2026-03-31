@@ -75,13 +75,13 @@ export function HeroImageRight({
 
   return (
     <div
-      style={{ aspectRatio: aspect, borderRadius: radius, overflow: "hidden" }}
+      style={{ borderRadius: radius, overflow: "hidden" }}
       className={`w-full shadow-2xl ${className}`}
     >
       <img
         src={imageUrl}
         alt={alt}
-        className="w-full h-full object-cover"
+        className="w-full h-auto block"
         loading="lazy"
       />
     </div>
@@ -97,10 +97,10 @@ export function HeroBanner({ pageKey, alt = "", className = "" }: { pageKey: str
   if (!imageUrl) return null;
   return (
     <div
-      style={{ aspectRatio: "1184 / 370", borderRadius: "32px", overflow: "hidden" }}
+      style={{ borderRadius: "32px", overflow: "hidden" }}
       className={`w-full shadow-lg ${className}`}
     >
-      <img src={imageUrl} alt={alt} className="w-full h-full object-cover" loading="lazy" />
+      <img src={imageUrl} alt={alt} className="w-full h-auto block" loading="lazy" />
     </div>
   );
 }

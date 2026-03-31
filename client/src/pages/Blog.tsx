@@ -132,9 +132,9 @@ export default function Blog() {
                 <Link href={`/blog/${featured.slug}`}>
                   <Card className="mb-8 overflow-hidden border-border/50 hover:shadow-lg transition-all group cursor-pointer">
                     <div className="grid md:grid-cols-2">
-                      <div className="h-48 md:h-auto bg-gradient-to-br from-[#3635F1]/10 to-[#6464FF]/10 flex items-center justify-center overflow-hidden">
+                      <div className="bg-gradient-to-br from-[#3635F1]/10 to-[#6464FF]/10 flex items-center justify-center overflow-hidden">
                         {featured.featuredImageUrl ? (
-                          <img src={featured.featuredImageUrl} alt={featured.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                          <img src={featured.featuredImageUrl} alt={featured.title} className="w-full h-auto block group-hover:scale-105 transition-transform duration-300" style={{ minHeight: "160px", objectFit: "contain" }} />
                         ) : (
                           <BarChart3 className="w-16 h-16 text-[#3635F1]/30" />
                         )}
@@ -183,9 +183,9 @@ export default function Blog() {
                 {gridPosts.map((post: any) => (
                   <Link key={post.id} href={`/blog/${post.slug}`}>
                     <Card className="group hover:shadow-lg transition-all duration-300 border-border/50 overflow-hidden cursor-pointer h-full">
-                      <div className="h-40 bg-gradient-to-br from-[#3635F1]/10 to-[#6464FF]/10 flex items-center justify-center overflow-hidden">
+                      <div className="bg-gradient-to-br from-[#3635F1]/10 to-[#6464FF]/10 flex items-center justify-center overflow-hidden">
                         {post.featuredImageUrl ? (
-                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-auto block group-hover:scale-105 transition-transform duration-300" style={{ objectFit: "contain" }} />
                         ) : (
                           <BarChart3 className="w-10 h-10 text-[#3635F1]/20" />
                         )}
