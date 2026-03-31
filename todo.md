@@ -818,3 +818,34 @@
 - [x] AI-rewritten both: "Boltic Integrates with Salla for Enhanced E-commerce" + "Streamline Workflow Execution with Single Active Versions"
 - [x] Future syncs will automatically use after: date filter — only new messages fetched each run
 - [x] 0 TS errors, 21/21 tests pass
+
+## Microsoft Clarity Integration
+- [ ] Add VITE_CLARITY_PROJECT_ID secret
+- [ ] Inject Clarity tracking script into client/index.html
+- [ ] Verify script loads correctly in browser
+
+## Smart Scheduling — Run History & Per-Schedule Toggles
+- [x] Added run history arrays (last 10 runs) to scheduler state: mondayBlogRunHistory, fridaySlackRunHistory, monthlyContentRunHistory
+- [x] Added per-schedule enabled flags: mondayBlogEnabled, fridaySlackEnabled, monthlyContentEnabled
+- [x] Updated SchedulerStatus interface to include enabled and runHistory fields per schedule
+- [x] Updated getSchedulerStatus() to expose enabled + runHistory in all three schedule objects
+- [x] Added run history recording at end of runFridaySlackSync, runMondayBlogCycle, runMonthlyContentRefresh
+- [x] Added setScheduleEnabled() export and setScheduleEnabled tRPC procedure in automation.ts
+- [x] Added enabled flag checks in interval callbacks (skip run if disabled)
+- [x] Updated AdminSmartSchedule.tsx: Switch toggles per card, opacity-60 when disabled
+- [x] Added collapsible Run History panel per card (History icon + count, expand/collapse, success/fail icons)
+- [x] Added new icons: Switch, History, ChevronUp, ChevronDown, CheckCircle2, XCircle
+- [x] 0 TS errors, 21/21 tests pass
+
+## Navigation — Update Log in Resources Dropdown
+- [x] Moved "Update Log" link from Editions dropdown to Resources dropdown in SiteHeader.tsx
+- [x] Uses Zap icon with desc "Latest product releases & changelog"
+- [x] Editions dropdown now has only the 3 external edition links (2026, 2025, 2024)
+
+## Hero Pill — 2026 Edition
+- [x] Updated hero announcement pill from "JCP 2025 Edition" to "JCP 2026 Edition"
+
+## Update Log — "New" Badges
+- [x] Added isNew helper (publishedAt within last 7 days) to EntryCard in UpdateLog.tsx
+- [x] Added green "New" badge next to entry title in card header
+- [x] Added isNew check to WhatsNew section cards in Home.tsx

@@ -19,6 +19,7 @@ import {
   startDailyScheduler,
   stopDailyScheduler,
   seedScrapingSources,
+  setScheduleEnabled,
 } from "../services/dailyScheduler";
 import {
   extractTopicsFromScrapedContent,
@@ -364,6 +365,19 @@ export const automationRouter = router({
     });
     return { success: true, message: "Friday Slack sync triggered" };
   }),
+
+  /**
+   * Toggle a per-schedule enabled/disabled state
+   */
+  setScheduleEnabled: adminProcedure
+    .input(z.object({
+      schedule: z.enum(["fridaySlackSync", "mondayBlogSync", "monthlyContentRefresh"]),
+      enabled: z.boolean(),
+    }))
+    .mutation(async ({ input }) => {
+      setScheduleEnabled(input.schedule, input.enabled);
+      return { success: true, status: getSchedulerStatus() };
+    }),
 
   /**
    * Start the scheduler

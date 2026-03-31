@@ -48,6 +48,7 @@ const NAV_ITEMS = {
     items: [
       { label: "Blog", href: "/blog", icon: Newspaper, desc: "Commerce insights & best practices" },
       { label: "Case Studies", href: "/case-studies", icon: Briefcase, desc: "Real results from real brands" },
+      { label: "Update Log", href: "/update-log", icon: Zap, desc: "Latest product releases & changelog" },
       { label: "Architecture", href: "/architecture", icon: Settings, desc: "Technical platform overview" },
       { label: "Professional Services", href: "/professional-services", icon: Users, desc: "Expert implementation support" },
       { label: "Status", href: "/status", icon: Activity, desc: "Platform uptime & incidents" },
@@ -59,7 +60,6 @@ const NAV_ITEMS = {
       { label: "Editions 2026", href: "https://jiocommerce-v2.webflow.io/editions/playground", icon: Calendar, desc: "Explore the 2026 edition playground", external: true },
       { label: "Editions 2025", href: "https://www.jiocommerce.io/editions/2025", icon: Calendar, desc: "Latest product updates & launches", external: true },
       { label: "Editions 2024", href: "https://www.jiocommerce.io/editions/2024", icon: Calendar, desc: "Previous year highlights", external: true },
-      { label: "Update Log", href: "/update-log", icon: Newspaper, desc: "Detailed changelog" },
     ],
   },
 };

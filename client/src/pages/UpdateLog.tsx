@@ -134,6 +134,7 @@ function EntryCard({
   const links = Array.isArray(entry.links)
     ? (entry.links as { label: string; url: string }[])
     : [];
+  const isNew = (Date.now() - date.getTime()) < 7 * 24 * 60 * 60 * 1000;
 
   return (
     <div
@@ -154,6 +155,11 @@ function EntryCard({
               {entry.category}
             </span>
             {entry.product && <ProductBadge product={entry.product} />}
+            {isNew && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 animate-pulse">
+                ✦ New
+              </span>
+            )}
             <span className="text-xs text-white/40 ml-auto flex items-center gap-1">
               <Calendar className="w-3 h-3" />
               {date.toLocaleDateString("en-IN", {

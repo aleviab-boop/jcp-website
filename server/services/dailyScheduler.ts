@@ -51,6 +51,21 @@ let lastMondayBlogRun: Date | null = null;
 let nextMondayBlogRun: Date | null = null;
 let lastMonthlyContentRun: Date | null = null;
 let nextMonthlyContentRun: Date | null = null;
+
+// Per-schedule enabled flags
+let fridaySlackEnabled = true;
+let mondayBlogEnabled = true;
+let monthlyContentEnabled = true;
+
+// Run history (last 10 runs per schedule)
+interface RunRecord { time: string; status: "success" | "failed"; summary: string; }
+const fridaySlackHistory: RunRecord[] = [];
+const mondayBlogHistory: RunRecord[] = [];
+const monthlyContentHistory: RunRecord[] = [];
+function addRunRecord(history: RunRecord[], status: "success" | "failed", summary: string) {
+  history.unshift({ time: new Date().toISOString(), status, summary });
+  if (history.length > 10) history.pop();
+}
 let isRunning = false;
 let lastRunTime: Date | null = null;
 let lastRunStatus: "success" | "failed" | "running" | null = null;
@@ -78,14 +93,20 @@ export interface SchedulerStatus {
   fridaySlackSync: {
     lastRunTime: string | null;
     nextRun: string | null;
+    enabled: boolean;
+    runHistory: { time: string; status: "success" | "failed"; summary: string }[];
   };
   mondayBlogSync: {
     lastRunTime: string | null;
     nextRun: string | null;
+    enabled: boolean;
+    runHistory: { time: string; status: "success" | "failed"; summary: string }[];
   };
   monthlyContentRefresh: {
     lastRunTime: string | null;
     nextRun: string | null;
+    enabled: boolean;
+    runHistory: { time: string; status: "success" | "failed"; summary: string }[];
   };
 }
 
@@ -533,7 +554,7 @@ export async function startDailyScheduler(): Promise<void> {
 
   // Set up the Friday Slack sync — check every hour if it's time to run
   fridaySlackInterval = setInterval(async () => {
-    if (nextFridaySlackRun && Date.now() >= nextFridaySlackRun.getTime()) {
+    if (fridaySlackEnabled && nextFridaySlackRun && Date.now() >= nextFridaySlackRun.getTime()) {
       await runFridaySlackSync();
       nextFridaySlackRun = getNextFridayAt9IST();
       console.log(`[FridaySlackSync] Next run scheduled: ${nextFridaySlackRun.toISOString()}`);
@@ -542,7 +563,7 @@ export async function startDailyScheduler(): Promise<void> {
 
   // Set up the Monday blog cycle — check every hour if it's time to run
   mondayBlogInterval = setInterval(async () => {
-    if (nextMondayBlogRun && Date.now() >= nextMondayBlogRun.getTime()) {
+    if (mondayBlogEnabled && nextMondayBlogRun && Date.now() >= nextMondayBlogRun.getTime()) {
       await runMondayBlogCycle();
       nextMondayBlogRun = getNextMondayAt9IST();
       console.log(`[MondayBlog] Next run scheduled: ${nextMondayBlogRun.toISOString()}`);
@@ -551,7 +572,7 @@ export async function startDailyScheduler(): Promise<void> {
 
   // Set up the monthly content refresh — check every hour if it's time to run
   monthlyContentInterval = setInterval(async () => {
-    if (nextMonthlyContentRun && Date.now() >= nextMonthlyContentRun.getTime()) {
+    if (monthlyContentEnabled && nextMonthlyContentRun && Date.now() >= nextMonthlyContentRun.getTime()) {
       await runMonthlyContentRefresh();
       nextMonthlyContentRun = getNextFirstOfMonthAt2IST();
       console.log(`[MonthlyContent] Next run scheduled: ${nextMonthlyContentRun.toISOString()}`);
@@ -641,14 +662,20 @@ export function getSchedulerStatus(): SchedulerStatus {
     fridaySlackSync: {
       lastRunTime: lastFridaySlackRun?.toISOString() || null,
       nextRun: nextFridaySlackRun?.toISOString() || null,
+      enabled: fridaySlackEnabled,
+      runHistory: [...fridaySlackHistory],
     },
     mondayBlogSync: {
       lastRunTime: lastMondayBlogRun?.toISOString() || null,
       nextRun: nextMondayBlogRun?.toISOString() || null,
+      enabled: mondayBlogEnabled,
+      runHistory: [...mondayBlogHistory],
     },
     monthlyContentRefresh: {
       lastRunTime: lastMonthlyContentRun?.toISOString() || null,
       nextRun: nextMonthlyContentRun?.toISOString() || null,
+      enabled: monthlyContentEnabled,
+      runHistory: [...monthlyContentHistory],
     },
   };
 }
@@ -716,10 +743,12 @@ async function runFridaySlackSync(): Promise<void> {
       content: `The weekly Friday Slack sync completed successfully.\n\n${report.join("\n")}\n\nNext sync: ${getNextFridayAt9IST().toISOString()}`,
     });
 
+    addRunRecord(fridaySlackHistory, "success", report.join(" | "));
     console.log("[FridaySlackSync] ═══ Friday sync completed ═══");
   } catch (error) {
     const errorMsg = error instanceof Error ? error.message : String(error);
     console.error(`[FridaySlackSync] Sync failed: ${errorMsg}`);
+    addRunRecord(fridaySlackHistory, "failed", `Error: ${errorMsg}`);
     await notifyOwner({
       title: "Friday Slack Sync FAILED",
       content: `The weekly Friday Slack sync failed.\n\nError: ${errorMsg}\n\nPartial report:\n${report.join("\n")}`,
@@ -907,10 +936,12 @@ async function runMondayBlogCycle(): Promise<void> {
       title: `Monday Blog Cycle — ${lastMondayBlogRun.toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}`,
       content: `Weekly Monday blog generation cycle completed.\n\n${report.join("\n")}\n\nNext run: ${getNextMondayAt9IST().toISOString()}`,
     });
+    addRunRecord(mondayBlogHistory, "success", report.join(" | "));
     console.log("[MondayBlog] ═══ Monday blog cycle completed ═══");
   } catch (error) {
     const errorMsg = error instanceof Error ? error.message : String(error);
     console.error(`[MondayBlog] Cycle failed: ${errorMsg}`);
+    addRunRecord(mondayBlogHistory, "failed", `Error: ${errorMsg}`);
     await notifyOwner({
       title: "Monday Blog Cycle FAILED",
       content: `Weekly Monday blog cycle failed.\n\nError: ${errorMsg}\n\nPartial report:\n${report.join("\n")}`,
@@ -983,10 +1014,12 @@ async function runMonthlyContentRefresh(): Promise<void> {
       title: `Monthly Content Refresh — ${lastMonthlyContentRun.toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })}`,
       content: `Full website content refresh completed.\n\n${report.join("\n")}\n\nNext run: ${getNextFirstOfMonthAt2IST().toISOString()}`,
     });
+    addRunRecord(monthlyContentHistory, "success", report.join(" | "));
     console.log("[MonthlyContent] ═══ Monthly content refresh completed ═══");
   } catch (error) {
     const errorMsg = error instanceof Error ? error.message : String(error);
     console.error(`[MonthlyContent] Refresh failed: ${errorMsg}`);
+    addRunRecord(monthlyContentHistory, "failed", `Error: ${errorMsg}`);
     await notifyOwner({
       title: "Monthly Content Refresh FAILED",
       content: `Monthly content refresh failed.\n\nError: ${errorMsg}\n\nPartial report:\n${report.join("\n")}`,
@@ -1016,4 +1049,17 @@ export async function triggerManualMonthlyContentRefresh(): Promise<void> {
 export async function triggerManualFridaySlackSync(): Promise<void> {
   console.log("[DailyScheduler] Manual Friday Slack sync trigger requested");
   await runFridaySlackSync();
+}
+
+/**
+ * Toggle per-schedule enabled/disabled state
+ */
+export function setScheduleEnabled(
+  schedule: "fridaySlackSync" | "mondayBlogSync" | "monthlyContentRefresh",
+  enabled: boolean
+): void {
+  if (schedule === "fridaySlackSync") fridaySlackEnabled = enabled;
+  else if (schedule === "mondayBlogSync") mondayBlogEnabled = enabled;
+  else if (schedule === "monthlyContentRefresh") monthlyContentEnabled = enabled;
+  console.log(`[DailyScheduler] Schedule "${schedule}" ${enabled ? "enabled" : "disabled"}`);
 }

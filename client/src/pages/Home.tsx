@@ -1896,6 +1896,7 @@ function WhatsNewSection() {
                   const catLabel = getCategoryLabel(entry);
                   const displayTitle = (entry as any).displayTitle || entry.title;
                   const displaySummary = (entry as any).displaySummary || entry.summary;
+                  const isNewEntry = (Date.now() - new Date(entry.publishedAt).getTime()) < 7 * 24 * 60 * 60 * 1000;
                   return (
                     <motion.div
                       key={entry.id}
@@ -1909,14 +1910,21 @@ function WhatsNewSection() {
                           style={{ borderTop: `3px solid ${catColor}` }}
                         >
                           {/* Category badge + date */}
-                          <div className="flex items-center justify-between">
-                            <span
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-white"
-                              style={{ background: catColor }}
-                            >
-                              <Sparkles className="w-3 h-3" />
-                              {catLabel}
-                            </span>
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <div className="flex items-center gap-2">
+                              <span
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-white"
+                                style={{ background: catColor }}
+                              >
+                                <Sparkles className="w-3 h-3" />
+                                {catLabel}
+                              </span>
+                              {isNewEntry && (
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-200">
+                                  ✦ New
+                                </span>
+                              )}
+                            </div>
                             <span className="text-xs text-gray-400">{formatRelativeDate(entry.publishedAt)}</span>
                           </div>
 
@@ -2043,7 +2051,7 @@ export default function Home() {
                   <motion.div animate={{ rotate: [0, 360] }} transition={{ repeat: Infinity, duration: 4, ease: "linear" }}>
                     <Sparkles className="w-4 h-4" />
                   </motion.div>
-                  <span className="text-sm font-semibold">Introducing JCP 2025 Edition</span>
+                  <span className="text-sm font-semibold">Introducing JCP 2026 Edition</span>
                 </motion.div>
               </a>
 

@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import {
   Select,
   SelectContent,
@@ -36,7 +37,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { CalendarClock, Sparkles, TrendingUp, Clock, CheckCircle2, XCircle, Loader2, Newspaper, MessageSquare, RefreshCw, Play } from "lucide-react";
+import { CalendarClock, Sparkles, TrendingUp, Clock, CheckCircle2, XCircle, Loader2, Newspaper, MessageSquare, RefreshCw, Play, ChevronDown, ChevronUp, History } from "lucide-react";
 import { CardDescription } from "@/components/ui/card";
 
 // ─── Constants ─────────────────────────────────────────────────────────────────
@@ -211,9 +212,11 @@ export default function AdminSmartSchedule() {
     [campaigns]
   );
 
-  // ── Time-based schedule hooks ──────────────────────────────────────────────
+  // ── Time-based schedule hooks ───────────────────────────────────────────────────────────────────────────────────────
   const schedulerQ = trpc.automation.schedulerStatus.useQuery(undefined, { refetchInterval: 15000 });
   const sch = schedulerQ.data;
+  const [expandedHistory, setExpandedHistory] = useState<Record<string, boolean>>({});
+  const toggleHistory = (key: string) => setExpandedHistory(prev => ({ ...prev, [key]: !prev[key] }));
   const triggerMondayBlog = trpc.automation.triggerMondayBlogCycle.useMutation({
     onSuccess: () => { toast.success("Monday blog cycle triggered"); schedulerQ.refetch(); },
   });
@@ -222,6 +225,12 @@ export default function AdminSmartSchedule() {
   });
   const triggerMonthlyContent = trpc.automation.triggerMonthlyContentRefresh.useMutation({
     onSuccess: () => { toast.success("Monthly content refresh triggered"); schedulerQ.refetch(); },
+  });
+  const setScheduleEnabledMutation = trpc.automation.setScheduleEnabled.useMutation({
+    onSuccess: (_, vars) => {
+      toast.success(`Schedule ${vars.enabled ? "enabled" : "disabled"}`);
+      schedulerQ.refetch();
+    },
   });
 
   return (
@@ -236,19 +245,27 @@ export default function AdminSmartSchedule() {
         </div>
       </div>
 
-      {/* ── Time-Based Content Schedules ─────────────────────────────────────── */}
+      {/* ── Time-Based Content Schedules ─────────────────────────────────────────────────────────────────────────────────────── */}
       <div>
         <h3 className="text-base font-semibold text-white mb-1">Automated Content Schedules</h3>
-        <p className="text-xs text-slate-400 mb-4">These pipelines run automatically on a fixed cadence. Use "Run Now" to trigger manually.</p>
+        <p className="text-xs text-slate-400 mb-4">These pipelines run automatically on a fixed cadence. Use &quot;Run Now&quot; to trigger manually or toggle to pause.</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
           {/* Monday Blog */}
-          <Card className="bg-slate-900 border-slate-700">
+          <Card className={`bg-slate-900 border-slate-700 ${sch?.mondayBlogSync?.enabled === false ? "opacity-60" : ""}`}>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-slate-300 flex items-center gap-2">
-                <Newspaper className="h-4 w-4 text-blue-400" />
-                Monday Blog Generation
-              </CardTitle>
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-sm font-medium text-slate-300 flex items-center gap-2">
+                  <Newspaper className="h-4 w-4 text-blue-400" />
+                  Monday Blog Generation
+                </CardTitle>
+                <Switch
+                  checked={sch?.mondayBlogSync?.enabled !== false}
+                  onCheckedChange={(v) => setScheduleEnabledMutation.mutate({ schedule: "mondayBlogSync", enabled: v })}
+                  disabled={setScheduleEnabledMutation.isPending}
+                  className="scale-75"
+                />
+              </div>
               <CardDescription className="text-xs text-slate-500 mt-1">Every Monday at 09:00 IST — extract topics, generate 5 posts, refresh stale</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -282,16 +299,51 @@ export default function AdminSmartSchedule() {
                   : <Play className="w-3.5 h-3.5" />}
                 Run Now
               </Button>
+              {(sch?.mondayBlogSync?.runHistory?.length ?? 0) > 0 && (
+                <div>
+                  <button
+                    onClick={() => toggleHistory("mondayBlog")}
+                    className="flex items-center gap-1 text-xs text-slate-400 hover:text-slate-200 w-full"
+                  >
+                    <History className="w-3 h-3" />
+                    Run History ({sch!.mondayBlogSync.runHistory.length})
+                    {expandedHistory["mondayBlog"] ? <ChevronUp className="w-3 h-3 ml-auto" /> : <ChevronDown className="w-3 h-3 ml-auto" />}
+                  </button>
+                  {expandedHistory["mondayBlog"] && (
+                    <div className="mt-1.5 space-y-1 max-h-40 overflow-y-auto">
+                      {sch!.mondayBlogSync.runHistory.map((r, i) => (
+                        <div key={i} className="flex items-start gap-1.5 text-xs">
+                          {r.status === "success"
+                            ? <CheckCircle2 className="w-3 h-3 text-green-400 mt-0.5 shrink-0" />
+                            : <XCircle className="w-3 h-3 text-red-400 mt-0.5 shrink-0" />}
+                          <div className="min-w-0">
+                            <p className="text-slate-400">{new Date(r.time).toLocaleString()}</p>
+                            <p className="text-slate-500 truncate">{r.summary}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </CardContent>
           </Card>
 
           {/* Friday Slack Sync */}
-          <Card className="bg-slate-900 border-slate-700">
+          <Card className={`bg-slate-900 border-slate-700 ${sch?.fridaySlackSync?.enabled === false ? "opacity-60" : ""}`}>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-slate-300 flex items-center gap-2">
-                <MessageSquare className="h-4 w-4 text-green-400" />
-                Friday Slack Sync
-              </CardTitle>
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-sm font-medium text-slate-300 flex items-center gap-2">
+                  <MessageSquare className="h-4 w-4 text-green-400" />
+                  Friday Slack Sync
+                </CardTitle>
+                <Switch
+                  checked={sch?.fridaySlackSync?.enabled !== false}
+                  onCheckedChange={(v) => setScheduleEnabledMutation.mutate({ schedule: "fridaySlackSync", enabled: v })}
+                  disabled={setScheduleEnabledMutation.isPending}
+                  className="scale-75"
+                />
+              </div>
               <CardDescription className="text-xs text-slate-500 mt-1">Every Friday at 09:00 IST — sync #general, AI-rewrite new update log entries</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -325,16 +377,51 @@ export default function AdminSmartSchedule() {
                   : <Play className="w-3.5 h-3.5" />}
                 Run Now
               </Button>
+              {(sch?.fridaySlackSync?.runHistory?.length ?? 0) > 0 && (
+                <div>
+                  <button
+                    onClick={() => toggleHistory("fridaySlack")}
+                    className="flex items-center gap-1 text-xs text-slate-400 hover:text-slate-200 w-full"
+                  >
+                    <History className="w-3 h-3" />
+                    Run History ({sch!.fridaySlackSync.runHistory.length})
+                    {expandedHistory["fridaySlack"] ? <ChevronUp className="w-3 h-3 ml-auto" /> : <ChevronDown className="w-3 h-3 ml-auto" />}
+                  </button>
+                  {expandedHistory["fridaySlack"] && (
+                    <div className="mt-1.5 space-y-1 max-h-40 overflow-y-auto">
+                      {sch!.fridaySlackSync.runHistory.map((r, i) => (
+                        <div key={i} className="flex items-start gap-1.5 text-xs">
+                          {r.status === "success"
+                            ? <CheckCircle2 className="w-3 h-3 text-green-400 mt-0.5 shrink-0" />
+                            : <XCircle className="w-3 h-3 text-red-400 mt-0.5 shrink-0" />}
+                          <div className="min-w-0">
+                            <p className="text-slate-400">{new Date(r.time).toLocaleString()}</p>
+                            <p className="text-slate-500 truncate">{r.summary}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </CardContent>
           </Card>
 
           {/* Monthly Content Refresh */}
-          <Card className="bg-slate-900 border-slate-700">
+          <Card className={`bg-slate-900 border-slate-700 ${sch?.monthlyContentRefresh?.enabled === false ? "opacity-60" : ""}`}>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-slate-300 flex items-center gap-2">
-                <RefreshCw className="h-4 w-4 text-purple-400" />
-                Monthly Content Refresh
-              </CardTitle>
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-sm font-medium text-slate-300 flex items-center gap-2">
+                  <RefreshCw className="h-4 w-4 text-purple-400" />
+                  Monthly Content Refresh
+                </CardTitle>
+                <Switch
+                  checked={sch?.monthlyContentRefresh?.enabled !== false}
+                  onCheckedChange={(v) => setScheduleEnabledMutation.mutate({ schedule: "monthlyContentRefresh", enabled: v })}
+                  disabled={setScheduleEnabledMutation.isPending}
+                  className="scale-75"
+                />
+              </div>
               <CardDescription className="text-xs text-slate-500 mt-1">1st of every month at 02:00 IST — full scrape, homepage, landing pages, nav</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -368,6 +455,33 @@ export default function AdminSmartSchedule() {
                   : <Play className="w-3.5 h-3.5" />}
                 Run Now
               </Button>
+              {(sch?.monthlyContentRefresh?.runHistory?.length ?? 0) > 0 && (
+                <div>
+                  <button
+                    onClick={() => toggleHistory("monthlyContent")}
+                    className="flex items-center gap-1 text-xs text-slate-400 hover:text-slate-200 w-full"
+                  >
+                    <History className="w-3 h-3" />
+                    Run History ({sch!.monthlyContentRefresh.runHistory.length})
+                    {expandedHistory["monthlyContent"] ? <ChevronUp className="w-3 h-3 ml-auto" /> : <ChevronDown className="w-3 h-3 ml-auto" />}
+                  </button>
+                  {expandedHistory["monthlyContent"] && (
+                    <div className="mt-1.5 space-y-1 max-h-40 overflow-y-auto">
+                      {sch!.monthlyContentRefresh.runHistory.map((r, i) => (
+                        <div key={i} className="flex items-start gap-1.5 text-xs">
+                          {r.status === "success"
+                            ? <CheckCircle2 className="w-3 h-3 text-green-400 mt-0.5 shrink-0" />
+                            : <XCircle className="w-3 h-3 text-red-400 mt-0.5 shrink-0" />}
+                          <div className="min-w-0">
+                            <p className="text-slate-400">{new Date(r.time).toLocaleString()}</p>
+                            <p className="text-slate-500 truncate">{r.summary}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </CardContent>
           </Card>
 
