@@ -1003,3 +1003,11 @@
 - [x] Update SiteLayout to use Navigation and Footer section components
 - [x] Remove or deprecate SiteHeader and SiteFooter
 - [x] TypeScript 0 errors, tests passing
+
+## Active-Route Highlighting in Navigation
+- [x] Add useLocation to Navigation section to detect current path
+- [x] Apply active style to exact-match items (Pricing, etc.)
+- [x] Apply active style to dropdown-parent items when a child route is active
+- [x] Add active indicator (bottom border/dot) on desktop nav items
+- [x] Apply bold/colored text on mobile menu for active route
+- [x] TypeScript 0 errors, tests passing
