@@ -12,10 +12,14 @@ export function Navigation({
   sticky = true,
   cta,
   ctaSlot,
+  menuCategories,
+  menuItems,
 }: NavigationProps) {
   const [location] = useLocation();
   const [openLabel, setOpenLabel] = useState<string | null>(null);
+  const [activeDomain, setActiveDomain] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpenLabel, setMobileOpenLabel] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -24,13 +28,10 @@ export function Navigation({
     return () => window.removeEventListener('scroll', h);
   }, []);
 
-  // Close on navigation
-  useEffect(() => { setOpenLabel(null); setMobileOpen(false); }, [location]);
+  useEffect(() => { setOpenLabel(null); setMobileOpen(false); setMobileOpenLabel(null); }, [location]);
 
-  // Resolve nav items — accept both `items` and `navItems`
   const allItems: NavItem[] = items ?? navItems ?? [];
 
-  // Resolve logo
   const logoEl = isValidElement(logo)
     ? logo
     : logo && typeof logo === 'object' && 'src' in (logo as object)
@@ -42,6 +43,44 @@ export function Navigation({
     if (item.children?.some(c => c.href && location === c.href)) return true;
     return false;
   };
+
+  const openItem = openLabel ? allItems.find(i => i.label === openLabel) : null;
+  const hasMegaMenuData = menuCategories && menuCategories.length > 0 && menuItems && menuItems.length > 0;
+
+  // Derive categories from children domain field when no explicit menuCategories
+  const derivedCategories: { label: string; domain: string }[] = [];
+  if (openItem?.children && !hasMegaMenuData) {
+    const seen = new Set<string>();
+    openItem.children.forEach(child => {
+      const domain = (child as any).domain ?? 'all';
+      if (!seen.has(domain)) {
+        seen.add(domain);
+        derivedCategories.push({ label: (child as any).domainLabel ?? domain, domain });
+      }
+    });
+  }
+
+  const categories = hasMegaMenuData ? menuCategories! : derivedCategories;
+  const showCategorySidebar = categories.length > 1;
+
+  useEffect(() => {
+    if (openLabel && categories.length > 0) {
+      setActiveDomain(d => d ?? categories[0].domain);
+    } else if (!openLabel) {
+      setActiveDomain(null);
+    }
+  }, [openLabel]);
+
+  // L3 items for right panel
+  const visibleL3Items = hasMegaMenuData
+    ? menuItems!.filter(m => !activeDomain || m.domain === activeDomain)
+    : (openItem?.children ?? []).map(child => ({
+        icon: (child as any).icon,
+        title: child.label,
+        subtitle: (child as any).description ?? '',
+        href: child.href ?? '#',
+        domain: (child as any).domain ?? 'all',
+      })).filter(item => !activeDomain || categories.length <= 1 || item.domain === activeDomain);
 
   return (
     <header style={{
@@ -114,34 +153,98 @@ export function Navigation({
         </button>
       </div>
 
-      {/* Dropdown panel */}
-      {openLabel && (() => {
-        const activeItem = allItems.find(i => i.label === openLabel);
-        if (!activeItem?.children?.length) return null;
-        return (
-          <div className="hidden lg:block border-t border-[#E5E7EB]"
-            style={{ background: '#fff', boxShadow: '0 8px 32px rgba(0,0,0,0.08)' }}>
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-              <div className="grid grid-cols-2 xl:grid-cols-3 gap-3">
-                {activeItem.children.map((child, i) => (
-                  <a key={i} href={child.href ?? '#'}
-                    className="flex items-start gap-3 p-3 rounded-xl transition-colors hover:bg-[#F8F9FF]"
-                    style={{ textDecoration: 'none' }}
-                    onClick={() => setOpenLabel(null)}>
-                    {child.icon && (
-                      <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                        style={{ background: 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)' }}>
-                        {child.icon}
+      {/* ── Mega-menu panel ── */}
+      {openLabel && openItem && (
+        <div
+          className="hidden lg:block border-t"
+          style={{ borderColor: 'var(--jio-color-border)', background: '#fff', boxShadow: '0 16px 48px rgba(0,0,0,0.10)' }}
+          onMouseLeave={() => { setOpenLabel(null); setActiveDomain(null); }}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex" style={{ minHeight: 280 }}>
+
+            {/* Left sidebar — Foundation/Menu categories */}
+            {showCategorySidebar && (
+              <div className="flex-shrink-0 py-6 pr-6 border-r" style={{ width: 200, borderColor: 'var(--jio-color-border)' }}>
+                <p style={{ fontFamily: F, fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--jio-color-muted)', margin: '0 0 12px' }}>
+                  Categories
+                </p>
+                <div className="flex flex-col gap-1">
+                  {categories.map(cat => {
+                    const isCatActive = activeDomain === cat.domain;
+                    return (
+                      <button
+                        key={cat.domain}
+                        type="button"
+                        onMouseEnter={() => setActiveDomain(cat.domain)}
+                        onClick={() => setActiveDomain(cat.domain)}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          width: '100%',
+                          padding: '8px 12px',
+                          borderRadius: 8,
+                          background: isCatActive ? 'var(--jio-color-primary-pale)' : 'transparent',
+                          color: isCatActive ? 'var(--jio-color-primary)' : 'var(--jio-color-heading)',
+                          fontFamily: F,
+                          fontSize: '0.875rem',
+                          fontWeight: isCatActive ? 600 : 500,
+                          border: 'none',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                          transition: 'all 0.15s',
+                        }}
+                      >
+                        <span>{cat.label}</span>
+                        {isCatActive && (
+                          <svg width="14" height="14" viewBox="0 0 12 12" fill="none">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Right panel — Foundation/L3 menu items */}
+            <div className="flex-1 py-6" style={{ paddingLeft: showCategorySidebar ? 24 : 0 }}>
+              {showCategorySidebar && activeDomain && (
+                <p style={{ fontFamily: F, fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--jio-color-muted)', margin: '0 0 12px' }}>
+                  {categories.find(c => c.domain === activeDomain)?.label ?? activeDomain}
+                </p>
+              )}
+              <div className="grid gap-1" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>
+                {visibleL3Items.map((item, i) => (
+                  <a
+                    key={i}
+                    href={(item as any).href ?? '#'}
+                    className="flex items-start gap-3 p-3 rounded-xl group"
+                    style={{ textDecoration: 'none', background: 'transparent', transition: 'background 0.15s' }}
+                    onMouseEnter={e => (e.currentTarget.style.background = 'var(--jio-color-primary-pale)')}
+                    onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+                    onClick={() => { setOpenLabel(null); setActiveDomain(null); }}
+                  >
+                    {(item as any).icon && (
+                      <div className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center"
+                        style={{ background: 'var(--jio-color-bg-soft)', color: 'var(--jio-color-primary)' }}>
+                        {(item as any).icon}
                       </div>
                     )}
-                    <div>
-                      <div style={{ fontFamily: F, fontSize: '0.875rem', fontWeight: 600, color: 'var(--jio-color-heading)', lineHeight: 1.4 }}>
-                        {child.label}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <span style={{ fontFamily: F, fontSize: '0.875rem', fontWeight: 600, color: 'var(--jio-color-heading)', lineHeight: 1.4 }}>
+                          {(item as any).title ?? (item as any).label}
+                        </span>
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="flex-shrink-0 opacity-0 group-hover:opacity-100" style={{ transition: 'opacity 0.15s' }}>
+                          <path d="M2 6h8M7 3l3 3-3 3" stroke="var(--jio-color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
                       </div>
-                      {child.description && (
-                        <div style={{ fontFamily: F, fontSize: '0.75rem', color: '#6B7280', lineHeight: 1.5, marginTop: 2 }}>
-                          {child.description}
-                        </div>
+                      {(item as any).subtitle && (
+                        <span style={{ fontFamily: F, fontSize: '0.75rem', color: 'var(--jio-color-body)', lineHeight: 1.5, display: 'block', marginTop: 2 }}>
+                          {(item as any).subtitle}
+                        </span>
                       )}
                     </div>
                   </a>
@@ -149,44 +252,53 @@ export function Navigation({
               </div>
             </div>
           </div>
-        );
-      })()}
+        </div>
+      )}
 
-      {/* Mobile menu */}
+      {/* ── Mobile menu ── */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#E5E7EB]" style={{ background: '#fff', maxHeight: '70vh', overflowY: 'auto' }}>
+        <div className="lg:hidden border-t" style={{ borderColor: 'var(--jio-color-border)', background: '#fff', maxHeight: '80vh', overflowY: 'auto' }}>
           <div className="px-4 py-4 flex flex-col gap-1">
             {allItems.map(item => (
               <div key={item.label}>
                 {item.href && !item.children?.length
-                  ? <a href={item.href} style={{ display: 'block', padding: '10px 12px', fontFamily: F, fontSize: '0.9375rem', fontWeight: 600, color: isActive(item) ? 'var(--jio-color-primary)' : 'var(--jio-color-heading)', textDecoration: 'none', borderRadius: 8 }} onClick={() => setMobileOpen(false)}>
-                    {item.label}
-                  </a>
-                  : <>
-                    <button type="button"
-                      onClick={() => setOpenLabel(openLabel === item.label ? null : item.label)}
-                      style={{ display: 'flex', width: '100%', alignItems: 'center', justifyContent: 'space-between', padding: '10px 12px', fontFamily: F, fontSize: '0.9375rem', fontWeight: 600, color: 'var(--jio-color-heading)', background: 'none', border: 'none', cursor: 'pointer', borderRadius: 8 }}>
+                  ? <a href={item.href}
+                      style={{ display: 'block', padding: '10px 12px', fontFamily: F, fontSize: '0.9375rem', fontWeight: 600, color: isActive(item) ? 'var(--jio-color-primary)' : 'var(--jio-color-heading)', textDecoration: 'none', borderRadius: 8 }}
+                      onClick={() => setMobileOpen(false)}>
                       {item.label}
-                      <svg width="14" height="14" viewBox="0 0 12 12" fill="none"
-                        style={{ transform: openLabel === item.label ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }}>
-                        <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </button>
-                    {openLabel === item.label && item.children?.map((child, i) => (
-                      <a key={i} href={child.href ?? '#'}
-                        style={{ display: 'block', padding: '8px 24px', fontFamily: F, fontSize: '0.875rem', color: 'var(--jio-color-body)', textDecoration: 'none' }}
-                        onClick={() => setMobileOpen(false)}>
-                        {child.label}
-                      </a>
-                    ))}
-                  </>
+                    </a>
+                  : <>
+                      <button type="button"
+                        onClick={() => setMobileOpenLabel(mobileOpenLabel === item.label ? null : item.label)}
+                        style={{ display: 'flex', width: '100%', alignItems: 'center', justifyContent: 'space-between', padding: '10px 12px', fontFamily: F, fontSize: '0.9375rem', fontWeight: 600, color: 'var(--jio-color-heading)', background: 'none', border: 'none', cursor: 'pointer', borderRadius: 8 }}>
+                        {item.label}
+                        <svg width="14" height="14" viewBox="0 0 12 12" fill="none"
+                          style={{ transform: mobileOpenLabel === item.label ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }}>
+                          <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </button>
+                      {mobileOpenLabel === item.label && (
+                        <div className="flex flex-col gap-0.5 pb-2">
+                          {item.children?.map((child, i) => (
+                            <a key={i} href={child.href ?? '#'}
+                              style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 16px 8px 24px', fontFamily: F, fontSize: '0.875rem', color: 'var(--jio-color-body)', textDecoration: 'none', borderRadius: 8 }}
+                              onClick={() => setMobileOpen(false)}>
+                              {(child as any).icon && (
+                                <span style={{ color: 'var(--jio-color-primary)', flexShrink: 0 }}>{(child as any).icon}</span>
+                              )}
+                              {child.label}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </>
                 }
               </div>
             ))}
-            {/* Mobile CTA */}
-            <div className="pt-3 border-t border-[#E5E7EB] mt-2">
+            <div className="pt-3 border-t mt-2" style={{ borderColor: 'var(--jio-color-border)' }}>
               {ctaSlot ?? (cta && (
-                <a href={cta.href} style={{ display: 'block', textAlign: 'center', padding: '10px 16px', background: 'var(--jio-color-primary)', color: '#fff', borderRadius: 24, fontFamily: F, fontSize: '0.875rem', fontWeight: 600, textDecoration: 'none' }}>
+                <a href={cta.href}
+                  style={{ display: 'block', textAlign: 'center', padding: '10px 16px', background: 'var(--jio-color-primary)', color: '#fff', borderRadius: 24, fontFamily: F, fontSize: '0.875rem', fontWeight: 600, textDecoration: 'none' }}>
                   {cta.label}
                 </a>
               ))}

@@ -15,7 +15,7 @@ export function FAQ({ device='desktop', showSubtext=true, title, subtext, items 
           {items.map((item,i)=>{
             const isOpen=openIdx===i;
             return (
-              <div key={i} style={{background:isOpen?'var(--jio-color-bg-faq-active)':'transparent',borderRadius:isOpen?12:0,margin:isOpen?'4px 0':0,padding:isOpen?'0 16px':0,transition:'all 0.2s'}}>
+              <div key={i} style={{background:isOpen?'var(--jio-color-bg-faq-active)':'transparent',borderRadius:isOpen?16:0,margin:isOpen?'4px 0':0,padding:isOpen?'0 16px':0,transition:'all 0.2s'}}>
                 <button type="button" onClick={()=>setOpenIdx(isOpen?null:i)} className="w-full flex items-center justify-between gap-4 py-5 text-left" style={{background:'none',border:'none',cursor:'pointer'}}>
                   <span style={{fontFamily:F,fontSize:'1rem',fontWeight:600,lineHeight:1.35,color:'var(--jio-color-heading)'}}>{item.question}</span>
                   <span className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center" style={{background:isOpen?'var(--jio-color-primary)':'var(--jio-color-bg-soft)',color:isOpen?'var(--jio-color-white)':'var(--jio-color-muted)',transition:'all 0.15s'}}>

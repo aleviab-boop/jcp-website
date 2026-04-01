@@ -1,5 +1,5 @@
 import SiteLayout from "@/components/SiteLayout";
-import { Hero, RichIconSection, FeatureSplitSection, Metrics, FAQ, Banner } from "@/sections";
+import { Hero, RichIconSection, FeatureSplitSection, Metrics, FAQ, Banner, FiftyFifty, CaseStudyAndSuccessStories } from "@/sections";
 import { heroImages } from "@/lib/heroImages";
 import { Megaphone, Target, BarChart3, Mail, Zap, Users, ShoppingCart, Tag, Globe, TrendingUp } from "lucide-react";
 
@@ -47,6 +47,49 @@ export default function MarketingPromotions() {
           { stepLabel: "Automated Workflows", body: "Set up once, run forever. Automated triggers and sequences work 24/7 to engage customers at the right moment." },
           { stepLabel: "Commerce-Native", body: "Built specifically for retail, our marketing tools understand product catalogs, inventory, and purchase patterns natively." },
           { stepLabel: "Measurable ROI", body: "Every campaign, every channel, every touchpoint is tracked and attributed so you know exactly what's working." },
+        ]}
+      />
+      {/* FiftyFifty — campaign builder split */}
+      <FiftyFifty
+        imagePosition="right"
+        label="Campaign Builder"
+        title="Build campaigns that convert, not just send"
+        subtext="Our drag-and-drop campaign builder lets you create multi-channel journeys in minutes — email, SMS, push, and in-app — with built-in A/B testing and real-time analytics."
+        image={heroImages["marketing-promotions"] ?? ""}
+        showPointer
+        pointers={[
+          { title: "Drag-and-drop journey builder", subtext: "Design complex automation flows without writing a single line of code." },
+          { title: "AI-powered send-time optimization", subtext: "Messages delivered at the exact moment each customer is most likely to engage." },
+          { title: "Real-time revenue attribution", subtext: "Know exactly which campaigns are driving orders and revenue." },
+        ]}
+        primaryCta={{ label: "Start a Campaign", href: "/contact-us" }}
+      />
+      {/* Case studies */}
+      <CaseStudyAndSuccessStories
+        label="Marketing Results"
+        title="Brands winning with JioCommerce Marketing"
+        cardType="customer-stories"
+        cards={[
+          {
+            company: "Netmeds",
+            industry: "Health & Pharma",
+            quote: "Our cart recovery rate jumped from 12% to 45% within 60 days of using JioCommerce Marketing.",
+            metrics: [
+              { value: "45%", label: "Cart Recovery" },
+              { value: "3.5×", label: "ROAS" },
+              { value: "28%", label: "Revenue Lift" },
+            ],
+          },
+          {
+            company: "Ajio",
+            industry: "Fashion & Apparel",
+            quote: "Loyalty program powered by JioCommerce increased repeat purchase rate by 2x in 6 months.",
+            metrics: [
+              { value: "2×", label: "Repeat Purchases" },
+              { value: "60%", label: "Email Open Rate" },
+              { value: "35%", label: "LTV Increase" },
+            ],
+          },
         ]}
       />
       <FAQ

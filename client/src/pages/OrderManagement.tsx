@@ -1,5 +1,5 @@
 import SiteLayout from "@/components/SiteLayout";
-import { Hero, RichIconSection, FeatureSplitSection, Metrics, FAQ, Banner } from "@/sections";
+import { Hero, RichIconSection, FeatureSplitSection, Metrics, FAQ, Banner, Bento, Quote } from "@/sections";
 import { heroImages } from "@/lib/heroImages";
 import { Package, BarChart3, Truck, RefreshCw, Globe, Zap, Shield, Clock, Search, Bell } from "lucide-react";
 
@@ -48,6 +48,42 @@ export default function OrderManagement() {
           { stepLabel: "Scale Without Complexity", body: "Handle peak volumes effortlessly with auto-scaling infrastructure and intelligent queue management." },
           { stepLabel: "Unified Operations", body: "One platform for all channels eliminates silos and gives operations teams complete visibility across the business." },
         ]}
+      />
+      {/* Bento grid — platform capabilities overview */}
+      <Bento
+        label="Platform Highlights"
+        title="Everything you need to run world-class order operations"
+        grid="assymetric-horizontal"
+        cards={[
+          {
+            imageSize: "wide",
+            subtitle: "AI-Powered Routing Engine",
+            body: "Automatically selects the best fulfillment node in milliseconds based on cost, proximity, and SLA.",
+          },
+          {
+            imageSize: "square",
+            subtitle: "50+ Carrier Integrations",
+            body: "Connect with all major Indian and global carriers from a single API.",
+          },
+          {
+            imageSize: "square",
+            subtitle: "Real-Time Tracking",
+            body: "Give customers live order status updates across every touchpoint.",
+          },
+          {
+            imageSize: "portrait",
+            subtitle: "Returns Automation",
+            body: "Validate, label, and refund returns end-to-end without manual intervention.",
+          },
+        ]}
+      />
+      {/* Customer quote */}
+      <Quote
+        quote="With JioCommerce OMS, we reduced our average fulfillment time from 48 hours to 14 hours — and our WISMO tickets dropped by 60%."
+        showPersonnel
+        showDesignation
+        personName="Priya Nair"
+        designation="Head of Operations, Netmeds"
       />
       <FAQ
         title="Frequently Asked Questions"

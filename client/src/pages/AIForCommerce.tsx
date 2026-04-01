@@ -1,5 +1,5 @@
 import SiteLayout from "@/components/SiteLayout";
-import { Hero, RichIconSection, FeatureSplitSection, Metrics, FAQ, Banner } from "@/sections";
+import { Hero, RichIconSection, FeatureSplitSection, Metrics, FAQ, Banner, FiftyFifty, CaseStudyAndSuccessStories } from "@/sections";
 import { heroImages } from "@/lib/heroImages";
 import { Cpu, Search, BarChart3, Sparkles, Eye, ShoppingCart, MessageSquare, TrendingUp, Image } from "lucide-react";
 
@@ -47,6 +47,49 @@ export default function AIForCommerce() {
           { stepLabel: "Personalize at Scale", body: "Deliver unique experiences to millions of customers simultaneously with real-time AI personalization." },
           { stepLabel: "Optimize Revenue", body: "Dynamic pricing and demand forecasting ensure you capture maximum value from every transaction." },
           { stepLabel: "Stay Competitive", body: "AI-driven insights help you respond to market changes faster than competitors." },
+        ]}
+      />
+      {/* FiftyFifty — AI in action split */}
+      <FiftyFifty
+        imagePosition="left"
+        label="AI in Action"
+        title="From raw image to live listing in seconds"
+        subtext="Upload a product photo and watch our AI generate titles, descriptions, attributes, and categories — ready to publish across all your storefronts."
+        image={heroImages["ai-commerce"] ?? ""}
+        showPointer
+        pointers={[
+          { title: "Multimodal AI understands images", subtext: "Extracts color, material, style, and dimensions automatically." },
+          { title: "SEO-optimized copy generated", subtext: "Titles and descriptions tuned for search ranking from day one." },
+          { title: "Continuous model improvement", subtext: "Fine-tune on your catalog for increasingly accurate outputs." },
+        ]}
+        primaryCta={{ label: "Try AI Cataloging", href: "/contact-us" }}
+      />
+      {/* Case studies */}
+      <CaseStudyAndSuccessStories
+        label="AI Results"
+        title="Real impact from AI-powered commerce"
+        cardType="case-study"
+        cards={[
+          {
+            company: "JioMart",
+            industry: "Grocery & FMCG",
+            quote: "AI cataloging reduced our time-to-publish from 3 days to 4 hours per SKU.",
+            metrics: [
+              { value: "60%", label: "Faster Cataloging" },
+              { value: "3×", label: "Conversion Lift" },
+              { value: "95%", label: "AI Accuracy" },
+            ],
+          },
+          {
+            company: "Tira Beauty",
+            industry: "Beauty & Wellness",
+            quote: "Personalization drove a 3x increase in repeat purchases within 90 days.",
+            metrics: [
+              { value: "3×", label: "Repeat Purchases" },
+              { value: "40%", label: "Cart Size Increase" },
+              { value: "25%", label: "Revenue Uplift" },
+            ],
+          },
         ]}
       />
       <FAQ

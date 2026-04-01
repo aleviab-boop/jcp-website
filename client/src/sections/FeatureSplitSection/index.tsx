@@ -81,8 +81,19 @@ export function FeatureSplitSection(props: FeatureSplitSectionProps) {
                 const subtitle = feat.subtitle || feat.stepLabel;
                 const body = feat.body || feat.description;
                 return (
-                  <div key={i} className="transition-all duration-200" style={{ background: isActive ? (onDarkBg ? 'rgba(54,53,241,0.12)' : 'var(--jio-color-bg-faq-active,#F3F5FF)') : 'transparent', borderRadius: isActive ? 12 : 0, padding: isActive ? '16px 20px' : '0' }}>
-                    <button type="button" onClick={() => setActiveIdx(i)} className="w-full flex items-center gap-4 py-5 text-left" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: isActive ? 0 : '20px 0' }}>
+                  <div key={i} className="transition-all duration-200" style={{ background: isActive ? (onDarkBg ? 'rgba(54,53,241,0.12)' : 'var(--jio-color-bg-faq-active,#F3F5FF)') : 'transparent', borderRadius: isActive ? 12 : 0, padding: isActive ? '16px 20px' : '0', position: 'relative' }}>
+                    {/* Foundation/Progress thin bar — active indicator per spec */}
+                    <div style={{
+                      position: 'absolute',
+                      left: 0,
+                      top: 0,
+                      bottom: 0,
+                      width: 3,
+                      borderRadius: '3px 0 0 3px',
+                      background: isActive ? 'var(--jio-color-primary)' : (onDarkBg ? 'rgba(255,255,255,0.08)' : 'var(--jio-color-border)'),
+                      transition: 'background 0.2s',
+                    }} />
+                    <button type="button" onClick={() => setActiveIdx(i)} className="w-full flex items-center gap-4 py-5 text-left" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: isActive ? '0 0 0 12px' : '20px 0 20px 12px' }}>
                       {stepLabel && feat.subtitle && (
                         <span className="text-xs font-bold tracking-widest uppercase flex-shrink-0" style={{ color: 'var(--jio-color-primary)', minWidth: 32 }}>
                           {stepLabel}

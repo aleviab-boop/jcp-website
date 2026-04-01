@@ -1,5 +1,5 @@
 import SiteLayout from "@/components/SiteLayout";
-import { Hero, RichIconSection, FeatureSplitSection, Metrics, FAQ, Banner } from "@/sections";
+import { Hero, RichIconSection, FeatureSplitSection, Metrics, FAQ, Banner, FiftyFifty, Quote, CaseStudyAndSuccessStories } from "@/sections";
 import { heroImages } from "@/lib/heroImages";
 import { ShoppingCart, Globe, Smartphone, CreditCard, BarChart3, Search, Layers, Zap, Shield, Package } from "lucide-react";
 
@@ -46,6 +46,67 @@ export default function EcommerceSolutions() {
           { stepLabel: "Lower Total Cost of Ownership", body: "Eliminate the need for multiple vendors with an all-in-one platform that reduces integration complexity and maintenance costs." },
           { stepLabel: "Unlimited Scalability", body: "Handle flash sales, seasonal spikes, and rapid growth without worrying about infrastructure limitations." },
           { stepLabel: "Omnichannel Ready", body: "Seamlessly connect your online store with physical retail, marketplaces, and social commerce channels." },
+        ]}
+      />
+      {/* FiftyFifty — How it works split */}
+      <FiftyFifty
+        imagePosition="right"
+        label="How It Works"
+        title="Commerce infrastructure built for scale"
+        subtext="From storefront to fulfillment, every layer of the commerce stack is unified on a single platform — no stitching required."
+        image={heroImages["ecommerce-solutions"] ?? ""}
+        showPointer
+        pointers={[
+          { title: "Unified catalog & inventory", subtext: "Manage millions of SKUs across all channels from one place." },
+          { title: "Real-time order orchestration", subtext: "Route orders intelligently to the nearest fulfillment node." },
+          { title: "Composable checkout", subtext: "Customise every step of the checkout flow with no-code tools." },
+        ]}
+        primaryCta={{ label: "See a Live Demo", href: "/contact-us" }}
+      />
+      {/* Customer quote */}
+      <Quote
+        quote="Jio Commerce helped us go from 0 to 10 million monthly orders in under 18 months. The platform just scales with you."
+        showPersonnel
+        showDesignation
+        personName="Rahul Sharma"
+        designation="VP Engineering, JioMart"
+      />
+      {/* Case study carousel */}
+      <CaseStudyAndSuccessStories
+        label="Customer Stories"
+        title="Brands growing on Jio Commerce"
+        cardType="case-study"
+        cards={[
+          {
+            company: "JioMart",
+            industry: "Grocery & FMCG",
+            quote: "We scaled to 10M+ monthly orders with zero downtime during peak sale events.",
+            metrics: [
+              { value: "10M+", label: "Monthly Orders" },
+              { value: "99.9%", label: "Uptime" },
+              { value: "3×", label: "Faster Checkout" },
+            ],
+          },
+          {
+            company: "Tira Beauty",
+            industry: "Beauty & Wellness",
+            quote: "Our conversion rate improved by 40% after switching to Jio Commerce's composable checkout.",
+            metrics: [
+              { value: "40%", label: "Higher Conversion" },
+              { value: "2×", label: "Revenue Growth" },
+              { value: "60%", label: "Faster Launch" },
+            ],
+          },
+          {
+            company: "Ajio",
+            industry: "Fashion & Apparel",
+            quote: "Managing 5M+ SKUs across 200+ brands became effortless with the unified catalog.",
+            metrics: [
+              { value: "5M+", label: "SKUs Managed" },
+              { value: "200+", label: "Brands" },
+              { value: "50%", label: "Ops Cost Saved" },
+            ],
+          },
         ]}
       />
       <FAQ

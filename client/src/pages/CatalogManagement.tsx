@@ -1,5 +1,5 @@
 import SiteLayout from "@/components/SiteLayout";
-import { Hero, RichIconSection, FeatureSplitSection, Metrics, FAQ, Banner } from "@/sections";
+import { Hero, RichIconSection, FeatureSplitSection, Metrics, FAQ, Banner, Bento, Quote } from "@/sections";
 import { heroImages } from "@/lib/heroImages";
 import { BookOpen, Cpu, Upload, Image, Globe, Layers, Tags, RefreshCw, Search } from "lucide-react";
 
@@ -47,6 +47,42 @@ export default function CatalogManagement() {
           { stepLabel: "Scale Without Limits", body: "Manage millions of SKUs with the same ease as hundreds. Our platform scales with your catalog growth." },
           { stepLabel: "Omnichannel Publishing", body: "Publish once, sell everywhere. Automatic channel-specific formatting ensures optimal presentation on every platform." },
         ]}
+      />
+      {/* Bento grid — catalog platform highlights */}
+      <Bento
+        label="Platform Highlights"
+        title="A catalog platform built for scale and speed"
+        grid="symmetric"
+        cards={[
+          {
+            imageSize: "wide",
+            subtitle: "AI Auto-Cataloging",
+            body: "Generate titles, descriptions, and attributes from product images in seconds.",
+          },
+          {
+            imageSize: "square",
+            subtitle: "Bulk Operations",
+            body: "Import, update, and publish thousands of SKUs in a single batch.",
+          },
+          {
+            imageSize: "square",
+            subtitle: "100+ Channel Publishing",
+            body: "Distribute your catalog to every marketplace and storefront simultaneously.",
+          },
+          {
+            imageSize: "portrait",
+            subtitle: "Rich Media CDN",
+            body: "Serve optimized images and videos globally with automatic format conversion.",
+          },
+        ]}
+      />
+      {/* Customer quote */}
+      <Quote
+        quote="Managing 5 million SKUs used to require a team of 50 people. With Jio Commerce AI cataloging, we do it with a team of 8."
+        showPersonnel
+        showDesignation
+        personName="Ankit Verma"
+        designation="Head of Catalog, Ajio"
       />
       <FAQ
         title="Frequently Asked Questions"

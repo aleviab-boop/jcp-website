@@ -4,6 +4,7 @@ const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 export function ContactUs({ type='trusted', device='desktop', image, partnerLogos=[], overlayTitle, overlayBody, overlayCtaLabel, overlayCtaHref, formTitle, categoryOptions, submitLabel='Submit', thankYouTitle='Thank you!', thankYouBody='We will be in touch shortly.', exploreLabel, exploreHref }: ContactUsProps) {
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({firstName:'',lastName:'',email:'',phone:'',company:'',category:'',message:''});
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const vp = device==='mobile'?40:80;
   if(submitted||type==='thankyou') return (
     <section style={{paddingTop:vp,paddingBottom:vp,fontFamily:F,background:'#fff'}}>
@@ -60,7 +61,23 @@ export function ContactUs({ type='trusted', device='desktop', image, partnerLogo
                 <label style={{fontFamily:F,fontSize:'0.8125rem',fontWeight:600,color:'var(--jio-color-subheading)'}}>Message</label>
                 <textarea rows={4} value={form.message} onChange={e=>setForm(f=>({...f,message:e.target.value}))} className="px-4 py-3 rounded-xl border border-[var(--jio-color-border)] text-sm outline-none focus:border-[var(--jio-color-primary)] transition-colors resize-none" style={{fontFamily:F}}/>
               </div>
-              <button type="submit" className="mt-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90" style={{background:'var(--jio-color-primary)',fontFamily:F}}>{submitLabel}</button>
+              {/* T&C checkbox — required per spec */}
+              <label className="flex items-start gap-3 cursor-pointer" style={{marginTop:4}}>
+                <input
+                  type="checkbox"
+                  required
+                  checked={agreedToTerms}
+                  onChange={e=>setAgreedToTerms(e.target.checked)}
+                  style={{marginTop:2,accentColor:'var(--jio-color-primary)',width:16,height:16,flexShrink:0,cursor:'pointer'}}
+                />
+                <span style={{fontFamily:F,fontSize:'0.8125rem',lineHeight:1.5,color:'var(--jio-color-body)'}}>
+                  I agree to the{' '}
+                  <a href="/terms" style={{color:'var(--jio-color-primary)',textDecoration:'underline'}}>Terms &amp; Conditions</a>
+                  {' '}and{' '}
+                  <a href="/privacy" style={{color:'var(--jio-color-primary)',textDecoration:'underline'}}>Privacy Policy</a>
+                </span>
+              </label>
+              <button type="submit" disabled={!agreedToTerms} className="mt-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity" style={{background:'var(--jio-color-primary)',fontFamily:F,opacity:agreedToTerms?1:0.5,cursor:agreedToTerms?'pointer':'not-allowed'}}>{submitLabel}</button>
             </form>
           </div>
         </div>
