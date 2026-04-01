@@ -1768,12 +1768,16 @@ function formatRelativeDate(date: Date | string): string {
   return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
 }
 
+// How many cards are visible at once (3 on desktop, 1 on mobile)
+const CARDS_PER_PAGE = 3;
+
 function WhatsNewSection() {
   const [activeCategory, setActiveCategory] = useState("all");
+  const [slideIndex, setSlideIndex] = useState(0);
 
-  // Fetch ALL published entries once — filtering is done client-side
-  // because the DB stores everything under "AI & ML" regardless of product;
-  // the frontend maps products → display categories (Commerce, Media & Design, etc.)
+  // Reset slider to start when category changes
+  useEffect(() => { setSlideIndex(0); }, [activeCategory]);
+
   const { data, isLoading } = trpc.updateLog.list.useQuery(
     { limit: 100, offset: 0 },
     { staleTime: 5 * 60 * 1000 }
@@ -1781,12 +1785,9 @@ function WhatsNewSection() {
 
   const allEntries = data?.entries ?? [];
 
-  // Client-side filter by mapped display category
   const entries = activeCategory === "all"
-    ? allEntries.slice(0, 9)
-    : allEntries
-        .filter((e) => mapProductToCategory(e.product ?? null, e.category) === activeCategory)
-        .slice(0, 9);
+    ? allEntries
+    : allEntries.filter((e) => mapProductToCategory(e.product ?? null, e.category) === activeCategory);
 
   const getCategoryColor = (catId: string) =>
     UPDATE_CATEGORIES.find((c) => c.id === catId)?.color ?? "#3635F1";
@@ -1800,6 +1801,13 @@ function WhatsNewSection() {
     const mapped = mapProductToCategory(entry.product, entry.category);
     return getCategoryColor(mapped);
   };
+
+  // Total pages: each page shows CARDS_PER_PAGE cards
+  const totalPages = Math.max(1, Math.ceil(entries.length / CARDS_PER_PAGE));
+  const clampedIndex = Math.min(slideIndex, totalPages - 1);
+  const visibleEntries = entries.slice(clampedIndex * CARDS_PER_PAGE, clampedIndex * CARDS_PER_PAGE + CARDS_PER_PAGE);
+
+  const goTo = (idx: number) => setSlideIndex(Math.max(0, Math.min(idx, totalPages - 1)));
 
   return (
     <ScrollReveal id="editions" className="py-20 relative overflow-hidden" style={{ background: "#F7F8FA" }}>
@@ -1835,94 +1843,139 @@ function WhatsNewSection() {
           ))}
         </div>
 
-        {/* Entry cards */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeCategory}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.35, ease: EASE }}
-            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            {isLoading
-              ? Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="liquis-card p-6 animate-pulse">
-                    <div className="h-4 w-24 bg-gray-200 rounded mb-4" />
-                    <div className="h-5 w-full bg-gray-200 rounded mb-2" />
-                    <div className="h-4 w-3/4 bg-gray-200 rounded" />
-                  </div>
-                ))
-              : entries.length === 0
-              ? (
-                  <div className="col-span-3 text-center py-16 text-gray-400">
-                    <Sparkles className="w-10 h-10 mx-auto mb-3 opacity-30" />
-                    <p>No updates in this category yet.</p>
-                  </div>
-                )
-              : entries.map((entry, i) => {
-                  const catColor = getCategoryColorForEntry(entry);
-                  const catLabel = getCategoryLabel(entry);
-                  const displayTitle = (entry as any).displayTitle || entry.title;
-                  const displaySummary = (entry as any).displaySummary || entry.summary;
-                  const isNewEntry = (Date.now() - new Date(entry.publishedAt).getTime()) < 7 * 24 * 60 * 60 * 1000;
-                  return (
-                    <motion.div
-                      key={entry.id}
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.45, delay: i * 0.07, ease: EASE }}
-                    >
-                      <TiltCard intensity={4} className="h-full">
-                        <div
-                          className="liquis-card p-6 h-full flex flex-col gap-3"
-                          style={{ borderTop: `3px solid ${catColor}` }}
-                        >
-                          {/* Category badge + date */}
-                          <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <div className="flex items-center gap-2">
-                              <span
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-white"
-                                style={{ background: catColor }}
-                              >
-                                <Sparkles className="w-3 h-3" />
-                                {catLabel}
-                              </span>
-                              {isNewEntry && (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-200">
-                                  ✦ New
-                                </span>
-                              )}
-                            </div>
-                            <span className="text-xs text-gray-400">{formatRelativeDate(entry.publishedAt)}</span>
-                          </div>
+        {/* Slider — fixed height so adding cards never grows the page */}
+        <div className="relative">
+          {/* Prev / Next arrows */}
+          {totalPages > 1 && (
+            <>
+              <button
+                onClick={() => goTo(clampedIndex - 1)}
+                disabled={clampedIndex === 0}
+                className="absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center transition-all hover:bg-[#3635F1] hover:border-[#3635F1] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+                aria-label="Previous updates"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                onClick={() => goTo(clampedIndex + 1)}
+                disabled={clampedIndex >= totalPages - 1}
+                className="absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center transition-all hover:bg-[#3635F1] hover:border-[#3635F1] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+                aria-label="Next updates"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </>
+          )}
 
-                          {/* Title — full, no clamp */}
-                          <h3
-                            className="text-[15px] font-bold leading-snug"
-                            style={{ color: "#141414" }}
+          {/* Card viewport — fixed height, no overflow */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${activeCategory}-${clampedIndex}`}
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -40 }}
+              transition={{ duration: 0.32, ease: EASE }}
+              className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              style={{ minHeight: 340 }}
+            >
+              {isLoading
+                ? Array.from({ length: CARDS_PER_PAGE }).map((_, i) => (
+                    <div key={i} className="liquis-card p-6 animate-pulse" style={{ minHeight: 320 }}>
+                      <div className="h-4 w-24 bg-gray-200 rounded mb-4" />
+                      <div className="h-5 w-full bg-gray-200 rounded mb-2" />
+                      <div className="h-4 w-3/4 bg-gray-200 rounded" />
+                    </div>
+                  ))
+                : entries.length === 0
+                ? (
+                    <div className="col-span-3 flex items-center justify-center" style={{ minHeight: 320 }}>
+                      <div className="text-center text-gray-400">
+                        <Sparkles className="w-10 h-10 mx-auto mb-3 opacity-30" />
+                        <p>No updates in this category yet.</p>
+                      </div>
+                    </div>
+                  )
+                : visibleEntries.map((entry, i) => {
+                    const catColor = getCategoryColorForEntry(entry);
+                    const catLabel = getCategoryLabel(entry);
+                    const displayTitle = (entry as any).displayTitle || entry.title;
+                    const displaySummary = (entry as any).displaySummary || entry.summary;
+                    const isNewEntry = (Date.now() - new Date(entry.publishedAt).getTime()) < 7 * 24 * 60 * 60 * 1000;
+                    return (
+                      <motion.div
+                        key={entry.id}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35, delay: i * 0.06, ease: EASE }}
+                        className="h-full"
+                      >
+                        <TiltCard intensity={4} className="h-full">
+                          <div
+                            className="liquis-card p-6 h-full flex flex-col gap-3"
+                            style={{ borderTop: `3px solid ${catColor}`, minHeight: 320 }}
                           >
-                            {displayTitle}
-                          </h3>
-
-                          {/* Summary — full paragraph, no clamp */}
-                          <p className="text-sm text-gray-600 leading-relaxed flex-1">
-                            {displaySummary}
-                          </p>
-
-                          {/* Product tag */}
-                          {entry.product && entry.product !== "NULL" && (
-                            <div className="mt-4 pt-3 border-t border-gray-100">
-                              <span className="text-xs font-medium text-gray-400">{entry.product}</span>
+                            {/* Category badge + date */}
+                            <div className="flex items-center justify-between gap-2 flex-wrap">
+                              <div className="flex items-center gap-2">
+                                <span
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-white"
+                                  style={{ background: catColor }}
+                                >
+                                  <Sparkles className="w-3 h-3" />
+                                  {catLabel}
+                                </span>
+                                {isNewEntry && (
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-200">
+                                    ✦ New
+                                  </span>
+                                )}
+                              </div>
+                              <span className="text-xs text-gray-400">{formatRelativeDate(entry.publishedAt)}</span>
                             </div>
-                          )}
-                        </div>
-                      </TiltCard>
-                    </motion.div>
-                  );
-                })}
-          </motion.div>
-        </AnimatePresence>
+
+                            {/* Title */}
+                            <h3 className="text-[15px] font-bold leading-snug" style={{ color: "#141414" }}>
+                              {displayTitle}
+                            </h3>
+
+                            {/* Summary — clamped to 4 lines so all cards stay the same height */}
+                            <p className="text-sm text-gray-600 leading-relaxed flex-1" style={{ display: "-webkit-box", WebkitLineClamp: 5, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                              {displaySummary}
+                            </p>
+
+                            {/* Product tag */}
+                            {entry.product && entry.product !== "NULL" && (
+                              <div className="mt-auto pt-3 border-t border-gray-100">
+                                <span className="text-xs font-medium text-gray-400">{entry.product}</span>
+                              </div>
+                            )}
+                          </div>
+                        </TiltCard>
+                      </motion.div>
+                    );
+                  })}
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Dot pagination */}
+          {totalPages > 1 && (
+            <div className="flex justify-center gap-2 mt-8">
+              {Array.from({ length: totalPages }).map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => goTo(i)}
+                  aria-label={`Go to page ${i + 1}`}
+                  className="transition-all rounded-full"
+                  style={{
+                    width: i === clampedIndex ? 24 : 8,
+                    height: 8,
+                    background: i === clampedIndex ? "#3635F1" : "#D1D5DB",
+                  }}
+                />
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* View all link */}
         <div className="text-center mt-10">
