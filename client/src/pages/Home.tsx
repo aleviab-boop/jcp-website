@@ -2080,7 +2080,7 @@ export default function Home() {
             {/* Left: text */}
             <div>
               {/* Eyebrow badge */}
-              <a href="https://www.jiocommerce.io/editions/2025" target="_blank" rel="noopener noreferrer">
+              <a href="https://jiocommerce-v2.webflow.io/editions/playground" target="_blank" rel="noopener noreferrer">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -2121,7 +2121,7 @@ export default function Home() {
                     </motion.div>
                   </MagneticButton>
                 </Link>
-                <a href="https://www.jiocommerce.io/editions/2025" target="_blank" rel="noopener noreferrer">
+                <a href="https://jiocommerce-v2.webflow.io/editions/playground" target="_blank" rel="noopener noreferrer">
                   <MagneticButton strength={0.3}>
                     <motion.div whileHover={{ scale: 1.06, y: -2 }} whileTap={{ scale: 0.96 }}>
                       <Button size="lg" variant="outline" className="h-13 px-8 rounded-xl text-base font-semibold border-2" style={{ borderColor: "#3635F1", color: "#3635F1", background: "transparent" }}>
