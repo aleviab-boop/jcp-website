@@ -1492,13 +1492,8 @@ function AnimatedHeadline() {
 const ORBIT_PATH = "M 135 118 Q 295 48 345 118 Q 495 48 545 118 Q 340 218 135 142";
 
 const CYCLE_CSS = `
-  @keyframes jcp-pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.08);opacity:0.85} }
-  @keyframes jcp-ripple { 0%{transform:scale(0.85);opacity:0.6} 100%{transform:scale(1.4);opacity:0} }
   @keyframes jcp-dashflow { to{stroke-dashoffset:-24} }
   @keyframes jcp-orbitdot { 0%{offset-distance:0%} 100%{offset-distance:100%} }
-  .jcp-stage-active .jcp-fill-circle { animation: jcp-pulse 1.6s ease-in-out infinite; }
-  .jcp-stage-active .jcp-ripple1 { animation: jcp-ripple 1.6s ease-out infinite; }
-  .jcp-stage-active .jcp-ripple2 { animation: jcp-ripple 1.6s ease-out infinite 0.5s; }
   .jcp-conn-flow { animation: jcp-dashflow 0.7s linear infinite; }
   .jcp-conn-flow-rev { animation: jcp-dashflow 1.2s linear infinite reverse; }
   .jcp-orbit-dot {
@@ -1540,15 +1535,10 @@ function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
           className="jcp-conn-flow-rev" />
 
         {/* ── SELL ── cx=140 cy=118 */}
-        <g className={`jcp-stage-wrap${isActive(0) ? " jcp-stage-active" : ""}`}
-           style={{ cursor: "pointer" }} onClick={() => setLocalActive(0)}>
-          <circle className="jcp-ripple1" cx="140" cy="118" r="55"
-            fill="none" stroke="#6B63D8" strokeWidth="1.5" opacity="0"/>
-          <circle className="jcp-ripple2" cx="140" cy="118" r="55"
-            fill="none" stroke="#6B63D8" strokeWidth="1" opacity="0"/>
+        <g style={{ cursor: "pointer" }} onClick={() => setLocalActive(0)}>
           <circle cx="140" cy="118" r="50" fill="none" stroke="#6B63D8" strokeWidth="2" opacity="0.55"/>
-          <circle className="jcp-fill-circle" cx="140" cy="118" r="44"
-            fill={isActive(0) ? "#6B63D8" : "#6B63D8"}
+          <circle cx="140" cy="118" r="44"
+            fill="#6B63D8"
             opacity={isActive(0) ? 0.92 : 0.13}/>
           {/* Storefront icon centred at 140,118 */}
           <g transform="translate(126,105)" fill="none"
@@ -1572,14 +1562,9 @@ function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
         </g>
 
         {/* ── FULFIL ── cx=340 cy=118 */}
-        <g className={`jcp-stage-wrap${isActive(1) ? " jcp-stage-active" : ""}`}
-           style={{ cursor: "pointer" }} onClick={() => setLocalActive(1)}>
-          <circle className="jcp-ripple1" cx="340" cy="118" r="60"
-            fill="none" stroke="#4B45C2" strokeWidth="1.5" opacity="0"/>
-          <circle className="jcp-ripple2" cx="340" cy="118" r="60"
-            fill="none" stroke="#4B45C2" strokeWidth="1" opacity="0"/>
+        <g style={{ cursor: "pointer" }} onClick={() => setLocalActive(1)}>
           <circle cx="340" cy="118" r="55" fill="none" stroke="#4B45C2" strokeWidth="2" opacity="0.65"/>
-          <circle className="jcp-fill-circle" cx="340" cy="118" r="48"
+          <circle cx="340" cy="118" r="48"
             fill="#4B45C2" opacity={isActive(1) ? 0.95 : 0.75}/>
           {/* Package icon centred at 340,118 */}
           <g transform="translate(326,104)" fill="none" stroke="#fff"
@@ -1598,14 +1583,9 @@ function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
         </g>
 
         {/* ── OPTIMISE ── cx=540 cy=118 */}
-        <g className={`jcp-stage-wrap${isActive(2) ? " jcp-stage-active" : ""}`}
-           style={{ cursor: "pointer" }} onClick={() => setLocalActive(2)}>
-          <circle className="jcp-ripple1" cx="540" cy="118" r="55"
-            fill="none" stroke="#9895D8" strokeWidth="1.5" opacity="0"/>
-          <circle className="jcp-ripple2" cx="540" cy="118" r="55"
-            fill="none" stroke="#9895D8" strokeWidth="1" opacity="0"/>
+        <g style={{ cursor: "pointer" }} onClick={() => setLocalActive(2)}>
           <circle cx="540" cy="118" r="50" fill="none" stroke="#9895D8" strokeWidth="2" opacity="0.55"/>
-          <circle className="jcp-fill-circle" cx="540" cy="118" r="44"
+          <circle cx="540" cy="118" r="44"
             fill="#6B63D8" opacity={isActive(2) ? 0.92 : 0.12}/>
           {/* Bar chart icon centred at 540,118 */}
           <g transform="translate(526,105)" fill="none"
