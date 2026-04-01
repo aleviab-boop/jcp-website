@@ -1043,3 +1043,6 @@
 - [x] Gap 4: FeatureSplitSection — Foundation/Progress thin bar active indicator added (left border per spec)
 - [x] Gap 5: FAQ — open state border-radius corrected from 12px to 16px per spec
 - [x] Gap 6: Unused sections added to product pages — FiftyFifty, Bento, Quote, CaseStudyAndSuccessStories now used in EcommerceSolutions, OrderManagement, AIForCommerce, CatalogManagement, MarketingPromotions
+
+## Blog Page Crash Fix
+- [x] Fix React error #310 (hooks rules violation) on /blog page — moved useSEO hook before early returns in BlogDetail.tsx
