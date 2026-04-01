@@ -883,3 +883,39 @@
 
 ## Section Cut-off Fix
 - [x] Fix "One platform. Every commerce motion." section heading being cut off at the top (PlatformInAction / Three Pillars section) — set sticky top to 108px (header+chapternav height) and height to calc(100vh - 108px)
+
+## PlatformInAction Full Visibility Fix
+- [ ] Restructure PlatformInAction sticky panel so heading, graphic, progress bar, and detail cards are all fully visible without clipping
+
+## Jio Design System — 20 Sections + 7 Foundation Components (SECTION_AUDIT.md)
+- [ ] Set up --jio-* CSS variables in index.css (colors, typography, spacing tokens)
+- [ ] Foundation/Button — primary/secondary, size, state, variant, onDarkBg
+- [ ] Foundation/Label — size, onDarkBg, left/right icon
+- [ ] Foundation/Pointer — pointer/check, showSubtext, onDarkBg
+- [ ] Foundation/Pagination — device, type, onDarkBg
+- [ ] Foundation/Search — device, state
+- [ ] Foundation/Dropdown — device, state, options
+- [ ] Foundation/InputField — device, type, state
+- [ ] Section 1: RichIconSection — stacked, desktop/mobile, toggle tabs, expandable icon cards
+- [ ] Section 2: SelectorTab — default/only-text/only-icon, web/mobile, onDarkBg
+- [ ] Section 3: FullWidthText — center/left, desktop/mobile, onDarkBg
+- [ ] Section 4: FullWidthMedia — feature/text/cards, desktop/mobile
+- [ ] Section 5: Quote — desktop/mobile, avatar, author
+- [ ] Section 6: FiftyFifty — imagePosition left/right, desktop/mobile
+- [ ] Section 6b: IndexFiftyFifty — stack/wrap, desktop/mobile, scrollable index
+- [ ] Section 7: Banner — imagePosition right/bottom/none, bgColor token
+- [ ] Section 8: IconBanners — with-icons/only-content/with-pointers, desktop/mobile
+- [ ] Section 9: Accordion — desktop (image left + accordion right), mobile (full width)
+- [ ] Section 10: FeatureSplitSection — progress bar steps, image left, onDarkBg
+- [ ] Section 11: Hero — imagePosition left/right, titleSize heading-s/m, desktop/mobile
+- [ ] Section 12: Bento — assymetric-horizontal/vertical/symmetric grid, desktop/mobile
+- [ ] Section 13: ProductCards — stacked/wrap, 2-grid/3-grid, tabbed filter
+- [ ] Section 14: Metrics — full-bleed/partial/partial-banner, desktop/mobile
+- [ ] Section 15: Footer — 5-column link grid, bottom bar, desktop/mobile
+- [ ] Section 16: Navigation — mega-menu with category sidebar + L3 items, 7 module variants
+- [ ] Section 17: CaseStudyAndSuccessStories — 3-card carousel, case-study/customer-stories
+- [ ] Section 18: Comparison — 2/3/4 column, feature groups with check/cross cells
+- [ ] Section 19: FAQ — accordion rows, open state bg #F3F5FF, desktop/mobile
+- [ ] Section 20: ContactUs — trusted/guided/thankyou, two-column split, form + success state
+- [ ] Wire all new sections into existing pages replacing old components
+- [ ] Run tests, save checkpoint

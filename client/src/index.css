@@ -75,6 +75,63 @@
 
 :root {
   --radius: 0.65rem;
+
+  /* ===== JIO DESIGN SYSTEM TOKENS ===== */
+  /* Typography */
+  --jio-font: 'Jio Type', system-ui, sans-serif;
+  --jio-heading-hero-size: 3rem;       /* 48px */
+  --jio-heading-m-size: 3.5rem;        /* 56px */
+  --jio-heading-s-size: 3rem;          /* 48px */
+  --jio-heading-mobile-m-size: 2rem;   /* 32px */
+  --jio-subsection-size: 1.5rem;       /* 24px */
+  --jio-body-para-l-size: 1.125rem;    /* 18px */
+  --jio-body-para-m-size: 1rem;        /* 16px */
+  --jio-body-para-s-size: 0.875rem;    /* 14px */
+  --jio-weight-regular: 400;
+  --jio-weight-medium: 500;
+  --jio-lh-tight: 1.2;
+  --jio-lh-normal: 1.4;
+  --jio-lh-relaxed: 1.5;
+  --jio-ls-tight: -0.02em;
+  --jio-ls-normal: -0.01em;
+
+  /* Colors */
+  --jio-color-heading: #131313;
+  --jio-color-subheading: #1C1E21;
+  --jio-color-body: #4B4F56;
+  --jio-color-muted: #8C919C;
+  --jio-color-primary: #3635F1;
+  --jio-color-primary-dark: #2A29C0;
+  --jio-color-primary-pale: #EEF0FE;
+  --jio-color-primary-light-bg: #E7E7FF;
+  --jio-color-bg: #FFFFFF;
+  --jio-color-bg-soft: #F1F3F5;
+  --jio-color-bg-card: #F7F8FA;
+  --jio-color-bg-faq-active: #F3F5FF;
+  --jio-color-border: #E5E7EB;
+  --jio-color-border-medium: #C5C9D2;
+  --jio-color-banner-purple: #E8E8FC;
+  --jio-color-banner-teal: #E6FAF7;
+  --jio-color-quote-bg: #F1F3F5;
+  --jio-color-white: #FFFFFF;
+
+  /* Spacing */
+  --jio-section-padding-desktop: 80px;
+  --jio-section-padding-mobile: 40px;
+  --jio-card-radius: 24px;
+  --jio-card-padding: 24px;
+  --jio-card-gap: 16px;
+  --jio-icon-size: 32px;
+  --jio-icon-radius: 4px;
+  --jio-btn-height: 40px;
+  --jio-btn-px: 16px;
+  --jio-btn-py: 12px;
+  --jio-label-radius: 40px;
+  --jio-banner-radius: 24px;
+  --jio-image-radius-wide: 32px;
+  --jio-image-radius-card: 24px;
+  --jio-avatar-size-desktop: 64px;
+  --jio-avatar-size-mobile: 56px;
   /* Light theme — jiocommerce.io palette */
   --background: oklch(1 0 0);
   --foreground: oklch(0.033 0.000 296.8);
