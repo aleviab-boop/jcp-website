@@ -1482,192 +1482,150 @@ function AnimatedHeadline() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   COMMERCE CYCLE ANIMATED GRAPHIC
+   COMMERCE CYCLE ANIMATED GRAPHIC  (new design — sell_fulfil_optimise)
    ═══════════════════════════════════════════════════════════════════════════ */
-const CYCLE_NODES = [
-  {
-    id: "sell",
-    label: "SELL",
-    title: "Commerce",
-    color: "#3635F1",
-    bg: "#EEF0FF",
-    icon: ShoppingBag,
-    metricLabel: "Conversion",
-    metricValues: ["3.2×", "3.1×", "3.3×", "3.2×", "3.0×"],
-    metricUnit: "lift",
-    cx: 120,
-  },
-  {
-    id: "fulfil",
-    label: "FULFIL",
-    title: "Operations",
-    color: "#6464FF",
-    bg: "#EDEDFF",
-    icon: Package,
-    metricLabel: "On-time",
-    metricValues: ["99.2%", "99.3%", "99.1%", "99.2%", "99.4%"],
-    metricUnit: "delivery",
-    cx: 480,
-  },
-  {
-    id: "optimise",
-    label: "OPTIMISE",
-    title: "Growth",
-    color: "#8B5CF6",
-    bg: "#F3EEFF",
-    icon: BarChart3,
-    metricLabel: "ROAS",
-    metricValues: ["2.8×", "2.9×", "2.7×", "2.8×", "3.0×"],
-    metricUnit: "return",
-    cx: 840,
-  },
-];
 
-// Animated data packet that travels along a cubic bezier path
-function DataPacket({ pathId, color, delay, duration }: { pathId: string; color: string; delay: number; duration: number }) {
-  return (
-    <motion.circle r="5" fill={color} opacity={0.9}
-      initial={{ offsetDistance: "0%", opacity: 0 }}
-      animate={{ offsetDistance: ["0%", "100%"], opacity: [0, 1, 1, 0] }}
-      transition={{ duration, delay, repeat: Infinity, repeatDelay: 0.4, ease: "easeInOut" }}
-      style={{ offsetPath: `path('${pathId}')` } as React.CSSProperties}
-    />
-  );
-}
+// CSS keyframe animations injected once via a <style> tag
+const CYCLE_CSS = `
+  @keyframes jcp-pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.08);opacity:0.85} }
+  @keyframes jcp-ripple { 0%{transform:scale(0.85);opacity:0.6} 100%{transform:scale(1.4);opacity:0} }
+  @keyframes jcp-dashflow { to{stroke-dashoffset:-24} }
+  .jcp-stage-active .jcp-fill-circle { animation: jcp-pulse 1.6s ease-in-out infinite; }
+  .jcp-stage-active .jcp-ripple1 { animation: jcp-ripple 1.6s ease-out infinite; }
+  .jcp-stage-active .jcp-ripple2 { animation: jcp-ripple 1.6s ease-out infinite 0.5s; }
+  .jcp-conn-flow { animation: jcp-dashflow 0.7s linear infinite; }
+  .jcp-conn-flow-rev { animation: jcp-dashflow 1.2s linear infinite reverse; }
+`;
 
 function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
-  const [metricIdx, setMetricIdx] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setMetricIdx(i => (i + 1) % 5), 2200);
-    return () => clearInterval(t);
-  }, []);
+  const [localActive, setLocalActive] = useState(activeIdx);
 
-  // SVG viewBox: 960 × 220
-  // Node centres: x=120, x=480, x=840; y=110
-  const nodeY = 110;
-  const nodeR = 52;
+  // Keep in sync with scroll-driven activeIdx but allow manual override
+  useEffect(() => { setLocalActive(activeIdx); }, [activeIdx]);
 
-  // Cubic bezier paths between nodes (for offsetPath)
-  const path1 = `M ${CYCLE_NODES[0].cx + nodeR} ${nodeY} C ${CYCLE_NODES[0].cx + 180} ${nodeY - 60}, ${CYCLE_NODES[1].cx - 180} ${nodeY - 60}, ${CYCLE_NODES[1].cx - nodeR} ${nodeY}`;
-  const path2 = `M ${CYCLE_NODES[1].cx + nodeR} ${nodeY} C ${CYCLE_NODES[1].cx + 180} ${nodeY - 60}, ${CYCLE_NODES[2].cx - 180} ${nodeY - 60}, ${CYCLE_NODES[2].cx - nodeR} ${nodeY}`;
-  // Return arc (below)
-  const pathReturn = `M ${CYCLE_NODES[2].cx} ${nodeY + nodeR} C ${CYCLE_NODES[2].cx + 40} ${nodeY + 100}, ${CYCLE_NODES[0].cx - 40} ${nodeY + 100}, ${CYCLE_NODES[0].cx} ${nodeY + nodeR}`;
+  const isActive = (i: number) => localActive === i;
 
   return (
-    <div className="w-full relative" style={{ maxWidth: 960, margin: "0 auto" }}>
-      <svg viewBox="0 0 960 220" className="w-full" style={{ overflow: "visible" }}>
+    <div className="w-full relative" style={{ maxWidth: 720, margin: "0 auto" }}>
+      {/* Inject keyframe CSS once */}
+      <style dangerouslySetInnerHTML={{ __html: CYCLE_CSS }} />
+
+      <svg id="jcp-sv" width="100%" viewBox="0 0 680 260" style={{ display: "block", overflow: "visible" }}>
         <defs>
-          {/* Gradient lines */}
-          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#3635F1" />
-            <stop offset="100%" stopColor="#6464FF" />
-          </linearGradient>
-          <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#6464FF" />
-            <stop offset="100%" stopColor="#8B5CF6" />
-          </linearGradient>
-          <linearGradient id="gradReturn" x1="100%" y1="0%" x2="0%" y2="0%">
-            <stop offset="0%" stopColor="#8B5CF6" />
-            <stop offset="100%" stopColor="#3635F1" />
-          </linearGradient>
-          {/* Glow filter */}
-          <filter id="glow">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
+          <marker id="jcp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#6B63D8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </marker>
         </defs>
 
-        {/* Connection paths */}
-        <path d={path1} fill="none" stroke="url(#grad1)" strokeWidth="2" strokeDasharray="6 4" opacity={0.5} />
-        <path d={path2} fill="none" stroke="url(#grad2)" strokeWidth="2" strokeDasharray="6 4" opacity={0.5} />
-        <path d={pathReturn} fill="none" stroke="url(#gradReturn)" strokeWidth="1.5" strokeDasharray="4 6" opacity={0.3} />
+        {/* Connector arcs */}
+        <path d="M 235 118 Q 295 68 345 118" fill="none" stroke="#6B63D8" strokeWidth="1.5"
+          strokeDasharray="5 4" markerEnd="url(#jcp-arr)" opacity="0.5"
+          className={isActive(0) || isActive(1) ? "jcp-conn-flow" : ""} />
+        <path d="M 435 118 Q 495 68 545 118" fill="none" stroke="#6B63D8" strokeWidth="1.5"
+          strokeDasharray="5 4" markerEnd="url(#jcp-arr)" opacity="0.5"
+          className={isActive(1) || isActive(2) ? "jcp-conn-flow" : ""} />
+        <path d="M 545 142 Q 340 215 135 142" fill="none" stroke="#6B63D8" strokeWidth="1"
+          strokeDasharray="4 4" markerEnd="url(#jcp-arr)" opacity="0.3"
+          className="jcp-conn-flow-rev" />
 
-        {/* Travelling data packets — multiple staggered */}
-        {[0, 0.9, 1.8].map((d, i) => (
-          <motion.circle key={`p1-${i}`} r={i === 0 ? 5 : 3.5} fill="#3635F1" opacity={0.85}
-            animate={{ offsetDistance: ["0%", "100%"], opacity: [0, 0.9, 0.9, 0] }}
-            transition={{ duration: 2.6, delay: d, repeat: Infinity, repeatDelay: 0.6, ease: "easeInOut" }}
-            style={{ offsetPath: `path('${path1}')` } as React.CSSProperties}
-          />
-        ))}
-        {[0.4, 1.3, 2.2].map((d, i) => (
-          <motion.circle key={`p2-${i}`} r={i === 0 ? 5 : 3.5} fill="#6464FF" opacity={0.85}
-            animate={{ offsetDistance: ["0%", "100%"], opacity: [0, 0.9, 0.9, 0] }}
-            transition={{ duration: 2.6, delay: d, repeat: Infinity, repeatDelay: 0.6, ease: "easeInOut" }}
-            style={{ offsetPath: `path('${path2}')` } as React.CSSProperties}
-          />
-        ))}
-        {[0.8, 1.9].map((d, i) => (
-          <motion.circle key={`pr-${i}`} r={3} fill="#8B5CF6" opacity={0.6}
-            animate={{ offsetDistance: ["0%", "100%"], opacity: [0, 0.6, 0.6, 0] }}
-            transition={{ duration: 3.5, delay: d, repeat: Infinity, repeatDelay: 1, ease: "easeInOut" }}
-            style={{ offsetPath: `path('${pathReturn}')` } as React.CSSProperties}
-          />
-        ))}
+        {/* ── SELL ── cx=140 cy=118 */}
+        <g className={`jcp-stage-wrap${isActive(0) ? " jcp-stage-active" : ""}`}
+           style={{ cursor: "pointer" }} onClick={() => setLocalActive(0)}>
+          <circle className="jcp-ripple1" cx="140" cy="118" r="55"
+            fill="none" stroke="#6B63D8" strokeWidth="1.5" opacity="0"/>
+          <circle className="jcp-ripple2" cx="140" cy="118" r="55"
+            fill="none" stroke="#6B63D8" strokeWidth="1" opacity="0"/>
+          <circle cx="140" cy="118" r="50" fill="none" stroke="#6B63D8" strokeWidth="2" opacity="0.55"/>
+          <circle className="jcp-fill-circle" cx="140" cy="118" r="44"
+            fill={isActive(0) ? "#6B63D8" : "#6B63D8"}
+            opacity={isActive(0) ? 0.92 : 0.13}/>
+          {/* Storefront icon centred at 140,118 */}
+          <g transform="translate(126,105)" fill="none"
+            stroke={isActive(0) ? "#fff" : "#6B63D8"}
+            strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="2" y="12" width="24" height="14" rx="1.5"
+              fill={isActive(0) ? "rgba(255,255,255,0.18)" : "rgba(107,99,216,0.18)"}
+              stroke={isActive(0) ? "#fff" : "#6B63D8"}/>
+            <path d="M0 12 L3.5 3 h21 l3.5 9"/>
+            <path d="M0 12 Q3.5 17 7 12 Q10.5 7 14 12 Q17.5 17 21 12 Q24.5 7 28 12"/>
+            <rect x="10" y="17" width="8" height="9" rx="1"
+              fill={isActive(0) ? "rgba(255,255,255,0.25)" : "rgba(107,99,216,0.25)"}
+              stroke={isActive(0) ? "#fff" : "#6B63D8"}/>
+          </g>
+          <text fontSize="11" fill="#6B63D8" textAnchor="middle" x="140" y="56"
+            fontFamily="Inter, sans-serif" letterSpacing="2" fontWeight="500">SELL</text>
+          <text fontSize="13" fill={isActive(0) ? "#fff" : "#3d3b8e"} textAnchor="middle" x="140" y="184"
+            fontFamily="Inter, sans-serif" fontWeight="500">Commerce</text>
+          <text fontSize="11" fill={isActive(0) ? "#c8c6f0" : "#9895cc"} textAnchor="middle" x="140" y="199"
+            fontFamily="Inter, sans-serif">Conversion</text>
+        </g>
 
-        {/* Nodes */}
-        {CYCLE_NODES.map((node, i) => {
-          const Icon = node.icon;
-          const isActive = activeIdx === i;
-          return (
-            <g key={node.id}>
-              {/* Outer glow ring when active */}
-              {isActive && (
-                <motion.circle cx={node.cx} cy={nodeY} r={nodeR + 14}
-                  fill="none" stroke={node.color} strokeWidth="1.5" opacity={0.25}
-                  animate={{ r: [nodeR + 14, nodeR + 22, nodeR + 14], opacity: [0.25, 0.08, 0.25] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                />
-              )}
-              {/* Pulse ring */}
-              <motion.circle cx={node.cx} cy={nodeY} r={nodeR + 6}
-                fill="none" stroke={node.color} strokeWidth={isActive ? 2 : 1}
-                opacity={isActive ? 0.4 : 0.15}
-                animate={{ r: [nodeR + 6, nodeR + 12, nodeR + 6], opacity: isActive ? [0.4, 0.1, 0.4] : [0.15, 0.05, 0.15] }}
-                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.5 }}
-              />
-              {/* Node circle */}
-              <motion.circle cx={node.cx} cy={nodeY} r={nodeR}
-                fill={isActive ? node.color : node.bg}
-                stroke={node.color} strokeWidth={isActive ? 0 : 1.5}
-                filter={isActive ? "url(#glow)" : undefined}
-                animate={{ scale: isActive ? 1.08 : 1 }}
-                transition={{ duration: 0.5, ease: EASE }}
-                style={{ transformOrigin: `${node.cx}px ${nodeY}px` }}
-              />
-              {/* Label above */}
-              <text x={node.cx} y={nodeY - nodeR - 16} textAnchor="middle"
-                fontSize="9" fontWeight="700" letterSpacing="1.5"
-                fill={node.color} fontFamily="Inter, sans-serif">
-                {node.label}
-              </text>
-              {/* Title below */}
-              <text x={node.cx} y={nodeY + nodeR + 18} textAnchor="middle"
-                fontSize="11" fontWeight="600" fill="#141414" fontFamily="Inter, sans-serif">
-                {node.title}
-              </text>
-              {/* Metric below title */}
-              <text x={node.cx} y={nodeY + nodeR + 32} textAnchor="middle"
-                fontSize="9" fill="#6B7280" fontFamily="Inter, sans-serif">
-                {node.metricLabel}:
-              </text>
-              {/* Animated metric value */}
-              <AnimatePresence mode="wait">
-                <motion.text key={`${node.id}-${metricIdx}`}
-                  x={node.cx} y={nodeY + nodeR + 44} textAnchor="middle"
-                  fontSize="11" fontWeight="700" fill={node.color} fontFamily="Inter, sans-serif"
-                  initial={{ opacity: 0, y: nodeY + nodeR + 50 }}
-                  animate={{ opacity: 1, y: nodeY + nodeR + 44 }}
-                  exit={{ opacity: 0, y: nodeY + nodeR + 38 }}
-                  transition={{ duration: 0.35 }}
-                >
-                  {node.metricValues[metricIdx]}
-                </motion.text>
-              </AnimatePresence>
-            </g>
-          );
-        })}
+        {/* ── FULFIL ── cx=340 cy=118 */}
+        <g className={`jcp-stage-wrap${isActive(1) ? " jcp-stage-active" : ""}`}
+           style={{ cursor: "pointer" }} onClick={() => setLocalActive(1)}>
+          <circle className="jcp-ripple1" cx="340" cy="118" r="60"
+            fill="none" stroke="#4B45C2" strokeWidth="1.5" opacity="0"/>
+          <circle className="jcp-ripple2" cx="340" cy="118" r="60"
+            fill="none" stroke="#4B45C2" strokeWidth="1" opacity="0"/>
+          <circle cx="340" cy="118" r="55" fill="none" stroke="#4B45C2" strokeWidth="2" opacity="0.65"/>
+          <circle className="jcp-fill-circle" cx="340" cy="118" r="48"
+            fill="#4B45C2" opacity={isActive(1) ? 0.95 : 0.75}/>
+          {/* Package icon centred at 340,118 */}
+          <g transform="translate(326,104)" fill="none" stroke="#fff"
+            strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M14 1 L27 8 L27 22 L14 29 L1 22 L1 8 Z" fill="#fff" fillOpacity="0.15"/>
+            <line x1="14" y1="1" x2="14" y2="29"/>
+            <path d="M1 8 L14 15 L27 8"/>
+            <path d="M7.5 4.5 L20.5 11.5"/>
+          </g>
+          <text fontSize="11" fill="#4B45C2" textAnchor="middle" x="340" y="56"
+            fontFamily="Inter, sans-serif" letterSpacing="2" fontWeight="500">FULFIL</text>
+          <text fontSize="13" fill="#fff" textAnchor="middle" x="340" y="184"
+            fontFamily="Inter, sans-serif" fontWeight="500">Operations</text>
+          <text fontSize="11" fill="#c8c6f0" textAnchor="middle" x="340" y="199"
+            fontFamily="Inter, sans-serif">On-time</text>
+        </g>
+
+        {/* ── OPTIMISE ── cx=540 cy=118 */}
+        <g className={`jcp-stage-wrap${isActive(2) ? " jcp-stage-active" : ""}`}
+           style={{ cursor: "pointer" }} onClick={() => setLocalActive(2)}>
+          <circle className="jcp-ripple1" cx="540" cy="118" r="55"
+            fill="none" stroke="#9895D8" strokeWidth="1.5" opacity="0"/>
+          <circle className="jcp-ripple2" cx="540" cy="118" r="55"
+            fill="none" stroke="#9895D8" strokeWidth="1" opacity="0"/>
+          <circle cx="540" cy="118" r="50" fill="none" stroke="#9895D8" strokeWidth="2" opacity="0.55"/>
+          <circle className="jcp-fill-circle" cx="540" cy="118" r="44"
+            fill="#6B63D8" opacity={isActive(2) ? 0.92 : 0.12}/>
+          {/* Bar chart icon centred at 540,118 */}
+          <g transform="translate(526,105)" fill="none"
+            stroke={isActive(2) ? "#fff" : "#6B63D8"}
+            strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="0" y1="26" x2="28" y2="26"/>
+            <rect x="1" y="17" width="6" height="9" rx="1"
+              fill={isActive(2) ? "rgba(255,255,255,0.2)" : "rgba(107,99,216,0.2)"}
+              stroke={isActive(2) ? "#fff" : "#6B63D8"}/>
+            <rect x="11" y="10" width="6" height="16" rx="1"
+              fill={isActive(2) ? "rgba(255,255,255,0.3)" : "rgba(107,99,216,0.3)"}
+              stroke={isActive(2) ? "#fff" : "#6B63D8"}/>
+            <rect x="21" y="3" width="6" height="23" rx="1"
+              fill={isActive(2) ? "rgba(255,255,255,0.45)" : "rgba(107,99,216,0.45)"}
+              stroke={isActive(2) ? "#fff" : "#6B63D8"}/>
+            <path d="M4 20 Q10 13 14 11 Q19 9 24 4"
+              stroke={isActive(2) ? "#fff" : "#6B63D8"}
+              strokeWidth="1.4" strokeDasharray="2 2" fill="none"/>
+          </g>
+          <text fontSize="11" fill="#9895D8" textAnchor="middle" x="540" y="56"
+            fontFamily="Inter, sans-serif" letterSpacing="2" fontWeight="500">OPTIMISE</text>
+          <text fontSize="13" fill={isActive(2) ? "#fff" : "#3d3b8e"} textAnchor="middle" x="540" y="184"
+            fontFamily="Inter, sans-serif" fontWeight="500">Growth</text>
+          <text fontSize="11" fill={isActive(2) ? "#c8c6f0" : "#9895cc"} textAnchor="middle" x="540" y="199"
+            fontFamily="Inter, sans-serif">ROAS</text>
+        </g>
       </svg>
+
+      <p style={{ textAlign: "center", fontSize: 12, color: "#9895cc", marginTop: 4 }}>
+        Click a circle to preview activation
+      </p>
     </div>
   );
 }
