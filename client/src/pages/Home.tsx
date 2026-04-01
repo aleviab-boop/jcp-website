@@ -1695,9 +1695,8 @@ function ScrollStorySection() {
           <div className="absolute top-20 left-10 w-72 h-72 rounded-full blur-3xl liquis-blob liquis-blob-indigo" />
           <div className="absolute bottom-20 right-10 w-96 h-96 rounded-full blur-3xl liquis-blob liquis-blob-violet" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full blur-2xl" style={{ background: "rgba(100,100,255,0.05)", position: "absolute" }} />
-        </motion.div>
-
-        <div className="container relative">
+         </motion.div>
+        <div className="container relative pt-6">
           <div className="text-center mb-10">
             <h2 className="liquis-heading-lg mb-3" style={{ color: "#141414" }}>One platform. Every commerce motion.</h2>
             <p className="liquis-body max-w-xl mx-auto">Three pillars that cover the entire commerce lifecycle — from storefront to fulfilment to growth.</p>
