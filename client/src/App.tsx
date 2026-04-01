@@ -77,6 +77,7 @@ import DynamicLandingPage from "./pages/DynamicLandingPage";
 import AdminDashboard from "./pages/AdminDashboard";
 import ApprovalWorkflow from "./pages/ApprovalWorkflow";
 import Unsubscribe from "./pages/Unsubscribe";
+import SectionShowcase from "./pages/SectionShowcase";
 
 /** Scrolls to the top of the page on every route change. */
 function ScrollToTop() {
@@ -163,6 +164,7 @@ function Router() {
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/admin/approval" component={ApprovalWorkflow} />
       <Route path="/unsubscribe" component={Unsubscribe} />
+      <Route path="/sections" component={SectionShowcase} />
 
       {/* Fallback */}
       <Route path="/404" component={NotFound} />
