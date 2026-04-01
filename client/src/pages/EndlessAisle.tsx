@@ -1,66 +1,78 @@
 import SiteLayout from "@/components/SiteLayout";
-import { HeroSection, FeatureGrid, BenefitsSection, MetricsSection, FAQSection, CTASection } from "@/components/LandingPageSections";
-import { Infinity, Store, Smartphone, Package, BarChart3, Users } from "lucide-react";
+import { Hero, RichIconSection, FeatureSplitSection, Metrics, FAQ, Banner } from "@/sections";
+import { heroImages } from "@/lib/heroImages";
+import { Smartphone, Package, Store, BarChart3, Zap, Globe, ShoppingCart, Search, Shield } from "lucide-react";
 
 export default function EndlessAisle() {
   return (
     <SiteLayout>
-      <HeroSection
-        badge="Endless Aisle"
-        title="Never Lose a Sale to"
-        highlight="Out-of-Stock"
-        subtitle="Extend your in-store inventory digitally by giving store associates and customers access to your entire catalog, fulfilling orders from any location."
-        primaryCta={{ label: "Get Started", href: "/contact-us" }}
+      <Hero
+        label="Endless Aisle"
+        heading="Never Lose a Sale to"
+        accentText="Out-of-Stock"
+        subheading="Empower store associates to access your entire online catalog from any physical store. Let customers order any product for home delivery or store pickup, even when it's not on the shelf."
+        cta={{ label: "See Endless Aisle", href: "/contact-us" }}
         secondaryCta={{ label: "View Demo", href: "/contact-us" }}
-        stats={[
-          { value: "15%", label: "Revenue Uplift" },
-          { value: "Zero", label: "Lost Sales" },
-          { value: "100%", label: "Catalog Access" },
-        ]}
-        gradient="blue"
-          heroImageKey="endless-aisle"
+        trustBadges={["35% Revenue Lift", "Zero Lost Sales", "100% Catalog Access"]}
+        imageUrl={heroImages["endless-aisle"]}
+        imagePosition="right"
+        background="gradient"
       />
-      <FeatureGrid
-        badge="Capabilities"
-        title="Your Entire Catalog, Everywhere"
-        subtitle="Bridge the gap between online and offline by making your full product range available at every touchpoint."
+      <RichIconSection
+        label="Capabilities"
+        heading="Complete Endless Aisle Solution"
+        subheading="Bridge the gap between your physical and digital inventory to capture every sale opportunity."
+        cards={[
+          { icon: <Search className="w-5 h-5" />, title: "Full Catalog Access", body: "Store associates can search and browse your entire online catalog from any in-store device, including products not stocked locally." },
+          { icon: <ShoppingCart className="w-5 h-5" />, title: "In-Store Ordering", body: "Place orders for home delivery or alternate store pickup directly from the store floor with real-time inventory visibility." },
+          { icon: <Smartphone className="w-5 h-5" />, title: "Mobile Associate App", body: "Dedicated mobile app for store associates with product lookup, availability check, and order placement capabilities." },
+          { icon: <Package className="w-5 h-5" />, title: "Ship-from-Store", body: "Fulfill endless aisle orders from any store location, optimizing inventory utilization and reducing delivery times." },
+          { icon: <Store className="w-5 h-5" />, title: "Store Pickup Options", body: "Offer customers the choice of home delivery or pickup from any store location with real-time availability confirmation." },
+          { icon: <BarChart3 className="w-5 h-5" />, title: "Sales Attribution", body: "Track and attribute endless aisle sales to the originating store for accurate performance measurement and associate incentives." },
+          { icon: <Globe className="w-5 h-5" />, title: "Multi-Location Inventory", body: "Real-time visibility into inventory across all stores, warehouses, and DCs to fulfill orders from the optimal location." },
+          { icon: <Zap className="w-5 h-5" />, title: "Instant Availability Check", body: "Sub-second inventory queries across your entire network ensure associates always have accurate stock information." },
+          { icon: <Shield className="w-5 h-5" />, title: "Secure Payments", body: "Process payments in-store with integrated POS or send payment links to customers for self-service checkout." },
+        ]}
+        columns={3}
+        background="white"
+      />
+      <FeatureSplitSection
+        heading="Why Endless Aisle Matters"
         features={[
-          { icon: Infinity, title: "Infinite Inventory", description: "Access products from all warehouses, stores, and suppliers directly from the store floor — never say 'out of stock' again." },
-          { icon: Store, title: "In-Store Kiosks", description: "Self-service kiosks that let customers browse, compare, and order from the full catalog while in-store." },
-          { icon: Smartphone, title: "Associate App", description: "Mobile app for store associates to look up products, check availability, and place orders on behalf of customers." },
-          { icon: Package, title: "Ship-from-Anywhere", description: "Orders placed in-store can be fulfilled from the nearest warehouse, another store, or directly from suppliers." },
-          { icon: BarChart3, title: "Demand Insights", description: "Track which products are frequently requested but not stocked to optimize future inventory allocation." },
-          { icon: Users, title: "Customer Profiles", description: "Access customer purchase history and preferences to provide personalized recommendations in-store." },
+          { title: "Capture Lost Sales", body: "Convert customers who would otherwise leave empty-handed into sales with access to your full catalog." },
+          { title: "Increase Basket Size", body: "Associates can suggest complementary products from the full catalog, increasing average order value." },
+          { title: "Reduce Inventory Risk", body: "Carry less safety stock in each store while still offering the full assortment through virtual inventory." },
+          { title: "Improve Customer Satisfaction", body: "Customers leave satisfied knowing they can always get what they want, building loyalty and repeat visits." },
         ]}
+        background="soft"
       />
-      <BenefitsSection
-        title="Capture Every Sale"
-        benefits={[
-          { title: "Eliminate Lost Sales", description: "Convert out-of-stock situations into completed orders by fulfilling from alternative locations." },
-          { title: "Increase Average Order Value", description: "Expose customers to your full catalog, encouraging discovery of products not available on the shelf." },
-          { title: "Reduce Inventory Costs", description: "Carry less physical inventory in stores while still offering the complete product range." },
-          { title: "Enhanced Customer Experience", description: "Customers get what they want, when they want it, regardless of local stock availability." },
-        ]}
-      />
-      <MetricsSection
-        title="Proven Results"
+      <Metrics
+        heading="Endless Aisle Impact"
         metrics={[
-          { value: "15%", label: "Revenue Uplift" },
-          { value: "0%", label: "Lost Sales" },
-          { value: "30%", label: "Higher AOV" },
-          { value: "95%", label: "Customer Satisfaction" },
+          { value: "35%", label: "Revenue Lift" },
+          { value: "90%", label: "Stockout Recovery" },
+          { value: "20%", label: "Inventory Reduction" },
+          { value: "4.8/5", label: "Customer Satisfaction" },
         ]}
+        background="primary"
+        columns={4}
       />
-      <FAQSection faqs={[
-        { question: "How does the customer receive the order?", answer: "Customers can choose home delivery, ship-to-store for pickup, or same-day delivery from a nearby fulfillment location." },
-        { question: "Does it work with existing POS systems?", answer: "Yes, our endless aisle solution integrates with all major POS systems and can also work as a standalone kiosk or tablet app." },
-        { question: "How is inventory availability shown?", answer: "Real-time inventory visibility across all locations with accurate availability and estimated delivery dates." },
-      ]} />
-      <CTASection
-        title="Unlock Your Full Revenue Potential"
-        subtitle="Stop losing sales to out-of-stock situations. Give every customer access to your entire product catalog."
-        primaryCta={{ label: "Schedule Demo", href: "/contact-us" }}
-        secondaryCta={{ label: "Learn More", href: "/in-store-commerce" }}
+      <FAQ
+        heading="Frequently Asked Questions"
+        items={[
+          { question: "How does inventory visibility work?", answer: "Real-time inventory feeds from all stores, warehouses, and DCs are aggregated and made available to associates in sub-second queries." },
+          { question: "Can customers use endless aisle themselves?", answer: "Yes, you can deploy customer-facing kiosks or QR codes that let shoppers browse and order from the full catalog independently." },
+          { question: "How are endless aisle orders fulfilled?", answer: "Orders can be fulfilled from any store, warehouse, or DC based on availability and proximity rules you configure." },
+          { question: "How is sales attribution handled?", answer: "Each endless aisle sale is attributed to the originating store and associate for performance tracking and incentive calculations." },
+        ]}
+        background="white"
+      />
+      <Banner
+        variant="purple"
+        heading="Never Lose Another Sale"
+        subheading="See how Endless Aisle can help your stores capture every sales opportunity."
+        cta={{ label: "Request a Demo", href: "/contact-us" }}
+        secondaryCta={{ label: "View Case Studies", href: "/case-studies" }}
       />
     </SiteLayout>
   );

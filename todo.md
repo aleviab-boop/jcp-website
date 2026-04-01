@@ -937,3 +937,61 @@
 - [x] Create SectionShowcase page at /sections demonstrating all 21 components
 - [x] Register /sections route in App.tsx
 - [x] TypeScript 0 errors, vitest 21 tests passing
+
+## Migrate 26 Legacy LandingPageSections Pages
+- [ ] Migrate AIForCommerce.tsx
+- [ ] Migrate AbandonedCart.tsx
+- [ ] Migrate Architecture.tsx
+- [ ] Migrate CartCheckout.tsx
+- [ ] Migrate CatalogManagement.tsx
+- [ ] Migrate Channels.tsx
+- [ ] Migrate CoPilot.tsx
+- [ ] Migrate EcommerceSolutions.tsx
+- [ ] Migrate EndlessAisle.tsx
+- [ ] Migrate ExtensionEcosystem.tsx
+- [ ] Migrate FulfillmentOptimization.tsx
+- [ ] Migrate GlobalCommerce.tsx
+- [ ] Migrate InStoreCommerce.tsx
+- [ ] Migrate InventoryAggregation.tsx
+- [ ] Migrate MarketingPromotions.tsx
+- [ ] Migrate ModularAPI.tsx
+- [ ] Migrate MultiStorefront.tsx
+- [ ] Migrate OmniPOS.tsx
+- [ ] Migrate OrderManagement.tsx
+- [ ] Migrate OrderRouting.tsx
+- [ ] Migrate PickAndPack.tsx
+- [ ] Migrate ProfessionalServices.tsx
+- [ ] Migrate ReturnRefund.tsx
+- [ ] Migrate SupplyChainLogistics.tsx
+- [ ] Migrate TransportManagement.tsx
+- [ ] Migrate WarehouseManagement.tsx
+
+## Migrate 26 Legacy LandingPageSections Pages
+- [x] Migrate AIForCommerce
+- [x] Migrate AbandonedCart
+- [x] Migrate Architecture
+- [x] Migrate CartCheckout
+- [x] Migrate CatalogManagement
+- [x] Migrate Channels
+- [x] Migrate CoPilot
+- [x] Migrate EcommerceSolutions
+- [x] Migrate EndlessAisle
+- [x] Migrate ExtensionEcosystem
+- [x] Migrate FulfillmentOptimization
+- [x] Migrate GlobalCommerce
+- [x] Migrate InStoreCommerce
+- [x] Migrate InventoryAggregation
+- [x] Migrate MarketingPromotions
+- [x] Migrate ModularAPI
+- [x] Migrate MultiStorefront
+- [x] Migrate OmniPOS
+- [x] Migrate OrderManagement
+- [x] Migrate OrderRouting
+- [x] Migrate PickAndPack
+- [x] Migrate ProfessionalServices
+- [x] Migrate ReturnRefund
+- [x] Migrate SupplyChainLogistics
+- [x] Migrate TransportManagement
+- [x] Migrate WarehouseManagement
+- [x] Make FeatureSplitSectionProps.imageUrl optional (supports text-only layout)
+- [x] TypeScript 0 errors, 21 tests passing

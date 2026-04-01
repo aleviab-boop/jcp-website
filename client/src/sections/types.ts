@@ -170,7 +170,7 @@ export interface FeatureSplitSectionProps {
   label?: string;
   heading: string;
   subheading?: string;
-  imageUrl: string;
+  imageUrl?: string;
   imageAlt?: string;
   imagePosition?: 'left' | 'right';
   features: FeatureSplitItem[];
