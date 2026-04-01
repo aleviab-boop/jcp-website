@@ -1486,15 +1486,26 @@ function AnimatedHeadline() {
    ═══════════════════════════════════════════════════════════════════════════ */
 
 // CSS keyframe animations injected once via a <style> tag
+// The orbit dot travels the full closed loop:
+//   Sell (cx=140) → arc up → Fulfil (cx=340) → arc up → Optimise (cx=540) → arc down → back to Sell
+// Path is defined as a single continuous cubic-bezier string used in both CSS offset-path and SVG <path>.
+const ORBIT_PATH = "M 135 118 Q 295 48 345 118 Q 495 48 545 118 Q 340 218 135 142";
+
 const CYCLE_CSS = `
   @keyframes jcp-pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.08);opacity:0.85} }
   @keyframes jcp-ripple { 0%{transform:scale(0.85);opacity:0.6} 100%{transform:scale(1.4);opacity:0} }
   @keyframes jcp-dashflow { to{stroke-dashoffset:-24} }
+  @keyframes jcp-orbitdot { 0%{offset-distance:0%} 100%{offset-distance:100%} }
   .jcp-stage-active .jcp-fill-circle { animation: jcp-pulse 1.6s ease-in-out infinite; }
   .jcp-stage-active .jcp-ripple1 { animation: jcp-ripple 1.6s ease-out infinite; }
   .jcp-stage-active .jcp-ripple2 { animation: jcp-ripple 1.6s ease-out infinite 0.5s; }
   .jcp-conn-flow { animation: jcp-dashflow 0.7s linear infinite; }
   .jcp-conn-flow-rev { animation: jcp-dashflow 1.2s linear infinite reverse; }
+  .jcp-orbit-dot {
+    offset-path: path('${ORBIT_PATH}');
+    offset-distance: 0%;
+    animation: jcp-orbitdot 2.4s linear infinite;
+  }
 `;
 
 function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
@@ -1621,10 +1632,31 @@ function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
           <text fontSize="11" fill={isActive(2) ? "#c8c6f0" : "#9895cc"} textAnchor="middle" x="540" y="199"
             fontFamily="Inter, sans-serif">ROAS</text>
         </g>
+
+        {/* ── Orbit dot — travels the full closed loop continuously ── */}
+        <defs>
+          <filter id="jcp-dot-glow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <radialGradient id="jcp-dot-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#fff" stopOpacity="1" />
+            <stop offset="100%" stopColor="#4B45C2" stopOpacity="0.9" />
+          </radialGradient>
+        </defs>
+        {/* Outer glow halo */}
+        <circle r="9" fill="#4B45C2" opacity="0.25" filter="url(#jcp-dot-glow)"
+          className="jcp-orbit-dot" />
+        {/* Core dot */}
+        <circle r="5.5" fill="url(#jcp-dot-grad)" filter="url(#jcp-dot-glow)"
+          className="jcp-orbit-dot" />
+        {/* Bright centre pinpoint */}
+        <circle r="2" fill="#fff" opacity="0.95"
+          className="jcp-orbit-dot" />
       </svg>
 
       <p style={{ textAlign: "center", fontSize: 12, color: "#9895cc", marginTop: 4 }}>
-        Click a circle to preview activation
+        Click a circle to activate
       </p>
     </div>
   );
