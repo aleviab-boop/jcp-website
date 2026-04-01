@@ -1689,7 +1689,7 @@ function ScrollStorySection() {
 
   return (
     <div ref={containerRef} id="scroll-story" className="relative" style={{ height: "300vh" }}>
-      <div className="sticky top-0 h-screen flex items-center overflow-hidden" style={{ background: "#F7F8FA" }}>
+      <div className="sticky flex items-center" style={{ top: "108px", height: "calc(100vh - 108px)", background: "#F7F8FA", overflow: "clip" }}>
         {/* Subtle background blobs */}
         <motion.div className="absolute inset-0 pointer-events-none" style={{ y: bgY }}>
           <div className="absolute top-20 left-10 w-72 h-72 rounded-full blur-3xl liquis-blob liquis-blob-indigo" />

@@ -880,3 +880,6 @@
 
 ## Hero Banner Spacing Fix
 - [x] Removed min-h-screen and flex items-center from hero section; changed inner container from py-24 md:py-32 to pt-10 pb-14 to eliminate dead space below trust badges
+
+## Section Cut-off Fix
+- [x] Fix "One platform. Every commerce motion." section heading being cut off at the top (PlatformInAction / Three Pillars section) — set sticky top to 108px (header+chapternav height) and height to calc(100vh - 108px)
