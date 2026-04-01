@@ -1893,11 +1893,10 @@ function WhatsNewSection() {
               exit={{ opacity: 0, x: -40 }}
               transition={{ duration: 0.32, ease: EASE }}
               className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
-              style={{ minHeight: 340 }}
             >
               {isLoading
                 ? Array.from({ length: CARDS_PER_PAGE }).map((_, i) => (
-                    <div key={i} className="liquis-card p-6 animate-pulse" style={{ minHeight: 320 }}>
+                    <div key={i} className="liquis-card p-6 animate-pulse">
                       <div className="h-4 w-24 bg-gray-200 rounded mb-4" />
                       <div className="h-5 w-full bg-gray-200 rounded mb-2" />
                       <div className="h-4 w-3/4 bg-gray-200 rounded" />
@@ -1929,7 +1928,7 @@ function WhatsNewSection() {
                         <TiltCard intensity={4} className="h-full">
                           <div
                             className="liquis-card p-6 h-full flex flex-col gap-3"
-                            style={{ borderTop: `3px solid ${catColor}`, minHeight: 320 }}
+                            style={{ borderTop: `3px solid ${catColor}` }}
                           >
                             {/* Category badge + date */}
                             <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -1956,7 +1955,7 @@ function WhatsNewSection() {
                             </h3>
 
                             {/* Summary — clamped to 4 lines so all cards stay the same height */}
-                            <p className="text-sm text-gray-600 leading-relaxed flex-1" style={{ display: "-webkit-box", WebkitLineClamp: 5, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                            <p className="text-sm text-gray-600 leading-relaxed flex-1">
                               {displaySummary}
                             </p>
 
