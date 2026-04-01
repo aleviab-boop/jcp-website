@@ -2027,7 +2027,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           HERO — Liquis-style light theme
          ══════════════════════════════════════════════════════════════════════ */}
-      <section className="relative min-h-screen flex items-center overflow-hidden liquis-hero-bg pt-20">
+      <section className="relative overflow-hidden liquis-hero-bg pt-20">
         {/* Paint blob decorations */}
         <div className="liquis-blob liquis-blob-indigo animate-blob-float" style={{ width: 520, height: 520, top: "-10%", right: "-8%", opacity: 0.18 }} />
         <div className="liquis-blob liquis-blob-violet animate-blob-float-delay" style={{ width: 380, height: 380, bottom: "5%", left: "-6%", opacity: 0.14 }} />
@@ -2035,7 +2035,7 @@ export default function Home() {
         {/* Floating particle field */}
         <ParticleField />
 
-        <div className="container relative z-10 py-24 md:py-32">
+        <div className="container relative z-10 pt-10 pb-14">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left: text */}
             <div>

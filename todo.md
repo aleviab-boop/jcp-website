@@ -877,3 +877,6 @@
 ## Image Cropping Fix
 - [x] Audit all image containers in LandingPageSections, HeroImage, and landing pages for cropping issues
 - [x] Fix hero/section images so they display fully without being cut off (switched from fixed-height+object-cover to w-full h-auto block across LandingPageSections, HeroImage, HeroBanner, BlogDetail, Blog, Home WhatsNew cards)
+
+## Hero Banner Spacing Fix
+- [x] Removed min-h-screen and flex items-center from hero section; changed inner container from py-24 md:py-32 to pt-10 pb-14 to eliminate dead space below trust badges
