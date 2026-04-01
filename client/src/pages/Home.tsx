@@ -1867,7 +1867,24 @@ function WhatsNewSection() {
             </>
           )}
 
-          {/* Card viewport — fixed height, no overflow */}
+          {/* Card viewport — drag/swipe wrapper for mobile */}
+          <motion.div
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.12}
+            onDragEnd={(_e, info) => {
+              const SWIPE_THRESHOLD = 60;   // px offset
+              const VEL_THRESHOLD   = 300;  // px/s velocity
+              if (info.offset.x < -SWIPE_THRESHOLD || info.velocity.x < -VEL_THRESHOLD) {
+                goTo(clampedIndex + 1);
+              } else if (info.offset.x > SWIPE_THRESHOLD || info.velocity.x > VEL_THRESHOLD) {
+                goTo(clampedIndex - 1);
+              }
+            }}
+            style={{ cursor: totalPages > 1 ? "grab" : "default", touchAction: "pan-y" }}
+            whileDrag={{ cursor: "grabbing" }}
+          >
+          {/* Card grid — fixed height, no overflow */}
           <AnimatePresence mode="wait">
             <motion.div
               key={`${activeCategory}-${clampedIndex}`}
@@ -1956,6 +1973,7 @@ function WhatsNewSection() {
                   })}
             </motion.div>
           </AnimatePresence>
+          </motion.div>{/* end drag wrapper */}
 
           {/* Dot pagination */}
           {totalPages > 1 && (
