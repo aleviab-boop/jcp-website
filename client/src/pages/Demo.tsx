@@ -122,7 +122,7 @@ export default function Demo() {
                 className="flex gap-3"
               >
                 <div className="w-6 h-6 rounded-full bg-[#EEF0FF] flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <CheckCircle2 size={14} className="text-[#3635F1]" />
+                  <CheckCircle2 className="text-[#3635F1]" />
                 </div>
                 <div>
                   <div className="font-semibold text-gray-900 text-sm">{item.title}</div>
@@ -136,7 +136,7 @@ export default function Demo() {
           <div className="flex flex-wrap gap-4">
             {TRUST_ITEMS.map(({ icon: Icon, label }) => (
               <div key={label} className="flex items-center gap-2 text-xs text-gray-500">
-                <Icon size={14} className="text-[#3635F1]" />
+                <Icon className="text-[#3635F1]" />
                 {label}
               </div>
             ))}
@@ -158,10 +158,10 @@ export default function Demo() {
                   <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                     i < step ? "bg-[#3635F1] text-white" : i === step ? "bg-[#3635F1] text-white ring-4 ring-[#EEF0FF]" : "bg-gray-100 text-gray-400"
                   }`}>
-                    {i < step ? <CheckCircle2 size={14} /> : i + 1}
+                    {i < step ? <CheckCircle2 /> : i + 1}
                   </div>
                   <span className={`text-sm font-medium ${i === step ? "text-gray-900" : "text-gray-400"}`}>{label}</span>
-                  {i < STEPS.length - 1 && <ChevronRight size={14} className="text-gray-300 mx-1" />}
+                  {i < STEPS.length - 1 && <ChevronRight className="text-gray-300 mx-1" />}
                 </div>
               ))}
             </div>
@@ -191,7 +191,7 @@ export default function Demo() {
                             : "border-gray-100 hover:border-gray-200 bg-gray-50"
                         }`}
                       >
-                        <Icon size={18} className={selectedUseCase === id ? "text-[#3635F1]" : "text-gray-400"} />
+                        <Icon className={selectedUseCase === id ? "text-[#3635F1]" : "text-gray-400"} />
                         <div className="font-semibold text-gray-900 text-sm mt-2">{label}</div>
                         <div className="text-gray-500 text-xs mt-0.5 leading-snug">{desc}</div>
                       </button>
@@ -221,7 +221,7 @@ export default function Demo() {
                       <div key={key}>
                         <label className="block text-sm font-medium text-gray-700 mb-1.5">{label}</label>
                         <div className="relative">
-                          <Icon size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                          <Icon className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                           <input
                             type={type}
                             placeholder={placeholder}
@@ -238,7 +238,7 @@ export default function Demo() {
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1.5">Anything specific you'd like to cover? (optional)</label>
                       <div className="relative">
-                        <MessageSquare size={15} className="absolute left-3 top-3 text-gray-400" />
+                        <MessageSquare className="absolute left-3 top-3 text-gray-400" />
                         <textarea
                           placeholder="e.g. We have 200 stores and want to see how the POS integrates with our existing ERP..."
                           value={form.message}
@@ -267,7 +267,7 @@ export default function Demo() {
                     transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
                     className="w-20 h-20 rounded-full bg-[#EEF0FF] flex items-center justify-center mx-auto mb-6"
                   >
-                    <CheckCircle2 size={40} className="text-[#3635F1]" />
+                    <CheckCircle2 className="text-[#3635F1]" />
                   </motion.div>
                   <h2 className="text-2xl font-bold text-gray-900 mb-3">You're booked in.</h2>
                   <p className="text-gray-500 text-base mb-2">
@@ -282,7 +282,7 @@ export default function Demo() {
                     </Link>
                     <Link href="/case-studies">
                       <button className="px-6 py-2.5 rounded-xl bg-[#3635F1] text-white text-sm font-semibold hover:bg-[#2a29d4] transition-colors flex items-center gap-2">
-                        Read case studies <ArrowRight size={14} />
+                        Read case studies <ArrowRight />
                       </button>
                     </Link>
                   </div>
@@ -298,7 +298,7 @@ export default function Demo() {
                     onClick={() => setStep(s => s - 1)}
                     className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
                   >
-                    <ArrowLeft size={14} /> Back
+                    <ArrowLeft /> Back
                   </button>
                 ) : <div />}
                 <button
@@ -307,7 +307,7 @@ export default function Demo() {
                   className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#3635F1] text-white text-sm font-semibold hover:bg-[#2a29d4] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {submitMutation.isPending ? "Submitting…" : step === 1 ? "Request Demo" : "Next"}
-                  {!submitMutation.isPending && <ArrowRight size={14} />}
+                  {!submitMutation.isPending && <ArrowRight />}
                 </button>
               </div>
             )}

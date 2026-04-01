@@ -1,127 +1,34 @@
 import React, { useState } from 'react';
-import type { FaqProps, FaqItem } from '../types';
-import { JioButton, JioLabel } from '../Foundation';
-import { Plus, Minus } from 'lucide-react';
-
-function FaqItemComponent({ item, isOpen, onToggle }: { item: FaqItem; isOpen: boolean; onToggle: () => void }) {
+import type { FAQProps } from '../types';
+const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+export function FAQ({ device='desktop', showSubtext=true, title, subtext, items }: FAQProps) {
+  const [openIdx, setOpenIdx] = useState<number|null>(items.findIndex(i=>i.defaultOpen)>=0?items.findIndex(i=>i.defaultOpen):null);
+  const vp = device==='mobile'?40:80;
   return (
-    <div
-      className={`rounded-2xl border transition-all duration-200 ${
-        isOpen
-          ? 'bg-[#F3F5FF] border-[#3635F1]/20 shadow-sm'
-          : 'bg-white border-[#E5E7EB] hover:border-[#C5C9D2]'
-      }`}
-    >
-      <button
-        type="button"
-        onClick={onToggle}
-        className="w-full flex items-start justify-between gap-4 p-6 text-left"
-      >
-        <span
-          className="font-medium text-[#1C1E21] flex-1"
-          style={{ fontFamily: 'var(--jio-font)', fontSize: '1.125rem', lineHeight: 1.4, letterSpacing: '-0.01em' }}
-        >
-          {item.question}
-        </span>
-        <span className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-colors duration-150 ${isOpen ? 'bg-[#3635F1] text-white' : 'bg-[#E5E7EB] text-[#8C919C]'}`}>
-          {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-        </span>
-      </button>
-      {isOpen && (
-        <div className="px-6 pb-6 pt-0">
-          <p className="text-sm text-[#4B4F56] leading-relaxed" style={{ fontFamily: 'var(--jio-font)' }}>
-            {item.answer}
-          </p>
+    <section style={{paddingTop:vp,paddingBottom:vp,fontFamily:F,background:'#fff'}}>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10">
+          <h2 style={{fontFamily:F,fontSize:device==='mobile'?'clamp(1.5rem,5vw,2rem)':'clamp(2rem,3.5vw,2.75rem)',fontWeight:500,lineHeight:1.15,letterSpacing:'-0.02em',color:'#131313',margin:0}}>{title}</h2>
+          {showSubtext&&subtext&&<p className="mt-4" style={{fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'#4B4F56'}}>{subtext}</p>}
         </div>
-      )}
-    </div>
-  );
-}
-
-export function FAQ({ label, heading, subheading, items, showCategories = false, background = 'white', cta }: FaqProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const bg = background === 'soft' ? 'bg-[#F1F3F5]' : 'bg-white';
-
-  const categories = showCategories ? Array.from(new Set(items.map(i => i.category).filter(Boolean))) as string[] : [];
-  const filteredItems = activeCategory ? items.filter(i => i.category === activeCategory) : items;
-
-  return (
-    <section className={`${bg} py-20`}>
-      <div className="max-w-[1184px] mx-auto px-6">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          {label && <JioLabel label={label} size="small" className="mb-4" />}
-          <h2
-            style={{
-              fontFamily: 'var(--jio-font)',
-              fontSize: 'clamp(1.75rem, 3.5vw, 3rem)',
-              fontWeight: 500,
-              lineHeight: 1.2,
-              letterSpacing: '-0.02em',
-              color: '#131313',
-            }}
-          >
-            {heading}
-          </h2>
-          {subheading && (
-            <p className="mt-3 text-[#4B4F56]" style={{ fontFamily: 'var(--jio-font)', fontSize: '1rem', lineHeight: 1.5 }}>
-              {subheading}
-            </p>
-          )}
+        <div className="flex flex-col divide-y divide-[#E5E7EB]">
+          {items.map((item,i)=>{
+            const isOpen=openIdx===i;
+            return (
+              <div key={i} style={{background:isOpen?'#F3F5FF':'transparent',borderRadius:isOpen?12:0,margin:isOpen?'4px 0':0,padding:isOpen?'0 16px':0,transition:'all 0.2s'}}>
+                <button type="button" onClick={()=>setOpenIdx(isOpen?null:i)} className="w-full flex items-center justify-between gap-4 py-5 text-left" style={{background:'none',border:'none',cursor:'pointer'}}>
+                  <span style={{fontFamily:F,fontSize:'1rem',fontWeight:600,lineHeight:1.35,color:'#131313'}}>{item.question}</span>
+                  <span className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center" style={{background:isOpen?'#3635F1':'#F1F3F5',color:isOpen?'#fff':'#6B7280',transition:'all 0.15s'}}>
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                      <path d={isOpen?'M3 9l4-4 4 4':'M3 5l4 4 4-4'} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </span>
+                </button>
+                {isOpen&&<div className="pb-5"><p style={{fontFamily:F,fontSize:'0.9375rem',lineHeight:1.65,color:'#4B4F56',margin:0}}>{item.answer}</p></div>}
+              </div>
+            );
+          })}
         </div>
-
-        {/* Category filter */}
-        {showCategories && categories.length > 0 && (
-          <div className="flex flex-wrap justify-center gap-2 mb-8">
-            <button
-              type="button"
-              onClick={() => setActiveCategory(null)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-150 ${
-                activeCategory === null
-                  ? 'bg-[#3635F1] text-white'
-                  : 'bg-[#E7E7FF] text-[#3635F1] hover:bg-[#3635F1]/10'
-              }`}
-              style={{ fontFamily: 'var(--jio-font)' }}
-            >
-              All
-            </button>
-            {categories.map((cat, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-150 ${
-                  activeCategory === cat
-                    ? 'bg-[#3635F1] text-white'
-                    : 'bg-[#E7E7FF] text-[#3635F1] hover:bg-[#3635F1]/10'
-                }`}
-                style={{ fontFamily: 'var(--jio-font)' }}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* FAQ Items */}
-        <div className="max-w-3xl mx-auto space-y-3">
-          {filteredItems.map((item, i) => (
-            <FaqItemComponent
-              key={i}
-              item={item}
-              isOpen={openIndex === i}
-              onToggle={() => setOpenIndex(openIndex === i ? null : i)}
-            />
-          ))}
-        </div>
-
-        {/* CTA */}
-        {cta && (
-          <div className="flex justify-center mt-10">
-            <JioButton label={cta.label} href={cta.href} type="primary" onClick={cta.onClick} />
-          </div>
-        )}
       </div>
     </section>
   );

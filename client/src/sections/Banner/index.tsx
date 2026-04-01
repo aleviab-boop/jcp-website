@@ -1,56 +1,24 @@
 import React from 'react';
 import type { BannerProps } from '../types';
-import { JioButton } from '../Foundation';
-
-const variantStyles: Record<string, { bg: string; heading: string; body: string; label: string }> = {
-  purple: { bg: 'bg-[#E8E8FC]', heading: '#131313', body: '#4B4F56', label: '#3635F1' },
-  teal: { bg: 'bg-[#E6FAF7]', heading: '#131313', body: '#4B4F56', label: '#0D9488' },
-  dark: { bg: 'bg-[#131313]', heading: '#FFFFFF', body: 'rgba(255,255,255,0.7)', label: 'rgba(255,255,255,0.5)' },
-  image: { bg: 'bg-[#131313]', heading: '#FFFFFF', body: 'rgba(255,255,255,0.7)', label: 'rgba(255,255,255,0.5)' },
-};
-
-export function Banner({ variant = 'purple', label, heading, subheading, cta, secondaryCta, backgroundImage }: BannerProps) {
-  const style = variantStyles[variant] ?? variantStyles.purple;
-  const isDark = variant === 'dark' || variant === 'image';
-
+const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+export function Banner({ imagePosition='right', textAlign='left', device='desktop', bgColor='#EEF0FE', showImage=true, showPrimaryCta=true, showSecondaryCta=false, heading, body, imageSrc, primaryCta, secondaryCta }: BannerProps) {
+  const isCenter = textAlign==='center';
+  const isImgBottom = imagePosition==='bottom';
   return (
-    <section className="py-6 px-6">
-      <div className="max-w-[1184px] mx-auto">
-        <div
-          className={`relative overflow-hidden ${style.bg} flex flex-col md:flex-row items-center justify-between gap-8 px-10 py-12`}
-          style={{ borderRadius: 24 }}
-        >
-          {/* Background image overlay */}
-          {variant === 'image' && backgroundImage && (
-            <div className="absolute inset-0 z-0">
-              <img src={backgroundImage} alt="" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-black/50" />
+    <section style={{padding:device==='mobile'?'24px 16px':'40px 24px',fontFamily:F}}>
+      <div className="max-w-7xl mx-auto">
+        <div className="overflow-hidden" style={{borderRadius:24,background:bgColor,padding:device==='mobile'?24:48}}>
+          <div className={`flex ${isImgBottom?'flex-col':'flex-col lg:flex-row'} items-center gap-8 ${isCenter?'text-center':''}`}>
+            <div className={`flex flex-col gap-4 ${isCenter?'items-center':''} flex-1`}>
+              <h2 style={{fontFamily:F,fontSize:device==='mobile'?'clamp(1.375rem,5vw,1.75rem)':'clamp(1.75rem,3vw,2.5rem)',fontWeight:500,lineHeight:1.2,letterSpacing:'-0.02em',color:'#131313',margin:0}}>{heading}</h2>
+              <p style={{fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'#4B4F56',margin:0}}>{body}</p>
+              <div className={`flex flex-wrap gap-3 mt-2 ${isCenter?'justify-center':''}`}>
+                {showPrimaryCta&&primaryCta&&<a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white" style={{background:'#3635F1'}}>{primaryCta.label}</a>}
+                {showSecondaryCta&&secondaryCta&&<a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border" style={{borderColor:'#3635F1',color:'#3635F1'}}>{secondaryCta.label}</a>}
+              </div>
             </div>
-          )}
-
-          <div className="relative z-10 flex-1">
-            {label && (
-              <span className="inline-block mb-3 text-xs font-semibold tracking-widest uppercase"
-                style={{ fontFamily: 'var(--jio-font)', color: style.label }}>
-                {label}
-              </span>
-            )}
-            <h2 style={{ fontFamily: 'var(--jio-font)', fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', fontWeight: 500, lineHeight: 1.2, letterSpacing: '-0.02em', color: style.heading }}>
-              {heading}
-            </h2>
-            {subheading && (
-              <p className="mt-3" style={{ fontFamily: 'var(--jio-font)', fontSize: '1rem', lineHeight: 1.5, color: style.body }}>
-                {subheading}
-              </p>
-            )}
+            {showImage&&imageSrc&&imagePosition!=='none'&&<div className={`flex-shrink-0 ${isImgBottom?'w-full':'w-full lg:w-1/2'} rounded-2xl overflow-hidden`}><img src={imageSrc} alt={heading} className="w-full h-auto block"/></div>}
           </div>
-
-          {(cta || secondaryCta) && (
-            <div className="relative z-10 flex flex-wrap gap-3 flex-shrink-0">
-              {cta && <JioButton label={cta.label} href={cta.href} type={cta.type ?? 'primary'} onDarkBg={isDark} onClick={cta.onClick} />}
-              {secondaryCta && <JioButton label={secondaryCta.label} href={secondaryCta.href} type="secondary" onDarkBg={isDark} onClick={secondaryCta.onClick} />}
-            </div>
-          )}
         </div>
       </div>
     </section>

@@ -39,7 +39,7 @@ function TiraDashboard() {
   return (
     <div className="relative w-full rounded-2xl overflow-hidden" style={{ background: "#1A0A08", minHeight: 340 }}>
       <ScanLine color="#FF4B2B" opacity={0.07} speed={6} />
-      <GlowHalo color="#FF4B2B" size={260} opacity={0.07} x="20%" y="80%" />
+      <GlowHalo color="#FF4B2B" opacity={0.07} x="20%" y="80%" />
       <FloatingParticles color="#FF7043" count={6} />
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
         <div className="flex items-center gap-2">

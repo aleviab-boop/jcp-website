@@ -39,7 +39,7 @@ function JioMartDashboard() {
     <div className="relative w-full rounded-2xl overflow-hidden" style={{ background: "#0A0F1E", minHeight: 340 }}>
       <ScanLine color="#E8001D" opacity={0.08} speed={5} />
       <FloatingParticles color="#E8001D" count={8} />
-      <GlowHalo color="#E8001D" size={280} opacity={0.06} x="80%" y="20%" />
+      <GlowHalo color="#E8001D" opacity={0.06} x="80%" y="20%" />
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
         <div className="flex items-center gap-2">
           <div className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />

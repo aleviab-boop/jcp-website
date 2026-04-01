@@ -234,12 +234,12 @@ export default function Editions2024() {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/editions-2025">
-                <Button size="lg" className="bg-yellow-500 hover:bg-yellow-500/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
+                <Button className="bg-yellow-500 hover:bg-yellow-500/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
                   See Editions 2025 <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
               <Link href="/contact-us">
-                <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 bg-transparent h-12 px-6">
+                <Button variant="outline" className="border-white/30 text-white hover:bg-white/10 bg-transparent h-12 px-6">
                   Contact Sales
                 </Button>
               </Link>
@@ -397,12 +397,12 @@ export default function Editions2024() {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/editions-2025">
-              <Button size="lg" className="bg-yellow-500 hover:bg-yellow-500/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
+              <Button className="bg-yellow-500 hover:bg-yellow-500/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
                 Editions 2025 <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
             <Link href="/contact-us">
-              <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 bg-transparent h-12 px-6">
+              <Button variant="outline" className="border-white/30 text-white hover:bg-white/10 bg-transparent h-12 px-6">
                 Contact Sales
               </Button>
             </Link>

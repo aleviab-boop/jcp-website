@@ -74,7 +74,7 @@ export default function Solutions() {
           Our commerce experts will help you identify the right solutions for your specific business needs.
         </p>
         <Link href="/contact-us">
-          <Button size="lg" className="bg-white text-[#3635F1] hover:bg-white/90">
+          <Button className="bg-white text-[#3635F1] hover:bg-white/90">
             Talk to an Expert <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
         </Link>

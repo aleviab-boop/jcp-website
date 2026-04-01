@@ -233,7 +233,7 @@ export default function ComponentsShowcase() {
           <h2 className="text-3xl font-bold tracking-tight mb-6">
             Shadcn/ui Component Library
           </h2>
-          <Button variant="outline" size="icon" onClick={toggleTheme}>
+          <Button variant="outline" onClick={toggleTheme}>
             {theme === "light" ? (
               <Moon className="h-5 w-5" />
             ) : (
@@ -393,9 +393,9 @@ export default function ComponentsShowcase() {
                   <Button variant="outline">Outline</Button>
                   <Button variant="ghost">Ghost</Button>
                   <Button variant="link">Link</Button>
-                  <Button size="sm">Small</Button>
-                  <Button size="lg">Large</Button>
-                  <Button size="icon">
+                  <Button>Small</Button>
+                  <Button>Large</Button>
+                  <Button>
                     <Check className="h-4 w-4" />
                   </Button>
                 </div>
@@ -710,13 +710,11 @@ export default function ComponentsShowcase() {
                   <Progress value={progress} />
                   <div className="flex gap-2">
                     <Button
-                      size="sm"
                       onClick={() => setProgress(Math.max(0, progress - 10))}
                     >
                       -10
                     </Button>
                     <Button
-                      size="sm"
                       onClick={() => setProgress(Math.min(100, progress + 10))}
                     >
                       +10

@@ -288,7 +288,6 @@ export default function AdminSmartSchedule() {
                 </div>
               </div>
               <Button
-                size="sm"
                 variant="outline"
                 className="w-full gap-1.5 border-slate-600 text-slate-300 hover:bg-slate-800"
                 onClick={() => triggerMondayBlog.mutate()}
@@ -366,7 +365,6 @@ export default function AdminSmartSchedule() {
                 </div>
               </div>
               <Button
-                size="sm"
                 variant="outline"
                 className="w-full gap-1.5 border-slate-600 text-slate-300 hover:bg-slate-800"
                 onClick={() => triggerFridaySlack.mutate()}
@@ -444,7 +442,6 @@ export default function AdminSmartSchedule() {
                 </div>
               </div>
               <Button
-                size="sm"
                 variant="outline"
                 className="w-full gap-1.5 border-slate-600 text-slate-300 hover:bg-slate-800"
                 onClick={() => triggerMonthlyContent.mutate()}
@@ -694,7 +691,6 @@ export default function AdminSmartSchedule() {
           <div className="flex gap-3 flex-wrap">
             <Button
               variant="outline"
-              size="sm"
               onClick={useSuggestion}
               disabled={!rec}
               className="border-blue-500/50 text-blue-300 hover:bg-blue-500/10"
@@ -703,7 +699,6 @@ export default function AdminSmartSchedule() {
               Use AI Suggestion
             </Button>
             <Button
-              size="sm"
               onClick={handleSchedule}
               disabled={scheduleMutation.isPending || !selectedCampaignId || !scheduledFor}
               className="bg-blue-600 hover:bg-blue-700 text-white"
@@ -781,7 +776,6 @@ export default function AdminSmartSchedule() {
                       {s.status === "pending" && (
                         <Button
                           variant="ghost"
-                          size="sm"
                           onClick={() => cancelMutation.mutate({ scheduleId: s.id })}
                           disabled={cancelMutation.isPending}
                           className="text-red-400 hover:text-red-300 hover:bg-red-500/10 text-xs h-7"

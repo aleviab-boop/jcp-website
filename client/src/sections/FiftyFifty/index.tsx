@@ -1,74 +1,33 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { FiftyFiftyProps } from '../types';
-import { JioButton, JioPointer } from '../Foundation';
-
-const ratioMap: Record<string, string> = {
-  '5:4': 'aspect-[5/4]',
-  '3:2': 'aspect-[3/2]',
-  '1:1': 'aspect-square',
-};
-
-export function FiftyFifty({ label, heading, subheading, body, imageUrl, imageAlt = '', imagePosition = 'right', imageRatio = '5:4', pointers, cta, secondaryCta, background = 'white' }: FiftyFiftyProps) {
-  const bg = background === 'soft' ? 'bg-[#F1F3F5]' : 'bg-white';
-  const isImageLeft = imagePosition === 'left';
-
-  const textBlock = (
-    <div className="flex flex-col justify-center">
-      {label && (
-        <span className="inline-block mb-3 text-xs font-semibold tracking-widest uppercase text-[#3635F1]"
-          style={{ fontFamily: 'var(--jio-font)' }}>
-          {label}
-        </span>
-      )}
-      <h2 style={{ fontFamily: 'var(--jio-font)', fontSize: 'clamp(1.75rem, 3.5vw, 3rem)', fontWeight: 500, lineHeight: 1.2, letterSpacing: '-0.02em', color: '#131313' }}>
-        {heading}
-      </h2>
-      {subheading && (
-        <p className="mt-3 font-medium" style={{ fontFamily: 'var(--jio-font)', fontSize: '1.125rem', lineHeight: 1.4, letterSpacing: '-0.02em', color: '#1C1E21' }}>
-          {subheading}
-        </p>
-      )}
-      {body && (
-        <p className="mt-4" style={{ fontFamily: 'var(--jio-font)', fontSize: '1rem', lineHeight: 1.5, color: '#4B4F56' }}>
-          {body}
-        </p>
-      )}
-      {pointers && pointers.length > 0 && (
-        <div className="mt-6 space-y-1">
-          {pointers.map((p, i) => <JioPointer key={i} pointerText={p} type="check" />)}
-        </div>
-      )}
-      {(cta || secondaryCta) && (
-        <div className="mt-8 flex flex-wrap gap-3">
-          {cta && <JioButton label={cta.label} href={cta.href} type={cta.type ?? 'primary'} onClick={cta.onClick} />}
-          {secondaryCta && <JioButton label={secondaryCta.label} href={secondaryCta.href} type="secondary" onClick={secondaryCta.onClick} />}
-        </div>
-      )}
-    </div>
-  );
-
-  const imageBlock = (
-    <div className={`w-full overflow-hidden ${ratioMap[imageRatio] ?? 'aspect-[5/4]'}`}
-      style={{ borderRadius: 32 }}>
-      <img src={imageUrl} alt={imageAlt} className="w-full h-full object-cover" />
-    </div>
-  );
-
+const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+export function FiftyFifty({ imagePosition='right', device='desktop', showHeader=true, showSelectorTab=false, showPointer=true, showInlineButton=false, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, image, tabs=[], activeTabId: activeTabIdProp, pointers=[], inlineCta }: FiftyFiftyProps) {
+  const [activeTab, setActiveTab] = useState(activeTabIdProp??tabs[0]?.id??'');
+  const vp = device==='mobile'?40:80;
+  const isImgLeft = imagePosition==='left';
+  const contentOrder = isImgLeft ? 'lg:order-2' : 'lg:order-1';
+  const imageOrder = isImgLeft ? 'lg:order-1' : 'lg:order-2';
   return (
-    <section className={`${bg} py-20`}>
-      <div className="max-w-[1184px] mx-auto px-6">
+    <section style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {isImageLeft ? (
-            <>
-              {imageBlock}
-              {textBlock}
-            </>
-          ) : (
-            <>
-              {textBlock}
-              {imageBlock}
-            </>
-          )}
+          {/* Content side */}
+          <div className={`flex flex-col gap-5 ${contentOrder}`}>
+            {showHeader&&<>
+              {label&&<span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase w-fit" style={{background:'#EEF0FE',color:'#3635F1'}}>{label}</span>}
+              <h2 style={{fontFamily:F,fontSize:device==='mobile'?'clamp(1.5rem,5vw,2rem)':'clamp(1.75rem,3vw,2.5rem)',fontWeight:500,lineHeight:1.15,letterSpacing:'-0.02em',color:'#131313',margin:0}}>{title}</h2>
+              {subtext&&<p style={{fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'#4B4F56',margin:0}}>{subtext}</p>}
+            </>}
+            {showSelectorTab&&tabs.length>0&&<div className="flex flex-wrap gap-2">{tabs.map(t=><button key={t.id} type="button" onClick={()=>setActiveTab(t.id)} className="px-4 py-2 rounded-full text-sm font-medium transition-all" style={{background:activeTab===t.id?'#3635F1':'#F1F3F5',color:activeTab===t.id?'#fff':'#4B4F56',border:'none',cursor:'pointer'}}>{t.label}</button>)}</div>}
+            {showPointer&&pointers.length>0&&<ul className="flex flex-col gap-3 mt-1">{pointers.map((p,i)=><li key={i} className="flex items-start gap-3"><span className="mt-1 w-5 h-5 rounded-full bg-[#EEF0FE] flex items-center justify-center flex-shrink-0"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#3635F1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span><div><p style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:600,color:'#131313',margin:0}}>{p.title}</p>{p.subtext&&<p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.5,color:'#4B4F56',margin:'2px 0 0'}}>{p.subtext}</p>}</div></li>)}</ul>}
+            {(primaryCta||secondaryCta)&&<div className="flex flex-wrap gap-3 mt-2">
+              {primaryCta&&<a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white" style={{background:'#3635F1'}}>{primaryCta.label}</a>}
+              {secondaryCta&&<a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border" style={{borderColor:'#3635F1',color:'#3635F1'}}>{secondaryCta.label}</a>}
+            </div>}
+            {showInlineButton&&inlineCta&&<a href={inlineCta.href} className="inline-flex items-center gap-1 text-sm font-semibold mt-1" style={{color:'#3635F1'}}>{inlineCta.label}<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>}
+          </div>
+          {/* Image side */}
+          {image&&<div className={`rounded-3xl overflow-hidden ${imageOrder}`} style={{borderRadius:24,background:'#F1F3F5'}}><img src={image} alt={title} className="w-full h-auto block"/></div>}
         </div>
       </div>
     </section>

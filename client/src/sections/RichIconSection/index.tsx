@@ -1,72 +1,209 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { RichIconSectionProps } from '../types';
-import { JioButton } from '../Foundation';
 
-const colMap: Record<number, string> = {
-  2: 'grid-cols-1 sm:grid-cols-2',
-  3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
-  4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
-};
+const JIO_FONT = 'var(--jio-font, "JioType", "Inter", sans-serif)';
 
-export function RichIconSection({ label, heading, subheading, cards, background = 'white', columns = 3, cta }: RichIconSectionProps) {
-  const bg = background === 'soft' ? 'bg-[#F1F3F5]' : 'bg-white';
+export function RichIconSection({
+  device = 'desktop',
+  columnsPerRow = 3,
+  showTopPadding = true,
+  showBottomPadding = true,
+  showHeader = true,
+  showSelector = false,
+  onDarkBg = false,
+  label,
+  title,
+  subtext,
+  primaryCta,
+  secondaryCta,
+  tabs,
+  activeTab: activeTabProp,
+  cards,
+}: RichIconSectionProps) {
+  const [activeTab, setActiveTab] = useState(activeTabProp ?? tabs?.[0]?.id ?? '');
+  const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
+
+  const textColor = onDarkBg ? '#FFFFFF' : '#131313';
+  const subtextColor = onDarkBg ? 'rgba(255,255,255,0.7)' : '#4B4F56';
+  const cardBg = onDarkBg ? 'rgba(255,255,255,0.06)' : '#FFFFFF';
+  const cardBorder = onDarkBg ? 'rgba(255,255,255,0.12)' : '#E5E7EB';
+  const sectionBg = onDarkBg ? '#0D0D0D' : '#FFFFFF';
+
+  const colClass = columnsPerRow === 2
+    ? 'grid-cols-1 sm:grid-cols-2'
+    : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+
   return (
-    <section className={`${bg} py-20`}>
-      <div className="max-w-[1184px] mx-auto px-6">
-        <div className="mb-12 max-w-2xl">
-          {label && (
-            <span className="inline-block mb-3 text-xs font-semibold tracking-widest uppercase text-[#3635F1]"
-              style={{ fontFamily: 'var(--jio-font)' }}>
-              {label}
-            </span>
-          )}
-          <h2 style={{
-            fontFamily: 'var(--jio-font)',
-            fontSize: 'clamp(2rem, 4vw, 3rem)',
-            fontWeight: 500,
-            lineHeight: 1.2,
-            letterSpacing: '-0.02em',
-            color: '#131313',
-          }}>
-            {heading}
-          </h2>
-          {subheading && (
-            <p className="mt-4" style={{ fontFamily: 'var(--jio-font)', fontSize: '1rem', lineHeight: 1.5, color: '#4B4F56' }}>
-              {subheading}
-            </p>
-          )}
-        </div>
-
-        <div className={`grid ${colMap[columns] ?? colMap[3]} gap-6`}>
-          {cards.map((card, i) => (
-            <div
-              key={i}
-              className="flex flex-col gap-4 bg-white border border-[#C5C9D2] hover:-translate-y-1 hover:shadow-lg hover:shadow-[#3635F1]/10 transition-all duration-150"
-              style={{ borderRadius: 24, padding: 24 }}
-            >
-              <div
-                className="flex items-center justify-center text-[#3635F1] bg-[#EEF0FE] flex-shrink-0"
-                style={{ width: 32, height: 32, borderRadius: 4 }}
+    <section
+      style={{
+        background: sectionBg,
+        paddingTop: showTopPadding ? (device === 'mobile' ? 40 : 80) : 0,
+        paddingBottom: showBottomPadding ? (device === 'mobile' ? 40 : 80) : 0,
+        fontFamily: JIO_FONT,
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* FullWidthText header */}
+        {showHeader && (
+          <div className="text-center mb-10">
+            {label && (
+              <span
+                className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase"
+                style={{ background: '#EEF0FE', color: '#3635F1', fontFamily: JIO_FONT }}
               >
-                {card.icon}
+                {label}
+              </span>
+            )}
+            <h2
+              style={{
+                fontFamily: JIO_FONT,
+                fontSize: device === 'mobile' ? 'clamp(1.5rem, 5vw, 2rem)' : 'clamp(2rem, 3.5vw, 2.75rem)',
+                fontWeight: 500,
+                lineHeight: 1.15,
+                letterSpacing: '-0.02em',
+                color: textColor,
+              }}
+            >
+              {title}
+            </h2>
+            {subtext && (
+              <p
+                className="mt-3 max-w-2xl mx-auto"
+                style={{ fontFamily: JIO_FONT, fontSize: '1rem', lineHeight: 1.6, color: subtextColor }}
+              >
+                {subtext}
+              </p>
+            )}
+            {(primaryCta || secondaryCta) && (
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                {primaryCta && (
+                  <a
+                    href={primaryCta.href}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                    style={{ background: '#3635F1', fontFamily: JIO_FONT }}
+                  >
+                    {primaryCta.label}
+                  </a>
+                )}
+                {secondaryCta && (
+                  <a
+                    href={secondaryCta.href}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold border transition-colors hover:bg-[#F3F5FF]"
+                    style={{ borderColor: '#3635F1', color: '#3635F1', fontFamily: JIO_FONT }}
+                  >
+                    {secondaryCta.label}
+                  </a>
+                )}
               </div>
-              <div>
-                <p className="font-medium mb-1" style={{ fontFamily: 'var(--jio-font)', fontSize: '1.125rem', lineHeight: 1.4, letterSpacing: '-0.02em', color: '#1C1E21' }}>
-                  {card.title}
-                </p>
-                <p style={{ fontFamily: 'var(--jio-font)', fontSize: '0.875rem', lineHeight: 1.5, color: '#4B4F56' }}>
-                  {card.body}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {cta && (
-          <div className="mt-10 flex justify-center">
-            <JioButton label={cta.label} href={cta.href} type={cta.type ?? 'primary'} onClick={cta.onClick} />
+            )}
           </div>
         )}
+
+        {/* Assembly/Toggle — selector tab bar */}
+        {showSelector && tabs && tabs.length > 0 && (
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-150"
+                style={{
+                  fontFamily: JIO_FONT,
+                  background: activeTab === tab.id ? '#3635F1' : (onDarkBg ? 'rgba(255,255,255,0.08)' : '#F1F3F5'),
+                  color: activeTab === tab.id ? '#FFFFFF' : subtextColor,
+                  border: 'none',
+                  cursor: 'pointer',
+                }}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Card grid */}
+        <div className={`grid ${colClass} gap-6`}>
+          {cards.map((card, i) => {
+            const isExpanded = expandedIdx === i;
+            return (
+              <div
+                key={i}
+                className="flex flex-col rounded-2xl border transition-shadow duration-200 hover:shadow-md"
+                style={{ background: cardBg, borderColor: cardBorder, padding: 24 }}
+              >
+                {/* Icon */}
+                <div
+                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 flex-shrink-0"
+                  style={{ background: onDarkBg ? 'rgba(54,53,241,0.2)' : '#EEF0FE', color: '#3635F1' }}
+                >
+                  {card.icon}
+                </div>
+
+                {/* Label chip */}
+                {card.label && (
+                  <span
+                    className="inline-block mb-2 px-2 py-0.5 rounded-full text-xs font-semibold"
+                    style={{ background: '#EEF0FE', color: '#3635F1', fontFamily: JIO_FONT }}
+                  >
+                    {card.label}
+                  </span>
+                )}
+
+                {/* Subtitle */}
+                <h3
+                  className="mb-2"
+                  style={{
+                    fontFamily: JIO_FONT,
+                    fontSize: '1.0625rem',
+                    fontWeight: 600,
+                    lineHeight: 1.35,
+                    letterSpacing: '-0.01em',
+                    color: textColor,
+                  }}
+                >
+                  {card.subtitle}
+                </h3>
+
+                {/* Paragraph */}
+                <p
+                  className="text-sm leading-relaxed flex-1"
+                  style={{
+                    fontFamily: JIO_FONT,
+                    color: subtextColor,
+                    display: '-webkit-box',
+                    WebkitLineClamp: isExpanded ? 'unset' : 4,
+                    WebkitBoxOrient: 'vertical' as const,
+                    overflow: isExpanded ? 'visible' : 'hidden',
+                  }}
+                >
+                  {card.paragraph}
+                </p>
+
+                {/* Read More CTA */}
+                {card.ctaLabel && (
+                  <button
+                    type="button"
+                    onClick={() => setExpandedIdx(isExpanded ? null : i)}
+                    className="mt-3 self-start text-sm font-semibold flex items-center gap-1 transition-opacity hover:opacity-70"
+                    style={{ color: '#3635F1', fontFamily: JIO_FONT, background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
+                  >
+                    {isExpanded ? 'Show less' : card.ctaLabel}
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                      <path
+                        d={isExpanded ? 'M3 8l4-4 4 4' : 'M3 6l4 4 4-4'}
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

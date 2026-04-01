@@ -179,7 +179,7 @@ export default function BlogDetail() {
             <div className="mt-6 pt-6 border-t border-border/50 flex items-center justify-between">
               <span className="text-sm text-muted-foreground">Share this article</span>
               <div className="flex gap-2">
-                <Button variant="outline" size="sm" className="gap-1" onClick={() => navigator.clipboard.writeText(window.location.href)}>
+                <Button variant="outline" className="gap-1" onClick={() => navigator.clipboard.writeText(window.location.href)}>
                   <Share2 className="w-3.5 h-3.5" /> Copy Link
                 </Button>
               </div>
@@ -211,7 +211,7 @@ export default function BlogDetail() {
             Explore our full library of commerce insights, technology deep-dives, and industry analysis.
           </p>
           <Link href="/blog">
-            <Button size="lg" className="bg-white text-[#3635F1] hover:bg-white/90 gap-2">
+            <Button className="bg-white text-[#3635F1] hover:bg-white/90 gap-2">
               Browse All Articles <ArrowLeft className="w-4 h-4 rotate-180" />
             </Button>
           </Link>

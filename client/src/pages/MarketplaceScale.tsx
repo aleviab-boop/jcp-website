@@ -226,14 +226,14 @@ export default function MarketplaceScale() {
               <motion.div className="flex flex-wrap gap-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3, ease: EASE }}>
                 <Link href="/contact-us">
                   <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
-                    <Button size="lg" className="h-13 px-8 rounded-xl font-bold text-base shadow-lg" style={{ background: A, color: "#fff" }}>
+                    <Button className="h-13 px-8 rounded-xl font-bold text-base shadow-lg" style={{ background: A, color: "#fff" }}>
                       Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
                     </Button>
                   </motion.div>
                 </Link>
                 <Link href="/case-studies">
                   <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
-                    <Button size="lg" variant="outline" className="h-13 px-8 rounded-xl font-semibold text-base border-2" style={{ borderColor: A, color: A }}>
+                    <Button variant="outline" className="h-13 px-8 rounded-xl font-semibold text-base border-2" style={{ borderColor: A, color: A }}>
                       See Case Studies
                     </Button>
                   </motion.div>
@@ -351,7 +351,7 @@ export default function MarketplaceScale() {
               </p>
               <Link href="/contact-us">
                 <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }} className="inline-flex">
-                  <Button size="lg" className="h-12 px-8 rounded-xl font-bold" style={{ background: A, color: "#fff" }}>
+                  <Button className="h-12 px-8 rounded-xl font-bold" style={{ background: A, color: "#fff" }}>
                     Talk to a Specialist <ArrowRight className="ml-2 w-5 h-5" />
                   </Button>
                 </motion.div>
@@ -439,14 +439,14 @@ export default function MarketplaceScale() {
             <div className="flex flex-wrap gap-4 justify-center">
               <Link href="/contact-us">
                 <motion.div whileHover={{ scale: 1.06, y: -3 }} whileTap={{ scale: 0.96 }}>
-                  <Button size="lg" className="bg-white font-bold px-10 h-14 rounded-xl shadow-xl text-base" style={{ color: A }}>
+                  <Button className="bg-white font-bold px-10 h-14 rounded-xl shadow-xl text-base" style={{ color: A }}>
                     Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
                   </Button>
                 </motion.div>
               </Link>
               <Link href="/pricing">
                 <motion.div whileHover={{ scale: 1.06, y: -3 }} whileTap={{ scale: 0.96 }}>
-                  <Button size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/10 font-semibold px-10 h-14 rounded-xl text-base">
+                  <Button variant="outline" className="border-white/40 text-white hover:bg-white/10 font-semibold px-10 h-14 rounded-xl text-base">
                     View Pricing
                   </Button>
                 </motion.div>

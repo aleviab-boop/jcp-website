@@ -45,7 +45,7 @@ function NetmedsDashboard() {
     <div className="relative w-full rounded-2xl overflow-hidden" style={{ background: "#051A08", minHeight: 340 }}>
       <RippleCircle color="#2E7D32" maxSize={200} speed={3} x="85%" y="15%" />
       <ScanLine color="#43A047" opacity={0.07} speed={7} />
-      <GlowHalo color="#2E7D32" size={260} opacity={0.07} x="15%" y="75%" />
+      <GlowHalo color="#2E7D32" opacity={0.07} x="15%" y="75%" />
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
         <div className="flex items-center gap-2">
           <div className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse" />

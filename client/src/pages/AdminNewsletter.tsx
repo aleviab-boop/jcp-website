@@ -199,7 +199,6 @@ function SubscriberSection() {
                     <TableCell>
                       <Button
                         variant="ghost"
-                        size="icon"
                         className="text-destructive hover:text-destructive"
                         onClick={() => deleteMut.mutate({ id: sub.id })}
                       >
@@ -475,7 +474,6 @@ function CampaignSection() {
                             <DialogTrigger asChild>
                               <Button
                                 variant="ghost"
-                                size="icon"
                                 className="text-amber-600 hover:text-amber-700"
                                 title="Upload CSV file"
                               >
@@ -509,7 +507,6 @@ function CampaignSection() {
                           <DialogTrigger asChild>
                             <Button
                               variant="ghost"
-                              size="icon"
                               onClick={() => setPreviewCampaignId(c.id)}
                               title="Preview"
                             >
@@ -537,7 +534,7 @@ function CampaignSection() {
                         {/* Send test */}
                         <Dialog>
                           <DialogTrigger asChild>
-                            <Button variant="ghost" size="icon" title="Send test">
+                            <Button variant="ghost" title="Send test">
                               <Mail className="w-4 h-4" />
                             </Button>
                           </DialogTrigger>
@@ -571,7 +568,6 @@ function CampaignSection() {
                             <DialogTrigger asChild>
                               <Button
                                 variant="ghost"
-                                size="icon"
                                 className="text-blue-600 hover:text-blue-700"
                                 title="Send to all subscribers"
                               >
@@ -601,7 +597,6 @@ function CampaignSection() {
                         {/* Delete */}
                         <Button
                           variant="ghost"
-                          size="icon"
                           className="text-destructive hover:text-destructive"
                           onClick={() => deleteMut.mutate({ id: c.id })}
                           title="Delete"

@@ -212,12 +212,12 @@ export default function DynamicLandingPage() {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/contact-us">
-                <Button size="lg" className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
+                <Button className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
                   Get Started <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
               <Link href="/pricing">
-                <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 bg-transparent h-12 px-6">
+                <Button variant="outline" className="border-white/30 text-white hover:bg-white/10 bg-transparent h-12 px-6">
                   View Pricing
                 </Button>
               </Link>
@@ -297,7 +297,7 @@ export default function DynamicLandingPage() {
                 <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">{section.title}</h2>
                 {section.subtitle && <p className="text-base leading-relaxed text-white/70 mb-8 max-w-2xl mx-auto">{section.subtitle}</p>}
                 <Link href="/contact-us">
-                  <Button size="lg" className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
+                  <Button className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
                     Get Started <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>
@@ -368,12 +368,12 @@ export default function DynamicLandingPage() {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/contact-us">
-              <Button size="lg" className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
+              <Button className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
                 Request a Demo <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
             <Link href="/blog">
-              <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 bg-transparent h-12 px-6 gap-2">
+              <Button variant="outline" className="border-white/30 text-white hover:bg-white/10 bg-transparent h-12 px-6 gap-2">
                 Read Our Blog <ArrowUpRight className="w-4 h-4" />
               </Button>
             </Link>

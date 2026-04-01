@@ -122,11 +122,11 @@ function OverviewSection({ onNavigate }: { onNavigate?: (section: string) => voi
             </div>
           </div>
           <div className="flex gap-2">
-            <Button size="sm" variant="outline" className="gap-1.5 h-8" onClick={() => onNavigate?.("approvals")}>
+            <Button variant="outline" className="gap-1.5 h-8" onClick={() => onNavigate?.("approvals")}>
               <CheckCircle2 className="w-3.5 h-3.5" /> Approvals {as?.pending ? <Badge className="ml-1 h-4 text-[10px]">{as.pending}</Badge> : null}
             </Button>
             <Link href="/" target="_blank">
-              <Button size="sm" variant="ghost" className="gap-1.5 h-8">
+              <Button variant="ghost" className="gap-1.5 h-8">
                 <ExternalLink className="w-3.5 h-3.5" /> View Site
               </Button>
             </Link>
@@ -185,10 +185,10 @@ function BlogsSection() {
           <p className="text-sm text-muted-foreground">{bs?.total ?? 0} total · {bs?.published ?? 0} published · {bs?.draft ?? 0} drafts</p>
         </div>
         <div className="flex gap-2 flex-wrap">
-          <Button size="sm" variant="outline" onClick={() => triggerGen.mutate({ count: 3, autoPublish: false })} disabled={triggerGen.isPending} className="gap-1.5">
+          <Button variant="outline" onClick={() => triggerGen.mutate({ count: 3, autoPublish: false })} disabled={triggerGen.isPending} className="gap-1.5">
             <Sparkles className="w-3.5 h-3.5" /> AI Generate (3)
           </Button>
-          <Button size="sm" onClick={() => setShowCreate(true)} className="gap-1.5">
+          <Button onClick={() => setShowCreate(true)} className="gap-1.5">
             <PlusCircle className="w-3.5 h-3.5" /> New Post
           </Button>
         </div>
@@ -245,21 +245,21 @@ function BlogsSection() {
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {blog.status === "draft" && (
-                    <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-green-700 hover:bg-green-50"
+                    <Button variant="ghost" className="h-7 text-xs gap-1 text-green-700 hover:bg-green-50"
                       onClick={() => updateStatus.mutate({ id: blog.id, status: "published" })}>
                       <CheckCircle className="w-3.5 h-3.5" /> Publish
                     </Button>
                   )}
                   {blog.status === "published" && (
-                    <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-yellow-700 hover:bg-yellow-50"
+                    <Button variant="ghost" className="h-7 text-xs gap-1 text-yellow-700 hover:bg-yellow-50"
                       onClick={() => updateStatus.mutate({ id: blog.id, status: "draft" })}>
                       <Eye className="w-3.5 h-3.5" /> Unpublish
                     </Button>
                   )}
-                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => setEditBlog(blog)}>
+                  <Button variant="ghost" className="h-7 w-7 p-0" onClick={() => setEditBlog(blog)}>
                     <Edit2 className="w-3.5 h-3.5" />
                   </Button>
-                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
+                  <Button variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
                     onClick={() => { if (confirm("Delete this blog post?")) deleteBlog.mutate({ id: blog.id }); }}>
                     <Trash2 className="w-3.5 h-3.5" />
                   </Button>
@@ -563,10 +563,10 @@ function PagesSection() {
           <p className="text-sm text-muted-foreground">{ps?.totalPages ?? 0} total · {ps?.published ?? 0} live · {ps?.navItems ?? 0} nav items</p>
         </div>
         <div className="flex gap-2 flex-wrap">
-          <Button size="sm" variant="outline" onClick={() => refreshPages.mutate()} disabled={refreshPages.isPending} className="gap-1.5">
+          <Button variant="outline" onClick={() => refreshPages.mutate()} disabled={refreshPages.isPending} className="gap-1.5">
             <RefreshCw className={`w-3.5 h-3.5 ${refreshPages.isPending ? "animate-spin" : ""}`} /> Refresh All
           </Button>
-          <Button size="sm" onClick={() => genPages.mutate()} disabled={genPages.isPending} className="gap-1.5">
+          <Button onClick={() => genPages.mutate()} disabled={genPages.isPending} className="gap-1.5">
             <Sparkles className="w-3.5 h-3.5" /> Generate New Pages
           </Button>
         </div>
@@ -599,21 +599,21 @@ function PagesSection() {
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {page.status === "draft" && (
-                    <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-green-700 hover:bg-green-50"
+                    <Button variant="ghost" className="h-7 text-xs gap-1 text-green-700 hover:bg-green-50"
                       onClick={() => updateStatus.mutate({ id: page.id, status: "published" })}>
                       <CheckCircle className="w-3.5 h-3.5" /> Publish
                     </Button>
                   )}
                   {page.status === "published" && (
-                    <Button size="sm" variant="ghost" className="h-7 text-xs gap-1 text-yellow-700 hover:bg-yellow-50"
+                    <Button variant="ghost" className="h-7 text-xs gap-1 text-yellow-700 hover:bg-yellow-50"
                       onClick={() => updateStatus.mutate({ id: page.id, status: "draft" })}>
                       Unpublish
                     </Button>
                   )}
-                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => setEditPage(page)}>
+                  <Button variant="ghost" className="h-7 w-7 p-0" onClick={() => setEditPage(page)}>
                     <Edit2 className="w-3.5 h-3.5" />
                   </Button>
-                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
+                  <Button variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
                     onClick={() => { if (confirm("Delete this page?")) deletePage.mutate({ id: page.id }); }}>
                     <Trash2 className="w-3.5 h-3.5" />
                   </Button>
@@ -706,7 +706,7 @@ function HomepageSection() {
           <h2 className="text-xl font-bold">Homepage Sections</h2>
           <p className="text-sm text-muted-foreground">Manage dynamic homepage content sections</p>
         </div>
-        <Button size="sm" variant="outline" onClick={() => refreshHP.mutate()} disabled={refreshHP.isPending} className="gap-1.5">
+        <Button variant="outline" onClick={() => refreshHP.mutate()} disabled={refreshHP.isPending} className="gap-1.5">
           <RefreshCw className={`w-3.5 h-3.5 ${refreshHP.isPending ? "animate-spin" : ""}`} /> AI Refresh All
         </Button>
       </div>
@@ -737,7 +737,7 @@ function HomepageSection() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <div className={`w-2 h-2 rounded-full ${sec.isActive ? "bg-green-500" : "bg-gray-300"}`} />
-                    <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => setEditSection({ ...sec, contentJsonStr: JSON.stringify(sec.contentJson, null, 2) })}>
+                    <Button variant="ghost" className="h-7 w-7 p-0" onClick={() => setEditSection({ ...sec, contentJsonStr: JSON.stringify(sec.contentJson, null, 2) })}>
                       <Edit2 className="w-3.5 h-3.5" />
                     </Button>
                   </div>
@@ -829,10 +829,10 @@ function NavigationSection() {
           <p className="text-sm text-muted-foreground">{items.length} total items across {categories.length} categories</p>
         </div>
         <div className="flex gap-2">
-          <Button size="sm" variant="outline" onClick={() => syncNav.mutate()} disabled={syncNav.isPending} className="gap-1.5">
+          <Button variant="outline" onClick={() => syncNav.mutate()} disabled={syncNav.isPending} className="gap-1.5">
             <RefreshCw className={`w-3.5 h-3.5 ${syncNav.isPending ? "animate-spin" : ""}`} /> Sync Nav
           </Button>
-          <Button size="sm" onClick={() => setShowCreate(true)} className="gap-1.5">
+          <Button onClick={() => setShowCreate(true)} className="gap-1.5">
             <PlusCircle className="w-3.5 h-3.5" /> Add Item
           </Button>
         </div>
@@ -863,10 +863,10 @@ function NavigationSection() {
                         {item.description && <p className="text-xs text-muted-foreground line-clamp-1">{item.description}</p>}
                       </div>
                       <div className="flex items-center gap-1">
-                        <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => setEditItem(item)}>
+                        <Button variant="ghost" className="h-7 w-7 p-0" onClick={() => setEditItem(item)}>
                           <Edit2 className="w-3.5 h-3.5" />
                         </Button>
-                        <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
+                        <Button variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
                           onClick={() => { if (confirm("Delete this nav item?")) deleteNav.mutate({ id: item.id }); }}>
                           <Trash2 className="w-3.5 h-3.5" />
                         </Button>
@@ -1045,11 +1045,11 @@ function ApprovalsInline() {
                   {w.aiSummary && <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{w.aiSummary}</p>}
                 </div>
                 <div className="flex gap-1.5 shrink-0">
-                  <Button size="sm" className="h-7 text-xs gap-1 bg-green-600 hover:bg-green-700"
+                  <Button className="h-7 text-xs gap-1 bg-green-600 hover:bg-green-700"
                     onClick={() => advanceMut.mutate({ workflowId: w.id, action: "approve" as any })}>
                     <CheckCircle className="w-3.5 h-3.5" /> Approve
                   </Button>
-                  <Button size="sm" variant="destructive" className="h-7 text-xs gap-1"
+                  <Button variant="destructive" className="h-7 text-xs gap-1"
                     onClick={() => advanceMut.mutate({ workflowId: w.id, action: "reject" as any })}>
                     <XCircle className="w-3.5 h-3.5" /> Reject
                   </Button>
@@ -1227,15 +1227,15 @@ function AutomationSection() {
           <Separator />
           <div className="flex gap-2 flex-wrap">
             {sch?.active ? (
-              <Button size="sm" variant="outline" onClick={() => stopSched.mutate()} disabled={stopSched.isPending} className="gap-1.5">
+              <Button variant="outline" onClick={() => stopSched.mutate()} disabled={stopSched.isPending} className="gap-1.5">
                 <Pause className="w-3.5 h-3.5" /> Stop Scheduler
               </Button>
             ) : (
-              <Button size="sm" onClick={() => startSched.mutate()} disabled={startSched.isPending} className="gap-1.5">
+              <Button onClick={() => startSched.mutate()} disabled={startSched.isPending} className="gap-1.5">
                 <Play className="w-3.5 h-3.5" /> Start Scheduler
               </Button>
             )}
-            <Button size="sm" variant="secondary" onClick={() => triggerManual.mutate()} disabled={triggerManual.isPending} className="gap-1.5">
+            <Button variant="secondary" onClick={() => triggerManual.mutate()} disabled={triggerManual.isPending} className="gap-1.5">
               <Zap className="w-3.5 h-3.5" /> Run Full Cycle Now
             </Button>
           </div>
@@ -1260,7 +1260,7 @@ function AutomationSection() {
                 <div><p className="text-muted-foreground">Last Run</p><p className="font-medium">{sch?.mondayBlogSync?.lastRunTime ? new Date(sch.mondayBlogSync.lastRunTime).toLocaleString() : "Never"}</p></div>
                 <div><p className="text-muted-foreground">Next Run</p><p className="font-medium">{sch?.mondayBlogSync?.nextRun ? new Date(sch.mondayBlogSync.nextRun).toLocaleString() : "Not scheduled"}</p></div>
               </div>
-              <Button size="sm" variant="outline" className="w-full gap-1.5" onClick={() => triggerMondayBlog.mutate()} disabled={triggerMondayBlog.isPending}>
+              <Button variant="outline" className="w-full gap-1.5" onClick={() => triggerMondayBlog.mutate()} disabled={triggerMondayBlog.isPending}>
                 {triggerMondayBlog.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />} Run Now
               </Button>
             </CardContent>
@@ -1280,7 +1280,7 @@ function AutomationSection() {
                 <div><p className="text-muted-foreground">Last Run</p><p className="font-medium">{sch?.fridaySlackSync?.lastRunTime ? new Date(sch.fridaySlackSync.lastRunTime).toLocaleString() : "Never"}</p></div>
                 <div><p className="text-muted-foreground">Next Run</p><p className="font-medium">{sch?.fridaySlackSync?.nextRun ? new Date(sch.fridaySlackSync.nextRun).toLocaleString() : "Not scheduled"}</p></div>
               </div>
-              <Button size="sm" variant="outline" className="w-full gap-1.5" onClick={() => triggerFridaySlack.mutate()} disabled={triggerFridaySlack.isPending}>
+              <Button variant="outline" className="w-full gap-1.5" onClick={() => triggerFridaySlack.mutate()} disabled={triggerFridaySlack.isPending}>
                 {triggerFridaySlack.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />} Run Now
               </Button>
             </CardContent>
@@ -1300,7 +1300,7 @@ function AutomationSection() {
                 <div><p className="text-muted-foreground">Last Run</p><p className="font-medium">{sch?.monthlyContentRefresh?.lastRunTime ? new Date(sch.monthlyContentRefresh.lastRunTime).toLocaleString() : "Never"}</p></div>
                 <div><p className="text-muted-foreground">Next Run</p><p className="font-medium">{sch?.monthlyContentRefresh?.nextRun ? new Date(sch.monthlyContentRefresh.nextRun).toLocaleString() : "Not scheduled"}</p></div>
               </div>
-              <Button size="sm" variant="outline" className="w-full gap-1.5" onClick={() => triggerMonthlyContent.mutate()} disabled={triggerMonthlyContent.isPending}>
+              <Button variant="outline" className="w-full gap-1.5" onClick={() => triggerMonthlyContent.mutate()} disabled={triggerMonthlyContent.isPending}>
                 {triggerMonthlyContent.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />} Run Now
               </Button>
             </CardContent>
@@ -1360,11 +1360,11 @@ function AutomationSection() {
                     <p className="text-xs text-muted-foreground line-clamp-2">{change.newContent?.substring(0, 200)}</p>
                   </div>
                   <div className="flex gap-1.5 shrink-0">
-                    <Button size="sm" className="h-7 text-xs gap-1 bg-green-600 hover:bg-green-700"
+                    <Button className="h-7 text-xs gap-1 bg-green-600 hover:bg-green-700"
                       onClick={() => publishChange.mutate({ changeId: change.id })}>
                       <CheckCircle className="w-3.5 h-3.5" /> Approve
                     </Button>
-                    <Button size="sm" variant="destructive" className="h-7 text-xs gap-1"
+                    <Button variant="destructive" className="h-7 text-xs gap-1"
                       onClick={() => rejectChange.mutate({ changeId: change.id })}>
                       <XCircle className="w-3.5 h-3.5" /> Reject
                     </Button>
@@ -1394,7 +1394,7 @@ function TopicsSection() {
           <h2 className="text-xl font-bold">Content Topics</h2>
           <p className="text-sm text-muted-foreground">{topics.length} topics · {topics.filter((t: any) => !t.isUsed).length} unused</p>
         </div>
-        <Button size="sm" onClick={() => extractTopics.mutate()} disabled={extractTopics.isPending} className="gap-1.5">
+        <Button onClick={() => extractTopics.mutate()} disabled={extractTopics.isPending} className="gap-1.5">
           <Sparkles className="w-3.5 h-3.5" /> Extract New Topics
         </Button>
       </div>
@@ -1423,7 +1423,7 @@ function TopicsSection() {
                   <p className="text-sm font-medium line-clamp-2">{topic.topic}</p>
                   {topic.source && <p className="text-xs text-muted-foreground mt-0.5">Source: {topic.source}</p>}
                 </div>
-                <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10 shrink-0"
+                <Button variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10 shrink-0"
                   onClick={() => { if (confirm("Delete this topic?")) deleteTopic.mutate({ id: topic.id }); }}>
                   <Trash2 className="w-3.5 h-3.5" />
                 </Button>
@@ -1454,7 +1454,7 @@ function JobsSection() {
             LIVE
           </span>
         </div>
-        <Button size="sm" variant="outline" onClick={() => jobsQ.refetch()} disabled={jobsQ.isFetching} className="gap-1.5">
+        <Button variant="outline" onClick={() => jobsQ.refetch()} disabled={jobsQ.isFetching} className="gap-1.5">
           <RefreshCw className={`w-3.5 h-3.5 ${jobsQ.isFetching ? "animate-spin" : ""}`} /> Refresh
         </Button>
       </div>
@@ -1538,9 +1538,9 @@ function SourcesSection() {
           <p className="text-sm text-muted-foreground">{sources.length} sources configured</p>
         </div>
         <div className="flex gap-2">
-          <Button size="sm" variant="outline" onClick={() => seedDefaultsSrc.mutate()} disabled={seedDefaultsSrc.isPending} className="gap-1.5">
+          <Button variant="outline" onClick={() => seedDefaultsSrc.mutate()} disabled={seedDefaultsSrc.isPending} className="gap-1.5">
               <Database className="w-3.5 h-3.5" /> Seed Defaults
-            </Button>       <Button size="sm" onClick={() => setShowCreate(true)} className="gap-1.5">
+            </Button>       <Button onClick={() => setShowCreate(true)} className="gap-1.5">
             <PlusCircle className="w-3.5 h-3.5" /> Add Source
           </Button>
         </div>
@@ -1577,7 +1577,7 @@ function SourcesSection() {
                     onCheckedChange={v => updateSource.mutate({ id: source.id, isActive: v })}
                     className="scale-75"
                   />
-                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
+                  <Button variant="ghost" className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
                     onClick={() => { if (confirm("Delete this source?")) deleteSource.mutate({ id: source.id }); }}>
                     <Trash2 className="w-3.5 h-3.5" />
                   </Button>
@@ -1780,7 +1780,7 @@ function UpdateLogSection() {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <CardTitle className="text-base">All Entries ({entries.length})</CardTitle>
-            <Button variant="ghost" size="sm" onClick={() => listQ.refetch()} className="gap-1">
+            <Button variant="ghost" onClick={() => listQ.refetch()} className="gap-1">
               <RefreshCw className="w-3.5 h-3.5" /> Refresh
             </Button>
           </div>
@@ -1811,7 +1811,6 @@ function UpdateLogSection() {
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
                     <Button
-                      size="sm"
                       variant="ghost"
                       className="h-7 px-2 text-xs"
                       onClick={() => toggleMut.mutate({ id: entry.id, isPublished: !entry.isPublished })}
@@ -1821,7 +1820,6 @@ function UpdateLogSection() {
                       {entry.isPublished ? "Unpublish" : "Publish"}
                     </Button>
                     <Button
-                      size="sm"
                       variant="ghost"
                       className="h-7 px-2 text-red-500 hover:text-red-700"
                       onClick={() => { if (confirm("Delete this entry?")) deleteMut.mutate({ id: entry.id }); }}
@@ -1903,7 +1901,7 @@ function ConfigSection() {
                   <p className="text-xs text-muted-foreground">{preset.desc}</p>
                   {existing && <p className="text-xs text-blue-600 mt-0.5">Current: {existing.configValue}</p>}
                 </div>
-                <Button size="sm" variant="outline" className="h-7 text-xs gap-1"
+                <Button variant="outline" className="h-7 text-xs gap-1"
                   onClick={() => setConfig.mutate({ key: preset.key, value: preset.value, description: preset.desc })}>
                   {existing ? "Reset" : "Apply"} ({preset.value})
                 </Button>
@@ -1932,10 +1930,10 @@ function ConfigSection() {
                   {editKey === cfg.configKey ? (
                     <div className="flex items-center gap-2 mt-2">
                       <Input value={editValue} onChange={e => setEditValue(e.target.value)} className="h-7 text-sm font-mono" />
-                      <Button size="sm" className="h-7 text-xs" onClick={() => setConfig.mutate({ key: cfg.configKey, value: editValue })} disabled={setConfig.isPending}>
+                      <Button className="h-7 text-xs" onClick={() => setConfig.mutate({ key: cfg.configKey, value: editValue })} disabled={setConfig.isPending}>
                         <Save className="w-3.5 h-3.5" />
                       </Button>
-                      <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => setEditKey(null)}>
+                      <Button variant="ghost" className="h-7 text-xs" onClick={() => setEditKey(null)}>
                         <X className="w-3.5 h-3.5" />
                       </Button>
                     </div>
@@ -1944,7 +1942,7 @@ function ConfigSection() {
                   )}
                 </div>
                 {editKey !== cfg.configKey && (
-                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0 shrink-0"
+                  <Button variant="ghost" className="h-7 w-7 p-0 shrink-0"
                     onClick={() => { setEditKey(cfg.configKey); setEditValue(cfg.configValue ?? ""); }}>
                     <Edit2 className="w-3.5 h-3.5" />
                   </Button>
@@ -1975,7 +1973,7 @@ function ConfigSection() {
               <Input value={newDesc} onChange={e => setNewDesc(e.target.value)} className="mt-1 text-sm" placeholder="Optional description" />
             </div>
           </div>
-          <Button size="sm" className="mt-3 gap-1.5" onClick={() => { setConfig.mutate({ key: newKey, value: newValue, description: newDesc }); setNewKey(""); setNewValue(""); setNewDesc(""); }} disabled={setConfig.isPending || !newKey || !newValue}>
+          <Button className="mt-3 gap-1.5" onClick={() => { setConfig.mutate({ key: newKey, value: newValue, description: newDesc }); setNewKey(""); setNewValue(""); setNewDesc(""); }} disabled={setConfig.isPending || !newKey || !newValue}>
             <PlusCircle className="w-3.5 h-3.5" /> Add Config Key
           </Button>
         </CardContent>
@@ -2004,7 +2002,7 @@ function TrustedBrandsSection() {
           <h2 className="text-xl font-bold">Trusted Brands</h2>
           <p className="text-sm text-muted-foreground">{brands.length} brands · {brands.filter((b: any) => b.isActive).length} active · shown in homepage marquee &amp; ecosystem grid</p>
         </div>
-        <Button size="sm" onClick={() => setShowAdd(true)} className="gap-1.5">
+        <Button onClick={() => setShowAdd(true)} className="gap-1.5">
           <PlusCircle className="w-3.5 h-3.5" /> Add Brand
         </Button>
       </div>
@@ -2027,10 +2025,10 @@ function TrustedBrandsSection() {
                   onCheckedChange={(v) => toggleActive.mutate({ id: brand.id, isActive: v })}
                   className="scale-75"
                 />
-                <Button size="sm" variant="ghost" className="h-6 w-6 p-0" onClick={() => setEditBrand({ ...brand })}>
+                <Button variant="ghost" className="h-6 w-6 p-0" onClick={() => setEditBrand({ ...brand })}>
                   <Edit2 className="w-3 h-3" />
                 </Button>
-                <Button size="sm" variant="ghost" className="h-6 w-6 p-0 text-destructive hover:text-destructive" onClick={() => { if (confirm(`Delete ${brand.name}?`)) deleteBrand.mutate({ id: brand.id }); }}>
+                <Button variant="ghost" className="h-6 w-6 p-0 text-destructive hover:text-destructive" onClick={() => { if (confirm(`Delete ${brand.name}?`)) deleteBrand.mutate({ id: brand.id }); }}>
                   <Trash2 className="w-3 h-3" />
                 </Button>
               </div>
@@ -2213,13 +2211,12 @@ export default function AdminDashboard() {
           </div>
           <div className="flex gap-1.5 mt-2">
             <Link href="/" className="flex-1">
-              <Button variant="ghost" size="sm" className="w-full h-7 text-xs gap-1">
+              <Button variant="ghost" className="w-full h-7 text-xs gap-1">
                 <Globe className="w-3.5 h-3.5" /> Site
               </Button>
             </Link>
             <Button
               variant="ghost"
-              size="sm"
               className="flex-1 h-7 text-xs gap-1"
               onClick={() => setActiveSection("approvals")}
             >

@@ -35,9 +35,9 @@ function AjioDashboard() {
 
   return (
     <div className="relative w-full rounded-2xl overflow-hidden" style={{ background: "#060D1A", minHeight: 340 }}>
-      <DataStream color="#1B2A4A" columns={5} />
-      <GlowHalo color="#2D4A7A" size={300} opacity={0.08} x="70%" y="30%" />
-      <CornerBrackets color="#4A6FA5" size={18} />
+      <DataStream color="#1B2A4A" />
+      <GlowHalo color="#2D4A7A" opacity={0.08} x="70%" y="30%" />
+      <CornerBrackets color="#4A6FA5" />
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
         <div className="flex items-center gap-2">
           <div className="w-2.5 h-2.5 rounded-full bg-blue-400 animate-pulse" />

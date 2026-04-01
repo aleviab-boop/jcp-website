@@ -97,7 +97,6 @@ export default function AdminHighlights() {
         </div>
         <Button
           variant="outline"
-          size="sm"
           onClick={() => seedMutation.mutate()}
           disabled={seedMutation.isPending}
           className="gap-2"
@@ -176,7 +175,6 @@ export default function AdminHighlights() {
                   <div className="flex items-center gap-2 flex-shrink-0">
                     <Button
                       variant="ghost"
-                      size="icon"
                       className="h-8 w-8"
                       onClick={() => setPreviewId(h.id)}
                       title="Preview in email"
@@ -185,7 +183,6 @@ export default function AdminHighlights() {
                     </Button>
                     <Button
                       variant="ghost"
-                      size="icon"
                       className="h-8 w-8"
                       onClick={() => openEdit(h as unknown as Highlight)}
                       title="Edit highlight"

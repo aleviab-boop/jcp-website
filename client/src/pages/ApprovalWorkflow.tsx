@@ -277,13 +277,13 @@ export default function ApprovalWorkflow() {
             {selectedIds.length > 0 && (
               <div className="flex items-center gap-2">
                 <span className="text-sm text-muted-foreground">{selectedIds.length} selected</span>
-                <Button size="sm" onClick={() => setShowBulkDialog("approve")}>
+                <Button onClick={() => setShowBulkDialog("approve")}>
                   <CheckCircle2 className="w-4 h-4 mr-1" /> Bulk Approve
                 </Button>
-                <Button size="sm" variant="destructive" onClick={() => setShowBulkDialog("reject")}>
+                <Button variant="destructive" onClick={() => setShowBulkDialog("reject")}>
                   <XCircle className="w-4 h-4 mr-1" /> Bulk Reject
                 </Button>
-                <Button size="sm" variant="outline" onClick={() => setSelectedIds([])}>
+                <Button variant="outline" onClick={() => setSelectedIds([])}>
                   Clear
                 </Button>
               </div>
@@ -303,7 +303,6 @@ export default function ApprovalWorkflow() {
             ].map((f) => (
               <Button
                 key={f.label}
-                size="sm"
                 variant={statusFilter === f.value ? "default" : "outline"}
                 onClick={() => setStatusFilter(f.value)}
                 className="text-xs"
@@ -312,7 +311,7 @@ export default function ApprovalWorkflow() {
               </Button>
             ))}
             {selectedTab === "queue" && (
-              <Button size="sm" variant="ghost" onClick={selectAll} className="text-xs ml-auto">
+              <Button variant="ghost" onClick={selectAll} className="text-xs ml-auto">
                 Select All Actionable
               </Button>
             )}
@@ -400,7 +399,6 @@ export default function ApprovalWorkflow() {
                         {(wf.status === "pending" || wf.status === "in_review") && (
                           <div className="flex flex-col gap-1.5 shrink-0">
                             <Button
-                              size="sm"
                               className="h-7 text-xs"
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -411,7 +409,6 @@ export default function ApprovalWorkflow() {
                               <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Approve
                             </Button>
                             <Button
-                              size="sm"
                               variant="destructive"
                               className="h-7 text-xs"
                               onClick={(e) => {
@@ -599,7 +596,7 @@ function WorkflowDetailView({
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Button variant="ghost" size="sm" onClick={onBack}>
+              <Button variant="ghost" onClick={onBack}>
                 <ChevronLeft className="w-4 h-4 mr-1" /> Back
               </Button>
               <Separator orientation="vertical" className="h-6" />
@@ -611,7 +608,6 @@ function WorkflowDetailView({
               {isActionable && (
                 <>
                   <Button
-                    size="sm"
                     variant="outline"
                     onClick={() =>
                       advanceMut.mutate({
@@ -625,7 +621,6 @@ function WorkflowDetailView({
                     <ArrowUpCircle className="w-4 h-4 mr-1" /> Escalate
                   </Button>
                   <Button
-                    size="sm"
                     variant="destructive"
                     onClick={() =>
                       advanceMut.mutate({
@@ -639,7 +634,6 @@ function WorkflowDetailView({
                     <XCircle className="w-4 h-4 mr-1" /> Reject
                   </Button>
                   <Button
-                    size="sm"
                     onClick={() =>
                       advanceMut.mutate({
                         workflowId: workflow.id,
@@ -660,7 +654,6 @@ function WorkflowDetailView({
               )}
               {isPublishable && (
                 <Button
-                  size="sm"
                   onClick={() => publishMut.mutate({ workflowId: workflow.id })}
                   disabled={publishMut.isPending}
                 >
@@ -865,7 +858,6 @@ function WorkflowDetailView({
               <CardHeader className="pb-2">
                 <div className="flex gap-2">
                   <Button
-                    size="sm"
                     variant={activeSection === "comments" ? "default" : "ghost"}
                     onClick={() => setActiveSection("comments")}
                     className="text-xs"
@@ -873,7 +865,6 @@ function WorkflowDetailView({
                     <MessageSquare className="w-3.5 h-3.5 mr-1" /> Comments ({comments?.length || 0})
                   </Button>
                   <Button
-                    size="sm"
                     variant={activeSection === "audit" ? "default" : "ghost"}
                     onClick={() => setActiveSection("audit")}
                     className="text-xs"
@@ -895,7 +886,6 @@ function WorkflowDetailView({
                         className="text-sm"
                       />
                       <Button
-                        size="sm"
                         className="shrink-0 self-end"
                         onClick={() => {
                           if (commentText.trim()) {

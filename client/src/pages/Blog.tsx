@@ -243,7 +243,7 @@ export default function Blog() {
               {/* Pagination */}
               {totalPages > 1 && (
                 <div className="flex items-center justify-center gap-2 mt-10">
-                  <Button variant="outline" size="sm" onClick={() => setPage(page - 1)} disabled={page <= 1}>
+                  <Button variant="outline" onClick={() => setPage(page - 1)} disabled={page <= 1}>
                     <ChevronLeft className="w-4 h-4" />
                   </Button>
                   {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
@@ -252,7 +252,6 @@ export default function Blog() {
                       <Button
                         key={p}
                         variant={page === p ? "default" : "outline"}
-                        size="sm"
                         onClick={() => setPage(p)}
                         className={page === p ? "bg-[#3635F1] text-white" : ""}
                       >
@@ -260,7 +259,7 @@ export default function Blog() {
                       </Button>
                     );
                   })}
-                  <Button variant="outline" size="sm" onClick={() => setPage(page + 1)} disabled={page >= totalPages}>
+                  <Button variant="outline" onClick={() => setPage(page + 1)} disabled={page >= totalPages}>
                     <ChevronRight className="w-4 h-4" />
                   </Button>
                 </div>

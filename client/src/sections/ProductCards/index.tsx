@@ -1,117 +1,35 @@
 import React, { useState } from 'react';
-import type { ProductCardsProps, ProductCard } from '../types';
-import { JioButton, JioLabel, JioPointer } from '../Foundation';
-import { ArrowRight } from 'lucide-react';
-
-function ProductCardItem({ card }: { card: ProductCard }) {
-  const isHighlighted = card.highlighted;
+import type { ProductCardsProps } from '../types';
+const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+export function ProductCards({ breakpoint='desktop', grid='3-grid', showHeader=true, showSelectorTab=false, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, tabs=[], cards }: ProductCardsProps) {
+  const [activeTab, setActiveTab] = useState(tabs.findIndex(t=>t.active)>=0?tabs.findIndex(t=>t.active):0);
+  const vp = breakpoint==='mobile'?40:80;
+  const colClass = grid==='2-grid'?'grid-cols-1 sm:grid-cols-2':'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
   return (
-    <div
-      className={`flex flex-col rounded-[24px] overflow-hidden border transition-shadow duration-200 hover:shadow-lg ${
-        isHighlighted
-          ? 'border-[#3635F1] shadow-md shadow-[#3635F1]/10'
-          : 'border-[#C5C9D2]'
-      }`}
-    >
-      {/* Card image */}
-      {card.icon ? (
-        <div className={`p-6 ${isHighlighted ? 'bg-[#3635F1]' : 'bg-[#F1F3F5]'}`}>
-          <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${isHighlighted ? 'bg-white/20 text-white' : 'bg-white text-[#3635F1]'}`}>
-            {card.icon}
-          </div>
-        </div>
-      ) : null}
-
-      <div className="p-6 flex flex-col flex-1">
-        {card.label && (
-          <span
-            className="inline-block mb-2 text-xs font-semibold tracking-widest uppercase text-[#3635F1]"
-            style={{ fontFamily: 'var(--jio-font)' }}
-          >
-            {card.label}
-          </span>
-        )}
-        <h3
-          className="font-medium mb-2 text-[#131313]"
-          style={{ fontFamily: 'var(--jio-font)', fontSize: '1.25rem', lineHeight: 1.3, letterSpacing: '-0.01em' }}
-        >
-          {card.name}
-        </h3>
-        <p className="text-sm text-[#4B4F56] leading-relaxed mb-4" style={{ fontFamily: 'var(--jio-font)' }}>
-          {card.description}
-        </p>
-
-        {card.features && card.features.length > 0 && (
-          <div className="mb-4 space-y-1 flex-1">
-            {card.features.map((f, i) => (
-              <JioPointer key={i} type="check" pointerText={f} device="desktop" />
-            ))}
-          </div>
-        )}
-
-        {card.price && (
-          <div className="mb-4">
-            <span className="text-2xl font-semibold text-[#131313]" style={{ fontFamily: 'var(--jio-font)' }}>
-              {card.price}
-            </span>
-            {card.priceUnit && (
-              <span className="text-sm text-[#8C919C] ml-1" style={{ fontFamily: 'var(--jio-font)' }}>
-                {card.priceUnit}
-              </span>
-            )}
-          </div>
-        )}
-
-        {card.cta && (
-          <div className="mt-auto">
-            <JioButton
-              label={card.cta.label}
-              href={card.cta.href}
-              type={isHighlighted ? 'primary' : 'secondary'}
-              onClick={card.cta.onClick}
-              variant="icon-right"
-              rightIcon={<ArrowRight className="w-4 h-4" />}
-            />
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-export function ProductCards({ label, heading, subheading, cards, background = 'white' }: ProductCardsProps) {
-  const bg = background === 'soft' ? 'bg-[#F1F3F5]' : 'bg-white';
-  const colClass = cards.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3';
-
-  return (
-    <section className={`${bg} py-20`}>
-      <div className="max-w-[1184px] mx-auto px-6">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          {label && <JioLabel label={label} size="small" className="mb-4" />}
-          <h2
-            style={{
-              fontFamily: 'var(--jio-font)',
-              fontSize: 'clamp(1.75rem, 3.5vw, 3rem)',
-              fontWeight: 500,
-              lineHeight: 1.2,
-              letterSpacing: '-0.02em',
-              color: '#131313',
-            }}
-          >
-            {heading}
-          </h2>
-          {subheading && (
-            <p className="mt-3 text-[#4B4F56]" style={{ fontFamily: 'var(--jio-font)', fontSize: '1rem', lineHeight: 1.5 }}>
-              {subheading}
-            </p>
-          )}
-        </div>
-
-        {/* Card Grid */}
-        <div className={`grid grid-cols-1 ${colClass} gap-6`}>
-          {cards.map((card, i) => (
-            <ProductCardItem key={i} card={card} />
+    <section style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {showHeader&&<div className="text-center mb-10 max-w-3xl mx-auto">
+          {label&&<span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{background:'#EEF0FE',color:'#3635F1'}}>{label}</span>}
+          <h2 style={{fontFamily:F,fontSize:breakpoint==='mobile'?'clamp(1.5rem,5vw,2rem)':'clamp(2rem,3.5vw,2.75rem)',fontWeight:500,lineHeight:1.15,letterSpacing:'-0.02em',color:'#131313',margin:0}}>{title}</h2>
+          {subtext&&<p className="mt-4" style={{fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'#4B4F56'}}>{subtext}</p>}
+          {(primaryCta||secondaryCta)&&<div className="mt-6 flex flex-wrap justify-center gap-3">
+            {primaryCta&&<a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white" style={{background:'#3635F1'}}>{primaryCta.label}</a>}
+            {secondaryCta&&<a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border" style={{borderColor:'#3635F1',color:'#3635F1'}}>{secondaryCta.label}</a>}
+          </div>}
+        </div>}
+        {showSelectorTab&&tabs.length>0&&<div className="flex flex-wrap justify-center gap-2 mb-8">{tabs.map((t,i)=><button key={i} type="button" onClick={()=>setActiveTab(i)} className="px-4 py-2 rounded-full text-sm font-medium transition-all" style={{background:activeTab===i?'#3635F1':'#F1F3F5',color:activeTab===i?'#fff':'#4B4F56',border:'none',cursor:'pointer'}}>{t.label}</button>)}</div>}
+        <div className={`grid ${colClass} gap-6`}>
+          {cards.map((card,i)=>(
+            <div key={i} className="flex flex-col rounded-2xl border border-[#E5E7EB] bg-white hover:shadow-md transition-shadow overflow-hidden">
+              {card.showImage!==false&&card.image&&<div className="w-full" style={{height:200,background:'#F1F3F5'}}><img src={card.image} alt={card.title} className="w-full h-full object-cover"/></div>}
+              <div className="flex flex-col gap-3 p-6 flex-1">
+                <h3 style={{fontFamily:F,fontSize:'1.0625rem',fontWeight:600,lineHeight:1.35,letterSpacing:'-0.01em',color:'#131313',margin:0}}>{card.title}</h3>
+                <p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.6,color:'#4B4F56',margin:0}}>{card.body}</p>
+                {card.subtext2&&<p style={{fontFamily:F,fontSize:'0.8125rem',lineHeight:1.5,color:'#8C919C',margin:0}}>{card.subtext2}</p>}
+                {card.pointers&&card.pointers.length>0&&<ul className="flex flex-col gap-2 mt-1">{card.pointers.map((p,j)=><li key={j} className="flex items-center gap-2 text-sm" style={{color:'#4B4F56'}}><span className="w-1.5 h-1.5 rounded-full bg-[#3635F1] flex-shrink-0"/>{p.text}</li>)}</ul>}
+                {card.cta&&<a href={card.cta.href} className="mt-auto pt-2 inline-flex items-center gap-1 text-sm font-semibold" style={{color:'#3635F1'}}>{card.cta.label}<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>}
+              </div>
+            </div>
           ))}
         </div>
       </div>

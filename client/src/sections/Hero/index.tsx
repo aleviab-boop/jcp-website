@@ -1,114 +1,26 @@
 import React from 'react';
 import type { HeroProps } from '../types';
-import { JioButton, JioLabel } from '../Foundation';
-import { Check } from 'lucide-react';
-
-export function Hero({
-  label,
-  heading,
-  accentText,
-  subheading,
-  cta,
-  secondaryCta,
-  imageUrl,
-  imageAlt = '',
-  imagePosition = 'right',
-  trustBadges = [],
-  background = 'white',
-}: HeroProps) {
-  const bgMap = {
-    white: 'bg-white',
-    gradient: 'bg-gradient-to-br from-[#F8F9FF] via-white to-[#FFF8F8]',
-    dark: 'bg-[#131313] text-white',
-  };
-  const bg = bgMap[background] || bgMap.white;
-  const textColor = background === 'dark' ? 'text-white' : 'text-[#131313]';
-  const subtextColor = background === 'dark' ? 'text-white/80' : 'text-[#4B4F56]';
-
-  const textBlock = (
-    <div className="flex flex-col justify-center">
-      {label && <JioLabel label={label} size="small" onDarkBg={background === 'dark'} className="mb-4" />}
-      <h1
-        className={textColor}
-        style={{
-          fontFamily: 'var(--jio-font)',
-          fontSize: imagePosition === 'right' ? 'clamp(2.5rem, 4vw, 3.5rem)' : 'clamp(2rem, 3.5vw, 3rem)',
-          fontWeight: 500,
-          lineHeight: 1.2,
-          letterSpacing: '-0.02em',
-        }}
-      >
-        {heading}
-        {accentText && (
-          <>
-            {' '}
-            <span className="text-[#3635F1]">{accentText}</span>
-          </>
-        )}
-      </h1>
-      {subheading && (
-        <p className={`mt-4 ${subtextColor}`} style={{ fontFamily: 'var(--jio-font)', fontSize: '1.125rem', lineHeight: 1.5 }}>
-          {subheading}
-        </p>
-      )}
-      {(cta || secondaryCta) && (
-        <div className="flex flex-wrap gap-4 mt-8">
-          {cta && <JioButton label={cta.label} href={cta.href} type="primary" onClick={cta.onClick} size="large" onDarkBg={background === 'dark'} />}
-          {secondaryCta && <JioButton label={secondaryCta.label} href={secondaryCta.href} type="secondary" onClick={secondaryCta.onClick} size="large" onDarkBg={background === 'dark'} />}
-        </div>
-      )}
-      {trustBadges.length > 0 && (
-        <div className="flex flex-wrap gap-4 mt-8 items-center">
-          {trustBadges.map((badge, i) => (
-            <div key={i} className="flex items-center gap-2 text-sm" style={{ fontFamily: 'var(--jio-font)', color: background === 'dark' ? 'white' : '#4B4F56' }}>
-              <Check className="w-4 h-4 text-[#3635F1]" />
-              <span>{badge}</span>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-
-  const imageBlock = imageUrl ? (
-    <div className="w-full overflow-hidden rounded-[32px]">
-      <img src={imageUrl} alt={imageAlt} className="w-full h-auto" />
-    </div>
-  ) : null;
-
-  if (imagePosition === 'background' && imageUrl) {
-    return (
-      <section className={`relative py-24 overflow-hidden ${bg}`}>
-        <div className="absolute inset-0 z-0">
-          <img src={imageUrl} alt={imageAlt} className="w-full h-full object-cover opacity-20" />
-        </div>
-        <div className="relative z-10 max-w-[1184px] mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center">{textBlock}</div>
-        </div>
-      </section>
-    );
-  }
-
-  if (imagePosition === 'below') {
-    return (
-      <section className={`${bg} py-20`}>
-        <div className="max-w-[1184px] mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center mb-12">{textBlock}</div>
-          {imageBlock}
-        </div>
-      </section>
-    );
-  }
-
+const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+export function Hero({ breakpoint='desktop', imagePosition='right', titleSize='heading-m', showLabel=true, showSubtext=true, showButton=true, showTopPadding=true, showBottomPadding=true, label, title, subtext, image, primaryCta, secondaryCta }: HeroProps) {
+  const vp = breakpoint==='mobile'?40:80;
+  const isImgLeft = imagePosition==='left';
+  const contentOrder = isImgLeft?'lg:order-2':'lg:order-1';
+  const imageOrder = isImgLeft?'lg:order-1':'lg:order-2';
+  const fs = titleSize==='heading-s'?'clamp(1.75rem,3.5vw,2.5rem)':'clamp(2.25rem,4.5vw,3.5rem)';
   return (
-    <section className={`${bg} py-20`}>
-      <div className="max-w-[1184px] mx-auto px-6">
+    <section style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {imagePosition !== 'right' ? (
-            <>{imageBlock}{textBlock}</>
-          ) : (
-            <>{textBlock}{imageBlock}</>
-          )}
+          <div className={`flex flex-col gap-5 ${contentOrder}`}>
+            {showLabel&&label&&<span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase w-fit" style={{background:'#EEF0FE',color:'#3635F1'}}>{label}</span>}
+            <h1 style={{fontFamily:F,fontSize:breakpoint==='mobile'?'clamp(1.75rem,6vw,2.5rem)':fs,fontWeight:500,lineHeight:1.1,letterSpacing:'-0.025em',color:'#131313',margin:0}}>{title}</h1>
+            {showSubtext&&subtext&&<p style={{fontFamily:F,fontSize:breakpoint==='mobile'?'0.9375rem':'1.0625rem',lineHeight:1.65,color:'#4B4F56',margin:0}}>{subtext}</p>}
+            {showButton&&(primaryCta||secondaryCta)&&<div className="flex flex-wrap gap-3 mt-2">
+              {primaryCta&&<a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90" style={{background:'#3635F1'}}>{primaryCta.label}</a>}
+              {secondaryCta&&<a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border transition-colors hover:bg-[#F3F5FF]" style={{borderColor:'#3635F1',color:'#3635F1'}}>{secondaryCta.label}</a>}
+            </div>}
+          </div>
+          {image&&<div className={`rounded-3xl overflow-hidden ${imageOrder}`} style={{borderRadius:24,background:'#F1F3F5'}}><img src={image.src} alt={image.alt} className="w-full h-auto block"/></div>}
         </div>
       </div>
     </section>

@@ -8,59 +8,52 @@ export default function InventoryAggregation() {
     <SiteLayout>
       <Hero
         label="Inventory Aggregation"
-        heading="Real-Time Inventory"
+        title="Real-Time Inventory"
         accentText="Visibility"
-        subheading="Aggregate inventory across warehouses, stores, marketplaces, and suppliers into a single source of truth. Prevent stockouts, reduce overstock, and optimize fulfillment."
+        subtext="Aggregate inventory across warehouses, stores, marketplaces, and suppliers into a single source of truth. Prevent stockouts, reduce overstock, and optimize fulfillment."
         cta={{ label: "Get Started", href: "/contact-us" }}
         trustBadges={["99.5% Inventory Accuracy", "30% Stockout Reduction", "Real-time Sync Speed"]}
         imageUrl={heroImages["inventory-aggregation"]}
         imagePosition="right"
-        background="gradient"
       />
       <RichIconSection
         label="Features"
-        heading="Unified Inventory Control"
+        title="Unified Inventory Control"
         cards={[
 
         ]}
-        columns={3}
-        background="white"
       />
       <Metrics
-        heading="Inventory Impact"
+        title="Inventory Impact"
         metrics={[
-          { value: "99.5%", label: "Accuracy Rate" },
-          { value: "30%", label: "Fewer Stockouts" },
-          { value: "20%", label: "Less Overstock" },
-          { value: "<1s", label: "Sync Latency" },
+          { value: "99.5%", bodyCopy: "Accuracy Rate" },
+          { value: "30%", bodyCopy: "Fewer Stockouts" },
+          { value: "20%", bodyCopy: "Less Overstock" },
+          { value: "<1s", bodyCopy: "Sync Latency" },
         ]}
-        background="primary"
-        columns={4}
       />
       <FeatureSplitSection
         heading="Why Jio Commerce Inventory?"
         features={[
-          { title: "Eliminate Overselling", body: "Real-time sync prevents selling products that are out of stock, reducing cancellations and improving customer trust." },
-          { title: "Optimize Working Capital", body: "Better demand forecasting and inventory visibility reduce excess stock, freeing up capital for growth." },
-          { title: "Faster Fulfillment", body: "Location-aware inventory enables intelligent order routing to the nearest fulfillment point for faster delivery." },
-          { title: "Scale Seamlessly", body: "Add new warehouses, stores, and channels without complexity. The platform scales with your inventory network." },
+          { stepLabel: "Eliminate Overselling", body: "Real-time sync prevents selling products that are out of stock, reducing cancellations and improving customer trust." },
+          { stepLabel: "Optimize Working Capital", body: "Better demand forecasting and inventory visibility reduce excess stock, freeing up capital for growth." },
+          { stepLabel: "Faster Fulfillment", body: "Location-aware inventory enables intelligent order routing to the nearest fulfillment point for faster delivery." },
+          { stepLabel: "Scale Seamlessly", body: "Add new warehouses, stores, and channels without complexity. The platform scales with your inventory network." },
         ]}
-        background="soft"
       />
       <FAQ
-        heading="Frequently Asked Questions"
+        title="Frequently Asked Questions"
         items={[
           { question: "How quickly does inventory sync across channels?", answer: "Inventory updates propagate in sub-second time across all connected channels, ensuring real-time accuracy." },
           { question: "Can I set different safety stock levels per channel?", answer: "Yes, you can configure channel-specific safety stock, allocation rules, and buffer quantities." },
           { question: "What integrations are available?", answer: "Pre-built connectors for Shopify, Amazon, Flipkart, SAP, Oracle, and 100+ other platforms." },
           { question: "How does demand forecasting work?", answer: "ML models analyze historical sales, seasonality, trends, and external factors to predict demand at SKU-location level." },
         ]}
-        background="white"
       />
       <Banner
-        variant="purple"
-        heading="Take Control of Your Inventory"
-        subheading="See how real-time inventory aggregation can transform your operations."
+        type="purple"
+        title="Take Control of Your Inventory"
+        subtext="See how real-time inventory aggregation can transform your operations."
         cta={{ label: "Request a Demo", href: "/contact-us" }}
       />
     </SiteLayout>

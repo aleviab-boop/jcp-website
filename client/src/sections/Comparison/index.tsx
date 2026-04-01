@@ -1,92 +1,51 @@
 import React from 'react';
 import type { ComparisonProps } from '../types';
-import { JioButton, JioLabel } from '../Foundation';
-import { Check, X } from 'lucide-react';
-
-export function Comparison({ label, heading, subheading, columns, rows, highlightColumn, background = 'white' }: ComparisonProps) {
-  const bg = background === 'soft' ? 'bg-[#F1F3F5]' : 'bg-white';
-
+const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+export function Comparison({ breakpoint='desktop', showLabel=true, showSubtext=true, showButtons=false, label, title, subtext, primaryButtonLabel, secondaryButtonLabel, featureGroups, columns }: ComparisonProps) {
+  const allFeatures = featureGroups.flatMap(g=>g.features);
   return (
-    <section className={`${bg} py-20`}>
-      <div className="max-w-[1184px] mx-auto px-6">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          {label && <JioLabel label={label} size="small" className="mb-4" />}
-          <h2
-            style={{
-              fontFamily: 'var(--jio-font)',
-              fontSize: 'clamp(1.75rem, 3.5vw, 3rem)',
-              fontWeight: 500,
-              lineHeight: 1.2,
-              letterSpacing: '-0.02em',
-              color: '#131313',
-            }}
-          >
-            {heading}
-          </h2>
-          {subheading && (
-            <p className="mt-3 text-[#4B4F56]" style={{ fontFamily: 'var(--jio-font)', fontSize: '1rem', lineHeight: 1.5 }}>
-              {subheading}
-            </p>
-          )}
-        </div>
-
-        {/* Comparison Table */}
-        <div className="overflow-x-auto rounded-2xl border border-[#E5E7EB]">
-          <table className="w-full border-collapse">
+    <section style={{paddingTop:breakpoint==='mobile'?40:80,paddingBottom:breakpoint==='mobile'?40:80,fontFamily:F,background:'#fff'}}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {(label||title||subtext)&&<div className="text-center mb-12 max-w-3xl mx-auto">
+          {showLabel&&label&&<span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{background:'#EEF0FE',color:'#3635F1'}}>{label}</span>}
+          <h2 style={{fontFamily:F,fontSize:breakpoint==='mobile'?'clamp(1.5rem,5vw,2rem)':'clamp(2rem,3.5vw,2.75rem)',fontWeight:500,lineHeight:1.15,letterSpacing:'-0.02em',color:'#131313',margin:0}}>{title}</h2>
+          {showSubtext&&subtext&&<p className="mt-4" style={{fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'#4B4F56'}}>{subtext}</p>}
+          {showButtons&&(primaryButtonLabel||secondaryButtonLabel)&&<div className="mt-6 flex flex-wrap justify-center gap-3">
+            {primaryButtonLabel&&<a href="#" className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white" style={{background:'#3635F1'}}>{primaryButtonLabel}</a>}
+            {secondaryButtonLabel&&<a href="#" className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border" style={{borderColor:'#3635F1',color:'#3635F1'}}>{secondaryButtonLabel}</a>}
+          </div>}
+        </div>}
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse" style={{fontFamily:F}}>
             <thead>
               <tr>
-                <th className="text-left p-4 bg-[#F8F9FA] border-b border-[#E5E7EB] w-1/3">
-                  <span className="text-sm font-semibold text-[#8C919C] uppercase tracking-widest" style={{ fontFamily: 'var(--jio-font)' }}>
-                    Features
-                  </span>
-                </th>
-                {columns.map((col, ci) => (
-                  <th
-                    key={ci}
-                    className={`text-center p-4 border-b border-[#E5E7EB] ${ci === highlightColumn ? 'bg-[#3635F1] text-white' : 'bg-[#F8F9FA] text-[#1C1E21]'}`}
-                  >
-                    <span className="text-sm font-semibold" style={{ fontFamily: 'var(--jio-font)' }}>
-                      {col}
-                    </span>
-                    {ci === highlightColumn && (
-                      <div className="mt-1">
-                        <span className="text-xs text-white/70 bg-white/20 px-2 py-0.5 rounded-full" style={{ fontFamily: 'var(--jio-font)' }}>
-                          Recommended
-                        </span>
-                      </div>
-                    )}
-                  </th>
+                <th style={{width:'40%',padding:'16px 12px',textAlign:'left',fontSize:'0.875rem',fontWeight:600,color:'#6B7280',borderBottom:'2px solid #E5E7EB'}}></th>
+                {columns.map((col,i)=>(
+                  <th key={i} style={{padding:'16px 12px',textAlign:'center',fontSize:'0.9375rem',fontWeight:700,color:'#131313',borderBottom:'2px solid #E5E7EB',background:i===0?'#F3F5FF':'transparent',borderRadius:i===0?'12px 12px 0 0':0}}>{col.name}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {rows.map((row, ri) => (
-                <tr key={ri} className={ri % 2 === 0 ? 'bg-white' : 'bg-[#FAFAFA]'}>
-                  <td className="p-4 border-b border-[#E5E7EB]">
-                    <span className="text-sm text-[#1C1E21]" style={{ fontFamily: 'var(--jio-font)' }}>
-                      {row.feature}
-                    </span>
-                  </td>
-                  {row.values.map((val, vi) => (
-                    <td
-                      key={vi}
-                      className={`text-center p-4 border-b border-[#E5E7EB] ${vi === highlightColumn ? 'bg-[#F3F5FF]' : ''}`}
-                    >
-                      {typeof val === 'boolean' ? (
-                        val ? (
-                          <Check className="w-5 h-5 text-[#3635F1] mx-auto" />
-                        ) : (
-                          <X className="w-5 h-5 text-[#C5C9D2] mx-auto" />
-                        )
-                      ) : (
-                        <span className="text-sm text-[#4B4F56]" style={{ fontFamily: 'var(--jio-font)' }}>
-                          {val}
-                        </span>
-                      )}
-                    </td>
-                  ))}
-                </tr>
+              {featureGroups.map((group,gi)=>(
+                <React.Fragment key={gi}>
+                  <tr><td colSpan={columns.length+1} style={{padding:'20px 12px 8px',fontSize:'0.8125rem',fontWeight:700,letterSpacing:'0.06em',textTransform:'uppercase',color:'#9CA3AF'}}>{group.title}</td></tr>
+                  {group.features.map((feat,fi)=>{
+                    const rowIdx = featureGroups.slice(0,gi).reduce((acc,g)=>acc+g.features.length,0)+fi;
+                    return (
+                      <tr key={fi} style={{background:rowIdx%2===0?'#FAFAFA':'#fff'}}>
+                        <td style={{padding:'14px 12px',fontSize:'0.9375rem',color:'#131313',borderBottom:'1px solid #F3F4F6'}}>{feat}</td>
+                        {columns.map((col,ci)=>(
+                          <td key={ci} style={{padding:'14px 12px',textAlign:'center',borderBottom:'1px solid #F3F4F6',background:ci===0?'rgba(54,53,241,0.03)':'transparent'}}>
+                            {col.values[rowIdx]
+                              ?<svg className="mx-auto" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#EEF0FE"/><path d="M6 10l2.5 2.5L14 7" stroke="#3635F1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                              :<svg className="mx-auto" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#F3F4F6"/><path d="M7 13l6-6M13 13L7 7" stroke="#D1D5DB" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                            }
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                </React.Fragment>
               ))}
             </tbody>
           </table>

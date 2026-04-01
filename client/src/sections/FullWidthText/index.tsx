@@ -1,48 +1,90 @@
 import React from 'react';
 import type { FullWidthTextProps } from '../types';
-import { JioButton } from '../Foundation';
 
-export function FullWidthText({ label, heading, subheading, body, background = 'white', align = 'center', cta, secondaryCta }: FullWidthTextProps) {
-  const bgMap: Record<string, string> = {
-    white: 'bg-white',
-    soft: 'bg-[#F1F3F5]',
-    dark: 'bg-[#131313]',
-    primary: 'bg-[#3635F1]',
-  };
-  const isDark = background === 'dark' || background === 'primary';
-  const headingColor = isDark ? '#FFFFFF' : '#131313';
-  const bodyColor = isDark ? 'rgba(255,255,255,0.75)' : '#4B4F56';
-  const labelColor = isDark ? 'rgba(255,255,255,0.6)' : '#3635F1';
-  const textAlign = align === 'left' ? 'text-left' : 'text-center';
-  const mx = align === 'left' ? '' : 'mx-auto';
+const JIO_FONT = 'var(--jio-font, "JioType", "Inter", sans-serif)';
+
+export function FullWidthText({
+  alignment = 'center',
+  device = 'desktop',
+  onDarkBg = false,
+  showLabel = true,
+  showSubtext = true,
+  showButtons = true,
+  label,
+  title,
+  subtext,
+  primaryCta,
+  secondaryCta,
+}: FullWidthTextProps) {
+  const textAlign = alignment === 'center' ? 'text-center' : 'text-left';
+  const itemsAlign = alignment === 'center' ? 'items-center' : 'items-start';
+  const textColor = onDarkBg ? '#FFFFFF' : '#131313';
+  const subtextColor = onDarkBg ? 'rgba(255,255,255,0.7)' : '#4B4F56';
+  const vPad = device === 'mobile' ? 40 : 80;
 
   return (
-    <section className={`${bgMap[background] ?? 'bg-white'} py-20`}>
-      <div className="max-w-[1184px] mx-auto px-6">
-        <div className={`max-w-3xl ${mx} ${textAlign}`}>
-          {label && (
-            <span className="inline-block mb-3 text-xs font-semibold tracking-widest uppercase"
-              style={{ fontFamily: 'var(--jio-font)', color: labelColor }}>
+    <section style={{ paddingTop: vPad, paddingBottom: vPad, fontFamily: JIO_FONT }}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className={`flex flex-col ${itemsAlign} ${textAlign} max-w-3xl ${alignment === 'center' ? 'mx-auto' : ''}`}>
+          {showLabel && label && (
+            <span
+              className="inline-block mb-4 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase"
+              style={{
+                background: onDarkBg ? 'rgba(54,53,241,0.25)' : '#EEF0FE',
+                color: onDarkBg ? '#A5A4FF' : '#3635F1',
+                fontFamily: JIO_FONT,
+              }}
+            >
               {label}
             </span>
           )}
-          <h2 style={{ fontFamily: 'var(--jio-font)', fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 500, lineHeight: 1.2, letterSpacing: '-0.02em', color: headingColor }}>
-            {heading}
+          <h2
+            style={{
+              fontFamily: JIO_FONT,
+              fontSize: device === 'mobile' ? 'clamp(1.5rem, 5vw, 2rem)' : 'clamp(2rem, 3.5vw, 2.75rem)',
+              fontWeight: 500,
+              lineHeight: 1.15,
+              letterSpacing: '-0.02em',
+              color: textColor,
+              margin: 0,
+            }}
+          >
+            {title}
           </h2>
-          {subheading && (
-            <p className="mt-4 text-lg font-medium" style={{ fontFamily: 'var(--jio-font)', lineHeight: 1.4, letterSpacing: '-0.02em', color: headingColor }}>
-              {subheading}
+          {showSubtext && subtext && (
+            <p
+              className="mt-4"
+              style={{
+                fontFamily: JIO_FONT,
+                fontSize: device === 'mobile' ? '0.9375rem' : '1rem',
+                lineHeight: 1.65,
+                color: subtextColor,
+                maxWidth: '56ch',
+              }}
+            >
+              {subtext}
             </p>
           )}
-          {body && (
-            <p className="mt-4" style={{ fontFamily: 'var(--jio-font)', fontSize: '1rem', lineHeight: 1.5, color: bodyColor }}>
-              {body}
-            </p>
-          )}
-          {(cta || secondaryCta) && (
-            <div className={`mt-8 flex flex-wrap gap-3 ${align === 'center' ? 'justify-center' : ''}`}>
-              {cta && <JioButton label={cta.label} href={cta.href} type={cta.type ?? 'primary'} onDarkBg={isDark} onClick={cta.onClick} />}
-              {secondaryCta && <JioButton label={secondaryCta.label} href={secondaryCta.href} type="secondary" onDarkBg={isDark} onClick={secondaryCta.onClick} />}
+          {showButtons && (primaryCta || secondaryCta) && (
+            <div className={`mt-7 flex flex-wrap gap-3 ${alignment === 'center' ? 'justify-center' : 'justify-start'}`}>
+              {primaryCta && (
+                <a
+                  href={primaryCta.href}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                  style={{ background: '#3635F1', fontFamily: JIO_FONT }}
+                >
+                  {primaryCta.label}
+                </a>
+              )}
+              {secondaryCta && (
+                <a
+                  href={secondaryCta.href}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border transition-colors hover:bg-[#F3F5FF]"
+                  style={{ borderColor: '#3635F1', color: '#3635F1', fontFamily: JIO_FONT }}
+                >
+                  {secondaryCta.label}
+                </a>
+              )}
             </div>
           )}
         </div>

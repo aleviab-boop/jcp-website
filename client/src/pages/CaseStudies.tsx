@@ -139,7 +139,7 @@ function JioMartDashboard() {
       {/* Animated overlays */}
       <ScanLine color="#E8001D" opacity={0.08} speed={5} />
       <FloatingParticles color="#E8001D" count={8} />
-      <GlowHalo color="#E8001D" size={280} opacity={0.06} x="80%" y="20%" />
+      <GlowHalo color="#E8001D" opacity={0.06} x="80%" y="20%" />
 
       {/* Header bar */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
@@ -258,7 +258,7 @@ function TiraDashboard() {
   return (
     <div className="relative w-full h-full rounded-2xl overflow-hidden" style={{ background: "#1A0A08", minHeight: 340 }}>
       <ScanLine color="#FF4B2B" opacity={0.07} speed={6} />
-      <GlowHalo color="#FF4B2B" size={260} opacity={0.07} x="20%" y="80%" />
+      <GlowHalo color="#FF4B2B" opacity={0.07} x="20%" y="80%" />
       <FloatingParticles color="#FF7043" count={6} />
 
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
@@ -361,9 +361,9 @@ function AjioDashboard() {
 
   return (
     <div className="relative w-full h-full rounded-2xl overflow-hidden" style={{ background: "#060D1A", minHeight: 340 }}>
-      <DataStream color="#1B2A4A" columns={5} />
-      <GlowHalo color="#2D4A7A" size={300} opacity={0.08} x="70%" y="30%" />
-      <CornerBrackets color="#4A6FA5" size={18} />
+      <DataStream color="#1B2A4A" />
+      <GlowHalo color="#2D4A7A" opacity={0.08} x="70%" y="30%" />
+      <CornerBrackets color="#4A6FA5" />
 
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
         <div className="flex items-center gap-2">
@@ -482,7 +482,7 @@ function NetmedsDashboard() {
     <div className="relative w-full h-full rounded-2xl overflow-hidden" style={{ background: "#051A08", minHeight: 340 }}>
       <RippleCircle color="#2E7D32" maxSize={200} speed={3} x="85%" y="15%" />
       <ScanLine color="#43A047" opacity={0.07} speed={7} />
-      <GlowHalo color="#2E7D32" size={260} opacity={0.07} x="15%" y="75%" />
+      <GlowHalo color="#2E7D32" opacity={0.07} x="15%" y="75%" />
 
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
         <div className="flex items-center gap-2">
@@ -846,11 +846,11 @@ function CaseStudiesHero() {
 
       {/* Overlay animations */}
       <div className="absolute inset-0 pointer-events-none">
-        <OrbitRing color="#3635F1" size={500} speed={20} opacity={0.08} />
-        <OrbitRing color="#8B5CF6" size={320} speed={14} opacity={0.1} dashed={false} />
+        <OrbitRing color="#3635F1" speed={20} opacity={0.08} />
+        <OrbitRing color="#8B5CF6" speed={14} opacity={0.1} dashed={false} />
         <FloatingParticles color="#3635F1" count={16} />
-        <GlowHalo color="#3635F1" size={600} opacity={0.06} x="70%" y="50%" />
-        <DataStream color="#3635F1" columns={8} />
+        <GlowHalo color="#3635F1" opacity={0.06} x="70%" y="50%" />
+        <DataStream color="#3635F1" />
       </div>
 
       <motion.div className="relative container py-24 md:py-32" style={{ opacity }}>
@@ -982,8 +982,8 @@ export default function CaseStudies() {
       <ScrollReveal className="py-20" style={{ background: "linear-gradient(135deg, #0A0F1E 0%, #1a1040 100%)" }}>
         <div className="container text-center relative">
           <div className="absolute inset-0 pointer-events-none">
-            <OrbitRing color="#3635F1" size={400} speed={18} opacity={0.1} />
-            <GlowHalo color="#8B5CF6" size={500} opacity={0.08} />
+            <OrbitRing color="#3635F1" speed={18} opacity={0.1} />
+            <GlowHalo color="#8B5CF6" opacity={0.08} />
           </div>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -1006,13 +1006,13 @@ export default function CaseStudies() {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link href="/contact-us">
-                <Button size="lg" className="h-12 px-8 text-base font-semibold gap-2"
+                <Button className="h-12 px-8 text-base font-semibold gap-2"
                   style={{ background: "linear-gradient(135deg, #3635F1, #6464FF)", color: "white" }}>
                   Request a Demo <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
               <Link href="/pricing">
-                <Button size="lg" variant="outline" className="h-12 px-8 text-base font-semibold gap-2 border-white/20 text-white hover:bg-white/10">
+                <Button variant="outline" className="h-12 px-8 text-base font-semibold gap-2 border-white/20 text-white hover:bg-white/10">
                   View Pricing <ChevronRight className="w-4 h-4" />
                 </Button>
               </Link>

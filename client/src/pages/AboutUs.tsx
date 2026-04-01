@@ -58,7 +58,7 @@ export default function AboutUs() {
                 Jio Commerce, powered by Fynd, is India's leading unified commerce platform. We help enterprise brands transform their retail operations with AI-driven technology that connects every channel, touchpoint, and customer interaction.
               </p>
               <Link href="/contact-us">
-                <Button size="lg" className="bg-[#3635F1] hover:bg-[#2A29C0] text-white gap-2 h-12 px-6">
+                <Button className="bg-[#3635F1] hover:bg-[#2A29C0] text-white gap-2 h-12 px-6">
                   Join Our Journey <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
@@ -183,7 +183,7 @@ export default function AboutUs() {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/contact-us">
-              <Button size="lg" className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 h-12 px-6">
+              <Button className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 h-12 px-6">
                 Contact Us <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>

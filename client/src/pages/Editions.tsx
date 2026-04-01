@@ -70,7 +70,7 @@ export default function Editions() {
           className="relative max-w-3xl mx-auto"
         >
           <div className="inline-flex items-center gap-2 bg-[#EEF0FF] text-[#3635F1] text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
-            <Calendar size={12} />
+            <Calendar />
             Annual platform releases
           </div>
           <h1 className="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
@@ -106,7 +106,7 @@ export default function Editions() {
                       {ed.tag}
                     </span>
                     <span className="text-sm text-gray-400 flex items-center gap-1.5">
-                      <Calendar size={12} />
+                      <Calendar />
                       {ed.date}
                     </span>
                   </div>
@@ -122,7 +122,7 @@ export default function Editions() {
                       className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all"
                       style={{ background: `linear-gradient(135deg, ${ed.gradient.replace("from-[", "").replace("] to-[", ", ").replace("]", "")})` }}
                     >
-                      Explore Edition <ArrowRight size={14} />
+                      Explore Edition <ArrowRight />
                     </motion.button>
                   </a>
                 ) : (
@@ -133,7 +133,7 @@ export default function Editions() {
                       className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all"
                       style={{ background: `linear-gradient(135deg, ${ed.gradient.replace("from-[", "").replace("] to-[", ", ").replace("]", "")})` }}
                     >
-                      Explore Edition <ArrowRight size={14} />
+                      Explore Edition <ArrowRight />
                     </motion.button>
                   </Link>
                 )}
@@ -146,7 +146,7 @@ export default function Editions() {
               {ed.highlights.map(({ icon: Icon, label, desc }) => (
                 <div key={label} className="bg-white p-6 hover:bg-[#FAFBFF] transition-colors">
                   <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-3" style={{ background: ed.tagBg }}>
-                    <Icon size={18} style={{ color: ed.tagColor }} />
+                    <Icon style={{ color: ed.tagColor }} />
                   </div>
                   <div className="font-semibold text-gray-900 text-sm mb-1">{label}</div>
                   <div className="text-gray-500 text-sm leading-snug">{desc}</div>
@@ -159,12 +159,12 @@ export default function Editions() {
               <span className="text-sm text-gray-500">Full release notes, demos, and changelogs inside</span>
 {(ed as { external?: boolean }).external ? (
                 <a href={ed.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold flex items-center gap-1.5 hover:gap-2.5 transition-all" style={{ color: ed.tagColor }}>
-                  View full edition <ArrowRight size={13} />
+                  View full edition <ArrowRight />
                 </a>
               ) : (
                 <Link href={ed.href}>
                   <button className="text-sm font-semibold flex items-center gap-1.5 hover:gap-2.5 transition-all" style={{ color: ed.tagColor }}>
-                    View full edition <ArrowRight size={13} />
+                    View full edition <ArrowRight />
                   </button>
                 </Link>
               )}
@@ -194,7 +194,7 @@ export default function Editions() {
               whileTap={{ scale: 0.97 }}
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#3635F1] text-white font-semibold text-base hover:bg-[#2a29d4] transition-colors"
             >
-              Request a Demo <ArrowRight size={16} />
+              Request a Demo <ArrowRight />
             </motion.button>
           </Link>
         </motion.div>

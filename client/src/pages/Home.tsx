@@ -801,9 +801,9 @@ function PlatformInAction() {
                   <div className="relative h-72 overflow-hidden">
                     {tab.screen}
                     <ScanLine color={tab.color} opacity={0.08} speed={3.5} />
-                    <DataStream color={tab.color} columns={4} />
-                    <PulseDot color={tab.color} size={6} x="80%" y="25%" delay={0.3} />
-                    <PulseDot color={tab.color} size={5} x="15%" y="70%" delay={1.1} />
+                    <DataStream color={tab.color} />
+                    <PulseDot color={tab.color} x="80%" y="25%" delay={0.3} />
+                    <PulseDot color={tab.color} x="15%" y="70%" delay={1.1} />
                     <StatusBeacon label="LIVE" color="#10B981" bottom={8} right={8} />
                   </div>
                 </div>
@@ -2114,7 +2114,7 @@ export default function Home() {
                 <Link href="/contact-us">
                   <MagneticButton strength={0.4}>
                     <motion.div whileHover={{ scale: 1.06, y: -2 }} whileTap={{ scale: 0.96 }}>
-                      <Button size="lg" className="liquis-btn-primary h-13 px-8 rounded-xl text-base font-semibold shadow-lg" style={{ background: "#3635F1", color: "#fff" }}>
+                      <Button className="liquis-btn-primary h-13 px-8 rounded-xl text-base font-semibold shadow-lg" style={{ background: "#3635F1", color: "#fff" }}>
                         Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
                       </Button>
                     </motion.div>
@@ -2123,7 +2123,7 @@ export default function Home() {
                 <a href="https://www.jiocommerce.io/editions/2025" target="_blank" rel="noopener noreferrer">
                   <MagneticButton strength={0.3}>
                     <motion.div whileHover={{ scale: 1.06, y: -2 }} whileTap={{ scale: 0.96 }}>
-                      <Button size="lg" variant="outline" className="h-13 px-8 rounded-xl text-base font-semibold border-2" style={{ borderColor: "#3635F1", color: "#3635F1", background: "transparent" }}>
+                      <Button variant="outline" className="h-13 px-8 rounded-xl text-base font-semibold border-2" style={{ borderColor: "#3635F1", color: "#3635F1", background: "transparent" }}>
                         <Play className="mr-2 w-4 h-4" /> Explore Editions 2025
                       </Button>
                     </motion.div>
@@ -2307,11 +2307,11 @@ export default function Home() {
                   />
                   {/* GIF-style AI overlays */}
                   <NetworkNodes color="#3635F1" nodeCount={6} />
-                  <OrbitRing color="#8B5CF6" size={160} speed={12} opacity={0.18} />
-                  <GlowHalo color="#3635F1" size={280} opacity={0.08} speed={5} />
+                  <OrbitRing color="#8B5CF6" speed={12} opacity={0.18} />
+                  <GlowHalo color="#3635F1" opacity={0.08} speed={5} />
                   <ScanLine color="#8B5CF6" opacity={0.08} speed={5} />
-                  <PulseDot color="#F59E0B" size={9} x="75%" y="30%" delay={0.5} />
-                  <PulseDot color="#3635F1" size={7} x="25%" y="65%" delay={1.2} />
+                  <PulseDot color="#F59E0B" x="75%" y="30%" delay={0.5} />
+                  <PulseDot color="#3635F1" x="25%" y="65%" delay={1.2} />
                   <StatusBeacon label="AI ACTIVE" color="#8B5CF6" top={12} right={12} />
                 </div>
               </TiltCard>
@@ -2985,7 +2985,7 @@ export default function Home() {
             <Link href="/contact-us">
               <MagneticButton strength={0.45}>
                 <motion.div whileHover={{ scale: 1.08, y: -3 }} whileTap={{ scale: 0.95 }}>
-                  <Button size="lg" className="bg-white font-bold px-10 h-14 rounded-xl shadow-xl text-base" style={{ color: "#3635F1" }}>
+                  <Button className="bg-white font-bold px-10 h-14 rounded-xl shadow-xl text-base" style={{ color: "#3635F1" }}>
                     Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
                   </Button>
                 </motion.div>
@@ -2994,7 +2994,7 @@ export default function Home() {
             <Link href="/contact-us">
               <MagneticButton strength={0.3}>
                 <motion.div whileHover={{ scale: 1.08, y: -3 }} whileTap={{ scale: 0.95 }}>
-                  <Button size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/10 font-semibold px-10 h-14 rounded-xl text-base">
+                  <Button variant="outline" className="border-white/40 text-white hover:bg-white/10 font-semibold px-10 h-14 rounded-xl text-base">
                     Talk to an Expert
                   </Button>
                 </motion.div>

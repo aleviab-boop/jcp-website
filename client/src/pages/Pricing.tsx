@@ -191,7 +191,7 @@ export default function Pricing() {
           Talk to our commerce experts to find the right plan for your business.
         </p>
         <Link href="/contact-us">
-          <Button size="lg" className="bg-white text-[#3635F1] hover:bg-white/90">
+          <Button className="bg-white text-[#3635F1] hover:bg-white/90">
             Request a Demo <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
         </Link>
