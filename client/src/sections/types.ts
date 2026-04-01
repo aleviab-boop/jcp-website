@@ -279,6 +279,7 @@ export interface NavigationProps {
   items: NavItem[];
   cta?: CtaButton;
   secondaryCta?: CtaButton;
+  ctaSlot?: ReactNode;
   sticky?: boolean;
 }
 

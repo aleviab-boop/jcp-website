@@ -995,3 +995,11 @@
 - [x] Migrate WarehouseManagement
 - [x] Make FeatureSplitSectionProps.imageUrl optional (supports text-only layout)
 - [x] TypeScript 0 errors, 21 tests passing
+
+## Wire Navigation and Footer into SiteLayout
+- [x] Read SiteLayout, SiteHeader, SiteFooter, Navigation section, Footer section
+- [x] Build nav items config matching existing SiteHeader dropdowns (Platform, Solutions, Resources, Editions, Pricing)
+- [x] Build footer link groups matching existing SiteFooter columns
+- [x] Update SiteLayout to use Navigation and Footer section components
+- [x] Remove or deprecate SiteHeader and SiteFooter
+- [x] TypeScript 0 errors, tests passing

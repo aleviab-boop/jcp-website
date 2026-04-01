@@ -38,7 +38,7 @@ function DropdownMenu({ item, onClose }: { item: NavItem; onClose: () => void })
   );
 }
 
-export function Navigation({ logo, items, cta, secondaryCta, sticky = true }: NavigationProps) {
+export function Navigation({ logo, items, cta, secondaryCta, ctaSlot, sticky = true }: NavigationProps) {
   const [activeItem, setActiveItem] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -99,11 +99,15 @@ export function Navigation({ logo, items, cta, secondaryCta, sticky = true }: Na
 
           {/* CTA buttons */}
           <div className="hidden lg:flex items-center gap-3">
-            {secondaryCta && (
-              <JioButton label={secondaryCta.label} href={secondaryCta.href} type="secondary" size="small" onClick={secondaryCta.onClick} />
-            )}
-            {cta && (
-              <JioButton label={cta.label} href={cta.href} type="primary" size="small" onClick={cta.onClick} />
+            {ctaSlot ? ctaSlot : (
+              <>
+                {secondaryCta && (
+                  <JioButton label={secondaryCta.label} href={secondaryCta.href} type="secondary" size="small" onClick={secondaryCta.onClick} />
+                )}
+                {cta && (
+                  <JioButton label={cta.label} href={cta.href} type="primary" size="small" onClick={cta.onClick} />
+                )}
+              </>
             )}
           </div>
 
@@ -147,8 +151,12 @@ export function Navigation({ logo, items, cta, secondaryCta, sticky = true }: Na
               </div>
             ))}
             <div className="pt-4 flex flex-col gap-3">
-              {secondaryCta && <JioButton label={secondaryCta.label} href={secondaryCta.href} type="secondary" onClick={secondaryCta.onClick} />}
-              {cta && <JioButton label={cta.label} href={cta.href} type="primary" onClick={cta.onClick} />}
+              {ctaSlot ? ctaSlot : (
+                <>
+                  {secondaryCta && <JioButton label={secondaryCta.label} href={secondaryCta.href} type="secondary" onClick={secondaryCta.onClick} />}
+                  {cta && <JioButton label={cta.label} href={cta.href} type="primary" onClick={cta.onClick} />}
+                </>
+              )}
             </div>
           </div>
         </div>
