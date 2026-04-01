@@ -20,7 +20,12 @@ export default function CartCheckout() {
         label="Features"
         title="Checkout That Converts"
         cards={[
-
+          { icon: <Zap className="w-5 h-5" />, subtitle: "One-Click Checkout", body: "Returning customers complete purchases in under 2 seconds with saved addresses and tokenized payment methods." },
+          { icon: <CreditCard className="w-5 h-5" />, subtitle: "50+ Payment Methods", body: "Accept UPI, cards, net banking, wallets, BNPL, and international payments from a single unified integration." },
+          { icon: <Gift className="w-5 h-5" />, subtitle: "Smart Upsell & Cross-sell", body: "AI-powered product suggestions at cart and checkout increase average order value by 15% without disrupting the flow." },
+          { icon: <Shield className="w-5 h-5" />, subtitle: "PCI DSS Compliance", body: "Level 1 PCI DSS certified with tokenized payments, 3D Secure authentication, and real-time fraud prevention." },
+          { icon: <Smartphone className="w-5 h-5" />, subtitle: "Mobile-First Design", body: "Optimized for mobile with native-feel interactions, auto-fill support, and thumb-friendly layout for higher mobile conversion." },
+          { icon: <RefreshCw className="w-5 h-5" />, subtitle: "Cart Persistence", body: "Carts are saved across sessions and devices so customers can pick up exactly where they left off, reducing abandonment." },
         ]}
       />
       <Metrics

@@ -22,7 +22,12 @@ export default function CoPilot() {
         title="From answering questions to executing complex operations, Co-Pilot understands your commerce context."
         subtext="From answering questions to executing complex operations, Co-Pilot understands your commerce context."
         cards={[
-
+          { icon: <MessageSquare className="w-5 h-5" />, subtitle: "Natural Language Queries", body: "Ask questions in plain English like 'What were my top 10 products last month?' and get instant, accurate answers." },
+          { icon: <Sparkles className="w-5 h-5" />, subtitle: "Content Generation", body: "Generate product descriptions, email campaigns, push notifications, and promotional copy in seconds with brand-aware AI." },
+          { icon: <Zap className="w-5 h-5" />, subtitle: "Action Execution", body: "Execute complex operations like bulk price updates, promotion creation, and inventory adjustments through simple commands." },
+          { icon: <BarChart3 className="w-5 h-5" />, subtitle: "Business Intelligence", body: "Get instant insights on sales trends, customer behavior, and operational metrics without navigating complex dashboards." },
+          { icon: <Bot className="w-5 h-5" />, subtitle: "Workflow Automation", body: "Set up recurring tasks, automated reports, and triggered actions using natural language workflow definitions." },
+          { icon: <Shield className="w-5 h-5" />, subtitle: "Role-Based Access", body: "Co-Pilot respects your organization's access controls, ensuring users can only query and act within their permitted scope." },
         ]}
       />
       <Metrics

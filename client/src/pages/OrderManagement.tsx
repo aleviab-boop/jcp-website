@@ -22,7 +22,12 @@ export default function OrderManagement() {
         title="From placement to delivery, manage every step with precision and intelligence."
         subtext="From placement to delivery, manage every step with precision and intelligence."
         cards={[
-
+          { icon: <Package className="w-5 h-5" />, subtitle: "Smart Order Routing", body: "AI-driven routing selects the optimal fulfillment node based on inventory, proximity, carrier SLAs, and cost in milliseconds." },
+          { icon: <Truck className="w-5 h-5" />, subtitle: "Multi-Carrier Shipping", body: "Connect with 50+ carriers including BlueDart, Delhivery, FedEx, and DHL with real-time rate comparison and label generation." },
+          { icon: <RefreshCw className="w-5 h-5" />, subtitle: "Returns & Refunds", body: "Automate return eligibility checks, generate return labels, and process refunds with full audit trails across all channels." },
+          { icon: <Bell className="w-5 h-5" />, subtitle: "Proactive Notifications", body: "Keep customers informed with automated order confirmations, dispatch alerts, and real-time delivery tracking updates." },
+          { icon: <Globe className="w-5 h-5" />, subtitle: "Omnichannel Aggregation", body: "Unify orders from website, app, marketplaces, and stores into a single dashboard for complete operational visibility." },
+          { icon: <BarChart3 className="w-5 h-5" />, subtitle: "Order Analytics", body: "Track fulfillment KPIs, carrier performance, and SLA adherence with real-time dashboards and exportable reports." },
         ]}
       />
       <Metrics

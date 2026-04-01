@@ -22,7 +22,12 @@ export default function AIForCommerce() {
         title="From product discovery to post-purchase, AI enhances every step of the commerce journey."
         subtext="From product discovery to post-purchase, AI enhances every step of the commerce journey."
         cards={[
-
+          { icon: <Sparkles className="w-5 h-5" />, subtitle: "AI Cataloging", body: "Auto-generate product titles, descriptions, attributes, and categories from images using multimodal AI — 60% faster than manual entry." },
+          { icon: <Search className="w-5 h-5" />, subtitle: "Visual Search", body: "Let shoppers find products by uploading photos. Our visual AI matches intent to catalog with 95%+ accuracy across millions of SKUs." },
+          { icon: <TrendingUp className="w-5 h-5" />, subtitle: "Dynamic Pricing", body: "Optimize prices in real-time based on demand signals, competitor data, inventory levels, and customer segments to maximize revenue." },
+          { icon: <Eye className="w-5 h-5" />, subtitle: "Personalization Engine", body: "Deliver hyper-personalized product recommendations, banners, and offers to each shopper based on real-time behavioral signals." },
+          { icon: <BarChart3 className="w-5 h-5" />, subtitle: "Demand Forecasting", body: "Predict future demand at SKU level using ML models trained on historical sales, seasonality, and external market signals." },
+          { icon: <MessageSquare className="w-5 h-5" />, subtitle: "AI Commerce Copilot", body: "Natural language interface for merchants to query analytics, generate content, and configure promotions without technical expertise." },
         ]}
       />
       <Metrics

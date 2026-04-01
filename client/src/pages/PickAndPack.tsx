@@ -22,7 +22,12 @@ export default function PickAndPack() {
         title="Every picking strategy and packing optimization you need for efficient fulfillment."
         subtext="Every picking strategy and packing optimization you need for efficient fulfillment."
         cards={[
-
+          { icon: <Scan className="w-5 h-5" />, subtitle: "Scan-to-Verify Picking", body: "Barcode confirmation at every pick step eliminates errors and ensures 99.9% accuracy before items reach the packing station." },
+          { icon: <Zap className="w-5 h-5" />, subtitle: "Intelligent Task Assignment", body: "Optimized pick paths and smart task batching maximize associate productivity and reduce travel time in the warehouse." },
+          { icon: <Layers className="w-5 h-5" />, subtitle: "Multiple Picking Strategies", body: "Support for single, batch, zone, cluster, and wave picking strategies to match your warehouse layout and order volume." },
+          { icon: <Package className="w-5 h-5" />, subtitle: "AI Cartonization", body: "Automatically select the optimal box size for every order to minimize void fill, reduce packaging costs, and protect items." },
+          { icon: <CheckCircle className="w-5 h-5" />, subtitle: "Pack Verification", body: "Weight-based and scan-based pack verification catches errors before shipment, reducing returns and customer complaints." },
+          { icon: <BarChart3 className="w-5 h-5" />, subtitle: "Fulfillment Analytics", body: "Real-time dashboards for pick rates, accuracy, throughput, and associate performance to identify and resolve bottlenecks." },
         ]}
       />
       <Metrics

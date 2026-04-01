@@ -1011,3 +1011,27 @@
 - [x] Add active indicator (bottom border/dot) on desktop nav items
 - [x] Apply bold/colored text on mobile menu for active route
 - [x] TypeScript 0 errors, tests passing
+
+## SECTION_AUDIT.md Compliance Pass (April 2026)
+- [x] Fix Hero: handle legacy imageUrl/accentText/trustBadges/cta props alongside spec-correct image/primaryCta
+- [x] Fix Banner: handle legacy type/title/subtext/cta props alongside spec-correct heading/body/primaryCta/bgColor
+- [x] Fix FeatureSplitSection: handle legacy heading prop (alias for title), stepLabel-only features
+- [x] Fix RichIconSection: handle card.body as fallback for card.paragraph
+- [x] Fix Metrics: auto-show header when title is provided; fix type→bg color mapping
+- [x] Fill 18 empty RichIconSection card arrays with relevant icon cards per page topic
+- [x] Replace all 238 hardcoded hex values with CSS tokens across all 22 section components
+- [x] Fix ContactUs label colors to use var(--jio-color-subheading)
+- [x] Foundation components (JioButton, JioPointer, JioPagination, JioLabel, JioSearch, JioDropdown, JioInputField) verified spec-compliant
+- [x] TypeScript 0 errors after all changes
+
+## SECTION_AUDIT.md Compliance Pass (April 2026)
+- [x] Fix Hero: handle legacy imageUrl/accentText/trustBadges/cta props alongside spec-correct image/primaryCta
+- [x] Fix Banner: handle legacy type/title/subtext/cta props alongside spec-correct heading/body/primaryCta/bgColor
+- [x] Fix FeatureSplitSection: handle legacy heading prop (alias for title), stepLabel-only features
+- [x] Fix RichIconSection: handle card.body as fallback for card.paragraph
+- [x] Fix Metrics: auto-show header when title is provided; fix type→bg color mapping
+- [x] Fill 18 empty RichIconSection card arrays with relevant icon cards per page topic
+- [x] Replace all 238 hardcoded hex values with CSS tokens across all 22 section components
+- [x] Fix ContactUs label colors to use var(--jio-color-subheading)
+- [x] Foundation components (JioButton, JioPointer, JioPagination, JioLabel, JioSearch, JioDropdown, JioInputField) verified spec-compliant
+- [x] TypeScript 0 errors after all changes

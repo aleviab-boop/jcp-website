@@ -22,7 +22,12 @@ export default function MarketingPromotions() {
         title="Every tool you need to attract, convert, and retain customers across all channels."
         subtext="Every tool you need to attract, convert, and retain customers across all channels."
         cards={[
-
+          { icon: <Megaphone className="w-5 h-5" />, subtitle: "Campaign Management", body: "Create, schedule, and automate multi-channel campaigns across email, SMS, push, and in-app with drag-and-drop builders." },
+          { icon: <Tag className="w-5 h-5" />, subtitle: "Promotions Engine", body: "Build complex discount rules, coupons, BOGO offers, and tiered pricing with a no-code promotions configurator." },
+          { icon: <Target className="w-5 h-5" />, subtitle: "Customer Segmentation", body: "Create dynamic segments based on purchase history, behavior, location, and LTV to deliver hyper-targeted campaigns." },
+          { icon: <Users className="w-5 h-5" />, subtitle: "Loyalty Programs", body: "Reward customers with points, cashback, and tier benefits that drive repeat purchases and increase lifetime value." },
+          { icon: <Mail className="w-5 h-5" />, subtitle: "Email & SMS Automation", body: "Trigger personalized messages at every stage of the customer journey — welcome, browse, cart, post-purchase, and win-back." },
+          { icon: <TrendingUp className="w-5 h-5" />, subtitle: "Attribution & Analytics", body: "Track campaign ROI, ROAS, and revenue attribution across every channel and touchpoint with real-time dashboards." },
         ]}
       />
       <Metrics

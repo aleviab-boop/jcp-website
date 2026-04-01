@@ -22,7 +22,12 @@ export default function OrderRouting() {
         title="Every routing decision optimized for cost, speed, and customer experience."
         subtext="Every routing decision optimized for cost, speed, and customer experience."
         cards={[
-
+          { icon: <Zap className="w-5 h-5" />, subtitle: "AI Routing Engine", body: "Evaluate inventory, proximity, carrier rates, and SLAs in milliseconds to select the optimal fulfillment node for every order." },
+          { icon: <MapPin className="w-5 h-5" />, subtitle: "Proximity-Based Routing", body: "Route orders to the nearest fulfillment node with available stock to minimize transit time and shipping cost." },
+          { icon: <Package className="w-5 h-5" />, subtitle: "Split-Order Logic", body: "Intelligently split orders across multiple nodes when needed, with configurable thresholds to balance cost and experience." },
+          { icon: <Globe className="w-5 h-5" />, subtitle: "Dropship Support", body: "Include dropship vendors as fulfillment nodes with their own inventory feeds, routing rules, and SLA configurations." },
+          { icon: <Clock className="w-5 h-5" />, subtitle: "SLA-Driven Routing", body: "Ensure you consistently meet delivery promises made at checkout by routing based on carrier SLAs and node capacity." },
+          { icon: <TrendingUp className="w-5 h-5" />, subtitle: "Routing Analytics", body: "Track routing decisions, cost savings, SLA compliance, and node performance with real-time analytics and reporting." },
         ]}
       />
       <Metrics

@@ -20,7 +20,12 @@ export default function InventoryAggregation() {
         label="Features"
         title="Unified Inventory Control"
         cards={[
-
+          { icon: <Database className="w-5 h-5" />, subtitle: "Unified Inventory Pool", body: "Aggregate stock across warehouses, stores, 3PLs, and suppliers into a single real-time inventory ledger." },
+          { icon: <RefreshCw className="w-5 h-5" />, subtitle: "Sub-Second Sync", body: "Inventory updates propagate across all channels in under 1 second, eliminating overselling and stockout surprises." },
+          { icon: <MapPin className="w-5 h-5" />, subtitle: "Location-Aware Routing", body: "Intelligent order routing selects the nearest fulfillment node with available stock to minimize shipping time and cost." },
+          { icon: <Layers className="w-5 h-5" />, subtitle: "Multi-Node Management", body: "Manage unlimited warehouses, dark stores, and retail locations with configurable allocation rules per channel." },
+          { icon: <Eye className="w-5 h-5" />, subtitle: "Demand Forecasting", body: "ML-powered forecasts at SKU-location level help you plan replenishment and avoid both stockouts and overstock." },
+          { icon: <Bell className="w-5 h-5" />, subtitle: "Reorder Alerts", body: "Automated alerts when stock falls below safety thresholds, with suggested reorder quantities based on demand forecasts." },
         ]}
       />
       <Metrics

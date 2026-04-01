@@ -14,20 +14,20 @@ export function FiftyFifty({ imagePosition='right', device='desktop', showHeader
           {/* Content side */}
           <div className={`flex flex-col gap-5 ${contentOrder}`}>
             {showHeader&&<>
-              {label&&<span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase w-fit" style={{background:'#EEF0FE',color:'#3635F1'}}>{label}</span>}
-              <h2 style={{fontFamily:F,fontSize:device==='mobile'?'clamp(1.5rem,5vw,2rem)':'clamp(1.75rem,3vw,2.5rem)',fontWeight:500,lineHeight:1.15,letterSpacing:'-0.02em',color:'#131313',margin:0}}>{title}</h2>
-              {subtext&&<p style={{fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'#4B4F56',margin:0}}>{subtext}</p>}
+              {label&&<span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase w-fit" style={{background:'var(--jio-color-primary-pale)',color:'var(--jio-color-primary)'}}>{label}</span>}
+              <h2 style={{fontFamily:F,fontSize:device==='mobile'?'clamp(1.5rem,5vw,2rem)':'clamp(1.75rem,3vw,2.5rem)',fontWeight:500,lineHeight:1.15,letterSpacing:'-0.02em',color:'var(--jio-color-heading)',margin:0}}>{title}</h2>
+              {subtext&&<p style={{fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'var(--jio-color-body)',margin:0}}>{subtext}</p>}
             </>}
-            {showSelectorTab&&tabs.length>0&&<div className="flex flex-wrap gap-2">{tabs.map(t=><button key={t.id} type="button" onClick={()=>setActiveTab(t.id)} className="px-4 py-2 rounded-full text-sm font-medium transition-all" style={{background:activeTab===t.id?'#3635F1':'#F1F3F5',color:activeTab===t.id?'#fff':'#4B4F56',border:'none',cursor:'pointer'}}>{t.label}</button>)}</div>}
-            {showPointer&&pointers.length>0&&<ul className="flex flex-col gap-3 mt-1">{pointers.map((p,i)=><li key={i} className="flex items-start gap-3"><span className="mt-1 w-5 h-5 rounded-full bg-[#EEF0FE] flex items-center justify-center flex-shrink-0"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="#3635F1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span><div><p style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:600,color:'#131313',margin:0}}>{p.title}</p>{p.subtext&&<p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.5,color:'#4B4F56',margin:'2px 0 0'}}>{p.subtext}</p>}</div></li>)}</ul>}
+            {showSelectorTab&&tabs.length>0&&<div className="flex flex-wrap gap-2">{tabs.map(t=><button key={t.id} type="button" onClick={()=>setActiveTab(t.id)} className="px-4 py-2 rounded-full text-sm font-medium transition-all" style={{background:activeTab===t.id?'var(--jio-color-primary)':'var(--jio-color-bg-soft)',color:activeTab===t.id?'#fff':'var(--jio-color-body)',border:'none',cursor:'pointer'}}>{t.label}</button>)}</div>}
+            {showPointer&&pointers.length>0&&<ul className="flex flex-col gap-3 mt-1">{pointers.map((p,i)=><li key={i} className="flex items-start gap-3"><span className="mt-1 w-5 h-5 rounded-full bg-[var(--jio-color-primary-pale)] flex items-center justify-center flex-shrink-0"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="var(--jio-color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span><div><p style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:600,color:'var(--jio-color-heading)',margin:0}}>{p.title}</p>{p.subtext&&<p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.5,color:'var(--jio-color-body)',margin:'2px 0 0'}}>{p.subtext}</p>}</div></li>)}</ul>}
             {(primaryCta||secondaryCta)&&<div className="flex flex-wrap gap-3 mt-2">
-              {primaryCta&&<a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white" style={{background:'#3635F1'}}>{primaryCta.label}</a>}
-              {secondaryCta&&<a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border" style={{borderColor:'#3635F1',color:'#3635F1'}}>{secondaryCta.label}</a>}
+              {primaryCta&&<a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white" style={{background:'var(--jio-color-primary)'}}>{primaryCta.label}</a>}
+              {secondaryCta&&<a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border" style={{borderColor:'var(--jio-color-primary)',color:'var(--jio-color-primary)'}}>{secondaryCta.label}</a>}
             </div>}
-            {showInlineButton&&inlineCta&&<a href={inlineCta.href} className="inline-flex items-center gap-1 text-sm font-semibold mt-1" style={{color:'#3635F1'}}>{inlineCta.label}<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>}
+            {showInlineButton&&inlineCta&&<a href={inlineCta.href} className="inline-flex items-center gap-1 text-sm font-semibold mt-1" style={{color:'var(--jio-color-primary)'}}>{inlineCta.label}<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>}
           </div>
           {/* Image side */}
-          {image&&<div className={`rounded-3xl overflow-hidden ${imageOrder}`} style={{borderRadius:24,background:'#F1F3F5'}}><img src={image} alt={title} className="w-full h-auto block"/></div>}
+          {image&&<div className={`rounded-3xl overflow-hidden ${imageOrder}`} style={{borderRadius:24,background:'var(--jio-color-bg-soft)'}}><img src={image} alt={title} className="w-full h-auto block"/></div>}
         </div>
       </div>
     </section>

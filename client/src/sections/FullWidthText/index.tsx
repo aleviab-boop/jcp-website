@@ -18,8 +18,8 @@ export function FullWidthText({
 }: FullWidthTextProps) {
   const textAlign = alignment === 'center' ? 'text-center' : 'text-left';
   const itemsAlign = alignment === 'center' ? 'items-center' : 'items-start';
-  const textColor = onDarkBg ? '#FFFFFF' : '#131313';
-  const subtextColor = onDarkBg ? 'rgba(255,255,255,0.7)' : '#4B4F56';
+  const textColor = onDarkBg ? '#FFFFFF' : 'var(--jio-color-heading)';
+  const subtextColor = onDarkBg ? 'rgba(255,255,255,0.7)' : 'var(--jio-color-body)';
   const vPad = device === 'mobile' ? 40 : 80;
 
   return (
@@ -30,8 +30,8 @@ export function FullWidthText({
             <span
               className="inline-block mb-4 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase"
               style={{
-                background: onDarkBg ? 'rgba(54,53,241,0.25)' : '#EEF0FE',
-                color: onDarkBg ? '#A5A4FF' : '#3635F1',
+                background: onDarkBg ? 'rgba(54,53,241,0.25)' : 'var(--jio-color-primary-pale)',
+                color: onDarkBg ? '#A5A4FF' : 'var(--jio-color-primary)',
                 fontFamily: JIO_FONT,
               }}
             >
@@ -71,7 +71,7 @@ export function FullWidthText({
                 <a
                   href={primaryCta.href}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                  style={{ background: '#3635F1', fontFamily: JIO_FONT }}
+                  style={{ background: 'var(--jio-color-primary)', fontFamily: JIO_FONT }}
                 >
                   {primaryCta.label}
                 </a>
@@ -80,7 +80,7 @@ export function FullWidthText({
                 <a
                   href={secondaryCta.href}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border transition-colors hover:bg-[#F3F5FF]"
-                  style={{ borderColor: '#3635F1', color: '#3635F1', fontFamily: JIO_FONT }}
+                  style={{ borderColor: 'var(--jio-color-primary)', color: 'var(--jio-color-primary)', fontFamily: JIO_FONT }}
                 >
                   {secondaryCta.label}
                 </a>

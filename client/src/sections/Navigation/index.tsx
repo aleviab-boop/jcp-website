@@ -71,8 +71,8 @@ export function Navigation({
                 onClick={() => hasDrop ? setOpenLabel(isOpen ? null : item.label) : undefined}
                 className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all"
                 style={{
-                  background: active || isOpen ? '#EEF0FE' : 'transparent',
-                  color: active || isOpen ? '#3635F1' : '#374151',
+                  background: active || isOpen ? 'var(--jio-color-primary-pale)' : 'transparent',
+                  color: active || isOpen ? 'var(--jio-color-primary)' : '#374151',
                   border: 'none',
                   cursor: hasDrop ? 'pointer' : 'default',
                   fontFamily: F,
@@ -97,7 +97,7 @@ export function Navigation({
         <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
           {ctaSlot ?? (cta && (
             <a href={cta.href} className="px-4 py-2 rounded-full text-sm font-semibold text-white"
-              style={{ background: '#3635F1', textDecoration: 'none' }}>
+              style={{ background: 'var(--jio-color-primary)', textDecoration: 'none' }}>
               {cta.label}
             </a>
           ))}
@@ -109,7 +109,7 @@ export function Navigation({
           style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
             <path d={mobileOpen ? 'M4 4l14 14M4 18L18 4' : 'M3 6h16M3 11h16M3 16h16'}
-              stroke="#131313" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              stroke="var(--jio-color-heading)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
       </div>
@@ -130,12 +130,12 @@ export function Navigation({
                     onClick={() => setOpenLabel(null)}>
                     {child.icon && (
                       <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                        style={{ background: '#EEF0FE', color: '#3635F1' }}>
+                        style={{ background: 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)' }}>
                         {child.icon}
                       </div>
                     )}
                     <div>
-                      <div style={{ fontFamily: F, fontSize: '0.875rem', fontWeight: 600, color: '#131313', lineHeight: 1.4 }}>
+                      <div style={{ fontFamily: F, fontSize: '0.875rem', fontWeight: 600, color: 'var(--jio-color-heading)', lineHeight: 1.4 }}>
                         {child.label}
                       </div>
                       {child.description && (
@@ -159,13 +159,13 @@ export function Navigation({
             {allItems.map(item => (
               <div key={item.label}>
                 {item.href && !item.children?.length
-                  ? <a href={item.href} style={{ display: 'block', padding: '10px 12px', fontFamily: F, fontSize: '0.9375rem', fontWeight: 600, color: isActive(item) ? '#3635F1' : '#131313', textDecoration: 'none', borderRadius: 8 }} onClick={() => setMobileOpen(false)}>
+                  ? <a href={item.href} style={{ display: 'block', padding: '10px 12px', fontFamily: F, fontSize: '0.9375rem', fontWeight: 600, color: isActive(item) ? 'var(--jio-color-primary)' : 'var(--jio-color-heading)', textDecoration: 'none', borderRadius: 8 }} onClick={() => setMobileOpen(false)}>
                     {item.label}
                   </a>
                   : <>
                     <button type="button"
                       onClick={() => setOpenLabel(openLabel === item.label ? null : item.label)}
-                      style={{ display: 'flex', width: '100%', alignItems: 'center', justifyContent: 'space-between', padding: '10px 12px', fontFamily: F, fontSize: '0.9375rem', fontWeight: 600, color: '#131313', background: 'none', border: 'none', cursor: 'pointer', borderRadius: 8 }}>
+                      style={{ display: 'flex', width: '100%', alignItems: 'center', justifyContent: 'space-between', padding: '10px 12px', fontFamily: F, fontSize: '0.9375rem', fontWeight: 600, color: 'var(--jio-color-heading)', background: 'none', border: 'none', cursor: 'pointer', borderRadius: 8 }}>
                       {item.label}
                       <svg width="14" height="14" viewBox="0 0 12 12" fill="none"
                         style={{ transform: openLabel === item.label ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }}>
@@ -174,7 +174,7 @@ export function Navigation({
                     </button>
                     {openLabel === item.label && item.children?.map((child, i) => (
                       <a key={i} href={child.href ?? '#'}
-                        style={{ display: 'block', padding: '8px 24px', fontFamily: F, fontSize: '0.875rem', color: '#4B4F56', textDecoration: 'none' }}
+                        style={{ display: 'block', padding: '8px 24px', fontFamily: F, fontSize: '0.875rem', color: 'var(--jio-color-body)', textDecoration: 'none' }}
                         onClick={() => setMobileOpen(false)}>
                         {child.label}
                       </a>
@@ -186,7 +186,7 @@ export function Navigation({
             {/* Mobile CTA */}
             <div className="pt-3 border-t border-[#E5E7EB] mt-2">
               {ctaSlot ?? (cta && (
-                <a href={cta.href} style={{ display: 'block', textAlign: 'center', padding: '10px 16px', background: '#3635F1', color: '#fff', borderRadius: 24, fontFamily: F, fontSize: '0.875rem', fontWeight: 600, textDecoration: 'none' }}>
+                <a href={cta.href} style={{ display: 'block', textAlign: 'center', padding: '10px 16px', background: 'var(--jio-color-primary)', color: '#fff', borderRadius: 24, fontFamily: F, fontSize: '0.875rem', fontWeight: 600, textDecoration: 'none' }}>
                   {cta.label}
                 </a>
               ))}

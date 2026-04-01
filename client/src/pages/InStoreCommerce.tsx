@@ -22,7 +22,12 @@ export default function InStoreCommerce() {
         title="Create customer-first retail journeys with cutting-edge checkout and fulfillment solutions."
         subtext="Create customer-first retail journeys with cutting-edge checkout and fulfillment solutions."
         cards={[
-
+          { icon: <Scan className="w-5 h-5" />, subtitle: "Smart Checkout", body: "Scan-and-go, self-checkout, and mobile POS options reduce queue times by 40% and improve customer satisfaction." },
+          { icon: <ShoppingBag className="w-5 h-5" />, subtitle: "BOPIS & Click & Collect", body: "Let customers buy online and pick up in-store with real-time inventory visibility and automated ready-to-collect alerts." },
+          { icon: <Smartphone className="w-5 h-5" />, subtitle: "Mobile Store Associate", body: "Equip associates with mobile devices to assist customers anywhere in the store, check inventory, and process payments." },
+          { icon: <Wifi className="w-5 h-5" />, subtitle: "Offline Mode", body: "Continue processing transactions without internet connectivity. All data syncs automatically when connection is restored." },
+          { icon: <Eye className="w-5 h-5" />, subtitle: "Endless Aisle", body: "Show customers your full digital catalog in-store and enable ordering of out-of-stock items for home delivery." },
+          { icon: <BarChart3 className="w-5 h-5" />, subtitle: "Store Analytics", body: "Track footfall, conversion rates, dwell time, and associate performance with real-time store intelligence dashboards." },
         ]}
       />
       <Metrics

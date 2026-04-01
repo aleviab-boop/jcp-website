@@ -35,7 +35,7 @@ export function Footer({
   const bottomBar = bottomLinks ?? legalLinks ?? [];
 
   return (
-    <footer style={{ background: '#131313', fontFamily: F, paddingTop: device === 'mobile' ? 40 : 64, paddingBottom: device === 'mobile' ? 24 : 32 }}>
+    <footer style={{ background: 'var(--jio-color-heading)', fontFamily: F, paddingTop: device === 'mobile' ? 40 : 64, paddingBottom: device === 'mobile' ? 24 : 32 }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Logo + tagline + columns */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 pb-12 border-b border-white/10">

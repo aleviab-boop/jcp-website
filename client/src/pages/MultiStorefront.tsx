@@ -22,7 +22,12 @@ export default function MultiStorefront() {
         title="Everything you need to manage multiple brands and markets from a single admin."
         subtext="Everything you need to manage multiple brands and markets from a single admin."
         cards={[
-
+          { icon: <Globe className="w-5 h-5" />, subtitle: "Independent Storefronts", body: "Each storefront has its own domain, branding, catalog, pricing, and promotions while sharing backend infrastructure." },
+          { icon: <Palette className="w-5 h-5" />, subtitle: "Brand Customization", body: "Full design control per storefront with custom themes, fonts, colors, and layouts — no shared visual identity required." },
+          { icon: <Layers className="w-5 h-5" />, subtitle: "Shared Catalog", body: "Share products across storefronts or keep catalogs separate. Configure visibility and pricing rules per storefront." },
+          { icon: <Code className="w-5 h-5" />, subtitle: "Headless Flexibility", body: "Each storefront can use a different frontend framework while sharing the same commerce backend and APIs." },
+          { icon: <RefreshCw className="w-5 h-5" />, subtitle: "Fast Cloning", body: "Launch a new storefront in days by cloning an existing one and customizing it for a new brand, region, or segment." },
+          { icon: <BarChart3 className="w-5 h-5" />, subtitle: "Unified Analytics", body: "Compare performance across all storefronts in a single dashboard with cross-brand revenue, customer, and funnel metrics." },
         ]}
       />
       <Metrics

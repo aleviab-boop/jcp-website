@@ -22,7 +22,12 @@ export default function WarehouseManagement() {
         title="From receiving to dispatch, optimize every warehouse operation with data-driven automation."
         subtext="From receiving to dispatch, optimize every warehouse operation with data-driven automation."
         cards={[
-
+          { icon: <Package className="w-5 h-5" />, subtitle: "Receiving & Putaway", body: "Streamline inbound with automated ASN matching, barcode-guided putaway, and AI-optimized slotting for fast retrieval." },
+          { icon: <MapPin className="w-5 h-5" />, subtitle: "Location Management", body: "Manage bins, racks, aisles, and zones with real-time inventory positions and configurable storage rules per SKU." },
+          { icon: <Scan className="w-5 h-5" />, subtitle: "Barcode & RFID Tracking", body: "Track every item from receiving to dispatch with barcode scanning and optional RFID for 99.8% inventory accuracy." },
+          { icon: <Zap className="w-5 h-5" />, subtitle: "Automated Replenishment", body: "Trigger replenishment tasks automatically when pick locations fall below threshold, keeping operations flowing smoothly." },
+          { icon: <Truck className="w-5 h-5" />, subtitle: "Dispatch & Shipping", body: "Automated carrier selection, label printing, and manifest generation for fast, accurate order dispatch at scale." },
+          { icon: <BarChart3 className="w-5 h-5" />, subtitle: "Warehouse Analytics", body: "Real-time dashboards for throughput, accuracy, labor productivity, and space utilization across all warehouse locations." },
         ]}
       />
       <Metrics

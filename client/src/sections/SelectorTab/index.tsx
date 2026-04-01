@@ -17,10 +17,10 @@ export function SelectorTab({
   activeTabId,
   onTabChange,
 }: SelectorTabProps) {
-  const activeBg = '#3635F1';
+  const activeBg = 'var(--jio-color-primary)';
   const activeText = '#FFFFFF';
-  const inactiveBg = onDarkBg ? 'rgba(255,255,255,0.08)' : '#F1F3F5';
-  const inactiveText = onDarkBg ? 'rgba(255,255,255,0.65)' : '#4B4F56';
+  const inactiveBg = onDarkBg ? 'rgba(255,255,255,0.08)' : 'var(--jio-color-bg-soft)';
+  const inactiveText = onDarkBg ? 'rgba(255,255,255,0.65)' : 'var(--jio-color-body)';
   const pillRadius = device === 'mobile' ? 20 : 24;
 
   return (

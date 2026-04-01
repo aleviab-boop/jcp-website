@@ -6,7 +6,7 @@ export function CaseStudyAndSuccessStories({ device='desktop', cardType='case-st
   const vp = device==='mobile'?40:80;
   const card = cards[activeIdx];
   return (
-    <section style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#131313'}}>
+    <section style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'var(--jio-color-heading)'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {showHeader&&<div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
           <div>
@@ -34,7 +34,7 @@ export function CaseStudyAndSuccessStories({ device='desktop', cardType='case-st
         </div>}
         {cards.length>1&&<div className="flex items-center justify-center gap-2 mt-6">
           {cards.map((_,i)=>(
-            <button key={i} type="button" onClick={()=>setActiveIdx(i)} style={{width:i===activeIdx?24:8,height:8,borderRadius:4,background:i===activeIdx?'#3635F1':'rgba(255,255,255,0.25)',border:'none',cursor:'pointer',transition:'all 0.2s'}}/>
+            <button key={i} type="button" onClick={()=>setActiveIdx(i)} style={{width:i===activeIdx?24:8,height:8,borderRadius:4,background:i===activeIdx?'var(--jio-color-primary)':'rgba(255,255,255,0.25)',border:'none',cursor:'pointer',transition:'all 0.2s'}}/>
           ))}
         </div>}
       </div>

@@ -22,7 +22,12 @@ export default function Channels() {
         title="Manage products, inventory, orders, and customers across all channels from a unified dashboard."
         subtext="Manage products, inventory, orders, and customers across all channels from a unified dashboard."
         cards={[
-
+          { icon: <Globe className="w-5 h-5" />, subtitle: "Web & Mobile Commerce", body: "Launch high-performance storefronts with headless architecture, PWA support, and native mobile apps for iOS and Android." },
+          { icon: <Store className="w-5 h-5" />, subtitle: "Physical Stores", body: "Connect in-store POS systems for unified inventory, click-and-collect, and a seamless omnichannel customer experience." },
+          { icon: <ShoppingBag className="w-5 h-5" />, subtitle: "Marketplace Integration", body: "Sync products, inventory, and orders across 50+ marketplaces including Amazon, Flipkart, Myntra, and Meesho." },
+          { icon: <MessageSquare className="w-5 h-5" />, subtitle: "Social Commerce", body: "Sell directly on Instagram, Facebook, WhatsApp, and YouTube with native shopping experiences and checkout." },
+          { icon: <Smartphone className="w-5 h-5" />, subtitle: "Quick Commerce", body: "Enable 10-minute delivery through hyperlocal dark store networks with real-time slot management and routing." },
+          { icon: <BarChart3 className="w-5 h-5" />, subtitle: "Channel Analytics", body: "Unified reporting across all channels with revenue attribution, conversion funnels, and cross-channel customer journeys." },
         ]}
       />
       <Metrics

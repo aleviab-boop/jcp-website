@@ -23,11 +23,11 @@ export function RichIconSection({
   const [activeTab, setActiveTab] = useState(activeTabProp ?? tabs?.[0]?.id ?? '');
   const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
 
-  const textColor = onDarkBg ? '#FFFFFF' : '#131313';
-  const subtextColor = onDarkBg ? 'rgba(255,255,255,0.7)' : '#4B4F56';
-  const cardBg = onDarkBg ? 'rgba(255,255,255,0.06)' : '#FFFFFF';
-  const cardBorder = onDarkBg ? 'rgba(255,255,255,0.12)' : '#E5E7EB';
-  const sectionBg = onDarkBg ? '#0D0D0D' : '#FFFFFF';
+  const textColor = onDarkBg ? 'var(--jio-color-white)' : 'var(--jio-color-heading)';
+  const subtextColor = onDarkBg ? 'rgba(255,255,255,0.7)' : 'var(--jio-color-body)';
+  const cardBg = onDarkBg ? 'rgba(255,255,255,0.06)' : 'var(--jio-color-bg)';
+  const cardBorder = onDarkBg ? 'rgba(255,255,255,0.12)' : 'var(--jio-color-border)';
+  const sectionBg = onDarkBg ? 'var(--jio-color-heading)' : 'var(--jio-color-bg)';
 
   const colClass = columnsPerRow === 2
     ? 'grid-cols-1 sm:grid-cols-2'
@@ -49,7 +49,7 @@ export function RichIconSection({
             {label && (
               <span
                 className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase"
-                style={{ background: '#EEF0FE', color: '#3635F1', fontFamily: JIO_FONT }}
+                style={{ background: 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)', fontFamily: JIO_FONT }}
               >
                 {label}
               </span>
@@ -80,7 +80,7 @@ export function RichIconSection({
                   <a
                     href={primaryCta.href}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                    style={{ background: '#3635F1', fontFamily: JIO_FONT }}
+                    style={{ background: 'var(--jio-color-primary)', fontFamily: JIO_FONT }}
                   >
                     {primaryCta.label}
                   </a>
@@ -89,7 +89,7 @@ export function RichIconSection({
                   <a
                     href={secondaryCta.href}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold border transition-colors hover:bg-[#F3F5FF]"
-                    style={{ borderColor: '#3635F1', color: '#3635F1', fontFamily: JIO_FONT }}
+                    style={{ borderColor: 'var(--jio-color-primary)', color: 'var(--jio-color-primary)', fontFamily: JIO_FONT }}
                   >
                     {secondaryCta.label}
                   </a>
@@ -110,7 +110,7 @@ export function RichIconSection({
                 className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-150"
                 style={{
                   fontFamily: JIO_FONT,
-                  background: activeTab === tab.id ? '#3635F1' : (onDarkBg ? 'rgba(255,255,255,0.08)' : '#F1F3F5'),
+                  background: activeTab === tab.id ? 'var(--jio-color-primary)' : (onDarkBg ? 'rgba(255,255,255,0.08)' : 'var(--jio-color-bg-soft)'),
                   color: activeTab === tab.id ? '#FFFFFF' : subtextColor,
                   border: 'none',
                   cursor: 'pointer',
@@ -135,7 +135,7 @@ export function RichIconSection({
                 {/* Icon */}
                 <div
                   className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 flex-shrink-0"
-                  style={{ background: onDarkBg ? 'rgba(54,53,241,0.2)' : '#EEF0FE', color: '#3635F1' }}
+                  style={{ background: onDarkBg ? 'rgba(54,53,241,0.2)' : 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)' }}
                 >
                   {card.icon}
                 </div>
@@ -144,7 +144,7 @@ export function RichIconSection({
                 {card.label && (
                   <span
                     className="inline-block mb-2 px-2 py-0.5 rounded-full text-xs font-semibold"
-                    style={{ background: '#EEF0FE', color: '#3635F1', fontFamily: JIO_FONT }}
+                    style={{ background: 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)', fontFamily: JIO_FONT }}
                   >
                     {card.label}
                   </span>
@@ -177,7 +177,7 @@ export function RichIconSection({
                     overflow: isExpanded ? 'visible' : 'hidden',
                   }}
                 >
-                  {card.paragraph}
+                  {card.paragraph || (card as any).body}
                 </p>
 
                 {/* Read More CTA */}
@@ -186,7 +186,7 @@ export function RichIconSection({
                     type="button"
                     onClick={() => setExpandedIdx(isExpanded ? null : i)}
                     className="mt-3 self-start text-sm font-semibold flex items-center gap-1 transition-opacity hover:opacity-70"
-                    style={{ color: '#3635F1', fontFamily: JIO_FONT, background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
+                    style={{ color: 'var(--jio-color-primary)', fontFamily: JIO_FONT, background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
                   >
                     {isExpanded ? 'Show less' : card.ctaLabel}
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none">

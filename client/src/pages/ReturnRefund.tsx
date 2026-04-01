@@ -22,7 +22,12 @@ export default function ReturnRefund() {
         title="Every step of the returns process, automated and optimized for customer satisfaction."
         subtext="Every step of the returns process, automated and optimized for customer satisfaction."
         cards={[
-
+          { icon: <RefreshCw className="w-5 h-5" />, subtitle: "Self-Service Returns Portal", body: "Customers initiate returns in under 2 minutes with instant eligibility checks, pre-printed labels, and real-time status tracking." },
+          { icon: <CreditCard className="w-5 h-5" />, subtitle: "Instant Refunds", body: "Process refunds to store credit instantly or to original payment method within 72 hours with full audit trails." },
+          { icon: <Truck className="w-5 h-5" />, subtitle: "Reverse Logistics", body: "Automated carrier selection, label generation, and pickup scheduling for efficient reverse logistics at scale." },
+          { icon: <Package className="w-5 h-5" />, subtitle: "Smart Disposition", body: "AI-driven disposition rules route returned items to restock, refurbish, liquidate, or dispose based on condition and value." },
+          { icon: <Shield className="w-5 h-5" />, subtitle: "Fraud Prevention", body: "ML models detect return fraud patterns and flag high-risk returns for review, reducing fraudulent refunds by 60%." },
+          { icon: <CheckCircle className="w-5 h-5" />, subtitle: "Exchange & Upsell", body: "Offer instant exchanges and store credit at the return moment to convert returns into new sales and retain revenue." },
         ]}
       />
       <Metrics

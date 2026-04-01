@@ -22,7 +22,12 @@ export default function AbandonedCart() {
         title="Reach abandoned cart customers through email, SMS, push notifications, and retargeting ads with personalized messaging."
         subtext="Reach abandoned cart customers through email, SMS, push notifications, and retargeting ads with personalized messaging."
         cards={[
-
+          { icon: <Mail className="w-5 h-5" />, subtitle: "Email Recovery", body: "Send personalized cart recovery emails with dynamic product images, pricing, and one-click return-to-cart links." },
+          { icon: <Bell className="w-5 h-5" />, subtitle: "Push Notifications", body: "Re-engage mobile shoppers with timely push notifications showing their exact cart items and a compelling reason to return." },
+          { icon: <ShoppingCart className="w-5 h-5" />, subtitle: "SMS Campaigns", body: "High open-rate SMS messages with short cart links that bring customers back to a pre-filled checkout in one tap." },
+          { icon: <Target className="w-5 h-5" />, subtitle: "Retargeting Ads", body: "Automatically sync abandoned cart data to ad platforms to show personalized product ads across social and display networks." },
+          { icon: <Zap className="w-5 h-5" />, subtitle: "Smart Incentives", body: "Automatically apply discounts or free shipping offers based on cart value, customer tier, and recovery attempt number." },
+          { icon: <BarChart3 className="w-5 h-5" />, subtitle: "Recovery Analytics", body: "Track recovery rates, revenue attributed, channel performance, and customer behavior with real-time dashboards." },
         ]}
       />
       <Metrics

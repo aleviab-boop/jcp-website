@@ -22,7 +22,12 @@ export default function OmniPOS() {
         title="Every feature your store associates need to deliver exceptional customer experiences."
         subtext="Every feature your store associates need to deliver exceptional customer experiences."
         cards={[
-
+          { icon: <Monitor className="w-5 h-5" />, subtitle: "Unified POS Interface", body: "Intuitive touchscreen interface for in-store transactions with access to full customer history, loyalty points, and online orders." },
+          { icon: <CreditCard className="w-5 h-5" />, subtitle: "Universal Payments", body: "Accept cash, cards, UPI, wallets, gift cards, and BNPL with 3-second average transaction processing time." },
+          { icon: <Package className="w-5 h-5" />, subtitle: "Endless Aisle", body: "Associates can order out-of-stock items from the full digital catalog for home delivery or inter-store transfer." },
+          { icon: <Users className="w-5 h-5" />, subtitle: "Customer 360", body: "Instant access to purchase history, loyalty balance, preferences, and online cart for personalized in-store service." },
+          { icon: <Smartphone className="w-5 h-5" />, subtitle: "Mobile POS", body: "Turn any smartphone or tablet into a POS terminal for queue-busting, pop-up stores, and assisted selling on the floor." },
+          { icon: <RefreshCw className="w-5 h-5" />, subtitle: "Offline Mode", body: "Continue processing transactions without internet. All data is encrypted locally and synced automatically when connectivity returns." },
         ]}
       />
       <Metrics

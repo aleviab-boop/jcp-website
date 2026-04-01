@@ -22,13 +22,21 @@ export default function CatalogManagement() {
         title="From product creation to multi-channel publishing, manage every aspect of your catalog."
         subtext="From product creation to multi-channel publishing, manage every aspect of your catalog."
         cards={[
-
+          { icon: <Cpu className="w-5 h-5" />, subtitle: "AI Auto-Cataloging", body: "Upload product images and let AI generate titles, descriptions, attributes, and categories automatically — 60% faster than manual entry." },
+          { icon: <Upload className="w-5 h-5" />, subtitle: "Bulk Import & Export", body: "Import thousands of products at once via CSV, Excel, or API with intelligent field mapping and validation." },
+          { icon: <Tags className="w-5 h-5" />, subtitle: "Attribute Management", body: "Create flexible attribute templates per category with validation rules to ensure consistent, high-quality product data." },
+          { icon: <Globe className="w-5 h-5" />, subtitle: "Multi-Channel Publishing", body: "Publish once to 100+ channels with automatic formatting for each platform's requirements and specifications." },
+          { icon: <Image className="w-5 h-5" />, subtitle: "Rich Media Management", body: "Manage product images, videos, and 360° views with automatic CDN delivery, resizing, and format optimization." },
+          { icon: <Search className="w-5 h-5" />, subtitle: "SEO Optimization", body: "AI-generated SEO titles, meta descriptions, and structured data markup to maximize organic search visibility." },
         ]}
       />
       <Metrics
         title="Key Metrics"
         metrics={[
-
+          { value: "10M+", bodyCopy: "SKUs Managed" },
+          { value: "60%", bodyCopy: "Faster Cataloging" },
+          { value: "100+", bodyCopy: "Channels Supported" },
+          { value: "99.9%", bodyCopy: "Data Accuracy" },
         ]}
       />
       <FeatureSplitSection

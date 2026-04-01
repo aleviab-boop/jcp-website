@@ -22,13 +22,21 @@ export default function EcommerceSolutions() {
         title="A comprehensive suite of tools designed to help you build, manage, and scale your eCommerce operations."
         subtext="A comprehensive suite of tools designed to help you build, manage, and scale your eCommerce operations."
         cards={[
-
+          { icon: <ShoppingCart className="w-5 h-5" />, subtitle: "Storefront Builder", body: "Launch beautiful, high-converting storefronts with pre-built templates, drag-and-drop customization, and headless API support." },
+          { icon: <Search className="w-5 h-5" />, subtitle: "AI-Powered Search", body: "Deliver fast, relevant search results with semantic understanding, typo tolerance, and personalized ranking for each shopper." },
+          { icon: <CreditCard className="w-5 h-5" />, subtitle: "Unified Payments", body: "Accept 50+ payment methods including UPI, cards, wallets, BNPL, and international gateways from a single integration." },
+          { icon: <Package className="w-5 h-5" />, subtitle: "Order Management", body: "Intelligent order routing, fulfillment orchestration, and real-time tracking across all channels and fulfillment nodes." },
+          { icon: <Layers className="w-5 h-5" />, subtitle: "Headless Commerce", body: "Decouple your frontend from the backend with REST and GraphQL APIs for maximum flexibility and performance." },
+          { icon: <BarChart3 className="w-5 h-5" />, subtitle: "Commerce Analytics", body: "Real-time dashboards for sales, customer behavior, funnel performance, and inventory health across all channels." },
         ]}
       />
       <Metrics
         title="Key Metrics"
         metrics={[
-
+          { value: "100+", bodyCopy: "Brands Powered" },
+          { value: "50M+", bodyCopy: "Monthly Transactions" },
+          { value: "99.9%", bodyCopy: "Uptime SLA" },
+          { value: "4.8★", bodyCopy: "Customer Rating" },
         ]}
       />
       <FeatureSplitSection

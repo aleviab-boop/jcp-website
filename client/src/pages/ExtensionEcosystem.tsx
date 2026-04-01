@@ -22,7 +22,12 @@ export default function ExtensionEcosystem() {
         title="From analytics to shipping, payments to marketing — find the right extension for every business need."
         subtext="From analytics to shipping, payments to marketing — find the right extension for every business need."
         cards={[
-
+          { icon: <Puzzle className="w-5 h-5" />, subtitle: "Pre-Built Extensions", body: "100+ ready-to-install extensions for payments, shipping, marketing, analytics, and more — all vetted and certified." },
+          { icon: <Code2 className="w-5 h-5" />, subtitle: "Developer SDK", body: "Build custom extensions with our TypeScript SDK, full API access, sandbox environment, and comprehensive documentation." },
+          { icon: <Store className="w-5 h-5" />, subtitle: "Extension Marketplace", body: "Discover, compare, and install extensions from our curated marketplace with ratings, reviews, and live demos." },
+          { icon: <Zap className="w-5 h-5" />, subtitle: "1-Click Installation", body: "Install and configure most extensions in minutes with guided setup wizards and automatic platform integration." },
+          { icon: <Shield className="w-5 h-5" />, subtitle: "Security & Compliance", body: "All extensions are security-reviewed, sandboxed, and monitored to protect your store and customer data." },
+          { icon: <Users className="w-5 h-5" />, subtitle: "Partner Program", body: "Build and monetize extensions for our merchant base through the marketplace partner program with revenue sharing." },
         ]}
       />
       <Metrics
