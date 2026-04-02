@@ -1097,3 +1097,7 @@
 - [ ] Restore Platform Tabs section with live animated screens
 - [ ] Restore Features Grid with cascade card animations
 - [ ] Restore all other original animated sections to homepage
+
+## Homepage Revert to Component Library Sequence (Apr 02, 2026)
+- [x] Revert render block to component library sequence from checkpoint 770037b2
+- [x] Keep animated overlays on FiftyFifty sections (NetworkNodes, OrbitRing, etc.)
