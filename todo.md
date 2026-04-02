@@ -1090,3 +1090,10 @@
 - [x] Identify which sections had animated overlays before the restructure
 - [x] Restore animated overlays to appropriate homepage sections
 - [x] Verify animations are rendering and looping correctly
+
+## Restore Original Animation Graphics (Apr 02, 2026)
+- [ ] Extract original animated sections from pre-restructure checkpoint (23277477)
+- [ ] Restore ScrollStorySection with sticky scroll animations
+- [ ] Restore Platform Tabs section with live animated screens
+- [ ] Restore Features Grid with cascade card animations
+- [ ] Restore all other original animated sections to homepage
