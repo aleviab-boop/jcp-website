@@ -1052,3 +1052,10 @@
 - [ ] Add jio-btn-secondary CSS class to index.css with full state coverage
 - [ ] Replace raw <a>/<button> CTA elements with JioButton across all 20 section components
 - [ ] Verify button rendering across light/dark backgrounds and mobile/desktop sizes
+
+## JioButton Follow-up (Apr 02, 2026)
+
+- [x] Fix button font consistency — use var(--jio-font) CSS variable in all jio-btn-* classes
+- [x] Refactor Hero CTA to use JioButton with icon-right variant (ChevronRight)
+- [x] Refactor inline "Learn more" card links (ProductCards, IconBanners, Bento, FiftyFifty) to JioButton text-only variant
+- [x] Create /design-system route with Storybook-style preview of all JioButton variants

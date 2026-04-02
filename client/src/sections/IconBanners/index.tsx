@@ -110,13 +110,17 @@ export function IconBanners({
 
               {/* Inline button per card (showInlineButton) */}
               {showInlineButton && primaryCta && (
-                <a href={primaryCta.href} className="mt-auto self-start inline-flex items-center gap-1.5 text-sm font-semibold"
-                  style={{ color: 'var(--jio-color-primary)', textDecoration: 'none' }}>
-                  {primaryCta.label}
-                  <svg width="14" height="14" viewBox="0 0 12 12" fill="none">
-                    <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
+                <div className="mt-auto self-start">
+                  <JioButton
+                    type="secondary"
+                    size="small"
+                    variant="icon-right"
+                    label={primaryCta.label}
+                    href={primaryCta.href}
+                    rightIcon={<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>}
+                    className="border-0 px-0 text-[var(--jio-color-primary)] hover:bg-transparent hover:underline"
+                  />
+                </div>
               )}
             </div>
           ))}

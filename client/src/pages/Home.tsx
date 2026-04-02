@@ -1,6 +1,7 @@
 import React, { useRef, useState, useCallback, useEffect, useMemo } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { JioButton } from "@/sections/Foundation";
 import { Card, CardContent } from "@/components/ui/card";
 import SiteLayout from "@/components/SiteLayout";
 import { ChapterNav } from "@/components/ChapterNav";
@@ -2111,24 +2112,30 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 1.15, ease: EASE }}
               >
-                <Link href="/contact-us">
-                  <MagneticButton strength={0.4}>
-                    <motion.div whileHover={{ scale: 1.06, y: -2 }} whileTap={{ scale: 0.96 }}>
-                      <Button className="liquis-btn-primary h-13 px-8 rounded-xl text-base font-semibold shadow-lg" style={{ background: "#3635F1", color: "#fff" }}>
-                        Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
-                      </Button>
-                    </motion.div>
-                  </MagneticButton>
-                </Link>
-                <a href="https://www.jiocommerce.io/editions/2025" target="_blank" rel="noopener noreferrer">
-                  <MagneticButton strength={0.3}>
-                    <motion.div whileHover={{ scale: 1.06, y: -2 }} whileTap={{ scale: 0.96 }}>
-                      <Button variant="outline" className="h-13 px-8 rounded-xl text-base font-semibold border-2" style={{ borderColor: "#3635F1", color: "#3635F1", background: "transparent" }}>
-                        <Play className="mr-2 w-4 h-4" /> Explore Editions 2025
-                      </Button>
-                    </motion.div>
-                  </MagneticButton>
-                </a>
+                <MagneticButton strength={0.4}>
+                  <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}>
+                    <JioButton
+                      type="primary"
+                      size="large"
+                      label="Request a Demo"
+                      href="/contact-us"
+                      variant="icon-right"
+                      rightIcon={<ChevronRight className="w-4 h-4" />}
+                    />
+                  </motion.div>
+                </MagneticButton>
+                <MagneticButton strength={0.3}>
+                  <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}>
+                    <JioButton
+                      type="secondary"
+                      size="large"
+                      label="Explore Editions 2025"
+                      href="https://www.jiocommerce.io/editions/2025"
+                      variant="icon-left"
+                      leftIcon={<Play className="w-4 h-4" />}
+                    />
+                  </motion.div>
+                </MagneticButton>
               </motion.div>
 
               {/* Trust row */}

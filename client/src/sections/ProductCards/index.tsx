@@ -28,7 +28,7 @@ export function ProductCards({ breakpoint='desktop', grid='3-grid', showHeader=t
                 <p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.6,color:'var(--jio-color-body)',margin:0}}>{card.body}</p>
                 {card.subtext2&&<p style={{fontFamily:F,fontSize:'0.8125rem',lineHeight:1.5,color:'#8C919C',margin:0}}>{card.subtext2}</p>}
                 {card.pointers&&card.pointers.length>0&&<ul className="flex flex-col gap-2 mt-1">{card.pointers.map((p,j)=><li key={j} className="flex items-center gap-2 text-sm" style={{color:'var(--jio-color-body)'}}><span className="w-1.5 h-1.5 rounded-full bg-[var(--jio-color-primary)] flex-shrink-0"/>{p.text}</li>)}</ul>}
-                {card.cta&&<a href={card.cta.href} className="mt-auto pt-2 inline-flex items-center gap-1 text-sm font-semibold" style={{color:'var(--jio-color-primary)'}}>{card.cta.label}<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>}
+                {card.cta&&<div className="mt-auto pt-2"><JioButton type="secondary" size="small" variant="icon-right" label={card.cta.label} href={card.cta.href} rightIcon={<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>} className="border-0 px-0 text-[var(--jio-color-primary)] hover:bg-transparent hover:underline" /></div>}
               </div>
             </div>
           ))}

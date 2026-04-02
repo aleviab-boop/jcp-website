@@ -35,7 +35,7 @@ export function Bento({ device='desktop', grid='assymetric-horizontal', showHead
               <div className="flex flex-col gap-2 p-6 flex-1">
                 <h3 style={{fontFamily:F,fontSize:'1.0625rem',fontWeight:600,lineHeight:1.35,letterSpacing:'-0.01em',color:'var(--jio-color-heading)',margin:0}}>{card.subtitle}</h3>
                 <p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.6,color:'var(--jio-color-body)',margin:0}}>{card.body}</p>
-                {card.cta&&<a href={card.cta.href} className="mt-auto pt-3 inline-flex items-center gap-1 text-sm font-semibold" style={{color:'var(--jio-color-primary)'}}>{card.cta.label}<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>}
+                {card.cta&&<div className="mt-auto pt-3"><JioButton type="secondary" size="small" variant="icon-right" label={card.cta.label} href={card.cta.href} rightIcon={<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>} className="border-0 px-0 text-[var(--jio-color-primary)] hover:bg-transparent hover:underline" /></div>}
               </div>
             </div>
           ))}

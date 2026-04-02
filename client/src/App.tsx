@@ -78,6 +78,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import ApprovalWorkflow from "./pages/ApprovalWorkflow";
 import Unsubscribe from "./pages/Unsubscribe";
 import SectionShowcase from "./pages/SectionShowcase";
+import DesignSystem from "./pages/DesignSystem";
 
 /** Scrolls to the top of the page on every route change. */
 function ScrollToTop() {
@@ -109,6 +110,7 @@ function Router() {
       <Route path="/products" component={Products} />
       <Route path="/status" component={Status} />
       <Route path="/update-log" component={UpdateLog} />
+      <Route path="/design-system" component={DesignSystem} />
 
       {/* Platform */}
       <Route path="/ecommerce-solutions" component={EcommerceSolutions} />

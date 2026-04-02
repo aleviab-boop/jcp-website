@@ -25,7 +25,7 @@ export function FiftyFifty({ imagePosition='right', device='desktop', showHeader
               {primaryCta&&<JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} />}
               {secondaryCta&&<JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} />}
             </div>}
-            {showInlineButton&&inlineCta&&<a href={inlineCta.href} className="inline-flex items-center gap-1 text-sm font-semibold mt-1" style={{color:'var(--jio-color-primary)'}}>{inlineCta.label}<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>}
+            {showInlineButton&&inlineCta&&<div className="mt-1"><JioButton type="secondary" size="small" variant="icon-right" label={inlineCta.label} href={inlineCta.href} rightIcon={<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>} className="border-0 px-0 text-[var(--jio-color-primary)] hover:bg-transparent hover:underline" /></div>}
           </div>
           {/* Image side */}
           {image&&<div className={`rounded-3xl overflow-hidden ${imageOrder}`} style={{borderRadius:24,background:'var(--jio-color-bg-soft)'}}><img src={image} alt={title} className="w-full h-auto block"/></div>}
