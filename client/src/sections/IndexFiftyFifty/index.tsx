@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { JioButton } from '../Foundation';
 import type { IndexFiftyFiftyProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 export function IndexFiftyFifty({ device='desktop', showHeader=true, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, sections, activeSectionId: activeProp }: IndexFiftyFiftyProps) {
@@ -28,12 +29,12 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showTopPadd
             {active.image&&<div className="rounded-2xl overflow-hidden" style={{borderRadius:20,background:'var(--jio-color-bg-soft)'}}><img src={active.image} alt={active.sectionTitle} className="w-full h-auto block"/></div>}
             <h3 style={{fontFamily:F,fontSize:'1.375rem',fontWeight:600,lineHeight:1.25,letterSpacing:'-0.015em',color:'var(--jio-color-heading)',margin:0}}>{active.sectionTitle}</h3>
             {active.pointers&&active.pointers.length>0&&<ul className="flex flex-col gap-3">{active.pointers.map((p,i)=><li key={i} className="flex items-start gap-3"><span className="mt-1 w-5 h-5 rounded-full bg-[var(--jio-color-primary-pale)] flex items-center justify-center flex-shrink-0"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="var(--jio-color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span><div><p style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:600,color:'var(--jio-color-heading)',margin:0}}>{p.title}</p>{p.subtext&&<p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.5,color:'var(--jio-color-body)',margin:'2px 0 0'}}>{p.subtext}</p>}</div></li>)}</ul>}
-            {active.cta&&<a href={active.cta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white w-fit" style={{background:'var(--jio-color-primary)'}}>{active.cta.label}</a>}
+            {active.cta&&<JioButton type="primary" size="medium" label={active.cta.label} href={active.cta.href} />}
           </div>}
         </div>
         {(primaryCta||secondaryCta)&&<div className="mt-10 flex flex-wrap gap-3">
-          {primaryCta&&<a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white" style={{background:'var(--jio-color-primary)'}}>{primaryCta.label}</a>}
-          {secondaryCta&&<a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border" style={{borderColor:'var(--jio-color-primary)',color:'var(--jio-color-primary)'}}>{secondaryCta.label}</a>}
+          {primaryCta&&<JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} />}
+          {secondaryCta&&<JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} />}
         </div>}
       </div>
     </section>

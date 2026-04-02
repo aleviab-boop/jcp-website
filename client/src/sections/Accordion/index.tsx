@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { JioButton } from '../Foundation';
 import type { AccordionProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 export function Accordion({ device='desktop', imagePosition='none', showHeader=true, showSubsectionTitle=false, showButton=false, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, image, subsectionTitle, items, buttonCta }: AccordionProps) {
@@ -13,8 +14,8 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
           <h2 style={{fontFamily:F,fontSize:device==='mobile'?'clamp(1.5rem,5vw,2rem)':'clamp(2rem,3.5vw,2.75rem)',fontWeight:500,lineHeight:1.15,letterSpacing:'-0.02em',color:'var(--jio-color-heading)',margin:0}}>{title}</h2>
           {subtext&&<p className="mt-3" style={{fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'var(--jio-color-body)'}}>{subtext}</p>}
           {(primaryCta||secondaryCta)&&<div className="mt-6 flex flex-wrap gap-3">
-            {primaryCta&&<a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white" style={{background:'var(--jio-color-primary)'}}>{primaryCta.label}</a>}
-            {secondaryCta&&<a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border" style={{borderColor:'var(--jio-color-primary)',color:'var(--jio-color-primary)'}}>{secondaryCta.label}</a>}
+            {primaryCta&&<JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} />}
+            {secondaryCta&&<JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} />}
           </div>}
         </div>}
         <div className={`grid ${hasImage?'grid-cols-1 lg:grid-cols-2 gap-12 items-start':'grid-cols-1'}`}>
@@ -37,7 +38,7 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
                 );
               })}
             </div>
-            {showButton&&buttonCta&&<a href={buttonCta.href} className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white w-fit" style={{background:'var(--jio-color-primary)'}}>{buttonCta.label}</a>}
+            {showButton&&buttonCta&&<div className="mt-6"><JioButton type="primary" size="medium" label={buttonCta.label} href={buttonCta.href} /></div>}
           </div>
           {hasImage&&imagePosition!=='left'&&<div className="rounded-2xl overflow-hidden" style={{borderRadius:20}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
         </div>

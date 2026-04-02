@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { JioButton } from '../Foundation';
 import type { FeatureSplitSectionProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 export function FeatureSplitSection(props: FeatureSplitSectionProps) {
@@ -54,8 +55,8 @@ export function FeatureSplitSection(props: FeatureSplitSectionProps) {
             )}
             {(primaryCta || secondaryCta) && (
               <div className="mt-6 flex flex-wrap gap-3">
-                {primaryCta && <a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white" style={{ background: 'var(--jio-color-primary)' }}>{primaryCta.label}</a>}
-                {secondaryCta && <a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border" style={{ borderColor: 'var(--jio-color-primary)', color: 'var(--jio-color-primary)' }}>{secondaryCta.label}</a>}
+                {primaryCta && <JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} onDarkBg={onDarkBg} />}
+                {secondaryCta && <JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} onDarkBg={onDarkBg} />}
               </div>
             )}
           </div>
@@ -141,9 +142,7 @@ export function FeatureSplitSection(props: FeatureSplitSectionProps) {
               })}
             </div>
             {showButton && buttonCta && (
-              <a href={buttonCta.href} className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white w-fit" style={{ background: 'var(--jio-color-primary)' }}>
-                {buttonCta.label}
-              </a>
+              <div className="mt-6"><JioButton type="primary" size="medium" label={buttonCta.label} href={buttonCta.href} onDarkBg={onDarkBg} /></div>
             )}
           </div>
           {hasImage && imagePosition !== 'left' && (

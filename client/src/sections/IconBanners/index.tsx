@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { JioButton } from '../Foundation';
 import type { IconBannersProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 
@@ -52,18 +53,8 @@ export function IconBanners({
             )}
             {(primaryCta || secondaryCta) && (
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                {primaryCta && (
-                  <a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white"
-                    style={{ background: 'var(--jio-color-primary)', textDecoration: 'none' }}>
-                    {primaryCta.label}
-                  </a>
-                )}
-                {secondaryCta && (
-                  <a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border"
-                    style={{ borderColor: 'var(--jio-color-primary)', color: 'var(--jio-color-primary)', textDecoration: 'none' }}>
-                    {secondaryCta.label}
-                  </a>
-                )}
+                {primaryCta && <JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} />}
+                {secondaryCta && <JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} />}
               </div>
             )}
           </div>
@@ -138,18 +129,8 @@ export function IconBanners({
               <span className="text-sm font-semibold" style={{ color: 'var(--jio-color-muted)' }}>{label}</span>
             )}
             <div className="flex flex-wrap gap-3">
-              {primaryCta && (
-                <a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white"
-                  style={{ background: 'var(--jio-color-primary)', textDecoration: 'none' }}>
-                  {primaryCta.label}
-                </a>
-              )}
-              {secondaryCta && (
-                <a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border"
-                  style={{ borderColor: 'var(--jio-color-primary)', color: 'var(--jio-color-primary)', textDecoration: 'none' }}>
-                  {secondaryCta.label}
-                </a>
-              )}
+              {primaryCta && <JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} />}
+              {secondaryCta && <JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} />}
             </div>
           </div>
         )}

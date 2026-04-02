@@ -10,36 +10,46 @@ export function JioButton({
   type = 'primary', size = 'medium', state = 'default', variant = 'text-only',
   onDarkBg = false, label, href, leftIcon, rightIcon, onClick, className = '',
 }: ButtonProps) {
+  // Size mapping
   const sizeMap = {
-    small: 'h-8 px-3 text-sm',
-    medium: 'h-10 px-4 text-base',
-    large: 'h-12 px-6 text-lg',
+    small: 'jio-btn-small',
+    medium: '',
+    large: 'jio-btn-large',
   };
-  const base = `inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-150 cursor-pointer select-none`;
-  const primary = onDarkBg
-    ? 'bg-white text-[var(--jio-color-primary)] hover:bg-gray-100'
-    : 'bg-[var(--jio-color-primary)] text-white hover:bg-[var(--jio-color-primary-dark)] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[var(--jio-color-primary)]/30';
-  const secondary = onDarkBg
-    ? 'bg-transparent text-white border border-white hover:bg-white/10'
-    : 'bg-transparent text-[var(--jio-color-primary)] border border-[var(--jio-color-primary)] hover:bg-[var(--jio-color-primary-pale)]';
-  const disabled = 'opacity-40 cursor-not-allowed pointer-events-none';
-  const styleClass = state === 'disabled' ? disabled : type === 'primary' ? primary : secondary;
-  const cls = `${base} ${sizeMap[size]} ${styleClass} ${className}`;
+  
+  // Base type classes from CSS
+  const typeClass = type === 'primary' 
+    ? (onDarkBg ? 'jio-btn-primary jio-btn-primary-on-dark' : 'jio-btn-primary')
+    : (onDarkBg ? 'jio-btn-secondary jio-btn-secondary-on-dark' : 'jio-btn-secondary');
+  
+  // Combine classes
+  const cls = `${typeClass} ${sizeMap[size]} ${className}`.trim();
+  
+  // Icon rendering
+  const renderLeftIcon = (variant === 'icon-left' || variant === 'icon-only') && leftIcon;
+  const renderRightIcon = (variant === 'icon-right' || variant === 'icon-only') && rightIcon;
+  const renderLabel = variant !== 'icon-only';
+
+  // Content
+  const content = (
+    <>
+      {renderLeftIcon && <span className="w-4 h-4 flex-shrink-0">{leftIcon}</span>}
+      {renderLabel && <span>{label}</span>}
+      {renderRightIcon && <span className="w-4 h-4 flex-shrink-0">{rightIcon}</span>}
+    </>
+  );
 
   if (href && state !== 'disabled') {
     return (
       <a href={href} className={cls}>
-        {variant !== 'icon-right' && leftIcon && <span className="w-4 h-4 flex-shrink-0">{leftIcon}</span>}
-        {variant !== 'icon-only' && <span style={{ fontFamily: 'var(--jio-font)', letterSpacing: 'var(--jio-ls-normal)' }}>{label}</span>}
-        {(variant === 'icon-right' || variant === 'icon-only') && rightIcon && <span className="w-4 h-4 flex-shrink-0">{rightIcon}</span>}
+        {content}
       </a>
     );
   }
+  
   return (
     <button type="button" className={cls} onClick={onClick} disabled={state === 'disabled'}>
-      {variant !== 'icon-right' && leftIcon && <span className="w-4 h-4 flex-shrink-0">{leftIcon}</span>}
-      {variant !== 'icon-only' && <span style={{ fontFamily: 'var(--jio-font)', letterSpacing: 'var(--jio-ls-normal)' }}>{label}</span>}
-      {(variant === 'icon-right' || variant === 'icon-only') && rightIcon && <span className="w-4 h-4 flex-shrink-0">{rightIcon}</span>}
+      {content}
     </button>
   );
 }

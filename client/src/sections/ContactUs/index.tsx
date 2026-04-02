@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { JioButton } from '../Foundation';
 import type { ContactUsProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 export function ContactUs({ type='trusted', device='desktop', image, partnerLogos=[], overlayTitle, overlayBody, overlayCtaLabel, overlayCtaHref, formTitle, categoryOptions, submitLabel='Submit', thankYouTitle='Thank you!', thankYouBody='We will be in touch shortly.', exploreLabel, exploreHref }: ContactUsProps) {
@@ -12,7 +13,7 @@ export function ContactUs({ type='trusted', device='desktop', image, partnerLogo
         <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{background:'var(--jio-color-primary-pale)'}}><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 16l6 6 14-14" stroke="var(--jio-color-primary)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
         <h2 style={{fontFamily:F,fontSize:'clamp(1.5rem,4vw,2rem)',fontWeight:500,lineHeight:1.2,color:'var(--jio-color-heading)',margin:0}}>{thankYouTitle}</h2>
         <p style={{fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'var(--jio-color-body)'}}>{thankYouBody}</p>
-        {exploreLabel&&exploreHref&&<a href={exploreHref} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white" style={{background:'var(--jio-color-primary)'}}>{exploreLabel}</a>}
+        {exploreLabel&&exploreHref&&<JioButton type="primary" size="medium" label={exploreLabel} href={exploreHref} />}
       </div>
     </section>
   );
@@ -77,7 +78,7 @@ export function ContactUs({ type='trusted', device='desktop', image, partnerLogo
                   <a href="/privacy" style={{color:'var(--jio-color-primary)',textDecoration:'underline'}}>Privacy Policy</a>
                 </span>
               </label>
-              <button type="submit" disabled={!agreedToTerms} className="mt-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity" style={{background:'var(--jio-color-primary)',fontFamily:F,opacity:agreedToTerms?1:0.5,cursor:agreedToTerms?'pointer':'not-allowed'}}>{submitLabel}</button>
+              <button type="submit" disabled={!agreedToTerms} className="jio-btn-primary jio-btn-large mt-2 w-full justify-center" style={{opacity:agreedToTerms?1:0.5,cursor:agreedToTerms?'pointer':'not-allowed'}}>{submitLabel}</button>
             </form>
           </div>
         </div>

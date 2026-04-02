@@ -1046,3 +1046,9 @@
 
 ## Blog Page Crash Fix
 - [x] Fix React error #310 (hooks rules violation) on /blog page — moved useSEO hook before early returns in BlogDetail.tsx
+
+## Button Component Merge (Apr 2, 2026)
+- [ ] Enhance JioButton Foundation component with design-system styles (pill radius, shadow, hover lift, dark-bg variants, icon-left/right/only, size variants)
+- [ ] Add jio-btn-secondary CSS class to index.css with full state coverage
+- [ ] Replace raw <a>/<button> CTA elements with JioButton across all 20 section components
+- [ ] Verify button rendering across light/dark backgrounds and mobile/desktop sizes

@@ -1,4 +1,5 @@
 import React from 'react';
+import { JioButton } from '../Foundation';
 import type { BannerProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 
@@ -57,14 +58,10 @@ export function Banner(props: BannerProps) {
               )}
               <div className={`flex flex-wrap gap-3 mt-2 ${isCenter ? 'justify-center' : ''}`}>
                 {showPrimaryCta && primaryCta && (
-                  <a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white" style={{ background: 'var(--jio-color-primary)' }}>
-                    {primaryCta.label}
-                  </a>
+                  <JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} onDarkBg={isDark} />
                 )}
                 {showSecondaryCta && secondaryCta && (
-                  <a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border" style={{ borderColor: 'var(--jio-color-primary)', color: isDark ? 'var(--jio-color-white)' : 'var(--jio-color-primary)' }}>
-                    {secondaryCta.label}
-                  </a>
+                  <JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} onDarkBg={isDark} />
                 )}
               </div>
             </div>

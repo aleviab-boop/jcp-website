@@ -1,4 +1,5 @@
 import React from 'react';
+import { JioButton } from '../Foundation';
 import type { MetricsProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 export function Metrics(props: MetricsProps) {
@@ -73,8 +74,8 @@ export function Metrics(props: MetricsProps) {
           )}
           {(primaryCta || secondaryCta) && (
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              {primaryCta && <a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold" style={{ background: 'var(--jio-color-white)', color: 'var(--jio-color-primary)' }}>{primaryCta.label}</a>}
-              {secondaryCta && <a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border" style={{ borderColor: 'rgba(255,255,255,0.5)', color: '#fff' }}>{secondaryCta.label}</a>}
+              {primaryCta && <JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} onDarkBg={true} />}
+              {secondaryCta && <JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} onDarkBg={true} />}
             </div>
           )}
         </div>

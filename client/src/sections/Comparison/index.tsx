@@ -1,4 +1,5 @@
 import React from 'react';
+import { JioButton } from '../Foundation';
 import type { ComparisonProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 export function Comparison({ breakpoint='desktop', showLabel=true, showSubtext=true, showButtons=false, label, title, subtext, primaryButtonLabel, secondaryButtonLabel, featureGroups, columns }: ComparisonProps) {
@@ -11,8 +12,8 @@ export function Comparison({ breakpoint='desktop', showLabel=true, showSubtext=t
           <h2 style={{fontFamily:F,fontSize:breakpoint==='mobile'?'clamp(1.5rem,5vw,2rem)':'clamp(2rem,3.5vw,2.75rem)',fontWeight:500,lineHeight:1.15,letterSpacing:'-0.02em',color:'var(--jio-color-heading)',margin:0}}>{title}</h2>
           {showSubtext&&subtext&&<p className="mt-4" style={{fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'var(--jio-color-body)'}}>{subtext}</p>}
           {showButtons&&(primaryButtonLabel||secondaryButtonLabel)&&<div className="mt-6 flex flex-wrap justify-center gap-3">
-            {primaryButtonLabel&&<a href="#" className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white" style={{background:'var(--jio-color-primary)'}}>{primaryButtonLabel}</a>}
-            {secondaryButtonLabel&&<a href="#" className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border" style={{borderColor:'var(--jio-color-primary)',color:'var(--jio-color-primary)'}}>{secondaryButtonLabel}</a>}
+            {primaryButtonLabel&&<JioButton type="primary" size="medium" label={primaryButtonLabel} href="#" />}
+            {secondaryButtonLabel&&<JioButton type="secondary" size="medium" label={secondaryButtonLabel} href="#" />}
           </div>}
         </div>}
         <div className="overflow-x-auto">

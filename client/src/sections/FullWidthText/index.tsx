@@ -1,4 +1,5 @@
 import React from 'react';
+import { JioButton } from '../Foundation';
 import type { FullWidthTextProps } from '../types';
 
 const JIO_FONT = 'var(--jio-font, "JioType", "Inter", sans-serif)';
@@ -68,22 +69,10 @@ export function FullWidthText({
           {showButtons && (primaryCta || secondaryCta) && (
             <div className={`mt-7 flex flex-wrap gap-3 ${alignment === 'center' ? 'justify-center' : 'justify-start'}`}>
               {primaryCta && (
-                <a
-                  href={primaryCta.href}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                  style={{ background: 'var(--jio-color-primary)', fontFamily: JIO_FONT }}
-                >
-                  {primaryCta.label}
-                </a>
+                <JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} onDarkBg={onDarkBg} />
               )}
               {secondaryCta && (
-                <a
-                  href={secondaryCta.href}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border transition-colors hover:bg-[#F3F5FF]"
-                  style={{ borderColor: 'var(--jio-color-primary)', color: 'var(--jio-color-primary)', fontFamily: JIO_FONT }}
-                >
-                  {secondaryCta.label}
-                </a>
+                <JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} onDarkBg={onDarkBg} />
               )}
             </div>
           )}

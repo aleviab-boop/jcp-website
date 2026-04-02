@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { JioButton } from '../Foundation';
 import type { FiftyFiftyProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 export function FiftyFifty({ imagePosition='right', device='desktop', showHeader=true, showSelectorTab=false, showPointer=true, showInlineButton=false, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, image, tabs=[], activeTabId: activeTabIdProp, pointers=[], inlineCta }: FiftyFiftyProps) {
@@ -21,8 +22,8 @@ export function FiftyFifty({ imagePosition='right', device='desktop', showHeader
             {showSelectorTab&&tabs.length>0&&<div className="flex flex-wrap gap-2">{tabs.map(t=><button key={t.id} type="button" onClick={()=>setActiveTab(t.id)} className="px-4 py-2 rounded-full text-sm font-medium transition-all" style={{background:activeTab===t.id?'var(--jio-color-primary)':'var(--jio-color-bg-soft)',color:activeTab===t.id?'#fff':'var(--jio-color-body)',border:'none',cursor:'pointer'}}>{t.label}</button>)}</div>}
             {showPointer&&pointers.length>0&&<ul className="flex flex-col gap-3 mt-1">{pointers.map((p,i)=><li key={i} className="flex items-start gap-3"><span className="mt-1 w-5 h-5 rounded-full bg-[var(--jio-color-primary-pale)] flex items-center justify-center flex-shrink-0"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="var(--jio-color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span><div><p style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:600,color:'var(--jio-color-heading)',margin:0}}>{p.title}</p>{p.subtext&&<p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.5,color:'var(--jio-color-body)',margin:'2px 0 0'}}>{p.subtext}</p>}</div></li>)}</ul>}
             {(primaryCta||secondaryCta)&&<div className="flex flex-wrap gap-3 mt-2">
-              {primaryCta&&<a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white" style={{background:'var(--jio-color-primary)'}}>{primaryCta.label}</a>}
-              {secondaryCta&&<a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border" style={{borderColor:'var(--jio-color-primary)',color:'var(--jio-color-primary)'}}>{secondaryCta.label}</a>}
+              {primaryCta&&<JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} />}
+              {secondaryCta&&<JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} />}
             </div>}
             {showInlineButton&&inlineCta&&<a href={inlineCta.href} className="inline-flex items-center gap-1 text-sm font-semibold mt-1" style={{color:'var(--jio-color-primary)'}}>{inlineCta.label}<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>}
           </div>

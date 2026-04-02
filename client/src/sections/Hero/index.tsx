@@ -1,4 +1,5 @@
 import React from 'react';
+import { JioButton } from '../Foundation';
 import type { HeroProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 export function Hero(props: HeroProps) {
@@ -60,14 +61,10 @@ export function Hero(props: HeroProps) {
             {showButton && (primaryCta || secondaryCta) && (
               <div className="flex flex-wrap gap-3 mt-2">
                 {primaryCta && (
-                  <a href={primaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90" style={{ background: 'var(--jio-color-primary)' }}>
-                    {primaryCta.label}
-                  </a>
+                  <JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} />
                 )}
                 {secondaryCta && (
-                  <a href={secondaryCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border transition-colors hover:bg-[#F3F5FF]" style={{ borderColor: 'var(--jio-color-primary)', color: 'var(--jio-color-primary)' }}>
-                    {secondaryCta.label}
-                  </a>
+                  <JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} />
                 )}
               </div>
             )}
