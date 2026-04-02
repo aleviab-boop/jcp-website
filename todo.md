@@ -1084,3 +1084,9 @@
 - [x] Upload platform-overview image for Enterprise Ready 50:50 and FullWidthMedia sections
 - [x] Upload ai-commerce image for AI Commerce Engine 50:50 section
 - [x] Update Home.tsx with correct CDN URLs for both images
+
+## Missing Animation Graphics (Apr 02, 2026)
+- [x] Audit original homepage for looping animation components (AnimatedOverlay, OrbitRing, PulseDot, etc.)
+- [x] Identify which sections had animated overlays before the restructure
+- [x] Restore animated overlays to appropriate homepage sections
+- [x] Verify animations are rendering and looping correctly

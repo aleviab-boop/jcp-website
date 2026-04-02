@@ -2266,6 +2266,33 @@ export default function Home() {
           { title: "Personalise journeys in real time", subtext: "2× higher conversion with contextual recommendations." },
         ]}
         showPointer={true}
+        overlays={<>
+          <NetworkNodes color="#3635F1" nodeCount={6} />
+          <OrbitRing color="#8B5CF6" speed={12} opacity={0.18} />
+          <GlowHalo color="#3635F1" opacity={0.08} speed={5} />
+          <ScanLine color="#8B5CF6" opacity={0.08} speed={5} />
+          <PulseDot color="#F59E0B" x="75%" y="30%" delay={0.5} />
+          <PulseDot color="#3635F1" x="25%" y="65%" delay={1.2} />
+          <StatusBeacon label="AI ACTIVE" color="#8B5CF6" top={12} right={12} />
+        </>}
+        floatingBadge={
+          <motion.div
+            className="absolute -bottom-4 -left-4 px-5 py-3 rounded-2xl shadow-xl border"
+            style={{ background: "#FFFFFF", borderColor: "rgba(54,53,241,0.15)" }}
+            animate={{ y: [0, -8, 0] }}
+            transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(54,53,241,0.1)" }}>
+                <Brain className="w-4 h-4" style={{ color: "#3635F1" }} />
+              </div>
+              <div>
+                <div className="text-xs text-gray-500 font-medium">AI Recommendation</div>
+                <div className="text-sm font-bold" style={{ color: "#141414" }}>+34% AOV uplift</div>
+              </div>
+            </div>
+          </motion.div>
+        }
       />
 
       {/* ══════════════════════════════════════════════════════════════════════
@@ -2473,6 +2500,31 @@ export default function Home() {
           { title: "Go live in weeks, not months", subtext: "Structured onboarding with pre-built integrations." },
         ]}
         showPointer={true}
+        overlays={<>
+          <CornerBrackets color="#3635F1" />
+          <HexGrid color="#3635F1" opacity={0.04} />
+          <PulseDot color="#10B981" x="20%" y="25%" delay={0.2} />
+          <PulseDot color="#3635F1" x="80%" y="70%" delay={0.9} />
+          <StatusBeacon label="ENTERPRISE" color="#10B981" bottom={12} right={12} />
+        </>}
+        floatingBadge={
+          <motion.div
+            className="absolute -bottom-4 -right-4 px-5 py-3 rounded-2xl shadow-xl border"
+            style={{ background: "#FFFFFF", borderColor: "rgba(16,185,129,0.2)" }}
+            animate={{ y: [0, -6, 0] }}
+            transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(16,185,129,0.1)" }}>
+                <Shield className="w-4 h-4" style={{ color: "#10B981" }} />
+              </div>
+              <div>
+                <div className="text-xs text-gray-500 font-medium">Uptime SLA</div>
+                <div className="text-sm font-bold" style={{ color: "#141414" }}>99.9% guaranteed</div>
+              </div>
+            </div>
+          </motion.div>
+        }
       />
 
       {/* ══════════════════════════════════════════════════════════════════════
