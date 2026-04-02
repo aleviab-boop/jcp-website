@@ -1079,3 +1079,8 @@
 - [ ] Add second Accordion section
 - [ ] Add second ProductCards section
 - [ ] Add CTA Banner section
+
+## Missing Homepage Graphics Fix (Apr 02, 2026)
+- [x] Upload platform-overview image for Enterprise Ready 50:50 and FullWidthMedia sections
+- [x] Upload ai-commerce image for AI Commerce Engine 50:50 section
+- [x] Update Home.tsx with correct CDN URLs for both images

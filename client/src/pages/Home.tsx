@@ -2257,7 +2257,7 @@ export default function Home() {
         title="AI that works for your business, not the other way around"
         subtext="JCP's AI layer is embedded across every module — from demand forecasting to personalised recommendations — so intelligence is built in, not bolted on."
         imagePosition="right"
-        image={`${CDN}/ai-commerce-Yr5XBGgZcHK84p4j9pwVpF.webp`}
+        image={`${CDN}/ai-commerce-YQoJqRKPTm5htSUR4BewFH.webp`}
         primaryCta={{ label: "Explore AI Engine", href: "/ai-commerce-engine" }}
         pointers={[
           { title: "Predict & optimise inventory", subtext: "Reduce stockouts by up to 40% with demand forecasting." },
@@ -2464,7 +2464,7 @@ export default function Home() {
         title="The platform built for India's most demanding brands"
         subtext="From 500-store retail networks to hyperlocal delivery at scale — JCP is engineered for the complexity of enterprise commerce."
         imagePosition="left"
-        image={`${CDN}/platform-overview-BmKqpLvNz3xRtYwJdHfGsP.png`}
+        image={`${CDN}/platform-overview-W7dUJbx3BPYHCGBm24uejq.webp`}
         primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "View case studies", href: "/case-studies" }}
         pointers={[
@@ -2483,7 +2483,7 @@ export default function Home() {
         title="One platform. Every commerce channel."
         subtext="JCP unifies e-commerce, in-store, order management, catalog, and warehouse into a single composable platform — built for enterprise scale."
         type="feature"
-        image={`${CDN}/platform-overview-BmKqpLvNz3xRtYwJdHfGsP.png`}
+        image={`${CDN}/platform-overview-W7dUJbx3BPYHCGBm24uejq.webp`}
         primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "View all features", href: "/platform" }}
         features={[
