@@ -2,6 +2,17 @@ import React, { useRef, useState, useCallback, useEffect, useMemo } from "react"
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { JioButton } from "@/sections/Foundation";
+import {
+  FiftyFifty,
+  Metrics,
+  IndexFiftyFifty,
+  ProductCards,
+  RichIconSection,
+  Accordion,
+  FullWidthMedia,
+  CaseStudyAndSuccessStories,
+  Banner,
+} from "@/sections";
 import { Card, CardContent } from "@/components/ui/card";
 import SiteLayout from "@/components/SiteLayout";
 import { ChapterNav } from "@/components/ChapterNav";
@@ -2189,23 +2200,17 @@ export default function Home() {
         <div className="absolute bottom-0 inset-x-0 h-24 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent, #FFFFFF)" }} />
       </section>
 
-      {/* Chapter nav */}
-      <ChapterNav chapters={CHAPTERS} />
-
       {/* ══════════════════════════════════════════════════════════════════════
-          PLATFORM IN ACTION
+          LOGO STRIP — Trusted brands marquee
          ══════════════════════════════════════════════════════════════════════ */}
-      <PlatformInAction />
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          TRUSTED BRANDS MARQUEE
-         ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="brands" className="py-16 border-y" style={{ background: "#FFFFFF", borderColor: "#E5E7EB" }}>
-        <div className="container mb-8 text-center">
-          <span className="liquis-chapter-label">Trusted by India's leading brands</span>
+      <div className="py-16 border-y overflow-hidden" style={{ background: "#FFFFFF", borderColor: "#E5E7EB" }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
+          <span style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--jio-color-body)" }}>
+            Trusted by India's leading brands
+          </span>
         </div>
         <div className="overflow-hidden relative">
-          <div className="flex animate-marquee gap-12 items-center">
+          <div className="flex animate-marquee gap-12 items-center" style={{ width: 'max-content' }}>
             {[...brands, ...brands].map((brand: any, i: number) => (
               <div key={i} className="flex-shrink-0 flex flex-col items-center gap-2 px-4">
                 <img
@@ -2218,7 +2223,7 @@ export default function Home() {
                     const parent = (e.target as HTMLImageElement).parentElement;
                     if (parent) {
                       const span = document.createElement("span");
-                      span.className = "text-sm font-semibold text-gray-500";
+                      span.style.cssText = 'font-family:var(--jio-font,"JioType","Inter",sans-serif);font-size:0.875rem;font-weight:600;color:#6B7280';
                       span.textContent = brand.name;
                       parent.appendChild(span);
                     }
@@ -2228,797 +2233,496 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </ScrollReveal>
+      </div>
 
       {/* ══════════════════════════════════════════════════════════════════════
-          METRICS
+          METRICS — Partial style (no header, just the 4 stats)
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="metrics" className="py-20" style={{ background: "#F7F8FA" }}>
-        <div className="container">
-          <div className="text-center mb-12">
-            <span className="liquis-chapter-label block mb-3">Platform Scale</span>
-            <h2 className="liquis-heading-lg" style={{ color: "#141414" }}>The numbers that define enterprise commerce</h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0" style={{ borderColor: "#E5E7EB", border: "1px solid #E5E7EB", borderRadius: "1rem", overflow: "hidden", background: "#FFFFFF" }}>
-            {[
-              { value: 100, suffix: "+", label: "Enterprise brands" },
-              { value: 1, suffix: "B+", label: "Orders processed" },
-              { value: 99.9, suffix: "%", label: "Platform uptime" },
-              { value: 150, suffix: "+", label: "New features in 2025" },
-            ].map((m, i) => (
-              <MetricCard key={m.label} {...m} index={i} />
-            ))}
-          </div>
-        </div>
-      </ScrollReveal>
+      <Metrics
+        type="partial"
+        showHeader={false}
+        metrics={[
+          { value: "100+", bodyCopy: "Enterprise brands" },
+          { value: "1B+", bodyCopy: "Orders processed" },
+          { value: "99.9%", bodyCopy: "Platform uptime" },
+          { value: "150+", bodyCopy: "New features in 2025" },
+        ]}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          AI VALUE PROPOSITION
+          50:50 — AI Commerce Engine (image right)
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="ai-value" className="py-24 relative overflow-hidden" style={{ background: "#FFFFFF" }}>
-        {/* Decorative blobs */}
-        <div className="liquis-blob liquis-blob-indigo" style={{ width: 400, height: 400, top: "10%", right: "-5%", opacity: 0.07, filter: "blur(80px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
-        <div className="liquis-blob liquis-blob-violet" style={{ width: 300, height: 300, bottom: "10%", left: "-5%", opacity: 0.06, filter: "blur(80px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
-        <div className="container relative">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <span className="liquis-chapter-label block mb-4">AI Commerce Engine</span>
-              <h2 className="liquis-heading-lg mb-6" style={{ color: "#141414" }}>
-                AI that works for your business,{" "}
-                <span className="liquis-gradient-text">not the other way around</span>
-              </h2>
-              <p className="liquis-body mb-8">
-                JCP's AI layer is embedded across every module — from demand forecasting to personalised recommendations — so intelligence is built in, not bolted on.
-              </p>
-              <div className="space-y-0">
-                {AI_VALUE_ITEMS.map((item, i) => {
-                  const Icon = item.icon;
-                  return (
-                    <motion.div
-                      key={item.title}
-                      className="liquis-bullet-row"
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.1, duration: 0.5, ease: EASE }}
-                    >
-                      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "rgba(54,53,241,0.08)" }}>
-                        <Icon className="w-5 h-5" style={{ color: "#3635F1" }} />
-                      </div>
-                      <div>
-                        <div className="font-semibold text-sm" style={{ color: "#141414" }}>{item.title}</div>
-                        <div className="text-sm text-gray-500">{item.desc}</div>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-              <div className="mt-8">
-                <Link href="/ai-commerce-engine">
-                  <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-flex">
-                    <Button className="h-12 px-7 rounded-xl font-semibold" style={{ background: "#3635F1", color: "#fff" }}>
-                      Explore AI Engine <ArrowRight className="ml-2 w-4 h-4" />
-                    </Button>
-                  </motion.div>
-                </Link>
-              </div>
-            </div>
-            <div className="relative">
-              <TiltCard intensity={4}>
-                <div className="relative rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: "rgba(54,53,241,0.1)" }}>
-                  <img
-                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-commerce-Yr5XBGgZcHK84p4j9pwVpF.webp"
-                    alt="JCP AI Commerce Engine"
-                    className="w-full h-auto"
-                    onError={(e) => { (e.target as HTMLImageElement).src = "https://placehold.co/700x450/EEF0FE/3635F1?text=AI+Commerce+Engine"; }}
-                  />
-                  {/* GIF-style AI overlays */}
-                  <NetworkNodes color="#3635F1" nodeCount={6} />
-                  <OrbitRing color="#8B5CF6" speed={12} opacity={0.18} />
-                  <GlowHalo color="#3635F1" opacity={0.08} speed={5} />
-                  <ScanLine color="#8B5CF6" opacity={0.08} speed={5} />
-                  <PulseDot color="#F59E0B" x="75%" y="30%" delay={0.5} />
-                  <PulseDot color="#3635F1" x="25%" y="65%" delay={1.2} />
-                  <StatusBeacon label="AI ACTIVE" color="#8B5CF6" top={12} right={12} />
-                </div>
-              </TiltCard>
-              {/* Floating AI badge */}
-              <motion.div
-                className="absolute -bottom-4 -left-4 px-5 py-3 rounded-2xl shadow-xl border"
-                style={{ background: "#FFFFFF", borderColor: "rgba(54,53,241,0.15)" }}
-                animate={{ y: [0, -8, 0] }}
-                transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(54,53,241,0.1)" }}>
-                    <Brain className="w-4 h-4" style={{ color: "#3635F1" }} />
-                  </div>
-                  <div>
-                    <div className="text-xs text-gray-500 font-medium">AI Recommendation</div>
-                    <div className="text-sm font-bold" style={{ color: "#141414" }}>+34% AOV uplift</div>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </ScrollReveal>
+      <FiftyFifty
+        label="AI Commerce Engine"
+        title="AI that works for your business, not the other way around"
+        subtext="JCP's AI layer is embedded across every module — from demand forecasting to personalised recommendations — so intelligence is built in, not bolted on."
+        imagePosition="right"
+        image={`${CDN}/ai-commerce-Yr5XBGgZcHK84p4j9pwVpF.webp`}
+        primaryCta={{ label: "Explore AI Engine", href: "/ai-commerce-engine" }}
+        pointers={[
+          { title: "Predict & optimise inventory", subtext: "Reduce stockouts by up to 40% with demand forecasting." },
+          { title: "Auto-route for SLA at lowest cost", subtext: "Save 15–25% on logistics spend with intelligent routing." },
+          { title: "Generate catalog content at scale", subtext: "10× faster time-to-shelf with AI copywriting." },
+          { title: "Personalise journeys in real time", subtext: "2× higher conversion with contextual recommendations." },
+        ]}
+        showPointer={true}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          SCROLL STORY (sticky)
+          50:50 WITH SELECTOR TAB — Platform channels (section title hidden)
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollStorySection />
+      <IndexFiftyFifty
+        label="Commerce Channels"
+        title="Every channel, one platform"
+        subtext="From e-commerce to in-store, order management to catalog — JCP unifies every channel in a single platform."
+        showSectionTitle={false}
+        sections={[
+          {
+            id: "ecommerce",
+            indexLabel: "E-Commerce",
+            sectionTitle: "Build storefronts that convert",
+            image: `${CDN}/ecommerce-tab-P23WQ3FMwT78FoKEhbbswe.webp`,
+            pointers: [
+              { title: "Headless & composable architecture", subtext: "Build the exact experience your customers expect." },
+              { title: "One-click checkout optimisation", subtext: "3.2× average conversion lift across JCP brands." },
+              { title: "AI-powered search & discovery", subtext: "Surface the right product at the right moment." },
+              { title: "Real-time inventory sync", subtext: "Never oversell — inventory updates in milliseconds." },
+            ],
+            cta: { label: "Learn more", href: "/ecommerce-solutions" },
+          },
+          {
+            id: "instore",
+            indexLabel: "In-Store",
+            sectionTitle: "Bring digital intelligence to every store",
+            image: `${CDN}/instore-tab-PPkDdnDz73TKtJuyTAyavo.webp`,
+            pointers: [
+              { title: "Smart POS with offline mode", subtext: "Keep selling even when connectivity drops." },
+              { title: "Buy Online, Pick Up In-Store", subtext: "Seamless BOPIS with real-time inventory." },
+              { title: "Mobile-assisted selling", subtext: "Empower staff with product info and upsell prompts." },
+              { title: "Staff performance dashboards", subtext: "Track sales, conversions, and NPS by associate." },
+            ],
+            cta: { label: "Learn more", href: "/in-store-commerce" },
+          },
+          {
+            id: "orders",
+            indexLabel: "Order Management",
+            sectionTitle: "Orchestrate orders at enterprise scale",
+            image: `${CDN}/order-management-tab-Hx2nNZbDjSh5pgn6Dhg3sR.webp`,
+            pointers: [
+              { title: "Rule-based order routing", subtext: "Route to the nearest, cheapest, or fastest node." },
+              { title: "Multi-warehouse fulfilment", subtext: "Orchestrate across DCs, dark stores, and 3PLs." },
+              { title: "Real-time order tracking", subtext: "End-to-end visibility from checkout to doorstep." },
+              { title: "Automated returns processing", subtext: "Reduce manual effort and speed up refunds." },
+            ],
+            cta: { label: "Learn more", href: "/order-management-system" },
+          },
+          {
+            id: "catalog",
+            indexLabel: "Catalog",
+            sectionTitle: "Manage millions of products effortlessly",
+            image: `${CDN}/catalog-tab-4Jayfa39MzumyfVVR463Mn.webp`,
+            pointers: [
+              { title: "AI-powered content enrichment", subtext: "Generate titles, descriptions, and attributes at scale." },
+              { title: "Bulk import & export tools", subtext: "Move thousands of SKUs in minutes, not hours." },
+              { title: "Multi-channel syndication", subtext: "Push to every channel from a single source of truth." },
+              { title: "Variant & bundle management", subtext: "Handle complex product structures with ease." },
+            ],
+            cta: { label: "Learn more", href: "/catalog-management" },
+          },
+        ]}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          FEATURES GRID
+          PRODUCT CARDS — Without selector tab
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="features" className="py-24" style={{ background: "#FFFFFF" }}>
-        <div className="container">
-          <div className="text-center mb-14">
-            <span className="liquis-chapter-label block mb-3">Platform Capabilities</span>
-            <h2 className="liquis-heading-lg mb-4" style={{ color: "#141414" }}>
-              Everything you need to{" "}
-              <span className="liquis-gradient-text">win in commerce</span>
-            </h2>
-            <p className="liquis-body max-w-xl mx-auto">A complete suite of commerce capabilities built for enterprise scale — deeply integrated, endlessly extensible.</p>
-          </div>
-          {/* Cascade 3D grid with perspective */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" style={{ perspective: 1200 }}>
-            {FEATURES.map((feat, i) => (
-              <FeatureCard key={feat.title} feat={feat} i={i} />
-            ))}
-            {/* CTA card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: FEATURES.length * 0.09, ease: EASE }}
-              className="liquis-card-soft p-7 flex flex-col items-start justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: "rgba(54,53,241,0.08)" }}>
-                  <Puzzle className="w-6 h-6" style={{ color: "#3635F1" }} />
-                </div>
-                <h3 className="text-lg font-bold mb-2" style={{ color: "#141414" }}>Extension Ecosystem</h3>
-                <p className="liquis-body-sm">300+ pre-built integrations and a developer-first API platform to extend JCP for any use case.</p>
-              </div>
-              <Link href="/extension-ecosystem">
-                <motion.div whileHover={{ x: 4 }} className="inline-flex items-center gap-2 mt-6 text-sm font-semibold" style={{ color: "#3635F1" }}>
-                  Explore integrations <ArrowRight className="w-4 h-4" />
-                </motion.div>
-              </Link>
-            </motion.div>
-          </div>
-        </div>
-      </ScrollReveal>
+      <ProductCards
+        label="Platform Modules"
+        title="Everything you need to win in commerce"
+        subtext="A complete suite of commerce capabilities built for enterprise scale — deeply integrated, endlessly extensible."
+        showSelectorTab={false}
+        grid="3-grid"
+        cards={[
+          {
+            title: "Omnichannel Commerce",
+            body: "Unified online, in-store, and mobile selling from a single platform. Sync inventory, orders, and customers in real time.",
+            pointers: [{ text: "Headless & composable" }, { text: "One-click checkout" }, { text: "AI-powered search" }],
+            cta: { label: "Learn more", href: "/ecommerce-solutions" },
+          },
+          {
+            title: "AI-Powered Intelligence",
+            body: "Machine learning that personalises every touchpoint — product recommendations, dynamic pricing, demand forecasting.",
+            pointers: [{ text: "Demand forecasting" }, { text: "Dynamic pricing" }, { text: "Personalised recommendations" }],
+            cta: { label: "Learn more", href: "/ai-commerce-engine" },
+          },
+          {
+            title: "Smart Order Management",
+            body: "Intelligent routing, multi-warehouse fulfilment, and SLA compliance monitoring built for enterprise scale.",
+            pointers: [{ text: "Intelligent routing" }, { text: "Multi-warehouse" }, { text: "SLA monitoring" }],
+            cta: { label: "Learn more", href: "/order-management-system" },
+          },
+          {
+            title: "Catalog at Scale",
+            body: "Manage millions of SKUs with AI-assisted enrichment, variant management, and real-time sync across all channels.",
+            pointers: [{ text: "AI enrichment" }, { text: "Bulk editing" }, { text: "Multi-channel sync" }],
+            cta: { label: "Learn more", href: "/catalog-management" },
+          },
+          {
+            title: "Global Commerce",
+            body: "Multi-currency, multi-language storefronts with localised checkout, tax compliance, and cross-border logistics.",
+            pointers: [{ text: "Multi-currency" }, { text: "Localised checkout" }, { text: "Cross-border logistics" }],
+            cta: { label: "Learn more", href: "/global-commerce" },
+          },
+          {
+            title: "Warehouse & Fulfilment",
+            body: "End-to-end warehouse management with pick-pack-ship workflows, real-time inventory, and carrier integrations.",
+            pointers: [{ text: "Pick-pack-ship" }, { text: "Real-time inventory" }, { text: "Carrier integrations" }],
+            cta: { label: "Learn more", href: "/warehouse-management" },
+          },
+        ]}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          USE CASES — Liquis accordion style
+          RICH ICON — Platform capabilities (3-col, standard icons)
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="use-cases" className="py-24" style={{ background: "#F7F8FA" }}>
-        <div className="container">
-          <div className="grid lg:grid-cols-2 gap-16 items-start">
-            <div className="lg:sticky lg:top-32">
-              <span className="liquis-chapter-label block mb-4">Use Cases</span>
-              <h2 className="liquis-heading-lg mb-6" style={{ color: "#141414" }}>
-                Built for every{" "}
-                <span className="liquis-gradient-text">commerce model</span>
-              </h2>
-              <p className="liquis-body mb-8">
-                Whether you're running a single brand, a marketplace, or a hyperlocal delivery network — JCP adapts to your model.
-              </p>
-              <Link href="/solutions">
-                <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-flex">
-                  <Button className="h-12 px-7 rounded-xl font-semibold" style={{ background: "#3635F1", color: "#fff" }}>
-                    View all solutions <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
-                </motion.div>
-              </Link>
-            </div>
-            <div className="space-y-3">
-              {USE_CASES.map((uc, i) => {
-                const Icon = uc.icon;
-                return (
-                  <motion.div
-                    key={uc.title}
-                    initial={{ opacity: 0, x: 30 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1, duration: 0.5, ease: EASE }}
-                  >
-                    <Link href={uc.link}>
-                      <motion.div
-                        className="liquis-accordion-card group"
-                        whileHover={{ scale: 1.01 }}
-                      >
-                        <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "rgba(255,255,255,0.2)" }}>
-                            <Icon className="w-5 h-5 text-white" />
-                          </div>
-                          <div>
-                            <div className="font-semibold text-white">{uc.title}</div>
-                            <div className="text-sm text-white/70 mt-0.5 hidden group-hover:block">{uc.desc}</div>
-                          </div>
-                        </div>
-                        <ChevronRight className="w-5 h-5 text-white/60 group-hover:translate-x-1 transition-transform flex-shrink-0" />
-                      </motion.div>
-                    </Link>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </ScrollReveal>
+      <RichIconSection
+        label="Why JCP"
+        title="Built for enterprise commerce at India scale"
+        subtext="The platform trusted by 100+ enterprise brands to handle billions of transactions with 99.9% uptime."
+        columnsPerRow={3}
+        cards={[
+          {
+            icon: <Shield style={{ width: 24, height: 24 }} />,
+            label: "Enterprise Security",
+            paragraph: "SOC 2 Type II, PCI DSS Level 1, GDPR compliant. End-to-end encryption with regular penetration testing.",
+          },
+          {
+            icon: <Zap style={{ width: 24, height: 24 }} />,
+            label: "Instant Scalability",
+            paragraph: "Microservices architecture handling 1B+ orders. Horizontally scalable to meet any traffic surge.",
+          },
+          {
+            icon: <Layers style={{ width: 24, height: 24 }} />,
+            label: "Composable Architecture",
+            paragraph: "Modular, API-first design. Integrate with your existing stack or build entirely on JCP.",
+          },
+          {
+            icon: <Headphones style={{ width: 24, height: 24 }} />,
+            label: "24/7 Expert Support",
+            paragraph: "Dedicated success managers, priority SLA response, and proactive monitoring for enterprise accounts.",
+          },
+          {
+            icon: <TrendingUp style={{ width: 24, height: 24 }} />,
+            label: "Continuous Innovation",
+            paragraph: "150+ new features shipped in 2025. Quarterly releases with zero-downtime deployments.",
+          },
+          {
+            icon: <Globe style={{ width: 24, height: 24 }} />,
+            label: "India-First Platform",
+            paragraph: "Built for India's unique commerce landscape — UPI, COD, regional languages, and hyperlocal delivery.",
+          },
+        ]}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          PLATFORM TABS
+          ACCORDION — Use cases / FAQ
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="platform-tabs" className="py-24" style={{ background: "#FFFFFF" }}>
-        <div className="container">
-          <div className="text-center mb-12">
-            <span className="liquis-chapter-label block mb-3">Commerce Channels</span>
-            <h2 className="liquis-heading-lg" style={{ color: "#141414" }}>
-              Every channel,{" "}
-              <span className="liquis-gradient-text">one platform</span>
-            </h2>
-          </div>
-
-          {/* Tab buttons */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
-            {PLATFORM_TABS.map((tab, i) => {
-              const Icon = tab.icon;
-              return (
-                <motion.button
-                  key={tab.id}
-                  onClick={() => setActiveTab(i)}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all"
-                  style={activeTab === i
-                    ? { background: "#3635F1", color: "#FFFFFF", boxShadow: "0 4px 16px rgba(54,53,241,0.25)" }
-                    : { background: "#F7F8FA", color: "#6B7280", border: "1px solid #E5E7EB" }
-                  }
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.97 }}
-                >
-                  <Icon className="w-4 h-4" />
-                  {tab.label}
-                </motion.button>
-              );
-            })}
-          </div>
-
-          {/* Tab content */}
-          <AnimatePresence mode="wait">
-            {PLATFORM_TABS.map((tab, i) => activeTab === i && (
-              <motion.div
-                key={tab.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4, ease: EASE }}
-                className="grid lg:grid-cols-2 gap-12 items-center"
-              >
-                <div>
-                  <h3 className="liquis-heading-sm mb-4" style={{ color: "#141414" }}>{tab.headline}</h3>
-                  <p className="liquis-body mb-6">{tab.sub}</p>
-                  <ul className="space-y-3 mb-8">
-                    {tab.points.map((pt) => (
-                      <li key={pt} className="flex items-center gap-3">
-                        <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "rgba(54,53,241,0.1)" }}>
-                          <CheckCircle2 className="w-3.5 h-3.5" style={{ color: "#3635F1" }} />
-                        </div>
-                        <span className="text-sm font-medium" style={{ color: "#4A4A4A" }}>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="flex items-center gap-6">
-                    <Link href={tab.href}>
-                      <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-flex">
-                        <Button className="h-11 px-6 rounded-xl font-semibold" style={{ background: "#3635F1", color: "#fff" }}>
-                          Learn more <ArrowRight className="ml-2 w-4 h-4" />
-                        </Button>
-                      </motion.div>
-                    </Link>
-                    <div className="text-center">
-                      <div className="text-2xl font-extrabold" style={{ color: "#3635F1" }}>{tab.stat.value}</div>
-                      <div className="text-xs text-gray-500">{tab.stat.label}</div>
-                    </div>
-                  </div>
-                </div>
-                <div className="rounded-2xl shadow-xl border overflow-hidden" style={{ borderColor: "rgba(54,53,241,0.1)", background: "#FAFBFF" }}>
-                  {PLATFORM_TAB_SCREENS[tab.id]}
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
-      </ScrollReveal>
+      <Accordion
+        label="Use Cases"
+        title="Built for every commerce model"
+        subtext="Whether you're running a single brand, a marketplace, or a hyperlocal delivery network — JCP adapts to your model."
+        showButton={true}
+        buttonCta={{ label: "View all solutions", href: "/solutions" }}
+        items={[
+          {
+            title: "Omnichannel Retail",
+            body: "Unify online and offline channels into a seamless customer experience. Sync inventory, orders, and loyalty across every touchpoint — from your flagship store to your mobile app.",
+          },
+          {
+            title: "Marketplace Scale",
+            body: "Power multi-vendor marketplaces with seller management, commission engines, and automated payouts at any scale. JCP handles the complexity so you can focus on growth.",
+          },
+          {
+            title: "Hyperlocal / Quick Commerce",
+            body: "Enable 10-minute delivery with dark store management, real-time rider allocation, and hyperlocal inventory optimisation. Built for the speed India's consumers expect.",
+          },
+          {
+            title: "Global Expansion",
+            body: "Launch in new markets with multi-currency checkout, localised storefronts, cross-border logistics, and tax compliance built in. Go global without the operational overhead.",
+          },
+          {
+            title: "D2C Brands",
+            body: "Launch and scale direct-to-consumer brands with AI-powered personalisation, subscription management, and loyalty programmes that drive repeat purchases.",
+          },
+        ]}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          VIDEO / DEMO
+          50:50 — Enterprise trust (image left)
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="video" className="py-24" style={{ background: "#F7F8FA" }}>
-        <div className="container">
-          <div className="text-center mb-10">
-            <span className="liquis-chapter-label block mb-3">Platform Demo</span>
-            <h2 className="liquis-heading-lg" style={{ color: "#141414" }}>See JCP in action</h2>
-          </div>
-          <div className="max-w-4xl mx-auto">
-            <motion.div
-              className="relative rounded-2xl overflow-hidden shadow-2xl border cursor-pointer group"
-              style={{ borderColor: "rgba(54,53,241,0.12)" }}
-              whileHover={{ scale: 1.01 }}
-              onClick={() => setVideoPlaying(true)}
-            >
-              {!videoPlaying ? (
-                <>
-                  <img
-                    src={`https://img.youtube.com/vi/WWkdeqrfQFU/maxresdefault.jpg`}
-                    alt="JCP Platform Demo"
-                    className="w-full h-auto"
-                    onError={(e) => { (e.target as HTMLImageElement).src = "https://placehold.co/1280x720/EEF0FE/3635F1?text=JCP+Platform+Demo"; }}
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center" style={{ background: "rgba(54,53,241,0.12)" }}>
-                    <motion.div
-                      className="w-20 h-20 rounded-full flex items-center justify-center shadow-2xl"
-                      style={{ background: "#3635F1" }}
-                      whileHover={{ scale: 1.15 }}
-                      animate={{ boxShadow: ["0 0 0 0 rgba(54,53,241,0.4)", "0 0 0 24px rgba(54,53,241,0)"] }}
-                      transition={{ repeat: Infinity, duration: 2 }}
-                    >
-                      <Play className="w-8 h-8 text-white ml-1" />
-                    </motion.div>
-                  </div>
-                </>
-              ) : (
-                <iframe
-                  src="https://www.youtube.com/embed/WWkdeqrfQFU?autoplay=1"
-                  className="w-full aspect-video"
-                  allow="autoplay; encrypted-media"
-                  allowFullScreen
-                />
-              )}
-            </motion.div>
-          </div>
-        </div>
-      </ScrollReveal>
+      <FiftyFifty
+        label="Enterprise Ready"
+        title="The platform built for India's most demanding brands"
+        subtext="From 500-store retail networks to hyperlocal delivery at scale — JCP is engineered for the complexity of enterprise commerce."
+        imagePosition="left"
+        image={`${CDN}/platform-overview-BmKqpLvNz3xRtYwJdHfGsP.png`}
+        primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
+        secondaryCta={{ label: "View case studies", href: "/case-studies" }}
+        pointers={[
+          { title: "99.9% uptime SLA", subtext: "Enterprise-grade infrastructure with multi-region redundancy." },
+          { title: "Dedicated success team", subtext: "Named account managers and 24/7 priority support." },
+          { title: "Go live in weeks, not months", subtext: "Structured onboarding with pre-built integrations." },
+        ]}
+        showPointer={true}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          AI ENGINE DEEP DIVE
+          FULL WIDTH MEDIA — Platform demo video
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="ai-section" className="py-24" style={{ background: "#FFFFFF" }}>
-        <div className="container">
-          <div className="text-center mb-14">
-            <span className="liquis-chapter-label block mb-3">AI Engine</span>
-            <h2 className="liquis-heading-lg mb-4" style={{ color: "#141414" }}>
-              Intelligence at every{" "}
-              <span className="liquis-gradient-text">commerce touchpoint</span>
-            </h2>
-            <p className="liquis-body max-w-xl mx-auto">From demand forecasting to real-time personalisation, JCP's AI works silently across your entire operation.</p>
-          </div>
-          {/* Spiral card entrance for AI grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { icon: TrendingUp, title: "Demand Forecasting", desc: "Predict demand with 94% accuracy using historical sales, seasonality, and external signals.", stat: "40% fewer stockouts", color: "#3635F1" },
-              { icon: Target, title: "Personalisation Engine", desc: "Serve hyper-relevant product recommendations and dynamic pricing to every shopper.", stat: "2× conversion rate", color: "#6464FF" },
-              { icon: Truck, title: "Smart Routing", desc: "Auto-assign orders to the optimal fulfilment node based on SLA, cost, and capacity.", stat: "25% logistics savings", color: "#8B5CF6" },
-              { icon: Sparkles, title: "Content Generation", desc: "Generate product titles, descriptions, and SEO metadata at scale with AI copywriting.", stat: "10× faster time-to-shelf", color: "#3635F1" },
-              { icon: BarChart3, title: "Revenue Analytics", desc: "Real-time dashboards with AI-driven insights on revenue, margins, and growth levers.", stat: "2.8× ROAS improvement", color: "#6464FF" },
-              { icon: RefreshCw, title: "Returns Optimisation", desc: "Predict return likelihood and automate disposition decisions to reduce reverse logistics cost.", stat: "30% return cost reduction", color: "#8B5CF6" },
-            ].map((item, i) => {
-              const Icon = item.icon;
-              const sv = spiralCard(i);
-              return (
-                <motion.div
-                  key={item.title}
-                  initial={sv.hidden}
-                  whileInView={sv.show}
-                  viewport={{ once: true, amount: 0.2 }}
-                  className="liquis-card p-6 group"
-                  whileHover={{ y: -8, scale: 1.03, boxShadow: "0 20px 50px rgba(54,53,241,0.13)" }}
-                >
-                  <div className="flex items-start gap-4 mb-4">
-                    <motion.div
-                      className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
-                      style={{ background: `${item.color}12` }}
-                      whileHover={{ scale: 1.2, rotate: 10 }}
-                    >
-                      <Icon className="w-5 h-5" style={{ color: item.color }} />
-                    </motion.div>
-                    <div>
-                      <h3 className="font-bold text-base mb-1" style={{ color: "#141414" }}>{item.title}</h3>
-                      <p className="text-sm text-gray-500">{item.desc}</p>
-                    </div>
-                  </div>
-                  <motion.div
-                    className="px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5"
-                    style={{ background: `${item.color}10` }}
-                    whileHover={{ scale: 1.06, background: `${item.color}20` }}
-                  >
-                    <Zap className="w-3.5 h-3.5" style={{ color: item.color }} />
-                    <span className="text-xs font-bold" style={{ color: item.color }}>{item.stat}</span>
-                  </motion.div>
-                </motion.div>
-              );
-            })}
-          </div>
-          <div className="text-center mt-10">
-            <Link href="/ai-commerce-engine">
-              <MagneticButton strength={0.4}>
-                <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-flex">
-                  <Button className="h-12 px-8 rounded-xl font-semibold" style={{ background: "#3635F1", color: "#fff" }}>
-                    Explore AI Engine <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
-                </motion.div>
-              </MagneticButton>
-            </Link>
-          </div>
-        </div>
-      </ScrollReveal>
+      <FullWidthMedia
+        label="Platform Overview"
+        title="One platform. Every commerce channel."
+        subtext="JCP unifies e-commerce, in-store, order management, catalog, and warehouse into a single composable platform — built for enterprise scale."
+        type="feature"
+        image={`${CDN}/platform-overview-BmKqpLvNz3xRtYwJdHfGsP.png`}
+        primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
+        secondaryCta={{ label: "View all features", href: "/platform" }}
+        features={[
+          { title: "Composable Architecture", subtext: "Modular, API-first design that integrates with your existing stack." },
+          { title: "AI-Native Intelligence", subtext: "Machine learning embedded across every module — not bolted on." },
+          { title: "Enterprise Scale", subtext: "99.9% uptime SLA with auto-scaling for any traffic surge." },
+          { title: "300+ Integrations", subtext: "Pre-built connectors for payments, logistics, CRM, and ERP." },
+          { title: "India-First Design", subtext: "Built for UPI, COD, regional languages, and hyperlocal delivery." },
+          { title: "Continuous Innovation", subtext: "150+ new features shipped in 2025 with zero-downtime deployments." },
+        ]}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          CASE STUDIES
+          RICH ICON — Integration ecosystem
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="case-studies" className="py-24" style={{ background: "#F7F8FA" }}>
-        <div className="container">
-          <div className="text-center mb-14">
-            <span className="liquis-chapter-label block mb-3">Customer Success</span>
-            <h2 className="liquis-heading-lg" style={{ color: "#141414" }}>
-              Real results from{" "}
-              <span className="liquis-gradient-text">real brands</span>
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            {CASE_STUDIES.map((cs, i) => (
-              <motion.div
-                key={cs.brand}
-                initial={spiralCard(i).hidden}
-                whileInView={spiralCard(i).show}
-                viewport={{ once: true, amount: 0.2 }}
-                className="liquis-card p-8 group"
-                whileHover={{ y: -10, scale: 1.02, boxShadow: "0 24px 60px rgba(54,53,241,0.14)", borderColor: "#3635F1" }}
-              >
-                <div className="flex items-center mb-4" style={{ minHeight: 48 }}>
-                  <img
-                    src={cs.logo}
-                    alt={cs.brand}
-                    style={{ height: cs.logoHeight, maxWidth: 160, objectFit: "contain" }}
-                    className="block"
-                  />
-                </div>
-                <p className="liquis-body-sm mb-5">{cs.outcome}</p>
-                <div className="flex flex-wrap gap-2">
-                  {cs.metrics.map((m) => (
-                    <span key={m} className="px-3 py-1 rounded-full text-xs font-bold" style={{ background: "rgba(54,53,241,0.08)", color: "#3635F1" }}>{m}</span>
-                  ))}
-                </div>
-                <div className="mt-5 flex items-center gap-1 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#3635F1" }}>
-                  Read case study <ChevronRight className="w-4 h-4" />
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </ScrollReveal>
+      <RichIconSection
+        label="Ecosystem"
+        title="Connects with your entire stack"
+        subtext="300+ pre-built integrations across payments, logistics, CRM, ERP, and marketing — ready to plug in."
+        columnsPerRow={3}
+        cards={[
+          {
+            icon: <img src={`${CDN}/razorpay_98f0cf80.webp`} alt="Razorpay" style={{ width: 32, height: 32, objectFit: "contain" }} />,
+            label: "Razorpay",
+            paragraph: "Seamless payment processing with UPI, cards, wallets, and BNPL — all in one integration.",
+          },
+          {
+            icon: <img src={`${CDN}/shiprocket_c08a3e3c.png`} alt="Shiprocket" style={{ width: 32, height: 32, objectFit: "contain" }} />,
+            label: "Shiprocket",
+            paragraph: "Multi-carrier shipping with real-time tracking, NDR management, and automated returns.",
+          },
+          {
+            icon: <img src={`${CDN}/salesforce_f9488b54.png`} alt="Salesforce" style={{ width: 32, height: 32, objectFit: "contain" }} />,
+            label: "Salesforce",
+            paragraph: "Bi-directional CRM sync for unified customer profiles, order history, and loyalty data.",
+          },
+          {
+            icon: <img src={`${CDN}/sap_e95d9dda.png`} alt="SAP" style={{ width: 32, height: 32, objectFit: "contain" }} />,
+            label: "SAP",
+            paragraph: "ERP integration for finance, procurement, and supply chain — no double-entry required.",
+          },
+          {
+            icon: <img src={`${CDN}/whatsapp-business_b3d8845f.webp`} alt="WhatsApp Business" style={{ width: 32, height: 32, objectFit: "contain" }} />,
+            label: "WhatsApp Business",
+            paragraph: "Order updates, abandoned cart recovery, and customer support via WhatsApp.",
+          },
+          {
+            icon: <Code2 style={{ width: 24, height: 24 }} />,
+            label: "300+ More",
+            paragraph: "ONDC, Meta Ads, CleverTap, Delhivery, PayU, and hundreds more — or build your own with our open APIs.",
+            ctaLabel: "View all integrations",
+          },
+        ]}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          TESTIMONIALS
+          CASE STUDY & CUSTOMER STORIES — Combined dark section
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="testimonials" className="py-24" style={{ background: "#FFFFFF" }}>
-        <div className="container">
-          <div className="text-center mb-14">
-            <span className="liquis-chapter-label block mb-3">Testimonials</span>
-            <h2 className="liquis-heading-lg" style={{ color: "#141414" }}>
-              What our customers{" "}
-              <span className="liquis-gradient-text">say about JCP</span>
-            </h2>
-          </div>
-          <div className="max-w-3xl mx-auto">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTestimonial}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -30 }}
-                transition={{ duration: 0.5, ease: EASE }}
-                className="liquis-card p-10 text-center"
-              >
-                <div className="flex justify-center mb-4">
-                  <Quote className="w-10 h-10" style={{ color: "rgba(54,53,241,0.2)" }} />
-                </div>
-                <div className="flex justify-center gap-1 mb-6">
-                  {Array.from({ length: TESTIMONIALS[activeTestimonial].rating }).map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-current" style={{ color: "#F5A920" }} />
-                  ))}
-                </div>
-                <p className="text-xl font-medium leading-relaxed mb-8" style={{ color: "#141414" }}>
-                  "{TESTIMONIALS[activeTestimonial].quote}"
-                </p>
-                <div>
-                  <div className="font-bold" style={{ color: "#141414" }}>{TESTIMONIALS[activeTestimonial].name}</div>
-                  <div className="text-sm text-gray-500">{TESTIMONIALS[activeTestimonial].title}</div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-            <div className="flex justify-center gap-2 mt-6">
-              {TESTIMONIALS.map((_, i) => (
-                <motion.button
-                  key={i}
-                  onClick={() => setActiveTestimonial(i)}
-                  className="rounded-full transition-all"
-                  style={{
-                    width: activeTestimonial === i ? 24 : 8,
-                    height: 8,
-                    background: activeTestimonial === i ? "#3635F1" : "#E5E7EB",
-                  }}
-                  whileHover={{ scale: 1.2 }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </ScrollReveal>
+      <CaseStudyAndSuccessStories
+        label="Customer Success"
+        title="Powering India's commerce leaders"
+        subtext="See how enterprise brands use JCP to scale operations, improve margins, and delight customers."
+        primaryButtonLabel="View all case studies"
+        cards={[
+          {
+            label: "JioMart",
+            quote: "JCP scaled our operations to 200+ cities with unified commerce and AI-powered demand forecasting. The results were transformational for our supply chain.",
+            metrics: [
+              { value: "200+", label: "Cities covered" },
+              { value: "3×", label: "Order growth", type: "profit" },
+              { value: "99.9%", label: "Platform uptime" },
+              { value: "40%", label: "Faster fulfilment", type: "profit" },
+            ],
+          },
+          {
+            label: "Tira Beauty",
+            quote: "We launched omnichannel beauty retail with personalised recommendations that drove a 40% repeat purchase rate. JCP made it possible in record time.",
+            metrics: [
+              { value: "40%", label: "Repeat purchase rate", type: "profit" },
+              { value: "2.5×", label: "AOV lift", type: "profit" },
+              { value: "50+", label: "Stores live" },
+              { value: "6 mo", label: "Time to launch" },
+            ],
+          },
+          {
+            label: "Ajio",
+            quote: "Intelligent order routing and automated seller management transformed our marketplace operations. We now handle 10K+ sellers with the same team size.",
+            metrics: [
+              { value: "10K+", label: "Active sellers" },
+              { value: "99.2%", label: "SLA compliance" },
+              { value: "25%", label: "Cost reduction", type: "profit" },
+              { value: "2×", label: "Seller onboarding speed", type: "profit" },
+            ],
+          },
+          {
+            label: "Netmeds",
+            quote: "Real-time inventory sync across 1,000+ partner stores enabled hyperlocal pharmacy delivery in 30 minutes. JCP is the backbone of our quick commerce operation.",
+            metrics: [
+              { value: "1,000+", label: "Partner stores" },
+              { value: "30 min", label: "Delivery SLA" },
+              { value: "95%", label: "Fill rate" },
+              { value: "3×", label: "Order volume growth", type: "profit" },
+            ],
+          },
+        ]}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          ENTERPRISE TRUST
+          RICH ICON LARGE — Extension ecosystem (improved sizing & typography)
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="enterprise" className="py-24" style={{ background: "#F7F8FA" }}>
-        <div className="container">
-          <div className="text-center mb-14">
-            <span className="liquis-chapter-label block mb-3">Enterprise Grade</span>
-            <h2 className="liquis-heading-lg" style={{ color: "#141414" }}>
-              Built for scale,{" "}
-              <span className="liquis-gradient-text">secured for enterprise</span>
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {ENTERPRISE_TRUST.map((item, i) => {
-              const Icon = item.icon;
-              const cv = cascadeCard(i);
-              return (
-                <motion.div
-                  key={item.title}
-                  initial={cv.hidden}
-                  whileInView={cv.show}
-                  viewport={{ once: true, amount: 0.2 }}
-                  className="liquis-card p-7 text-center group"
-                  whileHover={{ y: -10, scale: 1.04, boxShadow: "0 20px 50px rgba(54,53,241,0.14)", borderColor: "#3635F1" }}
-                >
-                  <motion.div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5"
-                    style={{ background: "rgba(54,53,241,0.08)" }}
-                    whileHover={{ scale: 1.25, rotate: 15, background: "rgba(54,53,241,0.15)" }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                  >
-                    <Icon className="w-7 h-7" style={{ color: "#3635F1" }} />
-                  </motion.div>
-                  <h3 className="font-bold text-base mb-2" style={{ color: "#141414" }}>{item.title}</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </ScrollReveal>
+      <RichIconSection
+        label="Extension Ecosystem"
+        title="300+ integrations. Endless possibilities."
+        subtext="JCP's open extension platform lets you connect any tool, build custom workflows, and extend the platform for your unique business needs."
+        columnsPerRow={3}
+        largeIcon={true}
+        primaryCta={{ label: "Explore all integrations", href: "/extension-ecosystem" }}
+        cards={[
+          {
+            icon: <Puzzle style={{ width: 32, height: 32 }} />,
+            label: "Pre-built Connectors",
+            paragraph: "300+ ready-to-use integrations for payments, logistics, CRM, ERP, marketing, and analytics — activate in minutes.",
+          },
+          {
+            icon: <Code2 style={{ width: 32, height: 32 }} />,
+            label: "Developer-First APIs",
+            paragraph: "RESTful and GraphQL APIs with comprehensive documentation, SDKs, and sandbox environments for rapid development.",
+          },
+          {
+            icon: <Store style={{ width: 32, height: 32 }} />,
+            label: "Extension Marketplace",
+            paragraph: "Browse and install certified extensions from our partner ecosystem — vetted for security, performance, and reliability.",
+          },
+          {
+            icon: <Zap style={{ width: 32, height: 32 }} />,
+            label: "Workflow Automation",
+            paragraph: "Build no-code automation workflows that trigger across your entire commerce stack — no engineering required.",
+          },
+          {
+            icon: <Shield style={{ width: 32, height: 32 }} />,
+            label: "Enterprise Security",
+            paragraph: "Every extension is sandboxed, permission-scoped, and audited. Your data stays secure regardless of integrations.",
+          },
+          {
+            icon: <Headphones style={{ width: 32, height: 32 }} />,
+            label: "Partner Support",
+            paragraph: "Dedicated integration support from our partner engineering team — from scoping to go-live and beyond.",
+          },
+        ]}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          INTEGRATIONS
+          ACCORDION — Platform FAQ
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="integrations" className="py-24" style={{ background: "#FFFFFF" }}>
-        <div className="container">
-          <div className="text-center mb-14">
-            <span className="liquis-chapter-label block mb-3">Ecosystem</span>
-            <h2 className="liquis-heading-lg mb-4" style={{ color: "#141414" }}>
-              Connects with your{" "}
-              <span className="liquis-gradient-text">entire stack</span>
-            </h2>
-            <p className="liquis-body max-w-xl mx-auto">300+ pre-built integrations across payments, logistics, CRM, ERP, and marketing — ready to plug in.</p>
-          </div>
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
-            {INTEGRATIONS.map((intg, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.5, rotate: (i % 2 === 0 ? -12 : 12) }}
-                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.5, delay: (i % 12) * 0.04, ease: EASE }}
-                whileHover={{ y: -8, scale: 1.1, boxShadow: "0 12px 30px rgba(54,53,241,0.18)", borderColor: "#3635F1", background: "rgba(54,53,241,0.06)" }}
-                className="flex flex-col items-center justify-center p-4 rounded-2xl border cursor-pointer"
-                style={{ background: "#F7F8FA", borderColor: "#E5E7EB" }}
-              >
-                <motion.div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-2 overflow-hidden bg-white"
-                  style={{ boxShadow: "0 1px 6px rgba(0,0,0,0.08)" }}
-                  whileHover={{ scale: 1.12 }}
-                >
-                  <img
-                    src={intg.logo}
-                    alt={intg.name}
-                    className="w-10 h-10 object-contain"
-                    loading="lazy"
-                  />
-                </motion.div>
-                <span className="text-xs font-semibold text-center leading-tight" style={{ color: "#141414" }}>{intg.name}</span>
-                <span className="text-[10px] text-gray-400 mt-0.5">{intg.category}</span>
-              </motion.div>
-            ))}
-          </div>
-          <div className="text-center mt-8">
-            <Link href="/extension-ecosystem">
-              <MagneticButton strength={0.3}>
-                <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-flex">
-                  <Button variant="outline" className="h-11 px-7 rounded-xl font-semibold border-2" style={{ borderColor: "#3635F1", color: "#3635F1" }}>
-                    View all integrations <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
-                </motion.div>
-              </MagneticButton>
-            </Link>
-          </div>
-        </div>
-      </ScrollReveal>
+      <Accordion
+        label="Frequently Asked"
+        title="Common questions about JCP"
+        subtext="Everything you need to know about getting started with the Jio Commerce Platform."
+        showButton={true}
+        buttonCta={{ label: "Contact our team", href: "/contact-us" }}
+        items={[
+          {
+            title: "How long does it take to go live with JCP?",
+            body: "Most enterprise implementations go live within 8–12 weeks, depending on the scope of integrations and customisations. Our structured onboarding programme includes dedicated project management, pre-built connectors, and a sandbox environment for testing.",
+          },
+          {
+            title: "Can JCP integrate with our existing ERP and CRM systems?",
+            body: "Yes. JCP offers pre-built connectors for SAP, Oracle, Salesforce, Microsoft Dynamics, and 300+ other enterprise systems. Our API-first architecture also supports custom integrations for proprietary systems.",
+          },
+          {
+            title: "How does JCP handle peak traffic like sale events?",
+            body: "JCP's microservices architecture auto-scales horizontally to handle any traffic surge. We have successfully managed flash sales with 10× normal traffic for brands like JioMart and Ajio with zero downtime.",
+          },
+          {
+            title: "What support is included for enterprise accounts?",
+            body: "Enterprise accounts receive a named Customer Success Manager, 24/7 priority support with a 1-hour SLA for critical issues, quarterly business reviews, and access to our early-access programme for new features.",
+          },
+          {
+            title: "Is JCP compliant with Indian data localisation requirements?",
+            body: "Yes. JCP is fully compliant with India's data localisation requirements, DPDP Act, and RBI payment regulations. All customer data is stored in India-based data centres with SOC 2 Type II and ISO 27001 certifications.",
+          },
+        ]}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          WHAT'S NEW — CATEGORY-TABBED UPDATE LOG
+          PRODUCT CARDS — Solutions / use cases
          ══════════════════════════════════════════════════════════════════════ */}
-      <WhatsNewSection />
+      <ProductCards
+        label="Solutions"
+        title="Commerce solutions for every business model"
+        subtext="Whether you're scaling a D2C brand or running a multi-vendor marketplace, JCP has a solution built for your needs."
+        showSelectorTab={false}
+        grid="3-grid"
+        cards={[
+          {
+            title: "Omnichannel Retail",
+            body: "Unify your online and offline channels with a single commerce platform. Deliver consistent experiences across web, app, and store.",
+            cta: { label: "Learn more", href: "/solutions/omnichannel-retail" },
+          },
+          {
+            title: "Quick Commerce",
+            body: "Enable 10-minute delivery with dark store management, real-time rider allocation, and hyperlocal inventory optimisation.",
+            cta: { label: "Learn more", href: "/solutions/quick-commerce" },
+          },
+          {
+            title: "Marketplace",
+            body: "Launch and scale multi-vendor marketplaces with seller onboarding, commission engines, and automated payouts.",
+            cta: { label: "Learn more", href: "/solutions/marketplace" },
+          },
+          {
+            title: "D2C Commerce",
+            body: "Build direct-to-consumer brands with AI personalisation, subscription management, and loyalty programmes.",
+            cta: { label: "Learn more", href: "/solutions/d2c" },
+          },
+          {
+            title: "Global Commerce",
+            body: "Expand internationally with multi-currency checkout, localised storefronts, and cross-border logistics built in.",
+            cta: { label: "Learn more", href: "/solutions/global-expansion" },
+          },
+          {
+            title: "Enterprise OMS",
+            body: "Orchestrate orders across warehouses, dark stores, and 3PLs with intelligent routing and SLA guarantees.",
+            cta: { label: "Learn more", href: "/order-management-system" },
+          },
+        ]}
+      />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          BLOG
+          CTA BANNER — Final conversion section
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="blog" className="py-24" style={{ background: "#FFFFFF" }}>
-        <div className="container">
-          <div className="flex items-end justify-between mb-10">
-            <div>
-              <span className="liquis-chapter-label block mb-3">Insights</span>
-              <h2 className="liquis-heading-sm" style={{ color: "#141414" }}>Latest from our blog</h2>
-            </div>
-            <div className="hidden md:flex gap-2">
-              <motion.button
-                onClick={() => setBlogIndex(Math.max(0, blogIndex - 1))}
-                disabled={blogIndex === 0}
-                className="w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-30 border transition-colors"
-                style={{ borderColor: "#E5E7EB" }}
-                whileHover={{ scale: 1.1, backgroundColor: "#F7F8FA" }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <ChevronLeft className="w-4 h-4 text-gray-500" />
-              </motion.button>
-              <motion.button
-                onClick={() => setBlogIndex(Math.min(blogPosts.length - 3, blogIndex + 1))}
-                disabled={blogIndex >= blogPosts.length - 3}
-                className="w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-30 border transition-colors"
-                style={{ borderColor: "#E5E7EB" }}
-                whileHover={{ scale: 1.1, backgroundColor: "#F7F8FA" }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <ChevronRight className="w-4 h-4 text-gray-500" />
-              </motion.button>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {blogPosts.slice(blogIndex, blogIndex + 3).map((post: any, i: number) => (
-              <motion.div
-                key={post.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5, ease: EASE }}
-              >
-                <Link href={post.slug ? `/blog/${post.slug}` : "/blog"}>
-                  <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
-                    <Card className="group liquis-card overflow-hidden cursor-pointer h-full border-0">
-                      <div className="flex items-center justify-center overflow-hidden relative rounded-t-2xl" style={{ background: "linear-gradient(135deg, rgba(54,53,241,0.08), rgba(139,92,246,0.05))" }}>
-                        {post.featuredImageUrl ? (
-                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-auto block" />
-                        ) : (
-                          <div className="flex flex-col items-center gap-2 opacity-40">
-                            <BarChart3 className="w-10 h-10" style={{ color: "#3635F1" }} />
-                            <span className="text-xs font-medium uppercase tracking-widest" style={{ color: "#3635F1" }}>{post.category}</span>
-                          </div>
-                        )}
-                        <div className="absolute bottom-0 inset-x-0 h-1" style={{ background: "linear-gradient(to right, #3635F1, #8B5CF6, transparent)" }} />
-                      </div>
-                      <CardContent className="p-5">
-                        <div className="flex items-center gap-2 mb-3">
-                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: "rgba(54,53,241,0.08)", color: "#3635F1" }}>{post.category}</span>
-                          <span className="text-xs text-gray-400">{post.date}</span>
-                          {post.readTime && <span className="text-xs text-gray-400">{post.readTime} min read</span>}
-                        </div>
-                        <h3 className="font-bold mb-2 group-hover:text-[#3635F1] transition-colors line-clamp-2" style={{ color: "#141414" }}>{post.title}</h3>
-                        <p className="text-sm text-gray-500 line-clamp-2">{post.excerpt}</p>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-          <div className="text-center mt-8">
-            <Link href="/blog">
-              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-flex">
-                <Button variant="outline" className="h-11 px-7 rounded-xl font-semibold border-2" style={{ borderColor: "#3635F1", color: "#3635F1" }}>
-                  View All Articles <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-              </motion.div>
-            </Link>
-          </div>
-        </div>
-      </ScrollReveal>
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          FINAL CTA — indigo gradient (Liquis accent card style)
-         ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="cta" className="py-28 relative overflow-hidden">
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #3635F1 0%, #6464FF 50%, #8B5CF6 100%)" }}>
-          <motion.div
-            className="absolute -top-20 -right-20 w-80 h-80 rounded-full blur-3xl"
-            style={{ background: "rgba(255,255,255,0.12)" }}
-            animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.25, 0.1] }}
-            transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
-          />
-          <motion.div
-            className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full blur-3xl"
-            style={{ background: "rgba(255,255,255,0.08)" }}
-            animate={{ scale: [1, 1.4, 1], opacity: [0.1, 0.2, 0.1] }}
-            transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
-          />
-        </div>
-        <div className="container relative text-center">
-          <motion.h2
-            className="liquis-heading-hero text-white mb-6"
-            style={{ color: "#FFFFFF", fontStyle: "italic" }}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: EASE }}
-          >
-            Ready to modernise your commerce with AI?
-          </motion.h2>
-          <motion.p
-            className="text-white/80 text-xl mb-10 max-w-xl mx-auto"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
-          >
-            Join 100+ enterprise brands already scaling with JCP. Get a personalised demo tailored to your business.
-          </motion.p>
-          <motion.div
-            className="flex flex-wrap justify-center gap-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
-          >
-            <Link href="/contact-us">
-              <MagneticButton strength={0.45}>
-                <motion.div whileHover={{ scale: 1.08, y: -3 }} whileTap={{ scale: 0.95 }}>
-                  <Button className="bg-white font-bold px-10 h-14 rounded-xl shadow-xl text-base" style={{ color: "#3635F1" }}>
-                    Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
-                  </Button>
-                </motion.div>
-              </MagneticButton>
-            </Link>
-            <Link href="/contact-us">
-              <MagneticButton strength={0.3}>
-                <motion.div whileHover={{ scale: 1.08, y: -3 }} whileTap={{ scale: 0.95 }}>
-                  <Button variant="outline" className="border-white/40 text-white hover:bg-white/10 font-semibold px-10 h-14 rounded-xl text-base">
-                    Talk to an Expert
-                  </Button>
-                </motion.div>
-              </MagneticButton>
-            </Link>
-          </motion.div>
-          <motion.p
-            className="text-white/50 text-sm mt-6"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4 }}
-          >
-            No credit card required · Dedicated onboarding support · Go live in weeks
-          </motion.p>
-        </div>
-      </ScrollReveal>
+      <Banner
+        heading="Ready to modernise your commerce with AI?"
+        body="Join 100+ enterprise brands already scaling with JCP. Get a personalised demo tailored to your business — no credit card required."
+        type="dark"
+        textAlign="center"
+        showImage={false}
+        primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
+        secondaryCta={{ label: "Talk to an Expert", href: "/contact-us" }}
+      />
 
     </SiteLayout>
   );

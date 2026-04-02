@@ -11,6 +11,7 @@ export function RichIconSection({
   showHeader = true,
   showSelector = false,
   onDarkBg = false,
+  largeIcon = false,
   label,
   title,
   subtext,
@@ -19,7 +20,7 @@ export function RichIconSection({
   tabs,
   activeTab: activeTabProp,
   cards,
-}: RichIconSectionProps) {
+}: RichIconSectionProps & { largeIcon?: boolean }) {
   const [activeTab, setActiveTab] = useState(activeTabProp ?? tabs?.[0]?.id ?? '');
   const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
 
@@ -134,14 +135,14 @@ export function RichIconSection({
               >
                 {/* Icon */}
                 <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 flex-shrink-0"
+                  className={largeIcon ? 'w-20 h-20 rounded-2xl flex items-center justify-center mb-5 flex-shrink-0' : 'w-12 h-12 rounded-xl flex items-center justify-center mb-4 flex-shrink-0'}
                   style={{ background: onDarkBg ? 'rgba(54,53,241,0.2)' : 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)' }}
                 >
                   {card.icon}
                 </div>
 
-                {/* Label chip */}
-                {card.label && (
+                {/* Label chip — only shown when subtitle is also present (acts as category tag) */}
+                {card.label && card.subtitle && (
                   <span
                     className="inline-block mb-2 px-2 py-0.5 rounded-full text-xs font-semibold"
                     style={{ background: 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)', fontFamily: JIO_FONT }}
@@ -150,26 +151,30 @@ export function RichIconSection({
                   </span>
                 )}
 
-                {/* Subtitle */}
+                {/* Card title: subtitle takes priority, falls back to label */}
+                {(card.subtitle || card.label) && (
                 <h3
                   className="mb-2"
                   style={{
                     fontFamily: JIO_FONT,
-                    fontSize: '1.0625rem',
+                    fontSize: largeIcon ? '1.1875rem' : '1.0625rem',
                     fontWeight: 600,
-                    lineHeight: 1.35,
+                    lineHeight: 1.3,
                     letterSpacing: '-0.01em',
                     color: textColor,
                   }}
                 >
-                  {card.subtitle}
+                  {card.subtitle || card.label}
                 </h3>
+                )}
 
                 {/* Paragraph */}
                 <p
-                  className="text-sm leading-relaxed flex-1"
+                  className="leading-relaxed flex-1"
                   style={{
                     fontFamily: JIO_FONT,
+                    fontSize: largeIcon ? '0.9375rem' : '0.875rem',
+                    lineHeight: largeIcon ? 1.65 : 1.6,
                     color: subtextColor,
                     display: '-webkit-box',
                     WebkitLineClamp: isExpanded ? 'unset' : 4,

@@ -1059,3 +1059,23 @@
 - [x] Refactor Hero CTA to use JioButton with icon-right variant (ChevronRight)
 - [x] Refactor inline "Learn more" card links (ProductCards, IconBanners, Bento, FiftyFifty) to JioButton text-only variant
 - [x] Create /design-system route with Storybook-style preview of all JioButton variants
+
+## Homepage Restructure (Apr 02 2026)
+- [ ] Rebuild homepage section order: Hero → 50:50 → Logo strip → Metrics partial → 50:50 (selector tab, header hidden) → Product cards (no selector) → Rich icon → Accordion → 50:50 → Full width media → Rich icon → Case study+testimonials → Rich icon (large icon) → Extension (improved) → Accordion → Product cards → CTA banner → Footer
+- [ ] Keep existing Hero section (custom animated)
+- [ ] Add 50:50 section after Hero (AI value prop or platform intro)
+- [ ] Use existing logo strip marquee
+- [ ] Use Metrics section with partial-banner type
+- [ ] Add 50:50 with selector tab (showHeader=false)
+- [x] Add ProductCards without selector tab
+- [ ] Add RichIconSection (3-col)
+- [ ] Add Accordion section
+- [ ] Add 50:50 section
+- [ ] Add FullWidthMedia section
+- [ ] Add second RichIconSection
+- [ ] Add CaseStudyAndSuccessStories (combined case study + testimonials)
+- [ ] Add RichIconSection with large icons
+- [ ] Improve Extension section (better sizing and font)
+- [ ] Add second Accordion section
+- [ ] Add second ProductCards section
+- [ ] Add CTA Banner section
