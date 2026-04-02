@@ -11,6 +11,7 @@ import { toast } from "sonner";
 
 export default function ContactUs() {
   const [submitted, setSubmitted] = useState(false);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -170,12 +171,25 @@ export default function ContactUs() {
                       <div className="rounded-lg border border-[#3635F1]/20 bg-[#EEF0FF] px-4 py-3 text-sm text-[#3635F1] font-medium">
                         For pricing information tailored to your business, please submit this form and a member of our team will be in touch.
                       </div>
-                      <Button type="submit" className="w-full bg-[#3635F1] hover:bg-[#2A29C0] text-white gap-2 h-11">
+                      {/* T&C checkbox — required per spec */}
+                      <label className="flex items-start gap-3 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          required
+                          checked={agreedToTerms}
+                          onChange={e => setAgreedToTerms(e.target.checked)}
+                          className="mt-0.5 shrink-0 w-4 h-4 rounded border-gray-300 accent-[#3635F1] cursor-pointer"
+                        />
+                        <span className="text-xs text-muted-foreground leading-relaxed">
+                          I agree to the{' '}
+                          <a href="/terms" className="text-[#3635F1] underline hover:no-underline">Terms &amp; Conditions</a>
+                          {' '}and{' '}
+                          <a href="/privacy" className="text-[#3635F1] underline hover:no-underline">Privacy Policy</a>
+                        </span>
+                      </label>
+                      <Button type="submit" disabled={!agreedToTerms} className="w-full bg-[#3635F1] hover:bg-[#2A29C0] text-white gap-2 h-11 disabled:opacity-50 disabled:cursor-not-allowed">
                         Submit Request <ArrowRight className="w-4 h-4" />
                       </Button>
-                      <p className="text-xs text-muted-foreground text-center">
-                        By submitting this form, you agree to our Privacy Policy and Terms of Service.
-                      </p>
                     </form>
                   )}
                 </CardContent>

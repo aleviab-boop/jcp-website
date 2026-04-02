@@ -3,8 +3,8 @@ import { Link } from "wouter";
 import {
   ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain, Globe, Layers, Cpu,
   RefreshCw, ShoppingBag, Infinity, Grid3X3, Code2, Puzzle, Radio, Calendar,
-  Newspaper, Settings, Users, Briefcase, Activity, LayoutDashboard, LogIn, MapPin,
-  Zap, Sparkles, ArrowRight,
+  Newspaper, Settings, Users, Briefcase, Activity, LayoutDashboard, LogIn,
+  Zap, ArrowRight, TrendingUp, Warehouse, MapPin, Search,
 } from "lucide-react";
 import { Navigation } from "@/sections";
 import type { NavItem } from "@/sections/types";
@@ -37,49 +37,59 @@ function JcpLogo() {
   );
 }
 
-// ─── Nav items ────────────────────────────────────────────────────────────────
+// ─── Nav items with domain grouping for mega-menu category sidebar ────────────
 const NAV_ITEMS: NavItem[] = [
   {
     label: "Platform",
     children: [
-      { label: "E-Commerce Solutions", href: "/ecommerce-solutions", description: "Full-featured online storefront platform", icon: <ShoppingCart className="w-4 h-4" /> },
-      { label: "In-Store Commerce", href: "/in-store-commerce", description: "Smart checkout & BOPIS capabilities", icon: <Store className="w-4 h-4" /> },
-      { label: "OmniPOS", href: "/omni-pos", description: "Unified point-of-sale across channels", icon: <Package className="w-4 h-4" /> },
-      { label: "Order Management", href: "/order-management-system", description: "Intelligent order routing & fulfillment", icon: <BarChart3 className="w-4 h-4" /> },
-      { label: "Catalog Management", href: "/catalog-management", description: "AI-powered product catalog tools", icon: <Layers className="w-4 h-4" /> },
-      { label: "Warehouse Management", href: "/warehouse-management", description: "End-to-end warehouse operations", icon: <Package className="w-4 h-4" /> },
-      { label: "Transport Management", href: "/transport-management", description: "Logistics & delivery optimization", icon: <Truck className="w-4 h-4" /> },
-      { label: "Marketing & Promotions", href: "/marketing-and-promotions", description: "Campaigns, coupons & loyalty", icon: <Tag className="w-4 h-4" /> },
+      // domain: Commerce
+      { label: "E-Commerce Solutions", href: "/ecommerce-solutions", description: "Full-featured online storefront platform", icon: <ShoppingCart className="w-4 h-4" />, domain: "commerce", domainLabel: "Commerce" } as any,
+      { label: "In-Store Commerce", href: "/in-store-commerce", description: "Smart checkout & BOPIS capabilities", icon: <Store className="w-4 h-4" />, domain: "commerce", domainLabel: "Commerce" } as any,
+      { label: "OmniPOS", href: "/omni-pos", description: "Unified point-of-sale across channels", icon: <Package className="w-4 h-4" />, domain: "commerce", domainLabel: "Commerce" } as any,
+      { label: "Catalog Management", href: "/catalog-management", description: "AI-powered product catalog tools", icon: <Layers className="w-4 h-4" />, domain: "commerce", domainLabel: "Commerce" } as any,
+      // domain: Fulfillment
+      { label: "Order Management", href: "/order-management-system", description: "Intelligent order routing & fulfillment", icon: <BarChart3 className="w-4 h-4" />, domain: "fulfillment", domainLabel: "Fulfillment" } as any,
+      { label: "Warehouse Management", href: "/warehouse-management", description: "End-to-end warehouse operations", icon: <Warehouse className="w-4 h-4" />, domain: "fulfillment", domainLabel: "Fulfillment" } as any,
+      { label: "Transport Management", href: "/transport-management", description: "Logistics & delivery optimization", icon: <Truck className="w-4 h-4" />, domain: "fulfillment", domainLabel: "Fulfillment" } as any,
+      { label: "Pick & Pack", href: "/pick-and-pack", description: "Warehouse picking & packing workflows", icon: <Package className="w-4 h-4" />, domain: "fulfillment", domainLabel: "Fulfillment" } as any,
+      // domain: Growth
+      { label: "Marketing & Promotions", href: "/marketing-and-promotions", description: "Campaigns, coupons & loyalty", icon: <Tag className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
+      { label: "AI for Commerce", href: "/ai-for-commerce", description: "Embedded AI across the platform", icon: <Brain className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
+      { label: "Commerce Co-Pilot", href: "/co-pilot", description: "AI assistant for commerce teams", icon: <Cpu className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
+      { label: "Abandoned Cart Recovery", href: "/abandoned-cart", description: "Re-engage lost shoppers", icon: <ShoppingBag className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
     ],
   },
   {
     label: "Solutions",
     children: [
-      { label: "AI for Commerce", href: "/ai-for-commerce", description: "Embedded AI across the platform", icon: <Brain className="w-4 h-4" /> },
-      { label: "Inventory Aggregation", href: "/inventory-aggregation", description: "Unified inventory across all channels", icon: <Layers className="w-4 h-4" /> },
-      { label: "Global Commerce", href: "/global-commerce", description: "Enter new markets with localised commerce", icon: <Globe className="w-4 h-4" /> },
-      { label: "Supply Chain & Logistics", href: "/supply-chain-logistics", description: "End-to-end supply chain visibility", icon: <Truck className="w-4 h-4" /> },
-      { label: "Cart & Checkout", href: "/cart-and-checkout", description: "Optimized conversion experiences", icon: <ShoppingCart className="w-4 h-4" /> },
-      { label: "Returns & Refunds", href: "/returns-and-refunds", description: "Automated returns management", icon: <RefreshCw className="w-4 h-4" /> },
-      { label: "Fulfillment Optimization", href: "/fulfillment-optimization", description: "Smart fulfillment routing", icon: <Package className="w-4 h-4" /> },
-      { label: "Endless Aisle", href: "/endless-aisle", description: "Never lose a sale to out-of-stock", icon: <Infinity className="w-4 h-4" /> },
-      { label: "Abandoned Cart Recovery", href: "/abandoned-cart", description: "Re-engage lost shoppers", icon: <ShoppingBag className="w-4 h-4" /> },
-      { label: "Multi-Storefront", href: "/multi-storefront", description: "Manage multiple brands from one platform", icon: <Grid3X3 className="w-4 h-4" /> },
-      { label: "Modular API", href: "/modular-api", description: "Headless commerce APIs", icon: <Code2 className="w-4 h-4" /> },
-      { label: "Extension Ecosystem", href: "/extension-ecosystem", description: "500+ pre-built integrations", icon: <Puzzle className="w-4 h-4" /> },
-      { label: "Channels", href: "/channels", description: "Sell everywhere from one place", icon: <Radio className="w-4 h-4" /> },
-      { label: "Commerce Co-Pilot", href: "/co-pilot", description: "AI assistant for commerce teams", icon: <Cpu className="w-4 h-4" /> },
+      // domain: Omnichannel
+      { label: "Inventory Aggregation", href: "/inventory-aggregation", description: "Unified inventory across all channels", icon: <Layers className="w-4 h-4" />, domain: "omnichannel", domainLabel: "Omnichannel" } as any,
+      { label: "Channels", href: "/channels", description: "Sell everywhere from one place", icon: <Radio className="w-4 h-4" />, domain: "omnichannel", domainLabel: "Omnichannel" } as any,
+      { label: "Multi-Storefront", href: "/multi-storefront", description: "Manage multiple brands from one platform", icon: <Grid3X3 className="w-4 h-4" />, domain: "omnichannel", domainLabel: "Omnichannel" } as any,
+      { label: "Endless Aisle", href: "/endless-aisle", description: "Never lose a sale to out-of-stock", icon: <Infinity className="w-4 h-4" />, domain: "omnichannel", domainLabel: "Omnichannel" } as any,
+      // domain: Operations
+      { label: "Supply Chain & Logistics", href: "/supply-chain-logistics", description: "End-to-end supply chain visibility", icon: <Truck className="w-4 h-4" />, domain: "operations", domainLabel: "Operations" } as any,
+      { label: "Returns & Refunds", href: "/returns-and-refunds", description: "Automated returns management", icon: <RefreshCw className="w-4 h-4" />, domain: "operations", domainLabel: "Operations" } as any,
+      { label: "Fulfillment Optimization", href: "/fulfillment-optimization", description: "Smart fulfillment routing", icon: <Package className="w-4 h-4" />, domain: "operations", domainLabel: "Operations" } as any,
+      { label: "Cart & Checkout", href: "/cart-and-checkout", description: "Optimized conversion experiences", icon: <ShoppingCart className="w-4 h-4" />, domain: "operations", domainLabel: "Operations" } as any,
+      // domain: Platform
+      { label: "Global Commerce", href: "/global-commerce", description: "Enter new markets with localised commerce", icon: <Globe className="w-4 h-4" />, domain: "platform", domainLabel: "Platform" } as any,
+      { label: "Modular API", href: "/modular-api", description: "Headless commerce APIs", icon: <Code2 className="w-4 h-4" />, domain: "platform", domainLabel: "Platform" } as any,
+      { label: "Extension Ecosystem", href: "/extension-ecosystem", description: "500+ pre-built integrations", icon: <Puzzle className="w-4 h-4" />, domain: "platform", domainLabel: "Platform" } as any,
     ],
   },
   {
     label: "Resources",
     children: [
-      { label: "Blog", href: "/blog", description: "Commerce insights & best practices", icon: <Newspaper className="w-4 h-4" /> },
-      { label: "Case Studies", href: "/case-studies", description: "Real results from real brands", icon: <Briefcase className="w-4 h-4" /> },
-      { label: "Update Log", href: "/update-log", description: "Latest product releases & changelog", icon: <Zap className="w-4 h-4" /> },
-      { label: "Architecture", href: "/architecture", description: "Technical platform overview", icon: <Settings className="w-4 h-4" /> },
-      { label: "Professional Services", href: "/professional-services", description: "Expert implementation support", icon: <Users className="w-4 h-4" /> },
-      { label: "Status", href: "/status", description: "Platform uptime & incidents", icon: <Activity className="w-4 h-4" /> },
+      // domain: Learn
+      { label: "Blog", href: "/blog", description: "Commerce insights & best practices", icon: <Newspaper className="w-4 h-4" />, domain: "learn", domainLabel: "Learn" } as any,
+      { label: "Case Studies", href: "/case-studies", description: "Real results from real brands", icon: <Briefcase className="w-4 h-4" />, domain: "learn", domainLabel: "Learn" } as any,
+      { label: "Architecture", href: "/architecture", description: "Technical platform overview", icon: <Settings className="w-4 h-4" />, domain: "learn", domainLabel: "Learn" } as any,
+      // domain: Product
+      { label: "Update Log", href: "/update-log", description: "Latest product releases & changelog", icon: <Zap className="w-4 h-4" />, domain: "product", domainLabel: "Product" } as any,
+      { label: "Status", href: "/status", description: "Platform uptime & incidents", icon: <Activity className="w-4 h-4" />, domain: "product", domainLabel: "Product" } as any,
+      // domain: Services
+      { label: "Professional Services", href: "/professional-services", description: "Expert implementation support", icon: <Users className="w-4 h-4" />, domain: "services", domainLabel: "Services" } as any,
     ],
   },
   {

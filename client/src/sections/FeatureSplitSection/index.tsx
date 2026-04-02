@@ -72,7 +72,7 @@ export function FeatureSplitSection(props: FeatureSplitSectionProps) {
                 {subsectionTitle}
               </h3>
             )}
-            <div className="flex flex-col divide-y" style={{ borderColor: onDarkBg ? 'rgba(255,255,255,0.1)' : 'var(--jio-color-border,#E5E7EB)' }}>
+            <div className="flex flex-col">
               {features.map((feat, i) => {
                 const isActive = activeIdx === i;
                 // Resolve feature label/title: spec uses stepLabel, legacy may use title
@@ -81,7 +81,15 @@ export function FeatureSplitSection(props: FeatureSplitSectionProps) {
                 const subtitle = feat.subtitle || feat.stepLabel;
                 const body = feat.body || feat.description;
                 return (
-                  <div key={i} className="transition-all duration-200" style={{ background: isActive ? (onDarkBg ? 'rgba(54,53,241,0.12)' : 'var(--jio-color-bg-faq-active,#F3F5FF)') : 'transparent', borderRadius: isActive ? 12 : 0, padding: isActive ? '16px 20px' : '0', position: 'relative' }}>
+                  <div
+                    key={i}
+                    className="relative transition-all duration-200"
+                    style={{
+                      background: isActive ? (onDarkBg ? 'rgba(54,53,241,0.12)' : 'var(--jio-color-bg-faq-active,#F3F5FF)') : 'transparent',
+                      borderRadius: isActive ? 12 : 0,
+                      marginBottom: 2,
+                    }}
+                  >
                     {/* Foundation/Progress thin bar — active indicator per spec */}
                     <div style={{
                       position: 'absolute',
@@ -89,11 +97,16 @@ export function FeatureSplitSection(props: FeatureSplitSectionProps) {
                       top: 0,
                       bottom: 0,
                       width: 3,
-                      borderRadius: '3px 0 0 3px',
-                      background: isActive ? 'var(--jio-color-primary)' : (onDarkBg ? 'rgba(255,255,255,0.08)' : 'var(--jio-color-border)'),
+                      borderRadius: 3,
+                      background: isActive ? 'var(--jio-color-primary)' : (onDarkBg ? 'rgba(255,255,255,0.08)' : 'var(--jio-color-border,#E5E7EB)'),
                       transition: 'background 0.2s',
                     }} />
-                    <button type="button" onClick={() => setActiveIdx(i)} className="w-full flex items-center gap-4 py-5 text-left" style={{ background: 'none', border: 'none', cursor: 'pointer', padding: isActive ? '0 0 0 12px' : '20px 0 20px 12px' }}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveIdx(i)}
+                      className="w-full flex items-center gap-4 text-left"
+                      style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '18px 16px 18px 20px' }}
+                    >
                       {stepLabel && feat.subtitle && (
                         <span className="text-xs font-bold tracking-widest uppercase flex-shrink-0" style={{ color: 'var(--jio-color-primary)', minWidth: 32 }}>
                           {stepLabel}
@@ -102,14 +115,14 @@ export function FeatureSplitSection(props: FeatureSplitSectionProps) {
                       <span style={{ fontFamily: F, fontSize: '1rem', fontWeight: 600, lineHeight: 1.35, color: textColor, flex: 1 }}>
                         {subtitle}
                       </span>
-                      <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center" style={{ background: isActive ? 'var(--jio-color-primary)' : 'var(--jio-color-bg-soft)', color: isActive ? '#fff' : 'var(--jio-color-muted)' }}>
+                      <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-colors" style={{ background: isActive ? 'var(--jio-color-primary)' : 'transparent', color: isActive ? '#fff' : 'var(--jio-color-muted,#9CA3AF)', border: isActive ? 'none' : '1.5px solid var(--jio-color-border,#E5E7EB)' }}>
                         <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                           <path d={isActive ? 'M2 7l4-4 4 4' : 'M2 5l4 4 4-4'} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </span>
                     </button>
                     {isActive && (
-                      <div className="pb-2">
+                      <div style={{ padding: '0 16px 18px 20px' }}>
                         {body && <p style={{ fontFamily: F, fontSize: '0.9375rem', lineHeight: 1.65, color: subtextColor, margin: 0 }}>{body}</p>}
                         {feat.pointers && feat.pointers.length > 0 && (
                           <ul className="mt-4 flex flex-col gap-2">
