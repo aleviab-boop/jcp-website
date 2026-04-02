@@ -1101,7 +1101,3 @@
 ## Homepage Revert to Component Library Sequence (Apr 02, 2026)
 - [x] Revert render block to component library sequence from checkpoint 770037b2
 - [x] Keep animated overlays on FiftyFifty sections (NetworkNodes, OrbitRing, etc.)
-
-## FullWidthMedia Animation Overlay (Apr 02, 2026)
-- [x] Extend FullWidthMedia component with overlays prop support
-- [x] Add ScanLine + HexGrid animated overlays to FullWidthMedia section on homepage
