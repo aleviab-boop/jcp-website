@@ -2538,6 +2538,13 @@ export default function Home() {
         image={`${CDN}/platform-overview-W7dUJbx3BPYHCGBm24uejq.webp`}
         primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "View all features", href: "/platform" }}
+        overlays={<>
+          <HexGrid color="#3635F1" opacity={0.045} />
+          <ScanLine color="#3635F1" opacity={0.07} speed={4} />
+          <PulseDot color="#3635F1" size={18} x="88%" y="18%" />
+          <PulseDot color="#8B5CF6" size={14} x="8%" y="78%" />
+          <StatusBeacon label="LIVE PLATFORM" color="#3635F1" top={16} left={20} />
+        </>}
         features={[
           { title: "Composable Architecture", subtext: "Modular, API-first design that integrates with your existing stack." },
           { title: "AI-Native Intelligence", subtext: "Machine learning embedded across every module — not bolted on." },
