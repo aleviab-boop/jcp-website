@@ -700,9 +700,9 @@ function CaseStudyCard({ study, index, total }: { study: typeof CASE_STUDIES[0];
         position: "sticky",
         top: stickyTop,
         zIndex: 10 + index,
-        marginBottom: index < total - 1 ? "2rem" : 0,
       }}
     >
+      <div style={{ maxWidth: "72rem", margin: "0 auto", padding: "0 1.5rem" }}>
     <motion.div
       ref={ref}
       initial={{ opacity: 0, y: 60 }}
@@ -843,6 +843,7 @@ function CaseStudyCard({ study, index, total }: { study: typeof CASE_STUDIES[0];
         </div>
       </div>
     </motion.div>
+      </div>
     </div>
   );
 }
@@ -984,23 +985,31 @@ export default function CaseStudies() {
       <MetricsBand />
 
       {/* Case study cards — sticky scroll stack */}
-      {/* Each card needs a tall scroll-area so it stays pinned while the next slides over it */}
-      <section className="bg-white" style={{ paddingTop: "5rem", paddingBottom: "12rem" }}>
-        <div className="container max-w-6xl">
-          {CASE_STUDIES.map((study, i) => (
-            /* Each card wrapper is tall enough to give scroll room before the next card arrives */
-            <div
-              key={study.id}
-              style={{
-                /* Last card doesn’t need extra height */
-                height: i < CASE_STUDIES.length - 1 ? "160vh" : "auto",
-                position: "relative",
-              }}
-            >
-              <CaseStudyCard study={study} index={i} total={CASE_STUDIES.length} />
-            </div>
-          ))}
-        </div>
+      {/*
+        HOW IT WORKS:
+        - The outer section is very tall (N * 100vh) to give enough scroll room.
+        - Each card is position:sticky inside a 100vh-tall slot, so it pins while
+          the next slot scrolls in and the next card slides on top of it.
+        - Cards have increasing z-index so each new card covers the previous one.
+      */}
+      {/* Sticky scroll-stack: each slot is 100vh, card inside is sticky */}
+      <section className="bg-white" style={{ paddingTop: "5rem", paddingBottom: "6rem" }}>
+        {CASE_STUDIES.map((study, i) => (
+          /*
+           * Each slot must be taller than the card so there is scroll room.
+           * We use minHeight: 150vh so the card (≈1100px) fits AND there is
+           * extra scroll distance before the next card arrives.
+           * The last card doesn't need extra height.
+           */
+          <div
+            key={study.id}
+            style={{
+              minHeight: i < CASE_STUDIES.length - 1 ? "150vh" : "auto",
+            }}
+          >
+            <CaseStudyCard study={study} index={i} total={CASE_STUDIES.length} />
+          </div>
+        ))}
       </section>
 
       {/* CTA section */}
