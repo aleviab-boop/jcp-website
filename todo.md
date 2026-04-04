@@ -1149,3 +1149,6 @@
 
 ## View All Features Button Fix
 - [x] Fix "View all features" button 404 — point to /products route
+
+## Navbar Dropdown Descriptions Fix
+- [x] Fix all navbar dropdown item descriptions that end with prepositions or are incomplete

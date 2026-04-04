@@ -16,6 +16,8 @@ export function Hero(props: HeroProps) {
   } = props;
   // Resolve title: spec uses `title`, legacy pages may pass `heading`
   const title = props.title || (props as any).heading;
+  // Resolve accentText (blue accent appended after title)
+  const accentText = props.accentText;
   // Resolve subtext
   const subtext = props.subtext || (props as any).subheading;
   // Resolve image: spec uses image:{src,alt}, legacy pages use imageUrl
@@ -42,7 +44,7 @@ export function Hero(props: HeroProps) {
               </span>
             )}
             <h1 style={{ fontFamily: F, fontSize: breakpoint === 'mobile' ? 'clamp(1.75rem,6vw,2.5rem)' : fs, fontWeight: 500, lineHeight: 1.1, letterSpacing: '-0.025em', color: 'var(--jio-color-heading)', margin: 0 }}>
-              {title}
+              {title}{accentText && <span style={{ color: 'var(--jio-color-primary)' }}> {accentText}</span>}
             </h1>
             {showSubtext && subtext && (
               <p style={{ fontFamily: F, fontSize: breakpoint === 'mobile' ? '0.9375rem' : '1.0625rem', lineHeight: 1.65, color: 'var(--jio-color-body)', margin: 0 }}>
