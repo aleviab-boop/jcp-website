@@ -85,7 +85,8 @@ export interface FullWidthMediaProps {
   subtext?: string;
   primaryCta?: CtaButton;
   secondaryCta?: CtaButton;
-  image: string;
+  image?: string;
+  imageNode?: ReactNode;
   description?: string;
   features?: { title: string; subtext: string }[];
   cards?: { image?: string; heading: string; body: string }[];

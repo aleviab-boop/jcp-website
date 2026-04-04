@@ -1315,6 +1315,115 @@ function EnterpriseReadyGraphic() {
   );
 }
 
+/**
+ * PlatformOrbitGraphic — Sell → Fulfil → Optimise orbit-dot animation (wide, light tones).
+ * Used in the FullWidthMedia Platform Overview section.
+ */
+function PlatformOrbitGraphic() {
+  return (
+    <div className="w-full" style={{
+      background: "linear-gradient(135deg, #F4F4FF 0%, #EEF0FF 100%)",
+      padding: "40px 24px 32px",
+      fontFamily: 'var(--jio-font,"Inter",sans-serif)',
+    }}>
+      <style>{`
+        @keyframes jcp-po-ripple { 0%{transform:scale(0.85);opacity:0.55} 100%{transform:scale(1.45);opacity:0} }
+        @keyframes jcp-po-pulse  { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.07);opacity:0.82} }
+        @keyframes jcp-po-dashflow { to{stroke-dashoffset:-24} }
+        @keyframes jcp-po-orbit {
+          0%   { offset-distance:0% }
+          100% { offset-distance:100% }
+        }
+        .jcp-po-orbit-dot {
+          offset-path: path('M 135 130 Q 340 55 545 130 Q 340 230 135 150');
+          offset-distance: 0%;
+          animation: jcp-po-orbit 2.8s linear infinite;
+        }
+        .jcp-po-conn { animation: jcp-po-dashflow 0.7s linear infinite; }
+        .jcp-po-conn-rev { animation: jcp-po-dashflow 1.2s linear infinite reverse; }
+        .jcp-po-ripple1 { animation: jcp-po-ripple 1.6s ease-out infinite; }
+        .jcp-po-ripple2 { animation: jcp-po-ripple 1.6s ease-out infinite 0.5s; }
+        .jcp-po-pulse-fill { animation: jcp-po-pulse 1.6s ease-in-out infinite; }
+      `}</style>
+
+      <svg viewBox="0 0 680 280" width="100%" style={{ display: "block", overflow: "visible" }}>
+        <defs>
+          <marker id="jcp-po-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#6B63D8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </marker>
+        </defs>
+
+        {/* Connector arcs — forward top arcs */}
+        <path className="jcp-po-conn" d="M 235 130 Q 340 65 445 130" fill="none" stroke="#6B63D8" strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#jcp-po-arr)" opacity="0.5"/>
+        {/* Return arc — bottom */}
+        <path className="jcp-po-conn-rev" d="M 545 152 Q 340 225 135 152" fill="none" stroke="#6B63D8" strokeWidth="1" strokeDasharray="4 4" markerEnd="url(#jcp-po-arr)" opacity="0.3"/>
+
+        {/* ── SELL ── cx=140 cy=130 */}
+        <g>
+          <circle className="jcp-po-ripple1" cx="140" cy="130" r="55" fill="none" stroke="#6B63D8" strokeWidth="1.5" opacity="0"/>
+          <circle className="jcp-po-ripple2" cx="140" cy="130" r="55" fill="none" stroke="#6B63D8" strokeWidth="1"   opacity="0"/>
+          <circle cx="140" cy="130" r="50" fill="none" stroke="#6B63D8" strokeWidth="2" opacity="0.55"/>
+          <circle className="jcp-po-pulse-fill" cx="140" cy="130" r="44" fill="#6B63D8" opacity="0.13"/>
+          {/* Storefront icon */}
+          <g transform="translate(126,117)" fill="none" stroke="#6B63D8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="2" y="12" width="24" height="14" rx="1.5" fill="#6B63D8" fillOpacity="0.18" stroke="#6B63D8"/>
+            <path d="M0 12 L3.5 3 h21 l3.5 9"/>
+            <path d="M0 12 Q3.5 17 7 12 Q10.5 7 14 12 Q17.5 17 21 12 Q24.5 7 28 12"/>
+            <rect x="10" y="17" width="8" height="9" rx="1" fill="#6B63D8" fillOpacity="0.25" stroke="#6B63D8"/>
+          </g>
+          <text fontSize="11" fill="#6B63D8" textAnchor="middle" x="140" y="68" fontFamily="inherit" letterSpacing="2" fontWeight="500">SELL</text>
+          <text fontSize="13" fill="#3d3b8e" textAnchor="middle" x="140" y="196" fontFamily="inherit" fontWeight="500">Commerce</text>
+          <text fontSize="11" fill="#9895cc" textAnchor="middle" x="140" y="211" fontFamily="inherit">Conversion</text>
+        </g>
+
+        {/* ── FULFIL ── cx=340 cy=130 */}
+        <g>
+          <circle className="jcp-po-ripple1" cx="340" cy="130" r="60" fill="none" stroke="#4B45C2" strokeWidth="1.5" opacity="0"/>
+          <circle className="jcp-po-ripple2" cx="340" cy="130" r="60" fill="none" stroke="#4B45C2" strokeWidth="1"   opacity="0"/>
+          <circle cx="340" cy="130" r="55" fill="none" stroke="#4B45C2" strokeWidth="2" opacity="0.65"/>
+          <circle className="jcp-po-pulse-fill" cx="340" cy="130" r="48" fill="#4B45C2" opacity="0.75"/>
+          {/* Package icon */}
+          <g transform="translate(326,116)" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M14 1 L27 8 L27 22 L14 29 L1 22 L1 8 Z" fill="#fff" fillOpacity="0.15"/>
+            <line x1="14" y1="1"  x2="14" y2="29"/>
+            <path d="M1 8 L14 15 L27 8"/>
+            <path d="M7.5 4.5 L20.5 11.5"/>
+          </g>
+          <text fontSize="11" fill="#4B45C2" textAnchor="middle" x="340" y="68" fontFamily="inherit" letterSpacing="2" fontWeight="500">FULFIL</text>
+          <text fontSize="13" fill="#fff"    textAnchor="middle" x="340" y="196" fontFamily="inherit" fontWeight="500">Operations</text>
+          <text fontSize="11" fill="#c8c6f0" textAnchor="middle" x="340" y="211" fontFamily="inherit">On-time</text>
+        </g>
+
+        {/* ── OPTIMISE ── cx=540 cy=130 */}
+        <g>
+          <circle className="jcp-po-ripple1" cx="540" cy="130" r="55" fill="none" stroke="#9895D8" strokeWidth="1.5" opacity="0"/>
+          <circle className="jcp-po-ripple2" cx="540" cy="130" r="55" fill="none" stroke="#9895D8" strokeWidth="1"   opacity="0"/>
+          <circle cx="540" cy="130" r="50" fill="none" stroke="#9895D8" strokeWidth="2" opacity="0.55"/>
+          <circle className="jcp-po-pulse-fill" cx="540" cy="130" r="44" fill="#6B63D8" opacity="0.12"/>
+          {/* Bar chart icon */}
+          <g transform="translate(526,117)" fill="none" stroke="#6B63D8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="0" y1="26" x2="28" y2="26"/>
+            <rect x="1"  y="17" width="6"  height="9"  rx="1" fill="#6B63D8" fillOpacity="0.2"  stroke="#6B63D8"/>
+            <rect x="11" y="10" width="6"  height="16" rx="1" fill="#6B63D8" fillOpacity="0.3"  stroke="#6B63D8"/>
+            <rect x="21" y="3"  width="6"  height="23" rx="1" fill="#6B63D8" fillOpacity="0.45" stroke="#6B63D8"/>
+            <path d="M4 20 Q10 13 14 11 Q19 9 24 4" stroke="#6B63D8" strokeWidth="1.4" strokeDasharray="2 2" fill="none"/>
+          </g>
+          <text fontSize="11" fill="#9895D8" textAnchor="middle" x="540" y="68" fontFamily="inherit" letterSpacing="2" fontWeight="500">OPTIMISE</text>
+          <text fontSize="13" fill="#3d3b8e" textAnchor="middle" x="540" y="196" fontFamily="inherit" fontWeight="500">Growth</text>
+          <text fontSize="11" fill="#9895cc" textAnchor="middle" x="540" y="211" fontFamily="inherit">ROAS</text>
+        </g>
+
+        {/* Orbit dot */}
+        <circle className="jcp-po-orbit-dot" r="7" fill="#4B45C2" opacity="1"/>
+      </svg>
+
+      <p style={{ textAlign: "center", fontSize: 12, color: "#9895cc", marginTop: 8, marginBottom: 0 }}>
+        Sell · Fulfil · Optimise — powered by JCP
+      </p>
+    </div>
+  );
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    CHAPTER NAV CONFIG
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -2866,7 +2975,7 @@ export default function Home() {
         title="One platform. Every commerce channel."
         subtext="JCP unifies e-commerce, in-store, order management, catalog, and warehouse into a single composable platform — built for enterprise scale."
         type="feature"
-        image={`${CDN}/platform-overview-W7dUJbx3BPYHCGBm24uejq.webp`}
+        imageNode={<PlatformOrbitGraphic />}
         primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "View all features", href: "/platform" }}
         features={[

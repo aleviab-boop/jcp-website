@@ -1131,3 +1131,6 @@
 
 ## AICommerceGraphic Alignment Fix
 - [x] Rewrite AICommerceGraphic with fixed pixel canvas layout so module cards are evenly distributed around the central hub
+
+## Platform Overview Section
+- [x] Replace dark Unify Commerce dashboard CDN image in Platform Overview / FullWidthMedia section with orbit-dot looping animation
