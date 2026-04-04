@@ -1152,3 +1152,6 @@
 
 ## Navbar Dropdown Descriptions Fix
 - [x] Fix all navbar dropdown item descriptions that end with prepositions or are incomplete
+
+## Case Studies Hero Light Theme
+- [x] Convert Case Studies hero from dark navy to light theme (white/soft lavender background, dark text, light stat cards)

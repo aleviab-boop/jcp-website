@@ -836,21 +836,16 @@ function CaseStudiesHero() {
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <div ref={heroRef} className="relative overflow-hidden" style={{ background: "#0A0F1E", minHeight: 480 }}>
-      {/* Animated background */}
-      <motion.div className="absolute inset-0" style={{ y }}>
-        <div className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-case-studies-hHwsJJcNkU8BYSznS4P394.png)`, opacity: 0.25 }} />
-      </motion.div>
-      <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(10,15,30,0.97) 0%, rgba(10,15,30,0.85) 60%, rgba(54,53,241,0.15) 100%)" }} />
+    <div ref={heroRef} className="relative overflow-hidden" style={{ background: "#F5F5FF", minHeight: 480 }}>
+      {/* Soft gradient background */}
+      <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #F0F0FF 0%, #F8F8FF 50%, #EEF2FF 100%)" }} />
 
-      {/* Overlay animations */}
+      {/* Overlay animations — light tones */}
       <div className="absolute inset-0 pointer-events-none">
-        <OrbitRing color="#3635F1" speed={20} opacity={0.08} />
-        <OrbitRing color="#8B5CF6" speed={14} opacity={0.1} dashed={false} />
-        <FloatingParticles color="#3635F1" count={16} />
-        <GlowHalo color="#3635F1" opacity={0.06} x="70%" y="50%" />
-        <DataStream color="#3635F1" />
+        <OrbitRing color="#3635F1" speed={20} opacity={0.06} />
+        <OrbitRing color="#8B5CF6" speed={14} opacity={0.07} dashed={false} />
+        <FloatingParticles color="#3635F1" count={12} />
+        <GlowHalo color="#3635F1" opacity={0.04} x="70%" y="50%" />
       </div>
 
       <motion.div className="relative container py-24 md:py-32" style={{ opacity }}>
@@ -861,16 +856,16 @@ function CaseStudiesHero() {
           className="max-w-3xl"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-6 border"
-            style={{ background: "rgba(54,53,241,0.15)", borderColor: "rgba(54,53,241,0.3)", color: "#8B9CF6" }}>
+            style={{ background: "rgba(54,53,241,0.08)", borderColor: "rgba(54,53,241,0.2)", color: "#3635F1" }}>
             <Star className="w-3 h-3" /> Customer Success Stories
           </span>
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight" style={{ color: "#0F172A" }}>
             Real brands.{" "}
             <span style={{ background: "linear-gradient(135deg, #3635F1, #8B5CF6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
               Real results.
             </span>
           </h1>
-          <p className="text-lg text-white/60 max-w-2xl leading-relaxed mb-8">
+          <p className="text-lg max-w-2xl leading-relaxed mb-8" style={{ color: "#475569" }}>
             Four of India's most ambitious retail brands — JioMart, Tira Beauty, Ajio, and Netmeds — chose JCP to power their commerce transformation. Here's how they did it, with the numbers to prove it.
           </p>
 
@@ -882,9 +877,9 @@ function CaseStudiesHero() {
                 href={`#${cs.id}`}
                 whileHover={{ scale: 1.08, y: -3 }}
                 className="flex items-center justify-center px-4 py-2.5 rounded-xl border cursor-pointer"
-                style={{ background: "rgba(255,255,255,0.06)", borderColor: "rgba(255,255,255,0.12)" }}
+                style={{ background: "rgba(255,255,255,0.85)", borderColor: "rgba(54,53,241,0.15)", boxShadow: "0 2px 8px rgba(54,53,241,0.08)" }}
               >
-                <img src={cs.logoWhite ?? cs.logo} alt={cs.brand}
+                <img src={cs.logo} alt={cs.brand}
                   style={{ height: cs.logoHeight * 0.75, maxWidth: 100, objectFit: "contain" }} />
               </motion.a>
             ))}
@@ -904,10 +899,10 @@ function CaseStudiesHero() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.5 + i * 0.15, ease: EASE }}
               className="rounded-2xl px-5 py-3 border backdrop-blur-sm"
-              style={{ background: "rgba(255,255,255,0.07)", borderColor: "rgba(255,255,255,0.12)" }}
+              style={{ background: "rgba(255,255,255,0.9)", borderColor: "rgba(54,53,241,0.15)", boxShadow: "0 4px 16px rgba(54,53,241,0.08)" }}
             >
-              <div className="text-2xl font-extrabold text-white tabular-nums">{stat.value}</div>
-              <div className="text-[11px] text-white/50">{stat.label}</div>
+              <div className="text-2xl font-extrabold tabular-nums" style={{ color: "#0F172A" }}>{stat.value}</div>
+              <div className="text-[11px]" style={{ color: "#64748B" }}>{stat.label}</div>
               <div className="text-[10px] font-semibold mt-0.5" style={{ color: stat.color }}>{stat.brand}</div>
             </motion.div>
           ))}
