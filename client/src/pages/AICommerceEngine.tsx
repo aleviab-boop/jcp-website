@@ -78,13 +78,13 @@ function AIFlowDiagram() {
   }, []);
 
   const nodes = [
-    { id: 0, x: 60,  y: 200, label: "Data Ingestion",    sub: "Events · Catalog · Orders", icon: "📥", color: "#6366F1" },
-    { id: 1, x: 220, y: 100, label: "Feature Store",     sub: "Real-time · Batch",          icon: "🗄️", color: "#8B5CF6" },
-    { id: 2, x: 220, y: 300, label: "Signal Processor",  sub: "Clicks · Dwell · Cart",      icon: "📡", color: "#7C3AED" },
-    { id: 3, x: 400, y: 200, label: "Model Ensemble",    sub: "Ranking · NLP · CV",         icon: "🧠", color: A },
-    { id: 4, x: 580, y: 100, label: "Decision Engine",   sub: "Rules · Policies · A/B",     icon: "⚡", color: "#2563EB" },
-    { id: 5, x: 580, y: 300, label: "Feedback Loop",     sub: "Metrics · Retraining",       icon: "🔄", color: "#0891B2" },
-    { id: 6, x: 760, y: 200, label: "Commerce Output",   sub: "Recs · Prices · Search",     icon: "🛍️", color: "#059669" },
+    { id: 0, x: 80,  y: 190, label: "Data Ingestion",    sub: "Events · Catalog · Orders", icon: "📥", color: "#6366F1" },
+    { id: 1, x: 260, y: 90,  label: "Feature Store",     sub: "Real-time · Batch",          icon: "🗄️", color: "#8B5CF6" },
+    { id: 2, x: 260, y: 290, label: "Signal Processor",  sub: "Clicks · Dwell · Cart",      icon: "📡", color: "#7C3AED" },
+    { id: 3, x: 440, y: 190, label: "Model Ensemble",    sub: "Ranking · NLP · CV",         icon: "🧠", color: A },
+    { id: 4, x: 620, y: 90,  label: "Decision Engine",   sub: "Rules · Policies · A/B",     icon: "⚡", color: "#2563EB" },
+    { id: 5, x: 620, y: 290, label: "Feedback Loop",     sub: "Metrics · Retraining",       icon: "🔄", color: "#0891B2" },
+    { id: 6, x: 800, y: 190, label: "Commerce Output",   sub: "Recs · Prices · Search",     icon: "🛍️", color: "#059669" },
   ];
 
   const edges = [
@@ -99,7 +99,7 @@ function AIFlowDiagram() {
 
   return (
     <div className="w-full overflow-x-auto">
-      <svg ref={ref} viewBox="0 0 860 400" className="w-full" style={{ minWidth: 600, maxHeight: 340 }}>
+      <svg ref={ref} viewBox="0 0 1020 420" className="w-full" style={{ minWidth: 640, maxHeight: 360 }}>
         <defs>
           <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
             <polygon points="0 0, 8 3, 0 6" fill={`${A}80`} />
@@ -124,17 +124,30 @@ function AIFlowDiagram() {
           const isBack = e.from === 6 && e.to === 5;
           return (
             <g key={i}>
-              <motion.line
-                x1={from.x + 55} y1={from.y + 28}
-                x2={to.x - 5}   y2={to.y + 28}
-                stroke={isBack ? "#05966960" : "url(#edgeGrad)"}
-                strokeWidth={isBack ? 1.5 : 2}
-                strokeDasharray={isBack ? "6 4" : "none"}
-                markerEnd={isBack ? "url(#arrowhead-green)" : "url(#arrowhead)"}
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={inView ? { pathLength: 1, opacity: 1 } : {}}
-                transition={{ duration: 0.6, delay: 0.3 + i * 0.15 }}
-              />
+              {isBack ? (
+                <motion.path
+                  d={`M ${from.x + 55} ${from.y + 28} Q ${(from.x + to.x) / 2 + 55} ${from.y + 80} ${to.x + 55} ${to.y + 28}`}
+                  fill="none"
+                  stroke="#05966960"
+                  strokeWidth={1.5}
+                  strokeDasharray="6 4"
+                  markerEnd="url(#arrowhead-green)"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={inView ? { pathLength: 1, opacity: 1 } : {}}
+                  transition={{ duration: 0.6, delay: 0.3 + i * 0.15 }}
+                />
+              ) : (
+                <motion.line
+                  x1={from.x + 55} y1={from.y + 28}
+                  x2={to.x - 5}   y2={to.y + 28}
+                  stroke="url(#edgeGrad)"
+                  strokeWidth={2}
+                  markerEnd="url(#arrowhead)"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={inView ? { pathLength: 1, opacity: 1 } : {}}
+                  transition={{ duration: 0.6, delay: 0.3 + i * 0.15 }}
+                />
+              )}
               {/* Travelling data packet */}
               {!isBack && (
                 <motion.circle r="4" fill={A} filter="url(#glow)"
@@ -184,12 +197,12 @@ function AIFlowDiagram() {
 
         {/* Legend */}
         <g>
-          <line x1={20} y1={380} x2={50} y2={380} stroke="url(#edgeGrad)" strokeWidth={2} markerEnd="url(#arrowhead)" />
-          <text x={56} y={384} fontSize="8" fill="#9CA3AF">Data flow</text>
-          <line x1={130} y1={380} x2={160} y2={380} stroke="#05966960" strokeWidth={1.5} strokeDasharray="6 4" markerEnd="url(#arrowhead-green)" />
-          <text x={166} y={384} fontSize="8" fill="#9CA3AF">Feedback loop</text>
-          <circle cx={260} cy={380} r={4} fill={A} filter="url(#glow)" />
-          <text x={270} y={384} fontSize="8" fill="#9CA3AF">Live data packet</text>
+          <line x1={20} y1={400} x2={50} y2={400} stroke="url(#edgeGrad)" strokeWidth={2} markerEnd="url(#arrowhead)" />
+          <text x={56} y={404} fontSize="8" fill="#9CA3AF">Data flow</text>
+          <line x1={140} y1={400} x2={170} y2={400} stroke="#05966960" strokeWidth={1.5} strokeDasharray="6 4" markerEnd="url(#arrowhead-green)" />
+          <text x={176} y={404} fontSize="8" fill="#9CA3AF">Feedback loop</text>
+          <circle cx={280} cy={400} r={4} fill={A} filter="url(#glow)" />
+          <text x={290} y={404} fontSize="8" fill="#9CA3AF">Live data packet</text>
         </g>
       </svg>
     </div>

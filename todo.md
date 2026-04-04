@@ -1140,3 +1140,6 @@
 
 ## EnterpriseReadyGraphic Alignment Fix
 - [x] Rewrite EnterpriseReadyGraphic as fixed SVG canvas with correct pixel positions for all nodes
+
+## AI Pipeline Diagram Alignment Fix
+- [x] Fix clipped labels, misrouted feedback arrow, and node overflow in AI pipeline diagram graphic
