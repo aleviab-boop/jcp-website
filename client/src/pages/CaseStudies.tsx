@@ -682,20 +682,40 @@ const CASE_STUDIES = [
 /* ═══════════════════════════════════════════════════════════════════════════
    CASE STUDY CARD COMPONENT
    ═══════════════════════════════════════════════════════════════════════════ */
-function CaseStudyCard({ study, index }: { study: typeof CASE_STUDIES[0]; index: number }) {
+function CaseStudyCard({ study, index, total }: { study: typeof CASE_STUDIES[0]; index: number; total: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useFMInView(ref, { once: true, amount: 0.1 });
   const isEven = index % 2 === 0;
   const { accent, Dashboard } = study;
 
+  // Sticky offset: each card peeks 28px below the previous one
+  const HEADER_OFFSET = 80; // approx nav height
+  const CARD_PEEK = 28;
+  const stickyTop = HEADER_OFFSET + index * CARD_PEEK;
+
   return (
+    <div
+      id={study.id}
+      style={{
+        position: "sticky",
+        top: stickyTop,
+        zIndex: 10 + index,
+        marginBottom: index < total - 1 ? "2rem" : 0,
+      }}
+    >
     <motion.div
       ref={ref}
-      id={study.id}
       initial={{ opacity: 0, y: 60 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.75, delay: 0.1, ease: EASE }}
-      className="mb-24"
+      className="rounded-3xl border overflow-hidden"
+      style={{
+        background: "#fff",
+        borderColor: "rgba(54,53,241,0.1)",
+        boxShadow: "0 12px 48px rgba(54,53,241,0.1), 0 4px 12px rgba(0,0,0,0.08)",
+        padding: "2.5rem",
+        borderTop: `4px solid ${accent.primary}`,
+      }}
     >
       {/* Section label */}
       <div className="flex items-center gap-3 mb-8">
@@ -823,6 +843,7 @@ function CaseStudyCard({ study, index }: { study: typeof CASE_STUDIES[0]; index:
         </div>
       </div>
     </motion.div>
+    </div>
   );
 }
 
@@ -962,11 +983,22 @@ export default function CaseStudies() {
       {/* Metrics band */}
       <MetricsBand />
 
-      {/* Case study cards */}
-      <section className="py-20 bg-white">
+      {/* Case study cards — sticky scroll stack */}
+      {/* Each card needs a tall scroll-area so it stays pinned while the next slides over it */}
+      <section className="bg-white" style={{ paddingTop: "5rem", paddingBottom: "12rem" }}>
         <div className="container max-w-6xl">
           {CASE_STUDIES.map((study, i) => (
-            <CaseStudyCard key={study.id} study={study} index={i} />
+            /* Each card wrapper is tall enough to give scroll room before the next card arrives */
+            <div
+              key={study.id}
+              style={{
+                /* Last card doesn’t need extra height */
+                height: i < CASE_STUDIES.length - 1 ? "160vh" : "auto",
+                position: "relative",
+              }}
+            >
+              <CaseStudyCard study={study} index={i} total={CASE_STUDIES.length} />
+            </div>
           ))}
         </div>
       </section>

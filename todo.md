@@ -1155,3 +1155,6 @@
 
 ## Case Studies Hero Light Theme
 - [x] Convert Case Studies hero from dark navy to light theme (white/soft lavender background, dark text, light stat cards)
+
+## Case Studies Sticky Scroll Stack
+- [x] Implement cascading sticky-scroll card stack for case study sections so each card pins and the next slides over it
