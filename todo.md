@@ -1101,3 +1101,8 @@
 ## Homepage Revert to Component Library Sequence (Apr 02, 2026)
 - [x] Revert render block to component library sequence from checkpoint 770037b2
 - [x] Keep animated overlays on FiftyFifty sections (NetworkNodes, OrbitRing, etc.)
+
+## FiftyFifty Overlay Fix (Apr 04, 2026)
+- [x] Replace repeated dark HexGrid/CornerBrackets overlays with distinct lighter section-appropriate animations
+- [x] AI Commerce Engine: lighter OrbitRing + GlowHalo + FloatingParticles in light violet tones
+- [x] Enterprise Ready: lighter CornerBrackets + DataStream + ScanLine + RippleCircle in light blue/green tones

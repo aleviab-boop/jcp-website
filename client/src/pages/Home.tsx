@@ -19,6 +19,7 @@ import { ChapterNav } from "@/components/ChapterNav";
 import {
   OrbitRing, PulseDot, ScanLine, FloatingParticles, GlowHalo,
   DataStream, CornerBrackets, NetworkNodes, StatusBeacon, HexGrid,
+  RippleCircle,
 } from "@/components/AnimatedOverlay";
 import { trpc } from "@/lib/trpc";
 import {
@@ -2267,12 +2268,17 @@ export default function Home() {
         ]}
         showPointer={true}
         overlays={<>
-          <NetworkNodes color="#3635F1" nodeCount={6} />
-          <OrbitRing color="#8B5CF6" speed={12} opacity={0.18} />
-          <GlowHalo color="#3635F1" opacity={0.08} speed={5} />
-          <ScanLine color="#8B5CF6" opacity={0.08} speed={5} />
-          <PulseDot color="#F59E0B" x="75%" y="30%" delay={0.5} />
-          <PulseDot color="#3635F1" x="25%" y="65%" delay={1.2} />
+          {/* Concentric orbit rings — AI neural-network theme, light violet tones */}
+          <OrbitRing color="#C4B5FD" size={280} speed={20} opacity={0.10} />
+          <OrbitRing color="#A78BFA" size={170} speed={12} opacity={0.08} dashed />
+          {/* Soft glow centred on the AI brain graphic */}
+          <GlowHalo color="#7C3AED" opacity={0.05} size={340} speed={7} />
+          {/* Rising particles — data flowing through the AI engine */}
+          <FloatingParticles color="#C4B5FD" count={16} />
+          {/* Subtle pulse beacons at module positions */}
+          <PulseDot color="#A78BFA" size={8} x="72%" y="22%" delay={0} />
+          <PulseDot color="#818CF8" size={6} x="28%" y="72%" delay={0.9} />
+          <PulseDot color="#C4B5FD" size={5} x="55%" y="82%" delay={1.6} />
           <StatusBeacon label="AI ACTIVE" color="#8B5CF6" top={12} right={12} />
         </>}
         floatingBadge={
@@ -2501,10 +2507,17 @@ export default function Home() {
         ]}
         showPointer={true}
         overlays={<>
-          <CornerBrackets color="#3635F1" />
-          <HexGrid color="#3635F1" opacity={0.04} />
-          <PulseDot color="#10B981" x="20%" y="25%" delay={0.2} />
-          <PulseDot color="#3635F1" x="80%" y="70%" delay={0.9} />
+          {/* Precision corner brackets — engineering grade, light blue */}
+          <CornerBrackets color="#93C5FD" size={18} />
+          {/* Faint data stream lines — live order feed feel */}
+          <DataStream color="#60A5FA" columns={5} />
+          {/* Slow horizontal scan — dashboard data refreshing */}
+          <ScanLine color="#BAE6FD" opacity={0.05} speed={7} />
+          {/* Ripple on uptime badge area — 99.9% SLA pulse */}
+          <RippleCircle color="#34D399" speed={3.5} x="20%" y="75%" maxSize={120} />
+          {/* Subtle pulse beacons */}
+          <PulseDot color="#6EE7B7" size={8} x="18%" y="20%" delay={0} />
+          <PulseDot color="#93C5FD" size={6} x="82%" y="68%" delay={1.2} />
           <StatusBeacon label="ENTERPRISE" color="#10B981" bottom={12} right={12} />
         </>}
         floatingBadge={
