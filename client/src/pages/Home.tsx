@@ -1327,8 +1327,6 @@ function PlatformOrbitGraphic() {
       fontFamily: 'var(--jio-font,"Inter",sans-serif)',
     }}>
       <style>{`
-        @keyframes jcp-po-ripple { 0%{transform:scale(0.85);opacity:0.55} 100%{transform:scale(1.45);opacity:0} }
-        @keyframes jcp-po-pulse  { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.07);opacity:0.82} }
         @keyframes jcp-po-dashflow { to{stroke-dashoffset:-24} }
         @keyframes jcp-po-orbit {
           0%   { offset-distance:0% }
@@ -1341,9 +1339,6 @@ function PlatformOrbitGraphic() {
         }
         .jcp-po-conn { animation: jcp-po-dashflow 0.7s linear infinite; }
         .jcp-po-conn-rev { animation: jcp-po-dashflow 1.2s linear infinite reverse; }
-        .jcp-po-ripple1 { animation: jcp-po-ripple 1.6s ease-out infinite; }
-        .jcp-po-ripple2 { animation: jcp-po-ripple 1.6s ease-out infinite 0.5s; }
-        .jcp-po-pulse-fill { animation: jcp-po-pulse 1.6s ease-in-out infinite; }
       `}</style>
 
       <svg viewBox="0 0 680 280" width="100%" style={{ display: "block", overflow: "visible" }}>
@@ -1360,10 +1355,8 @@ function PlatformOrbitGraphic() {
 
         {/* ── SELL ── cx=140 cy=130 */}
         <g>
-          <circle className="jcp-po-ripple1" cx="140" cy="130" r="55" fill="none" stroke="#6B63D8" strokeWidth="1.5" opacity="0"/>
-          <circle className="jcp-po-ripple2" cx="140" cy="130" r="55" fill="none" stroke="#6B63D8" strokeWidth="1"   opacity="0"/>
           <circle cx="140" cy="130" r="50" fill="none" stroke="#6B63D8" strokeWidth="2" opacity="0.55"/>
-          <circle className="jcp-po-pulse-fill" cx="140" cy="130" r="44" fill="#6B63D8" opacity="0.13"/>
+          <circle cx="140" cy="130" r="44" fill="#6B63D8" opacity="0.13"/>
           {/* Storefront icon */}
           <g transform="translate(126,117)" fill="none" stroke="#6B63D8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <rect x="2" y="12" width="24" height="14" rx="1.5" fill="#6B63D8" fillOpacity="0.18" stroke="#6B63D8"/>
@@ -1378,10 +1371,8 @@ function PlatformOrbitGraphic() {
 
         {/* ── FULFIL ── cx=340 cy=130 */}
         <g>
-          <circle className="jcp-po-ripple1" cx="340" cy="130" r="60" fill="none" stroke="#4B45C2" strokeWidth="1.5" opacity="0"/>
-          <circle className="jcp-po-ripple2" cx="340" cy="130" r="60" fill="none" stroke="#4B45C2" strokeWidth="1"   opacity="0"/>
           <circle cx="340" cy="130" r="55" fill="none" stroke="#4B45C2" strokeWidth="2" opacity="0.65"/>
-          <circle className="jcp-po-pulse-fill" cx="340" cy="130" r="48" fill="#4B45C2" opacity="0.75"/>
+          <circle cx="340" cy="130" r="48" fill="#4B45C2" opacity="0.75"/>
           {/* Package icon */}
           <g transform="translate(326,116)" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="M14 1 L27 8 L27 22 L14 29 L1 22 L1 8 Z" fill="#fff" fillOpacity="0.15"/>
@@ -1396,10 +1387,8 @@ function PlatformOrbitGraphic() {
 
         {/* ── OPTIMISE ── cx=540 cy=130 */}
         <g>
-          <circle className="jcp-po-ripple1" cx="540" cy="130" r="55" fill="none" stroke="#9895D8" strokeWidth="1.5" opacity="0"/>
-          <circle className="jcp-po-ripple2" cx="540" cy="130" r="55" fill="none" stroke="#9895D8" strokeWidth="1"   opacity="0"/>
           <circle cx="540" cy="130" r="50" fill="none" stroke="#9895D8" strokeWidth="2" opacity="0.55"/>
-          <circle className="jcp-po-pulse-fill" cx="540" cy="130" r="44" fill="#6B63D8" opacity="0.12"/>
+          <circle cx="540" cy="130" r="44" fill="#6B63D8" opacity="0.12"/>
           {/* Bar chart icon */}
           <g transform="translate(526,117)" fill="none" stroke="#6B63D8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <line x1="0" y1="26" x2="28" y2="26"/>

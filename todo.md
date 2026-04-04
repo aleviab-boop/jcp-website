@@ -1134,3 +1134,6 @@
 
 ## Platform Overview Section
 - [x] Replace dark Unify Commerce dashboard CDN image in Platform Overview / FullWidthMedia section with orbit-dot looping animation
+
+## PlatformOrbitGraphic Cleanup
+- [x] Remove pulsating rings (ripple + pulse-fill animations) from PlatformOrbitGraphic, keep only orbit dot
