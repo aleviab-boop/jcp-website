@@ -1106,3 +1106,11 @@
 - [x] Replace repeated dark HexGrid/CornerBrackets overlays with distinct lighter section-appropriate animations
 - [x] AI Commerce Engine: lighter OrbitRing + GlowHalo + FloatingParticles in light violet tones
 - [x] Enterprise Ready: lighter CornerBrackets + DataStream + ScanLine + RippleCircle in light blue/green tones
+
+## Restore Missing Homepage Sections (Apr 04, 2026)
+- [ ] Restore WhatsNewSection to homepage render block
+- [ ] Restore Blog section to homepage render block
+
+## Restore Missing Homepage Sections
+- [x] Restore What's New in JCP section to homepage (before Banner CTA)
+- [x] Restore Blog section to homepage (before Banner CTA)

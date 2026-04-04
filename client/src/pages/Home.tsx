@@ -2777,6 +2777,98 @@ export default function Home() {
       />
 
       {/* ══════════════════════════════════════════════════════════════════════
+          WHAT'S NEW — Category-tabbed product update log
+         ══════════════════════════════════════════════════════════════════════ */}
+      <WhatsNewSection />
+      {/* ══════════════════════════════════════════════════════════════════════
+          BLOG — Latest articles from the JCP team
+         ══════════════════════════════════════════════════════════════════════ */}
+      <ScrollReveal id="blog" className="py-24" style={{ background: "#FFFFFF" }}>
+        <div className="container">
+          <div className="flex items-end justify-between mb-10">
+            <div>
+              <span className="liquis-chapter-label block mb-3">Insights</span>
+              <h2 className="liquis-heading-sm" style={{ color: "#141414" }}>Latest from our blog</h2>
+            </div>
+            <div className="hidden md:flex gap-2">
+              <motion.button
+                onClick={() => setBlogIndex(Math.max(0, blogIndex - 1))}
+                disabled={blogIndex === 0}
+                className="w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-30 border transition-colors"
+                style={{ borderColor: "#E5E7EB" }}
+                whileHover={{ scale: 1.1, backgroundColor: "#F7F8FA" }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <ChevronLeft className="w-4 h-4 text-gray-500" />
+              </motion.button>
+              <motion.button
+                onClick={() => setBlogIndex(Math.min(Math.max(0, blogPosts.length - 3), blogIndex + 1))}
+                disabled={blogIndex >= blogPosts.length - 3}
+                className="w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-30 border transition-colors"
+                style={{ borderColor: "#E5E7EB" }}
+                whileHover={{ scale: 1.1, backgroundColor: "#F7F8FA" }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <ChevronRight className="w-4 h-4 text-gray-500" />
+              </motion.button>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {blogPosts.slice(blogIndex, blogIndex + 3).map((post: any, i: number) => (
+              <motion.div
+                key={post.title}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5, ease: EASE }}
+              >
+                <Link href={post.slug ? `/blog/${post.slug}` : "/blog"}>
+                  <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+                    <Card className="group liquis-card overflow-hidden cursor-pointer h-full border-0">
+                      <div className="flex items-center justify-center overflow-hidden relative rounded-t-2xl" style={{ background: "linear-gradient(135deg, rgba(54,53,241,0.08), rgba(139,92,246,0.05))" }}>
+                        {post.featuredImageUrl ? (
+                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-auto block" />
+                        ) : (
+                          <div className="flex flex-col items-center gap-2 py-10 opacity-40">
+                            <BarChart3 className="w-10 h-10" style={{ color: "#3635F1" }} />
+                            <span className="text-xs font-medium uppercase tracking-widest" style={{ color: "#3635F1" }}>{post.category}</span>
+                          </div>
+                        )}
+                        <div className="absolute bottom-0 inset-x-0 h-1" style={{ background: "linear-gradient(to right, #3635F1, #8B5CF6, transparent)" }} />
+                      </div>
+                      <CardContent className="p-5">
+                        <div className="flex items-center gap-2 mb-3">
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: "rgba(54,53,241,0.08)", color: "#3635F1" }}>{post.category}</span>
+                          <span className="text-xs text-gray-400">{post.date}</span>
+                          {post.readTime && <span className="text-xs text-gray-400">{post.readTime} min read</span>}
+                        </div>
+                        <h3 className="font-bold mb-2 group-hover:text-[#3635F1] transition-colors line-clamp-2" style={{ color: "#141414" }}>{post.title}</h3>
+                        <p className="text-sm text-gray-500 line-clamp-2">{post.excerpt}</p>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+          {blogPosts.length === 0 && (
+            <div className="text-center py-16 text-gray-400">
+              <BarChart3 className="w-12 h-12 mx-auto mb-4 opacity-30" />
+              <p className="text-sm">Blog posts coming soon.</p>
+            </div>
+          )}
+          <div className="text-center mt-8">
+            <Link href="/blog">
+              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-flex">
+                <Button variant="outline" className="h-11 px-7 rounded-xl font-semibold border-2" style={{ borderColor: "#3635F1", color: "#3635F1" }}>
+                  View All Articles <ArrowRight className="ml-2 w-4 h-4" />
+                </Button>
+              </motion.div>
+            </Link>
+          </div>
+        </div>
+      </ScrollReveal>
+      {/* ══════════════════════════════════════════════════════════════════════
           CTA BANNER — Final conversion section
          ══════════════════════════════════════════════════════════════════════ */}
       <Banner
