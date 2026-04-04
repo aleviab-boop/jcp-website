@@ -1128,3 +1128,6 @@
 - [x] Replace LiveDashboardPanel with HeroCommerceGraphic in Hero section
 - [x] Replace dark CDN ai-commerce image with AICommerceGraphic in AI Commerce Engine FiftyFifty
 - [x] Replace dark CDN platform-overview image with EnterpriseReadyGraphic in Enterprise Ready FiftyFifty
+
+## AICommerceGraphic Alignment Fix
+- [x] Rewrite AICommerceGraphic with fixed pixel canvas layout so module cards are evenly distributed around the central hub

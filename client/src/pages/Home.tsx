@@ -1137,82 +1137,91 @@ function HeroCommerceGraphic() {
  * AICommerceGraphic — light-toned animated AI engine hub diagram.
  */
 function AICommerceGraphic() {
+  // Fixed 560×360 canvas. Hub at (280, 180). Cards at fixed pixel positions.
+  const W = 560, H = 360;
+  const hubX = W / 2, hubY = H / 2;
+  // Each module: label, metric, sub, color, and fixed card anchor (cx, cy) = card centre
   const modules = [
-    { label: "Demand Forecasting",  metric: "40%", sub: "fewer stockouts",    angle: 210, color: "#6366F1" },
-    { label: "Personalisation",     metric: "2×",  sub: "conversion",         angle: 270, color: "#8B5CF6" },
-    { label: "Route Optimisation",  metric: "15%", sub: "logistics savings",  angle: 330, color: "#0891B2" },
-    { label: "Catalog AI",          metric: "30%", sub: "faster indexing",    angle: 30,  color: "#7C3AED" },
-    { label: "Pricing Intelligence",metric: "10%", sub: "margin improvement", angle: 90,  color: "#6366F1" },
-    { label: "Fraud Detection",     metric: "95%", sub: "accuracy",           angle: 150, color: "#059669" },
+    { label: "Demand Forecasting",   metric: "40%", sub: "fewer stockouts",    color: "#6366F1", cx: 80,  cy: 290 },
+    { label: "Personalisation",      metric: "2×",  sub: "conversion",         color: "#8B5CF6", cx: 80,  cy: 170 },
+    { label: "Route Optimisation",   metric: "15%", sub: "logistics savings",  color: "#0891B2", cx: 80,  cy: 60  },
+    { label: "Catalog AI",           metric: "30%", sub: "faster indexing",    color: "#7C3AED", cx: 480, cy: 60  },
+    { label: "Pricing Intelligence", metric: "10%", sub: "margin improvement", color: "#6366F1", cx: 480, cy: 170 },
+    { label: "Fraud Detection",      metric: "95%", sub: "accuracy",           color: "#059669", cx: 480, cy: 290 },
   ];
-  const cx = 50, cy = 50, r = 36;
-  const toXY = (angleDeg: number) => ({
-    x: cx + r * Math.cos((angleDeg - 90) * Math.PI / 180),
-    y: cy + r * Math.sin((angleDeg - 90) * Math.PI / 180),
-  });
   return (
-    <div className="w-full relative" style={{ background: "linear-gradient(135deg, #F8F9FF 0%, #F0F4FF 100%)", borderRadius: 20, padding: 20, minHeight: 340, fontFamily: 'var(--jio-font,"Inter",sans-serif)' }}>
-      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" style={{ pointerEvents: "none" }}>
+    <div className="w-full" style={{ background: "linear-gradient(135deg, #F8F9FF 0%, #F0F4FF 100%)", borderRadius: 20, overflow: "hidden", fontFamily: 'var(--jio-font,"Inter",sans-serif)' }}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: "block" }}>
+        {/* Background glow */}
+        <defs>
+          <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#3635F1" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#3635F1" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <motion.ellipse cx={hubX} cy={hubY} rx={90} ry={90} fill="url(#hubGlow)"
+          animate={{ rx: [90, 110, 90], ry: [90, 110, 90] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        />
+        {/* Connection lines from hub to each card */}
+        {modules.map((m, i) => (
+          <g key={i}>
+            <line
+              x1={hubX} y1={hubY} x2={m.cx} y2={m.cy}
+              stroke={m.color} strokeWidth="1" strokeOpacity="0.2"
+              strokeDasharray="5 4"
+            />
+            {/* Travelling dot along the line */}
+            <motion.circle r="3" fill={m.color} fillOpacity="0.7"
+              animate={{
+                cx: [hubX, m.cx, hubX],
+                cy: [hubY, m.cy, hubY],
+              }}
+              transition={{ duration: 2.5 + i * 0.3, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
+            />
+          </g>
+        ))}
+        {/* Hub box */}
+        <motion.rect
+          x={hubX - 44} y={hubY - 44} width={88} height={88} rx={18}
+          fill="url(#hubGrad)"
+          animate={{ filter: ["drop-shadow(0 4px 16px rgba(54,53,241,0.25))", "drop-shadow(0 6px 28px rgba(54,53,241,0.4))", "drop-shadow(0 4px 16px rgba(54,53,241,0.25))"] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <defs>
+          <linearGradient id="hubGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#3635F1" />
+            <stop offset="100%" stopColor="#6366F1" />
+          </linearGradient>
+        </defs>
+        {/* Hub label */}
+        <text x={hubX} y={hubY + 2} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize="11" fontWeight="700">JCP AI</text>
+        <text x={hubX} y={hubY + 16} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize="11" fontWeight="700">Engine</text>
+        {/* Module cards */}
         {modules.map((m, i) => {
-          const pos = toXY(m.angle);
+          const cardW = 120, cardH = 64;
+          const cardX = m.cx - cardW / 2;
+          const cardY = m.cy - cardH / 2;
           return (
             <g key={i}>
-              <line x1={cx} y1={cy} x2={pos.x} y2={pos.y} stroke={m.color} strokeWidth="0.4" strokeOpacity="0.25" strokeDasharray="1.5 1.5" />
-              <motion.circle r="0.8" fill={m.color} fillOpacity="0.7"
-                animate={{ offsetDistance: ["0%", "100%"] }}
-                style={{ offsetPath: `path('M ${cx} ${cy} L ${pos.x} ${pos.y}')` } as any}
-                transition={{ duration: 2 + (i * 0.4), repeat: Infinity, ease: "linear", delay: i * 0.35 }}
+              <rect x={cardX} y={cardY} width={cardW} height={cardH} rx={12}
+                fill="white" stroke={m.color} strokeOpacity="0.18" strokeWidth="1"
+                style={{ filter: `drop-shadow(0 2px 8px ${m.color}20)` }}
               />
+              <text x={m.cx} y={cardY + 14} textAnchor="middle" fill="#9CA3AF" fontSize="8" fontWeight="500">{m.label}</text>
+              <text x={m.cx} y={cardY + 34} textAnchor="middle" fill={m.color} fontSize="18" fontWeight="800">{m.metric}</text>
+              <text x={m.cx} y={cardY + 52} textAnchor="middle" fill="#6B7280" fontSize="8">{m.sub}</text>
             </g>
           );
         })}
-        <motion.circle cx={cx} cy={cy} r="5" fill="#3635F1" fillOpacity="0.08"
-          animate={{ r: [5, 7, 5] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} />
+        {/* AI ACTIVE badge */}
+        <rect x={W - 110} y={10} width={100} height={22} rx={11} fill="rgba(54,53,241,0.08)" stroke="rgba(54,53,241,0.18)" strokeWidth="1" />
+        <motion.circle cx={W - 100} cy={21} r="4" fill="#3635F1"
+          animate={{ r: [4, 5.5, 4], opacity: [1, 0.5, 1] }}
+          transition={{ duration: 1.4, repeat: Infinity }}
+        />
+        <text x={W - 92} y={25} fill="#3635F1" fontSize="8" fontWeight="700">AI ACTIVE</text>
       </svg>
-      <div className="absolute" style={{ left: "50%", top: "50%", transform: "translate(-50%, -50%)", zIndex: 10 }}>
-        <motion.div
-          className="flex flex-col items-center justify-center rounded-2xl"
-          style={{ width: 80, height: 80, background: "linear-gradient(135deg, #3635F1, #6366F1)", boxShadow: "0 4px 24px rgba(54,53,241,0.25)" }}
-          animate={{ boxShadow: ["0 4px 24px rgba(54,53,241,0.2)", "0 6px 32px rgba(54,53,241,0.35)", "0 4px 24px rgba(54,53,241,0.2)"] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <Brain className="w-7 h-7 text-white mb-1" />
-          <span className="text-[9px] font-bold text-white text-center leading-tight">JCP AI<br/>Engine</span>
-        </motion.div>
-      </div>
-      {modules.map((m, i) => {
-        const pos = toXY(m.angle);
-        return (
-          <motion.div key={i}
-            className="absolute flex flex-col rounded-xl px-2.5 py-2"
-            style={{
-              left: `${pos.x}%`, top: `${pos.y}%`,
-              transform: "translate(-50%, -50%)",
-              background: "#FFFFFF",
-              border: `1px solid ${m.color}22`,
-              boxShadow: `0 2px 12px ${m.color}18`,
-              minWidth: 80, zIndex: 5,
-            }}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: i * 0.1, duration: 0.5 }}
-            whileHover={{ scale: 1.05, boxShadow: `0 4px 20px ${m.color}30` }}
-          >
-            <div className="text-[8px] font-medium mb-0.5" style={{ color: "#9CA3AF" }}>{m.label}</div>
-            <div className="text-sm font-extrabold" style={{ color: m.color }}>{m.metric}</div>
-            <div className="text-[8px]" style={{ color: "#6B7280" }}>{m.sub}</div>
-          </motion.div>
-        );
-      })}
-      <motion.div
-        className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full"
-        style={{ background: "rgba(54,53,241,0.08)", border: "1px solid rgba(54,53,241,0.15)" }}
-        animate={{ opacity: [1, 0.6, 1] }} transition={{ duration: 2, repeat: Infinity }}
-      >
-        <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: "#3635F1" }}
-          animate={{ scale: [1, 1.5, 1] }} transition={{ duration: 1.2, repeat: Infinity }} />
-        <span className="text-[9px] font-bold" style={{ color: "#3635F1" }}>AI ACTIVE</span>
-      </motion.div>
     </div>
   );
 }
