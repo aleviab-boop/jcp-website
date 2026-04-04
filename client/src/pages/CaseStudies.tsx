@@ -842,8 +842,6 @@ function CaseStudiesHero() {
 
       {/* Overlay animations — light tones */}
       <div className="absolute inset-0 pointer-events-none">
-        <OrbitRing color="#3635F1" speed={20} opacity={0.06} />
-        <OrbitRing color="#8B5CF6" speed={14} opacity={0.07} dashed={false} />
         <FloatingParticles color="#3635F1" count={12} />
         <GlowHalo color="#3635F1" opacity={0.04} x="70%" y="50%" />
       </div>
@@ -866,7 +864,7 @@ function CaseStudiesHero() {
             </span>
           </h1>
           <p className="text-lg max-w-2xl leading-relaxed mb-8" style={{ color: "#475569" }}>
-            Four of India's most ambitious retail brands — JioMart, Tira Beauty, Ajio, and Netmeds — chose JCP to power their commerce transformation. Here's how they did it, with the numbers to prove it.
+            India's most ambitious retail brands — JioMart, Tira Beauty, Ajio, Netmeds, Reliance Digital, and 100+ others — chose JCP to power their commerce transformation. Here's how they did it, with the numbers to prove it.
           </p>
 
           {/* Brand logo strip */}
@@ -919,7 +917,7 @@ function MetricsBand() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useFMInView(ref, { once: true, amount: 0.3 });
   const stats = [
-    { value: 4, suffix: " brands", label: "Enterprise customers featured" },
+    { value: 100, suffix: "+ brands", label: "Enterprise customers on JCP" },
     { value: 1600000, suffix: " daily orders", label: "Peak daily order volume (JioMart)" },
     { value: 24, suffix: "M+ users", label: "Registered users (Netmeds)" },
     { value: 3279, suffix: "M GMV", label: "Annual marketplace GMV (Ajio)" },
