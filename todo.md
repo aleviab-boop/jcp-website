@@ -1137,3 +1137,6 @@
 
 ## PlatformOrbitGraphic Cleanup
 - [x] Remove pulsating rings (ripple + pulse-fill animations) from PlatformOrbitGraphic, keep only orbit dot
+
+## EnterpriseReadyGraphic Alignment Fix
+- [x] Rewrite EnterpriseReadyGraphic as fixed SVG canvas with correct pixel positions for all nodes

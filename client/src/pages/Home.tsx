@@ -1230,84 +1230,140 @@ function AICommerceGraphic() {
  * EnterpriseReadyGraphic — light-toned animated infrastructure diagram.
  */
 function EnterpriseReadyGraphic() {
-  const nodes = [
-    { label: "Primary DC",  icon: Server, color: "#3635F1", x: "20%", y: "25%" },
-    { label: "Failover DC", icon: Server, color: "#6366F1", x: "75%", y: "25%" },
-    { label: "Dark Store",  icon: Store,  color: "#0891B2", x: "20%", y: "70%" },
-    { label: "3PL Partner", icon: Truck,  color: "#059669", x: "75%", y: "70%" },
-    { label: "Global CDN",  icon: Globe,  color: "#7C3AED", x: "48%", y: "47%" },
-  ];
-  const connections = [
-    { from: 0, to: 4 }, { from: 1, to: 4 }, { from: 2, to: 4 }, { from: 3, to: 4 },
-    { from: 0, to: 1 }, { from: 2, to: 3 },
-  ];
-  const metrics = [
-    { label: "Uptime SLA",  val: "99.9%",  color: "#10B981" },
-    { label: "Regions",     val: "3+",     color: "#3635F1" },
-    { label: "Latency",     val: "< 50ms", color: "#0891B2" },
-  ];
+  // Fixed SVG canvas: 560 x 340
+  // Node pixel positions (cx, cy):
+  //   Primary DC  : 140, 100
+  //   Failover DC : 420, 100
+  //   Global CDN  : 280, 190
+  //   Dark Store  : 140, 280
+  //   3PL Partner : 420, 280
   return (
-    <div className="w-full relative" style={{ background: "linear-gradient(135deg, #F0FDF8 0%, #F0F4FF 100%)", borderRadius: 20, padding: 16, minHeight: 340, fontFamily: 'var(--jio-font,"Inter",sans-serif)' }}>
-      <div className="flex items-center justify-between mb-3">
-        <span className="text-[10px] font-bold" style={{ color: "#6B7280" }}>Infrastructure Overview</span>
-        <motion.div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full" style={{ background: "rgba(16,185,129,0.1)" }}
-          animate={{ opacity: [1, 0.6, 1] }} transition={{ duration: 2, repeat: Infinity }}>
-          <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: "#10B981" }}
-            animate={{ scale: [1, 1.5, 1] }} transition={{ duration: 1.2, repeat: Infinity }} />
-          <span className="text-[9px] font-bold" style={{ color: "#10B981" }}>ALL SYSTEMS OPERATIONAL</span>
-        </motion.div>
+    <div className="w-full" style={{
+      background: "linear-gradient(135deg, #F0FDF8 0%, #F0F4FF 100%)",
+      borderRadius: 20,
+      padding: "20px 16px 16px",
+      fontFamily: 'var(--jio-font,"Inter",sans-serif)',
+    }}>
+      <style>{`
+        @keyframes jcp-er-dash { to { stroke-dashoffset: -20; } }
+        @keyframes jcp-er-travel0 { 0%{offset-distance:0%} 100%{offset-distance:100%} }
+        @keyframes jcp-er-travel1 { 0%{offset-distance:0%} 100%{offset-distance:100%} }
+        @keyframes jcp-er-travel2 { 0%{offset-distance:0%} 100%{offset-distance:100%} }
+        @keyframes jcp-er-travel3 { 0%{offset-distance:0%} 100%{offset-distance:100%} }
+        @keyframes jcp-er-travel4 { 0%{offset-distance:0%} 100%{offset-distance:100%} }
+        @keyframes jcp-er-travel5 { 0%{offset-distance:0%} 100%{offset-distance:100%} }
+        .jcp-er-conn { animation: jcp-er-dash 0.9s linear infinite; }
+        .jcp-er-t0 { offset-path: path('M140 100 L280 190'); animation: jcp-er-travel0 2.0s linear infinite; }
+        .jcp-er-t1 { offset-path: path('M420 100 L280 190'); animation: jcp-er-travel1 2.0s linear infinite 0.35s; }
+        .jcp-er-t2 { offset-path: path('M140 280 L280 190'); animation: jcp-er-travel2 2.0s linear infinite 0.7s; }
+        .jcp-er-t3 { offset-path: path('M420 280 L280 190'); animation: jcp-er-travel3 2.0s linear infinite 1.05s; }
+        .jcp-er-t4 { offset-path: path('M140 100 L420 100'); animation: jcp-er-travel4 2.4s linear infinite 0.2s; }
+        .jcp-er-t5 { offset-path: path('M140 280 L420 280'); animation: jcp-er-travel5 2.4s linear infinite 0.9s; }
+      `}</style>
+
+      {/* Header bar */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
+        <span style={{ fontSize: 11, fontWeight: 700, color: "#6B7280", letterSpacing: "0.02em" }}>Infrastructure Overview</span>
+        <span style={{ display: "flex", alignItems: "center", gap: 5, background: "rgba(16,185,129,0.1)", borderRadius: 99, padding: "3px 10px" }}>
+          <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#10B981", display: "inline-block" }} />
+          <span style={{ fontSize: 9, fontWeight: 700, color: "#10B981", letterSpacing: "0.06em" }}>ALL SYSTEMS OPERATIONAL</span>
+        </span>
       </div>
-      <div className="relative" style={{ height: 220 }}>
-        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ pointerEvents: "none" }}>
-          {connections.map((c, i) => {
-            const a = nodes[c.from], b = nodes[c.to];
-            const x1 = parseFloat(a.x), y1 = parseFloat(a.y);
-            const x2 = parseFloat(b.x), y2 = parseFloat(b.y);
-            return (
-              <g key={i}>
-                <line x1={x1} y1={y1} x2={x2} y2={y2}
-                  stroke={a.color} strokeWidth="0.5" strokeOpacity="0.2" strokeDasharray="2 2" />
-                <motion.circle r="0.9" fill={a.color} fillOpacity="0.6"
-                  animate={{ offsetDistance: ["0%", "100%"] }}
-                  style={{ offsetPath: `path('M ${x1} ${y1} L ${x2} ${y2}')` } as any}
-                  transition={{ duration: 2.5 + i * 0.3, repeat: Infinity, ease: "linear", delay: i * 0.4 }}
-                />
-              </g>
-            );
-          })}
-        </svg>
-        {nodes.map((n, i) => {
-          const Icon = n.icon;
-          return (
-            <motion.div key={i}
-              className="absolute flex flex-col items-center"
-              style={{ left: n.x, top: n.y, transform: "translate(-50%, -50%)", zIndex: 5 }}
-              initial={{ opacity: 0, scale: 0.7 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: i * 0.12, duration: 0.5 }}
-            >
-              <motion.div
-                className="w-10 h-10 rounded-xl flex items-center justify-center mb-1"
-                style={{ background: "#FFFFFF", border: `1.5px solid ${n.color}30`, boxShadow: `0 2px 10px ${n.color}18` }}
-                animate={{ boxShadow: [`0 2px 10px ${n.color}15`, `0 4px 18px ${n.color}28`, `0 2px 10px ${n.color}15`] }}
-                transition={{ duration: 3 + i * 0.5, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <Icon className="w-4 h-4" style={{ color: n.color }} />
-              </motion.div>
-              <span className="text-[8px] font-semibold text-center leading-tight" style={{ color: "#6B7280", maxWidth: 50 }}>{n.label}</span>
-              <motion.div className="w-1.5 h-1.5 rounded-full mt-0.5" style={{ background: "#10B981" }}
-                animate={{ scale: [1, 1.4, 1], opacity: [1, 0.5, 1] }}
-                transition={{ duration: 1.8 + i * 0.2, repeat: Infinity }}
-              />
-            </motion.div>
-          );
-        })}
-      </div>
-      <div className="grid grid-cols-3 gap-2 mt-2">
-        {metrics.map(m => (
-          <div key={m.label} className="rounded-xl p-2.5 text-center" style={{ background: "#FFFFFF", border: "1px solid #E5E7EB", boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
-            <div className="text-xs font-extrabold" style={{ color: m.color }}>{m.val}</div>
-            <div className="text-[9px] font-medium" style={{ color: "#9CA3AF" }}>{m.label}</div>
+
+      {/* SVG diagram */}
+      <svg viewBox="0 0 560 340" width="100%" style={{ display: "block", overflow: "visible" }}>
+        {/* Connection lines */}
+        <line className="jcp-er-conn" x1="140" y1="100" x2="280" y2="190" stroke="#3635F1" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.25"/>
+        <line className="jcp-er-conn" x1="420" y1="100" x2="280" y2="190" stroke="#6366F1" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.25"/>
+        <line className="jcp-er-conn" x1="140" y1="280" x2="280" y2="190" stroke="#0891B2" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.25"/>
+        <line className="jcp-er-conn" x1="420" y1="280" x2="280" y2="190" stroke="#059669" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.25"/>
+        <line className="jcp-er-conn" x1="140" y1="100" x2="420" y2="100" stroke="#3635F1" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.18"/>
+        <line className="jcp-er-conn" x1="140" y1="280" x2="420" y2="280" stroke="#0891B2" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.18"/>
+
+        {/* Travelling dots */}
+        <circle className="jcp-er-t0" r="4" fill="#3635F1" opacity="0.7"/>
+        <circle className="jcp-er-t1" r="4" fill="#6366F1" opacity="0.7"/>
+        <circle className="jcp-er-t2" r="4" fill="#0891B2" opacity="0.7"/>
+        <circle className="jcp-er-t3" r="4" fill="#059669" opacity="0.7"/>
+        <circle className="jcp-er-t4" r="3" fill="#3635F1" opacity="0.5"/>
+        <circle className="jcp-er-t5" r="3" fill="#0891B2" opacity="0.5"/>
+
+        {/* ── Primary DC ── 140, 100 */}
+        <rect x="108" y="68" width="64" height="64" rx="14" fill="#FFFFFF" stroke="#3635F130" strokeWidth="1.5"/>
+        {/* Server icon */}
+        <g transform="translate(126,82)" fill="none" stroke="#3635F1" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="0" y="0" width="28" height="10" rx="2" fill="#3635F1" fillOpacity="0.1"/>
+          <rect x="0" y="14" width="28" height="10" rx="2" fill="#3635F1" fillOpacity="0.1"/>
+          <circle cx="4" cy="5" r="1.5" fill="#3635F1"/>
+          <circle cx="4" cy="19" r="1.5" fill="#3635F1"/>
+          <line x1="10" y1="5" x2="22" y2="5"/>
+          <line x1="10" y1="19" x2="22" y2="19"/>
+        </g>
+        <text fontSize="11" fill="#374151" textAnchor="middle" x="140" y="148" fontFamily="inherit" fontWeight="600">Primary DC</text>
+        <circle cx="140" cy="158" r="4" fill="#10B981"/>
+
+        {/* ── Failover DC ── 420, 100 */}
+        <rect x="388" y="68" width="64" height="64" rx="14" fill="#FFFFFF" stroke="#6366F130" strokeWidth="1.5"/>
+        <g transform="translate(406,82)" fill="none" stroke="#6366F1" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="0" y="0" width="28" height="10" rx="2" fill="#6366F1" fillOpacity="0.1"/>
+          <rect x="0" y="14" width="28" height="10" rx="2" fill="#6366F1" fillOpacity="0.1"/>
+          <circle cx="4" cy="5" r="1.5" fill="#6366F1"/>
+          <circle cx="4" cy="19" r="1.5" fill="#6366F1"/>
+          <line x1="10" y1="5" x2="22" y2="5"/>
+          <line x1="10" y1="19" x2="22" y2="19"/>
+        </g>
+        <text fontSize="11" fill="#374151" textAnchor="middle" x="420" y="148" fontFamily="inherit" fontWeight="600">Failover DC</text>
+        <circle cx="420" cy="158" r="4" fill="#10B981"/>
+
+        {/* ── Global CDN ── 280, 190 (centre hub) */}
+        <rect x="244" y="154" width="72" height="72" rx="16" fill="#FFFFFF" stroke="#7C3AED30" strokeWidth="2"/>
+        {/* Globe icon */}
+        <g transform="translate(260,170)" fill="none" stroke="#7C3AED" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="20" cy="20" r="18" fill="#7C3AED" fillOpacity="0.08"/>
+          <ellipse cx="20" cy="20" rx="8" ry="18"/>
+          <line x1="2" y1="20" x2="38" y2="20"/>
+          <path d="M4 12 Q20 16 36 12"/>
+          <path d="M4 28 Q20 24 36 28"/>
+        </g>
+        <text fontSize="11" fill="#374151" textAnchor="middle" x="280" y="242" fontFamily="inherit" fontWeight="600">Global CDN</text>
+        <circle cx="280" cy="252" r="4" fill="#10B981"/>
+
+        {/* ── Dark Store ── 140, 280 */}
+        <rect x="108" y="248" width="64" height="64" rx="14" fill="#FFFFFF" stroke="#0891B230" strokeWidth="1.5"/>
+        {/* Store icon */}
+        <g transform="translate(126,262)" fill="none" stroke="#0891B2" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2" y="12" width="24" height="14" rx="1.5" fill="#0891B2" fillOpacity="0.1"/>
+          <path d="M0 12 L3.5 3 h21 l3.5 9"/>
+          <path d="M0 12 Q3.5 17 7 12 Q10.5 7 14 12 Q17.5 17 21 12 Q24.5 7 28 12"/>
+          <rect x="10" y="17" width="8" height="9" rx="1" fill="#0891B2" fillOpacity="0.2"/>
+        </g>
+        <text fontSize="11" fill="#374151" textAnchor="middle" x="140" y="328" fontFamily="inherit" fontWeight="600">Dark Store</text>
+        <circle cx="140" cy="338" r="4" fill="#10B981"/>
+
+        {/* ── 3PL Partner ── 420, 280 */}
+        <rect x="388" y="248" width="64" height="64" rx="14" fill="#FFFFFF" stroke="#05966930" strokeWidth="1.5"/>
+        {/* Truck icon */}
+        <g transform="translate(404,262)" fill="none" stroke="#059669" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="0" y="6" width="20" height="14" rx="2" fill="#059669" fillOpacity="0.1"/>
+          <path d="M20 10 L28 10 L28 20 L20 20"/>
+          <path d="M20 12 L26 12 L26 20"/>
+          <circle cx="5" cy="22" r="2.5" fill="#059669" fillOpacity="0.3"/>
+          <circle cx="23" cy="22" r="2.5" fill="#059669" fillOpacity="0.3"/>
+        </g>
+        <text fontSize="11" fill="#374151" textAnchor="middle" x="420" y="328" fontFamily="inherit" fontWeight="600">3PL Partner</text>
+        <circle cx="420" cy="338" r="4" fill="#10B981"/>
+      </svg>
+
+      {/* Metrics row */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginTop: 8 }}>
+        {[
+          { label: "Uptime SLA", val: "99.9%",  color: "#10B981" },
+          { label: "Regions",    val: "3+",     color: "#3635F1" },
+          { label: "Latency",    val: "< 50ms", color: "#0891B2" },
+        ].map(m => (
+          <div key={m.label} style={{ background: "#FFFFFF", border: "1px solid #E5E7EB", borderRadius: 12, padding: "8px 4px", textAlign: "center" }}>
+            <div style={{ fontSize: 13, fontWeight: 800, color: m.color }}>{m.val}</div>
+            <div style={{ fontSize: 9, fontWeight: 500, color: "#9CA3AF", marginTop: 2 }}>{m.label}</div>
           </div>
         ))}
       </div>
