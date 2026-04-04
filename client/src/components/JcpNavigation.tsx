@@ -100,7 +100,6 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Editions 2024", href: "https://www.jiocommerce.io/editions/2024", description: "Previous year highlights", icon: <Calendar className="w-4 h-4" /> },
     ],
   },
-  { label: "Pricing", href: "/pricing" },
 ];
 
 // ─── Auth-aware CTA slot ──────────────────────────────────────────────────────
