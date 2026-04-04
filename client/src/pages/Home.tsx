@@ -998,6 +998,315 @@ function LiveDashboardPanel() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   LIGHT-TONED ANIMATED GRAPHICS — Hero, AI Commerce Engine, Enterprise Ready
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/**
+ * HeroCommerceGraphic — light-toned animated commerce dashboard for the Hero section.
+ */
+function HeroCommerceGraphic() {
+  const [gmv, setGmv] = useState(2487);
+  const [orders, setOrders] = useState(1840);
+  const [conv, setConv] = useState(4.2);
+  const [orderIdx, setOrderIdx] = useState(0);
+  const [barPhase, setBarPhase] = useState(0);
+  const orderRows = [
+    { id: "#8841", city: "Mumbai",    status: "Dispatched", color: "#10B981" },
+    { id: "#8840", city: "Delhi",     status: "Processing", color: "#3635F1" },
+    { id: "#8839", city: "Bengaluru", status: "Delivered",  color: "#059669" },
+    { id: "#8838", city: "Chennai",   status: "Pending",    color: "#F59E0B" },
+    { id: "#8837", city: "Kolkata",   status: "Dispatched", color: "#10B981" },
+  ];
+  const barBase = [62, 78, 55, 90, 71, 95, 68, 88, 74, 100, 82, 91];
+  const barLabels = ["J","F","M","A","M","J","J","A","S","O","N","D"];
+  useEffect(() => {
+    const t1 = setInterval(() => setGmv(v => v + Math.floor(Math.random() * 5 + 1)), 3000);
+    const t2 = setInterval(() => setOrders(v => v + Math.floor(Math.random() * 3 + 1)), 2500);
+    const t3 = setInterval(() => setConv(v => parseFloat((v + (Math.random() > 0.5 ? 0.01 : -0.01)).toFixed(2))), 4000);
+    const t4 = setInterval(() => setOrderIdx(v => (v + 1) % orderRows.length), 3500);
+    const t5 = setInterval(() => setBarPhase(v => v + 1), 6000);
+    return () => { clearInterval(t1); clearInterval(t2); clearInterval(t3); clearInterval(t4); clearInterval(t5); };
+  }, []);
+  const visibleOrders = [orderRows[orderIdx % orderRows.length], orderRows[(orderIdx + 1) % orderRows.length]];
+  const kpis = [
+    { label: "GMV Today",    val: `\u20b9${(gmv / 100).toFixed(2)} Cr`, color: "#3635F1" },
+    { label: "Order Volume", val: `${(orders / 100).toFixed(2)}L`,        color: "#059669" },
+    { label: "Conversion",   val: `${conv.toFixed(2)}%`,                  color: "#7C3AED" },
+    { label: "Fulfillment",  val: "99.2%",                                color: "#0891B2" },
+  ];
+  return (
+    <div className="w-full" style={{ background: "#F8F9FF", borderRadius: 20, padding: 16, fontFamily: 'var(--jio-font,"Inter",sans-serif)' }}>
+      {/* App bar */}
+      <div className="flex items-center gap-2 mb-3 pb-3" style={{ borderBottom: "1px solid #EEF0FF" }}>
+        <div className="flex gap-1">
+          <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#FCA5A5" }} />
+          <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#FCD34D" }} />
+          <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#6EE7B7" }} />
+        </div>
+        <div className="flex gap-1.5 ml-2">
+          {["E-Commerce","In-Store","Order Mgmt","Catalog"].map((tab, i) => (
+            <span key={tab} className="text-[10px] font-semibold px-2 py-0.5 rounded-full" style={{
+              background: i === 0 ? "#3635F1" : "transparent",
+              color: i === 0 ? "#fff" : "#9CA3AF",
+            }}>{tab}</span>
+          ))}
+        </div>
+        <div className="ml-auto flex items-center gap-1">
+          <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: "#10B981" }}
+            animate={{ scale: [1, 1.6, 1], opacity: [1, 0.5, 1] }}
+            transition={{ duration: 1.4, repeat: Infinity }} />
+          <span className="text-[10px] font-semibold" style={{ color: "#10B981" }}>LIVE</span>
+        </div>
+      </div>
+      {/* KPI row */}
+      <div className="grid grid-cols-4 gap-2 mb-3">
+        {kpis.map(k => (
+          <div key={k.label} className="rounded-xl p-2.5" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(54,53,241,0.06)" }}>
+            <div className="text-[9px] font-medium mb-0.5" style={{ color: "#9CA3AF" }}>{k.label}</div>
+            <motion.div className="text-xs font-extrabold" style={{ color: k.color }}
+              key={k.val} initial={{ y: -4, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.3 }}>
+              {k.val}
+            </motion.div>
+          </div>
+        ))}
+      </div>
+      {/* Charts row */}
+      <div className="flex gap-2 mb-3">
+        <div className="flex-1 rounded-xl p-3" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(54,53,241,0.06)" }}>
+          <div className="text-[9px] font-semibold mb-2" style={{ color: "#9CA3AF" }}>Revenue Trend (Last 30 Days)</div>
+          <div className="flex items-end gap-0.5" style={{ height: 56 }}>
+            {barBase.map((h, i) => (
+              <motion.div key={i} className="flex-1 rounded-t-sm"
+                style={{ background: `linear-gradient(to top, #3635F1, #818CF8)`, transformOrigin: "bottom" }}
+                animate={{ scaleY: [h/100 * 0.8, h/100, h/100 * 0.9, h/100] }}
+                transition={{ duration: 6 + (i % 3), delay: (i * 0.15 + barPhase * 0.3) % 2, repeat: Infinity, ease: "easeInOut" }}
+                initial={{ scaleY: h / 100 }}
+              />
+            ))}
+          </div>
+          <div className="flex justify-between mt-1">
+            {barLabels.map((l, idx) => <div key={idx} className="flex-1 text-center" style={{ fontSize: 7, color: "#D1D5DB" }}>{l}</div>)}
+          </div>
+        </div>
+        <div className="w-24 rounded-xl p-2 flex flex-col items-center justify-center" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(54,53,241,0.06)" }}>
+          <div className="text-[9px] font-semibold mb-1" style={{ color: "#9CA3AF" }}>Fulfillment</div>
+          <svg width="72" height="44" viewBox="0 0 100 60">
+            <path d="M 12 52 A 38 38 0 0 1 88 52" fill="none" stroke="#EEF0FF" strokeWidth="8" strokeLinecap="round" />
+            <motion.path d="M 12 52 A 38 38 0 0 1 88 52" fill="none" stroke="#3635F1" strokeWidth="8" strokeLinecap="round"
+              strokeDasharray="120"
+              animate={{ strokeDashoffset: [120 - 0.985 * 120, 120 - 0.992 * 120, 120 - 0.988 * 120, 120 - 0.992 * 120] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </svg>
+          <div className="text-sm font-extrabold" style={{ color: "#3635F1" }}>99.2%</div>
+          <div style={{ fontSize: 8, color: "#9CA3AF" }}>on-time rate</div>
+        </div>
+      </div>
+      {/* Live order feed */}
+      <div className="rounded-xl p-3" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(54,53,241,0.06)" }}>
+        <div className="flex items-center gap-1.5 mb-2">
+          <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: "#10B981" }}
+            animate={{ scale: [1, 1.5, 1], opacity: [1, 0.4, 1] }}
+            transition={{ duration: 1.2, repeat: Infinity }} />
+          <span className="text-[9px] font-semibold" style={{ color: "#9CA3AF" }}>Live Order Feed</span>
+        </div>
+        <div className="grid grid-cols-4 gap-1 mb-1.5">
+          {["Order ID","Customer","City","Status"].map(h => (
+            <div key={h} className="text-[8px] font-semibold" style={{ color: "#D1D5DB" }}>{h}</div>
+          ))}
+        </div>
+        <AnimatePresence mode="popLayout">
+          {visibleOrders.map(o => (
+            <motion.div key={o.id}
+              initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }}
+              transition={{ duration: 0.4 }}
+              className="grid grid-cols-4 gap-1 py-1.5" style={{ borderTop: "1px solid #F3F4F6" }}>
+              <span className="text-[9px] font-mono font-bold" style={{ color: "#6B7280" }}>{o.id}</span>
+              <span className="text-[9px]" style={{ color: "#6B7280" }}>—</span>
+              <span className="text-[9px]" style={{ color: "#6B7280" }}>{o.city}</span>
+              <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full text-center" style={{ background: o.color + "18", color: o.color }}>{o.status}</span>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * AICommerceGraphic — light-toned animated AI engine hub diagram.
+ */
+function AICommerceGraphic() {
+  const modules = [
+    { label: "Demand Forecasting",  metric: "40%", sub: "fewer stockouts",    angle: 210, color: "#6366F1" },
+    { label: "Personalisation",     metric: "2×",  sub: "conversion",         angle: 270, color: "#8B5CF6" },
+    { label: "Route Optimisation",  metric: "15%", sub: "logistics savings",  angle: 330, color: "#0891B2" },
+    { label: "Catalog AI",          metric: "30%", sub: "faster indexing",    angle: 30,  color: "#7C3AED" },
+    { label: "Pricing Intelligence",metric: "10%", sub: "margin improvement", angle: 90,  color: "#6366F1" },
+    { label: "Fraud Detection",     metric: "95%", sub: "accuracy",           angle: 150, color: "#059669" },
+  ];
+  const cx = 50, cy = 50, r = 36;
+  const toXY = (angleDeg: number) => ({
+    x: cx + r * Math.cos((angleDeg - 90) * Math.PI / 180),
+    y: cy + r * Math.sin((angleDeg - 90) * Math.PI / 180),
+  });
+  return (
+    <div className="w-full relative" style={{ background: "linear-gradient(135deg, #F8F9FF 0%, #F0F4FF 100%)", borderRadius: 20, padding: 20, minHeight: 340, fontFamily: 'var(--jio-font,"Inter",sans-serif)' }}>
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" style={{ pointerEvents: "none" }}>
+        {modules.map((m, i) => {
+          const pos = toXY(m.angle);
+          return (
+            <g key={i}>
+              <line x1={cx} y1={cy} x2={pos.x} y2={pos.y} stroke={m.color} strokeWidth="0.4" strokeOpacity="0.25" strokeDasharray="1.5 1.5" />
+              <motion.circle r="0.8" fill={m.color} fillOpacity="0.7"
+                animate={{ offsetDistance: ["0%", "100%"] }}
+                style={{ offsetPath: `path('M ${cx} ${cy} L ${pos.x} ${pos.y}')` } as any}
+                transition={{ duration: 2 + (i * 0.4), repeat: Infinity, ease: "linear", delay: i * 0.35 }}
+              />
+            </g>
+          );
+        })}
+        <motion.circle cx={cx} cy={cy} r="5" fill="#3635F1" fillOpacity="0.08"
+          animate={{ r: [5, 7, 5] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} />
+      </svg>
+      <div className="absolute" style={{ left: "50%", top: "50%", transform: "translate(-50%, -50%)", zIndex: 10 }}>
+        <motion.div
+          className="flex flex-col items-center justify-center rounded-2xl"
+          style={{ width: 80, height: 80, background: "linear-gradient(135deg, #3635F1, #6366F1)", boxShadow: "0 4px 24px rgba(54,53,241,0.25)" }}
+          animate={{ boxShadow: ["0 4px 24px rgba(54,53,241,0.2)", "0 6px 32px rgba(54,53,241,0.35)", "0 4px 24px rgba(54,53,241,0.2)"] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Brain className="w-7 h-7 text-white mb-1" />
+          <span className="text-[9px] font-bold text-white text-center leading-tight">JCP AI<br/>Engine</span>
+        </motion.div>
+      </div>
+      {modules.map((m, i) => {
+        const pos = toXY(m.angle);
+        return (
+          <motion.div key={i}
+            className="absolute flex flex-col rounded-xl px-2.5 py-2"
+            style={{
+              left: `${pos.x}%`, top: `${pos.y}%`,
+              transform: "translate(-50%, -50%)",
+              background: "#FFFFFF",
+              border: `1px solid ${m.color}22`,
+              boxShadow: `0 2px 12px ${m.color}18`,
+              minWidth: 80, zIndex: 5,
+            }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: i * 0.1, duration: 0.5 }}
+            whileHover={{ scale: 1.05, boxShadow: `0 4px 20px ${m.color}30` }}
+          >
+            <div className="text-[8px] font-medium mb-0.5" style={{ color: "#9CA3AF" }}>{m.label}</div>
+            <div className="text-sm font-extrabold" style={{ color: m.color }}>{m.metric}</div>
+            <div className="text-[8px]" style={{ color: "#6B7280" }}>{m.sub}</div>
+          </motion.div>
+        );
+      })}
+      <motion.div
+        className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full"
+        style={{ background: "rgba(54,53,241,0.08)", border: "1px solid rgba(54,53,241,0.15)" }}
+        animate={{ opacity: [1, 0.6, 1] }} transition={{ duration: 2, repeat: Infinity }}
+      >
+        <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: "#3635F1" }}
+          animate={{ scale: [1, 1.5, 1] }} transition={{ duration: 1.2, repeat: Infinity }} />
+        <span className="text-[9px] font-bold" style={{ color: "#3635F1" }}>AI ACTIVE</span>
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * EnterpriseReadyGraphic — light-toned animated infrastructure diagram.
+ */
+function EnterpriseReadyGraphic() {
+  const nodes = [
+    { label: "Primary DC",  icon: Server, color: "#3635F1", x: "20%", y: "25%" },
+    { label: "Failover DC", icon: Server, color: "#6366F1", x: "75%", y: "25%" },
+    { label: "Dark Store",  icon: Store,  color: "#0891B2", x: "20%", y: "70%" },
+    { label: "3PL Partner", icon: Truck,  color: "#059669", x: "75%", y: "70%" },
+    { label: "Global CDN",  icon: Globe,  color: "#7C3AED", x: "48%", y: "47%" },
+  ];
+  const connections = [
+    { from: 0, to: 4 }, { from: 1, to: 4 }, { from: 2, to: 4 }, { from: 3, to: 4 },
+    { from: 0, to: 1 }, { from: 2, to: 3 },
+  ];
+  const metrics = [
+    { label: "Uptime SLA",  val: "99.9%",  color: "#10B981" },
+    { label: "Regions",     val: "3+",     color: "#3635F1" },
+    { label: "Latency",     val: "< 50ms", color: "#0891B2" },
+  ];
+  return (
+    <div className="w-full relative" style={{ background: "linear-gradient(135deg, #F0FDF8 0%, #F0F4FF 100%)", borderRadius: 20, padding: 16, minHeight: 340, fontFamily: 'var(--jio-font,"Inter",sans-serif)' }}>
+      <div className="flex items-center justify-between mb-3">
+        <span className="text-[10px] font-bold" style={{ color: "#6B7280" }}>Infrastructure Overview</span>
+        <motion.div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full" style={{ background: "rgba(16,185,129,0.1)" }}
+          animate={{ opacity: [1, 0.6, 1] }} transition={{ duration: 2, repeat: Infinity }}>
+          <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: "#10B981" }}
+            animate={{ scale: [1, 1.5, 1] }} transition={{ duration: 1.2, repeat: Infinity }} />
+          <span className="text-[9px] font-bold" style={{ color: "#10B981" }}>ALL SYSTEMS OPERATIONAL</span>
+        </motion.div>
+      </div>
+      <div className="relative" style={{ height: 220 }}>
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ pointerEvents: "none" }}>
+          {connections.map((c, i) => {
+            const a = nodes[c.from], b = nodes[c.to];
+            const x1 = parseFloat(a.x), y1 = parseFloat(a.y);
+            const x2 = parseFloat(b.x), y2 = parseFloat(b.y);
+            return (
+              <g key={i}>
+                <line x1={x1} y1={y1} x2={x2} y2={y2}
+                  stroke={a.color} strokeWidth="0.5" strokeOpacity="0.2" strokeDasharray="2 2" />
+                <motion.circle r="0.9" fill={a.color} fillOpacity="0.6"
+                  animate={{ offsetDistance: ["0%", "100%"] }}
+                  style={{ offsetPath: `path('M ${x1} ${y1} L ${x2} ${y2}')` } as any}
+                  transition={{ duration: 2.5 + i * 0.3, repeat: Infinity, ease: "linear", delay: i * 0.4 }}
+                />
+              </g>
+            );
+          })}
+        </svg>
+        {nodes.map((n, i) => {
+          const Icon = n.icon;
+          return (
+            <motion.div key={i}
+              className="absolute flex flex-col items-center"
+              style={{ left: n.x, top: n.y, transform: "translate(-50%, -50%)", zIndex: 5 }}
+              initial={{ opacity: 0, scale: 0.7 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: i * 0.12, duration: 0.5 }}
+            >
+              <motion.div
+                className="w-10 h-10 rounded-xl flex items-center justify-center mb-1"
+                style={{ background: "#FFFFFF", border: `1.5px solid ${n.color}30`, boxShadow: `0 2px 10px ${n.color}18` }}
+                animate={{ boxShadow: [`0 2px 10px ${n.color}15`, `0 4px 18px ${n.color}28`, `0 2px 10px ${n.color}15`] }}
+                transition={{ duration: 3 + i * 0.5, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <Icon className="w-4 h-4" style={{ color: n.color }} />
+              </motion.div>
+              <span className="text-[8px] font-semibold text-center leading-tight" style={{ color: "#6B7280", maxWidth: 50 }}>{n.label}</span>
+              <motion.div className="w-1.5 h-1.5 rounded-full mt-0.5" style={{ background: "#10B981" }}
+                animate={{ scale: [1, 1.4, 1], opacity: [1, 0.5, 1] }}
+                transition={{ duration: 1.8 + i * 0.2, repeat: Infinity }}
+              />
+            </motion.div>
+          );
+        })}
+      </div>
+      <div className="grid grid-cols-3 gap-2 mt-2">
+        {metrics.map(m => (
+          <div key={m.label} className="rounded-xl p-2.5 text-center" style={{ background: "#FFFFFF", border: "1px solid #E5E7EB", boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
+            <div className="text-xs font-extrabold" style={{ color: m.color }}>{m.val}</div>
+            <div className="text-[9px] font-medium" style={{ color: "#9CA3AF" }}>{m.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    CHAPTER NAV CONFIG
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -2189,8 +2498,8 @@ export default function Home() {
                       <Activity className="w-3 h-3" /> LIVE
                     </motion.div>
                   </div>
-                  <div className="h-full" style={{ height: "calc(100% - 40px)" }}>
-                    <LiveDashboardPanel />
+                  <div className="h-full overflow-auto" style={{ height: "calc(100% - 40px)" }}>
+                    <HeroCommerceGraphic />
                   </div>
                 </div>
               </TiltCard>
@@ -2258,7 +2567,7 @@ export default function Home() {
         title="AI that works for your business, not the other way around"
         subtext="JCP's AI layer is embedded across every module — from demand forecasting to personalised recommendations — so intelligence is built in, not bolted on."
         imagePosition="right"
-        image={`${CDN}/ai-commerce-YQoJqRKPTm5htSUR4BewFH.webp`}
+        imageNode={<AICommerceGraphic />}
         primaryCta={{ label: "Explore AI Engine", href: "/ai-commerce-engine" }}
         pointers={[
           { title: "Predict & optimise inventory", subtext: "Reduce stockouts by up to 40% with demand forecasting." },
@@ -2497,7 +2806,7 @@ export default function Home() {
         title="The platform built for India's most demanding brands"
         subtext="From 500-store retail networks to hyperlocal delivery at scale — JCP is engineered for the complexity of enterprise commerce."
         imagePosition="left"
-        image={`${CDN}/platform-overview-W7dUJbx3BPYHCGBm24uejq.webp`}
+        imageNode={<EnterpriseReadyGraphic />}
         primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "View case studies", href: "/case-studies" }}
         pointers={[

@@ -2,12 +2,13 @@ import React, { useState } from 'react';
 import { JioButton } from '../Foundation';
 import type { FiftyFiftyProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
-export function FiftyFifty({ imagePosition='right', device='desktop', showHeader=true, showSelectorTab=false, showPointer=true, showInlineButton=false, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, image, tabs=[], activeTabId: activeTabIdProp, pointers=[], inlineCta, overlays, floatingBadge }: FiftyFiftyProps & { overlays?: React.ReactNode; floatingBadge?: React.ReactNode }) {
+export function FiftyFifty({ imagePosition='right', device='desktop', showHeader=true, showSelectorTab=false, showPointer=true, showInlineButton=false, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, image, imageNode, tabs=[], activeTabId: activeTabIdProp, pointers=[], inlineCta, overlays, floatingBadge }: FiftyFiftyProps & { overlays?: React.ReactNode; floatingBadge?: React.ReactNode }) {
   const [activeTab, setActiveTab] = useState(activeTabIdProp??tabs[0]?.id??'');
   const vp = device==='mobile'?40:80;
   const isImgLeft = imagePosition==='left';
   const contentOrder = isImgLeft ? 'lg:order-2' : 'lg:order-1';
   const imageOrder = isImgLeft ? 'lg:order-1' : 'lg:order-2';
+  const hasMedia = image || imageNode;
   return (
     <section style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -27,10 +28,10 @@ export function FiftyFifty({ imagePosition='right', device='desktop', showHeader
             </div>}
             {showInlineButton&&inlineCta&&<div className="mt-1"><JioButton type="secondary" size="small" variant="icon-right" label={inlineCta.label} href={inlineCta.href} rightIcon={<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>} className="border-0 px-0 text-[var(--jio-color-primary)] hover:bg-transparent hover:underline" /></div>}
           </div>
-          {/* Image side */}
-          {image&&<div className={`relative ${imageOrder}`}>
+          {/* Image / imageNode side */}
+          {hasMedia&&<div className={`relative ${imageOrder}`}>
             <div className="rounded-3xl overflow-hidden relative" style={{borderRadius:24,background:'var(--jio-color-bg-soft)'}}>
-              <img src={image} alt={title} className="w-full h-auto block"/>
+              {imageNode ? imageNode : <img src={image} alt={title} className="w-full h-auto block"/>}
               {overlays}
             </div>
             {floatingBadge}

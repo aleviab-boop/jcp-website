@@ -124,7 +124,8 @@ export interface FiftyFiftyProps {
   subtext?: string;
   primaryCta?: CtaButton;
   secondaryCta?: CtaButton;
-  image: string;
+  image?: string;
+  imageNode?: ReactNode;
   tabs?: { id: string; label: string }[];
   activeTabId?: string;
   pointers?: { title: string; subtext?: string }[];

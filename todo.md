@@ -1114,3 +1114,17 @@
 ## Restore Missing Homepage Sections
 - [x] Restore What's New in JCP section to homepage (before Banner CTA)
 - [x] Restore Blog section to homepage (before Banner CTA)
+
+## Light-Toned Animated Graphics Replacement
+- [ ] Replace dark mock-dashboard in Platform In Action section with light animated graphic
+- [ ] Replace dark AI network graphic in AI Commerce Engine 50:50 with light animated graphic
+- [ ] Replace dark dashboard mock in Enterprise Ready 50:50 with light animated graphic
+
+## Light-Toned Animated Graphics Replacement
+- [x] Add imageNode prop support to FiftyFifty component and types
+- [x] Build HeroCommerceGraphic: light-toned animated dashboard (KPI cards, bar chart, gauge, live order feed)
+- [x] Build AICommerceGraphic: light-toned animated AI engine hub (SVG nodes, travelling dots, module cards)
+- [x] Build EnterpriseReadyGraphic: light-toned animated infrastructure diagram (server nodes, connections, metrics)
+- [x] Replace LiveDashboardPanel with HeroCommerceGraphic in Hero section
+- [x] Replace dark CDN ai-commerce image with AICommerceGraphic in AI Commerce Engine FiftyFifty
+- [x] Replace dark CDN platform-overview image with EnterpriseReadyGraphic in Enterprise Ready FiftyFifty
