@@ -1131,6 +1131,3 @@
 
 ## AICommerceGraphic Alignment Fix
 - [x] Rewrite AICommerceGraphic with fixed pixel canvas layout so module cards are evenly distributed around the central hub
-
-## Hero Orbit-Dot Animation
-- [x] Replace HeroCommerceGraphic with orbit-dot animation from provided HTML file (light colour tones)

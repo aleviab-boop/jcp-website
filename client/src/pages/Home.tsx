@@ -1002,124 +1002,133 @@ function LiveDashboardPanel() {
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /**
- * HeroOrbitGraphic — Sell → Fulfil → Optimise orbit-dot animation (light tones).
- * Three circles connected by curved dashed arcs with an orbit dot travelling the full path.
+ * HeroCommerceGraphic — light-toned animated commerce dashboard for the Hero section.
  */
 function HeroCommerceGraphic() {
-  // No state needed — orbit dot runs via CSS animation continuously
-  // Stages: SELL, FULFIL, OPTIMISE
-  const stages = [
-    {
-      id: "sell", label: "SELL", sub: "Commerce", metric: "Conversion",
-      cx: 140, cy: 118, r: 50, rFill: 44,
-      color: "#6B63D8", fillOpacity: 0.13, textColor: "#3d3b8e", subColor: "#9895cc",
-      icon: (
-        <g transform="translate(126,105)" fill="none" stroke="#6B63D8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="2" y="12" width="24" height="14" rx="1.5" fill="#6B63D8" fillOpacity="0.18" stroke="#6B63D8"/>
-          <path d="M0 12 L3.5 3 h21 l3.5 9"/>
-          <path d="M0 12 Q3.5 17 7 12 Q10.5 7 14 12 Q17.5 17 21 12 Q24.5 7 28 12"/>
-          <rect x="10" y="17" width="8" height="9" rx="1" fill="#6B63D8" fillOpacity="0.25" stroke="#6B63D8"/>
-        </g>
-      ),
-    },
-    {
-      id: "fulfil", label: "FULFIL", sub: "Operations", metric: "On-time",
-      cx: 340, cy: 118, r: 55, rFill: 48,
-      color: "#4B45C2", fillOpacity: 0.75, textColor: "#fff", subColor: "#c8c6f0",
-      icon: (
-        <g transform="translate(326,104)" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M14 1 L27 8 L27 22 L14 29 L1 22 L1 8 Z" fill="#fff" fillOpacity="0.15"/>
-          <line x1="14" y1="1" x2="14" y2="29"/>
-          <path d="M1 8 L14 15 L27 8"/>
-          <path d="M7.5 4.5 L20.5 11.5"/>
-        </g>
-      ),
-    },
-    {
-      id: "optimise", label: "OPTIMISE", sub: "Growth", metric: "ROAS",
-      cx: 540, cy: 118, r: 50, rFill: 44,
-      color: "#9895D8", fillOpacity: 0.12, textColor: "#3d3b8e", subColor: "#9895cc",
-      icon: (
-        <g transform="translate(526,105)" fill="none" stroke="#6B63D8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="0" y1="26" x2="28" y2="26"/>
-          <rect x="1"  y="17" width="6"  height="9"  rx="1" fill="#6B63D8" fillOpacity="0.2"  stroke="#6B63D8"/>
-          <rect x="11" y="10" width="6"  height="16" rx="1" fill="#6B63D8" fillOpacity="0.3"  stroke="#6B63D8"/>
-          <rect x="21" y="3"  width="6"  height="23" rx="1" fill="#6B63D8" fillOpacity="0.45" stroke="#6B63D8"/>
-          <path d="M4 20 Q10 13 14 11 Q19 9 24 4" stroke="#6B63D8" strokeWidth="1.4" strokeDasharray="2 2" fill="none"/>
-        </g>
-      ),
-    },
+  const [gmv, setGmv] = useState(2487);
+  const [orders, setOrders] = useState(1840);
+  const [conv, setConv] = useState(4.2);
+  const [orderIdx, setOrderIdx] = useState(0);
+  const [barPhase, setBarPhase] = useState(0);
+  const orderRows = [
+    { id: "#8841", city: "Mumbai",    status: "Dispatched", color: "#10B981" },
+    { id: "#8840", city: "Delhi",     status: "Processing", color: "#3635F1" },
+    { id: "#8839", city: "Bengaluru", status: "Delivered",  color: "#059669" },
+    { id: "#8838", city: "Chennai",   status: "Pending",    color: "#F59E0B" },
+    { id: "#8837", city: "Kolkata",   status: "Dispatched", color: "#10B981" },
   ];
-
-  // Orbit dot path (CSS offset-path) — same as HTML source
-  const orbitPath = "M 135 118 Q 295 48 345 118 Q 495 48 545 118 Q 340 218 135 142";
-
+  const barBase = [62, 78, 55, 90, 71, 95, 68, 88, 74, 100, 82, 91];
+  const barLabels = ["J","F","M","A","M","J","J","A","S","O","N","D"];
+  useEffect(() => {
+    const t1 = setInterval(() => setGmv(v => v + Math.floor(Math.random() * 5 + 1)), 3000);
+    const t2 = setInterval(() => setOrders(v => v + Math.floor(Math.random() * 3 + 1)), 2500);
+    const t3 = setInterval(() => setConv(v => parseFloat((v + (Math.random() > 0.5 ? 0.01 : -0.01)).toFixed(2))), 4000);
+    const t4 = setInterval(() => setOrderIdx(v => (v + 1) % orderRows.length), 3500);
+    const t5 = setInterval(() => setBarPhase(v => v + 1), 6000);
+    return () => { clearInterval(t1); clearInterval(t2); clearInterval(t3); clearInterval(t4); clearInterval(t5); };
+  }, []);
+  const visibleOrders = [orderRows[orderIdx % orderRows.length], orderRows[(orderIdx + 1) % orderRows.length]];
+  const kpis = [
+    { label: "GMV Today",    val: `\u20b9${(gmv / 100).toFixed(2)} Cr`, color: "#3635F1" },
+    { label: "Order Volume", val: `${(orders / 100).toFixed(2)}L`,        color: "#059669" },
+    { label: "Conversion",   val: `${conv.toFixed(2)}%`,                  color: "#7C3AED" },
+    { label: "Fulfillment",  val: "99.2%",                                color: "#0891B2" },
+  ];
   return (
-    <div className="w-full" style={{
-      background: "linear-gradient(135deg, #F4F4FF 0%, #EEF0FF 100%)",
-      borderRadius: 20, overflow: "hidden",
-      fontFamily: 'var(--jio-font,"Inter",sans-serif)',
-      padding: "24px 16px 16px",
-    }}>
-      <style>{`
-        @keyframes jcp-ripple { 0%{transform:scale(0.85);opacity:0.55} 100%{transform:scale(1.45);opacity:0} }
-        @keyframes jcp-pulse  { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.07);opacity:0.82} }
-        @keyframes jcp-dashflow { to{stroke-dashoffset:-24} }
-        @keyframes jcp-orbit {
-          0%   { offset-distance:0% }
-          100% { offset-distance:100% }
-        }
-        .jcp-orbit-dot {
-          offset-path: path('M 135 118 Q 295 48 345 118 Q 495 48 545 118 Q 340 218 135 142');
-          offset-distance: 0%;
-          animation: jcp-orbit 2.4s linear infinite;
-        }
-        .jcp-conn { animation: jcp-dashflow 0.7s linear infinite; }
-        .jcp-conn-rev { animation: jcp-dashflow 1.2s linear infinite reverse; }
-        .jcp-ripple1 { animation: jcp-ripple 1.6s ease-out infinite; }
-        .jcp-ripple2 { animation: jcp-ripple 1.6s ease-out infinite 0.5s; }
-        .jcp-pulse-fill { animation: jcp-pulse 1.6s ease-in-out infinite; }
-      `}</style>
-
-      <svg viewBox="0 0 680 260" width="100%" style={{ display: "block", overflow: "visible" }}>
-        <defs>
-          <marker id="jcp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M2 1L8 5L2 9" fill="none" stroke="#6B63D8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </marker>
-        </defs>
-
-        {/* Connector arcs */}
-        <path className="jcp-conn" d="M 235 118 Q 295 68 345 118" fill="none" stroke="#6B63D8" strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#jcp-arr)" opacity="0.5"/>
-        <path className="jcp-conn" d="M 435 118 Q 495 68 545 118" fill="none" stroke="#6B63D8" strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#jcp-arr)" opacity="0.5"/>
-        <path className="jcp-conn-rev" d="M 545 142 Q 340 215 135 142" fill="none" stroke="#6B63D8" strokeWidth="1" strokeDasharray="4 4" markerEnd="url(#jcp-arr)" opacity="0.3"/>
-
-        {/* Stages */}
-        {stages.map((s, i) => (
-          <g key={s.id}>
-            {/* Ripple rings */}
-            <circle className="jcp-ripple1" cx={s.cx} cy={s.cy} r={s.r} fill="none" stroke={s.color} strokeWidth="1.5" opacity="0"/>
-            <circle className="jcp-ripple2" cx={s.cx} cy={s.cy} r={s.r} fill="none" stroke={s.color} strokeWidth="1"   opacity="0"/>
-            {/* Outer ring */}
-            <circle cx={s.cx} cy={s.cy} r={s.r} fill="none" stroke={s.color} strokeWidth="2" opacity="0.55"/>
-            {/* Fill circle */}
-            <circle className="jcp-pulse-fill" cx={s.cx} cy={s.cy} r={s.rFill} fill={s.color} opacity={s.fillOpacity}/>
-            {/* Icon */}
-            {s.icon}
-            {/* Labels */}
-            <text fontSize="11" fill={s.color} textAnchor="middle" x={s.cx} y={s.cy - 62} fontFamily="inherit" letterSpacing="2" fontWeight="500">{s.label}</text>
-            <text fontSize="13" fill={s.textColor} textAnchor="middle" x={s.cx} y={s.cy + 66} fontFamily="inherit" fontWeight="500">{s.sub}</text>
-            <text fontSize="11" fill={s.subColor}  textAnchor="middle" x={s.cx} y={s.cy + 81} fontFamily="inherit">{s.metric}</text>
-          </g>
+    <div className="w-full" style={{ background: "#F8F9FF", borderRadius: 20, padding: 16, fontFamily: 'var(--jio-font,"Inter",sans-serif)' }}>
+      {/* App bar */}
+      <div className="flex items-center gap-2 mb-3 pb-3" style={{ borderBottom: "1px solid #EEF0FF" }}>
+        <div className="flex gap-1">
+          <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#FCA5A5" }} />
+          <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#FCD34D" }} />
+          <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#6EE7B7" }} />
+        </div>
+        <div className="flex gap-1.5 ml-2">
+          {["E-Commerce","In-Store","Order Mgmt","Catalog"].map((tab, i) => (
+            <span key={tab} className="text-[10px] font-semibold px-2 py-0.5 rounded-full" style={{
+              background: i === 0 ? "#3635F1" : "transparent",
+              color: i === 0 ? "#fff" : "#9CA3AF",
+            }}>{tab}</span>
+          ))}
+        </div>
+        <div className="ml-auto flex items-center gap-1">
+          <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: "#10B981" }}
+            animate={{ scale: [1, 1.6, 1], opacity: [1, 0.5, 1] }}
+            transition={{ duration: 1.4, repeat: Infinity }} />
+          <span className="text-[10px] font-semibold" style={{ color: "#10B981" }}>LIVE</span>
+        </div>
+      </div>
+      {/* KPI row */}
+      <div className="grid grid-cols-4 gap-2 mb-3">
+        {kpis.map(k => (
+          <div key={k.label} className="rounded-xl p-2.5" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(54,53,241,0.06)" }}>
+            <div className="text-[9px] font-medium mb-0.5" style={{ color: "#9CA3AF" }}>{k.label}</div>
+            <motion.div className="text-xs font-extrabold" style={{ color: k.color }}
+              key={k.val} initial={{ y: -4, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.3 }}>
+              {k.val}
+            </motion.div>
+          </div>
         ))}
-
-        {/* Orbit dot */}
-        <circle className="jcp-orbit-dot" r="6" fill="#4B45C2" opacity="1"/>
-      </svg>
-
-      {/* Bottom caption */}
-      <p style={{ textAlign: "center", fontSize: 12, color: "#9895cc", marginTop: 8, marginBottom: 0 }}>
-        Sell · Fulfil · Optimise — powered by JCP
-      </p>
+      </div>
+      {/* Charts row */}
+      <div className="flex gap-2 mb-3">
+        <div className="flex-1 rounded-xl p-3" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(54,53,241,0.06)" }}>
+          <div className="text-[9px] font-semibold mb-2" style={{ color: "#9CA3AF" }}>Revenue Trend (Last 30 Days)</div>
+          <div className="flex items-end gap-0.5" style={{ height: 56 }}>
+            {barBase.map((h, i) => (
+              <motion.div key={i} className="flex-1 rounded-t-sm"
+                style={{ background: `linear-gradient(to top, #3635F1, #818CF8)`, transformOrigin: "bottom" }}
+                animate={{ scaleY: [h/100 * 0.8, h/100, h/100 * 0.9, h/100] }}
+                transition={{ duration: 6 + (i % 3), delay: (i * 0.15 + barPhase * 0.3) % 2, repeat: Infinity, ease: "easeInOut" }}
+                initial={{ scaleY: h / 100 }}
+              />
+            ))}
+          </div>
+          <div className="flex justify-between mt-1">
+            {barLabels.map((l, idx) => <div key={idx} className="flex-1 text-center" style={{ fontSize: 7, color: "#D1D5DB" }}>{l}</div>)}
+          </div>
+        </div>
+        <div className="w-24 rounded-xl p-2 flex flex-col items-center justify-center" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(54,53,241,0.06)" }}>
+          <div className="text-[9px] font-semibold mb-1" style={{ color: "#9CA3AF" }}>Fulfillment</div>
+          <svg width="72" height="44" viewBox="0 0 100 60">
+            <path d="M 12 52 A 38 38 0 0 1 88 52" fill="none" stroke="#EEF0FF" strokeWidth="8" strokeLinecap="round" />
+            <motion.path d="M 12 52 A 38 38 0 0 1 88 52" fill="none" stroke="#3635F1" strokeWidth="8" strokeLinecap="round"
+              strokeDasharray="120"
+              animate={{ strokeDashoffset: [120 - 0.985 * 120, 120 - 0.992 * 120, 120 - 0.988 * 120, 120 - 0.992 * 120] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </svg>
+          <div className="text-sm font-extrabold" style={{ color: "#3635F1" }}>99.2%</div>
+          <div style={{ fontSize: 8, color: "#9CA3AF" }}>on-time rate</div>
+        </div>
+      </div>
+      {/* Live order feed */}
+      <div className="rounded-xl p-3" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(54,53,241,0.06)" }}>
+        <div className="flex items-center gap-1.5 mb-2">
+          <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: "#10B981" }}
+            animate={{ scale: [1, 1.5, 1], opacity: [1, 0.4, 1] }}
+            transition={{ duration: 1.2, repeat: Infinity }} />
+          <span className="text-[9px] font-semibold" style={{ color: "#9CA3AF" }}>Live Order Feed</span>
+        </div>
+        <div className="grid grid-cols-4 gap-1 mb-1.5">
+          {["Order ID","Customer","City","Status"].map(h => (
+            <div key={h} className="text-[8px] font-semibold" style={{ color: "#D1D5DB" }}>{h}</div>
+          ))}
+        </div>
+        <AnimatePresence mode="popLayout">
+          {visibleOrders.map(o => (
+            <motion.div key={o.id}
+              initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }}
+              transition={{ duration: 0.4 }}
+              className="grid grid-cols-4 gap-1 py-1.5" style={{ borderTop: "1px solid #F3F4F6" }}>
+              <span className="text-[9px] font-mono font-bold" style={{ color: "#6B7280" }}>{o.id}</span>
+              <span className="text-[9px]" style={{ color: "#6B7280" }}>—</span>
+              <span className="text-[9px]" style={{ color: "#6B7280" }}>{o.city}</span>
+              <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full text-center" style={{ background: o.color + "18", color: o.color }}>{o.status}</span>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
