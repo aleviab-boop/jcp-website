@@ -1146,3 +1146,6 @@
 
 ## AI Pipeline Node Text Overflow Fix
 - [x] Widen node boxes to 140px, reduce font sizes, re-space node positions to fix text overflow
+
+## View All Features Button Fix
+- [x] Fix "View all features" button 404 — point to /products route

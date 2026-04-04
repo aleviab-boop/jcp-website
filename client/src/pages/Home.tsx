@@ -3022,7 +3022,7 @@ export default function Home() {
         type="feature"
         imageNode={<PlatformOrbitGraphic />}
         primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
-        secondaryCta={{ label: "View all features", href: "/platform" }}
+        secondaryCta={{ label: "View all features", href: "/products" }}
         features={[
           { title: "Composable Architecture", subtext: "Modular, API-first design that integrates with your existing stack." },
           { title: "AI-Native Intelligence", subtext: "Machine learning embedded across every module — not bolted on." },
