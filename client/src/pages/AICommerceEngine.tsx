@@ -77,14 +77,17 @@ function AIFlowDiagram() {
     return () => clearInterval(id);
   }, []);
 
+  // W = node box width (140px), H = node box height (60px)
+  // Layout columns: C0=30, C1=220, C2=420, C3=610, C4=800
+  const W = 140, H = 60;
   const nodes = [
-    { id: 0, x: 80,  y: 190, label: "Data Ingestion",    sub: "Events · Catalog · Orders", icon: "📥", color: "#6366F1" },
-    { id: 1, x: 260, y: 90,  label: "Feature Store",     sub: "Real-time · Batch",          icon: "🗄️", color: "#8B5CF6" },
-    { id: 2, x: 260, y: 290, label: "Signal Processor",  sub: "Clicks · Dwell · Cart",      icon: "📡", color: "#7C3AED" },
-    { id: 3, x: 440, y: 190, label: "Model Ensemble",    sub: "Ranking · NLP · CV",         icon: "🧠", color: A },
-    { id: 4, x: 620, y: 90,  label: "Decision Engine",   sub: "Rules · Policies · A/B",     icon: "⚡", color: "#2563EB" },
-    { id: 5, x: 620, y: 290, label: "Feedback Loop",     sub: "Metrics · Retraining",       icon: "🔄", color: "#0891B2" },
-    { id: 6, x: 800, y: 190, label: "Commerce Output",   sub: "Recs · Prices · Search",     icon: "🛍️", color: "#059669" },
+    { id: 0, x: 30,  y: 185, label: "Data Ingestion",    sub: "Events · Catalog · Orders", icon: "📥", color: "#6366F1" },
+    { id: 1, x: 220, y: 85,  label: "Feature Store",     sub: "Real-time · Batch",          icon: "🗄️", color: "#8B5CF6" },
+    { id: 2, x: 220, y: 285, label: "Signal Processor",  sub: "Clicks · Dwell · Cart",      icon: "📡", color: "#7C3AED" },
+    { id: 3, x: 420, y: 185, label: "Model Ensemble",    sub: "Ranking · NLP · CV",         icon: "🧠", color: A },
+    { id: 4, x: 610, y: 85,  label: "Decision Engine",   sub: "Rules · Policies · A/B",     icon: "⚡", color: "#2563EB" },
+    { id: 5, x: 610, y: 285, label: "Feedback Loop",     sub: "Metrics · Retraining",       icon: "🔄", color: "#0891B2" },
+    { id: 6, x: 800, y: 185, label: "Commerce Output",   sub: "Recs · Prices · Search",     icon: "🛍️", color: "#059669" },
   ];
 
   const edges = [
@@ -99,7 +102,7 @@ function AIFlowDiagram() {
 
   return (
     <div className="w-full overflow-x-auto">
-      <svg ref={ref} viewBox="0 0 1020 420" className="w-full" style={{ minWidth: 640, maxHeight: 360 }}>
+      <svg ref={ref} viewBox="0 0 1090 430" className="w-full" style={{ minWidth: 680, maxHeight: 380 }}>
         <defs>
           <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
             <polygon points="0 0, 8 3, 0 6" fill={`${A}80`} />
@@ -126,7 +129,7 @@ function AIFlowDiagram() {
             <g key={i}>
               {isBack ? (
                 <motion.path
-                  d={`M ${from.x + 55} ${from.y + 28} Q ${(from.x + to.x) / 2 + 55} ${from.y + 80} ${to.x + 55} ${to.y + 28}`}
+                  d={`M ${from.x + W / 2} ${from.y + H} Q ${(from.x + to.x) / 2 + W / 2} ${from.y + H + 60} ${to.x + W / 2} ${to.y + H}`}
                   fill="none"
                   stroke="#05966960"
                   strokeWidth={1.5}
@@ -138,8 +141,8 @@ function AIFlowDiagram() {
                 />
               ) : (
                 <motion.line
-                  x1={from.x + 55} y1={from.y + 28}
-                  x2={to.x - 5}   y2={to.y + 28}
+                  x1={from.x + W} y1={from.y + H / 2}
+                  x2={to.x}       y2={to.y + H / 2}
                   stroke="url(#edgeGrad)"
                   strokeWidth={2}
                   markerEnd="url(#arrowhead)"
@@ -152,8 +155,8 @@ function AIFlowDiagram() {
               {!isBack && (
                 <motion.circle r="4" fill={A} filter="url(#glow)"
                   animate={{
-                    cx: [from.x + 55, to.x - 5],
-                    cy: [from.y + 28, to.y + 28],
+                    cx: [from.x + W, to.x],
+                    cy: [from.y + H / 2, to.y + H / 2],
                     opacity: [0, 1, 1, 0],
                   }}
                   transition={{ duration: 2.5, delay: 1 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}
@@ -170,23 +173,23 @@ function AIFlowDiagram() {
             animate={inView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.5, delay: 0.1 + i * 0.12, ease: EASE }}>
             {/* Node box */}
-            <rect x={n.x} y={n.y} width={110} height={56} rx={12}
+            <rect x={n.x} y={n.y} width={W} height={H} rx={12}
               fill={step >= i ? `${n.color}15` : "#F7F8FA"}
               stroke={step >= i ? n.color : "#E5E7EB"}
               strokeWidth={step >= i ? 2 : 1}
               style={{ filter: step >= i ? `drop-shadow(0 4px 12px ${n.color}30)` : "none", transition: "all 0.4s" }}
             />
             {/* Icon */}
-            <text x={n.x + 14} y={n.y + 22} fontSize="14">{n.icon}</text>
+            <text x={n.x + 12} y={n.y + 24} fontSize="13">{n.icon}</text>
             {/* Label */}
-            <text x={n.x + 32} y={n.y + 22} fontSize="9.5" fontWeight="700" fill={step >= i ? n.color : "#6B7280"}>
+            <text x={n.x + 30} y={n.y + 24} fontSize="9" fontWeight="700" fill={step >= i ? n.color : "#6B7280"}>
               {n.label}
             </text>
             {/* Sub */}
-            <text x={n.x + 32} y={n.y + 36} fontSize="7.5" fill="#9CA3AF">{n.sub}</text>
+            <text x={n.x + 30} y={n.y + 38} fontSize="7" fill="#9CA3AF">{n.sub}</text>
             {/* Active pulse ring */}
             {step >= i && (
-              <motion.rect x={n.x - 3} y={n.y - 3} width={116} height={62} rx={14}
+              <motion.rect x={n.x - 3} y={n.y - 3} width={W + 6} height={H + 6} rx={14}
                 fill="none" stroke={n.color} strokeWidth={1.5}
                 animate={{ opacity: [0.6, 0, 0.6], scale: [1, 1.04, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}

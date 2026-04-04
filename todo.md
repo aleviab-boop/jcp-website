@@ -1143,3 +1143,6 @@
 
 ## AI Pipeline Diagram Alignment Fix
 - [x] Fix clipped labels, misrouted feedback arrow, and node overflow in AI pipeline diagram graphic
+
+## AI Pipeline Node Text Overflow Fix
+- [x] Widen node boxes to 140px, reduce font sizes, re-space node positions to fix text overflow
