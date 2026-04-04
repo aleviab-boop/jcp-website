@@ -680,39 +680,20 @@ const CASE_STUDIES = [
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   CASE STUDY CARD COMPONENT
+   SINGLE CARD INNER CONTENT (no scroll logic here)
    ═══════════════════════════════════════════════════════════════════════════ */
-function CaseStudyCard({ study, index, total }: { study: typeof CASE_STUDIES[0]; index: number; total: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useFMInView(ref, { once: true, amount: 0.1 });
+function CaseStudyCardInner({ study, index }: { study: typeof CASE_STUDIES[0]; index: number }) {
   const isEven = index % 2 === 0;
   const { accent, Dashboard } = study;
-
-  // Sticky offset: each card peeks 28px below the previous one
-  const HEADER_OFFSET = 80; // approx nav height
-  const CARD_PEEK = 28;
-  const stickyTop = HEADER_OFFSET + index * CARD_PEEK;
 
   return (
     <div
       id={study.id}
-      style={{
-        position: "sticky",
-        top: stickyTop,
-        zIndex: 10 + index,
-      }}
-    >
-      <div style={{ maxWidth: "72rem", margin: "0 auto", padding: "0 1.5rem" }}>
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 60 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.75, delay: 0.1, ease: EASE }}
       className="rounded-3xl border overflow-hidden"
       style={{
         background: "#fff",
         borderColor: "rgba(54,53,241,0.1)",
-        boxShadow: "0 12px 48px rgba(54,53,241,0.1), 0 4px 12px rgba(0,0,0,0.08)",
+        boxShadow: "0 24px 64px rgba(54,53,241,0.12), 0 8px 24px rgba(0,0,0,0.1)",
         padding: "2.5rem",
         borderTop: `4px solid ${accent.primary}`,
       }}
@@ -772,7 +753,7 @@ function CaseStudyCard({ study, index, total }: { study: typeof CASE_STUDIES[0];
               <motion.div
                 key={i}
                 initial={{ opacity: 0, x: -20 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
+                animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 + i * 0.1, ease: EASE }}
                 className="flex items-start gap-2.5"
               >
@@ -788,7 +769,7 @@ function CaseStudyCard({ study, index, total }: { study: typeof CASE_STUDIES[0];
               <motion.div
                 key={m.label}
                 initial={spiralCard(i).hidden}
-                animate={inView ? spiralCard(i).show : spiralCard(i).hidden}
+                animate={spiralCard(i).show}
                 className="rounded-xl p-3 text-center border"
                 style={{ background: accent.bg, borderColor: accent.border }}
                 whileHover={{ scale: 1.05, y: -4 }}
@@ -814,7 +795,7 @@ function CaseStudyCard({ study, index, total }: { study: typeof CASE_STUDIES[0];
         <div className={isEven ? "" : "lg:[direction:ltr]"}>
           <motion.div
             initial={{ opacity: 0, scale: 0.9, rotateY: isEven ? -15 : 15 }}
-            animate={inView ? { opacity: 1, scale: 1, rotateY: 0 } : {}}
+            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
             transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
             className="relative"
             style={{ perspective: 1000 }}
@@ -842,7 +823,120 @@ function CaseStudyCard({ study, index, total }: { study: typeof CASE_STUDIES[0];
           </motion.div>
         </div>
       </div>
-    </motion.div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DECK-OF-CARDS SCROLL STACK
+   ═══════════════════════════════════════════════════════════════════════════
+   HOW IT WORKS:
+   - The outer wrapper is a tall scrollable container (N * 100vh).
+   - A sticky inner container stays in view as the wrapper scrolls.
+   - Cards are absolutely stacked inside the sticky container.
+   - A scroll listener maps wrapper scroll progress → card translateY.
+   - Card i slides from 100% to 0% during its scroll segment,
+     then stays at 0% (covered by the next card).
+   ═══════════════════════════════════════════════════════════════════════════ */
+function CaseStudiesDeck() {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const total = CASE_STUDIES.length;
+
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+
+    const onScroll = () => {
+      const rect = wrapper.getBoundingClientRect();
+      const wrapperScrolled = -rect.top; // how many px we've scrolled into the wrapper
+      const totalScrollable = rect.height - window.innerHeight;
+      const progress = Math.max(0, Math.min(1, wrapperScrolled / totalScrollable));
+
+      cardRefs.current.forEach((card, i) => {
+        if (!card) return;
+        if (i === 0) {
+          // First card is always visible (starts at 0%)
+          card.style.transform = "translateY(0%)";
+          card.style.zIndex = "10";
+          return;
+        }
+        // Cards 1..N-1: each slides in during its segment
+        // Segment for card i: [(i-1)/(total-1), i/(total-1)]
+        const segStart = (i - 1) / (total - 1);
+        const segEnd = i / (total - 1);
+        let ty: number;
+        if (progress < segStart) {
+          // Card hasn't arrived yet — below viewport
+          ty = 100;
+        } else if (progress < segEnd) {
+          // Card is sliding in
+          const t = (progress - segStart) / (segEnd - segStart);
+          ty = 100 - t * 100;
+        } else {
+          // Card is fully in place
+          ty = 0;
+        }
+        card.style.transform = `translateY(${ty}%)`;
+        card.style.zIndex = String(10 + i);
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    // Call immediately to set initial positions
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <div
+      ref={wrapperRef}
+      style={{
+        /* Tall enough to give each card its own scroll segment.
+           We use (total + 1) * 100vh so the last card has room to settle. */
+        height: `calc(${total + 1} * 100vh)`,
+        position: "relative",
+      }}
+    >
+      {/* Sticky container: stays pinned while wrapper scrolls.
+          Height matches a single card so it clips overflow correctly. */}
+      <div
+        style={{
+          position: "sticky",
+          top: 80,
+          /* Use a fixed height that matches the card content */
+          height: "calc(100vh - 80px)",
+          /* clip cards that haven't arrived yet */
+          overflow: "hidden",
+          background: "#f5f5ff",
+        }}
+      >
+        {CASE_STUDIES.map((study, i) => (
+          <div
+            key={study.id}
+            ref={el => { cardRefs.current[i] = el; }}
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              willChange: "transform",
+              /* Card 0 starts visible; others start below */
+              transform: i === 0 ? "translateY(0%)" : "translateY(100%)",
+              zIndex: 10 + i,
+              overflowY: "auto",
+              background: "#fff",
+              borderRadius: "1.5rem",
+              margin: "1rem",
+              boxShadow: "0 8px 40px rgba(54,53,241,0.12)",
+            }}
+          >
+            <div style={{ maxWidth: "72rem", margin: "0 auto", padding: "2rem 1.5rem" }}>
+              <CaseStudyCardInner study={study} index={i} />
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -984,32 +1078,9 @@ export default function CaseStudies() {
       {/* Metrics band */}
       <MetricsBand />
 
-      {/* Case study cards — sticky scroll stack */}
-      {/*
-        HOW IT WORKS:
-        - The outer section is very tall (N * 100vh) to give enough scroll room.
-        - Each card is position:sticky inside a 100vh-tall slot, so it pins while
-          the next slot scrolls in and the next card slides on top of it.
-        - Cards have increasing z-index so each new card covers the previous one.
-      */}
-      {/* Sticky scroll-stack: each slot is 100vh, card inside is sticky */}
-      <section className="bg-white" style={{ paddingTop: "5rem", paddingBottom: "6rem" }}>
-        {CASE_STUDIES.map((study, i) => (
-          /*
-           * Each slot must be taller than the card so there is scroll room.
-           * We use minHeight: 150vh so the card (≈1100px) fits AND there is
-           * extra scroll distance before the next card arrives.
-           * The last card doesn't need extra height.
-           */
-          <div
-            key={study.id}
-            style={{
-              minHeight: i < CASE_STUDIES.length - 1 ? "150vh" : "auto",
-            }}
-          >
-            <CaseStudyCard study={study} index={i} total={CASE_STUDIES.length} />
-          </div>
-        ))}
+      {/* Deck-of-cards scroll stack */}
+      <section className="bg-white" style={{ paddingTop: "5rem", paddingBottom: "10rem" }}>
+        <CaseStudiesDeck />
       </section>
 
       {/* CTA section */}
