@@ -2723,6 +2723,76 @@ export default function Home() {
       />
 
       {/* ══════════════════════════════════════════════════════════════════════
+          VIDEO — Platform intro video
+         ══════════════════════════════════════════════════════════════════════ */}
+      <ScrollReveal id="platform-video" className="py-24 relative overflow-hidden" style={{ background: "#F7F8FA" }}>
+        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(54,53,241,0.06) 1px, transparent 0)", backgroundSize: "40px 40px" }} />
+        <div className="container relative">
+          <div className="text-center mb-12">
+            <span className="liquis-chapter-label block mb-3">Platform Demo</span>
+            <h2 className="liquis-heading-sm mb-4" style={{ color: "#141414" }}>See JCP in action</h2>
+            <p className="text-lg max-w-2xl mx-auto" style={{ color: "var(--jio-color-body)" }}>
+              Watch how India's leading brands use JCP to unify commerce across every channel — from storefront to fulfilment.
+            </p>
+          </div>
+          <div className="max-w-4xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 40, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, ease: EASE }}
+              className="relative rounded-2xl overflow-hidden"
+              style={{ boxShadow: "0 32px 80px rgba(54,53,241,0.18), 0 8px 24px rgba(0,0,0,0.10)" }}
+            >
+              <div className="flex items-center gap-2 px-4 py-3" style={{ background: "#1A1A2E" }}>
+                <div className="flex gap-1.5">
+                  <div className="w-3 h-3 rounded-full" style={{ background: "#FF5F57" }} />
+                  <div className="w-3 h-3 rounded-full" style={{ background: "#FEBC2E" }} />
+                  <div className="w-3 h-3 rounded-full" style={{ background: "#28C840" }} />
+                </div>
+                <div className="flex-1 mx-4">
+                  <div className="rounded-md px-3 py-1 text-xs text-center" style={{ background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.5)", fontFamily: "monospace" }}>
+                    jiocommerce.io — Platform Overview
+                  </div>
+                </div>
+                <motion.div
+                  className="flex items-center gap-1.5 text-xs font-semibold"
+                  style={{ color: "#4ADE80" }}
+                  animate={{ opacity: [1, 0.4, 1] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full" style={{ background: "#4ADE80" }} />
+                  LIVE
+                </motion.div>
+              </div>
+              <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+                <iframe
+                  src="https://www.youtube.com/embed/WWkdeqrfQFU?rel=0&modestbranding=1&color=white"
+                  title="JCP Platform Overview"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="absolute inset-0 w-full h-full"
+                  style={{ border: 0 }}
+                />
+              </div>
+            </motion.div>
+            <div className="flex flex-wrap items-center justify-center gap-8 mt-8">
+              {[
+                { icon: "⚡", text: "5-minute platform walkthrough" },
+                { icon: "🏪", text: "Real JioMart & Tira demos" },
+                { icon: "🤖", text: "AI-powered commerce in action" },
+              ].map((item) => (
+                <div key={item.text} className="flex items-center gap-2 text-sm" style={{ color: "var(--jio-color-body)" }}>
+                  <span>{item.icon}</span>
+                  <span>{item.text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </ScrollReveal>
+
+      {/* ══════════════════════════════════════════════════════════════════════
           50:50 — AI Commerce Engine (image right)
          ══════════════════════════════════════════════════════════════════════ */}
       <FiftyFifty
