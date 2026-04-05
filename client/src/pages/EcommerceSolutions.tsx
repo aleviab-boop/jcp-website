@@ -54,7 +54,7 @@ export default function EcommerceSolutions() {
         label="How It Works"
         title="Commerce infrastructure built for scale"
         subtext="From storefront to fulfillment, every layer of the commerce stack is unified on a single platform — no stitching required."
-        image={heroImages["ecommerce-solutions"] ?? ""}
+        image={heroImages["cart-checkout"] ?? ""}
         showPointer
         pointers={[
           { title: "Unified catalog & inventory", subtext: "Manage millions of SKUs across all channels from one place." },
