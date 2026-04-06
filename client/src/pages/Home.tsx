@@ -1413,7 +1413,72 @@ function EnterpriseReadyGraphic() {
  * PlatformOrbitGraphic — Sell → Fulfil → Optimise orbit-dot animation (wide, light tones).
  * Used in the FullWidthMedia Platform Overview section.
  */
+// Exact path the orbit dot must follow — traces the connector arcs end-to-end:
+// Sell right edge (235,130) → arc up → Fulfil right edge (445,130) → straight → Optimise left edge (490,130)
+// → arc down → Sell left edge (235,152) → close
+const PO_ORBIT_PATH = "M 235 130 Q 340 65 445 130 L 490 130 Q 340 225 135 152 Q 185 141 235 130";
+
 function PlatformOrbitGraphic() {
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const XLINK = 'http://www.w3.org/1999/xlink';
+    // Add the track path to defs
+    const defs = svg.querySelector('defs') as SVGDefsElement;
+    let track = svg.querySelector('#jcp-po-track') as SVGPathElement | null;
+    if (!track) {
+      track = document.createElementNS(NS, 'path') as SVGPathElement;
+      track.setAttribute('id', 'jcp-po-track');
+      track.setAttribute('d', PO_ORBIT_PATH);
+      track.setAttribute('fill', 'none');
+      defs.appendChild(track);
+    }
+    // Remove old injected circles
+    svg.querySelectorAll('.jcp-po-injected').forEach(el => el.remove());
+    // Helper
+    function makeCircle(r: string, fill: string, opacity: string, filter?: string) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', r);
+      c.setAttribute('fill', fill);
+      c.setAttribute('opacity', opacity);
+      if (filter) c.setAttribute('filter', filter);
+      const am = document.createElementNS(NS, 'animateMotion');
+      am.setAttribute('dur', '3s');
+      am.setAttribute('repeatCount', 'indefinite');
+      const mp = document.createElementNS(NS, 'mpath');
+      mp.setAttributeNS(XLINK, 'href', '#jcp-po-track');
+      am.appendChild(mp);
+      c.appendChild(am);
+      c.classList.add('jcp-po-injected');
+      return c;
+    }
+    // Add glow filter to defs if not present
+    if (!svg.querySelector('#jcp-po-glow')) {
+      const filter = document.createElementNS(NS, 'filter');
+      filter.setAttribute('id', 'jcp-po-glow');
+      filter.setAttribute('x', '-100%'); filter.setAttribute('y', '-100%');
+      filter.setAttribute('width', '300%'); filter.setAttribute('height', '300%');
+      const blur = document.createElementNS(NS, 'feGaussianBlur');
+      blur.setAttribute('stdDeviation', '3'); blur.setAttribute('result', 'blur');
+      const merge = document.createElementNS(NS, 'feMerge');
+      const n1 = document.createElementNS(NS, 'feMergeNode'); n1.setAttribute('in', 'blur');
+      const n2 = document.createElementNS(NS, 'feMergeNode'); n2.setAttribute('in', 'SourceGraphic');
+      merge.appendChild(n1); merge.appendChild(n2);
+      filter.appendChild(blur); filter.appendChild(merge);
+      defs.appendChild(filter);
+    }
+    const halo = makeCircle('10', '#4B45C2', '0.2', 'url(#jcp-po-glow)');
+    const core = makeCircle('6', '#4B45C2', '1', 'url(#jcp-po-glow)');
+    const pin = makeCircle('2.5', '#fff', '0.95');
+    svg.appendChild(halo);
+    svg.appendChild(core);
+    svg.appendChild(pin);
+    return () => { halo.remove(); core.remove(); pin.remove(); };
+  }, []);
+
   return (
     <div className="w-full" style={{
       background: "linear-gradient(135deg, #F4F4FF 0%, #EEF0FF 100%)",
@@ -1422,20 +1487,11 @@ function PlatformOrbitGraphic() {
     }}>
       <style>{`
         @keyframes jcp-po-dashflow { to{stroke-dashoffset:-24} }
-        @keyframes jcp-po-orbit {
-          0%   { offset-distance:0% }
-          100% { offset-distance:100% }
-        }
-        .jcp-po-orbit-dot {
-          offset-path: path('M 135 130 Q 340 55 545 130 Q 340 230 135 150');
-          offset-distance: 0%;
-          animation: jcp-po-orbit 2.8s linear infinite;
-        }
         .jcp-po-conn { animation: jcp-po-dashflow 0.7s linear infinite; }
         .jcp-po-conn-rev { animation: jcp-po-dashflow 1.2s linear infinite reverse; }
       `}</style>
 
-      <svg viewBox="0 0 680 280" width="100%" style={{ display: "block", overflow: "visible" }}>
+      <svg ref={svgRef} viewBox="0 0 680 280" width="100%" style={{ display: "block", overflow: "visible" }}>
         <defs>
           <marker id="jcp-po-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M2 1L8 5L2 9" fill="none" stroke="#6B63D8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -1496,8 +1552,7 @@ function PlatformOrbitGraphic() {
           <text fontSize="11" fill="#9895cc" textAnchor="middle" x="540" y="211" fontFamily="inherit">ROAS</text>
         </g>
 
-        {/* Orbit dot */}
-        <circle className="jcp-po-orbit-dot" r="7" fill="#4B45C2" opacity="1"/>
+        {/* Orbit dot circles are injected via useEffect DOM manipulation (animateMotion) */}
       </svg>
 
       <p style={{ textAlign: "center", fontSize: 12, color: "#9895cc", marginTop: 8, marginBottom: 0 }}>
@@ -2008,29 +2063,76 @@ function AnimatedHeadline() {
    COMMERCE CYCLE ANIMATED GRAPHIC  (new design — sell_fulfil_optimise)
    ═══════════════════════════════════════════════════════════════════════════ */
 
-// CSS keyframe animations injected once via a <style> tag
-// The orbit dot travels the full closed loop:
-//   Sell (cx=140) → arc up → Fulfil (cx=340) → arc up → Optimise (cx=540) → arc down → back to Sell
-// Path is defined as a single continuous cubic-bezier string used in both CSS offset-path and SVG <path>.
-const ORBIT_PATH = "M 135 118 Q 295 48 345 118 Q 495 48 545 118 Q 340 218 135 142";
+// The orbit dot travels the full closed loop matching the exact connector arc paths:
+//   Sell edge (235,118) → arc up → Fulfil edge (345,118) → arc up → Optimise edge (545,118) → arc down → back to Sell (235,142)
+// This path exactly traces the three dashed connector arcs so the dot stays on the lines.
+const ORBIT_PATH = "M 235 118 Q 295 68 345 118 Q 435 118 435 118 Q 495 68 545 118 Q 340 215 135 142 Q 185 130 235 118";
 
 const CYCLE_CSS = `
   @keyframes jcp-dashflow { to{stroke-dashoffset:-24} }
-  @keyframes jcp-orbitdot { 0%{offset-distance:0%} 100%{offset-distance:100%} }
   .jcp-conn-flow { animation: jcp-dashflow 0.7s linear infinite; }
   .jcp-conn-flow-rev { animation: jcp-dashflow 1.2s linear infinite reverse; }
-  .jcp-orbit-dot {
-    offset-path: path('${ORBIT_PATH}');
-    offset-distance: 0%;
-    animation: jcp-orbitdot 2.4s linear infinite;
-  }
 `;
 
 function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
   const [localActive, setLocalActive] = useState(activeIdx);
+  const svgRef = useRef<SVGSVGElement>(null);
 
   // Keep in sync with scroll-driven activeIdx but allow manual override
   useEffect(() => { setLocalActive(activeIdx); }, [activeIdx]);
+
+  // Inject animateMotion via direct DOM manipulation — React strips SVG animation elements
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const XLINK = 'http://www.w3.org/1999/xlink';
+    // The path that the dot must follow — matches the connector arcs exactly
+    const pathD = ORBIT_PATH;
+    // Create the hidden mpath reference path in defs
+    const defs = svg.querySelector('defs') as SVGDefsElement;
+    let track = svg.querySelector('#jcp-orbit-track') as SVGPathElement | null;
+    if (!track) {
+      track = document.createElementNS(NS, 'path') as SVGPathElement;
+      track.setAttribute('id', 'jcp-orbit-track');
+      track.setAttribute('d', pathD);
+      track.setAttribute('fill', 'none');
+      defs.appendChild(track);
+    }
+    // Helper: create a circle with animateMotion child
+    function makeOrbitCircle(r: string, fill: string, opacity: string, filter?: string) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', r);
+      c.setAttribute('fill', fill);
+      c.setAttribute('opacity', opacity);
+      if (filter) c.setAttribute('filter', filter);
+      const am = document.createElementNS(NS, 'animateMotion');
+      am.setAttribute('dur', '3.2s');
+      am.setAttribute('repeatCount', 'indefinite');
+      const mp = document.createElementNS(NS, 'mpath');
+      mp.setAttributeNS(XLINK, 'href', '#jcp-orbit-track');
+      am.appendChild(mp);
+      c.appendChild(am);
+      return c;
+    }
+    // Remove old orbit circles if any
+    svg.querySelectorAll('.jcp-orbit-injected').forEach(el => el.remove());
+    // Create glow halo
+    const halo = makeOrbitCircle('9', '#4B45C2', '0.22', 'url(#jcp-dot-glow)');
+    halo.classList.add('jcp-orbit-injected');
+    // Create core dot
+    const core = makeOrbitCircle('5.5', 'url(#jcp-dot-grad)', '1', 'url(#jcp-dot-glow)');
+    core.classList.add('jcp-orbit-injected');
+    // Create pinpoint
+    const pin = makeOrbitCircle('2', '#fff', '0.95');
+    pin.classList.add('jcp-orbit-injected');
+    svg.appendChild(halo);
+    svg.appendChild(core);
+    svg.appendChild(pin);
+    return () => {
+      halo.remove(); core.remove(); pin.remove();
+    };
+  }, []);
 
   const isActive = (i: number) => localActive === i;
 
@@ -2039,7 +2141,7 @@ function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
       {/* Inject keyframe CSS once */}
       <style dangerouslySetInnerHTML={{ __html: CYCLE_CSS }} />
 
-      <svg id="jcp-sv" width="100%" viewBox="0 0 680 260" style={{ display: "block", overflow: "visible" }}>
+      <svg ref={svgRef} width="100%" viewBox="0 0 680 260" style={{ display: "block", overflow: "visible" }}>
         <defs>
           <marker id="jcp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M2 1L8 5L2 9" fill="none" stroke="#6B63D8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -2136,7 +2238,7 @@ function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
             fontFamily="Inter, sans-serif">ROAS</text>
         </g>
 
-        {/* ── Orbit dot — travels the full closed loop continuously ── */}
+        {/* ── Orbit dot defs — circles injected via useEffect DOM manipulation (React strips animateMotion) ── */}
         <defs>
           <filter id="jcp-dot-glow" x="-100%" y="-100%" width="300%" height="300%">
             <feGaussianBlur stdDeviation="3" result="blur" />
@@ -2147,15 +2249,6 @@ function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
             <stop offset="100%" stopColor="#4B45C2" stopOpacity="0.9" />
           </radialGradient>
         </defs>
-        {/* Outer glow halo */}
-        <circle r="9" fill="#4B45C2" opacity="0.25" filter="url(#jcp-dot-glow)"
-          className="jcp-orbit-dot" />
-        {/* Core dot */}
-        <circle r="5.5" fill="url(#jcp-dot-grad)" filter="url(#jcp-dot-glow)"
-          className="jcp-orbit-dot" />
-        {/* Bright centre pinpoint */}
-        <circle r="2" fill="#fff" opacity="0.95"
-          className="jcp-orbit-dot" />
       </svg>
 
       <p style={{ textAlign: "center", fontSize: 12, color: "#9895cc", marginTop: 4 }}>
