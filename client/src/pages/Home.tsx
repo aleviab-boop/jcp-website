@@ -2643,6 +2643,9 @@ function SpinwheelStats() {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const count = SPINWHEEL_STATS.length;
+  // Safety: clamp activeIdx within bounds
+  const safeIdx = Math.max(0, Math.min(activeIdx, count - 1));
+  const activeStat = SPINWHEEL_STATS[safeIdx];
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
@@ -2665,7 +2668,7 @@ function SpinwheelStats() {
   /* Each stat row height in the center column */
   const ROW_H = 120; // px per stat row
   const totalH = count * ROW_H;
-  const centerOffset = -(activeIdx * ROW_H); // shift so active row is at center
+  const centerOffset = -(safeIdx * ROW_H); // shift so active row is at center
 
   return (
     <section
@@ -2687,7 +2690,7 @@ function SpinwheelStats() {
           <div>
             <AnimatePresence mode="wait">
               <motion.h3
-                key={`label-${activeIdx}`}
+                key={`label-${safeIdx}`}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -30 }}
@@ -2700,7 +2703,7 @@ function SpinwheelStats() {
                   margin: 0,
                 }}
               >
-                {SPINWHEEL_STATS[activeIdx].label}
+                {activeStat.label}
               </motion.h3>
             </AnimatePresence>
           </div>
@@ -2713,7 +2716,7 @@ function SpinwheelStats() {
               style={{ position: "absolute", top: 0, left: 0, right: 0, height: totalH }}
             >
               {SPINWHEEL_STATS.map((stat, i) => {
-                const isActive = i === activeIdx;
+                const isActive = i === safeIdx;
                 return (
                   <div
                     key={i}
@@ -2775,7 +2778,7 @@ function SpinwheelStats() {
             {/* Tilted image overlapping numbers — iventions.com style */}
             <AnimatePresence mode="wait">
               <motion.div
-                key={`spinimg-${activeIdx}`}
+                key={`spinimg-${safeIdx}`}
                 initial={{ opacity: 0, rotate: -10, scale: 0.8 }}
                 animate={{ opacity: 1, rotate: -6, scale: 1 }}
                 exit={{ opacity: 0, rotate: -2, scale: 0.85 }}
@@ -2795,8 +2798,8 @@ function SpinwheelStats() {
                 }}
               >
                 <img
-                  src={SPINWHEEL_STATS[activeIdx].image}
-                  alt={SPINWHEEL_STATS[activeIdx].label}
+                  src={activeStat.image}
+                  alt={activeStat.label}
                   style={{ width: "100%", height: "auto", display: "block" }}
                 />
               </motion.div>
@@ -2811,14 +2814,14 @@ function SpinwheelStats() {
           <div>
             <AnimatePresence mode="wait">
               <motion.p
-                key={`desc-${activeIdx}`}
+                key={`desc-${safeIdx}`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.45, ease: EASE, delay: 0.08 }}
                 style={{ fontSize: "1.05rem", lineHeight: 1.65, color: "#6B6560", maxWidth: 300, margin: 0 }}
               >
-                {SPINWHEEL_STATS[activeIdx].description}
+                {activeStat.description}
               </motion.p>
             </AnimatePresence>
           </div>
@@ -2830,8 +2833,8 @@ function SpinwheelStats() {
             <motion.div
               key={i}
               animate={{
-                width: i === activeIdx ? 32 : 8,
-                backgroundColor: i === activeIdx ? "#3635F1" : "#D1CDC6",
+                width: i === safeIdx ? 32 : 8,
+                backgroundColor: i === safeIdx ? "#3635F1" : "#D1CDC6",
               }}
               transition={{ duration: 0.4, ease: EASE }}
               style={{ height: 8, borderRadius: 4 }}
@@ -2896,45 +2899,52 @@ export default function Home() {
       <ScrollProgressBar />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          HERO — iventions.com-inspired: geometric blocks, tilted card, oversized brand name
+          HERO — iventions-style: word-split animation, video bg, scroll cue
          ══════════════════════════════════════════════════════════════════════ */}
       <section
         className="relative overflow-hidden"
         style={{ background: "#EDE9E1", minHeight: "100vh", paddingTop: 0 }}
       >
+        {/* ── Video background (muted autoplay loop) ── */}
+        <div style={{ position: "absolute", inset: 0, zIndex: 0, overflow: "hidden" }}>
+          <video
+            autoPlay muted loop playsInline
+            style={{
+              position: "absolute",
+              top: "50%", left: "50%",
+              minWidth: "100%", minHeight: "100%",
+              width: "auto", height: "auto",
+              transform: "translate(-50%, -50%)",
+              objectFit: "cover",
+              opacity: 0.18,
+            }}
+          >
+            <source src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiocommerce-intro_cb4a6e1d.mp4" type="video/mp4" />
+          </video>
+          {/* Dark overlay for contrast */}
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(237,233,225,0.92) 0%, rgba(237,233,225,0.85) 50%, rgba(237,233,225,0.78) 100%)" }} />
+        </div>
+
         {/* ── Geometric angular color blocks (top-right) ── */}
-        <div style={{
-          position: "absolute", inset: 0, pointerEvents: "none", zIndex: 0,
-        }}>
-          {/* Large violet diagonal block — top right, covers ~55% height */}
-          <div style={{
-            position: "absolute",
-            top: 0, right: 0,
-            width: "55%",
-            height: "58%",
-            background: "#7B6CF6",
-            clipPath: "polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%)",
-          }} />
-          {/* Lighter lavender accent — overlapping */}
-          <div style={{
-            position: "absolute",
-            top: 0, right: 0,
-            width: "40%",
-            height: "38%",
-            background: "#A89CF7",
-            clipPath: "polygon(28% 0%, 100% 0%, 100% 100%, 0% 75%)",
-            opacity: 0.6,
-          }} />
-          {/* Deep indigo corner accent */}
-          <div style={{
-            position: "absolute",
-            top: 0, right: 0,
-            width: "24%",
-            height: "24%",
-            background: "#4B45C2",
-            clipPath: "polygon(38% 0%, 100% 0%, 100% 100%, 0% 55%)",
-            opacity: 0.75,
-          }} />
+        <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 1 }}>
+          <motion.div
+            initial={{ clipPath: "polygon(100% 0%, 100% 0%, 100% 0%, 100% 0%)" }}
+            animate={{ clipPath: "polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%)" }}
+            transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            style={{ position: "absolute", top: 0, right: 0, width: "55%", height: "58%", background: "#7B6CF6" }}
+          />
+          <motion.div
+            initial={{ clipPath: "polygon(100% 0%, 100% 0%, 100% 0%, 100% 0%)" }}
+            animate={{ clipPath: "polygon(28% 0%, 100% 0%, 100% 100%, 0% 75%)" }}
+            transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            style={{ position: "absolute", top: 0, right: 0, width: "40%", height: "38%", background: "#A89CF7", opacity: 0.6 }}
+          />
+          <motion.div
+            initial={{ clipPath: "polygon(100% 0%, 100% 0%, 100% 0%, 100% 0%)" }}
+            animate={{ clipPath: "polygon(38% 0%, 100% 0%, 100% 100%, 0% 55%)" }}
+            transition={{ duration: 0.9, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            style={{ position: "absolute", top: 0, right: 0, width: "24%", height: "24%", background: "#4B45C2", opacity: 0.75 }}
+          />
         </div>
 
         {/* ── Bottom row: headline left + subtitle+CTAs right ── */}
@@ -2949,31 +2959,73 @@ export default function Home() {
           padding: "0 5%",
           gap: 32,
         }}>
-          {/* Headline left */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
-            style={{
-              fontSize: "clamp(2.4rem, 4vw, 4rem)",
-              fontWeight: 800,
-              lineHeight: 1.08,
-              color: "#1A1A2E",
-              letterSpacing: "-0.03em",
-              margin: 0,
-              maxWidth: 420,
-              flexShrink: 0,
-            }}
-          >
-            AI-native<br />commerce that<br />runs end-to-end.
-          </motion.h1>
+          {/* Headline left — word-split staggered animation */}
+          <h1 style={{
+            fontSize: "clamp(2.4rem, 4vw, 4rem)",
+            fontWeight: 800,
+            lineHeight: 1.08,
+            color: "#1A1A2E",
+            letterSpacing: "-0.03em",
+            margin: 0,
+            maxWidth: 480,
+            flexShrink: 0,
+            perspective: 600,
+          }}>
+            {/* Line 1: AI-native */}
+            {["AI-native"].map((word, i) => (
+              <motion.span
+                key={`l1-${i}`}
+                className="inline-block mr-[0.3em]"
+                initial={{ opacity: 0, y: 60, rotateX: -30 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ duration: 0.7, delay: 0.2 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {word}
+              </motion.span>
+            ))}
+            <br />
+            {/* Line 2: commerce that */}
+            {["commerce", "that"].map((word, i) => (
+              <motion.span
+                key={`l2-${i}`}
+                className="inline-block mr-[0.3em]"
+                initial={{ opacity: 0, y: 60, rotateX: -30 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ duration: 0.7, delay: 0.3 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {word}
+              </motion.span>
+            ))}
+            <br />
+            {/* Line 3: runs end-to-end. */}
+            {["runs"].map((word, i) => (
+              <motion.span
+                key={`l3-${i}`}
+                className="inline-block mr-[0.3em]"
+                initial={{ opacity: 0, y: 60, rotateX: -30 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ duration: 0.7, delay: 0.5 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {word}
+              </motion.span>
+            ))}
+            <motion.span
+              className="inline-block"
+              initial={{ opacity: 0, y: 60, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              style={{ background: "linear-gradient(135deg, #3635F1 0%, #8B5CF6 50%, #6464FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}
+            >
+              end-to-end.
+            </motion.span>
+          </h1>
 
-          {/* Subtitle + CTAs right */}
-          <div style={{ maxWidth: 300, textAlign: "right" }}>
+          {/* Subtitle + CTAs right — fades in after headline */}
+          <div style={{ maxWidth: 320, textAlign: "right" }}>
             <motion.p
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
+              transition={{ duration: 0.7, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
               style={{ fontSize: "0.95rem", color: "#3D3B5E", lineHeight: 1.6, margin: "0 0 20px 0" }}
             >
               The unified commerce platform powering India's largest retail brands — from storefront to fulfilment, catalog to AI-driven growth.
@@ -2981,34 +3033,36 @@ export default function Home() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45, ease: EASE }}
+              transition={{ duration: 0.6, delay: 1.05, ease: [0.16, 1, 0.3, 1] }}
               style={{ display: "flex", gap: 12, justifyContent: "flex-end", flexWrap: "wrap" }}
             >
               <a
                 href="/contact-us"
+                className="hero-btn-slide"
                 style={{
                   display: "inline-flex", alignItems: "center", gap: 6,
                   padding: "12px 24px", borderRadius: 100,
                   background: "#4B45C2", color: "#FFFFFF",
                   fontSize: "0.9rem", fontWeight: 700, textDecoration: "none",
                   boxShadow: "0 4px 16px rgba(75,69,194,0.35)",
-                  transition: "transform 0.2s, box-shadow 0.2s",
+                  transition: "transform 0.3s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s cubic-bezier(0.4,0,0.2,1)",
                 }}
                 onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)"; (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 8px 24px rgba(75,69,194,0.45)"; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.transform = ""; (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 4px 16px rgba(75,69,194,0.35)"; }}
               >
-                Request a Demo <ChevronRight style={{ width: 16, height: 16 }} />
+                Request a Demo <motion.span animate={{ x: [0, 4, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}><ChevronRight style={{ width: 16, height: 16 }} /></motion.span>
               </a>
               <a
                 href="https://www.jiocommerce.io/editions/2025"
                 target="_blank" rel="noopener noreferrer"
+                className="hero-btn-slide"
                 style={{
                   display: "inline-flex", alignItems: "center", gap: 6,
                   padding: "12px 24px", borderRadius: 100,
                   background: "transparent", color: "#1A1A2E",
                   fontSize: "0.9rem", fontWeight: 700, textDecoration: "none",
                   border: "2px solid rgba(26,26,46,0.25)",
-                  transition: "border-color 0.2s, color 0.2s",
+                  transition: "border-color 0.3s cubic-bezier(0.4,0,0.2,1), color 0.3s cubic-bezier(0.4,0,0.2,1)",
                 }}
                 onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "#4B45C2"; (e.currentTarget as HTMLAnchorElement).style.color = "#4B45C2"; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(26,26,46,0.25)"; (e.currentTarget as HTMLAnchorElement).style.color = "#1A1A2E"; }}
@@ -3019,7 +3073,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* ── Oversized brand name at the bottom (iventions-style) ── */}
+        {/* ── Oversized brand name at the bottom (iventions-style) — word-split ── */}
         <div style={{
           position: "absolute",
           bottom: 0,
@@ -3030,45 +3084,81 @@ export default function Home() {
           lineHeight: 0.85,
           pointerEvents: "none",
         }}>
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5, ease: EASE }}
-            style={{
-              fontSize: "clamp(5rem, 14vw, 14rem)",
-              fontWeight: 900,
-              letterSpacing: "-0.04em",
-              whiteSpace: "nowrap",
-              color: "#1A1A2E",
-              paddingLeft: "3%",
-              userSelect: "none",
-            }}
-          >
-            JIO COMMERCE
-          </motion.div>
+          <div style={{
+            display: "flex",
+            paddingLeft: "3%",
+          }}>
+            {"JIO COMMERCE".split("").map((char, i) => (
+              <motion.span
+                key={i}
+                initial={{ opacity: 0, y: 80 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.8 + i * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                style={{
+                  fontSize: "clamp(5rem, 14vw, 14rem)",
+                  fontWeight: 900,
+                  letterSpacing: "-0.04em",
+                  color: "#1A1A2E",
+                  userSelect: "none",
+                  display: "inline-block",
+                  whiteSpace: "pre",
+                }}
+              >
+                {char}
+              </motion.span>
+            ))}
+          </div>
         </div>
 
-        {/* ── Trust badges — top-left below nav ── */}
+        {/* ── Trust badges — top-left below nav — staggered entrance ── */}
+        <div style={{
+          position: "absolute",
+          top: 100,
+          left: "5%",
+          zIndex: 20,
+          display: "flex",
+          flexDirection: "column",
+          gap: 8,
+        }}>
+          {["100+ enterprise brands", "1B+ orders processed", "99.9% uptime SLA"].map((t, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 1.2 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+              style={{ display: "flex", alignItems: "center", gap: 8 }}
+            >
+              <CheckCircle2 style={{ width: 14, height: 14, color: "#4B45C2", flexShrink: 0 }} />
+              <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "#3D3B5E" }}>{t}</span>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* ── Scroll cue indicator ── */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.7 }}
+          transition={{ duration: 0.6, delay: 1.8 }}
+          className="animate-scroll-cue"
           style={{
             position: "absolute",
-            top: 100,
-            left: "5%",
-            zIndex: 20,
+            bottom: "calc(12vw + 80px)",
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 25,
             display: "flex",
             flexDirection: "column",
-            gap: 8,
+            alignItems: "center",
+            gap: 4,
           }}
         >
-          {["100+ enterprise brands", "1B+ orders processed", "99.9% uptime SLA"].map((t, i) => (
-            <div key={i} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <CheckCircle2 style={{ width: 14, height: 14, color: "#4B45C2", flexShrink: 0 }} />
-              <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "#3D3B5E" }}>{t}</span>
-            </div>
-          ))}
+          <div style={{ width: 24, height: 40, borderRadius: 12, border: "2px solid rgba(26,26,46,0.3)", display: "flex", justifyContent: "center", paddingTop: 6 }}>
+            <motion.div
+              animate={{ y: [0, 12, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+              style={{ width: 4, height: 8, borderRadius: 2, background: "#4B45C2" }}
+            />
+          </div>
         </motion.div>
       </section>
       {/* ══════════════════════════════════════════════════════════════════════

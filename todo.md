@@ -1170,3 +1170,17 @@
 - [x] Tilted image overlapping active number, different image per stat
 - [x] Label on left, description on right with AnimatePresence transitions
 - [x] Progress dots at bottom, scroll-driven section (5 × 100vh)
+
+## Hero Section Animation Revamp (iventions-style)
+- [x] Word-split headline animation: each word animates up from translateY(60px) with staggered delay (0.1s per word) and rotateX(-30)
+- [x] Subheading fades in after headline animation completes (delay: 0.85s)
+- [x] Video background (muted autoplay loop at 18% opacity) with gradient overlay
+- [x] Geometric clip-path blocks animate in from top-right corner
+- [x] Micro-interactions: button border-slide on hover, arrow bounce animation, hover transform effects
+- [x] Polished motion curves: cubic-bezier(0.16, 1, 0.3, 1) for hero text, (0.4, 0, 0.2, 1) for hover effects
+- [x] Trust badges animate in from left with stagger (delay: 1.2s + 0.12s per item)
+- [x] CTA buttons animate in after subheading (delay: 1.05s)
+- [x] JIO COMMERCE oversized text with per-character stagger animation
+- [x] Scroll cue indicator (mouse wheel icon) with bounce animation
+- [x] Scroll-cue-bounce and hero-btn-slide CSS keyframes added to index.css
+- [x] Fixed SpinwheelStats undefined label error with safeIdx bounds check
