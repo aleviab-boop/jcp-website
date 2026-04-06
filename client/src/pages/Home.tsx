@@ -2629,6 +2629,221 @@ function WhatsNewSection() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   SPINWHEEL STATS — iventions.com style scroll-driven vertical stat counter
+   ═══════════════════════════════════════════════════════════════════════════ */
+const SPINWHEEL_STATS = [
+  { value: "100", suffix: "+", label: "Enterprise Brands", description: "India's leading brands trust JCP to power their commerce operations across every channel.", image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/spinwheel-brands_3ec7f4af.webp" },
+  { value: "1B", suffix: "+", label: "Orders Processed", description: "Over a billion orders fulfilled seamlessly through our unified commerce platform.", image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/spinwheel-orders_70de7ecd.jpg" },
+  { value: "99.9", suffix: "%", label: "Platform Uptime", description: "Enterprise-grade reliability that keeps your commerce running 24/7, 365 days a year.", image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/spinwheel-datacenter_b7119fa3.jpg" },
+  { value: "300", suffix: "+", label: "Integrations", description: "Pre-built connectors for payments, logistics, CRM, ERP, and marketing — ready to plug in.", image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/spinwheel-integrations_9328a2b8.png" },
+  { value: "21", suffix: "", label: "Countries Served", description: "Powering commerce across borders with localised experiences and multi-currency support.", image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/spinwheel-global_f3bedbef.jpg" },
+];
+
+function SpinwheelStats() {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const count = SPINWHEEL_STATS.length;
+
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+
+    const onScroll = () => {
+      const rect = wrapper.getBoundingClientRect();
+      const wH = wrapper.offsetHeight;
+      const vH = window.innerHeight;
+      const progress = Math.max(0, Math.min(1, (vH - rect.top) / (wH + vH)));
+      const idx = Math.min(count - 1, Math.floor(progress * count));
+      setActiveIdx(idx);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [count]);
+
+  /* Each stat row height in the center column */
+  const ROW_H = 120; // px per stat row
+  const totalH = count * ROW_H;
+  const centerOffset = -(activeIdx * ROW_H); // shift so active row is at center
+
+  return (
+    <section
+      ref={wrapperRef}
+      style={{ minHeight: `${count * 100}vh`, background: "#F5F3EF", position: "relative" }}
+    >
+      <div style={{ position: "sticky", top: 0, height: "100vh", display: "flex", alignItems: "center", overflow: "hidden" }}>
+        {/* Subtle header */}
+        <p style={{
+          position: "absolute", top: "6vh", left: 0, right: 0, textAlign: "center",
+          fontSize: "1rem", letterSpacing: "0.08em", textTransform: "uppercase",
+          color: "#9B9590", fontWeight: 500,
+        }}>
+          Where numbers tell the story
+        </p>
+
+        <div style={{ width: "100%", maxWidth: 1300, margin: "0 auto", padding: "0 2rem", display: "grid", gridTemplateColumns: "240px 1fr 280px", alignItems: "center", gap: "2rem" }}>
+          {/* ── Left column: active label ── */}
+          <div>
+            <AnimatePresence mode="wait">
+              <motion.h3
+                key={`label-${activeIdx}`}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -30 }}
+                transition={{ duration: 0.45, ease: EASE }}
+                style={{
+                  fontSize: "clamp(1.8rem, 3.5vw, 3rem)",
+                  fontWeight: 800,
+                  color: "#141414",
+                  lineHeight: 1.1,
+                  margin: 0,
+                }}
+              >
+                {SPINWHEEL_STATS[activeIdx].label}
+              </motion.h3>
+            </AnimatePresence>
+          </div>
+
+          {/* ── Center column: ALL stat values stacked vertically ── */}
+          <div style={{ position: "relative", height: `${ROW_H * 3}px`, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <motion.div
+              animate={{ y: centerOffset + ROW_H }} /* +ROW_H so active sits in the middle row of 3 visible */
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              style={{ position: "absolute", top: 0, left: 0, right: 0, height: totalH }}
+            >
+              {SPINWHEEL_STATS.map((stat, i) => {
+                const isActive = i === activeIdx;
+                return (
+                  <div
+                    key={i}
+                    style={{
+                      height: ROW_H,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <motion.div
+                      animate={{
+                        opacity: isActive ? 1 : 0.12,
+                        scale: isActive ? 1 : 0.7,
+                      }}
+                      transition={{ duration: 0.5, ease: EASE }}
+                      style={{
+                        display: "flex",
+                        alignItems: "baseline",
+                        justifyContent: "center",
+                        userSelect: "none",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      <motion.span
+                        animate={{ color: isActive ? "#D4FF00" : "#D1CDC6" }}
+                        transition={{ duration: 0.5 }}
+                        style={{
+                          fontSize: "clamp(4.5rem, 10vw, 8rem)",
+                          fontWeight: 900,
+                          lineHeight: 1,
+                          letterSpacing: "-0.04em",
+                          fontFamily: 'var(--jio-font, "JioType", "Inter", sans-serif)',
+                        }}
+                      >
+                        {stat.value}
+                      </motion.span>
+                      {stat.suffix && (
+                        <motion.span
+                          animate={{ color: isActive ? "#D4FF00" : "#D1CDC6" }}
+                          transition={{ duration: 0.5 }}
+                          style={{
+                            fontSize: "clamp(2.5rem, 5vw, 4rem)",
+                            fontWeight: 700,
+                            lineHeight: 1,
+                            marginLeft: 4,
+                            fontFamily: 'var(--jio-font, "JioType", "Inter", sans-serif)',
+                          }}
+                        >
+                          {stat.suffix}
+                        </motion.span>
+                      )}
+                    </motion.div>
+                  </div>
+                );
+              })}
+            </motion.div>
+
+            {/* Tilted image overlapping numbers — iventions.com style */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`spinimg-${activeIdx}`}
+                initial={{ opacity: 0, rotate: -10, scale: 0.8 }}
+                animate={{ opacity: 1, rotate: -6, scale: 1 }}
+                exit={{ opacity: 0, rotate: -2, scale: 0.85 }}
+                transition={{ duration: 0.6, ease: EASE }}
+                style={{
+                  position: "absolute",
+                  top: "50%",
+                  left: "50%",
+                  transform: "translate(-50%, -50%) rotate(-6deg)",
+                  width: "55%",
+                  maxWidth: 280,
+                  zIndex: 3,
+                  borderRadius: 16,
+                  overflow: "hidden",
+                  boxShadow: "0 20px 60px rgba(0,0,0,0.18)",
+                  pointerEvents: "none",
+                }}
+              >
+                <img
+                  src={SPINWHEEL_STATS[activeIdx].image}
+                  alt={SPINWHEEL_STATS[activeIdx].label}
+                  style={{ width: "100%", height: "auto", display: "block" }}
+                />
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Gradient masks top & bottom for fade effect */}
+            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 60, background: "linear-gradient(to bottom, #F5F3EF, transparent)", pointerEvents: "none", zIndex: 4 }} />
+            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 60, background: "linear-gradient(to top, #F5F3EF, transparent)", pointerEvents: "none", zIndex: 4 }} />
+          </div>
+
+          {/* ── Right column: description ── */}
+          <div>
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={`desc-${activeIdx}`}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.45, ease: EASE, delay: 0.08 }}
+                style={{ fontSize: "1.05rem", lineHeight: 1.65, color: "#6B6560", maxWidth: 300, margin: 0 }}
+              >
+                {SPINWHEEL_STATS[activeIdx].description}
+              </motion.p>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Progress dots at bottom */}
+        <div style={{ position: "absolute", bottom: "4vh", left: 0, right: 0, display: "flex", justifyContent: "center", gap: 12 }}>
+          {SPINWHEEL_STATS.map((_, i) => (
+            <motion.div
+              key={i}
+              animate={{
+                width: i === activeIdx ? 32 : 8,
+                backgroundColor: i === activeIdx ? "#3635F1" : "#D1CDC6",
+              }}
+              transition={{ duration: 0.4, ease: EASE }}
+              style={{ height: 8, borderRadius: 4 }}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    MAIN HOME COMPONENT
    ═══════════════════════════════════════════════════════════════════════════ */
 export default function Home() {
@@ -2892,18 +3107,9 @@ export default function Home() {
       </div>
 
       {/* ══════════════════════════════════════════════════════════════════════
-          METRICS — Partial style (no header, just the 4 stats)
+          METRICS — Scroll-driven spinwheel (iventions.com style)
          ══════════════════════════════════════════════════════════════════════ */}
-      <Metrics
-        type="partial"
-        showHeader={false}
-        metrics={[
-          { value: "100+", bodyCopy: "Enterprise brands" },
-          { value: "1B+", bodyCopy: "Orders processed" },
-          { value: "99.9%", bodyCopy: "Platform uptime" },
-          { value: "150+", bodyCopy: "New features in 2025" },
-        ]}
-      />
+      <SpinwheelStats />
 
       {/* ══════════════════════════════════════════════════════════════════════
           VIDEO — Platform intro video

@@ -1163,3 +1163,10 @@
 - [ ] Download JioCommerce intro video from YouTube using yt-dlp
 - [ ] Upload video to CDN via manus-upload-file --webdev
 - [ ] Replace YouTube iframe with native HTML5 video element
+
+## Spinwheel Animation
+- [x] Implement scroll-driven vertical stat rotation matching iventions.com style
+- [x] All numbers stacked vertically with active number in neon yellow (#D4FF00), inactive faded
+- [x] Tilted image overlapping active number, different image per stat
+- [x] Label on left, description on right with AnimatePresence transitions
+- [x] Progress dots at bottom, scroll-driven section (5 × 100vh)
