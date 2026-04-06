@@ -2681,128 +2681,219 @@ export default function Home() {
       <ScrollProgressBar />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          HERO — Liquis-style light theme
+          HERO — iventions.com-inspired: geometric blocks, tilted card, oversized brand name
          ══════════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden liquis-hero-bg pt-20">
-        {/* Paint blob decorations */}
-        <div className="liquis-blob liquis-blob-indigo animate-blob-float" style={{ width: 520, height: 520, top: "-10%", right: "-8%", opacity: 0.18 }} />
-        <div className="liquis-blob liquis-blob-violet animate-blob-float-delay" style={{ width: 380, height: 380, bottom: "5%", left: "-6%", opacity: 0.14 }} />
-        <div className="liquis-blob liquis-blob-coral" style={{ width: 220, height: 220, top: "30%", left: "20%", opacity: 0.08, filter: "blur(60px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
-        {/* Floating particle field */}
-        <ParticleField />
+      <section
+        className="relative overflow-hidden"
+        style={{ background: "#EDE9E1", minHeight: "100vh", paddingTop: 0 }}
+      >
+        {/* ── Geometric angular color blocks (top-right) ── */}
+        <div style={{
+          position: "absolute", inset: 0, pointerEvents: "none", zIndex: 0,
+        }}>
+          {/* Large violet diagonal block — top right, covers ~55% height */}
+          <div style={{
+            position: "absolute",
+            top: 0, right: 0,
+            width: "55%",
+            height: "58%",
+            background: "#7B6CF6",
+            clipPath: "polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%)",
+          }} />
+          {/* Lighter lavender accent — overlapping */}
+          <div style={{
+            position: "absolute",
+            top: 0, right: 0,
+            width: "40%",
+            height: "38%",
+            background: "#A89CF7",
+            clipPath: "polygon(28% 0%, 100% 0%, 100% 100%, 0% 75%)",
+            opacity: 0.6,
+          }} />
+          {/* Deep indigo corner accent */}
+          <div style={{
+            position: "absolute",
+            top: 0, right: 0,
+            width: "24%",
+            height: "24%",
+            background: "#4B45C2",
+            clipPath: "polygon(38% 0%, 100% 0%, 100% 100%, 0% 55%)",
+            opacity: 0.75,
+          }} />
+        </div>
 
-        <div className="container relative z-10 pt-10 pb-14">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left: text */}
-            <div>
-              {/* Eyebrow badge */}
-              <a href="https://jiocommerce-v2.webflow.io/editions/playground" target="_blank" rel="noopener noreferrer">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, ease: EASE }}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border cursor-pointer hover:opacity-80 transition-opacity"
-                  style={{ background: "rgba(54,53,241,0.06)", borderColor: "rgba(54,53,241,0.18)", color: "#3635F1" }}
-                >
-                  <motion.div animate={{ rotate: [0, 360] }} transition={{ repeat: Infinity, duration: 4, ease: "linear" }}>
-                    <Sparkles className="w-4 h-4" />
-                  </motion.div>
-                  <span className="text-sm font-semibold">Introducing JCP 2026 Edition</span>
-                </motion.div>
-              </a>
-
-              <AnimatedHeadline />
-
-              <motion.p
-                className="liquis-body text-lg max-w-lg mb-10"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 1.0, ease: EASE }}
-              >
-                The unified commerce platform powering India's largest retail brands — from storefront to fulfilment, catalog to AI-driven growth.
-              </motion.p>
-
-              <motion.div
-                className="flex flex-wrap gap-4"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 1.15, ease: EASE }}
-              >
-                <MagneticButton strength={0.4}>
-                  <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}>
-                    <JioButton
-                      type="primary"
-                      size="large"
-                      label="Request a Demo"
-                      href="/contact-us"
-                      variant="icon-right"
-                      rightIcon={<ChevronRight className="w-4 h-4" />}
-                    />
-                  </motion.div>
-                </MagneticButton>
-                <MagneticButton strength={0.3}>
-                  <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}>
-                    <JioButton
-                      type="secondary"
-                      size="large"
-                      label="Explore Editions 2025"
-                      href="https://www.jiocommerce.io/editions/2025"
-                      variant="icon-left"
-                      leftIcon={<Play className="w-4 h-4" />}
-                    />
-                  </motion.div>
-                </MagneticButton>
-              </motion.div>
-
-              {/* Trust row */}
-              <motion.div
-                className="flex flex-wrap items-center gap-6 mt-10"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 1.4 }}
-              >
-                {["100+ enterprise brands", "1B+ orders processed", "99.9% uptime SLA"].map((t, i) => (
-                  <div key={i} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: "#3635F1" }} />
-                    <span className="text-sm font-medium text-gray-600">{t}</span>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
-
-            {/* Right: hero dashboard image */}
-            <motion.div
-              className="relative"
-              initial={{ opacity: 0, x: 60, scale: 0.95 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              transition={{ duration: 0.9, delay: 0.4, ease: EASE }}
+        {/* ── Tilted card in the center ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 40, rotate: -8 }}
+          animate={{ opacity: 1, y: 0, rotate: -6 }}
+          transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
+          style={{
+            position: "absolute",
+            top: "40%",
+            left: "38%",
+            transform: "translate(-50%, -50%) rotate(-6deg)",
+            zIndex: 10,
+            width: "min(440px, 34vw)",
+            aspectRatio: "4/3",
+            background: "#FFFFFF",
+            borderRadius: 24,
+            boxShadow: "0 32px 80px rgba(75,69,194,0.22), 0 8px 24px rgba(0,0,0,0.12)",
+            overflow: "hidden",
+            border: "1px solid rgba(75,69,194,0.10)",
+          }}
+        >
+          {/* Browser chrome */}
+          <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "10px 16px", borderBottom: "1px solid #E5E7EB", background: "#FAFAFA" }}>
+            <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#FC6058" }} />
+            <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#FEC02F" }} />
+            <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#2ACA44" }} />
+            <div style={{ flex: 1 }} />
+            <motion.span
+              animate={{ opacity: [1, 0.4, 1] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              style={{ fontSize: 11, fontWeight: 700, color: "#16A34A", display: "flex", alignItems: "center", gap: 4 }}
             >
-              <TiltCard intensity={5}>
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: "rgba(54,53,241,0.12)", height: 380 }}>
-                  {/* Browser chrome */}
-                  <div className="flex items-center gap-2 px-4 py-2.5 border-b" style={{ background: "#FFFFFF", borderColor: "#E5E7EB" }}>
-                    <div className="flex gap-1.5">
-                      <div className="w-3 h-3 rounded-full bg-red-400" />
-                      <div className="w-3 h-3 rounded-full bg-amber-400" />
-                      <div className="w-3 h-3 rounded-full bg-green-400" />
-                    </div>
-                    <div className="flex-1" />
-                    <motion.div className="flex items-center gap-1 text-xs font-semibold text-green-600"
-                      animate={{ opacity: [1, 0.5, 1] }} transition={{ duration: 2, repeat: Infinity }}>
-                      <Activity className="w-3 h-3" /> LIVE
-                    </motion.div>
-                  </div>
-                  <div className="h-full overflow-auto" style={{ height: "calc(100% - 40px)" }}>
-                    <HeroCommerceGraphic />
-                  </div>
-                </div>
-              </TiltCard>
+              <Activity style={{ width: 10, height: 10 }} /> LIVE
+            </motion.span>
+          </div>
+          <div style={{ height: "calc(100% - 36px)", overflow: "hidden" }}>
+            <HeroCommerceGraphic />
+          </div>
+        </motion.div>
+
+        {/* ── Bottom row: headline left + subtitle+CTAs right ── */}
+        <div style={{
+          position: "absolute",
+          bottom: "calc(12vw + 16px)",
+          left: 0, right: 0,
+          zIndex: 20,
+          display: "flex",
+          alignItems: "flex-end",
+          justifyContent: "space-between",
+          padding: "0 5%",
+          gap: 32,
+        }}>
+          {/* Headline left */}
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
+            style={{
+              fontSize: "clamp(2.4rem, 4vw, 4rem)",
+              fontWeight: 800,
+              lineHeight: 1.08,
+              color: "#1A1A2E",
+              letterSpacing: "-0.03em",
+              margin: 0,
+              maxWidth: 420,
+              flexShrink: 0,
+            }}
+          >
+            AI-native<br />commerce that<br />runs end-to-end.
+          </motion.h1>
+
+          {/* Subtitle + CTAs right */}
+          <div style={{ maxWidth: 300, textAlign: "right" }}>
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
+              style={{ fontSize: "0.95rem", color: "#3D3B5E", lineHeight: 1.6, margin: "0 0 20px 0" }}
+            >
+              The unified commerce platform powering India's largest retail brands — from storefront to fulfilment, catalog to AI-driven growth.
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.45, ease: EASE }}
+              style={{ display: "flex", gap: 12, justifyContent: "flex-end", flexWrap: "wrap" }}
+            >
+              <a
+                href="/contact-us"
+                style={{
+                  display: "inline-flex", alignItems: "center", gap: 6,
+                  padding: "12px 24px", borderRadius: 100,
+                  background: "#4B45C2", color: "#FFFFFF",
+                  fontSize: "0.9rem", fontWeight: 700, textDecoration: "none",
+                  boxShadow: "0 4px 16px rgba(75,69,194,0.35)",
+                  transition: "transform 0.2s, box-shadow 0.2s",
+                }}
+                onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)"; (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 8px 24px rgba(75,69,194,0.45)"; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.transform = ""; (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 4px 16px rgba(75,69,194,0.35)"; }}
+              >
+                Request a Demo <ChevronRight style={{ width: 16, height: 16 }} />
+              </a>
+              <a
+                href="https://www.jiocommerce.io/editions/2025"
+                target="_blank" rel="noopener noreferrer"
+                style={{
+                  display: "inline-flex", alignItems: "center", gap: 6,
+                  padding: "12px 24px", borderRadius: 100,
+                  background: "transparent", color: "#1A1A2E",
+                  fontSize: "0.9rem", fontWeight: 700, textDecoration: "none",
+                  border: "2px solid rgba(26,26,46,0.25)",
+                  transition: "border-color 0.2s, color 0.2s",
+                }}
+                onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "#4B45C2"; (e.currentTarget as HTMLAnchorElement).style.color = "#4B45C2"; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(26,26,46,0.25)"; (e.currentTarget as HTMLAnchorElement).style.color = "#1A1A2E"; }}
+              >
+                <Play style={{ width: 14, height: 14 }} /> Explore Editions
+              </a>
             </motion.div>
           </div>
         </div>
 
-        {/* Bottom fade */}
-        <div className="absolute bottom-0 inset-x-0 h-24 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent, #FFFFFF)" }} />
+        {/* ── Oversized brand name at the bottom (iventions-style) ── */}
+        <div style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: 5,
+          overflow: "hidden",
+          lineHeight: 0.85,
+          pointerEvents: "none",
+        }}>
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.5, ease: EASE }}
+            style={{
+              fontSize: "clamp(5rem, 14vw, 14rem)",
+              fontWeight: 900,
+              letterSpacing: "-0.04em",
+              whiteSpace: "nowrap",
+              color: "#1A1A2E",
+              paddingLeft: "3%",
+              userSelect: "none",
+            }}
+          >
+            JIO COMMERCE
+          </motion.div>
+        </div>
+
+        {/* ── Trust badges — top-left below nav ── */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+          style={{
+            position: "absolute",
+            top: 100,
+            left: "5%",
+            zIndex: 20,
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+          }}
+        >
+          {["100+ enterprise brands", "1B+ orders processed", "99.9% uptime SLA"].map((t, i) => (
+            <div key={i} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <CheckCircle2 style={{ width: 14, height: 14, color: "#4B45C2", flexShrink: 0 }} />
+              <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "#3D3B5E" }}>{t}</span>
+            </div>
+          ))}
+        </motion.div>
       </section>
       {/* ══════════════════════════════════════════════════════════════════════
           LOGO STRIP — Trusted brands marquee
