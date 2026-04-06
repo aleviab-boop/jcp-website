@@ -1,46 +1,97 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { JioButton } from '../Foundation';
 import type { AccordionProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+
+function useReveal(threshold = 0.12) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisible(true); obs.unobserve(el); } }, { threshold });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [threshold]);
+  return { ref, visible };
+}
+
+function AccordionBody({ isOpen, children }: { isOpen: boolean; children: React.ReactNode }) {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number | 'auto'>(0);
+  useEffect(() => {
+    if (isOpen) {
+      const el = contentRef.current;
+      if (el) setHeight(el.scrollHeight);
+      const timer = setTimeout(() => setHeight('auto'), 350);
+      return () => clearTimeout(timer);
+    } else {
+      const el = contentRef.current;
+      if (el) {
+        setHeight(el.scrollHeight);
+        requestAnimationFrame(() => setHeight(0));
+      }
+    }
+  }, [isOpen]);
+  return (
+    <div ref={contentRef} style={{ height: typeof height === 'number' ? height : 'auto', overflow: 'hidden', transition: 'height 0.35s cubic-bezier(0.16,1,0.3,1)', opacity: isOpen ? 1 : 0 }}>
+      <div className="pb-5">{children}</div>
+    </div>
+  );
+}
+
 export function Accordion({ device='desktop', imagePosition='none', showHeader=true, showSubsectionTitle=false, showButton=false, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, image, subsectionTitle, items, buttonCta }: AccordionProps) {
   const [openIdx, setOpenIdx] = useState<number|null>(items.findIndex(i=>i.defaultExpanded)??null);
   const vp = device==='mobile'?40:80;
   const hasImage = imagePosition!=='none'&&image;
+  const { ref: sectionRef, visible } = useReveal();
+  const reveal = (delay: number) => ({
+    opacity: visible ? 1 : 0,
+    transform: visible ? 'translateY(0)' : 'translateY(28px)',
+    transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
+  });
+  const itemReveal = (i: number) => ({
+    opacity: visible ? 1 : 0,
+    transform: visible ? 'translateY(0)' : 'translateY(20px)',
+    transition: `opacity 0.6s cubic-bezier(0.16,1,0.3,1) ${0.15 + i * 0.06}s, transform 0.6s cubic-bezier(0.16,1,0.3,1) ${0.15 + i * 0.06}s`,
+  });
   return (
-    <section style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
+    <section ref={sectionRef} style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {showHeader&&<div className="mb-10 max-w-3xl">
-          {label&&<span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{background:'var(--jio-color-primary-pale)',color:'var(--jio-color-primary)'}}>{label}</span>}
-          <h2 style={{fontFamily:F,fontSize:device==='mobile'?'clamp(1.5rem,5vw,2rem)':'clamp(2rem,3.5vw,2.75rem)',fontWeight:500,lineHeight:1.15,letterSpacing:'-0.02em',color:'var(--jio-color-heading)',margin:0}}>{title}</h2>
-          {subtext&&<p className="mt-3" style={{fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'var(--jio-color-body)'}}>{subtext}</p>}
-          {(primaryCta||secondaryCta)&&<div className="mt-6 flex flex-wrap gap-3">
+          {label&&<span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{...reveal(0), background:'var(--jio-color-primary-pale)',color:'var(--jio-color-primary)'}}>{label}</span>}
+          <h2 style={{...reveal(0.06), fontFamily:F,fontSize:device==='mobile'?'clamp(1.5rem,5vw,2rem)':'clamp(2rem,3.5vw,2.75rem)',fontWeight:500,lineHeight:1.15,letterSpacing:'-0.02em',color:'var(--jio-color-heading)',margin:0}}>{title}</h2>
+          {subtext&&<p className="mt-3" style={{...reveal(0.12), fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'var(--jio-color-body)'}}>{subtext}</p>}
+          {(primaryCta||secondaryCta)&&<div className="mt-6 flex flex-wrap gap-3" style={reveal(0.18)}>
             {primaryCta&&<JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} />}
             {secondaryCta&&<JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} />}
           </div>}
         </div>}
         <div className={`grid ${hasImage?'grid-cols-1 lg:grid-cols-2 gap-12 items-start':'grid-cols-1'}`}>
-          {hasImage&&imagePosition==='left'&&<div className="rounded-2xl overflow-hidden" style={{borderRadius:20}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
+          {hasImage&&imagePosition==='left'&&<div className="rounded-2xl overflow-hidden" style={{borderRadius:20, opacity: visible ? 1 : 0, transform: visible ? 'scale(1)' : 'scale(0.92)', transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s'}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
           <div className="flex flex-col">
-            {showSubsectionTitle&&subsectionTitle&&<h3 className="mb-4" style={{fontFamily:F,fontSize:'1.125rem',fontWeight:600,color:'var(--jio-color-heading)'}}>{subsectionTitle}</h3>}
+            {showSubsectionTitle&&subsectionTitle&&<h3 className="mb-4" style={{...reveal(0.1), fontFamily:F,fontSize:'1.125rem',fontWeight:600,color:'var(--jio-color-heading)'}}>{subsectionTitle}</h3>}
             <div className="flex flex-col divide-y divide-[#E5E7EB]">
               {items.map((item,i)=>{
                 const isOpen=openIdx===i;
                 return (
-                  <div key={i}>
+                  <div key={i} style={itemReveal(i)}>
                     <button type="button" onClick={()=>setOpenIdx(isOpen?null:i)} className="w-full flex items-center justify-between gap-4 py-5 text-left" style={{background:'none',border:'none',cursor:'pointer'}}>
-                      <span style={{fontFamily:F,fontSize:'1rem',fontWeight:600,lineHeight:1.35,color:'var(--jio-color-heading)'}}>{item.title}</span>
-                      <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center" style={{background:isOpen?'var(--jio-color-primary)':'var(--jio-color-bg-soft)',color:isOpen?'#fff':'#6B7280',transition:'all 0.15s'}}>
-                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d={isOpen?'M2 7l4-4 4 4':'M2 5l4 4 4-4'} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                      <span className="transition-colors duration-200" style={{fontFamily:F,fontSize:'1rem',fontWeight:600,lineHeight:1.35,color:isOpen?'var(--jio-color-primary)':'var(--jio-color-heading)'}}>{item.title}</span>
+                      <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center" style={{background:isOpen?'var(--jio-color-primary)':'var(--jio-color-bg-soft)',color:isOpen?'#fff':'#6B7280',transition:'all 0.3s cubic-bezier(0.16,1,0.3,1)',transform:isOpen?'rotate(180deg)':'rotate(0deg)'}}>
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 5l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                       </span>
                     </button>
-                    {isOpen&&<div className="pb-5"><p style={{fontFamily:F,fontSize:'0.9375rem',lineHeight:1.65,color:'var(--jio-color-body)',margin:0}}>{item.body}</p></div>}
+                    <AccordionBody isOpen={isOpen}>
+                      <p style={{fontFamily:F,fontSize:'0.9375rem',lineHeight:1.65,color:'var(--jio-color-body)',margin:0}}>{item.body}</p>
+                    </AccordionBody>
                   </div>
                 );
               })}
             </div>
-            {showButton&&buttonCta&&<div className="mt-6"><JioButton type="primary" size="medium" label={buttonCta.label} href={buttonCta.href} /></div>}
+            {showButton&&buttonCta&&<div className="mt-6" style={reveal(0.3)}><JioButton type="primary" size="medium" label={buttonCta.label} href={buttonCta.href} /></div>}
           </div>
-          {hasImage&&imagePosition!=='left'&&<div className="rounded-2xl overflow-hidden" style={{borderRadius:20}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
+          {hasImage&&imagePosition!=='left'&&<div className="rounded-2xl overflow-hidden" style={{borderRadius:20, opacity: visible ? 1 : 0, transform: visible ? 'scale(1)' : 'scale(0.92)', transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s'}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
         </div>
       </div>
     </section>

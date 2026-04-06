@@ -1177,3 +1177,18 @@
 - [x] Replaced static Metrics component with StatGrid count-up component
 - [x] All hero animations gated behind PageLoader completion (loaderDone state)
 - [x] Revert checkpoint: a4fe77c5 (pre-animation state)
+
+## Full Homepage Animation (iventions reference — all sections)
+- [x] §3 Client logos: grayscale(1) opacity(0.4) default, hover removes grayscale + full opacity 0.3s
+- [x] §4 Platform Modules / Commerce Channels: scroll-in stagger 80ms, hover name color change, arrow rotate 45°, accordion expand
+- [x] §6 Testimonials: quote mark drop-in, slide transition 0.8s, author stagger, dot nav, auto-advance 6s pause on hover
+- [x] §7 Integrations / Extension section: card stagger, scroll-reveal on headers
+- [x] §8 Blog/Articles section: card stagger, hover scale effects on images
+- [x] §9 CTA section: Banner converge animation with scroll-reveal
+- [x] §10 Footer: existing footer preserved
+- [x] Global scroll-reveal: IntersectionObserver-driven fadeSlideUp on all section headings
+- [x] Image hover: scale(1.04-1.06) at 0.6s ease on card images
+- [x] All 8 shared section components rewritten with animations (FiftyFifty, ProductCards, RichIconSection, CaseStudyAndSuccessStories, Accordion, FullWidthMedia, Banner, IndexFiftyFifty)
+- [x] useScrollReveal hook created for reusable IntersectionObserver logic
+- [x] CSS animation keyframes added: fadeSlideUp, quoteMarkDrop, stat-hover-inversion, ghost-btn-fill
+- [x] Revert checkpoint: a4fe77c5 (pre-animation state)

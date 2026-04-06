@@ -1,7 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import type { RichIconSectionProps } from '../types';
 
 const JIO_FONT = 'var(--jio-font, "JioType", "Inter", sans-serif)';
+
+function useReveal(threshold = 0.12) {
+  const ref = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisible(true); obs.unobserve(el); } }, { threshold });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [threshold]);
+  return { ref, visible };
+}
 
 export function RichIconSection({
   device = 'desktop',
@@ -34,8 +47,23 @@ export function RichIconSection({
     ? 'grid-cols-1 sm:grid-cols-2'
     : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
 
+  const { ref: sectionRef, visible } = useReveal();
+
+  const reveal = (delay: number) => ({
+    opacity: visible ? 1 : 0,
+    transform: visible ? 'translateY(0)' : 'translateY(28px)',
+    transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
+  });
+
+  const cardReveal = (i: number) => ({
+    opacity: visible ? 1 : 0,
+    transform: visible ? 'translateY(0) scale(1)' : 'translateY(36px) scale(0.97)',
+    transition: `opacity 0.65s cubic-bezier(0.16,1,0.3,1) ${0.12 + i * 0.08}s, transform 0.65s cubic-bezier(0.16,1,0.3,1) ${0.12 + i * 0.08}s, box-shadow 0.3s ease, border-color 0.3s ease`,
+  });
+
   return (
     <section
+      ref={sectionRef as React.Ref<HTMLElement>}
       style={{
         background: sectionBg,
         paddingTop: showTopPadding ? (device === 'mobile' ? 40 : 80) : 0,
@@ -44,19 +72,19 @@ export function RichIconSection({
       }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* FullWidthText header */}
         {showHeader && (
           <div className="text-center mb-10">
             {label && (
               <span
                 className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase"
-                style={{ background: 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)', fontFamily: JIO_FONT }}
+                style={{ ...reveal(0), background: 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)', fontFamily: JIO_FONT }}
               >
                 {label}
               </span>
             )}
             <h2
               style={{
+                ...reveal(0.06),
                 fontFamily: JIO_FONT,
                 fontSize: device === 'mobile' ? 'clamp(1.5rem, 5vw, 2rem)' : 'clamp(2rem, 3.5vw, 2.75rem)',
                 fontWeight: 500,
@@ -70,13 +98,13 @@ export function RichIconSection({
             {subtext && (
               <p
                 className="mt-3 max-w-2xl mx-auto"
-                style={{ fontFamily: JIO_FONT, fontSize: '1rem', lineHeight: 1.6, color: subtextColor }}
+                style={{ ...reveal(0.12), fontFamily: JIO_FONT, fontSize: '1rem', lineHeight: 1.6, color: subtextColor }}
               >
                 {subtext}
               </p>
             )}
             {(primaryCta || secondaryCta) && (
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3" style={reveal(0.18)}>
                 {primaryCta && (
                   <a
                     href={primaryCta.href}
@@ -100,7 +128,6 @@ export function RichIconSection({
           </div>
         )}
 
-        {/* Assembly/Toggle — selector tab bar */}
         {showSelector && tabs && tabs.length > 0 && (
           <div className="flex flex-wrap justify-center gap-2 mb-8">
             {tabs.map((tab) => (
@@ -123,17 +150,15 @@ export function RichIconSection({
           </div>
         )}
 
-        {/* Card grid */}
         <div className={`grid ${colClass} gap-6`}>
           {cards.map((card, i) => {
             const isExpanded = expandedIdx === i;
             return (
               <div
                 key={i}
-                className="flex flex-col rounded-2xl border transition-shadow duration-200 hover:shadow-md"
-                style={{ background: cardBg, borderColor: cardBorder, padding: 24 }}
+                className="flex flex-col rounded-2xl border hover:shadow-lg hover:-translate-y-1"
+                style={{ ...cardReveal(i), background: cardBg, borderColor: cardBorder, padding: 24 }}
               >
-                {/* Icon */}
                 <div
                   className={largeIcon ? 'w-20 h-20 rounded-2xl flex items-center justify-center mb-5 flex-shrink-0' : 'w-12 h-12 rounded-xl flex items-center justify-center mb-4 flex-shrink-0'}
                   style={{ background: onDarkBg ? 'rgba(54,53,241,0.2)' : 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)' }}
@@ -141,7 +166,6 @@ export function RichIconSection({
                   {card.icon}
                 </div>
 
-                {/* Label chip — only shown when subtitle is also present (acts as category tag) */}
                 {card.label && card.subtitle && (
                   <span
                     className="inline-block mb-2 px-2 py-0.5 rounded-full text-xs font-semibold"
@@ -151,7 +175,6 @@ export function RichIconSection({
                   </span>
                 )}
 
-                {/* Card title: subtitle takes priority, falls back to label */}
                 {(card.subtitle || card.label) && (
                 <h3
                   className="mb-2"
@@ -168,7 +191,6 @@ export function RichIconSection({
                 </h3>
                 )}
 
-                {/* Paragraph */}
                 <p
                   className="leading-relaxed flex-1"
                   style={{
@@ -185,7 +207,6 @@ export function RichIconSection({
                   {card.paragraph || (card as any).body}
                 </p>
 
-                {/* Read More CTA */}
                 {card.ctaLabel && (
                   <button
                     type="button"
