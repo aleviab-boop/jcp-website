@@ -858,34 +858,6 @@
     animation-play-state: paused;
   }
 
-  /* Hero scroll cue bounce */
-  @keyframes scroll-cue-bounce {
-    0%, 100% { transform: translateY(0); opacity: 1; }
-    50% { transform: translateY(10px); opacity: 0.5; }
-  }
-  .animate-scroll-cue {
-    animation: scroll-cue-bounce 2s ease-in-out infinite;
-  }
-
-  /* Hero button border-slide hover */
-  .hero-btn-slide {
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-btn-slide::before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: currentColor;
-    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .hero-btn-slide:hover::before {
-    width: 100%;
-  }
-
   /* Scrollbar */
   .scrollbar-thin {
     scrollbar-width: thin;
