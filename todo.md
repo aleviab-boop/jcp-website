@@ -1189,3 +1189,8 @@
 - [x] Remove video background, word-split animations, clip-path reveals, per-character stagger, scroll cue, and all motion effects from hero section only
 - [x] Revert hero to clean static layout (keep content and structure)
 - [x] Keep spinwheel section animations intact
+
+## Bug Fix: SpinwheelStats crash
+- [x] Fix TypeError: Cannot read properties of undefined (reading 'label') in SpinwheelStats component
+- [x] Root cause: early return before useEffect hook violated React hooks rules
+- [x] Fix: moved early return after useEffect, added nullish coalescing fallback, NaN guard in scroll handler

@@ -2643,9 +2643,9 @@ function SpinwheelStats() {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const count = SPINWHEEL_STATS.length;
-  // Safety: clamp activeIdx within bounds
-  const safeIdx = Math.max(0, Math.min(activeIdx, count - 1));
-  const activeStat = SPINWHEEL_STATS[safeIdx];
+  // Safety: clamp activeIdx within bounds — prevent any out-of-range access
+  const safeIdx = count > 0 ? Math.max(0, Math.min(activeIdx, count - 1)) : 0;
+  const activeStat = SPINWHEEL_STATS[safeIdx] ?? SPINWHEEL_STATS[0];
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
@@ -2656,7 +2656,8 @@ function SpinwheelStats() {
       const wH = wrapper.offsetHeight;
       const vH = window.innerHeight;
       const progress = Math.max(0, Math.min(1, (vH - rect.top) / (wH + vH)));
-      const idx = Math.min(count - 1, Math.floor(progress * count));
+      const raw = Math.floor(progress * count);
+      const idx = Math.max(0, Math.min(count - 1, isNaN(raw) ? 0 : raw));
       setActiveIdx(idx);
     };
 
@@ -2664,6 +2665,9 @@ function SpinwheelStats() {
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, [count]);
+
+  // Early bail if data is somehow empty (after all hooks)
+  if (!activeStat) return null;
 
   /* Each stat row height in the center column */
   const ROW_H = 120; // px per stat row
