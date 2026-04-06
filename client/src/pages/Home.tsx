@@ -2722,45 +2722,6 @@ export default function Home() {
           }} />
         </div>
 
-        {/* ── Tilted card in the center ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 40, rotate: -8 }}
-          animate={{ opacity: 1, y: 0, rotate: -6 }}
-          transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
-          style={{
-            position: "absolute",
-            top: "40%",
-            left: "38%",
-            transform: "translate(-50%, -50%) rotate(-6deg)",
-            zIndex: 10,
-            width: "min(440px, 34vw)",
-            aspectRatio: "4/3",
-            background: "#FFFFFF",
-            borderRadius: 24,
-            boxShadow: "0 32px 80px rgba(75,69,194,0.22), 0 8px 24px rgba(0,0,0,0.12)",
-            overflow: "hidden",
-            border: "1px solid rgba(75,69,194,0.10)",
-          }}
-        >
-          {/* Browser chrome */}
-          <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "10px 16px", borderBottom: "1px solid #E5E7EB", background: "#FAFAFA" }}>
-            <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#FC6058" }} />
-            <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#FEC02F" }} />
-            <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#2ACA44" }} />
-            <div style={{ flex: 1 }} />
-            <motion.span
-              animate={{ opacity: [1, 0.4, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              style={{ fontSize: 11, fontWeight: 700, color: "#16A34A", display: "flex", alignItems: "center", gap: 4 }}
-            >
-              <Activity style={{ width: 10, height: 10 }} /> LIVE
-            </motion.span>
-          </div>
-          <div style={{ height: "calc(100% - 36px)", overflow: "hidden" }}>
-            <HeroCommerceGraphic />
-          </div>
-        </motion.div>
-
         {/* ── Bottom row: headline left + subtitle+CTAs right ── */}
         <div style={{
           position: "absolute",
