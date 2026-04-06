@@ -1184,3 +1184,8 @@
 - [x] Scroll cue indicator (mouse wheel icon) with bounce animation
 - [x] Scroll-cue-bounce and hero-btn-slide CSS keyframes added to index.css
 - [x] Fixed SpinwheelStats undefined label error with safeIdx bounds check
+
+## Hero Section — Remove iventions animations
+- [x] Remove video background, word-split animations, clip-path reveals, per-character stagger, scroll cue, and all motion effects from hero section only
+- [x] Revert hero to clean static layout (keep content and structure)
+- [x] Keep spinwheel section animations intact
