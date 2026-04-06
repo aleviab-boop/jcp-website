@@ -2031,32 +2031,217 @@ const ENTERPRISE_TRUST = [
 /* ═══════════════════════════════════════════════════════════════════════════
    HERO HEADLINE (word-by-word reveal) — light theme
    ═══════════════════════════════════════════════════════════════════════════ */
-function AnimatedHeadline() {
-  const line1 = ["AI-native", "commerce", "that", "runs"];
-  const line2 = ["your", "business"];
+/* ═══════════════════════════════════════════════════════════════════════════
+   IVENTIONS-STYLE ANIMATION COMPONENTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Page Loader: curtain reveal with counter ─────────────────────────────── */
+function PageLoader({ onComplete }: { onComplete: () => void }) {
+  const [counter, setCounter] = useState(0);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    let frame: number;
+    let start: number | null = null;
+    const duration = 1800; // ms
+    const step = (ts: number) => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / duration, 1);
+      // Quartic ease-out
+      const eased = 1 - Math.pow(1 - p, 4);
+      setCounter(Math.floor(eased * 100));
+      if (p < 1) {
+        frame = requestAnimationFrame(step);
+      } else {
+        setTimeout(() => {
+          setDone(true);
+          document.body.classList.add('jcp-loaded');
+          setTimeout(onComplete, 900);
+        }, 200);
+      }
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [onComplete]);
+
   return (
-    <h1 className="liquis-heading-hero mb-6" style={{ color: "#141414" }}>
-      {line1.map((word, i) => (
-        <motion.span key={i} className="inline-block mr-[0.3em]" initial={{ opacity: 0, y: 40, rotateX: -40 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ duration: 0.6, delay: 0.15 + i * 0.1, ease: EASE }}>
-          {word}
-        </motion.span>
+    <div
+      className="jcp-loader fixed inset-0 z-[9999] flex"
+      style={{
+        pointerEvents: done ? 'none' : 'auto',
+        opacity: done ? 0 : 1,
+        transition: 'opacity 0.6s ease 0.5s',
+      }}
+    >
+      {/* Left panel */}
+      <div
+        className="loader-panel"
+        style={{ width: done ? 0 : '50%' }}
+      />
+      {/* Right panel */}
+      <div
+        className="loader-panel"
+        style={{ width: done ? 0 : '50%' }}
+      />
+      {/* Counter */}
+      <div className="loader-counter" style={{ opacity: done ? 0 : 1 }}>
+        {counter}
+      </div>
+    </div>
+  );
+}
+
+/* ── Hero Line Reveal: iventions-style translateY(110%) reveal ────────────── */
+function HeroLineReveal({ ready }: { ready: boolean }) {
+  const LINES = [
+    { text: "AI-native commerce", italic: false },
+    { text: "that runs end-to-end.", italic: true },
+  ];
+  return (
+    <h1 className="liquis-heading-hero mb-6" style={{ color: "#141414", lineHeight: 1.1 }}>
+      {LINES.map((line, i) => (
+        <span key={i} className="hero-line-clip">
+          <span
+            className={`hero-line-inner${ready ? ' revealed' : ''}${line.italic ? ' italic' : ''}`}
+            style={{ transitionDelay: `${i * 160}ms` }}
+          >
+            {line.italic ? (
+              <span className="liquis-gradient-text">{line.text}</span>
+            ) : line.text}
+          </span>
+        </span>
       ))}
-      <br />
-      {line2.map((word, i) => (
-        <motion.span key={`l2-${i}`} className="inline-block mr-[0.3em]" initial={{ opacity: 0, y: 40, rotateX: -40 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ duration: 0.6, delay: 0.55 + i * 0.1, ease: EASE }}>
-          {word}
-        </motion.span>
-      ))}
-      <motion.span
-        className="inline-block liquis-gradient-text"
-        initial={{ opacity: 0, y: 40, scale: 0.9 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.8, delay: 0.8, ease: EASE }}
-      >
-        end-to-end.
-      </motion.span>
     </h1>
   );
+}
+
+/* ── Showreel Spin Wheel: rotating SVG text on circular path ──────────────── */
+function ShowreelWheel({ ready }: { ready: boolean }) {
+  const TEXT = "WATCH SHOWREEL \u00b7 WATCH SHOWREEL \u00b7 WATCH SHOWREEL \u00b7 ";
+  return (
+    <motion.div
+      className="showreel-container relative"
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={ready ? { opacity: 1, scale: 1 } : {}}
+      transition={{ duration: 0.8, delay: 1.05, ease: EASE }}
+      style={{ width: 140, height: 140 }}
+    >
+      {/* Outer ring */}
+      <div
+        className="absolute inset-0 rounded-full"
+        style={{ border: '1px solid rgba(54,53,241,0.2)' }}
+      />
+      {/* Spinning SVG text */}
+      <svg
+        className="showreel-svg absolute inset-0"
+        viewBox="0 0 140 140"
+        style={{ width: 140, height: 140 }}
+      >
+        <defs>
+          <path
+            id="showreel-circle"
+            d="M 70,70 m -54,0 a 54,54 0 1,1 108,0 a 54,54 0 1,1 -108,0"
+          />
+        </defs>
+        <text
+          style={{
+            fontSize: '10.5px',
+            fontWeight: 600,
+            letterSpacing: '0.14em',
+            textTransform: 'uppercase',
+            fill: '#3635F1',
+          }}
+        >
+          <textPath href="#showreel-circle">{TEXT}</textPath>
+        </text>
+      </svg>
+      {/* Center play icon */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <motion.div
+          className="w-12 h-12 rounded-full flex items-center justify-center cursor-pointer"
+          style={{ background: 'rgba(54,53,241,0.08)' }}
+          whileHover={{ scale: 1.2, background: 'rgba(54,53,241,0.15)' }}
+          whileTap={{ scale: 0.95 }}
+        >
+          <Play className="w-5 h-5 ml-0.5" style={{ color: '#3635F1' }} />
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+}
+
+/* ── Scroll Cue: animated vertical line with label ────────────────────────── */
+function ScrollCue({ ready }: { ready: boolean }) {
+  return (
+    <motion.div
+      className="flex flex-col items-center gap-3"
+      initial={{ opacity: 0 }}
+      animate={ready ? { opacity: 1 } : {}}
+      transition={{ duration: 0.6, delay: 0.85 }}
+    >
+      <span
+        className="text-[10px] font-semibold tracking-[0.2em] uppercase"
+        style={{ color: '#6B7280', writingMode: 'vertical-lr' }}
+      >
+        Scroll
+      </span>
+      <div className="scroll-line-anim" />
+    </motion.div>
+  );
+}
+
+/* ── Stat Grid: count-up with hover inversion ─────────────────────────────── */
+const HERO_STATS = [
+  { value: 100, suffix: '+', label: 'Enterprise Brands', blurb: 'Powering India\u2019s top retail' },
+  { value: 1, suffix: 'B+', label: 'Orders Processed', blurb: 'And counting every second' },
+  { value: 99.9, suffix: '%', label: 'Platform Uptime', blurb: 'Enterprise-grade SLA' },
+  { value: 150, suffix: '+', label: 'New Features in 2025', blurb: 'Continuous innovation' },
+];
+
+function StatCountUp({ target, suffix, start }: { target: number; suffix: string; start: boolean }) {
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    if (!start) return;
+    let startTs: number | null = null;
+    const dur = 2200;
+    const step = (ts: number) => {
+      if (!startTs) startTs = ts;
+      const p = Math.min((ts - startTs) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 4); // quartic ease-out
+      setVal(target === 99.9 ? +(eased * target).toFixed(1) : Math.floor(eased * target));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [target, start]);
+  const display = target === 99.9 ? val.toFixed(1) : (target >= 1000 ? `${(val / 1000).toFixed(1)}K` : val);
+  return <>{display}{suffix}</>;
+}
+
+function StatGrid() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useFMInView(ref, { once: true, amount: 0.3 });
+  return (
+    <div ref={ref} className="grid grid-cols-2 md:grid-cols-4 border-t border-b" style={{ borderColor: '#E5E7EB' }}>
+      {HERO_STATS.map((s, i) => (
+        <div
+          key={s.label}
+          className="stat-cell-hover py-10 px-6 text-center border-r last:border-r-0"
+          style={{ borderColor: '#E5E7EB' }}
+        >
+          <div className="stat-val text-4xl md:text-5xl font-extrabold mb-1 tabular-nums" style={{ color: '#3635F1' }}>
+            <StatCountUp target={s.value} suffix={s.suffix} start={inView} />
+          </div>
+          <div className="stat-lbl text-sm font-semibold mb-1" style={{ color: '#141414' }}>{s.label}</div>
+          <div className="stat-blurb text-xs" style={{ color: '#6B7280' }}>{s.blurb}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ── Legacy AnimatedHeadline kept for backward compat (unused) ────────────── */
+function AnimatedHeadline() {
+  return <HeroLineReveal ready={true} />;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -2637,6 +2822,8 @@ export default function Home() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [blogIndex, setBlogIndex] = useState(0);
+  const [loaderDone, setLoaderDone] = useState(false);
+  const handleLoaderComplete = useCallback(() => setLoaderDone(true), []);
 
   const { data: brands = [] } = trpc.trustedBrands.list.useQuery();
   const { data: blogData } = trpc.content.getBlogPosts.useQuery({ page: 1, limit: 9 });
@@ -2676,30 +2863,33 @@ export default function Home() {
 
   return (
     <SiteLayout>
+      {/* Page Loader */}
+      <PageLoader onComplete={handleLoaderComplete} />
+
       {/* Global kinetic polish */}
       <CursorGlow />
       <ScrollProgressBar />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          HERO — Liquis-style light theme
+          HERO — iventions-style with line reveal, showreel wheel, scroll cue
          ══════════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden liquis-hero-bg pt-20">
+      <section className="relative overflow-hidden liquis-hero-bg min-h-screen flex flex-col justify-center">
         {/* Paint blob decorations */}
         <div className="liquis-blob liquis-blob-indigo animate-blob-float" style={{ width: 520, height: 520, top: "-10%", right: "-8%", opacity: 0.18 }} />
         <div className="liquis-blob liquis-blob-violet animate-blob-float-delay" style={{ width: 380, height: 380, bottom: "5%", left: "-6%", opacity: 0.14 }} />
         <div className="liquis-blob liquis-blob-coral" style={{ width: 220, height: 220, top: "30%", left: "20%", opacity: 0.08, filter: "blur(60px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
-        {/* Floating particle field */}
         <ParticleField />
 
-        <div className="container relative z-10 pt-10 pb-14">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left: text */}
+        <div className="container relative z-10 pt-28 pb-20 flex-1 flex flex-col">
+          {/* Main hero content */}
+          <div className="grid lg:grid-cols-2 gap-16 items-center flex-1">
+            {/* Left: text with line reveal */}
             <div>
               {/* Eyebrow badge */}
               <a href="https://jiocommerce-v2.webflow.io/editions/playground" target="_blank" rel="noopener noreferrer">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  animate={loaderDone ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.5, ease: EASE }}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border cursor-pointer hover:opacity-80 transition-opacity"
                   style={{ background: "rgba(54,53,241,0.06)", borderColor: "rgba(54,53,241,0.18)", color: "#3635F1" }}
@@ -2711,22 +2901,25 @@ export default function Home() {
                 </motion.div>
               </a>
 
-              <AnimatedHeadline />
+              {/* iventions-style line reveal headline */}
+              <HeroLineReveal ready={loaderDone} />
 
+              {/* Subheading — fades in after headline */}
               <motion.p
                 className="liquis-body text-lg max-w-lg mb-10"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 1.0, ease: EASE }}
+                initial={{ opacity: 0, y: 40 }}
+                animate={loaderDone ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.9, delay: 0.38, ease: EASE }}
               >
                 The unified commerce platform powering India's largest retail brands — from storefront to fulfilment, catalog to AI-driven growth.
               </motion.p>
 
+              {/* CTA buttons with ghost-fill micro-interaction */}
               <motion.div
                 className="flex flex-wrap gap-4"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 1.15, ease: EASE }}
+                initial={{ opacity: 0, y: 30 }}
+                animate={loaderDone ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
               >
                 <MagneticButton strength={0.4}>
                   <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}>
@@ -2741,16 +2934,15 @@ export default function Home() {
                   </motion.div>
                 </MagneticButton>
                 <MagneticButton strength={0.3}>
-                  <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}>
-                    <JioButton
-                      type="secondary"
-                      size="large"
-                      label="Explore Editions 2025"
-                      href="https://www.jiocommerce.io/editions/2025"
-                      variant="icon-left"
-                      leftIcon={<Play className="w-4 h-4" />}
-                    />
-                  </motion.div>
+                  <a href="https://www.jiocommerce.io/editions/2025" target="_blank" rel="noopener noreferrer"
+                    className="ghost-btn-fill inline-flex items-center gap-2 px-6 py-3 rounded-full border text-sm font-semibold transition-colors"
+                    style={{ borderColor: '#3635F1', color: '#3635F1' }}
+                  >
+                    <span className="flex items-center gap-2">
+                      <Play className="w-4 h-4" />
+                      Explore Editions 2025
+                    </span>
+                  </a>
                 </MagneticButton>
               </motion.div>
 
@@ -2758,8 +2950,8 @@ export default function Home() {
               <motion.div
                 className="flex flex-wrap items-center gap-6 mt-10"
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 1.4 }}
+                animate={loaderDone ? { opacity: 1 } : {}}
+                transition={{ duration: 0.6, delay: 0.75 }}
               >
                 {["100+ enterprise brands", "1B+ orders processed", "99.9% uptime SLA"].map((t, i) => (
                   <div key={i} className="flex items-center gap-2">
@@ -2770,34 +2962,43 @@ export default function Home() {
               </motion.div>
             </div>
 
-            {/* Right: hero dashboard image */}
-            <motion.div
-              className="relative"
-              initial={{ opacity: 0, x: 60, scale: 0.95 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              transition={{ duration: 0.9, delay: 0.4, ease: EASE }}
-            >
-              <TiltCard intensity={5}>
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: "rgba(54,53,241,0.12)", height: 380 }}>
-                  {/* Browser chrome */}
-                  <div className="flex items-center gap-2 px-4 py-2.5 border-b" style={{ background: "#FFFFFF", borderColor: "#E5E7EB" }}>
-                    <div className="flex gap-1.5">
-                      <div className="w-3 h-3 rounded-full bg-red-400" />
-                      <div className="w-3 h-3 rounded-full bg-amber-400" />
-                      <div className="w-3 h-3 rounded-full bg-green-400" />
+            {/* Right: hero dashboard + showreel wheel */}
+            <div className="relative">
+              <motion.div
+                initial={{ opacity: 0, x: 60, scale: 0.95 }}
+                animate={loaderDone ? { opacity: 1, x: 0, scale: 1 } : {}}
+                transition={{ duration: 0.9, delay: 0.4, ease: EASE }}
+              >
+                <TiltCard intensity={5}>
+                  <div className="relative rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: "rgba(54,53,241,0.12)", height: 380 }}>
+                    <div className="flex items-center gap-2 px-4 py-2.5 border-b" style={{ background: "#FFFFFF", borderColor: "#E5E7EB" }}>
+                      <div className="flex gap-1.5">
+                        <div className="w-3 h-3 rounded-full bg-red-400" />
+                        <div className="w-3 h-3 rounded-full bg-amber-400" />
+                        <div className="w-3 h-3 rounded-full bg-green-400" />
+                      </div>
+                      <div className="flex-1" />
+                      <motion.div className="flex items-center gap-1 text-xs font-semibold text-green-600"
+                        animate={{ opacity: [1, 0.5, 1] }} transition={{ duration: 2, repeat: Infinity }}>
+                        <Activity className="w-3 h-3" /> LIVE
+                      </motion.div>
                     </div>
-                    <div className="flex-1" />
-                    <motion.div className="flex items-center gap-1 text-xs font-semibold text-green-600"
-                      animate={{ opacity: [1, 0.5, 1] }} transition={{ duration: 2, repeat: Infinity }}>
-                      <Activity className="w-3 h-3" /> LIVE
-                    </motion.div>
+                    <div className="h-full overflow-auto" style={{ height: "calc(100% - 40px)" }}>
+                      <HeroCommerceGraphic />
+                    </div>
                   </div>
-                  <div className="h-full overflow-auto" style={{ height: "calc(100% - 40px)" }}>
-                    <HeroCommerceGraphic />
-                  </div>
-                </div>
-              </TiltCard>
-            </motion.div>
+                </TiltCard>
+              </motion.div>
+              {/* Showreel spin wheel — bottom right */}
+              <div className="absolute -bottom-10 -right-6 z-20">
+                <ShowreelWheel ready={loaderDone} />
+              </div>
+            </div>
+          </div>
+
+          {/* Scroll cue — bottom left */}
+          <div className="absolute bottom-8 left-8 z-20 hidden lg:block">
+            <ScrollCue ready={loaderDone} />
           </div>
         </div>
 
@@ -2840,18 +3041,9 @@ export default function Home() {
       </div>
 
       {/* ══════════════════════════════════════════════════════════════════════
-          METRICS — Partial style (no header, just the 4 stats)
+          STATS — Count-up with hover inversion (iventions-style)
          ══════════════════════════════════════════════════════════════════════ */}
-      <Metrics
-        type="partial"
-        showHeader={false}
-        metrics={[
-          { value: "100+", bodyCopy: "Enterprise brands" },
-          { value: "1B+", bodyCopy: "Orders processed" },
-          { value: "99.9%", bodyCopy: "Platform uptime" },
-          { value: "150+", bodyCopy: "New features in 2025" },
-        ]}
-      />
+      <StatGrid />
 
       {/* ══════════════════════════════════════════════════════════════════════
           VIDEO — Platform intro video

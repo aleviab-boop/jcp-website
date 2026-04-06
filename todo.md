@@ -1163,3 +1163,17 @@
 - [ ] Download JioCommerce intro video from YouTube using yt-dlp
 - [ ] Upload video to CDN via manus-upload-file --webdev
 - [ ] Replace YouTube iframe with native HTML5 video element
+
+## Homepage Animation (iventions-v2 style)
+- [x] Page loader curtain reveal (two panels + counter 0→100, quartic ease-out)
+- [x] Hero headline line reveal (translateY(110%) → 0, ease-out-expo, 160ms stagger)
+- [x] Showreel spin wheel (SVG text rotating on circular path, 14s linear infinite)
+- [x] Scroll cue indicator (animated vertical line + "Scroll" label, 2.2s loop)
+- [x] Scroll reveal CSS utility classes added to index.css
+- [x] Stat count-up animation (quartic ease-out, 2200ms, IntersectionObserver triggered)
+- [x] Stat cells hover inversion (dark panel slides up, text inverts to white)
+- [x] Ghost button hover fill animation (purple slides from left on hover)
+- [x] Micro-interactions (arrow rotation, button scale, magnetic effects)
+- [x] Replaced static Metrics component with StatGrid count-up component
+- [x] All hero animations gated behind PageLoader completion (loaderDone state)
+- [x] Revert checkpoint: a4fe77c5 (pre-animation state)
