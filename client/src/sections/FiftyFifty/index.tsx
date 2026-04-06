@@ -55,23 +55,48 @@ export function FiftyFifty({ imagePosition='right', device='desktop', showHeader
   const { ref: sectionRef, visible } = useReveal(0.12);
   const parallaxRef = useParallax(0.06);
 
-  // Stagger helper
-  const stagger = (i: number) => ({
+  /* DRAMATIC: Content slides in from the opposite side of the image with rotation */
+  const contentSlideDir = isImgLeft ? 80 : -80;
+  const contentRotate = isImgLeft ? 2 : -2;
+  const stagger = (i: number): React.CSSProperties => ({
     opacity: visible ? 1 : 0,
-    transform: visible ? 'translateY(0)' : 'translateY(32px)',
-    transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${i * 0.1}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${i * 0.1}s`,
+    transform: visible
+      ? 'translateX(0) rotate(0deg)'
+      : `translateX(${contentSlideDir}px) rotate(${contentRotate}deg)`,
+    transition: `opacity 0.8s cubic-bezier(0.16,1,0.3,1) ${0.15 + i * 0.1}s, transform 0.8s cubic-bezier(0.16,1,0.3,1) ${0.15 + i * 0.1}s`,
   });
 
-  const mediaStyle = {
+  /* DRAMATIC: Image reveals with clip-path wipe + scale */
+  const imgSlideDir = isImgLeft ? -60 : 60;
+  const mediaStyle: React.CSSProperties = {
     opacity: visible ? 1 : 0,
-    transform: visible ? 'scale(1) translateY(0)' : 'scale(0.92) translateY(20px)',
-    transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s',
+    clipPath: visible ? 'inset(0 0 0 0)' : (isImgLeft ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)'),
+    transform: visible ? 'scale(1) translateX(0)' : `scale(0.9) translateX(${imgSlideDir}px)`,
+    transition: 'opacity 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s, clip-path 1s cubic-bezier(0.16,1,0.3,1) 0.1s, transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s',
+  };
+
+  /* Decorative animated line between content and image */
+  const lineStyle: React.CSSProperties = {
+    position: 'absolute',
+    top: '10%',
+    bottom: '10%',
+    width: 2,
+    background: 'linear-gradient(to bottom, transparent, var(--jio-color-primary), transparent)',
+    transform: visible ? 'scaleY(1)' : 'scaleY(0)',
+    transformOrigin: 'top',
+    transition: 'transform 1.2s cubic-bezier(0.16,1,0.3,1) 0.3s',
+    left: '50%',
+    marginLeft: -1,
+    opacity: 0.2,
+    zIndex: 1,
   };
 
   return (
     <section ref={sectionRef} style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative">
+          {/* Decorative vertical line (desktop only) */}
+          <div className="hidden lg:block" style={lineStyle} />
           {/* Content side */}
           <div className={`flex flex-col gap-5 ${contentOrder}`}>
             {showHeader&&<>
@@ -87,7 +112,7 @@ export function FiftyFifty({ imagePosition='right', device='desktop', showHeader
             </div>}
             {showInlineButton&&inlineCta&&<div className="mt-1" style={stagger(4 + pointers.length)}><JioButton type="secondary" size="small" variant="icon-right" label={inlineCta.label} href={inlineCta.href} rightIcon={<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>} className="border-0 px-0 text-[var(--jio-color-primary)] hover:bg-transparent hover:underline" /></div>}
           </div>
-          {/* Image / imageNode side with parallax */}
+          {/* Image / imageNode side with parallax + clip-path wipe */}
           {hasMedia&&<div className={`relative ${imageOrder}`} style={mediaStyle}>
             <div ref={parallaxRef} className="rounded-3xl overflow-hidden relative img-hover-scale gradient-border" style={{borderRadius:24,background:'var(--jio-color-bg-soft)'}}>
               {imageNode ? imageNode : <img src={image} alt={title} className="w-full h-auto block"/>}

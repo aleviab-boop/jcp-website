@@ -23,7 +23,7 @@ function AccordionBody({ isOpen, children }: { isOpen: boolean; children: React.
     if (isOpen) {
       const el = contentRef.current;
       if (el) setHeight(el.scrollHeight);
-      const timer = setTimeout(() => setHeight('auto'), 350);
+      const timer = setTimeout(() => setHeight('auto'), 450);
       return () => clearTimeout(timer);
     } else {
       const el = contentRef.current;
@@ -34,8 +34,17 @@ function AccordionBody({ isOpen, children }: { isOpen: boolean; children: React.
     }
   }, [isOpen]);
   return (
-    <div ref={contentRef} style={{ height: typeof height === 'number' ? height : 'auto', overflow: 'hidden', transition: 'height 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease', opacity: isOpen ? 1 : 0 }}>
-      <div className="pb-5">{children}</div>
+    <div ref={contentRef} style={{
+      height: typeof height === 'number' ? height : 'auto',
+      overflow: 'hidden',
+      transition: 'height 0.45s cubic-bezier(0.34,1.56,0.64,1), opacity 0.35s ease',
+      opacity: isOpen ? 1 : 0,
+    }}>
+      <div className="pb-5" style={{
+        transform: isOpen ? 'translateY(0) scale(1)' : 'translateY(-10px) scale(0.98)',
+        opacity: isOpen ? 1 : 0,
+        transition: 'transform 0.4s cubic-bezier(0.34,1.56,0.64,1) 0.1s, opacity 0.3s ease 0.1s',
+      }}>{children}</div>
     </div>
   );
 }
@@ -45,16 +54,34 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
   const vp = device==='mobile'?40:80;
   const hasImage = imagePosition!=='none'&&image;
   const { ref: sectionRef, visible } = useReveal();
-  const reveal = (delay: number) => ({
+
+  /* DRAMATIC: Header with scale-blur reveal */
+  const reveal = (delay: number): React.CSSProperties => ({
     opacity: visible ? 1 : 0,
-    transform: visible ? 'translateY(0)' : 'translateY(28px)',
-    transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
+    transform: visible ? 'translateY(0) scale(1)' : 'translateY(30px) scale(0.9)',
+    filter: visible ? 'blur(0px)' : 'blur(6px)',
+    transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, filter 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
   });
-  const itemReveal = (i: number) => ({
+
+  /* DRAMATIC: Items cascade from alternating sides */
+  const itemReveal = (i: number): React.CSSProperties => {
+    const fromLeft = i % 2 === 0;
+    return {
+      opacity: visible ? 1 : 0,
+      transform: visible
+        ? 'translateX(0) rotate(0deg)'
+        : `translateX(${fromLeft ? -50 : 50}px) rotate(${fromLeft ? -1.5 : 1.5}deg)`,
+      transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${0.2 + i * 0.08}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${0.2 + i * 0.08}s`,
+    };
+  };
+
+  /* DRAMATIC: Image with perspective tilt reveal */
+  const imageRevealStyle: React.CSSProperties = {
     opacity: visible ? 1 : 0,
-    transform: visible ? 'translateY(0)' : 'translateY(20px)',
-    transition: `opacity 0.6s cubic-bezier(0.16,1,0.3,1) ${0.15 + i * 0.06}s, transform 0.6s cubic-bezier(0.16,1,0.3,1) ${0.15 + i * 0.06}s`,
-  });
+    transform: visible ? 'perspective(800px) rotateY(0deg) scale(1)' : 'perspective(800px) rotateY(-12deg) scale(0.88)',
+    transition: 'opacity 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s',
+  };
+
   return (
     <section ref={sectionRef} style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -68,7 +95,7 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
           </div>}
         </div>}
         <div className={`grid ${hasImage?'grid-cols-1 lg:grid-cols-2 gap-12 items-start':'grid-cols-1'}`}>
-          {hasImage&&imagePosition==='left'&&<div className="rounded-2xl overflow-hidden img-hover-scale" style={{borderRadius:20, opacity: visible ? 1 : 0, transform: visible ? 'scale(1)' : 'scale(0.92)', transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s'}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
+          {hasImage&&imagePosition==='left'&&<div className="rounded-2xl overflow-hidden img-hover-scale" style={{...imageRevealStyle, borderRadius:20}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
           <div className="flex flex-col">
             {showSubsectionTitle&&subsectionTitle&&<h3 className="mb-4" style={{...reveal(0.1), fontFamily:F,fontSize:'1.125rem',fontWeight:600,color:'var(--jio-color-heading)'}}>{subsectionTitle}</h3>}
             <div className="flex flex-col">
@@ -80,21 +107,21 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
                     className="relative border-b border-[#E5E7EB]"
                     style={itemReveal(i)}
                   >
-                    {/* Active highlight left border */}
+                    {/* Active highlight left border with spring */}
                     <div
                       className="absolute left-0 top-0 bottom-0 w-[3px] rounded-full"
                       style={{
                         background: 'var(--jio-color-primary)',
                         transform: isOpen ? 'scaleY(1)' : 'scaleY(0)',
                         transformOrigin: 'top',
-                        transition: 'transform 0.35s cubic-bezier(0.16,1,0.3,1)',
+                        transition: 'transform 0.45s cubic-bezier(0.34,1.56,0.64,1)',
                       }}
                     />
                     <button
                       type="button"
                       onClick={()=>setOpenIdx(isOpen?null:i)}
                       className="w-full flex items-center justify-between gap-4 py-5 text-left group"
-                      style={{background:'none',border:'none',cursor:'pointer', paddingLeft: isOpen ? 16 : 0, transition: 'padding-left 0.35s cubic-bezier(0.16,1,0.3,1)'}}
+                      style={{background:'none',border:'none',cursor:'pointer', paddingLeft: isOpen ? 16 : 0, transition: 'padding-left 0.4s cubic-bezier(0.34,1.56,0.64,1)'}}
                     >
                       <span
                         className="transition-colors duration-200"
@@ -107,8 +134,8 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
                         style={{
                           background: isOpen ? 'var(--jio-color-primary)' : 'var(--jio-color-bg-soft)',
                           color: isOpen ? '#fff' : '#6B7280',
-                          transition: 'all 0.35s cubic-bezier(0.16,1,0.3,1)',
-                          transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                          transition: 'all 0.4s cubic-bezier(0.34,1.56,0.64,1)',
+                          transform: isOpen ? 'rotate(180deg) scale(1.1)' : 'rotate(0deg) scale(1)',
                         }}
                       >
                         <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 5l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -125,7 +152,7 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
             </div>
             {showButton&&buttonCta&&<div className="mt-6" style={reveal(0.3)}><JioButton type="primary" size="medium" label={buttonCta.label} href={buttonCta.href} /></div>}
           </div>
-          {hasImage&&imagePosition!=='left'&&<div className="rounded-2xl overflow-hidden img-hover-scale" style={{borderRadius:20, opacity: visible ? 1 : 0, transform: visible ? 'scale(1)' : 'scale(0.92)', transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s'}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
+          {hasImage&&imagePosition!=='left'&&<div className="rounded-2xl overflow-hidden img-hover-scale" style={{...imageRevealStyle, borderRadius:20}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
         </div>
       </div>
     </section>

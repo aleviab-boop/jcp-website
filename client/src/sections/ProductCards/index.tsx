@@ -52,17 +52,27 @@ export function ProductCards({ breakpoint='desktop', grid='3-grid', showHeader=t
 
   const { ref: sectionRef, visible } = useReveal();
 
-  const headerStyle = (delay: number) => ({
+  /* DRAMATIC: Header with scale-blur entrance */
+  const headerStyle = (delay: number): React.CSSProperties => ({
     opacity: visible ? 1 : 0,
-    transform: visible ? 'translateY(0)' : 'translateY(28px)',
-    transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
+    transform: visible ? 'translateY(0) scale(1)' : 'translateY(30px) scale(0.9)',
+    filter: visible ? 'blur(0px)' : 'blur(6px)',
+    transition: `opacity 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}s, filter 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
   });
 
-  const cardStyle = (i: number) => ({
-    opacity: visible ? 1 : 0,
-    transform: visible ? 'translateY(0) scale(1)' : 'translateY(40px) scale(0.96)',
-    transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${0.15 + i * 0.1}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${0.15 + i * 0.1}s`,
-  });
+  /* DRAMATIC: Cards fly in from alternating sides with rotation + scale */
+  const cardStyle = (i: number): React.CSSProperties => {
+    const fromLeft = i % 2 === 0;
+    const xOffset = fromLeft ? -80 : 80;
+    const rotation = fromLeft ? -4 : 4;
+    return {
+      opacity: visible ? 1 : 0,
+      transform: visible
+        ? 'translateX(0) translateY(0) rotate(0deg) scale(1)'
+        : `translateX(${xOffset}px) translateY(30px) rotate(${rotation}deg) scale(0.85)`,
+      transition: `opacity 0.8s cubic-bezier(0.16,1,0.3,1) ${0.15 + i * 0.12}s, transform 0.9s cubic-bezier(0.16,1,0.3,1) ${0.15 + i * 0.12}s`,
+    };
+  };
 
   return (
     <section ref={sectionRef} style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
@@ -81,7 +91,7 @@ export function ProductCards({ breakpoint='desktop', grid='3-grid', showHeader=t
           {cards.map((card,i)=>(
             <TiltCard
               key={i}
-              className="flex flex-col rounded-2xl border border-[#E5E7EB] bg-white overflow-hidden group gradient-border card-tilt"
+              className="flex flex-col rounded-2xl border border-[#E5E7EB] bg-white overflow-hidden group gradient-border card-tilt card-glow"
               style={cardStyle(i)}
             >
               {card.showImage!==false&&card.image&&<div className="w-full overflow-hidden img-hover-scale" style={{height:200,background:'var(--jio-color-bg-soft)'}}><img src={card.image} alt={card.title} className="w-full h-full object-cover"/></div>}

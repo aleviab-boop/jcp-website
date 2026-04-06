@@ -49,16 +49,30 @@ export function RichIconSection({
 
   const { ref: sectionRef, visible } = useReveal();
 
-  const reveal = (delay: number) => ({
+  /* DRAMATIC: Header slides down with bounce */
+  const headerReveal = (delay: number): React.CSSProperties => ({
     opacity: visible ? 1 : 0,
-    transform: visible ? 'translateY(0)' : 'translateY(28px)',
-    transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
+    transform: visible ? 'translateY(0)' : 'translateY(-40px)',
+    transition: `opacity 0.7s cubic-bezier(0.34,1.56,0.64,1) ${delay}s, transform 0.7s cubic-bezier(0.34,1.56,0.64,1) ${delay}s`,
   });
 
-  const cardReveal = (i: number) => ({
+  /* DRAMATIC: Cards use elastic pop-in with alternating slight rotation */
+  const cardReveal = (i: number): React.CSSProperties => {
+    const angle = i % 2 === 0 ? -2 : 2;
+    return {
+      opacity: visible ? 1 : 0,
+      transform: visible
+        ? 'scale(1) rotate(0deg) translateY(0)'
+        : `scale(0.6) rotate(${angle}deg) translateY(50px)`,
+      transition: `opacity 0.7s cubic-bezier(0.34,1.56,0.64,1) ${0.15 + i * 0.1}s, transform 0.8s cubic-bezier(0.34,1.56,0.64,1) ${0.15 + i * 0.1}s`,
+    };
+  };
+
+  /* DRAMATIC: Icon spins in when card appears */
+  const iconReveal = (i: number): React.CSSProperties => ({
     opacity: visible ? 1 : 0,
-    transform: visible ? 'translateY(0) scale(1)' : 'translateY(36px) scale(0.97)',
-    transition: `opacity 0.65s cubic-bezier(0.16,1,0.3,1) ${0.12 + i * 0.08}s, transform 0.65s cubic-bezier(0.16,1,0.3,1) ${0.12 + i * 0.08}s`,
+    transform: visible ? 'rotate(0deg) scale(1)' : 'rotate(-180deg) scale(0.3)',
+    transition: `opacity 0.6s ease ${0.3 + i * 0.1}s, transform 0.8s cubic-bezier(0.34,1.56,0.64,1) ${0.3 + i * 0.1}s`,
   });
 
   return (
@@ -77,14 +91,14 @@ export function RichIconSection({
             {label && (
               <span
                 className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase"
-                style={{ ...reveal(0), background: 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)', fontFamily: JIO_FONT }}
+                style={{ ...headerReveal(0), background: 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)', fontFamily: JIO_FONT }}
               >
                 {label}
               </span>
             )}
             <h2
               style={{
-                ...reveal(0.06),
+                ...headerReveal(0.08),
                 fontFamily: JIO_FONT,
                 fontSize: device === 'mobile' ? 'clamp(1.5rem, 5vw, 2rem)' : 'clamp(2rem, 3.5vw, 2.75rem)',
                 fontWeight: 500,
@@ -98,13 +112,13 @@ export function RichIconSection({
             {subtext && (
               <p
                 className="mt-3 max-w-2xl mx-auto"
-                style={{ ...reveal(0.12), fontFamily: JIO_FONT, fontSize: '1rem', lineHeight: 1.6, color: subtextColor }}
+                style={{ ...headerReveal(0.15), fontFamily: JIO_FONT, fontSize: '1rem', lineHeight: 1.6, color: subtextColor }}
               >
                 {subtext}
               </p>
             )}
             {(primaryCta || secondaryCta) && (
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3" style={reveal(0.18)}>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3" style={headerReveal(0.2)}>
                 {primaryCta && (
                   <a
                     href={primaryCta.href}
@@ -156,16 +170,16 @@ export function RichIconSection({
             return (
               <div
                 key={i}
-                className="flex flex-col rounded-2xl border card-lift gradient-border group"
-                style={{ ...cardReveal(i), background: cardBg, borderColor: cardBorder, padding: 24 }}
+                className="flex flex-col rounded-2xl border card-lift card-glow gradient-border group"
+                style={{ ...cardReveal(i), background: cardBg, borderColor: cardBorder, padding: 24, transition: `${cardReveal(i).transition}, box-shadow 0.4s ease` }}
               >
-                {/* Icon with float animation */}
+                {/* Icon with dramatic spin-in */}
                 <div
-                  className={`${largeIcon ? 'w-20 h-20 rounded-2xl' : 'w-12 h-12 rounded-xl'} flex items-center justify-center ${largeIcon ? 'mb-5' : 'mb-4'} flex-shrink-0 icon-float`}
+                  className={`${largeIcon ? 'w-20 h-20 rounded-2xl' : 'w-12 h-12 rounded-xl'} flex items-center justify-center ${largeIcon ? 'mb-5' : 'mb-4'} flex-shrink-0`}
                   style={{
+                    ...iconReveal(i),
                     background: onDarkBg ? 'rgba(54,53,241,0.2)' : 'var(--jio-color-primary-pale)',
                     color: 'var(--jio-color-primary)',
-                    animationDelay: `${i * 0.3}s`,
                   }}
                 >
                   {card.icon}

@@ -2223,17 +2223,20 @@ function StatGrid() {
   return (
     <div ref={ref} className="grid grid-cols-2 md:grid-cols-4 border-t border-b" style={{ borderColor: '#E5E7EB' }}>
       {HERO_STATS.map((s, i) => (
-        <div
+        <motion.div
           key={s.label}
           className="stat-cell-hover py-10 px-6 text-center border-r last:border-r-0"
           style={{ borderColor: '#E5E7EB' }}
+          initial={{ opacity: 0, rotateX: 40, y: 30, scale: 0.85 }}
+          animate={inView ? { opacity: 1, rotateX: 0, y: 0, scale: 1 } : {}}
+          transition={{ duration: 0.7, delay: 0.15 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="stat-val text-4xl md:text-5xl font-extrabold mb-1 tabular-nums" style={{ color: '#3635F1' }}>
             <StatCountUp target={s.value} suffix={s.suffix} start={inView} />
           </div>
           <div className="stat-lbl text-sm font-semibold mb-1" style={{ color: '#141414' }}>{s.label}</div>
           <div className="stat-blurb text-xs" style={{ color: '#6B7280' }}>{s.blurb}</div>
-        </div>
+        </motion.div>
       ))}
     </div>
   );
@@ -2721,9 +2724,9 @@ function WhatsNewSection() {
                     return (
                       <motion.div
                         key={entry.id}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.35, delay: i * 0.06, ease: EASE }}
+                        initial={{ opacity: 0, y: 40, scale: 0.8, rotate: i % 2 === 0 ? -2 : 2 }}
+                        animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+                        transition={{ duration: 0.6, delay: 0.08 + i * 0.1, ease: [0.34, 1.56, 0.64, 1] }}
                         className="h-full"
                       >
                         <TiltCard intensity={4} className="h-full">
@@ -3008,20 +3011,34 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           LOGO STRIP — Trusted brands marquee
          ══════════════════════════════════════════════════════════════════════ */}
-      <div className="py-16 border-y overflow-hidden" style={{ background: "#FFFFFF", borderColor: "#E5E7EB" }}>
+      <ScrollReveal id="logo-strip" className="py-16 border-y overflow-hidden" style={{ background: "#FFFFFF", borderColor: "#E5E7EB" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
-          <span style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--jio-color-body)" }}>
+          <motion.span
+            initial={{ opacity: 0, y: -20, scale: 0.9 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: [0.34, 1.56, 0.64, 1] }}
+            style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--jio-color-body)", display: 'inline-block' }}
+          >
             Trusted by India's leading brands
-          </span>
+          </motion.span>
         </div>
         <div className="overflow-hidden relative">
+          {/* Fade edges for seamless loop */}
+          <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: 'linear-gradient(to right, #fff, transparent)' }} />
+          <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: 'linear-gradient(to left, #fff, transparent)' }} />
           <div className="flex animate-marquee gap-12 items-center" style={{ width: 'max-content' }}>
             {[...brands, ...brands].map((brand: any, i: number) => (
-              <div key={i} className="flex-shrink-0 flex flex-col items-center gap-2 px-4 group">
+              <motion.div
+                key={i}
+                className="flex-shrink-0 flex flex-col items-center gap-2 px-4 group"
+                whileHover={{ scale: 1.15, rotateY: 12, transition: { duration: 0.3 } }}
+                style={{ perspective: 600 }}
+              >
                 <img
                   src={brand.logoUrl}
                   alt={brand.name}
-                  className="h-10 w-auto object-contain transition-all duration-300 grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110"
+                  className="h-10 w-auto object-contain transition-all duration-500 grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100"
                   style={{}}
                   onError={(e) => {
                     (e.target as HTMLImageElement).style.display = "none";
@@ -3034,11 +3051,11 @@ export default function Home() {
                     }
                   }}
                 />
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
-      </div>
+      </ScrollReveal>
 
       {/* ══════════════════════════════════════════════════════════════════════
           STATS — Count-up with hover inversion (iventions-style)
@@ -3673,10 +3690,10 @@ export default function Home() {
             {blogPosts.slice(blogIndex, blogIndex + 3).map((post: any, i: number) => (
               <motion.div
                 key={post.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 60, scale: 0.85, rotate: i % 2 === 0 ? -3 : 3 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5, ease: EASE }}
+                transition={{ delay: 0.1 + i * 0.12, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Link href={post.slug ? `/blog/${post.slug}` : "/blog"}>
                   <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>

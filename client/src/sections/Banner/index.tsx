@@ -10,7 +10,6 @@ function resolveBgColor(type?: string, bgColor?: string): string {
   return 'var(--jio-color-banner-purple,#E8E8FC)';
 }
 
-/* Gradient overlay for banner — animated shimmer */
 function resolveGradient(type?: string): string | undefined {
   if (type === 'dark') return 'linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #1a1a2e 100%)';
   return undefined;
@@ -55,22 +54,26 @@ export function Banner(props: BannerProps) {
 
   const { ref: sectionRef, visible } = useReveal();
 
+  /* DRAMATIC: Panel scales up from small with rotation + blur clear */
   const panelStyle: React.CSSProperties = {
     opacity: visible ? 1 : 0,
-    transform: visible ? 'translateY(0) scale(1)' : 'translateY(40px) scale(0.96)',
-    transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1)',
+    transform: visible ? 'translateY(0) scale(1) rotate(0deg)' : 'translateY(60px) scale(0.88) rotate(-1deg)',
+    filter: visible ? 'blur(0px)' : 'blur(6px)',
+    transition: 'opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1), filter 0.9s cubic-bezier(0.16,1,0.3,1)',
   };
 
-  const textReveal = (delay: number) => ({
+  /* DRAMATIC: Text elements slide up with elastic bounce */
+  const textReveal = (delay: number): React.CSSProperties => ({
     opacity: visible ? 1 : 0,
-    transform: visible ? 'translateY(0)' : 'translateY(20px)',
-    transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
+    transform: visible ? 'translateY(0)' : 'translateY(35px)',
+    transition: `opacity 0.7s cubic-bezier(0.34,1.56,0.64,1) ${delay}s, transform 0.7s cubic-bezier(0.34,1.56,0.64,1) ${delay}s`,
   });
 
+  /* DRAMATIC: Image slides in from right with 3D perspective */
   const imgReveal: React.CSSProperties = {
     opacity: visible ? 1 : 0,
-    transform: visible ? 'translateX(0) scale(1)' : 'translateX(30px) scale(0.95)',
-    transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s',
+    transform: visible ? 'perspective(800px) rotateY(0deg) translateX(0) scale(1)' : 'perspective(800px) rotateY(8deg) translateX(50px) scale(0.92)',
+    transition: 'opacity 0.9s cubic-bezier(0.16,1,0.3,1) 0.25s, transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.25s',
   };
 
   return (
@@ -91,7 +94,7 @@ export function Banner(props: BannerProps) {
                 <h2
                   className={isDark ? 'text-glow-pulse' : ''}
                   style={{
-                    ...textReveal(0.1),
+                    ...textReveal(0.15),
                     fontFamily: F,
                     fontSize: device === 'mobile' ? 'clamp(1.375rem,5vw,1.75rem)' : 'clamp(1.75rem,3vw,2.5rem)',
                     fontWeight: 500,
@@ -105,11 +108,11 @@ export function Banner(props: BannerProps) {
                 </h2>
               )}
               {body && (
-                <p style={{ ...textReveal(0.18), fontFamily: F, fontSize: '1rem', lineHeight: 1.65, color: subtextColor, margin: 0 }}>
+                <p style={{ ...textReveal(0.25), fontFamily: F, fontSize: '1rem', lineHeight: 1.65, color: subtextColor, margin: 0 }}>
                   {body}
                 </p>
               )}
-              <div className={`flex flex-wrap gap-3 mt-2 ${isCenter ? 'justify-center' : ''}`} style={textReveal(0.25)}>
+              <div className={`flex flex-wrap gap-3 mt-2 ${isCenter ? 'justify-center' : ''}`} style={textReveal(0.35)}>
                 {showPrimaryCta && primaryCta && (
                   <JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} onDarkBg={isDark} />
                 )}

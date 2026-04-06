@@ -1408,6 +1408,92 @@
     to   { opacity: 1; transform: translateY(0) scale(1); }
   }
 
+  /* ═══════════════════════════════════════════════════════
+     §12 DRAMATIC SECTION ANIMATIONS — Webflow-grade
+     ═══════════════════════════════════════════════════════ */
+
+  @keyframes slideFromLeft {
+    from { opacity: 0; transform: translateX(-80px) rotate(-3deg); }
+    to   { opacity: 1; transform: translateX(0) rotate(0deg); }
+  }
+  @keyframes slideFromRight {
+    from { opacity: 0; transform: translateX(80px) rotate(3deg); }
+    to   { opacity: 1; transform: translateX(0) rotate(0deg); }
+  }
+  @keyframes scaleBlurIn {
+    from { opacity: 0; transform: scale(0.8); filter: blur(12px); }
+    to   { opacity: 1; transform: scale(1); filter: blur(0); }
+  }
+  @keyframes flipInX {
+    from { opacity: 0; transform: perspective(600px) rotateX(40deg) translateY(40px); }
+    to   { opacity: 1; transform: perspective(600px) rotateX(0deg) translateY(0); }
+  }
+  @keyframes popElastic {
+    0%   { opacity: 0; transform: scale(0.5) translateY(30px); }
+    60%  { opacity: 1; transform: scale(1.08) translateY(-5px); }
+    80%  { transform: scale(0.97) translateY(2px); }
+    100% { transform: scale(1) translateY(0); }
+  }
+  @keyframes wipeFromLeft {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes wipeFromBottom {
+    from { clip-path: inset(100% 0 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes dramaticSlideUp {
+    from { opacity: 0; transform: translateY(60px) scale(0.92) rotate(1deg); }
+    to   { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  }
+  @keyframes slideDownBounce {
+    0%   { opacity: 0; transform: translateY(-50px); }
+    60%  { opacity: 1; transform: translateY(8px); }
+    80%  { transform: translateY(-3px); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes lineDrawX {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  @keyframes rotateIn {
+    from { opacity: 0; transform: rotate(-8deg) scale(0.9); }
+    to   { opacity: 1; transform: rotate(0deg) scale(1); }
+  }
+  @keyframes textShimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes counterSpin {
+    from { opacity: 0; transform: rotate(12deg) scale(0.85); }
+    to   { opacity: 1; transform: rotate(0deg) scale(1); }
+  }
+  @keyframes swoopIn {
+    0%   { opacity: 0; transform: translateX(-40px) translateY(30px) rotate(-5deg); }
+    70%  { opacity: 1; transform: translateX(5px) translateY(-3px) rotate(0.5deg); }
+    100% { transform: translateX(0) translateY(0) rotate(0deg); }
+  }
+  @keyframes morphBlobBg {
+    0%   { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    50%  { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  }
+  .text-shimmer-anim {
+    background: linear-gradient(90deg, var(--jio-color-heading) 0%, var(--jio-color-primary) 50%, var(--jio-color-heading) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: textShimmer 3s ease-in-out infinite;
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card-glow:hover {
+    box-shadow: 0 0 0 2px rgba(54,53,241,0.15), 0 20px 50px rgba(54,53,241,0.12), 0 8px 20px rgba(0,0,0,0.06);
+  }
+
   /* ===== REDUCED MOTION ===== */
   @media (prefers-reduced-motion: reduce) {
     .liquis-card,
@@ -1451,6 +1537,8 @@
     .ticker-row-left, .ticker-row-right { animation: none !important; }
     .service-row-expand { transition: none !important; }
     .testimonial-track { transition: none !important; }
+    .text-shimmer-anim { animation: none !important; -webkit-text-fill-color: unset !important; }
+    .card-glow { box-shadow: none !important; }
   }
 }
 
