@@ -71,6 +71,44 @@ const cascadeCard = (i: number) => ({
 });
 
 /* Scroll-linked reveal */
+function AutoPlayVideo({ src }: { src: string }) {
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  React.useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+      <video
+        ref={videoRef}
+        className="absolute inset-0 w-full h-full"
+        controls
+        muted
+        playsInline
+        preload="metadata"
+        style={{ background: "#000" }}
+      >
+        <source src={src} type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  );
+}
+
 function ScrollReveal({ children, className = "", id, ...rest }: { children: React.ReactNode; className?: string; id?: string; [k: string]: any }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.3"] });
@@ -2765,17 +2803,7 @@ export default function Home() {
                   LIVE
                 </motion.div>
               </div>
-              <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
-                <video
-                  className="absolute inset-0 w-full h-full"
-                  controls
-                  preload="metadata"
-                  style={{ background: "#000" }}
-                >
-                  <source src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiocommerce-intro_cb4a6e1d.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
+              <AutoPlayVideo src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiocommerce-intro_cb4a6e1d.mp4" />
             </motion.div>
             <div className="flex flex-wrap items-center justify-center gap-8 mt-8">
               {[
