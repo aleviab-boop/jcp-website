@@ -1186,6 +1186,217 @@
   }
 
   /* ═══════════════════════════════════════════════════════
+     §11 WEBFLOW-STYLE ENHANCEMENTS
+     ═══════════════════════════════════════════════════════ */
+
+  /* 3D Card Tilt — perspective container */
+  .card-tilt-wrap {
+    perspective: 800px;
+  }
+  .card-tilt {
+    transition: transform 0.45s cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 0.45s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .card-tilt:hover {
+    box-shadow: 0 20px 40px rgba(54, 53, 241, 0.08), 0 8px 16px rgba(0,0,0,0.06);
+  }
+
+  /* Gradient border shimmer */
+  .gradient-border {
+    position: relative;
+    overflow: hidden;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(135deg, transparent 30%, var(--color-jio-primary, #3635F1) 50%, transparent 70%);
+    background-size: 300% 300%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    animation: shimmer-border 3s linear infinite paused;
+  }
+  .gradient-border:hover::before {
+    opacity: 1;
+    animation-play-state: running;
+  }
+  @keyframes shimmer-border {
+    0%   { background-position: 0% 0%; }
+    100% { background-position: 300% 300%; }
+  }
+
+  /* Magnetic button effect — applied via JS */
+  .magnetic-btn {
+    transition: transform 0.3s cubic-bezier(0.03, 0.98, 0.52, 0.99);
+    will-change: transform;
+  }
+
+  /* Card lift — universal hover lift */
+  .card-lift {
+    transition: transform 0.4s cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 0.4s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  /* Parallax image container */
+  .parallax-img {
+    transition: transform 0.1s linear;
+    will-change: transform;
+  }
+
+  /* Blur slide transition — for carousels */
+  .blur-slide-enter {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateX(30px);
+  }
+  .blur-slide-active {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateX(0);
+    transition: opacity 0.6s ease, filter 0.6s ease, transform 0.6s ease;
+  }
+  .blur-slide-exit {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateX(-30px);
+    transition: opacity 0.4s ease, filter 0.4s ease, transform 0.4s ease;
+  }
+
+  /* Gradient BG animation — for CTA sections */
+  .gradient-bg-anim {
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+  @keyframes gradient-shift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Text glow pulse — for CTA headings */
+  .text-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+  @keyframes glow-pulse {
+    0%, 100% { text-shadow: 0 0 0 transparent; }
+    50%      { text-shadow: 0 0 20px rgba(54, 53, 241, 0.15); }
+  }
+
+  /* Icon float — subtle vertical float */
+  .icon-float {
+    animation: icon-float 3s ease-in-out infinite;
+  }
+  @keyframes icon-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+  }
+
+  /* Stagger cascade — children appear in waterfall */
+  .stagger-cascade > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .stagger-cascade.visible > *:nth-child(1) { transition-delay: 0ms; opacity: 1; transform: translateY(0); }
+  .stagger-cascade.visible > *:nth-child(2) { transition-delay: 80ms; opacity: 1; transform: translateY(0); }
+  .stagger-cascade.visible > *:nth-child(3) { transition-delay: 160ms; opacity: 1; transform: translateY(0); }
+  .stagger-cascade.visible > *:nth-child(4) { transition-delay: 240ms; opacity: 1; transform: translateY(0); }
+  .stagger-cascade.visible > *:nth-child(5) { transition-delay: 320ms; opacity: 1; transform: translateY(0); }
+  .stagger-cascade.visible > *:nth-child(6) { transition-delay: 400ms; opacity: 1; transform: translateY(0); }
+  .stagger-cascade.visible > *:nth-child(7) { transition-delay: 480ms; opacity: 1; transform: translateY(0); }
+  .stagger-cascade.visible > *:nth-child(8) { transition-delay: 560ms; opacity: 1; transform: translateY(0); }
+
+  /* Rotating chevron for accordion */
+  .chevron-rotate {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .chevron-rotate.open {
+    transform: rotate(180deg);
+  }
+
+  /* Active item highlight border */
+  .active-highlight {
+    position: relative;
+  }
+  .active-highlight::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--color-jio-primary, #3635F1);
+    border-radius: 2px;
+    transform: scaleY(0);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .active-highlight.active::after {
+    transform: scaleY(1);
+  }
+
+  /* Blog card hover effects */
+  .blog-card-hover {
+    transition: transform 0.4s cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 0.4s ease;
+  }
+  .blog-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+  }
+  .blog-card-hover .blog-arrow {
+    transition: transform 0.3s ease;
+  }
+  .blog-card-hover:hover .blog-arrow {
+    transform: translateX(4px);
+  }
+  .blog-card-hover .blog-tag {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
+  }
+  .blog-card-hover:hover .blog-tag {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Footer column stagger */
+  .footer-col-stagger {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .footer-col-stagger.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Social icon bounce */
+  .social-bounce {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .social-bounce:hover {
+    transform: translateY(-3px) scale(1.1);
+  }
+
+  /* Logo grayscale hover */
+  .logo-grayscale {
+    filter: grayscale(1);
+    opacity: 0.5;
+    transition: filter 0.4s ease, opacity 0.4s ease;
+  }
+  .logo-grayscale:hover {
+    filter: grayscale(0);
+    opacity: 1;
+  }
+
+  /* ═══════════════════════════════════════════════════════
      KEYFRAMES — fadeSlideUp, quoteMarkDrop
      ═══════════════════════════════════════════════════════ */
   @keyframes fadeSlideUp {
@@ -1225,6 +1436,16 @@
     .stat-cell-hover::before,
     .ghost-btn-fill::before { transition: none !important; }
     .sr, .sr-left, .sr-right { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .card-tilt { transition: none !important; transform: none !important; }
+    .gradient-border::before { animation: none !important; opacity: 0 !important; }
+    .gradient-bg-anim { animation: none !important; }
+    .text-glow-pulse { animation: none !important; }
+    .icon-float { animation: none !important; }
+    .stagger-cascade > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .card-lift { transition: none !important; }
+    .blog-card-hover { transition: none !important; }
+    .footer-col-stagger { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .social-bounce { transition: none !important; }
     .service-row::before, .insight-row::before, .divider-draw { transform: scaleX(1) !important; transition: none !important; }
     .quote-mark-drop { opacity: 1 !important; transform: none !important; }
     .ticker-row-left, .ticker-row-right { animation: none !important; }

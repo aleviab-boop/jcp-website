@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { JioButton } from '../Foundation';
 import type { ProductCardsProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
@@ -14,6 +14,35 @@ function useReveal(threshold = 0.12) {
     return () => obs.disconnect();
   }, [threshold]);
   return { ref, visible };
+}
+
+/* 3D tilt per card */
+function TiltCard({ children, className, style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const handleMove = useCallback((e: React.MouseEvent) => {
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px) scale3d(1.01,1.01,1.01)`;
+  }, []);
+  const handleLeave = useCallback(() => {
+    const el = ref.current;
+    if (el) el.style.transform = '';
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={style}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+    >
+      {children}
+    </div>
+  );
 }
 
 export function ProductCards({ breakpoint='desktop', grid='3-grid', showHeader=true, showSelectorTab=false, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, tabs=[], cards }: ProductCardsProps) {
@@ -50,8 +79,12 @@ export function ProductCards({ breakpoint='desktop', grid='3-grid', showHeader=t
         {showSelectorTab&&tabs.length>0&&<div className="flex flex-wrap justify-center gap-2 mb-8">{tabs.map((t,i)=><button key={i} type="button" onClick={()=>setActiveTab(i)} className="px-4 py-2 rounded-full text-sm font-medium transition-all" style={{background:activeTab===i?'var(--jio-color-primary)':'var(--jio-color-bg-soft)',color:activeTab===i?'#fff':'var(--jio-color-body)',border:'none',cursor:'pointer'}}>{t.label}</button>)}</div>}
         <div className={`grid ${colClass} gap-6`}>
           {cards.map((card,i)=>(
-            <div key={i} className="flex flex-col rounded-2xl border border-[#E5E7EB] bg-white overflow-hidden group" style={{...cardStyle(i), transition: `${cardStyle(i).transition}, box-shadow 0.35s ease, transform 0.35s ease`}}>
-              {card.showImage!==false&&card.image&&<div className="w-full overflow-hidden" style={{height:200,background:'var(--jio-color-bg-soft)'}}><img src={card.image} alt={card.title} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"/></div>}
+            <TiltCard
+              key={i}
+              className="flex flex-col rounded-2xl border border-[#E5E7EB] bg-white overflow-hidden group gradient-border card-tilt"
+              style={cardStyle(i)}
+            >
+              {card.showImage!==false&&card.image&&<div className="w-full overflow-hidden img-hover-scale" style={{height:200,background:'var(--jio-color-bg-soft)'}}><img src={card.image} alt={card.title} className="w-full h-full object-cover"/></div>}
               <div className="flex flex-col gap-3 p-6 flex-1">
                 <h3 style={{fontFamily:F,fontSize:'1.0625rem',fontWeight:600,lineHeight:1.35,letterSpacing:'-0.01em',color:'var(--jio-color-heading)',margin:0}}>{card.title}</h3>
                 <p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.6,color:'var(--jio-color-body)',margin:0}}>{card.body}</p>
@@ -59,7 +92,7 @@ export function ProductCards({ breakpoint='desktop', grid='3-grid', showHeader=t
                 {card.pointers&&card.pointers.length>0&&<ul className="flex flex-col gap-2 mt-1">{card.pointers.map((p,j)=><li key={j} className="flex items-center gap-2 text-sm" style={{color:'var(--jio-color-body)'}}><span className="w-1.5 h-1.5 rounded-full bg-[var(--jio-color-primary)] flex-shrink-0"/>{p.text}</li>)}</ul>}
                 {card.cta&&<div className="mt-auto pt-2"><JioButton type="secondary" size="small" variant="icon-right" label={card.cta.label} href={card.cta.href} rightIcon={<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>} className="border-0 px-0 text-[var(--jio-color-primary)] hover:bg-transparent hover:underline" /></div>}
               </div>
-            </div>
+            </TiltCard>
           ))}
         </div>
       </div>

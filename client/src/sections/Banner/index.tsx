@@ -10,6 +10,12 @@ function resolveBgColor(type?: string, bgColor?: string): string {
   return 'var(--jio-color-banner-purple,#E8E8FC)';
 }
 
+/* Gradient overlay for banner — animated shimmer */
+function resolveGradient(type?: string): string | undefined {
+  if (type === 'dark') return 'linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #1a1a2e 100%)';
+  return undefined;
+}
+
 function useReveal(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -42,13 +48,14 @@ export function Banner(props: BannerProps) {
   const isDark = bgColor?.includes('jio-color-heading') || (props as any).type === 'dark';
   const textColor = isDark ? 'var(--jio-color-white)' : 'var(--jio-color-heading)';
   const subtextColor = isDark ? 'rgba(255,255,255,0.75)' : 'var(--jio-color-body)';
+  const gradient = resolveGradient((props as any).type);
 
   const isCenter = textAlign === 'center';
   const isImgBottom = imagePosition === 'bottom';
 
   const { ref: sectionRef, visible } = useReveal();
 
-  const panelStyle = {
+  const panelStyle: React.CSSProperties = {
     opacity: visible ? 1 : 0,
     transform: visible ? 'translateY(0) scale(1)' : 'translateY(40px) scale(0.96)',
     transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1)',
@@ -60,7 +67,7 @@ export function Banner(props: BannerProps) {
     transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
   });
 
-  const imgReveal = {
+  const imgReveal: React.CSSProperties = {
     opacity: visible ? 1 : 0,
     transform: visible ? 'translateX(0) scale(1)' : 'translateX(30px) scale(0.95)',
     transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s',
@@ -69,11 +76,31 @@ export function Banner(props: BannerProps) {
   return (
     <section ref={sectionRef} style={{ padding: device === 'mobile' ? '24px 16px' : '40px 24px', fontFamily: F }}>
       <div className="max-w-7xl mx-auto">
-        <div className="overflow-hidden" style={{ ...panelStyle, borderRadius: 24, background: bgColor, padding: device === 'mobile' ? 24 : 48 }}>
+        <div
+          className={`overflow-hidden ${gradient ? 'gradient-bg-anim' : ''}`}
+          style={{
+            ...panelStyle,
+            borderRadius: 24,
+            background: gradient || bgColor,
+            padding: device === 'mobile' ? 24 : 48,
+          }}
+        >
           <div className={`flex ${isImgBottom ? 'flex-col' : 'flex-col lg:flex-row'} items-center gap-8 ${isCenter ? 'text-center' : ''}`}>
             <div className={`flex flex-col gap-4 ${isCenter ? 'items-center' : ''} flex-1`}>
               {heading && (
-                <h2 style={{ ...textReveal(0.1), fontFamily: F, fontSize: device === 'mobile' ? 'clamp(1.375rem,5vw,1.75rem)' : 'clamp(1.75rem,3vw,2.5rem)', fontWeight: 500, lineHeight: 1.2, letterSpacing: '-0.02em', color: textColor, margin: 0 }}>
+                <h2
+                  className={isDark ? 'text-glow-pulse' : ''}
+                  style={{
+                    ...textReveal(0.1),
+                    fontFamily: F,
+                    fontSize: device === 'mobile' ? 'clamp(1.375rem,5vw,1.75rem)' : 'clamp(1.75rem,3vw,2.5rem)',
+                    fontWeight: 500,
+                    lineHeight: 1.2,
+                    letterSpacing: '-0.02em',
+                    color: textColor,
+                    margin: 0,
+                  }}
+                >
                   {heading}
                 </h2>
               )}
@@ -92,7 +119,7 @@ export function Banner(props: BannerProps) {
               </div>
             </div>
             {showImage && imageSrc && imagePosition !== 'none' && (
-              <div className={`flex-shrink-0 ${isImgBottom ? 'w-full' : 'w-full lg:w-1/2'} rounded-2xl overflow-hidden`} style={imgReveal}>
+              <div className={`flex-shrink-0 ${isImgBottom ? 'w-full' : 'w-full lg:w-1/2'} rounded-2xl overflow-hidden img-hover-scale`} style={imgReveal}>
                 <img src={imageSrc} alt={heading || ''} className="w-full h-auto block" />
               </div>
             )}

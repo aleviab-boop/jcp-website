@@ -3017,12 +3017,12 @@ export default function Home() {
         <div className="overflow-hidden relative">
           <div className="flex animate-marquee gap-12 items-center" style={{ width: 'max-content' }}>
             {[...brands, ...brands].map((brand: any, i: number) => (
-              <div key={i} className="flex-shrink-0 flex flex-col items-center gap-2 px-4">
+              <div key={i} className="flex-shrink-0 flex flex-col items-center gap-2 px-4 group">
                 <img
                   src={brand.logoUrl}
                   alt={brand.name}
-                  className="h-10 w-auto object-contain"
-                  style={{ filter: "grayscale(20%) opacity(0.8)" }}
+                  className="h-10 w-auto object-contain transition-all duration-300 grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110"
+                  style={{}}
                   onError={(e) => {
                     (e.target as HTMLImageElement).style.display = "none";
                     const parent = (e.target as HTMLImageElement).parentElement;
@@ -3680,10 +3680,10 @@ export default function Home() {
               >
                 <Link href={post.slug ? `/blog/${post.slug}` : "/blog"}>
                   <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
-                    <Card className="group liquis-card overflow-hidden cursor-pointer h-full border-0">
+                    <Card className="group liquis-card overflow-hidden cursor-pointer h-full border-0 gradient-border">
                       <div className="flex items-center justify-center overflow-hidden relative rounded-t-2xl" style={{ background: "linear-gradient(135deg, rgba(54,53,241,0.08), rgba(139,92,246,0.05))" }}>
                         {post.featuredImageUrl ? (
-                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-auto block" />
+                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-105" />
                         ) : (
                           <div className="flex flex-col items-center gap-2 py-10 opacity-40">
                             <BarChart3 className="w-10 h-10" style={{ color: "#3635F1" }} />

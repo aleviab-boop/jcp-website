@@ -34,7 +34,7 @@ function AccordionBody({ isOpen, children }: { isOpen: boolean; children: React.
     }
   }, [isOpen]);
   return (
-    <div ref={contentRef} style={{ height: typeof height === 'number' ? height : 'auto', overflow: 'hidden', transition: 'height 0.35s cubic-bezier(0.16,1,0.3,1)', opacity: isOpen ? 1 : 0 }}>
+    <div ref={contentRef} style={{ height: typeof height === 'number' ? height : 'auto', overflow: 'hidden', transition: 'height 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease', opacity: isOpen ? 1 : 0 }}>
       <div className="pb-5">{children}</div>
     </div>
   );
@@ -68,22 +68,56 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
           </div>}
         </div>}
         <div className={`grid ${hasImage?'grid-cols-1 lg:grid-cols-2 gap-12 items-start':'grid-cols-1'}`}>
-          {hasImage&&imagePosition==='left'&&<div className="rounded-2xl overflow-hidden" style={{borderRadius:20, opacity: visible ? 1 : 0, transform: visible ? 'scale(1)' : 'scale(0.92)', transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s'}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
+          {hasImage&&imagePosition==='left'&&<div className="rounded-2xl overflow-hidden img-hover-scale" style={{borderRadius:20, opacity: visible ? 1 : 0, transform: visible ? 'scale(1)' : 'scale(0.92)', transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s'}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
           <div className="flex flex-col">
             {showSubsectionTitle&&subsectionTitle&&<h3 className="mb-4" style={{...reveal(0.1), fontFamily:F,fontSize:'1.125rem',fontWeight:600,color:'var(--jio-color-heading)'}}>{subsectionTitle}</h3>}
-            <div className="flex flex-col divide-y divide-[#E5E7EB]">
+            <div className="flex flex-col">
               {items.map((item,i)=>{
                 const isOpen=openIdx===i;
                 return (
-                  <div key={i} style={itemReveal(i)}>
-                    <button type="button" onClick={()=>setOpenIdx(isOpen?null:i)} className="w-full flex items-center justify-between gap-4 py-5 text-left" style={{background:'none',border:'none',cursor:'pointer'}}>
-                      <span className="transition-colors duration-200" style={{fontFamily:F,fontSize:'1rem',fontWeight:600,lineHeight:1.35,color:isOpen?'var(--jio-color-primary)':'var(--jio-color-heading)'}}>{item.title}</span>
-                      <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center" style={{background:isOpen?'var(--jio-color-primary)':'var(--jio-color-bg-soft)',color:isOpen?'#fff':'#6B7280',transition:'all 0.3s cubic-bezier(0.16,1,0.3,1)',transform:isOpen?'rotate(180deg)':'rotate(0deg)'}}>
+                  <div
+                    key={i}
+                    className="relative border-b border-[#E5E7EB]"
+                    style={itemReveal(i)}
+                  >
+                    {/* Active highlight left border */}
+                    <div
+                      className="absolute left-0 top-0 bottom-0 w-[3px] rounded-full"
+                      style={{
+                        background: 'var(--jio-color-primary)',
+                        transform: isOpen ? 'scaleY(1)' : 'scaleY(0)',
+                        transformOrigin: 'top',
+                        transition: 'transform 0.35s cubic-bezier(0.16,1,0.3,1)',
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={()=>setOpenIdx(isOpen?null:i)}
+                      className="w-full flex items-center justify-between gap-4 py-5 text-left group"
+                      style={{background:'none',border:'none',cursor:'pointer', paddingLeft: isOpen ? 16 : 0, transition: 'padding-left 0.35s cubic-bezier(0.16,1,0.3,1)'}}
+                    >
+                      <span
+                        className="transition-colors duration-200"
+                        style={{fontFamily:F,fontSize:'1rem',fontWeight:600,lineHeight:1.35,color:isOpen?'var(--jio-color-primary)':'var(--jio-color-heading)'}}
+                      >
+                        {item.title}
+                      </span>
+                      <span
+                        className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center"
+                        style={{
+                          background: isOpen ? 'var(--jio-color-primary)' : 'var(--jio-color-bg-soft)',
+                          color: isOpen ? '#fff' : '#6B7280',
+                          transition: 'all 0.35s cubic-bezier(0.16,1,0.3,1)',
+                          transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                        }}
+                      >
                         <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 5l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                       </span>
                     </button>
                     <AccordionBody isOpen={isOpen}>
-                      <p style={{fontFamily:F,fontSize:'0.9375rem',lineHeight:1.65,color:'var(--jio-color-body)',margin:0}}>{item.body}</p>
+                      <div style={{ paddingLeft: 16 }}>
+                        <p style={{fontFamily:F,fontSize:'0.9375rem',lineHeight:1.65,color:'var(--jio-color-body)',margin:0}}>{item.body}</p>
+                      </div>
                     </AccordionBody>
                   </div>
                 );
@@ -91,7 +125,7 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
             </div>
             {showButton&&buttonCta&&<div className="mt-6" style={reveal(0.3)}><JioButton type="primary" size="medium" label={buttonCta.label} href={buttonCta.href} /></div>}
           </div>
-          {hasImage&&imagePosition!=='left'&&<div className="rounded-2xl overflow-hidden" style={{borderRadius:20, opacity: visible ? 1 : 0, transform: visible ? 'scale(1)' : 'scale(0.92)', transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s'}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
+          {hasImage&&imagePosition!=='left'&&<div className="rounded-2xl overflow-hidden img-hover-scale" style={{borderRadius:20, opacity: visible ? 1 : 0, transform: visible ? 'scale(1)' : 'scale(0.92)', transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s'}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
         </div>
       </div>
     </section>

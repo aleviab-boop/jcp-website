@@ -16,6 +16,34 @@ function useReveal(threshold = 0.15) {
   return { ref, visible };
 }
 
+/* Parallax hook — subtle vertical shift tied to scroll */
+function useParallax(speed = 0.08) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight;
+        if (rect.bottom > 0 && rect.top < vh) {
+          const center = rect.top + rect.height / 2;
+          const offset = (center - vh / 2) * speed;
+          el.style.transform = `translateY(${offset}px)`;
+        }
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [speed]);
+  return ref;
+}
+
 export function FiftyFifty({ imagePosition='right', device='desktop', showHeader=true, showSelectorTab=false, showPointer=true, showInlineButton=false, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, image, imageNode, tabs=[], activeTabId: activeTabIdProp, pointers=[], inlineCta, overlays, floatingBadge }: FiftyFiftyProps & { overlays?: React.ReactNode; floatingBadge?: React.ReactNode }) {
   const [activeTab, setActiveTab] = useState(activeTabIdProp??tabs[0]?.id??'');
   const vp = device==='mobile'?40:80;
@@ -25,6 +53,7 @@ export function FiftyFifty({ imagePosition='right', device='desktop', showHeader
   const hasMedia = image || imageNode;
 
   const { ref: sectionRef, visible } = useReveal(0.12);
+  const parallaxRef = useParallax(0.06);
 
   // Stagger helper
   const stagger = (i: number) => ({
@@ -35,7 +64,7 @@ export function FiftyFifty({ imagePosition='right', device='desktop', showHeader
 
   const mediaStyle = {
     opacity: visible ? 1 : 0,
-    transform: visible ? 'scale(1)' : 'scale(0.92)',
+    transform: visible ? 'scale(1) translateY(0)' : 'scale(0.92) translateY(20px)',
     transition: 'opacity 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s',
   };
 
@@ -51,17 +80,17 @@ export function FiftyFifty({ imagePosition='right', device='desktop', showHeader
               {subtext&&<p style={{...stagger(2), fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'var(--jio-color-body)',margin:0}}>{subtext}</p>}
             </>}
             {showSelectorTab&&tabs.length>0&&<div className="flex flex-wrap gap-2" style={stagger(3)}>{tabs.map(t=><button key={t.id} type="button" onClick={()=>setActiveTab(t.id)} className="px-4 py-2 rounded-full text-sm font-medium transition-all" style={{background:activeTab===t.id?'var(--jio-color-primary)':'var(--jio-color-bg-soft)',color:activeTab===t.id?'#fff':'var(--jio-color-body)',border:'none',cursor:'pointer'}}>{t.label}</button>)}</div>}
-            {showPointer&&pointers.length>0&&<ul className="flex flex-col gap-3 mt-1">{pointers.map((p,i)=><li key={i} className="flex items-start gap-3" style={stagger(3 + i)}><span className="mt-1 w-5 h-5 rounded-full bg-[var(--jio-color-primary-pale)] flex items-center justify-center flex-shrink-0"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="var(--jio-color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span><div><p style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:600,color:'var(--jio-color-heading)',margin:0}}>{p.title}</p>{p.subtext&&<p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.5,color:'var(--jio-color-body)',margin:'2px 0 0'}}>{p.subtext}</p>}</div></li>)}</ul>}
+            {showPointer&&pointers.length>0&&<ul className="flex flex-col gap-3 mt-1">{pointers.map((p,i)=><li key={i} className="flex items-start gap-3 group" style={stagger(3 + i)}><span className="mt-1 w-5 h-5 rounded-full bg-[var(--jio-color-primary-pale)] flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="var(--jio-color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span><div><p className="transition-colors duration-200 group-hover:text-[var(--jio-color-primary)]" style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:600,color:'var(--jio-color-heading)',margin:0}}>{p.title}</p>{p.subtext&&<p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.5,color:'var(--jio-color-body)',margin:'2px 0 0'}}>{p.subtext}</p>}</div></li>)}</ul>}
             {(primaryCta||secondaryCta)&&<div className="flex flex-wrap gap-3 mt-2" style={stagger(3 + pointers.length)}>
               {primaryCta&&<JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} />}
               {secondaryCta&&<JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} />}
             </div>}
             {showInlineButton&&inlineCta&&<div className="mt-1" style={stagger(4 + pointers.length)}><JioButton type="secondary" size="small" variant="icon-right" label={inlineCta.label} href={inlineCta.href} rightIcon={<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>} className="border-0 px-0 text-[var(--jio-color-primary)] hover:bg-transparent hover:underline" /></div>}
           </div>
-          {/* Image / imageNode side */}
+          {/* Image / imageNode side with parallax */}
           {hasMedia&&<div className={`relative ${imageOrder}`} style={mediaStyle}>
-            <div className="rounded-3xl overflow-hidden relative img-hover-scale" style={{borderRadius:24,background:'var(--jio-color-bg-soft)'}}>
-              {imageNode ? imageNode : <img src={image} alt={title} className="w-full h-auto block transition-transform duration-700 ease-out"/>}
+            <div ref={parallaxRef} className="rounded-3xl overflow-hidden relative img-hover-scale gradient-border" style={{borderRadius:24,background:'var(--jio-color-bg-soft)'}}>
+              {imageNode ? imageNode : <img src={image} alt={title} className="w-full h-auto block"/>}
               {overlays}
             </div>
             {floatingBadge}

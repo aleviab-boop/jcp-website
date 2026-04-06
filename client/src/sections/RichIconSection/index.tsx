@@ -58,7 +58,7 @@ export function RichIconSection({
   const cardReveal = (i: number) => ({
     opacity: visible ? 1 : 0,
     transform: visible ? 'translateY(0) scale(1)' : 'translateY(36px) scale(0.97)',
-    transition: `opacity 0.65s cubic-bezier(0.16,1,0.3,1) ${0.12 + i * 0.08}s, transform 0.65s cubic-bezier(0.16,1,0.3,1) ${0.12 + i * 0.08}s, box-shadow 0.3s ease, border-color 0.3s ease`,
+    transition: `opacity 0.65s cubic-bezier(0.16,1,0.3,1) ${0.12 + i * 0.08}s, transform 0.65s cubic-bezier(0.16,1,0.3,1) ${0.12 + i * 0.08}s`,
   });
 
   return (
@@ -156,12 +156,17 @@ export function RichIconSection({
             return (
               <div
                 key={i}
-                className="flex flex-col rounded-2xl border hover:shadow-lg hover:-translate-y-1"
+                className="flex flex-col rounded-2xl border card-lift gradient-border group"
                 style={{ ...cardReveal(i), background: cardBg, borderColor: cardBorder, padding: 24 }}
               >
+                {/* Icon with float animation */}
                 <div
-                  className={largeIcon ? 'w-20 h-20 rounded-2xl flex items-center justify-center mb-5 flex-shrink-0' : 'w-12 h-12 rounded-xl flex items-center justify-center mb-4 flex-shrink-0'}
-                  style={{ background: onDarkBg ? 'rgba(54,53,241,0.2)' : 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)' }}
+                  className={`${largeIcon ? 'w-20 h-20 rounded-2xl' : 'w-12 h-12 rounded-xl'} flex items-center justify-center ${largeIcon ? 'mb-5' : 'mb-4'} flex-shrink-0 icon-float`}
+                  style={{
+                    background: onDarkBg ? 'rgba(54,53,241,0.2)' : 'var(--jio-color-primary-pale)',
+                    color: 'var(--jio-color-primary)',
+                    animationDelay: `${i * 0.3}s`,
+                  }}
                 >
                   {card.icon}
                 </div>
@@ -177,7 +182,7 @@ export function RichIconSection({
 
                 {(card.subtitle || card.label) && (
                 <h3
-                  className="mb-2"
+                  className="mb-2 transition-colors duration-300 group-hover:text-[var(--jio-color-primary)]"
                   style={{
                     fontFamily: JIO_FONT,
                     fontSize: largeIcon ? '1.1875rem' : '1.0625rem',
@@ -211,13 +216,17 @@ export function RichIconSection({
                   <button
                     type="button"
                     onClick={() => setExpandedIdx(isExpanded ? null : i)}
-                    className="mt-3 self-start text-sm font-semibold flex items-center gap-1 transition-opacity hover:opacity-70"
+                    className="mt-3 self-start text-sm font-semibold flex items-center gap-1 transition-all hover:gap-2"
                     style={{ color: 'var(--jio-color-primary)', fontFamily: JIO_FONT, background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
                   >
                     {isExpanded ? 'Show less' : card.ctaLabel}
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <svg
+                      width="14" height="14" viewBox="0 0 14 14" fill="none"
+                      className="transition-transform duration-300"
+                      style={{ transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                    >
                       <path
-                        d={isExpanded ? 'M3 8l4-4 4 4' : 'M3 6l4 4 4-4'}
+                        d="M3 6l4 4 4-4"
                         stroke="currentColor"
                         strokeWidth="1.5"
                         strokeLinecap="round"
