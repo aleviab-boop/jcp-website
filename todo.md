@@ -1202,3 +1202,23 @@
 - [x] Created useWebflowAnimations.ts hooks (useCardTilt, useMagneticButton, useParallax, useStaggerCascade)
 - [x] Enhanced all 8 shared section components with Webflow-style micro-interactions
 - [x] Added CSS keyframes: gradient-border-spin, icon-float, gradient-bg, text-glow-pulse, clip-reveal
+
+## Bug Fix: tRPC API returning HTML instead of JSON
+- [ ] Fix TRPCClientError: Unexpected token '<', "<!doctype "... is not valid JSON
+
+## Enhance Static Sections with Animations (Senior Feedback)
+- [ ] Audit all sections to identify which still feel static
+- [ ] Enhance Logo Strip with animation
+- [ ] Enhance Platform Demo / Video section
+- [ ] Enhance FiftyFifty sections (AI Engine, Commerce Channels, etc.)
+- [ ] Enhance ProductCards section
+- [ ] Enhance IndexFiftyFifty / Solutions section
+- [ ] Enhance RichIconSection / Integrations section
+- [ ] Enhance CaseStudy / Testimonials section
+- [ ] Enhance Accordion / FAQ section
+- [ ] Enhance FullWidthMedia section
+- [ ] Enhance Blog / Articles section
+- [ ] Enhance What's New section
+- [ ] Enhance Banner / CTA section
+- [ ] Enhance Footer section
+- [ ] Revert checkpoint: 1ca80b1e
