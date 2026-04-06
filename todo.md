@@ -1223,3 +1223,12 @@
 - [x] Enhance Metrics section (animated count-up numbers, staggered flip-in)
 - [x] Added 15+ new CSS keyframes (elasticPopIn, slideFromLeft/Right, clipRevealLeft/Right, flipInX, cascadeLeft/Right, springExpand, gradientPulse, textSplit, zoomOutReveal, parallaxFloat, fanOut, counterPulse, fadeSlideUp)
 - [x] All sections verified in browser — no build errors, TypeScript clean, 21 tests passing
+
+## Fix IndexFiftyFifty Commerce Channels Section
+- [x] Fix broken 50:50 layout (left nav too narrow, right image overflows)
+- [x] Replace static image with dynamic animated graphics per tab
+- [x] E-Commerce tab: animated storefront/product grid graphic
+- [x] In-Store tab: animated POS/retail graphic
+- [x] Order Management tab: animated order flow graphic
+- [x] Catalog tab: animated product catalog graphic
+- [x] Verify proper 50:50 split in browser

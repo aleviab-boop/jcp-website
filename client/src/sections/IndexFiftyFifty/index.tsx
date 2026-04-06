@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { JioButton } from '../Foundation';
 import type { IndexFiftyFiftyProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
@@ -16,6 +16,272 @@ function useReveal(threshold = 0.12) {
   return { ref, visible };
 }
 
+/* ─── Dynamic Animated Graphics per Tab ─── */
+
+function ECommerceGraphic() {
+  return (
+    <div className="relative w-full h-full flex items-center justify-center" style={{ minHeight: 380 }}>
+      {/* Browser window */}
+      <div className="absolute" style={{ width: '72%', top: '5%', left: '5%', animation: 'gfxSlideUp 0.8s cubic-bezier(0.16,1,0.3,1) both' }}>
+        <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 8px 40px rgba(80,70,230,0.12)', overflow: 'hidden', border: '1px solid #E5E7EB' }}>
+          <div className="flex items-center gap-1.5 px-3 py-2" style={{ background: '#F9FAFB', borderBottom: '1px solid #E5E7EB' }}>
+            <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#EF4444' }} />
+            <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#F59E0B' }} />
+            <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#22C55E' }} />
+            <span className="ml-3 flex-1" style={{ height: 6, borderRadius: 3, background: '#E5E7EB' }} />
+          </div>
+          <div className="p-4">
+            {/* Search bar */}
+            <div className="flex items-center gap-2 mb-4 px-3 py-2 rounded-lg" style={{ background: '#F3F4F6' }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <div style={{ height: 5, width: '60%', borderRadius: 3, background: '#D1D5DB', animation: 'gfxPulse 2s ease-in-out infinite' }} />
+            </div>
+            {/* Product grid */}
+            <div className="grid grid-cols-3 gap-3">
+              {[0,1,2,3,4,5].map(i => (
+                <div key={i} className="rounded-lg overflow-hidden" style={{ background: '#F9FAFB', border: '1px solid #F3F4F6', animation: `gfxPopIn 0.5s cubic-bezier(0.34,1.56,0.64,1) ${0.3 + i * 0.08}s both` }}>
+                  <div style={{ height: 48, background: `linear-gradient(135deg, ${['#E0E7FF','#FCE7F3','#DBEAFE','#FEF3C7','#D1FAE5','#EDE9FE'][i]} 0%, ${['#C7D2FE','#FBCFE8','#BFDBFE','#FDE68A','#A7F3D0','#DDD6FE'][i]} 100%)`, animation: `gfxShimmer 2.5s ease-in-out ${i * 0.3}s infinite` }} />
+                  <div className="p-2">
+                    <div style={{ height: 4, width: '70%', borderRadius: 2, background: '#E5E7EB', marginBottom: 4 }} />
+                    <div style={{ height: 4, width: '40%', borderRadius: 2, background: 'var(--jio-color-primary)', opacity: 0.6 }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* Floating cart badge */}
+      <div className="absolute" style={{ top: '8%', right: '8%', animation: 'gfxBounceIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.8s both' }}>
+        <div className="flex items-center gap-2 px-3 py-2 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(80,70,230,0.15)', border: '1px solid #E5E7EB' }}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--jio-color-primary)" strokeWidth="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span className="text-xs font-bold" style={{ color: 'var(--jio-color-primary)' }}>3</span>
+        </div>
+      </div>
+      {/* Conversion metric */}
+      <div className="absolute" style={{ bottom: '8%', right: '5%', animation: 'gfxSlideLeft 0.7s cubic-bezier(0.16,1,0.3,1) 1s both' }}>
+        <div className="px-4 py-3 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(80,70,230,0.12)', border: '1px solid #E5E7EB' }}>
+          <div className="text-xs text-gray-500 mb-1">Conversion</div>
+          <div className="flex items-center gap-2">
+            <span className="text-lg font-bold" style={{ color: 'var(--jio-color-primary)' }}>3.2×</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22C55E" strokeWidth="2.5"><path d="M7 17l5-5 5 5M7 7l5 5 5-5"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function InStoreGraphic() {
+  return (
+    <div className="relative w-full h-full flex items-center justify-center" style={{ minHeight: 380 }}>
+      {/* POS Terminal */}
+      <div className="absolute" style={{ width: '55%', top: '5%', left: '10%', animation: 'gfxSlideUp 0.8s cubic-bezier(0.16,1,0.3,1) both' }}>
+        <div style={{ background: '#1E1B4B', borderRadius: 16, padding: '16px', boxShadow: '0 8px 40px rgba(30,27,75,0.2)' }}>
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs font-semibold text-white/70">JCP POS</span>
+            <span className="w-2 h-2 rounded-full" style={{ background: '#22C55E', animation: 'gfxPulse 1.5s ease-in-out infinite' }} />
+          </div>
+          {/* Items */}
+          {[0,1,2].map(i => (
+            <div key={i} className="flex items-center justify-between mb-2 px-3 py-2 rounded-lg" style={{ background: 'rgba(255,255,255,0.08)', animation: `gfxFadeIn 0.5s ease ${0.3 + i * 0.15}s both` }}>
+              <div className="flex items-center gap-2">
+                <div style={{ width: 24, height: 24, borderRadius: 6, background: ['#6366F1','#8B5CF6','#A78BFA'][i] }} />
+                <div>
+                  <div style={{ height: 4, width: 50, borderRadius: 2, background: 'rgba(255,255,255,0.5)', marginBottom: 3 }} />
+                  <div style={{ height: 3, width: 30, borderRadius: 2, background: 'rgba(255,255,255,0.25)' }} />
+                </div>
+              </div>
+              <span className="text-xs font-bold text-white/80">₹{[299, 599, 149][i]}</span>
+            </div>
+          ))}
+          {/* Total */}
+          <div className="flex items-center justify-between mt-3 pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+            <span className="text-xs text-white/50">Total</span>
+            <span className="text-sm font-bold text-white">₹1,047</span>
+          </div>
+          {/* Pay button */}
+          <div className="mt-3 py-2 rounded-lg text-center text-xs font-bold text-white" style={{ background: 'var(--jio-color-primary)', animation: 'gfxPulse 2s ease-in-out infinite' }}>
+            Tap to Pay
+          </div>
+        </div>
+      </div>
+      {/* BOPIS notification */}
+      <div className="absolute" style={{ top: '10%', right: '5%', animation: 'gfxBounceIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.7s both' }}>
+        <div className="px-3 py-2 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(0,0,0,0.1)', border: '1px solid #E5E7EB' }}>
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded-full flex items-center justify-center" style={{ background: '#DBEAFE' }}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <div>
+              <div className="text-[10px] font-semibold text-gray-800">BOPIS Ready</div>
+              <div className="text-[9px] text-gray-500">Order #8849</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* Staff performance card */}
+      <div className="absolute" style={{ bottom: '5%', right: '5%', width: '45%', animation: 'gfxSlideLeft 0.7s cubic-bezier(0.16,1,0.3,1) 0.9s both' }}>
+        <div className="p-3 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid #E5E7EB' }}>
+          <div className="text-[10px] font-semibold text-gray-500 mb-2">Staff Performance</div>
+          <div className="flex gap-1">
+            {[85, 62, 78, 91, 55].map((h, i) => (
+              <div key={i} className="flex-1 rounded-sm" style={{ height: h * 0.4, background: `var(--jio-color-primary)`, opacity: 0.3 + (h / 100) * 0.7, animation: `gfxGrowUp 0.6s cubic-bezier(0.34,1.56,0.64,1) ${0.9 + i * 0.1}s both` }} />
+            ))}
+          </div>
+          <div className="flex items-center gap-1 mt-2">
+            <span className="text-xs font-bold" style={{ color: 'var(--jio-color-primary)' }}>40%</span>
+            <span className="text-[9px] text-gray-500">faster checkout</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function OrderMgmtGraphic() {
+  return (
+    <div className="relative w-full h-full flex items-center justify-center" style={{ minHeight: 380 }}>
+      {/* Order flow pipeline */}
+      <div className="absolute" style={{ width: '85%', top: '10%', left: '7.5%', animation: 'gfxSlideUp 0.8s cubic-bezier(0.16,1,0.3,1) both' }}>
+        {/* Pipeline stages */}
+        <div className="flex items-center justify-between mb-6">
+          {['Placed', 'Routed', 'Packed', 'Shipped', 'Delivered'].map((stage, i) => (
+            <div key={i} className="flex flex-col items-center" style={{ animation: `gfxPopIn 0.5s cubic-bezier(0.34,1.56,0.64,1) ${0.2 + i * 0.12}s both` }}>
+              <div className="w-8 h-8 rounded-full flex items-center justify-center mb-1" style={{ background: i < 4 ? 'var(--jio-color-primary)' : '#E5E7EB', transition: 'all 0.3s' }}>
+                {i < 4 ? (
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3"><path d="M5 12l5 5L20 7"/></svg>
+                ) : (
+                  <span className="w-2 h-2 rounded-full" style={{ background: '#9CA3AF', animation: 'gfxPulse 1.5s ease-in-out infinite' }} />
+                )}
+              </div>
+              <span className="text-[9px] font-medium text-gray-500">{stage}</span>
+            </div>
+          ))}
+        </div>
+        {/* Connecting line */}
+        <div className="absolute" style={{ top: 16, left: '10%', right: '10%', height: 2, background: '#E5E7EB', zIndex: 0 }}>
+          <div style={{ height: '100%', width: '75%', background: 'var(--jio-color-primary)', borderRadius: 1, animation: 'gfxExpandWidth 1.5s cubic-bezier(0.16,1,0.3,1) 0.3s both' }} />
+        </div>
+      </div>
+      {/* Order cards */}
+      <div className="absolute" style={{ width: '85%', top: '35%', left: '7.5%' }}>
+        {[
+          { id: '#ORD-8849', dest: 'Delhi', wh: 'DC-North', status: 'In Transit', color: '#3B82F6' },
+          { id: '#ORD-8850', dest: 'Mumbai', wh: 'DC-West', status: 'Packed', color: '#8B5CF6' },
+          { id: '#ORD-8851', dest: 'Bangalore', wh: 'Dark Store', status: 'Routing', color: '#F59E0B' },
+        ].map((order, i) => (
+          <div key={i} className="flex items-center justify-between mb-2 px-3 py-2 rounded-lg" style={{ background: '#fff', border: '1px solid #F3F4F6', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', animation: `gfxSlideRight 0.6s cubic-bezier(0.16,1,0.3,1) ${0.5 + i * 0.15}s both` }}>
+            <div className="flex items-center gap-3">
+              <span className="text-[10px] font-mono font-bold text-gray-700">{order.id}</span>
+              <span className="text-[9px] text-gray-500">{order.dest}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[9px] text-gray-400">{order.wh}</span>
+              <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold text-white" style={{ background: order.color }}>{order.status}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      {/* SLA metric */}
+      <div className="absolute" style={{ bottom: '5%', right: '5%', animation: 'gfxBounceIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 1.1s both' }}>
+        <div className="px-4 py-3 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(80,70,230,0.12)', border: '1px solid #E5E7EB' }}>
+          <div className="text-[10px] text-gray-500 mb-1">On-time Delivery</div>
+          <span className="text-lg font-bold" style={{ color: '#22C55E' }}>99.2%</span>
+        </div>
+      </div>
+      {/* Routing animation */}
+      <div className="absolute" style={{ bottom: '5%', left: '5%', animation: 'gfxSlideUp 0.7s cubic-bezier(0.16,1,0.3,1) 1s both' }}>
+        <div className="px-3 py-2 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid #E5E7EB' }}>
+          <div className="flex items-center gap-2">
+            <div className="w-5 h-5 rounded-full flex items-center justify-center" style={{ background: '#FEF3C7' }}>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" strokeWidth="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <span className="text-[10px] font-semibold text-gray-700">Smart Routing</span>
+            <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#22C55E', animation: 'gfxPulse 1s ease-in-out infinite' }} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CatalogGraphic() {
+  return (
+    <div className="relative w-full h-full flex items-center justify-center" style={{ minHeight: 380 }}>
+      {/* Main catalog panel */}
+      <div className="absolute" style={{ width: '75%', top: '5%', left: '5%', animation: 'gfxSlideUp 0.8s cubic-bezier(0.16,1,0.3,1) both' }}>
+        <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 8px 40px rgba(80,70,230,0.1)', overflow: 'hidden', border: '1px solid #E5E7EB' }}>
+          <div className="flex items-center justify-between px-4 py-2" style={{ background: '#F9FAFB', borderBottom: '1px solid #E5E7EB' }}>
+            <span className="text-[10px] font-bold text-gray-800">Product Catalog</span>
+            <div className="flex items-center gap-1">
+              <span className="px-2 py-0.5 rounded text-[8px] font-semibold" style={{ background: 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)' }}>2.4M SKUs</span>
+            </div>
+          </div>
+          {/* Product rows */}
+          <div className="p-3">
+            {[
+              { name: 'Premium Kurta Set', cat: 'Apparel', channels: 3, color: '#E0E7FF' },
+              { name: 'Wireless Earbuds Pro', cat: 'Electronics', channels: 5, color: '#DBEAFE' },
+              { name: 'Organic Face Serum', cat: 'Beauty', channels: 4, color: '#FCE7F3' },
+              { name: 'Running Shoes X1', cat: 'Footwear', channels: 6, color: '#D1FAE5' },
+            ].map((p, i) => (
+              <div key={i} className="flex items-center gap-3 mb-2 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors" style={{ animation: `gfxFadeIn 0.5s ease ${0.3 + i * 0.12}s both` }}>
+                <div style={{ width: 28, height: 28, borderRadius: 8, background: p.color, flexShrink: 0 }} />
+                <div className="flex-1 min-w-0">
+                  <div className="text-[10px] font-semibold text-gray-800 truncate">{p.name}</div>
+                  <div className="text-[8px] text-gray-400">{p.cat}</div>
+                </div>
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: p.channels }).map((_, j) => (
+                    <span key={j} className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--jio-color-primary)', opacity: 0.3 + (j / p.channels) * 0.7 }} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* AI enrichment badge */}
+      <div className="absolute" style={{ top: '8%', right: '3%', animation: 'gfxBounceIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.8s both' }}>
+        <div className="px-3 py-2 rounded-xl" style={{ background: 'linear-gradient(135deg, #6366F1, #8B5CF6)', boxShadow: '0 4px 20px rgba(99,102,241,0.3)' }}>
+          <div className="flex items-center gap-1.5">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span className="text-[10px] font-bold text-white">AI Enriched</span>
+          </div>
+        </div>
+      </div>
+      {/* Sync status */}
+      <div className="absolute" style={{ bottom: '5%', right: '5%', animation: 'gfxSlideLeft 0.7s cubic-bezier(0.16,1,0.3,1) 1s both' }}>
+        <div className="px-4 py-3 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid #E5E7EB' }}>
+          <div className="text-[10px] text-gray-500 mb-1">Time to Shelf</div>
+          <div className="flex items-center gap-2">
+            <span className="text-lg font-bold" style={{ color: 'var(--jio-color-primary)' }}>10×</span>
+            <span className="text-[9px] text-gray-500">faster</span>
+          </div>
+        </div>
+      </div>
+      {/* Channel syndication indicator */}
+      <div className="absolute" style={{ bottom: '5%', left: '5%', animation: 'gfxSlideUp 0.7s cubic-bezier(0.16,1,0.3,1) 1.1s both' }}>
+        <div className="px-3 py-2 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid #E5E7EB' }}>
+          <div className="flex items-center gap-2">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--jio-color-primary)" strokeWidth="2"><path d="M4 12h16M12 4v16"/></svg>
+            <span className="text-[10px] font-semibold text-gray-700">6 Channels Synced</span>
+            <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#22C55E', animation: 'gfxPulse 1s ease-in-out infinite' }} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const TAB_GRAPHICS: Record<string, React.FC> = {
+  ecommerce: ECommerceGraphic,
+  instore: InStoreGraphic,
+  orders: OrderMgmtGraphic,
+  catalog: CatalogGraphic,
+};
+
 export function IndexFiftyFifty({ device='desktop', showHeader=true, showSectionTitle=true, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, sections, activeSectionId: activeProp }: IndexFiftyFiftyProps & { showSectionTitle?: boolean }) {
   const [activeId, setActiveId] = useState(activeProp??sections[0]?.id??'');
   const active = sections.find(s=>s.id===activeId)??sections[0];
@@ -29,7 +295,8 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
     setTransitionKey(k => k + 1);
   };
 
-  /* DRAMATIC: Header uses scale-blur-in effect */
+  const GraphicComponent = TAB_GRAPHICS[activeId] || null;
+
   const headerReveal = (delay: number): React.CSSProperties => ({
     opacity: visible ? 1 : 0,
     transform: visible ? 'scale(1) translateY(0)' : 'scale(0.85) translateY(30px)',
@@ -37,7 +304,6 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
     transition: `opacity 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}s, filter 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
   });
 
-  /* DRAMATIC: Nav items swoop in from left with rotation */
   const indexReveal = (i: number): React.CSSProperties => ({
     opacity: visible ? 1 : 0,
     transform: visible ? 'translateX(0) rotate(0deg)' : 'translateX(-40px) rotate(-3deg)',
@@ -52,68 +318,140 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
           <h2 style={{...headerReveal(0.08), fontFamily:F,fontSize:device==='mobile'?'clamp(1.5rem,5vw,2rem)':'clamp(2rem,3.5vw,2.75rem)',fontWeight:500,lineHeight:1.15,letterSpacing:'-0.02em',color:'var(--jio-color-heading)',margin:0}}>{title}</h2>
           {subtext&&<p className="mt-3" style={{...headerReveal(0.15), fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'var(--jio-color-body)'}}>{subtext}</p>}
         </div>}
-        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 items-start">
-          {/* Index navigation with swoop-in + active morphing indicator */}
-          <div className="flex flex-col gap-1">
-            {sections.map((s,i)=>{
-              const isActive = activeId===s.id;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={()=>handleTabChange(s.id)}
-                  className="relative flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-300 hover:bg-[var(--jio-color-primary-pale)]"
-                  style={{...indexReveal(i), background:isActive?'var(--jio-color-primary-pale)':'transparent',border:'none',cursor:'pointer'}}
-                >
-                  {/* Active left border indicator with spring animation */}
-                  <span
-                    className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full"
-                    style={{
-                      background: 'var(--jio-color-primary)',
-                      transform: isActive ? 'scaleY(1)' : 'scaleY(0)',
-                      transformOrigin: 'top',
-                      transition: 'transform 0.45s cubic-bezier(0.34,1.56,0.64,1)',
-                    }}
-                  />
-                  <span
-                    className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
-                    style={{
-                      background:isActive?'var(--jio-color-primary)':'#E5E7EB',
-                      color:isActive?'#fff':'#6B7280',
-                      transform: isActive ? 'scale(1.15) rotate(0deg)' : 'scale(1) rotate(0deg)',
-                      transition: 'all 0.4s cubic-bezier(0.34,1.56,0.64,1)',
-                    }}
+
+        {/* ═══ TRUE 50:50 GRID ═══ */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+
+          {/* LEFT HALF — Nav + Pointers */}
+          <div className="flex flex-col">
+            {/* Tab navigation */}
+            <div className="flex flex-col gap-1 mb-8">
+              {sections.map((s,i)=>{
+                const isActive = activeId===s.id;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={()=>handleTabChange(s.id)}
+                    className="relative flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-300 hover:bg-[var(--jio-color-primary-pale)]"
+                    style={{...indexReveal(i), background:isActive?'var(--jio-color-primary-pale)':'transparent',border:'none',cursor:'pointer'}}
                   >
-                    {i+1}
-                  </span>
-                  <span style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:isActive?600:400,color:isActive?'var(--jio-color-primary)':'var(--jio-color-body)',transition:'all 0.3s'}}>{s.indexLabel}</span>
-                </button>
-              );
-            })}
+                    <span
+                      className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full"
+                      style={{
+                        background: 'var(--jio-color-primary)',
+                        transform: isActive ? 'scaleY(1)' : 'scaleY(0)',
+                        transformOrigin: 'top',
+                        transition: 'transform 0.45s cubic-bezier(0.34,1.56,0.64,1)',
+                      }}
+                    />
+                    <span
+                      className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
+                      style={{
+                        background:isActive?'var(--jio-color-primary)':'#E5E7EB',
+                        color:isActive?'#fff':'#6B7280',
+                        transform: isActive ? 'scale(1.15)' : 'scale(1)',
+                        transition: 'all 0.4s cubic-bezier(0.34,1.56,0.64,1)',
+                      }}
+                    >
+                      {i+1}
+                    </span>
+                    <span style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:isActive?600:400,color:isActive?'var(--jio-color-primary)':'var(--jio-color-body)',transition:'all 0.3s'}}>{s.indexLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active section pointers */}
+            {active && (
+              <div key={`pointers-${activeId}-${transitionKey}`} className="flex flex-col gap-4 pl-2" style={{ animation: 'fadeSlideUp 0.5s cubic-bezier(0.16,1,0.3,1) both' }}>
+                {showSectionTitle&&<h3 style={{fontFamily:F,fontSize:'1.375rem',fontWeight:600,lineHeight:1.25,letterSpacing:'-0.015em',color:'var(--jio-color-heading)',margin:0}}>{active.sectionTitle}</h3>}
+                {active.pointers&&active.pointers.length>0&&<ul className="flex flex-col gap-3">{active.pointers.map((p,i)=><li key={i} className="flex items-start gap-3 group" style={{animation: `swoopInItem 0.6s cubic-bezier(0.34,1.56,0.64,1) ${0.1 + i * 0.08}s both`}}>
+                  <span className="mt-1 w-5 h-5 rounded-full bg-[var(--jio-color-primary-pale)] flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="var(--jio-color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
+                  <div><p className="transition-colors duration-200 group-hover:text-[var(--jio-color-primary)]" style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:600,color:'var(--jio-color-heading)',margin:0}}>{p.title}</p>{p.subtext&&<p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.5,color:'var(--jio-color-body)',margin:'2px 0 0'}}>{p.subtext}</p>}</div>
+                </li>)}</ul>}
+                {active.cta&&<div className="mt-2"><JioButton type="primary" size="medium" label={active.cta.label} href={active.cta.href} /></div>}
+              </div>
+            )}
           </div>
-          {/* Content area with 3D flip + blur transition */}
-          {active&&<div key={`${activeId}-${transitionKey}`} className="flex flex-col gap-6" style={{
-            animation: 'flipInContent 0.7s cubic-bezier(0.16,1,0.3,1) both',
+
+          {/* RIGHT HALF — Dynamic Animated Graphic */}
+          <div key={`graphic-${activeId}-${transitionKey}`} className="relative rounded-2xl overflow-hidden" style={{
+            background: 'linear-gradient(135deg, #F5F3FF 0%, #EEF2FF 50%, #F0F9FF 100%)',
+            minHeight: 420,
+            animation: 'gfxRevealPanel 0.7s cubic-bezier(0.16,1,0.3,1) both',
           }}>
-            {active.image&&<div className="rounded-2xl overflow-hidden img-hover-scale" style={{
-              borderRadius:20,
-              background:'var(--jio-color-bg-soft)',
-              animation: 'wipeFromLeft 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s both',
-            }}><img src={active.image} alt={active.sectionTitle} className="w-full h-auto block"/></div>}
-            {showSectionTitle&&<h3 style={{fontFamily:F,fontSize:'1.375rem',fontWeight:600,lineHeight:1.25,letterSpacing:'-0.015em',color:'var(--jio-color-heading)',margin:0, animation: 'fadeSlideUp 0.5s cubic-bezier(0.16,1,0.3,1) 0.2s both'}}>{active.sectionTitle}</h3>}
-            {active.pointers&&active.pointers.length>0&&<ul className="flex flex-col gap-3">{active.pointers.map((p,i)=><li key={i} className="flex items-start gap-3 group" style={{animation: `swoopInItem 0.6s cubic-bezier(0.34,1.56,0.64,1) ${0.25 + i * 0.08}s both`}}><span className="mt-1 w-5 h-5 rounded-full bg-[var(--jio-color-primary-pale)] flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="var(--jio-color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span><div><p className="transition-colors duration-200 group-hover:text-[var(--jio-color-primary)]" style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:600,color:'var(--jio-color-heading)',margin:0}}>{p.title}</p>{p.subtext&&<p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.5,color:'var(--jio-color-body)',margin:'2px 0 0'}}>{p.subtext}</p>}</div></li>)}</ul>}
-            {active.cta&&<JioButton type="primary" size="medium" label={active.cta.label} href={active.cta.href} />}
-          </div>}
+            {/* Subtle grid pattern */}
+            <div className="absolute inset-0 opacity-[0.04]" style={{
+              backgroundImage: 'radial-gradient(circle, var(--jio-color-primary) 1px, transparent 1px)',
+              backgroundSize: '24px 24px',
+            }} />
+            {/* Floating orbs */}
+            <div className="absolute w-32 h-32 rounded-full" style={{ top: '-10%', right: '-5%', background: 'radial-gradient(circle, rgba(99,102,241,0.15), transparent)', animation: 'gfxFloat 6s ease-in-out infinite' }} />
+            <div className="absolute w-24 h-24 rounded-full" style={{ bottom: '-5%', left: '-5%', background: 'radial-gradient(circle, rgba(139,92,246,0.1), transparent)', animation: 'gfxFloat 8s ease-in-out 2s infinite' }} />
+
+            {/* Dynamic graphic */}
+            {GraphicComponent ? <GraphicComponent /> : (
+              active.image && <img src={active.image} alt={active.sectionTitle} className="w-full h-full object-cover" />
+            )}
+          </div>
         </div>
+
         {(primaryCta||secondaryCta)&&<div className="mt-10 flex flex-wrap gap-3" style={headerReveal(0.35)}>
           {primaryCta&&<JioButton type="primary" size="medium" label={primaryCta.label} href={primaryCta.href} />}
           {secondaryCta&&<JioButton type="secondary" size="medium" label={secondaryCta.label} href={secondaryCta.href} />}
         </div>}
       </div>
       <style>{`
-        @keyframes flipInContent {
-          from { opacity: 0; transform: perspective(800px) rotateY(-8deg) translateX(30px); filter: blur(4px); }
-          to { opacity: 1; transform: perspective(800px) rotateY(0deg) translateX(0); filter: blur(0); }
+        @keyframes gfxRevealPanel {
+          from { opacity: 0; transform: perspective(800px) rotateY(-5deg) scale(0.95); }
+          to { opacity: 1; transform: perspective(800px) rotateY(0deg) scale(1); }
+        }
+        @keyframes gfxSlideUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes gfxSlideRight {
+          from { opacity: 0; transform: translateX(-30px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes gfxSlideLeft {
+          from { opacity: 0; transform: translateX(30px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes gfxPopIn {
+          0% { opacity: 0; transform: scale(0.5); }
+          70% { opacity: 1; transform: scale(1.05); }
+          100% { transform: scale(1); }
+        }
+        @keyframes gfxBounceIn {
+          0% { opacity: 0; transform: scale(0) rotate(-10deg); }
+          60% { opacity: 1; transform: scale(1.15) rotate(3deg); }
+          100% { transform: scale(1) rotate(0deg); }
+        }
+        @keyframes gfxPulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.5; }
+        }
+        @keyframes gfxShimmer {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.6; }
+        }
+        @keyframes gfxFadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes gfxGrowUp {
+          from { transform: scaleY(0); transform-origin: bottom; }
+          to { transform: scaleY(1); transform-origin: bottom; }
+        }
+        @keyframes gfxExpandWidth {
+          from { width: 0; }
+          to { width: 75%; }
+        }
+        @keyframes gfxFloat {
+          0%, 100% { transform: translate(0, 0); }
+          50% { transform: translate(-8px, -12px); }
         }
         @keyframes swoopInItem {
           0% { opacity: 0; transform: translateX(-30px) translateY(15px); }
