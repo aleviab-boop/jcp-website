@@ -1158,3 +1158,8 @@
 
 ## Case Studies Sticky Scroll Stack
 - [x] Implement cascading sticky-scroll card stack for case study sections so each card pins and the next slides over it
+
+## Homepage Video — Native Embed
+- [ ] Download JioCommerce intro video from YouTube using yt-dlp
+- [ ] Upload video to CDN via manus-upload-file --webdev
+- [ ] Replace YouTube iframe with native HTML5 video element

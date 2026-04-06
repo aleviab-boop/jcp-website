@@ -2766,14 +2766,15 @@ export default function Home() {
                 </motion.div>
               </div>
               <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
-                <iframe
-                  src="https://www.youtube.com/embed/WWkdeqrfQFU?rel=0&modestbranding=1&color=white"
-                  title="JCP Platform Overview"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
+                <video
                   className="absolute inset-0 w-full h-full"
-                  style={{ border: 0 }}
-                />
+                  controls
+                  preload="metadata"
+                  style={{ background: "#000" }}
+                >
+                  <source src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiocommerce-intro_cb4a6e1d.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
               </div>
             </motion.div>
             <div className="flex flex-wrap items-center justify-center gap-8 mt-8">
