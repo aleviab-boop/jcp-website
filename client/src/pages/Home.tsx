@@ -3299,6 +3299,7 @@ export default function Home() {
         title="Built for enterprise commerce at India scale"
         subtext="The platform trusted by 100+ enterprise brands to handle billions of transactions with 99.9% uptime."
         heroGraphic={<IsometricHeroScene />}
+        hideCards
         columnsPerRow={3}
         cards={[
           {

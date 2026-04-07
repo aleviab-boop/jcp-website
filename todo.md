@@ -1362,3 +1362,11 @@
 - [x] Smooth easing with cubic-bezier(0.34,1.56,0.64,1) for bouncy natural feel
 - [x] Respect prefers-reduced-motion (shows all elements immediately)
 - [x] Checkpoint saved — 21 tests passing, 0 TS errors
+
+## Isometric Interactive Hover-to-Reveal Features
+- [x] Map 6 feature contents onto isometric elements: Shield→Enterprise Security, Server→Instant Scalability, API blocks→Composable Architecture, Headset→24/7 Support, Rocket→Continuous Innovation, Globe→India-First Platform
+- [x] Add hover tooltips/popover cards that appear when hovering each isometric element
+- [x] Remove the 6 separate feature cards below the isometric graphic
+- [x] Adjust section height and layout to be more compact without the cards
+- [x] Ensure tooltips are accessible and work on touch devices (click-to-reveal)
+- [x] Checkpoint saved — SVG-native hotspots with perfect alignment

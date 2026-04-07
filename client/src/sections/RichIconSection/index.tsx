@@ -31,6 +31,7 @@ export function RichIconSection({
   primaryCta,
   secondaryCta,
   heroGraphic,
+  hideCards = false,
   tabs,
   activeTab: activeTabProp,
   cards,
@@ -169,7 +170,7 @@ export function RichIconSection({
           </div>
         )}
 
-        <div className={`grid ${colClass} gap-6`}>
+        {!hideCards && <div className={`grid ${colClass} gap-6`}>
           {cards.map((card, i) => {
             const isExpanded = expandedIdx === i;
             return (
@@ -270,7 +271,7 @@ export function RichIconSection({
               </div>
             );
           })}
-        </div>
+        </div>}
       </div>
     </section>
   );

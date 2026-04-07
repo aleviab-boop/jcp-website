@@ -29,6 +29,7 @@ export interface RichIconSectionProps {
   primaryCta?: CtaButton;
   secondaryCta?: CtaButton;
   heroGraphic?: ReactNode;
+  hideCards?: boolean;
   tabs?: { id: string; label: string }[];
   activeTab?: string;
   cards: {
