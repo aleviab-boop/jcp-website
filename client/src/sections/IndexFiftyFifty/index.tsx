@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { JioButton } from '../Foundation';
 import type { IndexFiftyFiftyProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
@@ -21,7 +21,6 @@ function useReveal(threshold = 0.12) {
 function ECommerceGraphic() {
   return (
     <div className="relative w-full h-full flex items-center justify-center" style={{ minHeight: 380 }}>
-      {/* Browser window */}
       <div className="absolute" style={{ width: '72%', top: '5%', left: '5%', animation: 'gfxSlideUp 0.8s cubic-bezier(0.16,1,0.3,1) both' }}>
         <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 8px 40px rgba(80,70,230,0.12)', overflow: 'hidden', border: '1px solid #E5E7EB' }}>
           <div className="flex items-center gap-1.5 px-3 py-2" style={{ background: '#F9FAFB', borderBottom: '1px solid #E5E7EB' }}>
@@ -31,12 +30,10 @@ function ECommerceGraphic() {
             <span className="ml-3 flex-1" style={{ height: 6, borderRadius: 3, background: '#E5E7EB' }} />
           </div>
           <div className="p-4">
-            {/* Search bar */}
             <div className="flex items-center gap-2 mb-4 px-3 py-2 rounded-lg" style={{ background: '#F3F4F6' }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
               <div style={{ height: 5, width: '60%', borderRadius: 3, background: '#D1D5DB', animation: 'gfxPulse 2s ease-in-out infinite' }} />
             </div>
-            {/* Product grid */}
             <div className="grid grid-cols-3 gap-3">
               {[0,1,2,3,4,5].map(i => (
                 <div key={i} className="rounded-lg overflow-hidden" style={{ background: '#F9FAFB', border: '1px solid #F3F4F6', animation: `gfxPopIn 0.5s cubic-bezier(0.34,1.56,0.64,1) ${0.3 + i * 0.08}s both` }}>
@@ -51,14 +48,12 @@ function ECommerceGraphic() {
           </div>
         </div>
       </div>
-      {/* Floating cart badge */}
       <div className="absolute" style={{ top: '8%', right: '8%', animation: 'gfxBounceIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.8s both' }}>
         <div className="flex items-center gap-2 px-3 py-2 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(80,70,230,0.15)', border: '1px solid #E5E7EB' }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--jio-color-primary)" strokeWidth="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           <span className="text-xs font-bold" style={{ color: 'var(--jio-color-primary)' }}>3</span>
         </div>
       </div>
-      {/* Conversion metric */}
       <div className="absolute" style={{ bottom: '8%', right: '5%', animation: 'gfxSlideLeft 0.7s cubic-bezier(0.16,1,0.3,1) 1s both' }}>
         <div className="px-4 py-3 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(80,70,230,0.12)', border: '1px solid #E5E7EB' }}>
           <div className="text-xs text-gray-500 mb-1">Conversion</div>
@@ -75,14 +70,12 @@ function ECommerceGraphic() {
 function InStoreGraphic() {
   return (
     <div className="relative w-full h-full flex items-center justify-center" style={{ minHeight: 380 }}>
-      {/* POS Terminal */}
       <div className="absolute" style={{ width: '55%', top: '5%', left: '10%', animation: 'gfxSlideUp 0.8s cubic-bezier(0.16,1,0.3,1) both' }}>
         <div style={{ background: '#1E1B4B', borderRadius: 16, padding: '16px', boxShadow: '0 8px 40px rgba(30,27,75,0.2)' }}>
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-semibold text-white/70">JCP POS</span>
             <span className="w-2 h-2 rounded-full" style={{ background: '#22C55E', animation: 'gfxPulse 1.5s ease-in-out infinite' }} />
           </div>
-          {/* Items */}
           {[0,1,2].map(i => (
             <div key={i} className="flex items-center justify-between mb-2 px-3 py-2 rounded-lg" style={{ background: 'rgba(255,255,255,0.08)', animation: `gfxFadeIn 0.5s ease ${0.3 + i * 0.15}s both` }}>
               <div className="flex items-center gap-2">
@@ -95,18 +88,15 @@ function InStoreGraphic() {
               <span className="text-xs font-bold text-white/80">₹{[299, 599, 149][i]}</span>
             </div>
           ))}
-          {/* Total */}
           <div className="flex items-center justify-between mt-3 pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
             <span className="text-xs text-white/50">Total</span>
             <span className="text-sm font-bold text-white">₹1,047</span>
           </div>
-          {/* Pay button */}
           <div className="mt-3 py-2 rounded-lg text-center text-xs font-bold text-white" style={{ background: 'var(--jio-color-primary)', animation: 'gfxPulse 2s ease-in-out infinite' }}>
             Tap to Pay
           </div>
         </div>
       </div>
-      {/* BOPIS notification */}
       <div className="absolute" style={{ top: '10%', right: '5%', animation: 'gfxBounceIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.7s both' }}>
         <div className="px-3 py-2 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(0,0,0,0.1)', border: '1px solid #E5E7EB' }}>
           <div className="flex items-center gap-2">
@@ -120,7 +110,6 @@ function InStoreGraphic() {
           </div>
         </div>
       </div>
-      {/* Staff performance card */}
       <div className="absolute" style={{ bottom: '5%', right: '5%', width: '45%', animation: 'gfxSlideLeft 0.7s cubic-bezier(0.16,1,0.3,1) 0.9s both' }}>
         <div className="p-3 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid #E5E7EB' }}>
           <div className="text-[10px] font-semibold text-gray-500 mb-2">Staff Performance</div>
@@ -142,9 +131,7 @@ function InStoreGraphic() {
 function OrderMgmtGraphic() {
   return (
     <div className="relative w-full h-full flex items-center justify-center" style={{ minHeight: 380 }}>
-      {/* Order flow pipeline */}
       <div className="absolute" style={{ width: '85%', top: '10%', left: '7.5%', animation: 'gfxSlideUp 0.8s cubic-bezier(0.16,1,0.3,1) both' }}>
-        {/* Pipeline stages */}
         <div className="flex items-center justify-between mb-6">
           {['Placed', 'Routed', 'Packed', 'Shipped', 'Delivered'].map((stage, i) => (
             <div key={i} className="flex flex-col items-center" style={{ animation: `gfxPopIn 0.5s cubic-bezier(0.34,1.56,0.64,1) ${0.2 + i * 0.12}s both` }}>
@@ -159,19 +146,17 @@ function OrderMgmtGraphic() {
             </div>
           ))}
         </div>
-        {/* Connecting line */}
         <div className="absolute" style={{ top: 16, left: '10%', right: '10%', height: 2, background: '#E5E7EB', zIndex: 0 }}>
           <div style={{ height: '100%', width: '75%', background: 'var(--jio-color-primary)', borderRadius: 1, animation: 'gfxExpandWidth 1.5s cubic-bezier(0.16,1,0.3,1) 0.3s both' }} />
         </div>
       </div>
-      {/* Order cards */}
       <div className="absolute" style={{ width: '85%', top: '35%', left: '7.5%' }}>
         {[
           { id: '#ORD-8849', dest: 'Delhi', wh: 'DC-North', status: 'In Transit', color: '#3B82F6' },
           { id: '#ORD-8850', dest: 'Mumbai', wh: 'DC-West', status: 'Packed', color: '#8B5CF6' },
           { id: '#ORD-8851', dest: 'Bangalore', wh: 'Dark Store', status: 'Routing', color: '#F59E0B' },
         ].map((order, i) => (
-          <div key={i} className="flex items-center justify-between mb-2 px-3 py-2 rounded-lg" style={{ background: '#fff', border: '1px solid #F3F4F6', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', animation: `gfxSlideRight 0.6s cubic-bezier(0.16,1,0.3,1) ${0.5 + i * 0.15}s both` }}>
+          <div key={i} className="flex items-center justify-between mb-2 px-3 py-2 rounded-lg" style={{ background: '#fff', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', border: '1px solid #F3F4F6', animation: `gfxFadeIn 0.5s ease ${0.5 + i * 0.15}s both` }}>
             <div className="flex items-center gap-3">
               <span className="text-[10px] font-mono font-bold text-gray-700">{order.id}</span>
               <span className="text-[9px] text-gray-500">{order.dest}</span>
@@ -183,14 +168,12 @@ function OrderMgmtGraphic() {
           </div>
         ))}
       </div>
-      {/* SLA metric */}
       <div className="absolute" style={{ bottom: '5%', right: '5%', animation: 'gfxBounceIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 1.1s both' }}>
         <div className="px-4 py-3 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(80,70,230,0.12)', border: '1px solid #E5E7EB' }}>
           <div className="text-[10px] text-gray-500 mb-1">On-time Delivery</div>
           <span className="text-lg font-bold" style={{ color: '#22C55E' }}>99.2%</span>
         </div>
       </div>
-      {/* Routing animation */}
       <div className="absolute" style={{ bottom: '5%', left: '5%', animation: 'gfxSlideUp 0.7s cubic-bezier(0.16,1,0.3,1) 1s both' }}>
         <div className="px-3 py-2 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid #E5E7EB' }}>
           <div className="flex items-center gap-2">
@@ -209,7 +192,6 @@ function OrderMgmtGraphic() {
 function CatalogGraphic() {
   return (
     <div className="relative w-full h-full flex items-center justify-center" style={{ minHeight: 380 }}>
-      {/* Main catalog panel */}
       <div className="absolute" style={{ width: '75%', top: '5%', left: '5%', animation: 'gfxSlideUp 0.8s cubic-bezier(0.16,1,0.3,1) both' }}>
         <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 8px 40px rgba(80,70,230,0.1)', overflow: 'hidden', border: '1px solid #E5E7EB' }}>
           <div className="flex items-center justify-between px-4 py-2" style={{ background: '#F9FAFB', borderBottom: '1px solid #E5E7EB' }}>
@@ -218,7 +200,6 @@ function CatalogGraphic() {
               <span className="px-2 py-0.5 rounded text-[8px] font-semibold" style={{ background: 'var(--jio-color-primary-pale)', color: 'var(--jio-color-primary)' }}>2.4M SKUs</span>
             </div>
           </div>
-          {/* Product rows */}
           <div className="p-3">
             {[
               { name: 'Premium Kurta Set', cat: 'Apparel', channels: 3, color: '#E0E7FF' },
@@ -242,7 +223,6 @@ function CatalogGraphic() {
           </div>
         </div>
       </div>
-      {/* AI enrichment badge */}
       <div className="absolute" style={{ top: '8%', right: '3%', animation: 'gfxBounceIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.8s both' }}>
         <div className="px-3 py-2 rounded-xl" style={{ background: 'linear-gradient(135deg, #6366F1, #8B5CF6)', boxShadow: '0 4px 20px rgba(99,102,241,0.3)' }}>
           <div className="flex items-center gap-1.5">
@@ -251,7 +231,6 @@ function CatalogGraphic() {
           </div>
         </div>
       </div>
-      {/* Sync status */}
       <div className="absolute" style={{ bottom: '5%', right: '5%', animation: 'gfxSlideLeft 0.7s cubic-bezier(0.16,1,0.3,1) 1s both' }}>
         <div className="px-4 py-3 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid #E5E7EB' }}>
           <div className="text-[10px] text-gray-500 mb-1">Time to Shelf</div>
@@ -261,7 +240,6 @@ function CatalogGraphic() {
           </div>
         </div>
       </div>
-      {/* Channel syndication indicator */}
       <div className="absolute" style={{ bottom: '5%', left: '5%', animation: 'gfxSlideUp 0.7s cubic-bezier(0.16,1,0.3,1) 1.1s both' }}>
         <div className="px-3 py-2 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid #E5E7EB' }}>
           <div className="flex items-center gap-2">
@@ -282,6 +260,108 @@ const TAB_GRAPHICS: Record<string, React.FC> = {
   catalog: CatalogGraphic,
 };
 
+/* ─── 3D Flip Card Container ─── */
+
+function FlipCard({ activeId, transitionKey, sections, active }: {
+  activeId: string;
+  transitionKey: number;
+  sections: IndexFiftyFiftyProps['sections'];
+  active: IndexFiftyFiftyProps['sections'][0] | undefined;
+}) {
+  const [isFlipping, setIsFlipping] = useState(false);
+  const [displayId, setDisplayId] = useState(activeId);
+  const [prevId, setPrevId] = useState(activeId);
+  const flipTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  // Determine flip direction based on tab order
+  const getTabIndex = useCallback((id: string) => sections.findIndex(s => s.id === id), [sections]);
+
+  useEffect(() => {
+    if (activeId === displayId) return;
+
+    // Start the flip
+    setPrevId(displayId);
+    setIsFlipping(true);
+
+    // At the halfway point of the flip (when card is edge-on), swap content
+    if (flipTimeoutRef.current) clearTimeout(flipTimeoutRef.current);
+    flipTimeoutRef.current = setTimeout(() => {
+      setDisplayId(activeId);
+    }, 350); // halfway through 700ms flip
+
+    // End the flip
+    const endTimeout = setTimeout(() => {
+      setIsFlipping(false);
+    }, 750);
+
+    return () => {
+      if (flipTimeoutRef.current) clearTimeout(flipTimeoutRef.current);
+      clearTimeout(endTimeout);
+    };
+  }, [activeId, displayId]);
+
+  const goingForward = getTabIndex(activeId) > getTabIndex(prevId);
+  const GraphicComponent = TAB_GRAPHICS[displayId] || null;
+
+  // Build the flip rotation
+  // When flipping forward: rotate from 0 → 180, then snap new content at 0
+  // The trick: we use two phases
+  //   Phase 1 (isFlipping && displayId === prevId): rotate 0 → 90
+  //   Phase 2 (isFlipping && displayId === activeId): rotate -90 → 0
+  const getFlipTransform = () => {
+    if (!isFlipping) {
+      return 'perspective(1200px) rotateY(0deg)';
+    }
+    if (displayId === prevId) {
+      // First half: card rotating away
+      return `perspective(1200px) rotateY(${goingForward ? '90deg' : '-90deg'})`;
+    }
+    // Second half: new card rotating in
+    return 'perspective(1200px) rotateY(0deg)';
+  };
+
+  return (
+    <div
+      className="relative rounded-2xl overflow-hidden"
+      style={{
+        minHeight: 420,
+        transformStyle: 'preserve-3d',
+        transform: getFlipTransform(),
+        transition: isFlipping
+          ? 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)'
+          : 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+        background: 'linear-gradient(135deg, #F5F3FF 0%, #EEF2FF 50%, #F0F9FF 100%)',
+      }}
+    >
+      {/* Subtle grid pattern */}
+      <div className="absolute inset-0 opacity-[0.04]" style={{
+        backgroundImage: 'radial-gradient(circle, var(--jio-color-primary) 1px, transparent 1px)',
+        backgroundSize: '24px 24px',
+      }} />
+      {/* Floating orbs */}
+      <div className="absolute w-32 h-32 rounded-full" style={{ top: '-10%', right: '-5%', background: 'radial-gradient(circle, rgba(99,102,241,0.15), transparent)', animation: 'gfxFloat 6s ease-in-out infinite' }} />
+      <div className="absolute w-24 h-24 rounded-full" style={{ bottom: '-5%', left: '-5%', background: 'radial-gradient(circle, rgba(139,92,246,0.1), transparent)', animation: 'gfxFloat 8s ease-in-out 2s infinite' }} />
+
+      {/* Shadow overlay during flip */}
+      <div
+        className="absolute inset-0 rounded-2xl pointer-events-none z-10"
+        style={{
+          background: 'linear-gradient(90deg, rgba(0,0,0,0.08) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.08) 100%)',
+          opacity: isFlipping ? 1 : 0,
+          transition: 'opacity 0.3s ease',
+        }}
+      />
+
+      {/* Dynamic graphic */}
+      <div key={`graphic-inner-${displayId}`}>
+        {GraphicComponent ? <GraphicComponent /> : (
+          active?.image && <img src={active.image} alt={active.sectionTitle} className="w-full h-full object-cover" />
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function IndexFiftyFifty({ device='desktop', showHeader=true, showSectionTitle=true, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, sections, activeSectionId: activeProp }: IndexFiftyFiftyProps & { showSectionTitle?: boolean }) {
   const [activeId, setActiveId] = useState(activeProp??sections[0]?.id??'');
   const active = sections.find(s=>s.id===activeId)??sections[0];
@@ -291,11 +371,10 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
   const { ref: sectionRef, visible } = useReveal();
 
   const handleTabChange = (id: string) => {
+    if (id === activeId) return;
     setActiveId(id);
     setTransitionKey(k => k + 1);
   };
-
-  const GraphicComponent = TAB_GRAPHICS[activeId] || null;
 
   const headerReveal = (delay: number): React.CSSProperties => ({
     opacity: visible ? 1 : 0,
@@ -375,26 +454,13 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
             )}
           </div>
 
-          {/* RIGHT HALF — Dynamic Animated Graphic */}
-          <div key={`graphic-${activeId}-${transitionKey}`} className="relative rounded-2xl overflow-hidden" style={{
-            background: 'linear-gradient(135deg, #F5F3FF 0%, #EEF2FF 50%, #F0F9FF 100%)',
-            minHeight: 420,
-            animation: 'gfxRevealPanel 0.7s cubic-bezier(0.16,1,0.3,1) both',
-          }}>
-            {/* Subtle grid pattern */}
-            <div className="absolute inset-0 opacity-[0.04]" style={{
-              backgroundImage: 'radial-gradient(circle, var(--jio-color-primary) 1px, transparent 1px)',
-              backgroundSize: '24px 24px',
-            }} />
-            {/* Floating orbs */}
-            <div className="absolute w-32 h-32 rounded-full" style={{ top: '-10%', right: '-5%', background: 'radial-gradient(circle, rgba(99,102,241,0.15), transparent)', animation: 'gfxFloat 6s ease-in-out infinite' }} />
-            <div className="absolute w-24 h-24 rounded-full" style={{ bottom: '-5%', left: '-5%', background: 'radial-gradient(circle, rgba(139,92,246,0.1), transparent)', animation: 'gfxFloat 8s ease-in-out 2s infinite' }} />
-
-            {/* Dynamic graphic */}
-            {GraphicComponent ? <GraphicComponent /> : (
-              active.image && <img src={active.image} alt={active.sectionTitle} className="w-full h-full object-cover" />
-            )}
-          </div>
+          {/* RIGHT HALF — 3D Flip Card Graphic */}
+          <FlipCard
+            activeId={activeId}
+            transitionKey={transitionKey}
+            sections={sections}
+            active={active}
+          />
         </div>
 
         {(primaryCta||secondaryCta)&&<div className="mt-10 flex flex-wrap gap-3" style={headerReveal(0.35)}>
@@ -403,10 +469,6 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
         </div>}
       </div>
       <style>{`
-        @keyframes gfxRevealPanel {
-          from { opacity: 0; transform: perspective(800px) rotateY(-5deg) scale(0.95); }
-          to { opacity: 1; transform: perspective(800px) rotateY(0deg) scale(1); }
-        }
         @keyframes gfxSlideUp {
           from { opacity: 0; transform: translateY(30px); }
           to { opacity: 1; transform: translateY(0); }

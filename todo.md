@@ -1232,3 +1232,13 @@
 - [x] Order Management tab: animated order flow graphic
 - [x] Catalog tab: animated product catalog graphic
 - [x] Verify proper 50:50 split in browser
+- [x] 3D flip card effect on tab switch (Webflow reference)
+
+## Add Flip Effect to Commerce Channels Section (Webflow Reference)
+- [x] Study Webflow flip-effect-slider reference for animation pattern
+- [x] Implement 3D flip card transition on right-side graphic panel (perspective 1200px, rotateY)
+- [x] Flip animation triggers on tab switch with direction awareness
+- [x] Smooth content swap during mid-flip (350ms into 700ms animation)
+- [x] Shadow overlay during flip for depth effect
+- [x] Verify flip effect works across all 4 tabs
+- [x] All 21 tests passing, zero TypeScript errors
