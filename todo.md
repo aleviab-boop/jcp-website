@@ -1353,3 +1353,12 @@
 - [x] Restore cards to their original icon-only layout (no illustration prop)
 - [x] Test visual appearance and responsiveness — all 15 elements rendering with animations
 - [x] Checkpoint saved — 21 tests passing, 0 TS errors (revert to edc02a31 for pre-isometric, or bfb982d2 for per-card version)
+
+## Isometric Scene — Staggered Scroll-Triggered Fly-In Animations
+- [x] Add IntersectionObserver to detect when isometric scene enters viewport (useReveal hook, threshold 0.1)
+- [x] Each element flies in from a unique direction (FlyIn wrapper: shield from left, globe from right, rocket from top, gears from bottom-left/right, API from top-left, payments from top-right, etc.)
+- [x] Stagger delays so elements appear sequentially (0ms base → 150ms server → 300-850ms peripherals → 900-1150ms badges → 1300ms particles)
+- [x] Connection lines and badges animate in last after main elements (lines at 1000ms, badges 900-1150ms, particles 1300ms)
+- [x] Smooth easing with cubic-bezier(0.34,1.56,0.64,1) for bouncy natural feel
+- [x] Respect prefers-reduced-motion (shows all elements immediately)
+- [x] Checkpoint saved — 21 tests passing, 0 TS errors
