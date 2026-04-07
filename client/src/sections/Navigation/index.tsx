@@ -88,9 +88,11 @@ export function Navigation({
       top: 0,
       zIndex: 50,
       fontFamily: F,
-      background: scrolled ? 'rgba(255,255,255,0.95)' : '#fff',
-      backdropFilter: scrolled ? 'blur(12px)' : 'none',
-      borderBottom: scrolled ? '1px solid #E5E7EB' : '1px solid transparent',
+      background: scrolled ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.3)',
+      backdropFilter: 'blur(20px) saturate(1.5)',
+      WebkitBackdropFilter: 'blur(20px) saturate(1.5)',
+      borderBottom: scrolled ? '1px solid rgba(255,255,255,0.5)' : '1px solid transparent',
+      boxShadow: scrolled ? '0 1px 12px rgba(54,53,241,0.04)' : 'none',
       transition: 'all 0.2s',
     }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
@@ -157,7 +159,7 @@ export function Navigation({
       {openLabel && openItem && (
         <div
           className="hidden lg:block border-t"
-          style={{ borderColor: 'var(--jio-color-border)', background: '#fff', boxShadow: '0 16px 48px rgba(0,0,0,0.10)' }}
+          style={{ borderColor: 'rgba(255,255,255,0.4)', background: 'rgba(255,255,255,0.6)', backdropFilter: 'blur(24px) saturate(1.5)', WebkitBackdropFilter: 'blur(24px) saturate(1.5)', boxShadow: '0 16px 48px rgba(54,53,241,0.08), inset 0 1px 0 rgba(255,255,255,0.7)' }}
           onMouseLeave={() => { setOpenLabel(null); setActiveDomain(null); }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex" style={{ minHeight: 280 }}>
@@ -257,7 +259,7 @@ export function Navigation({
 
       {/* ── Mobile menu ── */}
       {mobileOpen && (
-        <div className="lg:hidden border-t" style={{ borderColor: 'var(--jio-color-border)', background: '#fff', maxHeight: '80vh', overflowY: 'auto' }}>
+        <div className="lg:hidden border-t" style={{ borderColor: 'rgba(255,255,255,0.4)', background: 'rgba(255,255,255,0.65)', backdropFilter: 'blur(20px) saturate(1.5)', WebkitBackdropFilter: 'blur(20px) saturate(1.5)', maxHeight: '80vh', overflowY: 'auto', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.6)' }}>
           <div className="px-4 py-4 flex flex-col gap-1">
             {allItems.map(item => (
               <div key={item.label}>

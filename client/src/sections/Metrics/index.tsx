@@ -112,7 +112,7 @@ export function Metrics(props: MetricsProps) {
   return (
     <section ref={sectionRef} style={{ paddingTop: showTopPadding ? vp : 0, paddingBottom: showBottomPadding ? vp : 0, fontFamily: F, background: isFullBleed ? bg : 'transparent' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div style={{ ...panelReveal, background: isFullBleed ? 'transparent' : bg, borderRadius: isFullBleed ? 0 : 24, padding: isFullBleed ? 0 : device === 'mobile' ? 32 : 56, backgroundImage: backgroundImage ? `url(${backgroundImage})` : 'none', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+        <div style={{ ...panelReveal, background: isFullBleed ? 'transparent' : bg, borderRadius: isFullBleed ? 0 : 24, padding: isFullBleed ? 0 : device === 'mobile' ? 32 : 56, backgroundImage: backgroundImage ? `url(${backgroundImage})` : 'none', backgroundSize: 'cover', backgroundPosition: 'center', backdropFilter: isFullBleed ? 'none' : 'blur(12px) saturate(1.3)', WebkitBackdropFilter: isFullBleed ? 'none' : 'blur(12px) saturate(1.3)', boxShadow: isFullBleed ? 'none' : '0 8px 32px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.1)', border: isFullBleed ? 'none' : '1px solid rgba(255,255,255,0.12)' }}>
           {showHeader && (
             <div className="text-center mb-10 max-w-3xl mx-auto">
               {label && (

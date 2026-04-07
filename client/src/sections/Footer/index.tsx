@@ -35,7 +35,7 @@ export function Footer({
   const bottomBar = bottomLinks ?? legalLinks ?? [];
 
   return (
-    <footer style={{ background: 'var(--jio-color-heading)', fontFamily: F, paddingTop: device === 'mobile' ? 40 : 64, paddingBottom: device === 'mobile' ? 24 : 32 }}>
+    <footer style={{ background: 'rgba(20, 20, 20, 0.85)', backdropFilter: 'blur(24px) saturate(1.3)', WebkitBackdropFilter: 'blur(24px) saturate(1.3)', borderTop: '1px solid rgba(255,255,255,0.08)', fontFamily: F, paddingTop: device === 'mobile' ? 40 : 64, paddingBottom: device === 'mobile' ? 24 : 32, position: 'relative' as const }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Logo + tagline + columns */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 pb-12 border-b border-white/10">
@@ -51,7 +51,7 @@ export function Footer({
               <div className="flex gap-3 mt-2">
                 {socialLinks.map((s, i) => (
                   <a key={i} href={s.href} aria-label={s.label}
-                    style={{ color: 'rgba(255,255,255,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32, borderRadius: 8, background: 'rgba(255,255,255,0.07)', textDecoration: 'none' }}
+                    style={{ color: 'rgba(255,255,255,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32, borderRadius: 8, background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.1)', textDecoration: 'none' }}
                     className="hover:bg-white/15 transition-colors">
                     {s.icon}
                   </a>

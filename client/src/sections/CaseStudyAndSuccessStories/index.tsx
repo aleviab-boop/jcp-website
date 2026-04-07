@@ -78,8 +78,11 @@ export function CaseStudyAndSuccessStories({ device='desktop', cardType='case-st
           className="rounded-3xl p-8 sm:p-12"
           style={{
             ...panelReveal,
-            background:'rgba(255,255,255,0.05)',
-            border:'1px solid rgba(255,255,255,0.1)',
+            background:'rgba(255,255,255,0.08)',
+            backdropFilter:'blur(16px) saturate(1.3)',
+            WebkitBackdropFilter:'blur(16px) saturate(1.3)',
+            border:'1px solid rgba(255,255,255,0.15)',
+            boxShadow:'0 8px 32px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.1)',
           }}
         >
           {card.label&&<span className="inline-block mb-6 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{background:'rgba(54,53,241,0.25)',color:'#A5A4FF'}}>{card.label}</span>}

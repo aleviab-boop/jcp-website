@@ -83,7 +83,7 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
   };
 
   return (
-    <section ref={sectionRef} style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
+    <section ref={sectionRef} style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'transparent'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {showHeader&&<div className="mb-10 max-w-3xl">
           {label&&<span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{...reveal(0), background:'var(--jio-color-primary-pale)',color:'var(--jio-color-primary)'}}>{label}</span>}
@@ -104,7 +104,7 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
                 return (
                   <div
                     key={i}
-                    className="relative border-b border-[#E5E7EB]"
+                    className="relative border-b border-white/40"
                     style={itemReveal(i)}
                   >
                     {/* Active highlight left border with spring */}

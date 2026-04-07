@@ -86,6 +86,10 @@ export function Banner(props: BannerProps) {
             borderRadius: 24,
             background: gradient || bgColor,
             padding: device === 'mobile' ? 24 : 48,
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.15)',
+            border: '1px solid rgba(255,255,255,0.12)',
           }}
         >
           <div className={`flex ${isImgBottom ? 'flex-col' : 'flex-col lg:flex-row'} items-center gap-8 ${isCenter ? 'text-center' : ''}`}>

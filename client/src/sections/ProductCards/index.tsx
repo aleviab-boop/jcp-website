@@ -75,7 +75,7 @@ export function ProductCards({ breakpoint='desktop', grid='3-grid', showHeader=t
   };
 
   return (
-    <section ref={sectionRef} style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
+    <section ref={sectionRef} style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'transparent'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {showHeader&&<div className="text-center mb-10 max-w-3xl mx-auto">
           {label&&<span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{...headerStyle(0), background:'var(--jio-color-primary-pale)',color:'var(--jio-color-primary)'}}>{label}</span>}
@@ -91,7 +91,7 @@ export function ProductCards({ breakpoint='desktop', grid='3-grid', showHeader=t
           {cards.map((card,i)=>(
             <TiltCard
               key={i}
-              className="flex flex-col rounded-2xl border border-[#E5E7EB] bg-white overflow-hidden group gradient-border card-tilt card-glow"
+              className="flex flex-col rounded-2xl overflow-hidden group glass-card glass-shimmer card-tilt card-glow"
               style={cardStyle(i)}
             >
               {card.showImage!==false&&card.image&&<div className="w-full overflow-hidden img-hover-scale" style={{height:200,background:'var(--jio-color-bg-soft)'}}><img src={card.image} alt={card.title} className="w-full h-full object-cover"/></div>}

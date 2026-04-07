@@ -92,7 +92,7 @@ export function FiftyFifty({ imagePosition='right', device='desktop', showHeader
   };
 
   return (
-    <section ref={sectionRef} style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
+    <section ref={sectionRef} style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'transparent'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative">
           {/* Decorative vertical line (desktop only) */}
@@ -114,7 +114,7 @@ export function FiftyFifty({ imagePosition='right', device='desktop', showHeader
           </div>
           {/* Image / imageNode side with parallax + clip-path wipe */}
           {hasMedia&&<div className={`relative ${imageOrder}`} style={mediaStyle}>
-            <div ref={parallaxRef} className="rounded-3xl overflow-hidden relative img-hover-scale gradient-border" style={{borderRadius:24,background:'var(--jio-color-bg-soft)'}}>
+            <div ref={parallaxRef} className="rounded-3xl overflow-hidden relative img-hover-scale glass-card" style={{borderRadius:24}}>
               {imageNode ? imageNode : <img src={image} alt={title} className="w-full h-auto block"/>}
               {overlays}
             </div>

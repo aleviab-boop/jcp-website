@@ -708,7 +708,7 @@ function PlatformInAction() {
   const tab = DEMO_TABS[activeTab];
 
   return (
-    <ScrollReveal id="platform-demo" className="py-20" style={{ background: "#F7F8FA" }}>
+    <ScrollReveal id="platform-demo" className="py-20 glass-section-purple">
       <div className="container" ref={sectionRef}>
         {/* Section header */}
         <div className="text-center mb-12">
@@ -2221,12 +2221,12 @@ function StatGrid() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useFMInView(ref, { once: true, amount: 0.3 });
   return (
-    <div ref={ref} className="grid grid-cols-2 md:grid-cols-4 border-t border-b" style={{ borderColor: '#E5E7EB' }}>
+    <div ref={ref} className="grid grid-cols-2 md:grid-cols-4 glass-panel" style={{ borderTop: '1px solid rgba(255,255,255,0.5)', borderBottom: '1px solid rgba(255,255,255,0.3)' }}>
       {HERO_STATS.map((s, i) => (
         <motion.div
           key={s.label}
           className="stat-cell-hover py-10 px-6 text-center border-r last:border-r-0"
-          style={{ borderColor: '#E5E7EB' }}
+          style={{ borderColor: 'rgba(255,255,255,0.4)' }}
           initial={{ opacity: 0, rotateX: 40, y: 30, scale: 0.85 }}
           animate={inView ? { opacity: 1, rotateX: 0, y: 0, scale: 1 } : {}}
           transition={{ duration: 0.7, delay: 0.15 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
@@ -2462,7 +2462,7 @@ function ScrollStorySection() {
   const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <div ref={containerRef} id="scroll-story" className="relative" style={{ background: "#F7F8FA" }}>
+    <div ref={containerRef} id="scroll-story" className="relative glass-section-teal">
       <div className="py-16">
         {/* Subtle background blobs */}
         <motion.div className="absolute inset-0 pointer-events-none" style={{ y: bgY }}>
@@ -2614,7 +2614,7 @@ function WhatsNewSection() {
   const goTo = (idx: number) => setSlideIndex(Math.max(0, Math.min(idx, totalPages - 1)));
 
   return (
-    <ScrollReveal id="editions" className="py-20 relative overflow-hidden" style={{ background: "#F7F8FA" }}>
+    <ScrollReveal id="editions" className="py-20 relative overflow-hidden glass-section-purple">
       {/* Decorative blobs */}
       <div className="liquis-blob liquis-blob-indigo" style={{ width: 500, height: 500, top: "-20%", left: "5%", opacity: 0.06, filter: "blur(100px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
       <div className="liquis-blob liquis-blob-violet" style={{ width: 350, height: 350, bottom: "-10%", right: "5%", opacity: 0.05, filter: "blur(80px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
@@ -2655,7 +2655,7 @@ function WhatsNewSection() {
               <button
                 onClick={() => goTo(clampedIndex - 1)}
                 disabled={clampedIndex === 0}
-                className="absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center transition-all hover:bg-[#3635F1] hover:border-[#3635F1] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+                className="absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full glass-btn flex items-center justify-center transition-all hover:bg-[#3635F1] hover:border-[#3635F1] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
                 aria-label="Previous updates"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -2663,7 +2663,7 @@ function WhatsNewSection() {
               <button
                 onClick={() => goTo(clampedIndex + 1)}
                 disabled={clampedIndex >= totalPages - 1}
-                className="absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center transition-all hover:bg-[#3635F1] hover:border-[#3635F1] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+                className="absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full glass-btn flex items-center justify-center transition-all hover:bg-[#3635F1] hover:border-[#3635F1] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
                 aria-label="Next updates"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -2731,7 +2731,7 @@ function WhatsNewSection() {
                       >
                         <TiltCard intensity={4} className="h-full">
                           <div
-                            className="liquis-card p-6 h-full flex flex-col gap-3"
+                            className="liquis-card glass-card glass-shimmer p-6 h-full flex flex-col gap-3"
                             style={{ borderTop: `3px solid ${catColor}` }}
                           >
                             {/* Category badge + date */}
@@ -2895,7 +2895,7 @@ export default function Home() {
                   animate={loaderDone ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.5, ease: EASE }}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border cursor-pointer hover:opacity-80 transition-opacity"
-                  style={{ background: "rgba(54,53,241,0.06)", borderColor: "rgba(54,53,241,0.18)", color: "#3635F1" }}
+                  style={{ background: "rgba(54,53,241,0.08)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderColor: "rgba(54,53,241,0.18)", color: "#3635F1", boxShadow: "0 2px 12px rgba(54,53,241,0.06), inset 0 1px 0 rgba(255,255,255,0.5)" }}
                 >
                   <motion.div animate={{ rotate: [0, 360] }} transition={{ repeat: Infinity, duration: 4, ease: "linear" }}>
                     <Sparkles className="w-4 h-4" />
@@ -2973,8 +2973,8 @@ export default function Home() {
                 transition={{ duration: 0.9, delay: 0.4, ease: EASE }}
               >
                 <TiltCard intensity={5}>
-                  <div className="relative rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: "rgba(54,53,241,0.12)", height: 380 }}>
-                    <div className="flex items-center gap-2 px-4 py-2.5 border-b" style={{ background: "#FFFFFF", borderColor: "#E5E7EB" }}>
+                  <div className="relative rounded-2xl overflow-hidden border" style={{ borderColor: "rgba(255,255,255,0.5)", height: 380, background: "rgba(255,255,255,0.5)", backdropFilter: "blur(20px) saturate(1.4)", WebkitBackdropFilter: "blur(20px) saturate(1.4)", boxShadow: "0 8px 40px rgba(54,53,241,0.08), 0 2px 6px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.8)" }}>
+                    <div className="flex items-center gap-2 px-4 py-2.5 border-b" style={{ background: "rgba(255,255,255,0.6)", borderColor: "rgba(255,255,255,0.4)" }}>
                       <div className="flex gap-1.5">
                         <div className="w-3 h-3 rounded-full bg-red-400" />
                         <div className="w-3 h-3 rounded-full bg-amber-400" />
@@ -3006,12 +3006,12 @@ export default function Home() {
         </div>
 
         {/* Bottom fade */}
-        <div className="absolute bottom-0 inset-x-0 h-24 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent, #FFFFFF)" }} />
+        <div className="absolute bottom-0 inset-x-0 h-24 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent, rgba(255,255,255,0.8))" }} />
       </section>
       {/* ══════════════════════════════════════════════════════════════════════
           LOGO STRIP — Trusted brands marquee
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="logo-strip" className="py-16 border-y overflow-hidden" style={{ background: "#FFFFFF", borderColor: "#E5E7EB" }}>
+      <ScrollReveal id="logo-strip" className="py-16 border-y overflow-hidden glass-panel" style={{ borderColor: "rgba(255,255,255,0.4)" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
           <motion.span
             initial={{ opacity: 0, y: -20, scale: 0.9 }}
@@ -3025,8 +3025,8 @@ export default function Home() {
         </div>
         <div className="overflow-hidden relative">
           {/* Fade edges for seamless loop */}
-          <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: 'linear-gradient(to right, #fff, transparent)' }} />
-          <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: 'linear-gradient(to left, #fff, transparent)' }} />
+          <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: 'linear-gradient(to right, rgba(255,255,255,0.6), transparent)' }} />
+          <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: 'linear-gradient(to left, rgba(255,255,255,0.6), transparent)' }} />
           <div className="flex animate-marquee gap-12 items-center" style={{ width: 'max-content' }}>
             {[...brands, ...brands].map((brand: any, i: number) => (
               <motion.div
@@ -3065,7 +3065,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           VIDEO — Platform intro video
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="platform-video" className="py-24 relative overflow-hidden" style={{ background: "#F7F8FA" }}>
+      <ScrollReveal id="platform-video" className="py-24 relative overflow-hidden glass-section-purple">
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(54,53,241,0.06) 1px, transparent 0)", backgroundSize: "40px 40px" }} />
         <div className="container relative">
           <div className="text-center mb-12">
@@ -3656,7 +3656,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           BLOG — Latest articles from the JCP team
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="blog" className="py-24" style={{ background: "#FFFFFF" }}>
+      <ScrollReveal id="blog" className="py-24 glass-panel">
         <div className="container">
           <div className="flex items-end justify-between mb-10">
             <div>
@@ -3697,7 +3697,7 @@ export default function Home() {
               >
                 <Link href={post.slug ? `/blog/${post.slug}` : "/blog"}>
                   <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
-                    <Card className="group liquis-card overflow-hidden cursor-pointer h-full border-0 gradient-border">
+                    <Card className="group liquis-card overflow-hidden cursor-pointer h-full glass-card glass-shimmer">
                       <div className="flex items-center justify-center overflow-hidden relative rounded-t-2xl" style={{ background: "linear-gradient(135deg, rgba(54,53,241,0.08), rgba(139,92,246,0.05))" }}>
                         {post.featuredImageUrl ? (
                           <img src={post.featuredImageUrl} alt={post.title} className="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-105" />

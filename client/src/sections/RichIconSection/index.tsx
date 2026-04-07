@@ -39,9 +39,9 @@ export function RichIconSection({
 
   const textColor = onDarkBg ? 'var(--jio-color-white)' : 'var(--jio-color-heading)';
   const subtextColor = onDarkBg ? 'rgba(255,255,255,0.7)' : 'var(--jio-color-body)';
-  const cardBg = onDarkBg ? 'rgba(255,255,255,0.06)' : 'var(--jio-color-bg)';
-  const cardBorder = onDarkBg ? 'rgba(255,255,255,0.12)' : 'var(--jio-color-border)';
-  const sectionBg = onDarkBg ? 'var(--jio-color-heading)' : 'var(--jio-color-bg)';
+  const cardBg = onDarkBg ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.55)';
+  const cardBorder = onDarkBg ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.6)';
+  const sectionBg = onDarkBg ? 'var(--jio-color-heading)' : 'transparent';
 
   const colClass = columnsPerRow === 2
     ? 'grid-cols-1 sm:grid-cols-2'
@@ -170,7 +170,7 @@ export function RichIconSection({
             return (
               <div
                 key={i}
-                className="flex flex-col rounded-2xl border card-lift card-glow gradient-border group"
+                className="flex flex-col rounded-2xl border card-lift card-glow glass-shimmer group"
                 style={{ ...cardReveal(i), background: cardBg, borderColor: cardBorder, padding: 24, transition: `${cardReveal(i).transition}, box-shadow 0.4s ease` }}
               >
                 {/* Icon with dramatic spin-in */}
