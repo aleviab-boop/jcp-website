@@ -2,8 +2,6 @@ import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 
 /**
  * AnimatedCounter — scroll-triggered rolling digit counter
- * Inspired by PureCounter / Webflow animated number counter reference.
- *
  * Each digit rolls independently like a slot machine, with staggered timing.
  * Supports integers, decimals, prefixes (₹, $), and suffixes (+, %, ×, B+, etc.)
  * Uses IntersectionObserver to trigger once when scrolled into view.
@@ -38,16 +36,12 @@ function parseValue(raw: string): {
   hasComma: boolean;
 } {
   const trimmed = raw.trim();
-
-  // Match: optional currency prefix, then number (with optional commas/decimals), then suffix
   const match = trimmed.match(
     /^([₹$€£¥]?\s*)?(-?[\d,]*\.?\d+)\s*(.*)$/
   );
-
   if (!match) {
     return { prefix: "", numericStr: "0", number: 0, decimals: 0, suffix: trimmed, hasComma: false };
   }
-
   const prefix = (match[1] || "").trim();
   const numericStr = match[2];
   const cleanNum = numericStr.replace(/,/g, "");
@@ -55,7 +49,6 @@ function parseValue(raw: string): {
   const decimals = cleanNum.includes(".") ? cleanNum.split(".")[1].length : 0;
   const suffix = match[3] || "";
   const hasComma = numericStr.includes(",");
-
   return { prefix, numericStr, number, decimals, suffix, hasComma };
 }
 
@@ -88,7 +81,6 @@ function RollingDigit({
   delay: number;
   started: boolean;
 }) {
-  const stripRef = useRef<HTMLSpanElement>(null);
   const [currentDigit, setCurrentDigit] = useState(0);
   const animRef = useRef<number>(0);
 
@@ -96,8 +88,7 @@ function RollingDigit({
     if (!started) return;
 
     const startTime = performance.now() + delay;
-    // Roll through multiple full cycles + land on target
-    const totalCycles = 2; // roll through 0-9 twice before landing
+    const totalCycles = 2;
 
     const step = (now: number) => {
       const elapsed = now - startTime;
@@ -105,17 +96,12 @@ function RollingDigit({
         animRef.current = requestAnimationFrame(step);
         return;
       }
-
       const progress = Math.min(elapsed / duration, 1);
       const eased = easeOutExpo(progress);
-
-      // Total "distance" in digits: full cycles + final target
       const totalDistance = totalCycles * 10 + target;
       const currentPos = eased * totalDistance;
       const digit = Math.floor(currentPos) % 10;
-
       setCurrentDigit(digit);
-
       if (progress < 1) {
         animRef.current = requestAnimationFrame(step);
       } else {
@@ -129,28 +115,41 @@ function RollingDigit({
     };
   }, [started, target, duration, delay]);
 
-  // Slot-machine vertical strip — use em units (each digit is 1em tall)
+  // Use translateY approach with proper sizing
   const translateY = -(currentDigit);
 
   return (
     <span
-      className="inline-block overflow-hidden relative"
-      style={{ height: "1em", width: "0.65em", verticalAlign: "top" }}
+      style={{
+        display: 'inline-block',
+        overflow: 'hidden',
+        height: '1.15em',
+        width: '0.62em',
+        verticalAlign: 'top',
+        position: 'relative',
+        lineHeight: 1,
+      }}
     >
       <span
-        ref={stripRef}
-        className="inline-flex flex-col"
         style={{
-          transform: `translateY(${translateY}em)`,
-          transition: started ? "transform 80ms ease-out" : "none",
-          lineHeight: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          transform: `translateY(${translateY * 1.15}em)`,
+          transition: started ? 'transform 80ms ease-out' : 'none',
+          lineHeight: '1.15',
+          willChange: 'transform',
         }}
       >
         {DIGITS.split("").map((d) => (
           <span
             key={d}
-            className="block text-center"
-            style={{ height: "1em", lineHeight: "1em" }}
+            style={{
+              display: 'block',
+              textAlign: 'center',
+              height: '1.15em',
+              lineHeight: '1.15em',
+              fontVariantNumeric: 'tabular-nums',
+            }}
           >
             {d}
           </span>
@@ -179,7 +178,6 @@ export function AnimatedCounter({
     [value]
   );
 
-  // Format the final target string to know which characters to render
   const targetStr = useMemo(
     () => formatNumber(targetNumber, decimals, hasComma),
     [targetNumber, decimals, hasComma]
@@ -189,7 +187,6 @@ export function AnimatedCounter({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -202,7 +199,6 @@ export function AnimatedCounter({
       },
       { threshold: 0.2 }
     );
-
     observer.observe(el);
     return () => observer.disconnect();
   }, [once]);
@@ -229,14 +225,20 @@ export function AnimatedCounter({
     );
   }
 
-  // Build character array from target string
   const chars = targetStr.split("");
-
-  // Count only digits for stagger calculation
   let digitIndex = 0;
 
   return (
-    <span ref={ref} className={`inline-flex items-baseline ${className}`} style={style}>
+    <span
+      ref={ref}
+      className={className}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'baseline',
+        fontVariantNumeric: 'tabular-nums',
+        ...style,
+      }}
+    >
       {prefix && (
         <span
           style={{
@@ -245,13 +247,12 @@ export function AnimatedCounter({
           }}
         >
           {prefix}
-          {prefix.endsWith(" ") ? "" : ""}
         </span>
       )}
       {chars.map((char, i) => {
         if (/\d/.test(char)) {
           const dIdx = digitIndex++;
-          const staggerDelay = delay + dIdx * 80; // stagger each digit by 80ms
+          const staggerDelay = delay + dIdx * 80;
           return (
             <RollingDigit
               key={`${i}-${char}`}
@@ -262,13 +263,14 @@ export function AnimatedCounter({
             />
           );
         }
-        // Non-digit characters (commas, dots) — render static
+        // Non-digit characters (commas, dots, etc.)
         return (
           <span
             key={`${i}-${char}`}
             style={{
               opacity: started ? 1 : 0,
               transition: `opacity 0.3s ease ${delay + 200}ms`,
+              fontVariantNumeric: 'tabular-nums',
             }}
           >
             {char}
@@ -320,13 +322,10 @@ export function CountUpNumber({
         animFrameRef.current = requestAnimationFrame(step);
         return;
       }
-
       const progress = Math.min(elapsed / duration, 1);
       const easedProgress = easeOutExpo(progress);
       const currentValue = easedProgress * targetNumber;
-
       setDisplayValue(formatNumber(currentValue, decimals, hasComma));
-
       if (progress < 1) {
         animFrameRef.current = requestAnimationFrame(step);
       } else {
@@ -340,7 +339,6 @@ export function CountUpNumber({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -352,7 +350,6 @@ export function CountUpNumber({
       },
       { threshold: 0.2 }
     );
-
     observer.observe(el);
     return () => {
       observer.disconnect();
@@ -361,7 +358,7 @@ export function CountUpNumber({
   }, [animate]);
 
   return (
-    <span ref={ref} className={className} style={style}>
+    <span ref={ref} className={className} style={{ fontVariantNumeric: 'tabular-nums', ...style }}>
       {prefix}
       {prefix ? " " : ""}
       {displayValue}

@@ -1328,3 +1328,10 @@
 - [x] Keep mobile menu working correctly in both states
 - [x] Test across hero and non-hero pages (homepage=transparent, other pages=glass)
 - [x] Checkpoint saved — 21 tests passing, 0 TS errors
+
+## Commerce Channels Scroll-Driven Topics + Overlapping Stats Fix
+- [x] Commerce Channels section: topics auto-advance on scroll (scroll-driven IntersectionObserver + fallback timer)
+- [x] Fix overlapping/weird numbers and stats on all graphics EXCEPT the main hero stats (AnimatedCounter rewritten with proper digit sizing)
+- [x] Identified all AnimatedCounter usages: IndexFiftyFifty graphics (3.2x, 40%, 99.2%, 10x), Metrics section, Home stats
+- [x] Test scroll-driven topic switching works smoothly (verified E-Commerce → In-Store → Order Mgmt → Catalog on scroll)
+- [x] Checkpoint saved — 21 tests passing, 0 TS errors

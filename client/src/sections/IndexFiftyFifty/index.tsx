@@ -363,7 +363,8 @@ function FlipCard({ activeId, transitionKey, sections, active }: {
   );
 }
 
-const CYCLE_DURATION = 5000; // 5 seconds per tab
+const CYCLE_DURATION = 5000; // 5 seconds per tab (fallback timer)
+const SCROLL_ADVANCE_THRESHOLD = 0.15; // scroll fraction per tab
 
 export function IndexFiftyFifty({ device='desktop', showHeader=true, showSectionTitle=true, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, sections, activeSectionId: activeProp }: IndexFiftyFiftyProps & { showSectionTitle?: boolean }) {
   const [activeId, setActiveId] = useState(activeProp??sections[0]?.id??'');
@@ -377,10 +378,70 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
   const lastTimeRef = useRef<number>(0);
   const sectionHoverRef = useRef(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const scrollDrivenRef = useRef(false);
+  const lastScrollTabIdx = useRef(0);
 
   const { ref: sectionRef, visible } = useReveal();
 
-  // Auto-cycle logic using requestAnimationFrame for smooth progress
+  // ── Scroll-driven topic switching ──
+  // As user scrolls through the section, advance tabs based on scroll progress
+  useEffect(() => {
+    const sectionEl = sectionRef.current;
+    if (!sectionEl || sections.length <= 1) return;
+
+    const handleScroll = () => {
+      const rect = sectionEl.getBoundingClientRect();
+      const sectionHeight = sectionEl.offsetHeight;
+      const viewportH = window.innerHeight;
+
+      // Calculate how far we've scrolled through the section
+      // 0 = section just entered viewport, 1 = section about to leave
+      const scrolledPast = viewportH - rect.top;
+      const totalTravel = sectionHeight + viewportH;
+      const rawProgress = Math.max(0, Math.min(1, scrolledPast / totalTravel));
+
+      // Map scroll progress to tab index
+      // Give each tab an equal portion of the scroll range (with some padding)
+      const usableRange = 0.85; // use 85% of scroll range for tabs
+      const startOffset = 0.08; // start switching after 8% scroll
+      const adjustedProgress = Math.max(0, Math.min(1, (rawProgress - startOffset) / usableRange));
+      const tabIdx = Math.min(
+        sections.length - 1,
+        Math.floor(adjustedProgress * sections.length)
+      );
+
+      // Only update if section is in viewport and tab changed
+      if (rect.top < viewportH && rect.bottom > 0 && tabIdx !== lastScrollTabIdx.current) {
+        lastScrollTabIdx.current = tabIdx;
+        scrollDrivenRef.current = true;
+        const targetId = sections[tabIdx].id;
+        setActiveId(prev => {
+          if (prev === targetId) return prev;
+          return targetId;
+        });
+        setTransitionKey(k => k + 1);
+        // Update progress bar to show position within current tab's scroll zone
+        const tabFraction = 1 / sections.length;
+        const tabStart = tabIdx * tabFraction;
+        const withinTab = (adjustedProgress - tabStart) / tabFraction;
+        setProgress(Math.max(0, Math.min(1, withinTab)));
+        progressRef.current = withinTab * CYCLE_DURATION;
+      } else if (rect.top < viewportH && rect.bottom > 0) {
+        // Update progress bar within current tab
+        const tabFraction = 1 / sections.length;
+        const tabStart = tabIdx * tabFraction;
+        const withinTab = (adjustedProgress - tabStart) / tabFraction;
+        setProgress(Math.max(0, Math.min(1, withinTab)));
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    // Run once on mount to set initial state
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [sections, sectionRef]);
+
+  // ── Fallback timer-based auto-cycle (only when section is visible and no scroll activity) ──
   useEffect(() => {
     if (!visible || sections.length <= 1) return;
 
@@ -389,6 +450,13 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
     setProgress(0);
 
     const tick = (now: number) => {
+      // Skip timer if scroll-driven switching is active
+      if (scrollDrivenRef.current) {
+        // Reset scroll-driven flag after 2 seconds of no scroll
+        lastTimeRef.current = now;
+        rafRef.current = requestAnimationFrame(tick);
+        return;
+      }
       if (!sectionHoverRef.current) {
         const delta = now - lastTimeRef.current;
         progressRef.current += delta;
@@ -396,7 +464,6 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
         setProgress(pct);
 
         if (pct >= 1) {
-          // Advance to next tab
           setActiveId(prev => {
             const idx = sections.findIndex(s => s.id === prev);
             const nextIdx = (idx + 1) % sections.length;
@@ -414,6 +481,24 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
     rafRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafRef.current);
   }, [visible, sections]);
+
+  // Reset scroll-driven flag after scroll stops
+  useEffect(() => {
+    let scrollTimer: ReturnType<typeof setTimeout>;
+    const handleScrollEnd = () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        scrollDrivenRef.current = false;
+        lastTimeRef.current = performance.now();
+        progressRef.current = progress * CYCLE_DURATION;
+      }, 2000);
+    };
+    window.addEventListener('scroll', handleScrollEnd, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScrollEnd);
+      clearTimeout(scrollTimer);
+    };
+  }, [progress]);
 
   const handleTabChange = (id: string, focusTab?: boolean) => {
     if (id === activeId) return;
