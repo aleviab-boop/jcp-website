@@ -1,5 +1,6 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { JioButton } from '../Foundation';
+import { AnimatedCounter } from '@/components/AnimatedCounter';
 import type { IndexFiftyFiftyProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 
@@ -58,7 +59,7 @@ function ECommerceGraphic() {
         <div className="px-4 py-3 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(80,70,230,0.12)', border: '1px solid #E5E7EB' }}>
           <div className="text-xs text-gray-500 mb-1">Conversion</div>
           <div className="flex items-center gap-2">
-            <span className="text-lg font-bold" style={{ color: 'var(--jio-color-primary)' }}>3.2×</span>
+            <span className="text-lg font-bold" style={{ color: 'var(--jio-color-primary)' }}><AnimatedCounter value="3.2×" duration={1800} delay={600} /></span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22C55E" strokeWidth="2.5"><path d="M7 17l5-5 5 5M7 7l5 5 5-5"/></svg>
           </div>
         </div>
@@ -119,7 +120,7 @@ function InStoreGraphic() {
             ))}
           </div>
           <div className="flex items-center gap-1 mt-2">
-            <span className="text-xs font-bold" style={{ color: 'var(--jio-color-primary)' }}>40%</span>
+            <span className="text-xs font-bold" style={{ color: 'var(--jio-color-primary)' }}><AnimatedCounter value="40%" duration={1800} delay={700} /></span>
             <span className="text-[9px] text-gray-500">faster checkout</span>
           </div>
         </div>
@@ -171,7 +172,7 @@ function OrderMgmtGraphic() {
       <div className="absolute" style={{ bottom: '5%', right: '5%', animation: 'gfxBounceIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 1.1s both' }}>
         <div className="px-4 py-3 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(80,70,230,0.12)', border: '1px solid #E5E7EB' }}>
           <div className="text-[10px] text-gray-500 mb-1">On-time Delivery</div>
-          <span className="text-lg font-bold" style={{ color: '#22C55E' }}>99.2%</span>
+          <span className="text-lg font-bold" style={{ color: '#22C55E' }}><AnimatedCounter value="99.2%" duration={1800} delay={600} /></span>
         </div>
       </div>
       <div className="absolute" style={{ bottom: '5%', left: '5%', animation: 'gfxSlideUp 0.7s cubic-bezier(0.16,1,0.3,1) 1s both' }}>
@@ -235,7 +236,7 @@ function CatalogGraphic() {
         <div className="px-4 py-3 rounded-xl" style={{ background: '#fff', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', border: '1px solid #E5E7EB' }}>
           <div className="text-[10px] text-gray-500 mb-1">Time to Shelf</div>
           <div className="flex items-center gap-2">
-            <span className="text-lg font-bold" style={{ color: 'var(--jio-color-primary)' }}>10×</span>
+            <span className="text-lg font-bold" style={{ color: 'var(--jio-color-primary)' }}><AnimatedCounter value="10×" duration={1800} delay={700} /></span>
             <span className="text-[9px] text-gray-500">faster</span>
           </div>
         </div>

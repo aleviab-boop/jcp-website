@@ -1280,3 +1280,15 @@
 - [x] Apply glass effect to Footer (glass footer with frosted background)
 - [x] Verified visual consistency across all sections in browser
 - [x] All 21 tests passing, zero TypeScript errors
+
+## Animated Number Counter Effect (Webflow Reference)
+- [x] Study Webflow animated counter reference (slot-machine rolling digit pattern)
+- [x] Build reusable AnimatedCounter component (IntersectionObserver + requestAnimationFrame + easeOutExpo)
+- [x] Slot-machine rolling digit effect with staggered column delays per digit
+- [x] Apply to hero trust row numbers (100+, 1B+, 99.9%)
+- [x] Apply to StatGrid section (100+, 1B+, 99.9%, 150+)
+- [x] Apply to Metrics section numbers (replaced local AnimatedValue)
+- [x] Apply to CaseStudy/Testimonials metric numbers (200+, 3×, 99.9%, 40%)
+- [x] Apply to IndexFiftyFifty graphic badge numbers (3.2×, 10×, 2.4M)
+- [x] Verified counter animations across all sections in browser
+- [x] All 21 tests passing, zero TypeScript errors

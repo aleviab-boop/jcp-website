@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { JioButton } from '../Foundation';
+import { AnimatedCounter } from '@/components/AnimatedCounter';
 import type { MetricsProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 
@@ -137,7 +138,7 @@ export function Metrics(props: MetricsProps) {
               <div key={i} className="flex flex-col items-center text-center gap-2" style={metricReveal(i)}>
                 <div className="flex items-baseline gap-1">
                   <span style={{ fontFamily: F, fontSize: device === 'mobile' ? '2rem' : 'clamp(2.5rem,5vw,3.5rem)', fontWeight: 700, lineHeight: 1, letterSpacing: '-0.03em', color: textColor }}>
-                    <AnimatedValue value={m.value} visible={visible} delay={0.3 + i * 0.15} />
+                    <AnimatedCounter value={m.value} duration={2000} delay={(300 + i * 150)} />
                   </span>
                   {m.showProfit && <span style={{ fontSize: '0.875rem', fontWeight: 600, color: '#22C55E' }}>↑</span>}
                   {m.showLoss && <span style={{ fontSize: '0.875rem', fontWeight: 600, color: '#EF4444' }}>↓</span>}

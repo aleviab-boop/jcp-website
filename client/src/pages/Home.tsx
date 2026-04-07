@@ -15,6 +15,7 @@ import {
 } from "@/sections";
 import { Card, CardContent } from "@/components/ui/card";
 import SiteLayout from "@/components/SiteLayout";
+import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { ChapterNav } from "@/components/ChapterNav";
 import {
   OrbitRing, PulseDot, ScanLine, FloatingParticles, GlowHalo,
@@ -2232,7 +2233,7 @@ function StatGrid() {
           transition={{ duration: 0.7, delay: 0.15 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="stat-val text-4xl md:text-5xl font-extrabold mb-1 tabular-nums" style={{ color: '#3635F1' }}>
-            <StatCountUp target={s.value} suffix={s.suffix} start={inView} />
+            <AnimatedCounter value={`${s.value}${s.suffix}`} duration={2200} delay={150 + i * 120} />
           </div>
           <div className="stat-lbl text-sm font-semibold mb-1" style={{ color: '#141414' }}>{s.label}</div>
           <div className="stat-blurb text-xs" style={{ color: '#6B7280' }}>{s.blurb}</div>
@@ -2956,10 +2957,16 @@ export default function Home() {
                 animate={loaderDone ? { opacity: 1 } : {}}
                 transition={{ duration: 0.6, delay: 0.75 }}
               >
-                {["100+ enterprise brands", "1B+ orders processed", "99.9% uptime SLA"].map((t, i) => (
+                {[
+                  { num: "100+", text: " enterprise brands" },
+                  { num: "1B+", text: " orders processed" },
+                  { num: "99.9%", text: " uptime SLA" },
+                ].map((t, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: "#3635F1" }} />
-                    <span className="text-sm font-medium text-gray-600">{t}</span>
+                    <span className="text-sm font-medium text-gray-600">
+                      <AnimatedCounter value={t.num} duration={2000} delay={800 + i * 200} className="font-bold" />{t.text}
+                    </span>
                   </div>
                 ))}
               </motion.div>

@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
+import { AnimatedCounter } from '@/components/AnimatedCounter';
 import type { CaseStudyAndSuccessStoriesProps } from '../types';
 const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
 
@@ -125,7 +126,7 @@ export function CaseStudyAndSuccessStories({ device='desktop', cardType='case-st
                 animation: `metricFlipIn 0.7s cubic-bezier(0.16,1,0.3,1) ${0.35 + i * 0.12}s both`,
               }}>
                 <div className="flex items-baseline gap-1">
-                  <span style={{fontFamily:F,fontSize:'clamp(1.75rem,3.5vw,2.5rem)',fontWeight:700,lineHeight:1,letterSpacing:'-0.03em',color:'#fff'}}>{m.value}</span>
+                  <span style={{fontFamily:F,fontSize:'clamp(1.75rem,3.5vw,2.5rem)',fontWeight:700,lineHeight:1,letterSpacing:'-0.03em',color:'#fff'}}><AnimatedCounter value={m.value} duration={1800} delay={350 + i * 120} /></span>
                   {m.type==='profit'&&<span style={{fontSize:'0.875rem',fontWeight:600,color:'#22C55E'}}>↑</span>}
                   {m.type==='loss'&&<span style={{fontSize:'0.875rem',fontWeight:600,color:'#EF4444'}}>↓</span>}
                 </div>
