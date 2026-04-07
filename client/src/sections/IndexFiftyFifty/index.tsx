@@ -375,6 +375,7 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
   const rafRef = useRef<number>(0);
   const lastTimeRef = useRef<number>(0);
   const sectionHoverRef = useRef(false);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const { ref: sectionRef, visible } = useReveal();
 
@@ -413,14 +414,51 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
     return () => cancelAnimationFrame(rafRef.current);
   }, [visible, sections]);
 
-  const handleTabChange = (id: string) => {
+  const handleTabChange = (id: string, focusTab?: boolean) => {
     if (id === activeId) return;
     setActiveId(id);
     setTransitionKey(k => k + 1);
-    // Reset progress on manual click
+    // Reset progress on click/keyboard change
     progressRef.current = 0;
     setProgress(0);
     lastTimeRef.current = performance.now();
+    // Optionally move focus to the new tab button
+    if (focusTab) {
+      const idx = sections.findIndex(s => s.id === id);
+      if (idx >= 0) tabRefs.current[idx]?.focus();
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    const currentIdx = sections.findIndex(s => s.id === activeId);
+    let nextIdx = currentIdx;
+
+    switch (e.key) {
+      case 'ArrowDown':
+      case 'ArrowRight':
+        e.preventDefault();
+        nextIdx = (currentIdx + 1) % sections.length;
+        break;
+      case 'ArrowUp':
+      case 'ArrowLeft':
+        e.preventDefault();
+        nextIdx = (currentIdx - 1 + sections.length) % sections.length;
+        break;
+      case 'Home':
+        e.preventDefault();
+        nextIdx = 0;
+        break;
+      case 'End':
+        e.preventDefault();
+        nextIdx = sections.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    if (nextIdx !== currentIdx) {
+      handleTabChange(sections[nextIdx].id, true);
+    }
   };
 
   const handleSectionMouseEnter = () => {
@@ -460,16 +498,28 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
 
           {/* LEFT HALF — Nav + Pointers */}
           <div className="flex flex-col">
-            {/* Tab navigation */}
-            <div className="flex flex-col gap-1 mb-8">
+            {/* Tab navigation — ARIA tablist with keyboard support */}
+            <div
+              className="flex flex-col gap-1 mb-8"
+              role="tablist"
+              aria-label={title || 'Section tabs'}
+              aria-orientation="vertical"
+              onKeyDown={handleKeyDown}
+            >
               {sections.map((s,i)=>{
                 const isActive = activeId===s.id;
                 return (
                   <button
                     key={s.id}
+                    ref={el => { tabRefs.current[i] = el; }}
                     type="button"
+                    role="tab"
+                    id={`tab-${s.id}`}
+                    aria-selected={isActive}
+                    aria-controls={`tabpanel-${s.id}`}
+                    tabIndex={isActive ? 0 : -1}
                     onClick={()=>handleTabChange(s.id)}
-                    className="relative flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-300 hover:bg-[var(--jio-color-primary-pale)]"
+                    className="relative flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-300 hover:bg-[var(--jio-color-primary-pale)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--jio-color-primary)] focus-visible:rounded-xl"
                     style={{...indexReveal(i), background:isActive?'var(--jio-color-primary-pale)':'transparent',border:'none',cursor:'pointer'}}
                   >
                     {/* Left accent bar — now doubles as progress indicator for active tab */}
@@ -510,9 +560,16 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
               })}
             </div>
 
-            {/* Active section pointers */}
+            {/* Active section pointers — ARIA tabpanel */}
             {active && (
-              <div key={`pointers-${activeId}-${transitionKey}`} className="flex flex-col gap-4 pl-2" style={{ animation: 'fadeSlideUp 0.5s cubic-bezier(0.16,1,0.3,1) both' }}>
+              <div
+                key={`pointers-${activeId}-${transitionKey}`}
+                role="tabpanel"
+                id={`tabpanel-${activeId}`}
+                aria-labelledby={`tab-${activeId}`}
+                className="flex flex-col gap-4 pl-2"
+                style={{ animation: 'fadeSlideUp 0.5s cubic-bezier(0.16,1,0.3,1) both' }}
+              >
                 {showSectionTitle&&<h3 style={{fontFamily:F,fontSize:'1.375rem',fontWeight:600,lineHeight:1.25,letterSpacing:'-0.015em',color:'var(--jio-color-heading)',margin:0}}>{active.sectionTitle}</h3>}
                 {active.pointers&&active.pointers.length>0&&<ul className="flex flex-col gap-3">{active.pointers.map((p,i)=><li key={i} className="flex items-start gap-3 group" style={{animation: `swoopInItem 0.6s cubic-bezier(0.34,1.56,0.64,1) ${0.1 + i * 0.08}s both`}}>
                   <span className="mt-1 w-5 h-5 rounded-full bg-[var(--jio-color-primary-pale)] flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="var(--jio-color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>

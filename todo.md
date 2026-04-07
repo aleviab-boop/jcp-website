@@ -1249,3 +1249,12 @@
 - [x] Pause auto-cycling on hover, resume on mouse leave
 - [x] Reset progress bar on manual tab click
 - [x] Verified in browser — tabs cycle with flip animation, 21 tests passing
+
+## Keyboard Arrow Key Navigation for Tabs (Accessibility)
+- [x] ArrowDown/ArrowRight to move to next tab (with wrapping)
+- [x] ArrowUp/ArrowLeft to move to previous tab (with wrapping)
+- [x] Home key to jump to first tab, End key to last tab
+- [x] Add ARIA tablist/tab/tabpanel roles for screen readers (vertical orientation, aria-selected, aria-controls, aria-labelledby)
+- [x] Focus ring visible on keyboard navigation (focus-visible:outline-2)
+- [x] Reset auto-cycle progress on keyboard tab change
+- [x] Verified all keys in browser, 21 tests passing
