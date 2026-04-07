@@ -1310,3 +1310,12 @@
 - [x] Add auto-advance timer with progress indicator on CaseStudy slider
 - [x] Maintain accessibility (keyboard nav, ARIA roles, prefers-reduced-motion)
 - [x] TypeScript 0 errors, all 21 tests passing, checkpoint saved
+
+## Hero Background Video from jiocommerce.io
+- [x] Extract hero video URL from jiocommerce.io homepage (diesel.mp4 desktop + mobile)
+- [x] Download video and upload to CDN via manus-upload-file
+- [x] Update hero section to use full-bleed background video with overlay
+- [x] Ensure text readability over video with dark overlay gradient
+- [x] Maintain hero CTA buttons and content over the video
+- [x] Test video autoplay, loop, and muted attributes
+- [x] Checkpoint saved

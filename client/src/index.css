@@ -1102,7 +1102,7 @@
   }
   .scroll-line-anim {
     width: 1px; height: 56px;
-    background: linear-gradient(to bottom, var(--color-jio-primary, #3635F1), transparent);
+    background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
     animation: scroll-drop 2.2s ease-in-out infinite;
   }
 
