@@ -1242,3 +1242,10 @@
 - [x] Shadow overlay during flip for depth effect
 - [x] Verify flip effect works across all 4 tabs
 - [x] All 21 tests passing, zero TypeScript errors
+
+## Auto-Cycling Tabs with Progress Bar (Commerce Channels)
+- [x] Add 5-second auto-rotation timer cycling through all 4 tabs (requestAnimationFrame-based)
+- [x] Add animated progress bar indicator (left accent bar fills top-to-bottom)
+- [x] Pause auto-cycling on hover, resume on mouse leave
+- [x] Reset progress bar on manual tab click
+- [x] Verified in browser — tabs cycle with flip animation, 21 tests passing

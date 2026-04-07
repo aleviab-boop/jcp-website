@@ -362,18 +362,75 @@ function FlipCard({ activeId, transitionKey, sections, active }: {
   );
 }
 
+const CYCLE_DURATION = 5000; // 5 seconds per tab
+
 export function IndexFiftyFifty({ device='desktop', showHeader=true, showSectionTitle=true, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, sections, activeSectionId: activeProp }: IndexFiftyFiftyProps & { showSectionTitle?: boolean }) {
   const [activeId, setActiveId] = useState(activeProp??sections[0]?.id??'');
   const active = sections.find(s=>s.id===activeId)??sections[0];
   const vp = device==='mobile'?40:80;
   const [transitionKey, setTransitionKey] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const progressRef = useRef(0);
+  const rafRef = useRef<number>(0);
+  const lastTimeRef = useRef<number>(0);
+  const sectionHoverRef = useRef(false);
 
   const { ref: sectionRef, visible } = useReveal();
+
+  // Auto-cycle logic using requestAnimationFrame for smooth progress
+  useEffect(() => {
+    if (!visible || sections.length <= 1) return;
+
+    lastTimeRef.current = performance.now();
+    progressRef.current = 0;
+    setProgress(0);
+
+    const tick = (now: number) => {
+      if (!sectionHoverRef.current) {
+        const delta = now - lastTimeRef.current;
+        progressRef.current += delta;
+        const pct = Math.min(progressRef.current / CYCLE_DURATION, 1);
+        setProgress(pct);
+
+        if (pct >= 1) {
+          // Advance to next tab
+          setActiveId(prev => {
+            const idx = sections.findIndex(s => s.id === prev);
+            const nextIdx = (idx + 1) % sections.length;
+            return sections[nextIdx].id;
+          });
+          setTransitionKey(k => k + 1);
+          progressRef.current = 0;
+          setProgress(0);
+        }
+      }
+      lastTimeRef.current = now;
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [visible, sections]);
 
   const handleTabChange = (id: string) => {
     if (id === activeId) return;
     setActiveId(id);
     setTransitionKey(k => k + 1);
+    // Reset progress on manual click
+    progressRef.current = 0;
+    setProgress(0);
+    lastTimeRef.current = performance.now();
+  };
+
+  const handleSectionMouseEnter = () => {
+    sectionHoverRef.current = true;
+    setIsPaused(true);
+  };
+  const handleSectionMouseLeave = () => {
+    sectionHoverRef.current = false;
+    setIsPaused(false);
+    lastTimeRef.current = performance.now();
   };
 
   const headerReveal = (delay: number): React.CSSProperties => ({
@@ -390,7 +447,7 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
   });
 
   return (
-    <section ref={sectionRef} style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
+    <section ref={sectionRef} onMouseEnter={handleSectionMouseEnter} onMouseLeave={handleSectionMouseLeave} style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#fff'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {showHeader&&<div className="mb-10 max-w-3xl">
           {label&&<span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{...headerReveal(0), background:'var(--jio-color-primary-pale)',color:'var(--jio-color-primary)'}}>{label}</span>}
@@ -415,15 +472,27 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
                     className="relative flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-300 hover:bg-[var(--jio-color-primary-pale)]"
                     style={{...indexReveal(i), background:isActive?'var(--jio-color-primary-pale)':'transparent',border:'none',cursor:'pointer'}}
                   >
+                    {/* Left accent bar — now doubles as progress indicator for active tab */}
                     <span
-                      className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full"
+                      className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full overflow-hidden"
                       style={{
-                        background: 'var(--jio-color-primary)',
+                        background: isActive ? 'var(--jio-color-primary-pale)' : 'transparent',
                         transform: isActive ? 'scaleY(1)' : 'scaleY(0)',
                         transformOrigin: 'top',
-                        transition: 'transform 0.45s cubic-bezier(0.34,1.56,0.64,1)',
+                        transition: 'transform 0.45s cubic-bezier(0.34,1.56,0.64,1), background 0.3s',
                       }}
-                    />
+                    >
+                      {isActive && (
+                        <span
+                          className="absolute left-0 top-0 w-full rounded-full"
+                          style={{
+                            background: 'var(--jio-color-primary)',
+                            height: `${progress * 100}%`,
+                            transition: isPaused ? 'none' : 'height 0.05s linear',
+                          }}
+                        />
+                      )}
+                    </span>
                     <span
                       className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
                       style={{
