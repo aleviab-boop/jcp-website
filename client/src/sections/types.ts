@@ -32,6 +32,7 @@ export interface RichIconSectionProps {
   activeTab?: string;
   cards: {
     icon: ReactNode;
+    illustration?: ReactNode;
     label?: string;
     subtitle?: string;
     paragraph?: string;

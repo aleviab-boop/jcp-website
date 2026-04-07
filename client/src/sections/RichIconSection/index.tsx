@@ -173,6 +173,19 @@ export function RichIconSection({
                 className="flex flex-col rounded-2xl border card-lift card-glow glass-shimmer group"
                 style={{ ...cardReveal(i), background: cardBg, borderColor: cardBorder, padding: 24, transition: `${cardReveal(i).transition}, box-shadow 0.4s ease` }}
               >
+                {/* Isometric illustration (if provided) */}
+                {card.illustration && (
+                  <div
+                    className="flex items-center justify-center mb-4 -mt-2"
+                    style={{
+                      ...iconReveal(i),
+                      minHeight: 120,
+                    }}
+                  >
+                    {card.illustration}
+                  </div>
+                )}
+
                 {/* Icon with dramatic spin-in */}
                 <div
                   className={`${largeIcon ? 'w-20 h-20 rounded-2xl' : 'w-12 h-12 rounded-xl'} flex items-center justify-center ${largeIcon ? 'mb-5' : 'mb-4'} flex-shrink-0`}

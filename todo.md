@@ -1335,3 +1335,11 @@
 - [x] Identified all AnimatedCounter usages: IndexFiftyFifty graphics (3.2x, 40%, 99.2%, 10x), Metrics section, Home stats
 - [x] Test scroll-driven topic switching works smoothly (verified E-Commerce → In-Store → Order Mgmt → Catalog on scroll)
 - [x] Checkpoint saved — 21 tests passing, 0 TS errors
+
+## Isometric Graphics for Why JCP Section
+- [x] Study jiocommerce.io isometric graphics for reference style
+- [x] Review current Why JCP section code structure (RichIconSection + added illustration field to types)
+- [x] Create isometric SVG graphics for each of the 6 cards (IsometricIcons.tsx component)
+- [x] Integrate isometric graphics into the Why JCP cards (illustration prop on each card)
+- [x] Test visual appearance and responsiveness — all 6 illustrations rendering correctly
+- [x] Checkpoint saved — 21 tests passing, 0 TS errors (revert to edc02a31 if needed)
