@@ -22,10 +22,7 @@ import {
   DataStream, CornerBrackets, NetworkNodes, StatusBeacon, HexGrid,
   RippleCircle,
 } from "@/components/AnimatedOverlay";
-import {
-  IsoSecurity, IsoScalability, IsoArchitecture,
-  IsoSupport, IsoInnovation, IsoIndiaFirst,
-} from "@/components/IsometricIcons";
+import { IsometricHeroScene } from "@/components/IsometricHeroScene";
 import { trpc } from "@/lib/trpc";
 import {
   motion, useScroll, useTransform, useInView as useFMInView,
@@ -3301,41 +3298,36 @@ export default function Home() {
         label="Why JCP"
         title="Built for enterprise commerce at India scale"
         subtext="The platform trusted by 100+ enterprise brands to handle billions of transactions with 99.9% uptime."
+        heroGraphic={<IsometricHeroScene />}
         columnsPerRow={3}
         cards={[
           {
             icon: <Shield style={{ width: 24, height: 24 }} />,
-            illustration: <IsoSecurity size={140} />,
             label: "Enterprise Security",
             paragraph: "SOC 2 Type II, PCI DSS Level 1, GDPR compliant. End-to-end encryption with regular penetration testing.",
           },
           {
             icon: <Zap style={{ width: 24, height: 24 }} />,
-            illustration: <IsoScalability size={140} />,
             label: "Instant Scalability",
             paragraph: "Microservices architecture handling 1B+ orders. Horizontally scalable to meet any traffic surge.",
           },
           {
             icon: <Layers style={{ width: 24, height: 24 }} />,
-            illustration: <IsoArchitecture size={140} />,
             label: "Composable Architecture",
             paragraph: "Modular, API-first design. Integrate with your existing stack or build entirely on JCP.",
           },
           {
             icon: <Headphones style={{ width: 24, height: 24 }} />,
-            illustration: <IsoSupport size={140} />,
             label: "24/7 Expert Support",
             paragraph: "Dedicated success managers, priority SLA response, and proactive monitoring for enterprise accounts.",
           },
           {
             icon: <TrendingUp style={{ width: 24, height: 24 }} />,
-            illustration: <IsoInnovation size={140} />,
             label: "Continuous Innovation",
             paragraph: "150+ new features shipped in 2025. Quarterly releases with zero-downtime deployments.",
           },
           {
             icon: <Globe style={{ width: 24, height: 24 }} />,
-            illustration: <IsoIndiaFirst size={140} />,
             label: "India-First Platform",
             paragraph: "Built for India's unique commerce landscape — UPI, COD, regional languages, and hyperlocal delivery.",
           },

@@ -1343,3 +1343,13 @@
 - [x] Integrate isometric graphics into the Why JCP cards (illustration prop on each card)
 - [x] Test visual appearance and responsiveness — all 6 illustrations rendering correctly
 - [x] Checkpoint saved — 21 tests passing, 0 TS errors (revert to edc02a31 if needed)
+
+## Why JCP — Single Hero Isometric Graphic (replaces per-card illustrations)
+- [x] Remove per-card illustration props from Home.tsx Why JCP cards
+- [x] Create a single large animated isometric hero scene (IsometricHeroScene component)
+- [x] Scene includes: isometric server stack, shield, globe, rocket, gears, connected nodes — representing the full platform
+- [x] Add CSS animations: floating, pulsing, rotating elements for visual interest
+- [x] Place the hero graphic between the section header and the 3x2 card grid
+- [x] Restore cards to their original icon-only layout (no illustration prop)
+- [x] Test visual appearance and responsiveness — all 15 elements rendering with animations
+- [x] Checkpoint saved — 21 tests passing, 0 TS errors (revert to edc02a31 for pre-isometric, or bfb982d2 for per-card version)

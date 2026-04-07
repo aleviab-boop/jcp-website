@@ -30,6 +30,7 @@ export function RichIconSection({
   subtext,
   primaryCta,
   secondaryCta,
+  heroGraphic,
   tabs,
   activeTab: activeTabProp,
   cards,
@@ -140,6 +141,10 @@ export function RichIconSection({
               </div>
             )}
           </div>
+        )}
+
+        {heroGraphic && (
+          <div className="-mx-4 sm:-mx-6 lg:-mx-8 mb-12">{heroGraphic}</div>
         )}
 
         {showSelector && tabs && tabs.length > 0 && (
