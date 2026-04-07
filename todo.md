@@ -1300,3 +1300,13 @@
 - [x] Verified: StatGrid shows 100+, 1B+, 99.9%, 150+ correctly in browser
 - [x] Hero trust row shows 100+, 1B+, 99.9% correctly
 - [x] All 21 tests passing, zero TypeScript errors
+
+## Webflow Flip-Effect-Slider Applied to Homepage Sections
+- [x] Study flip-effect-slider reference (3D card flip with perspective, direction-aware transitions)
+- [x] Apply flip-effect slider to CaseStudy/Testimonials section (3D flip between testimonial cards with auto-advance + manual nav)
+- [x] Apply flip-effect to ProductCards section (hover-triggered 3D flip revealing product details on back face)
+- [x] Add navigation arrows and dot indicators to CaseStudy flip slider
+- [x] Ensure smooth 3D perspective transitions with proper backface-visibility
+- [x] Add auto-advance timer with progress indicator on CaseStudy slider
+- [x] Maintain accessibility (keyboard nav, ARIA roles, prefers-reduced-motion)
+- [x] TypeScript 0 errors, all 21 tests passing, checkpoint saved
