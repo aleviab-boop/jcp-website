@@ -1370,3 +1370,7 @@
 - [x] Adjust section height and layout to be more compact without the cards
 - [x] Ensure tooltips are accessible and work on touch devices (click-to-reveal)
 - [x] Checkpoint saved — SVG-native hotspots with perfect alignment
+
+## Isometric Section Spacing Fix
+- [x] Fix excessive whitespace gap between isometric graphic and the next section
+- [x] Checkpoint saved

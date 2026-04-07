@@ -83,7 +83,7 @@ export function RichIconSection({
       style={{
         background: sectionBg,
         paddingTop: showTopPadding ? (device === 'mobile' ? 40 : 80) : 0,
-        paddingBottom: showBottomPadding ? (device === 'mobile' ? 40 : 80) : 0,
+        paddingBottom: showBottomPadding ? (heroGraphic && hideCards ? 0 : (device === 'mobile' ? 40 : 80)) : 0,
         fontFamily: JIO_FONT,
       }}
     >
@@ -145,7 +145,7 @@ export function RichIconSection({
         )}
 
         {heroGraphic && (
-          <div className="-mx-4 sm:-mx-6 lg:-mx-8 mb-12">{heroGraphic}</div>
+          <div className="-mx-4 sm:-mx-6 lg:-mx-8 mb-0">{heroGraphic}</div>
         )}
 
         {showSelector && tabs && tabs.length > 0 && (

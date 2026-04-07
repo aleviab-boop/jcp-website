@@ -295,7 +295,7 @@ export function IsometricHeroScene() {
   }, []);
 
   return (
-    <div ref={ref} className="w-full flex flex-col items-center py-8 md:py-14 overflow-visible">
+    <div ref={ref} className="w-full flex flex-col items-center pt-4 pb-0 overflow-visible">
       <div
         ref={containerRef}
         className="relative"
