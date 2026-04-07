@@ -1292,3 +1292,11 @@
 - [x] Apply to IndexFiftyFifty graphic badge numbers (3.2×, 10×, 2.4M)
 - [x] Verified counter animations across all sections in browser
 - [x] All 21 tests passing, zero TypeScript errors
+
+## Bug Fix: AnimatedCounter Stuck at 0 (StatGrid showing 00+, B+, .%, 0+)
+- [x] Diagnosed: CSS translateY(%) was relative to strip height (10em), not single digit (1em)
+- [x] Fixed: changed RollingDigit to use em-based translation (translateY(-Nem) for digit N)
+- [x] Fixed: CaseStudy duplicate React import causing Vite parse error
+- [x] Verified: StatGrid shows 100+, 1B+, 99.9%, 150+ correctly in browser
+- [x] Hero trust row shows 100+, 1B+, 99.9% correctly
+- [x] All 21 tests passing, zero TypeScript errors

@@ -129,8 +129,8 @@ function RollingDigit({
     };
   }, [started, target, duration, delay]);
 
-  // Slot-machine vertical strip
-  const translateY = -(currentDigit * 100);
+  // Slot-machine vertical strip — use em units (each digit is 1em tall)
+  const translateY = -(currentDigit);
 
   return (
     <span
@@ -141,7 +141,7 @@ function RollingDigit({
         ref={stripRef}
         className="inline-flex flex-col"
         style={{
-          transform: `translateY(${translateY}%)`,
+          transform: `translateY(${translateY}em)`,
           transition: started ? "transform 80ms ease-out" : "none",
           lineHeight: 1,
         }}
