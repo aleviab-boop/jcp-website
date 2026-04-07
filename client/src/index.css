@@ -1133,6 +1133,58 @@
   .ghost-btn-fill:hover { color: #FFFFFF; border-color: var(--color-jio-primary, #3635F1); }
   .ghost-btn-fill > * { position: relative; z-index: 1; }
 
+  /* ── Transparent nav on hero ─────────────────────────────────────────── */
+  /* Logo text: default dark, transparent → white */
+  .jcp-nav-logo-text {
+    color: #111827;
+    transition: color 0.35s ease;
+  }
+  .jcp-nav-logo-accent {
+    color: #3635F1;
+    transition: color 0.35s ease;
+  }
+  header[data-transparent='true'] .jcp-nav-logo-text,
+  header[data-transparent='true'] .jcp-nav-logo-accent {
+    color: #fff;
+  }
+
+  /* Admin button */
+  .jcp-nav-admin-btn {
+    border-color: rgba(54,53,241,0.3);
+    color: #3635F1;
+    background: transparent;
+    transition: all 0.35s ease;
+  }
+  header[data-transparent='true'] .jcp-nav-admin-btn {
+    border-color: rgba(255,255,255,0.4) !important;
+    color: #fff !important;
+    background: rgba(255,255,255,0.1) !important;
+  }
+
+  /* Sign-in button */
+  .jcp-nav-signin-btn {
+    color: #4B5563;
+    transition: color 0.35s ease;
+  }
+  header[data-transparent='true'] .jcp-nav-signin-btn {
+    color: rgba(255,255,255,0.85) !important;
+  }
+
+  /* Demo CTA button */
+  .jcp-nav-demo-btn {
+    background: #3635F1;
+    border: 1px solid transparent;
+    transition: all 0.35s ease;
+  }
+  header[data-transparent='true'] .jcp-nav-demo-btn {
+    background: rgba(255,255,255,0.15) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.3) !important;
+  }
+  header[data-transparent='true'] .jcp-nav-demo-btn:hover {
+    background: rgba(255,255,255,0.25) !important;
+  }
+
   /* Stat cell hover inversion */
   .stat-cell-hover {
     position: relative; overflow: hidden; cursor: default;

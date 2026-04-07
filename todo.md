@@ -1319,3 +1319,12 @@
 - [x] Maintain hero CTA buttons and content over the video
 - [x] Test video autoplay, loop, and muted attributes
 - [x] Checkpoint saved
+
+## Transparent Nav on Hero → Glass on Scroll
+- [x] Update Navigation component to support transparent mode when at top of page
+- [x] Make nav text white when transparent (over dark video hero)
+- [x] Transition to glass style (white bg, blur, dark text) on scroll past hero
+- [x] Ensure logo text and nav items switch colors smoothly (CSS data-attribute approach)
+- [x] Keep mobile menu working correctly in both states
+- [x] Test across hero and non-hero pages (homepage=transparent, other pages=glass)
+- [x] Checkpoint saved — 21 tests passing, 0 TS errors

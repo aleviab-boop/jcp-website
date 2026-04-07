@@ -395,6 +395,7 @@ export interface NavigationProps {
   navItems?: NavItem[];
   items?: NavItem[];
   sticky?: boolean;
+  transparentHero?: boolean;
   cta?: CtaButton;
   menuCategories?: { label: string; domain: string }[];
   menuItems?: {

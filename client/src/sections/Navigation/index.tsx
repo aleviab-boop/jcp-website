@@ -10,6 +10,7 @@ export function Navigation({
   navItems,
   items,
   sticky = true,
+  transparentHero = false,
   cta,
   ctaSlot,
   menuCategories,
@@ -25,6 +26,7 @@ export function Navigation({
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 8);
     window.addEventListener('scroll', h, { passive: true });
+    h(); // check initial state
     return () => window.removeEventListener('scroll', h);
   }, []);
 
@@ -82,18 +84,35 @@ export function Navigation({
         domain: (child as any).domain ?? 'all',
       })).filter(item => !activeDomain || categories.length <= 1 || item.domain === activeDomain);
 
+  // ── Transparent hero logic ──
+  // When transparentHero is true and user hasn't scrolled, nav is fully transparent with white text.
+  // Once scrolled OR a mega-menu is open, it transitions to the glass style.
+  const isTransparent = transparentHero && !scrolled && !openLabel && !mobileOpen;
+
+  // Color tokens for transparent vs glass states
+  const navTextColor = isTransparent ? 'rgba(255,255,255,0.9)' : '#374151';
+  const navActiveTextColor = isTransparent ? '#fff' : 'var(--jio-color-primary)';
+  const navActiveBg = isTransparent ? 'rgba(255,255,255,0.12)' : 'var(--jio-color-primary-pale)';
+  const hamburgerStroke = isTransparent ? '#fff' : 'var(--jio-color-heading)';
+
   return (
-    <header style={{
+    <header data-transparent={isTransparent ? 'true' : 'false'} style={{
       position: sticky ? 'sticky' : 'relative',
       top: 0,
       zIndex: 50,
       fontFamily: F,
-      background: scrolled ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.3)',
-      backdropFilter: 'blur(20px) saturate(1.5)',
-      WebkitBackdropFilter: 'blur(20px) saturate(1.5)',
-      borderBottom: scrolled ? '1px solid rgba(255,255,255,0.5)' : '1px solid transparent',
-      boxShadow: scrolled ? '0 1px 12px rgba(54,53,241,0.04)' : 'none',
-      transition: 'all 0.2s',
+      background: isTransparent
+        ? 'transparent'
+        : scrolled ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.3)',
+      backdropFilter: isTransparent ? 'none' : 'blur(20px) saturate(1.5)',
+      WebkitBackdropFilter: isTransparent ? 'none' : 'blur(20px) saturate(1.5)',
+      borderBottom: isTransparent
+        ? '1px solid transparent'
+        : scrolled ? '1px solid rgba(255,255,255,0.5)' : '1px solid transparent',
+      boxShadow: isTransparent
+        ? 'none'
+        : scrolled ? '0 1px 12px rgba(54,53,241,0.04)' : 'none',
+      transition: 'background 0.35s ease, backdrop-filter 0.35s ease, border-bottom 0.35s ease, box-shadow 0.35s ease',
     }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Logo */}
@@ -110,13 +129,14 @@ export function Navigation({
                 key={item.label}
                 type="button"
                 onClick={() => hasDrop ? setOpenLabel(isOpen ? null : item.label) : undefined}
-                className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all"
+                className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium"
                 style={{
-                  background: active || isOpen ? 'var(--jio-color-primary-pale)' : 'transparent',
-                  color: active || isOpen ? 'var(--jio-color-primary)' : '#374151',
+                  background: active || isOpen ? navActiveBg : 'transparent',
+                  color: active || isOpen ? navActiveTextColor : navTextColor,
                   border: 'none',
                   cursor: hasDrop ? 'pointer' : 'default',
                   fontFamily: F,
+                  transition: 'color 0.35s ease, background 0.35s ease',
                 }}
               >
                 {item.href && !hasDrop
@@ -147,10 +167,11 @@ export function Navigation({
         {/* Mobile hamburger */}
         <button type="button" className="lg:hidden p-2 rounded-lg"
           onClick={() => setMobileOpen(o => !o)}
-          style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
+          style={{ background: 'none', border: 'none', cursor: 'pointer', transition: 'color 0.35s ease' }}>
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
             <path d={mobileOpen ? 'M4 4l14 14M4 18L18 4' : 'M3 6h16M3 11h16M3 16h16'}
-              stroke="var(--jio-color-heading)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              stroke={hamburgerStroke} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
+              style={{ transition: 'stroke 0.35s ease' }} />
           </svg>
         </button>
       </div>

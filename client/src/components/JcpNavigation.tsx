@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import {
   ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain, Globe, Layers, Cpu,
   RefreshCw, ShoppingBag, Infinity, Grid3X3, Code2, Puzzle, Radio, Calendar,
@@ -30,8 +30,8 @@ function JcpLogo() {
           <clipPath id="jcp-nav-clip"><rect width="48" height="48" fill="white"/></clipPath>
         </defs>
       </svg>
-      <span className="font-bold text-base text-gray-900 hidden sm:inline">
-        Jio Commerce <span style={{ color: "#3635F1" }}>Platform</span>
+      <span className="font-bold text-base hidden sm:inline jcp-nav-logo-text">
+        Jio Commerce <span className="jcp-nav-logo-accent">Platform</span>
       </span>
     </Link>
   );
@@ -42,17 +42,14 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: "Platform",
     children: [
-      // domain: Commerce
       { label: "E-Commerce Solutions", href: "/ecommerce-solutions", description: "Full-featured online storefront platform", icon: <ShoppingCart className="w-4 h-4" />, domain: "commerce", domainLabel: "Commerce" } as any,
       { label: "In-Store Commerce", href: "/in-store-commerce", description: "Smart checkout & BOPIS capabilities", icon: <Store className="w-4 h-4" />, domain: "commerce", domainLabel: "Commerce" } as any,
       { label: "OmniPOS", href: "/omni-pos", description: "Unified point-of-sale across channels", icon: <Package className="w-4 h-4" />, domain: "commerce", domainLabel: "Commerce" } as any,
       { label: "Catalog Management", href: "/catalog-management", description: "AI-powered product catalog tools", icon: <Layers className="w-4 h-4" />, domain: "commerce", domainLabel: "Commerce" } as any,
-      // domain: Fulfillment
       { label: "Order Management", href: "/order-management-system", description: "Intelligent order routing & fulfillment", icon: <BarChart3 className="w-4 h-4" />, domain: "fulfillment", domainLabel: "Fulfillment" } as any,
       { label: "Warehouse Management", href: "/warehouse-management", description: "End-to-end warehouse operations", icon: <Warehouse className="w-4 h-4" />, domain: "fulfillment", domainLabel: "Fulfillment" } as any,
       { label: "Transport Management", href: "/transport-management", description: "Logistics & delivery optimization", icon: <Truck className="w-4 h-4" />, domain: "fulfillment", domainLabel: "Fulfillment" } as any,
       { label: "Pick & Pack", href: "/pick-and-pack", description: "Warehouse picking & packing workflows", icon: <Package className="w-4 h-4" />, domain: "fulfillment", domainLabel: "Fulfillment" } as any,
-      // domain: Growth
       { label: "Marketing & Promotions", href: "/marketing-and-promotions", description: "Campaigns, coupons & loyalty", icon: <Tag className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
       { label: "AI for Commerce", href: "/ai-for-commerce", description: "Embedded AI across the platform", icon: <Brain className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
       { label: "Commerce Co-Pilot", href: "/co-pilot", description: "AI assistant for commerce teams", icon: <Cpu className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
@@ -62,17 +59,14 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: "Solutions",
     children: [
-      // domain: Omnichannel
       { label: "Inventory Aggregation", href: "/inventory-aggregation", description: "Unified inventory across all channels", icon: <Layers className="w-4 h-4" />, domain: "omnichannel", domainLabel: "Omnichannel" } as any,
       { label: "Channels", href: "/channels", description: "Sell everywhere from one place", icon: <Radio className="w-4 h-4" />, domain: "omnichannel", domainLabel: "Omnichannel" } as any,
       { label: "Multi-Storefront", href: "/multi-storefront", description: "Manage multiple brands from one platform", icon: <Grid3X3 className="w-4 h-4" />, domain: "omnichannel", domainLabel: "Omnichannel" } as any,
       { label: "Endless Aisle", href: "/endless-aisle", description: "Never lose a sale to out-of-stock", icon: <Infinity className="w-4 h-4" />, domain: "omnichannel", domainLabel: "Omnichannel" } as any,
-      // domain: Operations
       { label: "Supply Chain & Logistics", href: "/supply-chain-logistics", description: "End-to-end supply chain visibility", icon: <Truck className="w-4 h-4" />, domain: "operations", domainLabel: "Operations" } as any,
       { label: "Returns & Refunds", href: "/returns-and-refunds", description: "Automated returns management", icon: <RefreshCw className="w-4 h-4" />, domain: "operations", domainLabel: "Operations" } as any,
       { label: "Fulfillment Optimization", href: "/fulfillment-optimization", description: "Smart fulfillment routing", icon: <Package className="w-4 h-4" />, domain: "operations", domainLabel: "Operations" } as any,
       { label: "Cart & Checkout", href: "/cart-and-checkout", description: "Optimized conversion experiences", icon: <ShoppingCart className="w-4 h-4" />, domain: "operations", domainLabel: "Operations" } as any,
-      // domain: Platform
       { label: "Global Commerce", href: "/global-commerce", description: "Enter new markets with localised commerce", icon: <Globe className="w-4 h-4" />, domain: "platform", domainLabel: "Platform" } as any,
       { label: "Modular API", href: "/modular-api", description: "Headless commerce APIs", icon: <Code2 className="w-4 h-4" />, domain: "platform", domainLabel: "Platform" } as any,
       { label: "Extension Ecosystem", href: "/extension-ecosystem", description: "500+ pre-built integrations", icon: <Puzzle className="w-4 h-4" />, domain: "platform", domainLabel: "Platform" } as any,
@@ -81,14 +75,11 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: "Resources",
     children: [
-      // domain: Learn
       { label: "Blog", href: "/blog", description: "Commerce insights & best practices", icon: <Newspaper className="w-4 h-4" />, domain: "learn", domainLabel: "Learn" } as any,
       { label: "Case Studies", href: "/case-studies", description: "Real results from real brands", icon: <Briefcase className="w-4 h-4" />, domain: "learn", domainLabel: "Learn" } as any,
       { label: "Architecture", href: "/architecture", description: "Technical platform overview", icon: <Settings className="w-4 h-4" />, domain: "learn", domainLabel: "Learn" } as any,
-      // domain: Product
       { label: "Update Log", href: "/update-log", description: "Latest product releases & changelog", icon: <Zap className="w-4 h-4" />, domain: "product", domainLabel: "Product" } as any,
       { label: "Status", href: "/status", description: "Platform uptime & incidents", icon: <Activity className="w-4 h-4" />, domain: "product", domainLabel: "Product" } as any,
-      // domain: Services
       { label: "Professional Services", href: "/professional-services", description: "Expert implementation support", icon: <Users className="w-4 h-4" />, domain: "services", domainLabel: "Services" } as any,
     ],
   },
@@ -106,16 +97,16 @@ const NAV_ITEMS: NavItem[] = [
 function AuthCtaSlot({ onDemoOpen }: { onDemoOpen: () => void }) {
   const { user } = useAuth();
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 jcp-nav-cta-slot">
       {user?.role === "admin" ? (
         <Link href="/admin">
-          <Button variant="outline" size="sm" className="gap-1.5 border-[#3635F1]/30 text-[#3635F1] hover:bg-[#3635F1]/5">
+          <Button variant="outline" size="sm" className="gap-1.5 jcp-nav-admin-btn">
             <LayoutDashboard className="w-3.5 h-3.5" /> Admin
           </Button>
         </Link>
       ) : !user ? (
         <a href={getLoginUrl()}>
-          <Button variant="ghost" size="sm" className="gap-1.5 text-gray-600 hover:text-[#3635F1] hover:bg-[#3635F1]/5">
+          <Button variant="ghost" size="sm" className="gap-1.5 jcp-nav-signin-btn">
             <LogIn className="w-3.5 h-3.5" /> Sign In
           </Button>
         </a>
@@ -123,10 +114,7 @@ function AuthCtaSlot({ onDemoOpen }: { onDemoOpen: () => void }) {
       <Button
         size="sm"
         onClick={onDemoOpen}
-        className="gap-1.5 text-white shadow-sm rounded-lg cursor-pointer"
-        style={{ background: "#3635F1" }}
-        onMouseEnter={e => (e.currentTarget.style.background = "#2A29C0")}
-        onMouseLeave={e => (e.currentTarget.style.background = "#3635F1")}
+        className="gap-1.5 text-white shadow-sm rounded-lg cursor-pointer jcp-nav-demo-btn"
       >
         Request a Demo <ArrowRight className="w-3.5 h-3.5" />
       </Button>
@@ -137,6 +125,10 @@ function AuthCtaSlot({ onDemoOpen }: { onDemoOpen: () => void }) {
 // ─── Main export ─────────────────────────────────────────────────────────────
 export default function JcpNavigation() {
   const [demoOpen, setDemoOpen] = useState(false);
+  const [location] = useLocation();
+
+  // Only enable transparent hero mode on the homepage
+  const isHomepage = location === '/';
 
   return (
     <>
@@ -144,6 +136,7 @@ export default function JcpNavigation() {
         logo={<JcpLogo />}
         items={NAV_ITEMS}
         sticky
+        transparentHero={isHomepage}
         ctaSlot={<AuthCtaSlot onDemoOpen={() => setDemoOpen(true)} />}
       />
       <RequestDemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
