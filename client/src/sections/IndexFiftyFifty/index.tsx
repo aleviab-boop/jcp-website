@@ -135,20 +135,20 @@ function OrderMgmtGraphic() {
       <div className="absolute" style={{ width: '85%', top: '10%', left: '7.5%', animation: 'gfxSlideUp 0.8s cubic-bezier(0.16,1,0.3,1) both' }}>
         <div className="flex items-center justify-between mb-6">
           {['Placed', 'Routed', 'Packed', 'Shipped', 'Delivered'].map((stage, i) => (
-            <div key={i} className="flex flex-col items-center" style={{ animation: `gfxPopIn 0.5s cubic-bezier(0.34,1.56,0.64,1) ${0.2 + i * 0.12}s both` }}>
-              <div className="w-8 h-8 rounded-full flex items-center justify-center mb-1" style={{ background: i < 4 ? 'var(--jio-color-primary)' : '#E5E7EB', transition: 'all 0.3s' }}>
+            <div key={i} className="flex flex-col items-center" style={{ position: 'relative', zIndex: 2, animation: `gfxPopIn 0.5s cubic-bezier(0.34,1.56,0.64,1) ${0.2 + i * 0.12}s both` }}>
+              <div className="w-10 h-10 rounded-full flex items-center justify-center mb-1" style={{ background: i < 4 ? 'var(--jio-color-primary)' : '#E5E7EB', border: '3px solid #F8F9FB', boxShadow: '0 0 0 2px ' + (i < 4 ? 'var(--jio-color-primary)' : '#E5E7EB'), transition: 'all 0.3s' }}>
                 {i < 4 ? (
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3"><path d="M5 12l5 5L20 7"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3"><path d="M5 12l5 5L20 7"/></svg>
                 ) : (
-                  <span className="w-2 h-2 rounded-full" style={{ background: '#9CA3AF', animation: 'gfxPulse 1.5s ease-in-out infinite' }} />
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#9CA3AF', animation: 'gfxPulse 1.5s ease-in-out infinite' }} />
                 )}
               </div>
-              <span className="text-[9px] font-medium text-gray-500">{stage}</span>
+              <span className="text-[10px] font-medium text-gray-500">{stage}</span>
             </div>
           ))}
         </div>
-        <div className="absolute" style={{ top: 16, left: '10%', right: '10%', height: 2, background: '#E5E7EB', zIndex: 0 }}>
-          <div style={{ height: '100%', width: '75%', background: 'var(--jio-color-primary)', borderRadius: 1, animation: 'gfxExpandWidth 1.5s cubic-bezier(0.16,1,0.3,1) 0.3s both' }} />
+        <div className="absolute" style={{ top: 20, left: '10%', right: '10%', height: 3, background: '#E5E7EB', zIndex: 1, borderRadius: 2 }}>
+          <div style={{ height: '100%', width: '75%', background: 'var(--jio-color-primary)', borderRadius: 2, animation: 'gfxExpandWidth 1.5s cubic-bezier(0.16,1,0.3,1) 0.3s both' }} />
         </div>
       </div>
       <div className="absolute" style={{ width: '85%', top: '35%', left: '7.5%' }}>

@@ -1403,3 +1403,7 @@
 - [x] Add flowing dash animation to connector lines between blocks
 - [x] Add glowing pulse effect along the paths
 - [x] Checkpoint saved
+
+## Order Tracking Progress Line Fix
+- [x] Fix progress line crossing through tick mark circles — line should stop at circle edges
+- [x] Checkpoint saved
