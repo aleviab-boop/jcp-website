@@ -1390,3 +1390,11 @@
 - [x] Add hover pop-up effect on each block (highlight + glow + tooltip on hover)
 - [x] Ensure graphic fits neatly within the section container (showBottomPadding=false)
 - [x] Checkpoint saved
+
+## Platform Overview Isometric — Complete Redesign
+- [x] Redesign with spread-out 3x2 isometric grid (no overlapping blocks)
+- [x] Each block clearly readable with icon + label + generous spacing
+- [x] Working hover pop-ups that appear cleanly above each block
+- [x] Remove floating metric badges that clutter the layout
+- [x] Ensure entire graphic fits within container without cutoff
+- [x] Checkpoint saved
