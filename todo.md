@@ -1398,3 +1398,8 @@
 - [x] Remove floating metric badges that clutter the layout
 - [x] Ensure entire graphic fits within container without cutoff
 - [x] Checkpoint saved
+
+## Platform Overview — Animated Connector Lines
+- [x] Add flowing dash animation to connector lines between blocks
+- [x] Add glowing pulse effect along the paths
+- [x] Checkpoint saved

@@ -342,10 +342,41 @@ export function PlatformIsometricGraphic() {
           <filter id="piso-shadow-hover" x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow dx="3" dy="7" stdDeviation="10" floodColor="#312E81" floodOpacity="0.3" />
           </filter>
+          {/* Glow filter for animated lines */}
+          <filter id="line-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
         </defs>
 
-        {/* Subtle connector lines */}
-        <g opacity="0.25">
+        {/* CSS animations for connector lines */}
+        <style>{`
+          @keyframes dashFlow {
+            to { stroke-dashoffset: -40; }
+          }
+          @keyframes pulseGlow {
+            0%, 100% { opacity: 0.15; }
+            50% { opacity: 0.5; }
+          }
+          .iso-connector-base {
+            stroke-dasharray: 8 6;
+            animation: dashFlow 2.5s linear infinite;
+          }
+          .iso-connector-glow {
+            stroke-dasharray: 8 6;
+            animation: dashFlow 2.5s linear infinite, pulseGlow 3s ease-in-out infinite;
+            filter: url(#line-glow);
+          }
+          .iso-dot {
+            animation: pulseGlow 2s ease-in-out infinite;
+          }
+        `}</style>
+
+        {/* Animated connector lines */}
+        <g>
           {connectors.map(([aId, bId, color], i) => {
             const a = gridToSvg(
               BLOCKS.find((b) => b.id === aId)!.col,
@@ -355,15 +386,41 @@ export function PlatformIsometricGraphic() {
               BLOCKS.find((bl) => bl.id === bId)!.col,
               BLOCKS.find((bl) => bl.id === bId)!.row
             );
+            // Stagger animation delay per line
+            const delay = `${i * 0.35}s`;
+            // Midpoint for the glowing dot
+            const mx = (a.cx + b.cx) / 2;
+            const my = (a.cy + b.cy) / 2;
             return (
-              <line
-                key={i}
-                x1={a.cx} y1={a.cy}
-                x2={b.cx} y2={b.cy}
-                stroke={color}
-                strokeWidth="1.5"
-                strokeDasharray="6 5"
-              />
+              <g key={i}>
+                {/* Base line — subtle */}
+                <line
+                  x1={a.cx} y1={a.cy}
+                  x2={b.cx} y2={b.cy}
+                  stroke={color}
+                  strokeWidth="1.5"
+                  opacity="0.2"
+                  className="iso-connector-base"
+                  style={{ animationDelay: delay }}
+                />
+                {/* Glow line — brighter overlay */}
+                <line
+                  x1={a.cx} y1={a.cy}
+                  x2={b.cx} y2={b.cy}
+                  stroke={color}
+                  strokeWidth="2.5"
+                  opacity="0.3"
+                  className="iso-connector-glow"
+                  style={{ animationDelay: delay }}
+                />
+                {/* Glowing dot at midpoint */}
+                <circle
+                  cx={mx} cy={my} r="3"
+                  fill={color}
+                  className="iso-dot"
+                  style={{ animationDelay: `${i * 0.5}s` }}
+                />
+              </g>
             );
           })}
         </g>
