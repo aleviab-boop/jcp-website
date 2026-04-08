@@ -25,7 +25,7 @@ export default function ContactUs() {
       {/* Hero image background */}
       <div
         className="absolute inset-0 bg-cover bg-right bg-no-repeat"
-        style={{ backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-contact-us-dQaABvVLNb2demtxxJdEe3.png)` }}
+        style={{ backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-contact-us-dQaABvVLNb2demtxxJdEe3_10196484.webp)` }}
         aria-hidden="true"
       />
       <div

@@ -106,8 +106,8 @@ function JioMartDashboard() {
 const data: CaseStudyData = {
   id: "jiomart",
   brand: "JioMart",
-  logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_cc56ebf3.png",
-  logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_d764985b.png",
+  logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_cc56ebf3_11c82c3d.webp",
+  logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_d764985b_1c745663.webp",
   logoHeight: 32,
   industry: "Grocery & Quick Commerce",
   accent: { primary: "#E8001D", secondary: "#FF4D6D", bg: "rgba(232,0,29,0.05)", border: "rgba(232,0,29,0.18)" },

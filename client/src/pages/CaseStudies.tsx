@@ -568,8 +568,8 @@ const CASE_STUDIES = [
   {
     id: "jiomart",
     brand: "JioMart",
-    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_cc56ebf3.png",
-    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_d764985b.png",
+    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_cc56ebf3_11c82c3d.webp",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_d764985b_1c745663.webp",
     logoHeight: 32,
     industry: "Grocery & Quick Commerce",
     accent: BRAND_ACCENT.JioMart,
@@ -596,8 +596,8 @@ const CASE_STUDIES = [
   {
     id: "tira",
     brand: "Tira Beauty",
-    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_9105094d.png",
-    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_e4bc4377.png",
+    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_9105094d_c78e3f12.webp",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_e4bc4377_06dadbe3.webp",
     logoHeight: 26,
     industry: "Omnichannel Beauty Retail",
     accent: BRAND_ACCENT.Tira,
@@ -624,8 +624,8 @@ const CASE_STUDIES = [
   {
     id: "ajio",
     brand: "Ajio",
-    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b8d7f993.jpg",
-    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6.png",
+    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b8d7f993_4bb3acfa.webp",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6_a6ea5d3c.webp",
     logoHeight: 28,
     industry: "Fashion E-Commerce Marketplace",
     accent: BRAND_ACCENT.Ajio,
@@ -652,8 +652,8 @@ const CASE_STUDIES = [
   {
     id: "netmeds",
     brand: "Netmeds",
-    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_71a1db42.png",
-    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_b9181a92.png",
+    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_71a1db42_1b8be4de.webp",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_b9181a92_d143daa2.webp",
     logoHeight: 36,
     industry: "Online Pharmacy & Healthcare",
     accent: BRAND_ACCENT.Netmeds,
