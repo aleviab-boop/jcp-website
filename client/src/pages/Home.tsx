@@ -3430,6 +3430,7 @@ export default function Home() {
         type="feature"
         imageNode={<PlatformIsometricGraphic />}
         showFeatures={false}
+        showBottomPadding={false}
         primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "View all features", href: "/products" }}
         features={[

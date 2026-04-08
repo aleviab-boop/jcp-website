@@ -1384,3 +1384,9 @@
 - [x] Design and build isometric SVG for Platform Overview (6 pillars: Composable Architecture, AI-Native Intelligence, Enterprise Scale, 300+ Integrations, India-First Design, Continuous Innovation)
 - [x] Integrate new graphic into the section
 - [x] Checkpoint saved
+
+## Platform Overview Isometric Graphic — Fix & Hover
+- [x] Fix viewBox and layout so all 6 blocks fit without cutoff (AI-Native and bottom blocks visible)
+- [x] Add hover pop-up effect on each block (highlight + glow + tooltip on hover)
+- [x] Ensure graphic fits neatly within the section container (showBottomPadding=false)
+- [x] Checkpoint saved
