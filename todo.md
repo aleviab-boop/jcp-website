@@ -1482,7 +1482,7 @@
 - [ ] Audit all section padding/margin values in Home.tsx
 - [ ] Standardize all sections to use consistent vertical padding (py-20 md:py-28 or equivalent)
 - [ ] Ensure section dividers and background transitions don't add extra unintended gaps
-- [ ] Checkpoint saved
+- [x] Checkpoint saved
 
 ## Mobile Responsiveness Audit & Fix
 - [ ] Audit homepage on 375px (iPhone SE) and 390px (iPhone 14) viewports
@@ -1493,7 +1493,7 @@
 - [ ] Fix any horizontal overflow / scroll issues
 - [ ] Fix card grids: ensure they stack properly on mobile
 - [ ] Fix footer layout on mobile
-- [ ] Checkpoint saved
+- [x] Checkpoint saved
 
 ## Mobile Responsiveness Audit & Fixes
 - [x] Hero section: reduced pt-28 to pt-20 md:pt-28 and pb-20 to pb-16 md:pb-20 for mobile
@@ -1508,4 +1508,16 @@
 - [x] Added missing liquis-heading-sm class with clamp(1.25rem, 3.5vw, 2rem)
 - [x] Navigation: already has hamburger menu with lg:hidden/hidden lg:flex
 - [x] overflow-x: hidden already set on html and body
+- [x] Checkpoint saved
+
+## Mobile Performance Optimization
+- [x] Audit bundle size: main bundle was 3,781 KB (848 KB gzip) — identified mermaid/cytoscape/syntax highlighters as culprits
+- [x] Add route-level code splitting with React.lazy() for all 40+ non-home pages
+- [x] Add Suspense boundaries with PageLoader fallback in App.tsx
+- [x] Lazy load 3 heavy SVG graphics in Home.tsx (IsometricHeroScene, PlatformIsometricGraphic, SolutionsHubGraphic)
+- [x] Optimize font loading: font-display:swap already set; added preconnect + preload for critical font weights
+- [x] Add resource hints (preconnect, dns-prefetch) for CDN domain in index.html
+- [x] Optimize Vite build: manualChunks splitting react-core, trpc-query, ui-components, admin-editor, icons, animation, vendor
+- [x] Result: main index bundle reduced from 3,781 KB to 374 KB (90% reduction); homepage gzipped from 848 KB to ~237 KB
+- [x] Admin editor (mermaid + syntax highlighters) isolated to admin-editor chunk — only loads on /admin
 - [ ] Checkpoint saved

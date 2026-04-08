@@ -6,9 +6,25 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Jio Commerce Platform</title>    
+    <title>Jio Commerce Platform</title>
+    <meta name="description" content="The unified commerce platform powering India's largest retail brands — from storefront to fulfilment, catalog to AI-driven growth." />
+
+    <!-- Resource hints: preconnect to CDN for faster font/asset loading -->
+    <link rel="preconnect" href="https://d2xsxph8kpxj0f.cloudfront.net" crossorigin />
+    <link rel="dns-prefetch" href="https://d2xsxph8kpxj0f.cloudfront.net" />
+
+    <!-- Preload the two most-used font weights (regular + medium) for critical text -->
+    <link rel="preload" as="font" type="font/ttf" crossorigin
+      href="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType_a2ba1585.ttf" />
+    <link rel="preload" as="font" type="font/ttf" crossorigin
+      href="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-Medium_b56bf8cc.ttf" />
+
     <!-- Jio Type font family (self-hosted via CDN) -->
     <style>
+      /* Critical inline CSS: prevent flash of unstyled content */
+      html { background: #fff; }
+      body { margin: 0; font-family: system-ui, sans-serif; }
+
       @font-face {
         font-family: 'Jio Type';
         font-weight: 300;
@@ -57,6 +73,7 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Analytics: deferred so it never blocks page render -->
     <script
       defer
       src="%VITE_ANALYTICS_ENDPOINT%/umami"

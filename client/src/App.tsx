@@ -1,84 +1,112 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
 import { Route, Switch, useLocation } from "wouter";
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
-// Core pages
+// ─── Eagerly loaded (critical path — visible on first paint) ───────────────
 import Home from "./pages/Home";
-import AboutUs from "./pages/AboutUs";
-import ContactUs from "./pages/ContactUs";
-import Blog from "./pages/Blog";
-import BlogDetail from "./pages/BlogDetail";
-import CaseStudies from "./pages/CaseStudies";
-import Pricing from "./pages/Pricing";
-import Solutions from "./pages/Solutions";
-import Products from "./pages/Products";
-import Status from "./pages/Status";
-import UpdateLog from "./pages/UpdateLog";
+import NotFound from "./pages/NotFound";
 
-// Platform pages
-import EcommerceSolutions from "./pages/EcommerceSolutions";
-import InStoreCommerce from "./pages/InStoreCommerce";
-import OmniPOS from "./pages/OmniPOS";
-import OrderManagement from "./pages/OrderManagement";
-import OrderRouting from "./pages/OrderRouting";
-import PickAndPack from "./pages/PickAndPack";
-import CatalogManagement from "./pages/CatalogManagement";
-import WarehouseManagement from "./pages/WarehouseManagement";
-import TransportManagement from "./pages/TransportManagement";
-import MarketingPromotions from "./pages/MarketingPromotions";
-import MultiStorefront from "./pages/MultiStorefront";
-import ModularAPI from "./pages/ModularAPI";
-import ExtensionEcosystem from "./pages/ExtensionEcosystem";
-import Architecture from "./pages/Architecture";
-import Channels from "./pages/Channels";
+// ─── Lazy-loaded pages (loaded only when navigated to) ────────────────────
+// Core
+const AboutUs = lazy(() => import("./pages/AboutUs"));
+const ContactUs = lazy(() => import("./pages/ContactUs"));
+const Demo = lazy(() => import("./pages/Demo"));
+const Editions = lazy(() => import("./pages/Editions"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogDetail = lazy(() => import("./pages/BlogDetail"));
+const CaseStudies = lazy(() => import("./pages/CaseStudies"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const Solutions = lazy(() => import("./pages/Solutions"));
+const Products = lazy(() => import("./pages/Products"));
+const Status = lazy(() => import("./pages/Status"));
+const UpdateLog = lazy(() => import("./pages/UpdateLog"));
+const DesignSystem = lazy(() => import("./pages/DesignSystem"));
+const SectionShowcase = lazy(() => import("./pages/SectionShowcase"));
 
-// Solutions pages
-import AIForCommerce from "./pages/AIForCommerce";
-import InventoryAggregation from "./pages/InventoryAggregation";
-import GlobalCommerce from "./pages/GlobalCommerce";
-import SupplyChainLogistics from "./pages/SupplyChainLogistics";
-import CartCheckout from "./pages/CartCheckout";
-import ReturnRefund from "./pages/ReturnRefund";
-import FulfillmentOptimization from "./pages/FulfillmentOptimization";
-import AbandonedCart from "./pages/AbandonedCart";
-import EndlessAisle from "./pages/EndlessAisle";
-import CoPilot from "./pages/CoPilot";
+// Platform
+const EcommerceSolutions = lazy(() => import("./pages/EcommerceSolutions"));
+const InStoreCommerce = lazy(() => import("./pages/InStoreCommerce"));
+const OmniPOS = lazy(() => import("./pages/OmniPOS"));
+const OrderManagement = lazy(() => import("./pages/OrderManagement"));
+const OrderRouting = lazy(() => import("./pages/OrderRouting"));
+const PickAndPack = lazy(() => import("./pages/PickAndPack"));
+const CatalogManagement = lazy(() => import("./pages/CatalogManagement"));
+const WarehouseManagement = lazy(() => import("./pages/WarehouseManagement"));
+const TransportManagement = lazy(() => import("./pages/TransportManagement"));
+const MarketingPromotions = lazy(() => import("./pages/MarketingPromotions"));
+const MultiStorefront = lazy(() => import("./pages/MultiStorefront"));
+const ModularAPI = lazy(() => import("./pages/ModularAPI"));
+const ExtensionEcosystem = lazy(() => import("./pages/ExtensionEcosystem"));
+const Architecture = lazy(() => import("./pages/Architecture"));
+const Channels = lazy(() => import("./pages/Channels"));
 
-// Resources pages
-import Editions2025 from "./pages/Editions2025";
-import Editions2024 from "./pages/Editions2024";
-import ProfessionalServices from "./pages/ProfessionalServices";
+// Solutions
+const AIForCommerce = lazy(() => import("./pages/AIForCommerce"));
+const InventoryAggregation = lazy(() => import("./pages/InventoryAggregation"));
+const GlobalCommerce = lazy(() => import("./pages/GlobalCommerce"));
+const SupplyChainLogistics = lazy(() => import("./pages/SupplyChainLogistics"));
+const CartCheckout = lazy(() => import("./pages/CartCheckout"));
+const ReturnRefund = lazy(() => import("./pages/ReturnRefund"));
+const FulfillmentOptimization = lazy(() => import("./pages/FulfillmentOptimization"));
+const AbandonedCart = lazy(() => import("./pages/AbandonedCart"));
+const EndlessAisle = lazy(() => import("./pages/EndlessAisle"));
+const CoPilot = lazy(() => import("./pages/CoPilot"));
 
-// AI Engine page
-import AICommerceEngine from "./pages/AICommerceEngine";
+// Resources
+const Editions2025 = lazy(() => import("./pages/Editions2025"));
+const Editions2024 = lazy(() => import("./pages/Editions2024"));
+const ProfessionalServices = lazy(() => import("./pages/ProfessionalServices"));
+
+// AI Engine
+const AICommerceEngine = lazy(() => import("./pages/AICommerceEngine"));
 
 // Use-case landing pages
-import OmnichannelRetail from "./pages/OmnichannelRetail";
-import MarketplaceScale from "./pages/MarketplaceScale";
-import HyperlocalCommerce from "./pages/HyperlocalCommerce";
-import GlobalExpansion from "./pages/GlobalExpansion";
+const OmnichannelRetail = lazy(() => import("./pages/OmnichannelRetail"));
+const MarketplaceScale = lazy(() => import("./pages/MarketplaceScale"));
+const HyperlocalCommerce = lazy(() => import("./pages/HyperlocalCommerce"));
+const GlobalExpansion = lazy(() => import("./pages/GlobalExpansion"));
 
-// Case study deep-dive pages
-import CaseStudyJioMart from "./pages/CaseStudyJioMart";
-import CaseStudyTira from "./pages/CaseStudyTira";
-import CaseStudyAjio from "./pages/CaseStudyAjio";
-import CaseStudyNetmeds from "./pages/CaseStudyNetmeds";
+// Case study deep-dives
+const CaseStudyJioMart = lazy(() => import("./pages/CaseStudyJioMart"));
+const CaseStudyTira = lazy(() => import("./pages/CaseStudyTira"));
+const CaseStudyAjio = lazy(() => import("./pages/CaseStudyAjio"));
+const CaseStudyNetmeds = lazy(() => import("./pages/CaseStudyNetmeds"));
 
-// New standalone pages
-import Demo from "./pages/Demo";
-import Editions from "./pages/Editions";
+// Dynamic & Admin (heaviest — lazy loaded last)
+const DynamicLandingPage = lazy(() => import("./pages/DynamicLandingPage"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const ApprovalWorkflow = lazy(() => import("./pages/ApprovalWorkflow"));
+const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
 
-// Dynamic & Admin pages
-import DynamicLandingPage from "./pages/DynamicLandingPage";
-import AdminDashboard from "./pages/AdminDashboard";
-import ApprovalWorkflow from "./pages/ApprovalWorkflow";
-import Unsubscribe from "./pages/Unsubscribe";
-import SectionShowcase from "./pages/SectionShowcase";
-import DesignSystem from "./pages/DesignSystem";
+// ─── Page loading fallback ─────────────────────────────────────────────────
+function PageLoader() {
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "#fff",
+      }}
+    >
+      <div
+        style={{
+          width: 40,
+          height: 40,
+          borderRadius: "50%",
+          border: "3px solid #E5E7EB",
+          borderTopColor: "#3635F1",
+          animation: "spin 0.7s linear infinite",
+        }}
+      />
+      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+    </div>
+  );
+}
 
 /** Scrolls to the top of the page on every route change. */
 function ScrollToTop() {
@@ -93,85 +121,87 @@ function Router() {
   return (
     <>
       <ScrollToTop />
-      <Switch>
-      {/* Core */}
-      <Route path="/" component={Home} />
-      <Route path="/about-us" component={AboutUs} />
-      <Route path="/about" component={AboutUs} />
-      <Route path="/contact-us" component={ContactUs} />
-      <Route path="/contact" component={ContactUs} />
-      <Route path="/demo" component={Demo} />
-      <Route path="/editions" component={Editions} />
-      <Route path="/blog" component={Blog} />
-      <Route path="/blog/:slug" component={BlogDetail} />
-      <Route path="/case-studies" component={CaseStudies} />
-      <Route path="/pricing" component={Pricing} />
-      <Route path="/solutions" component={Solutions} />
-      <Route path="/products" component={Products} />
-      <Route path="/status" component={Status} />
-      <Route path="/update-log" component={UpdateLog} />
-      <Route path="/design-system" component={DesignSystem} />
+      <Suspense fallback={<PageLoader />}>
+        <Switch>
+          {/* Core — Home is eager, rest are lazy */}
+          <Route path="/" component={Home} />
+          <Route path="/about-us" component={AboutUs} />
+          <Route path="/about" component={AboutUs} />
+          <Route path="/contact-us" component={ContactUs} />
+          <Route path="/contact" component={ContactUs} />
+          <Route path="/demo" component={Demo} />
+          <Route path="/editions" component={Editions} />
+          <Route path="/blog" component={Blog} />
+          <Route path="/blog/:slug" component={BlogDetail} />
+          <Route path="/case-studies" component={CaseStudies} />
+          <Route path="/pricing" component={Pricing} />
+          <Route path="/solutions" component={Solutions} />
+          <Route path="/products" component={Products} />
+          <Route path="/status" component={Status} />
+          <Route path="/update-log" component={UpdateLog} />
+          <Route path="/design-system" component={DesignSystem} />
 
-      {/* Platform */}
-      <Route path="/ecommerce-solutions" component={EcommerceSolutions} />
-      <Route path="/in-store-commerce" component={InStoreCommerce} />
-      <Route path="/omni-pos" component={OmniPOS} />
-      <Route path="/order-management-system" component={OrderManagement} />
-      <Route path="/order-routing" component={OrderRouting} />
-      <Route path="/pick-and-pack" component={PickAndPack} />
-      <Route path="/catalog-management" component={CatalogManagement} />
-      <Route path="/warehouse-management" component={WarehouseManagement} />
-      <Route path="/transport-management" component={TransportManagement} />
-      <Route path="/marketing-and-promotions" component={MarketingPromotions} />
-      <Route path="/multi-storefront" component={MultiStorefront} />
-      <Route path="/modular-api" component={ModularAPI} />
-      <Route path="/extension-ecosystem" component={ExtensionEcosystem} />
-      <Route path="/architecture" component={Architecture} />
-      <Route path="/channels" component={Channels} />
+          {/* Platform */}
+          <Route path="/ecommerce-solutions" component={EcommerceSolutions} />
+          <Route path="/in-store-commerce" component={InStoreCommerce} />
+          <Route path="/omni-pos" component={OmniPOS} />
+          <Route path="/order-management-system" component={OrderManagement} />
+          <Route path="/order-routing" component={OrderRouting} />
+          <Route path="/pick-and-pack" component={PickAndPack} />
+          <Route path="/catalog-management" component={CatalogManagement} />
+          <Route path="/warehouse-management" component={WarehouseManagement} />
+          <Route path="/transport-management" component={TransportManagement} />
+          <Route path="/marketing-and-promotions" component={MarketingPromotions} />
+          <Route path="/multi-storefront" component={MultiStorefront} />
+          <Route path="/modular-api" component={ModularAPI} />
+          <Route path="/extension-ecosystem" component={ExtensionEcosystem} />
+          <Route path="/architecture" component={Architecture} />
+          <Route path="/channels" component={Channels} />
 
-      {/* Solutions */}
-      <Route path="/ai-for-commerce" component={AIForCommerce} />
-      <Route path="/inventory-aggregation" component={InventoryAggregation} />
-      <Route path="/global-commerce" component={GlobalCommerce} />
-      <Route path="/supply-chain-logistics" component={SupplyChainLogistics} />
-      <Route path="/cart-and-checkout" component={CartCheckout} />
-      <Route path="/returns-and-refunds" component={ReturnRefund} />
-      <Route path="/fulfillment-optimization" component={FulfillmentOptimization} />
-      <Route path="/abandoned-cart" component={AbandonedCart} />
-      <Route path="/endless-aisle" component={EndlessAisle} />
-      <Route path="/co-pilot" component={CoPilot} />
+          {/* Solutions */}
+          <Route path="/ai-for-commerce" component={AIForCommerce} />
+          <Route path="/inventory-aggregation" component={InventoryAggregation} />
+          <Route path="/global-commerce" component={GlobalCommerce} />
+          <Route path="/supply-chain-logistics" component={SupplyChainLogistics} />
+          <Route path="/cart-and-checkout" component={CartCheckout} />
+          <Route path="/returns-and-refunds" component={ReturnRefund} />
+          <Route path="/fulfillment-optimization" component={FulfillmentOptimization} />
+          <Route path="/abandoned-cart" component={AbandonedCart} />
+          <Route path="/endless-aisle" component={EndlessAisle} />
+          <Route path="/co-pilot" component={CoPilot} />
 
-      {/* Resources */}
-      <Route path="/editions-2025" component={Editions2025} />
-      <Route path="/editions-2024" component={Editions2024} />
-      <Route path="/professional-services" component={ProfessionalServices} />
+          {/* Resources */}
+          <Route path="/editions-2025" component={Editions2025} />
+          <Route path="/editions-2024" component={Editions2024} />
+          <Route path="/professional-services" component={ProfessionalServices} />
 
-      {/* AI Engine */}
-      <Route path="/ai-commerce-engine" component={AICommerceEngine} />
+          {/* AI Engine */}
+          <Route path="/ai-commerce-engine" component={AICommerceEngine} />
 
-      {/* Use-case landing pages */}
-      <Route path="/solutions/omnichannel-retail" component={OmnichannelRetail} />
-      <Route path="/solutions/marketplace" component={MarketplaceScale} />
-      <Route path="/solutions/quick-commerce" component={HyperlocalCommerce} />
-      <Route path="/solutions/global-expansion" component={GlobalExpansion} />
+          {/* Use-case landing pages */}
+          <Route path="/solutions/omnichannel-retail" component={OmnichannelRetail} />
+          <Route path="/solutions/marketplace" component={MarketplaceScale} />
+          <Route path="/solutions/quick-commerce" component={HyperlocalCommerce} />
+          <Route path="/solutions/global-expansion" component={GlobalExpansion} />
 
-      {/* Case study deep-dives */}
-      <Route path="/case-studies/jiomart" component={CaseStudyJioMart} />
-      <Route path="/case-studies/tira" component={CaseStudyTira} />
-      <Route path="/case-studies/ajio" component={CaseStudyAjio} />
-      <Route path="/case-studies/netmeds" component={CaseStudyNetmeds} />
+          {/* Case study deep-dives */}
+          <Route path="/case-studies/jiomart" component={CaseStudyJioMart} />
+          <Route path="/case-studies/tira" component={CaseStudyTira} />
+          <Route path="/case-studies/ajio" component={CaseStudyAjio} />
+          <Route path="/case-studies/netmeds" component={CaseStudyNetmeds} />
 
-      {/* Dynamic & Admin */}
-      <Route path="/landing/:slug" component={DynamicLandingPage} />
-      <Route path="/admin" component={AdminDashboard} />
-      <Route path="/admin/approval" component={ApprovalWorkflow} />
-      <Route path="/unsubscribe" component={Unsubscribe} />
-      <Route path="/sections" component={SectionShowcase} />
+          {/* Dynamic & Admin */}
+          <Route path="/landing/:slug" component={DynamicLandingPage} />
+          <Route path="/admin" component={AdminDashboard} />
+          <Route path="/admin/approval" component={ApprovalWorkflow} />
+          <Route path="/unsubscribe" component={Unsubscribe} />
+          <Route path="/sections" component={SectionShowcase} />
 
-      {/* Fallback */}
-      <Route path="/404" component={NotFound} />
-      <Route component={NotFound} />
-    </Switch>
+          {/* Fallback */}
+          <Route path="/404" component={NotFound} />
+          <Route component={NotFound} />
+        </Switch>
+      </Suspense>
     </>
   );
 }

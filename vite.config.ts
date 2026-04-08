@@ -167,6 +167,50 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    // Increase warning threshold — we now use code splitting so individual chunks are smaller
+    chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          // React core — always needed
+          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
+            return 'react-core';
+          }
+          // tRPC + tanstack-query — needed on every page
+          if (id.includes('@trpc') || id.includes('@tanstack/react-query')) {
+            return 'trpc-query';
+          }
+          // shadcn/radix UI components
+          if (id.includes('@radix-ui') || id.includes('class-variance-authority') || id.includes('clsx') || id.includes('tailwind-merge')) {
+            return 'ui-components';
+          }
+          // Heavy admin-only: markdown editor + mermaid + syntax highlighters
+          if (
+            id.includes('@uiw/react-md-editor') ||
+            id.includes('@uiw/react-markdown-preview') ||
+            id.includes('mermaid') ||
+            id.includes('cytoscape') ||
+            id.includes('@codemirror') ||
+            id.includes('shiki') ||
+            id.includes('highlight.js')
+          ) {
+            return 'admin-editor';
+          }
+          // Lucide icons
+          if (id.includes('lucide-react')) {
+            return 'icons';
+          }
+          // Framer motion
+          if (id.includes('framer-motion')) {
+            return 'animation';
+          }
+          // Other large vendor libs
+          if (id.includes('node_modules')) {
+            return 'vendor';
+          }
+        },
+      },
+    },
   },
   server: {
     host: true,
