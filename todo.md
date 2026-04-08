@@ -1541,4 +1541,16 @@
 - [x] Updated all image references in Home.tsx, heroImages.ts, CaseStudies.tsx, AboutUs.tsx, ContactUs.tsx, Pricing.tsx, Solutions.tsx, UpdateLog.tsx, and 4 CaseStudy detail pages
 - [x] Verified homepage loads correctly with all WebP images rendering properly
 - [x] Total savings: ~37 MB across all pages (PNG/JPG → WebP)
+- [x] Checkpoint saved
+
+## Video Optimization — MP4 to WebM
+- [x] Audit all video assets: 3 videos (hero-diesel-desktop 9.0 MB, hero-diesel-mobile 8.9 MB, jiocommerce-intro 20.4 MB)
+- [x] Installed ffmpeg and converted hero videos to WebM VP9 (2-pass encoding)
+- [x] hero-diesel-desktop: 9.0 MB MP4 → 1.6 MB WebM (82% reduction)
+- [x] hero-diesel-mobile: 8.9 MB MP4 → 932 KB WebM (90% reduction)
+- [x] Uploaded hero WebM videos to CDN via manus-upload-file --webdev
+- [x] Updated hero video tags in Home.tsx: WebM primary source + MP4 fallback
+- [x] Updated AutoPlayVideo component to accept optional webmSrc prop for WebM+MP4 dual source
+- [ ] jiocommerce-intro.webm — user will provide their own WebM version (20.4 MB MP4 currently)
+- [ ] Verify videos play correctly on desktop and mobile
 - [ ] Checkpoint saved

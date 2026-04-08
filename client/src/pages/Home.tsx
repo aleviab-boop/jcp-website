@@ -82,7 +82,7 @@ const cascadeCard = (i: number) => ({
 });
 
 /* Scroll-linked reveal */
-function AutoPlayVideo({ src }: { src: string }) {
+function AutoPlayVideo({ src, webmSrc }: { src: string; webmSrc?: string }) {
   const videoRef = React.useRef<HTMLVideoElement>(null);
   React.useEffect(() => {
     const video = videoRef.current;
@@ -113,6 +113,7 @@ function AutoPlayVideo({ src }: { src: string }) {
         preload="metadata"
         style={{ background: "#000" }}
       >
+        {webmSrc && <source src={webmSrc} type="video/webm" />}
         <source src={src} type="video/mp4" />
         Your browser does not support the video tag.
       </video>
@@ -2827,22 +2828,26 @@ export default function Home() {
           HERO — Full-bleed video background (jiocommerce.io style)
          ══════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden min-h-screen flex flex-col justify-center" style={{ background: '#0a0f28' }}>
-        {/* Background video — desktop */}
+        {/* Background video — desktop (WebM primary, MP4 fallback) */}
         <video
           className="absolute inset-0 w-full h-full object-cover hidden md:block"
-          src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-desktop_49c6ea13.mp4"
           autoPlay muted loop playsInline
           style={{ opacity: 0.85 }}
           aria-hidden="true"
-        />
-        {/* Background video — mobile */}
+        >
+          <source src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-desktop_8a9d9d38.webm" type="video/webm" />
+          <source src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-desktop_49c6ea13.mp4" type="video/mp4" />
+        </video>
+        {/* Background video — mobile (WebM primary, MP4 fallback) */}
         <video
           className="absolute inset-0 w-full h-full object-cover md:hidden"
-          src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-mobile_4870fe61.mp4"
           autoPlay muted loop playsInline
           style={{ opacity: 0.85 }}
           aria-hidden="true"
-        />
+        >
+          <source src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-mobile_2e371792.webm" type="video/webm" />
+          <source src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-mobile_4870fe61.mp4" type="video/mp4" />
+        </video>
         {/* Dark gradient overlay for text readability */}
         <div
           className="absolute inset-0"
