@@ -1255,13 +1255,7 @@ function AICommerceGraphic() {
             </g>
           );
         })}
-        {/* AI ACTIVE badge */}
-        <rect x={W - 110} y={10} width={100} height={22} rx={11} fill="rgba(54,53,241,0.08)" stroke="rgba(54,53,241,0.18)" strokeWidth="1" />
-        <motion.circle cx={W - 100} cy={21} r="4" fill="#3635F1"
-          animate={{ r: [4, 5.5, 4], opacity: [1, 0.5, 1] }}
-          transition={{ duration: 1.4, repeat: Infinity }}
-        />
-        <text x={W - 92} y={25} fill="#3635F1" fontSize="8" fontWeight="700">AI ACTIVE</text>
+
       </svg>
     </div>
   );
@@ -3007,10 +3001,7 @@ export default function Home() {
             </motion.div>
           </div>
 
-          {/* Scroll cue — bottom left */}
-          <div className="absolute bottom-8 left-8 z-20 hidden lg:block">
-            <ScrollCue ready={loaderDone} />
-          </div>
+
         </div>
       </section>
       {/* ══════════════════════════════════════════════════════════════════════
@@ -3157,26 +3148,7 @@ export default function Home() {
           <PulseDot color="#A78BFA" size={8} x="72%" y="22%" delay={0} />
           <PulseDot color="#818CF8" size={6} x="28%" y="72%" delay={0.9} />
           <PulseDot color="#C4B5FD" size={5} x="55%" y="82%" delay={1.6} />
-          <StatusBeacon label="AI ACTIVE" color="#8B5CF6" top={12} right={12} />
         </>}
-        floatingBadge={
-          <motion.div
-            className="absolute -bottom-4 -left-4 px-5 py-3 rounded-2xl shadow-xl border"
-            style={{ background: "#FFFFFF", borderColor: "rgba(54,53,241,0.15)" }}
-            animate={{ y: [0, -8, 0] }}
-            transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(54,53,241,0.1)" }}>
-                <Brain className="w-4 h-4" style={{ color: "#3635F1" }} />
-              </div>
-              <div>
-                <div className="text-xs text-gray-500 font-medium">AI Recommendation</div>
-                <div className="text-sm font-bold" style={{ color: "#141414" }}>+34% AOV uplift</div>
-              </div>
-            </div>
-          </motion.div>
-        }
       />
 
       {/* ══════════════════════════════════════════════════════════════════════
@@ -3398,26 +3370,7 @@ export default function Home() {
           {/* Subtle pulse beacons */}
           <PulseDot color="#6EE7B7" size={8} x="18%" y="20%" delay={0} />
           <PulseDot color="#93C5FD" size={6} x="82%" y="68%" delay={1.2} />
-          <StatusBeacon label="ENTERPRISE" color="#10B981" bottom={12} right={12} />
         </>}
-        floatingBadge={
-          <motion.div
-            className="absolute -bottom-4 -right-4 px-5 py-3 rounded-2xl shadow-xl border"
-            style={{ background: "#FFFFFF", borderColor: "rgba(16,185,129,0.2)" }}
-            animate={{ y: [0, -6, 0] }}
-            transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(16,185,129,0.1)" }}>
-                <Shield className="w-4 h-4" style={{ color: "#10B981" }} />
-              </div>
-              <div>
-                <div className="text-xs text-gray-500 font-medium">Uptime SLA</div>
-                <div className="text-sm font-bold" style={{ color: "#141414" }}>99.9% guaranteed</div>
-              </div>
-            </div>
-          </motion.div>
-        }
       />
 
       {/* ══════════════════════════════════════════════════════════════════════
@@ -3707,11 +3660,11 @@ export default function Home() {
                 <Link href={post.slug ? `/blog/${post.slug}` : "/blog"}>
                   <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
                     <Card className="group liquis-card overflow-hidden cursor-pointer h-full glass-card glass-shimmer">
-                      <div className="flex items-center justify-center overflow-hidden relative rounded-t-2xl" style={{ background: "linear-gradient(135deg, rgba(54,53,241,0.08), rgba(139,92,246,0.05))" }}>
+                      <div className="overflow-hidden relative rounded-t-2xl h-48" style={{ background: "#0a0a1a" }}>
                         {post.featuredImageUrl ? (
-                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-105" />
+                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover block transition-transform duration-700 ease-out group-hover:scale-105" />
                         ) : (
-                          <div className="flex flex-col items-center gap-2 py-10 opacity-40">
+                          <div className="flex flex-col items-center justify-center gap-2 h-full" style={{ background: "linear-gradient(135deg, rgba(54,53,241,0.12), rgba(139,92,246,0.08))" }}>
                             <BarChart3 className="w-10 h-10" style={{ color: "#3635F1" }} />
                             <span className="text-xs font-medium uppercase tracking-widest" style={{ color: "#3635F1" }}>{post.category}</span>
                           </div>

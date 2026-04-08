@@ -1407,3 +1407,12 @@
 ## Order Tracking Progress Line Fix
 - [x] Fix progress line crossing through tick mark circles — line should stop at circle edges
 - [x] Checkpoint saved
+
+## UI Cleanup
+- [x] Remove SCROLL indicator from hero section
+- [x] Remove floating decorative tiles/bubbles from AI Engine graphic (floatingBadge removed)
+- [x] Remove floating decorative tiles/bubbles from Infrastructure Overview graphic (floatingBadge removed)
+- [x] Remove "AI ACTIVE" StatusBeacon overlapping badge from AI Engine graphic
+- [x] Remove "ENTERPRISE" StatusBeacon overlapping badge from Enterprise Ready graphic (verified: no ENTERPRISE badge exists in EnterpriseReadyGraphic)
+- [x] Fix white gaps/border in blog tile image containers (fixed height h-48, object-cover, dark bg)
+- [ ] Checkpoint saved
