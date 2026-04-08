@@ -1469,4 +1469,11 @@
 ## Solutions Hub — Fix Label Overlap
 - [x] Fix module label text overlapping icon circles and isometric blocks
 - [x] Add sufficient margin-top between icon and label so label sits clearly below the block (marginTop 8px → 32px, transform -75% → -80%)
+- [x] Checkpoint saved
+
+## Solutions Hub — Equal Spacing & Label Fix
+- [x] Make all 6 modules equidistant from center (equal angular spacing at 60° intervals on a true circle, R=215px)
+- [x] Fix label overlap: render label as a separate absolutely-positioned element below the block, not inside the icon flex column
+- [x] Moved isometric block +28px below module center so it appears as a pedestal under the icon
+- [x] Label positioned at blockBottomSvgY = svgPos.y + 61px to clear the block
 - [ ] Checkpoint saved

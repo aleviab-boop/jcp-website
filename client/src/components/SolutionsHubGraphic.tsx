@@ -1,9 +1,12 @@
 /**
- * SolutionsHubGraphic — v9 (HTML overlay approach)
+ * SolutionsHubGraphic — v11
  *
- * Static SVG for the isometric art (blocks, lines, center hub).
- * HTML divs absolutely positioned over each module for native hover events.
- * Larger icons (70px) for mobile visibility. Uniform rounded tooltip shape.
+ * Key fixes:
+ * 1. All 6 modules placed at equal 60° intervals on a true circle (R=210px).
+ * 2. Icon overlay is centered exactly on the SVG module point (translate -50%,-50%).
+ * 3. Label is a SEPARATE absolutely-positioned div, placed below the isometric block
+ *    (block extends ~30px below the module point, so label top = moduleY + 50px).
+ * 4. Tooltip appears next to the icon, not below the label.
  */
 
 import { useState, useRef, useEffect } from "react";
@@ -11,35 +14,45 @@ import { useState, useRef, useEffect } from "react";
 /* ─── Module Data ─── */
 const MODULES = [
   { id: "omnichannel", label: "Omnichannel Retail", icon: "🏪", color: "#6366F1", topColor: "#6366F1", leftColor: "#4338CA", rightColor: "#818CF8", desc: "Unified online & offline selling across web, app, and store." },
-  { id: "quickcommerce", label: "Quick Commerce", icon: "⚡", color: "#06B6D4", topColor: "#06B6D4", leftColor: "#0891B2", rightColor: "#22D3EE", desc: "10-minute delivery with dark stores and real-time routing." },
-  { id: "marketplace", label: "Marketplace", icon: "🏬", color: "#8B5CF6", topColor: "#8B5CF6", leftColor: "#7C3AED", rightColor: "#A78BFA", desc: "Multi-vendor marketplaces with seller onboarding and payouts." },
-  { id: "d2c", label: "D2C Commerce", icon: "👤", color: "#EC4899", topColor: "#EC4899", leftColor: "#DB2777", rightColor: "#F472B6", desc: "Direct-to-consumer brands with AI personalisation." },
-  { id: "global", label: "Global Commerce", icon: "🌐", color: "#10B981", topColor: "#10B981", leftColor: "#059669", rightColor: "#34D399", desc: "Multi-currency, cross-border logistics and localised checkout." },
-  { id: "oms", label: "Enterprise OMS", icon: "📦", color: "#F59E0B", topColor: "#F59E0B", leftColor: "#D97706", rightColor: "#FBBF24", desc: "Intelligent order orchestration across warehouses." },
+  { id: "quickcommerce", label: "Quick Commerce",   icon: "⚡", color: "#06B6D4", topColor: "#06B6D4", leftColor: "#0891B2", rightColor: "#22D3EE", desc: "10-minute delivery with dark stores and real-time routing." },
+  { id: "marketplace",  label: "Marketplace",       icon: "🏬", color: "#8B5CF6", topColor: "#8B5CF6", leftColor: "#7C3AED", rightColor: "#A78BFA", desc: "Multi-vendor marketplaces with seller onboarding and payouts." },
+  { id: "d2c",          label: "D2C Commerce",      icon: "👤", color: "#EC4899", topColor: "#EC4899", leftColor: "#DB2777", rightColor: "#F472B6", desc: "Direct-to-consumer brands with AI personalisation." },
+  { id: "global",       label: "Global Commerce",   icon: "🌐", color: "#10B981", topColor: "#10B981", leftColor: "#059669", rightColor: "#34D399", desc: "Multi-currency, cross-border logistics and localised checkout." },
+  { id: "oms",          label: "Enterprise OMS",    icon: "📦", color: "#F59E0B", topColor: "#F59E0B", leftColor: "#D97706", rightColor: "#FBBF24", desc: "Intelligent order orchestration across warehouses." },
 ];
 
 /* ─── Layout constants ─── */
 const VW = 900;
 const VH = 700;
-const CX = VW / 2; // 450
-const CY = VH / 2; // 350
-const R_H = 230;
-const R_V = 195;
+const CX = VW / 2;   // 450
+const CY = VH / 2;   // 350
+const R  = 215;       // single radius — equal distance for all 6 modules
 
-/* Module positions in SVG coordinates */
-const MODULE_SVG_POSITIONS = [
-  { x: CX,        y: CY - R_V,         side: "top" as const },    // Omnichannel Retail
-  { x: CX + R_H,  y: CY - R_V * 0.4,   side: "right" as const },  // Quick Commerce
-  { x: CX + R_H,  y: CY + R_V * 0.4,   side: "right" as const },  // Marketplace
-  { x: CX,        y: CY + R_V,         side: "bottom" as const },  // D2C Commerce
-  { x: CX - R_H,  y: CY + R_V * 0.4,   side: "left" as const },   // Global Commerce
-  { x: CX - R_H,  y: CY - R_V * 0.4,   side: "left" as const },   // Enterprise OMS
-];
+/**
+ * 6 modules at 60° intervals starting from the top (270° = -90° = straight up).
+ * Angles: 270°, 330°, 30°, 90°, 150°, 210°  (clockwise from top)
+ */
+const ANGLES_DEG = [270, 330, 30, 90, 150, 210];
+
+function toRad(deg: number) { return (deg * Math.PI) / 180; }
+
+const MODULE_SVG_POSITIONS = ANGLES_DEG.map((deg, i) => {
+  const rad = toRad(deg);
+  const x = CX + R * Math.cos(rad);
+  const y = CY + R * Math.sin(rad);
+  // Determine tooltip side based on angle
+  let side: "top" | "bottom" | "left" | "right";
+  if (deg === 270)       side = "top";
+  else if (deg === 90)   side = "bottom";
+  else if (deg > 90 && deg < 270) side = "left";
+  else                   side = "right";
+  return { x, y, side };
+});
 
 /* Convert SVG coords to percentage positions */
 const MODULE_POSITIONS = MODULE_SVG_POSITIONS.map(p => ({
   leftPct: (p.x / VW) * 100,
-  topPct: (p.y / VH) * 100,
+  topPct:  (p.y / VH) * 100,
   side: p.side,
 }));
 
@@ -49,14 +62,14 @@ function IsoBlock({ x, y, w, depth, topColor, leftColor, rightColor }: {
   topColor: string; leftColor: string; rightColor: string;
 }) {
   const hw = w / 2;
-  const top = `${x},${y} ${x + hw},${y + hw * 0.3} ${x},${y + hw * 0.6} ${x - hw},${y + hw * 0.3}`;
-  const left = `${x - hw},${y + hw * 0.3} ${x},${y + hw * 0.6} ${x},${y + hw * 0.6 + depth} ${x - hw},${y + hw * 0.3 + depth}`;
+  const top   = `${x},${y} ${x + hw},${y + hw * 0.3} ${x},${y + hw * 0.6} ${x - hw},${y + hw * 0.3}`;
+  const left  = `${x - hw},${y + hw * 0.3} ${x},${y + hw * 0.6} ${x},${y + hw * 0.6 + depth} ${x - hw},${y + hw * 0.3 + depth}`;
   const right = `${x + hw},${y + hw * 0.3} ${x},${y + hw * 0.6} ${x},${y + hw * 0.6 + depth} ${x + hw},${y + hw * 0.3 + depth}`;
   return (
     <g>
-      <polygon points={left} fill={leftColor} />
+      <polygon points={left}  fill={leftColor} />
       <polygon points={right} fill={rightColor} />
-      <polygon points={top} fill={topColor} />
+      <polygon points={top}   fill={topColor} />
     </g>
   );
 }
@@ -65,7 +78,7 @@ function IsoBlock({ x, y, w, depth, topColor, leftColor, rightColor }: {
 function ConnectionLine({ x1, y1, x2, y2, color, delay }: {
   x1: number; y1: number; x2: number; y2: number; color: string; delay: number;
 }) {
-  const id = `sol-pulse-${Math.round(x1)}-${Math.round(y1)}-${Math.round(x2)}-${Math.round(y2)}`;
+  const id = `sol-pulse-${Math.round(x2)}-${Math.round(y2)}`;
   return (
     <g>
       <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={1.2} strokeDasharray="5 4" opacity={0.2} />
@@ -89,22 +102,22 @@ function StaticSvgBackground({ hoveredIdx }: { hoveredIdx: number | null }) {
       preserveAspectRatio="xMidYMid meet"
     >
       <defs>
-        <linearGradient id="solHubGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#6366F1" />
-          <stop offset="50%" stopColor="#8B5CF6" />
+        <linearGradient id="solHubGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%"   stopColor="#6366F1" />
+          <stop offset="50%"  stopColor="#8B5CF6" />
           <stop offset="100%" stopColor="#06B6D4" />
         </linearGradient>
       </defs>
 
       {/* Dot grid */}
-      <pattern id="solDotGrid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <pattern id="solDotGrid3" width="40" height="40" patternUnits="userSpaceOnUse">
         <circle cx="20" cy="20" r="0.6" fill="#6366F1" opacity={0.04} />
       </pattern>
-      <rect width={VW} height={VH} fill="url(#solDotGrid2)" />
+      <rect width={VW} height={VH} fill="url(#solDotGrid3)" />
 
       {/* Decorative concentric ellipses */}
-      {[160, 240, 320].map((r, i) => (
-        <ellipse key={i} cx={CX} cy={CY} rx={r} ry={r * 0.65} fill="none" stroke="#6366F1" strokeWidth={0.5} strokeDasharray="3 6" opacity={0.04 + i * 0.01} />
+      {[140, 210, 280].map((r, i) => (
+        <circle key={i} cx={CX} cy={CY} r={r} fill="none" stroke="#6366F1" strokeWidth={0.5} strokeDasharray="3 6" opacity={0.04 + i * 0.01} />
       ))}
 
       {/* Connection lines from center to each module */}
@@ -131,15 +144,16 @@ function StaticSvgBackground({ hoveredIdx }: { hoveredIdx: number | null }) {
         );
       })}
 
-      {/* Isometric blocks at each module position */}
+      {/* Isometric blocks at each module position — drawn BELOW the icon circle center */}
+      {/* Block is offset +28px below module center so it appears as a pedestal under the icon */}
       {MODULE_SVG_POSITIONS.map((pos, i) => {
         const mod = MODULES[i];
         const dimmed = hoveredIdx !== null && hoveredIdx !== i;
         return (
           <g key={`block-${i}`} style={{ transition: "opacity 0.3s", opacity: dimmed ? 0.25 : 1 }}>
             <IsoBlock
-              x={pos.x} y={pos.y - 14}
-              w={50} depth={14}
+              x={pos.x} y={pos.y + 28}
+              w={46} depth={13}
               topColor={mod.topColor}
               leftColor={mod.leftColor}
               rightColor={mod.rightColor}
@@ -149,162 +163,116 @@ function StaticSvgBackground({ hoveredIdx }: { hoveredIdx: number | null }) {
       })}
 
       {/* Center JCP Hub */}
-      <circle cx={CX} cy={CY} r={60} fill="none" stroke="url(#solHubGrad2)" strokeWidth={1.5} strokeDasharray="6 5" opacity={0.2}>
+      <circle cx={CX} cy={CY} r={60} fill="none" stroke="url(#solHubGrad3)" strokeWidth={1.5} strokeDasharray="6 5" opacity={0.2}>
         <animateTransform attributeName="transform" type="rotate" from={`0 ${CX} ${CY}`} to={`360 ${CX} ${CY}`} dur="25s" repeatCount="indefinite" />
       </circle>
       <circle cx={CX} cy={CY} r={44} fill="#6366F1" opacity={0.06}>
         <animate attributeName="r" values="40;50;40" dur="3.5s" repeatCount="indefinite" />
       </circle>
-      <IsoBlock x={CX} y={CY - 24} w={52} depth={16} topColor="#4F46E5" leftColor="#3730A3" rightColor="#6366F1" />
-      <circle cx={CX} cy={CY - 30} r={30} fill="white" stroke="#4F46E5" strokeWidth={2.5} />
-      <text x={CX} y={CY - 23} textAnchor="middle" fill="#4F46E5" fontSize={20} fontWeight={800} fontFamily='var(--jio-font, "JioType", "Inter", sans-serif)'>
+      <IsoBlock x={CX} y={CY - 20} w={52} depth={16} topColor="#4F46E5" leftColor="#3730A3" rightColor="#6366F1" />
+      <circle cx={CX} cy={CY - 26} r={30} fill="white" stroke="#4F46E5" strokeWidth={2.5} />
+      <text x={CX} y={CY - 19} textAnchor="middle" fill="#4F46E5" fontSize={20} fontWeight={800} fontFamily='var(--jio-font, "JioType", "Inter", sans-serif)'>
         JCP
       </text>
-      <text x={CX} y={CY + 24} textAnchor="middle" fill="#1E1B4B" fontSize={12} fontWeight={600} fontFamily='var(--jio-font, "JioType", "Inter", sans-serif)' opacity={0.45}>
+      <text x={CX} y={CY + 26} textAnchor="middle" fill="#1E1B4B" fontSize={12} fontWeight={600} fontFamily='var(--jio-font, "JioType", "Inter", sans-serif)' opacity={0.45}>
         Commerce Hub
       </text>
     </svg>
   );
 }
 
-/* ─── Tooltip Component (uniform shape) ─── */
+/* ─── Tooltip ─── */
 function Tooltip({ mod, side }: { mod: typeof MODULES[0]; side: string }) {
-  /* Uniform tooltip: always 240px wide, consistent rounded-xl shape, arrow on the side facing the icon */
-  const tooltipStyle: React.CSSProperties = {
+  const GAP = 12; // px gap between icon edge and tooltip
+  const ICON = 70;
+
+  const base: React.CSSProperties = {
     position: "absolute",
     zIndex: 100,
-    width: 240,
+    width: 200,
+    pointerEvents: "none",
   };
 
-  /* Position the tooltip relative to the module overlay div */
+  let tooltipStyle: React.CSSProperties;
   if (side === "top") {
-    Object.assign(tooltipStyle, { bottom: "calc(100% + 14px)", left: "50%", transform: "translateX(-50%)" });
+    tooltipStyle = { ...base, bottom: ICON + GAP, left: "50%", transform: "translateX(-50%)" };
   } else if (side === "bottom") {
-    Object.assign(tooltipStyle, { top: "calc(100% + 14px)", left: "50%", transform: "translateX(-50%)" });
-  } else if (side === "left") {
-    Object.assign(tooltipStyle, { right: "calc(100% + 14px)", top: "50%", transform: "translateY(-50%)" });
+    tooltipStyle = { ...base, top: ICON + GAP, left: "50%", transform: "translateX(-50%)" };
+  } else if (side === "right") {
+    tooltipStyle = { ...base, left: ICON + GAP, top: "50%", transform: "translateY(-50%)" };
   } else {
-    Object.assign(tooltipStyle, { left: "calc(100% + 14px)", top: "50%", transform: "translateY(-50%)" });
+    tooltipStyle = { ...base, right: ICON + GAP, top: "50%", transform: "translateY(-50%)" };
   }
 
-  /* Arrow position */
-  const arrowBase: React.CSSProperties = {
-    position: "absolute",
-    width: 0,
-    height: 0,
-  };
-
+  const arrowBase: React.CSSProperties = { position: "absolute", width: 0, height: 0 };
   let arrowStyle: React.CSSProperties;
   if (side === "top") {
-    arrowStyle = {
-      ...arrowBase,
-      bottom: -6, left: "50%", transform: "translateX(-50%)",
-      borderLeft: "7px solid transparent",
-      borderRight: "7px solid transparent",
-      borderTop: "7px solid rgba(30, 27, 75, 0.95)",
-    };
+    arrowStyle = { ...arrowBase, bottom: -6, left: "50%", transform: "translateX(-50%)", borderLeft: "7px solid transparent", borderRight: "7px solid transparent", borderTop: "7px solid rgba(30,27,75,0.95)" };
   } else if (side === "bottom") {
-    arrowStyle = {
-      ...arrowBase,
-      top: -6, left: "50%", transform: "translateX(-50%)",
-      borderLeft: "7px solid transparent",
-      borderRight: "7px solid transparent",
-      borderBottom: "7px solid rgba(30, 27, 75, 0.95)",
-    };
+    arrowStyle = { ...arrowBase, top: -6, left: "50%", transform: "translateX(-50%)", borderLeft: "7px solid transparent", borderRight: "7px solid transparent", borderBottom: "7px solid rgba(30,27,75,0.95)" };
   } else if (side === "left") {
-    arrowStyle = {
-      ...arrowBase,
-      right: -6, top: "50%", transform: "translateY(-50%)",
-      borderTop: "7px solid transparent",
-      borderBottom: "7px solid transparent",
-      borderLeft: "7px solid rgba(30, 27, 75, 0.95)",
-    };
+    arrowStyle = { ...arrowBase, right: -6, top: "50%", transform: "translateY(-50%)", borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderLeft: "7px solid rgba(30,27,75,0.95)" };
   } else {
-    arrowStyle = {
-      ...arrowBase,
-      left: -6, top: "50%", transform: "translateY(-50%)",
-      borderTop: "7px solid transparent",
-      borderBottom: "7px solid transparent",
-      borderRight: "7px solid rgba(30, 27, 75, 0.95)",
-    };
+    arrowStyle = { ...arrowBase, left: -6, top: "50%", transform: "translateY(-50%)", borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderRight: "7px solid rgba(30,27,75,0.95)" };
   }
 
   return (
     <div style={tooltipStyle}>
-      <div
-        style={{
-          background: "rgba(30, 27, 75, 0.95)",
-          backdropFilter: "blur(8px)",
-          borderRadius: 12,
-          padding: "16px 20px",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.18)",
-        }}
-      >
-        <div style={{ color: mod.color, fontWeight: 700, fontSize: 14, marginBottom: 6, fontFamily: 'var(--jio-font, "JioType", "Inter", sans-serif)' }}>
-          {mod.label}
-        </div>
-        <div style={{ color: "rgba(255,255,255,0.88)", fontSize: 12.5, lineHeight: 1.5, fontFamily: 'var(--jio-font, "JioType", "Inter", sans-serif)' }}>
-          {mod.desc}
-        </div>
+      <div style={{ background: "rgba(30,27,75,0.95)", backdropFilter: "blur(8px)", borderRadius: 12, padding: "14px 18px", boxShadow: "0 8px 32px rgba(0,0,0,0.18)" }}>
+        <div style={{ color: mod.color, fontWeight: 700, fontSize: 13, marginBottom: 5, fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)' }}>{mod.label}</div>
+        <div style={{ color: "rgba(255,255,255,0.88)", fontSize: 12, lineHeight: 1.5, fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)' }}>{mod.desc}</div>
       </div>
       <div style={arrowStyle} />
     </div>
   );
 }
 
-/* ─── HTML Module Overlay ─── */
-function ModuleOverlay({ mod, pos, isHovered, isAnyHovered, onEnter, onLeave }: {
+/* ─── Module Overlay ─── */
+/**
+ * The overlay div is centered exactly on the SVG module point via translate(-50%,-50%).
+ * The icon circle (70px) is centered in the div.
+ * The label is a SEPARATE absolutely-positioned element, placed below the block.
+ *
+ * The isometric block in the SVG is drawn at pos.y with w=46, depth=13.
+ * Block bottom in SVG coords ≈ pos.y + (46/2)*0.6 + 13 ≈ pos.y + 27px.
+ * In percentage terms relative to the container height (VH=700):
+ *   blockBottomPct = (pos.y + 27) / VH * 100
+ */
+function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onLeave }: {
   mod: typeof MODULES[0];
   pos: { leftPct: number; topPct: number; side: string };
+  svgPos: { x: number; y: number };
   isHovered: boolean;
   isAnyHovered: boolean;
   onEnter: () => void;
   onLeave: () => void;
 }) {
   const dimmed = isAnyHovered && !isHovered;
-
-  /* Icon size — 70px for good mobile visibility */
   const iconSize = 70;
 
-  return (
-    <div
-      className="absolute"
-      style={{
-        left: `${pos.leftPct}%`,
-        top: `${pos.topPct}%`,
-        transform: "translate(-50%, -80%)",
-        zIndex: isHovered ? 50 : 10,
-        cursor: "pointer",
-      }}
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
-    >
-      <div
-        className="flex flex-col items-center"
-        style={{
-          transition: "opacity 0.3s ease",
-          opacity: dimmed ? 0.25 : 1,
-        }}
-      >
-        {/* Glow effect on hover */}
-        {isHovered && (
-          <div
-            style={{
-              position: "absolute",
-              width: iconSize + 30,
-              height: iconSize + 30,
-              top: -(15),
-              left: "50%",
-              transform: "translateX(-50%)",
-              borderRadius: "50%",
-              background: `radial-gradient(circle, ${mod.color}25 0%, transparent 70%)`,
-              animation: "pulse 2.5s ease-in-out infinite",
-              pointerEvents: "none",
-            }}
-          />
-        )}
+  // Block is drawn at svgPos.y + 28 (pedestal offset), extends down by (w/2)*0.6 + depth
+  // w=46, depth=13 → blockBottom = (svgPos.y + 28) + 23*0.6 + 13 = svgPos.y + 28 + 26.8 ≈ svgPos.y + 55
+  // Add 6px padding below block bottom for visual breathing room
+  const blockBottomSvgY = svgPos.y + 55 + 6;
+  const labelTopPct = (blockBottomSvgY / VH) * 100;
 
-        {/* Icon circle */}
+  return (
+    <>
+      {/* Icon circle — centered on the SVG module point */}
+      <div
+        className="absolute"
+        style={{
+          left: `${pos.leftPct}%`,
+          top: `${pos.topPct}%`,
+          transform: "translate(-50%, -50%)",
+          zIndex: isHovered ? 50 : 10,
+          cursor: "pointer",
+          width: iconSize,
+          height: iconSize,
+        }}
+        onMouseEnter={onEnter}
+        onMouseLeave={onLeave}
+      >
         <div
           style={{
             width: iconSize,
@@ -316,38 +284,63 @@ function ModuleOverlay({ mod, pos, isHovered, isAnyHovered, onEnter, onLeave }: 
             alignItems: "center",
             justifyContent: "center",
             fontSize: iconSize * 0.45,
-            transition: "transform 0.2s ease, box-shadow 0.2s ease",
+            transition: "transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease",
             transform: isHovered ? "scale(1.12)" : "scale(1)",
             boxShadow: isHovered ? `0 0 24px ${mod.color}40` : "0 2px 10px rgba(0,0,0,0.08)",
+            opacity: dimmed ? 0.25 : 1,
             position: "relative",
-            zIndex: 2,
           }}
         >
           {mod.icon}
+          {/* Glow ring on hover */}
+          {isHovered && (
+            <div
+              style={{
+                position: "absolute",
+                inset: -12,
+                borderRadius: "50%",
+                background: `radial-gradient(circle, ${mod.color}20 0%, transparent 70%)`,
+                animation: "pulse 2.5s ease-in-out infinite",
+                pointerEvents: "none",
+              }}
+            />
+          )}
         </div>
 
-        {/* Label — sits below the icon circle + isometric block */}
-        <span
-          style={{
-            marginTop: 32,
-            fontSize: 13,
-            fontWeight: 700,
-            color: "#1E1B4B",
-            fontFamily: 'var(--jio-font, "JioType", "Inter", sans-serif)',
-            whiteSpace: "nowrap",
-            textAlign: "center",
-            opacity: isHovered ? 0 : 1,
-            transition: "opacity 0.2s ease",
-            height: isHovered ? 0 : "auto",
-          }}
-        >
-          {mod.label}
-        </span>
+        {/* Tooltip anchored to icon */}
+        {isHovered && <Tooltip mod={mod} side={pos.side} />}
       </div>
 
-      {/* Tooltip */}
-      {isHovered && <Tooltip mod={mod} side={pos.side} />}
-    </div>
+      {/* Label — absolutely positioned below the isometric block */}
+      {!isHovered && (
+        <div
+          className="absolute"
+          style={{
+            left: `${pos.leftPct}%`,
+            top: `${labelTopPct}%`,
+            transform: "translate(-50%, 4px)",
+            zIndex: 8,
+            pointerEvents: "none",
+            opacity: dimmed ? 0.25 : 1,
+            transition: "opacity 0.3s ease",
+          }}
+        >
+          <span
+            style={{
+              fontSize: 12,
+              fontWeight: 700,
+              color: "#1E1B4B",
+              fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
+              whiteSpace: "nowrap",
+              textAlign: "center",
+              display: "block",
+            }}
+          >
+            {mod.label}
+          </span>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -385,12 +378,13 @@ export function SolutionsHubGraphic() {
             <StaticSvgBackground hoveredIdx={hovered} />
           </div>
 
-          {/* HTML overlay layer for module nodes */}
+          {/* HTML overlay layer — one icon + one label per module */}
           {MODULES.map((mod, i) => (
             <ModuleOverlay
               key={mod.id}
               mod={mod}
               pos={MODULE_POSITIONS[i]}
+              svgPos={MODULE_SVG_POSITIONS[i]}
               isHovered={hovered === i}
               isAnyHovered={hovered !== null}
               onEnter={() => setHovered(i)}
