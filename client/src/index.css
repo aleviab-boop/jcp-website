@@ -1088,20 +1088,7 @@
      IVENTIONS-STYLE ANIMATION UTILITIES
      ═══════════════════════════════════════════════════════ */
 
-  /* Page loader curtain */
-  .loader-panel {
-    height: 100%; background: var(--color-jio-primary, #3635F1);
-    transition: width 0.9s cubic-bezier(0.76, 0, 0.24, 1);
-  }
-  .loader-counter {
-    position: fixed; bottom: 48px; left: 50%; transform: translateX(-50%);
-    z-index: 9001; font-size: clamp(60px, 8vw, 120px); font-weight: 300;
-    color: #FFFFFF; line-height: 1; letter-spacing: -0.03em;
-    transition: opacity 0.4s ease;
-  }
-  body.jcp-loaded .loader-panel { width: 0 !important; }
-  body.jcp-loaded .loader-counter { opacity: 0; }
-  body.jcp-loaded .jcp-loader { pointer-events: none; }
+  /* Page loader removed for faster mobile load */
 
   /* Scroll cue line animation */
   @keyframes scroll-drop {

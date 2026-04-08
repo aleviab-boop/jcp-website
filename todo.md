@@ -1521,3 +1521,12 @@
 - [x] Result: main index bundle reduced from 3,781 KB to 374 KB (90% reduction); homepage gzipped from 848 KB to ~237 KB
 - [x] Admin editor (mermaid + syntax highlighters) isolated to admin-editor chunk — only loads on /admin
 - [ ] Checkpoint saved
+
+## Remove PageLoader Animation
+- [x] Remove PageLoader component function from Home.tsx
+- [x] Remove PageLoader usage from Home render
+- [x] Remove loaderDone state and handleLoaderComplete callback
+- [x] Remove PageLoader CSS (.jcp-loader, .loader-panel, .loader-counter) from index.css
+- [x] Remove jcp-loaded body class dependency (body.jcp-loaded rules removed)
+- [x] Changed all loaderDone-gated animations to animate immediately
+- [ ] Checkpoint saved

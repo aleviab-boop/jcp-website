@@ -2041,60 +2041,7 @@ const ENTERPRISE_TRUST = [
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ── Page Loader: curtain reveal with counter ─────────────────────────────── */
-function PageLoader({ onComplete }: { onComplete: () => void }) {
-  const [counter, setCounter] = useState(0);
-  const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    let frame: number;
-    let start: number | null = null;
-    const duration = 1800; // ms
-    const step = (ts: number) => {
-      if (!start) start = ts;
-      const p = Math.min((ts - start) / duration, 1);
-      // Quartic ease-out
-      const eased = 1 - Math.pow(1 - p, 4);
-      setCounter(Math.floor(eased * 100));
-      if (p < 1) {
-        frame = requestAnimationFrame(step);
-      } else {
-        setTimeout(() => {
-          setDone(true);
-          document.body.classList.add('jcp-loaded');
-          setTimeout(onComplete, 900);
-        }, 200);
-      }
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [onComplete]);
-
-  return (
-    <div
-      className="jcp-loader fixed inset-0 z-[9999] flex"
-      style={{
-        pointerEvents: done ? 'none' : 'auto',
-        opacity: done ? 0 : 1,
-        transition: 'opacity 0.6s ease 0.5s',
-      }}
-    >
-      {/* Left panel */}
-      <div
-        className="loader-panel"
-        style={{ width: done ? 0 : '50%' }}
-      />
-      {/* Right panel */}
-      <div
-        className="loader-panel"
-        style={{ width: done ? 0 : '50%' }}
-      />
-      {/* Counter */}
-      <div className="loader-counter" style={{ opacity: done ? 0 : 1 }}>
-        {counter}
-      </div>
-    </div>
-  );
-}
+/* PageLoader removed for faster mobile load */
 
 /* ── Hero Line Reveal: iventions-style translateY(110%) reveal ────────────── */
 function HeroLineReveal({ ready }: { ready: boolean }) {
@@ -2830,8 +2777,7 @@ export default function Home() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [blogIndex, setBlogIndex] = useState(0);
-  const [loaderDone, setLoaderDone] = useState(false);
-  const handleLoaderComplete = useCallback(() => setLoaderDone(true), []);
+  /* loaderDone state removed — hero animates immediately */
 
   const { data: brands = [] } = trpc.trustedBrands.list.useQuery();
   const { data: blogData } = trpc.content.getBlogPosts.useQuery({ page: 1, limit: 9 });
@@ -2871,8 +2817,7 @@ export default function Home() {
 
   return (
     <SiteLayout>
-      {/* Page Loader */}
-      <PageLoader onComplete={handleLoaderComplete} />
+      {/* Page Loader removed for faster mobile load */}
 
       {/* Global kinetic polish */}
       <CursorGlow />
@@ -2918,7 +2863,7 @@ export default function Home() {
             <a href="https://jiocommerce-v2.webflow.io/editions/playground" target="_blank" rel="noopener noreferrer">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
-                animate={loaderDone ? { opacity: 1, y: 0 } : {}}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: EASE }}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border cursor-pointer hover:opacity-80 transition-opacity"
                 style={{ background: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderColor: 'rgba(255,255,255,0.2)', color: '#FFFFFF', boxShadow: '0 2px 12px rgba(0,0,0,0.15)' }}
@@ -2935,7 +2880,7 @@ export default function Home() {
               className="liquis-heading-hero mb-6"
               style={{ color: '#FFFFFF', lineHeight: 1.1, fontSize: 'clamp(2.25rem, 5vw, 3.5rem)' }}
               initial={{ opacity: 0, y: 50 }}
-              animate={loaderDone ? { opacity: 1, y: 0 } : {}}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: EASE }}
             >
               AI-native commerce{' '}
@@ -2949,7 +2894,7 @@ export default function Home() {
               className="text-lg max-w-lg mb-10"
               style={{ color: 'rgba(255,255,255,0.8)', fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', lineHeight: 1.65 }}
               initial={{ opacity: 0, y: 40 }}
-              animate={loaderDone ? { opacity: 1, y: 0 } : {}}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.38, ease: EASE }}
             >
               The unified commerce platform powering India's largest retail brands — from storefront to fulfilment, catalog to AI-driven growth.
@@ -2959,7 +2904,7 @@ export default function Home() {
             <motion.div
               className="flex flex-wrap gap-4"
               initial={{ opacity: 0, y: 30 }}
-              animate={loaderDone ? { opacity: 1, y: 0 } : {}}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
             >
               <MagneticButton strength={0.4}>
@@ -2991,7 +2936,7 @@ export default function Home() {
             <motion.div
               className="flex flex-wrap items-center gap-6 mt-10"
               initial={{ opacity: 0 }}
-              animate={loaderDone ? { opacity: 1 } : {}}
+              animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.75 }}
             >
               {[
