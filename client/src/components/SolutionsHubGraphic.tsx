@@ -19,12 +19,12 @@ const MODULES = [
 ];
 
 /* ─── Layout ─── */
-const VW = 1100;
-const VH = 780;
+const VW = 900;
+const VH = 680;
 const CX = VW / 2;
 const CY = VH / 2;
-const R_H = 320;
-const R_V = 270;
+const R_H = 240;
+const R_V = 200;
 
 interface ModulePos {
   x: number;
@@ -274,9 +274,11 @@ export function SolutionsHubGraphic() {
               tooltipY = pos.y - tooltipH / 2;
             }
 
-            // Clamp X within viewBox
+            // Clamp within viewBox
             if (tooltipX < 10) tooltipX = 10;
             if (tooltipX + tooltipW > VW - 10) tooltipX = VW - 10 - tooltipW;
+            if (tooltipY < 10) tooltipY = 10;
+            if (tooltipY + tooltipH > VH - 10) tooltipY = VH - 10 - tooltipH;
 
             return (
               <g

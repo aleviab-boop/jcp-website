@@ -1451,4 +1451,9 @@
 ## Solutions Hub — Fix Labels & Hover Descriptions
 - [x] Fix labels overlapping isometric blocks — move labels further below blocks
 - [x] Add hover descriptions that are clearly visible when hovering modules (foreignObject tooltips with text wrapping)
+- [x] Checkpoint saved
+
+## Solutions Hub — Reduce Spacing & Clamp Tooltips
+- [x] Reduce horizontal/vertical radius of module positions to bring them closer together (R_H 320→240, R_V 270→210)
+- [x] Clamp tooltip positions so descriptions never go outside the SVG viewBox (foreignObject with clamped Y)
 - [ ] Checkpoint saved
