@@ -3059,7 +3059,7 @@ export default function Home() {
                   LIVE
                 </motion.div>
               </div>
-              <AutoPlayVideo src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiocommerce-intro_cb4a6e1d.mp4" />
+              <AutoPlayVideo src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiocommerce-intro_cb4a6e1d.mp4" webmSrc="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/Jiocommerce_Platform_1080P_7a5babcd.webm" />
             </motion.div>
             <div className="flex flex-wrap items-center justify-center gap-8 mt-8">
               {[

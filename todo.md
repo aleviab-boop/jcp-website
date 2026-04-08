@@ -1551,6 +1551,6 @@
 - [x] Uploaded hero WebM videos to CDN via manus-upload-file --webdev
 - [x] Updated hero video tags in Home.tsx: WebM primary source + MP4 fallback
 - [x] Updated AutoPlayVideo component to accept optional webmSrc prop for WebM+MP4 dual source
-- [ ] jiocommerce-intro.webm — user will provide their own WebM version (20.4 MB MP4 currently)
-- [ ] Verify videos play correctly on desktop and mobile
-- [ ] Checkpoint saved
+- [x] jiocommerce-intro.webm — user provided Jiocommerce_Platform_1080P.webm (18 MB), uploaded to CDN and wired as WebM primary source
+- [x] Verify videos play correctly on desktop and mobile
+- [x] Checkpoint saved
