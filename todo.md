@@ -1446,4 +1446,9 @@
 
 ## Remove Use Case Section
 - [x] Remove "Built for every commerce model" use case section from homepage
+- [x] Checkpoint saved
+
+## Solutions Hub — Fix Labels & Hover Descriptions
+- [x] Fix labels overlapping isometric blocks — move labels further below blocks
+- [x] Add hover descriptions that are clearly visible when hovering modules (foreignObject tooltips with text wrapping)
 - [ ] Checkpoint saved
