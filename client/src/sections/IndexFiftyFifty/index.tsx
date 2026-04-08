@@ -584,9 +584,9 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
 
           {/* LEFT HALF — Nav + Pointers */}
           <div className="flex flex-col">
-            {/* Tab navigation — ARIA tablist with keyboard support */}
+            {/* Tab navigation with inline content — each topic shows its content directly below when active */}
             <div
-              className="flex flex-col gap-1 mb-8"
+              className="flex flex-col gap-1"
               role="tablist"
               aria-label={title || 'Section tabs'}
               aria-orientation="vertical"
@@ -595,75 +595,84 @@ export function IndexFiftyFifty({ device='desktop', showHeader=true, showSection
               {sections.map((s,i)=>{
                 const isActive = activeId===s.id;
                 return (
-                  <button
-                    key={s.id}
-                    ref={el => { tabRefs.current[i] = el; }}
-                    type="button"
-                    role="tab"
-                    id={`tab-${s.id}`}
-                    aria-selected={isActive}
-                    aria-controls={`tabpanel-${s.id}`}
-                    tabIndex={isActive ? 0 : -1}
-                    onClick={()=>handleTabChange(s.id)}
-                    className="relative flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-300 hover:bg-[var(--jio-color-primary-pale)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--jio-color-primary)] focus-visible:rounded-xl"
-                    style={{...indexReveal(i), background:isActive?'var(--jio-color-primary-pale)':'transparent',border:'none',cursor:'pointer'}}
-                  >
-                    {/* Left accent bar — now doubles as progress indicator for active tab */}
-                    <span
-                      className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full overflow-hidden"
+                  <div key={s.id} style={indexReveal(i)}>
+                    <button
+                      ref={el => { tabRefs.current[i] = el; }}
+                      type="button"
+                      role="tab"
+                      id={`tab-${s.id}`}
+                      aria-selected={isActive}
+                      aria-controls={`tabpanel-${s.id}`}
+                      tabIndex={isActive ? 0 : -1}
+                      onClick={()=>handleTabChange(s.id)}
+                      className="relative w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-300 hover:bg-[var(--jio-color-primary-pale)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--jio-color-primary)] focus-visible:rounded-xl"
+                      style={{background:isActive?'var(--jio-color-primary-pale)':'transparent',border:'none',cursor:'pointer'}}
+                    >
+                      {/* Left accent bar — progress indicator for active tab */}
+                      <span
+                        className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full overflow-hidden"
+                        style={{
+                          background: isActive ? 'var(--jio-color-primary-pale)' : 'transparent',
+                          transform: isActive ? 'scaleY(1)' : 'scaleY(0)',
+                          transformOrigin: 'top',
+                          transition: 'transform 0.45s cubic-bezier(0.34,1.56,0.64,1), background 0.3s',
+                        }}
+                      >
+                        {isActive && (
+                          <span
+                            className="absolute left-0 top-0 w-full rounded-full"
+                            style={{
+                              background: 'var(--jio-color-primary)',
+                              height: `${progress * 100}%`,
+                              transition: isPaused ? 'none' : 'height 0.05s linear',
+                            }}
+                          />
+                        )}
+                      </span>
+                      <span
+                        className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
+                        style={{
+                          background:isActive?'var(--jio-color-primary)':'#E5E7EB',
+                          color:isActive?'#fff':'#6B7280',
+                          transform: isActive ? 'scale(1.15)' : 'scale(1)',
+                          transition: 'all 0.4s cubic-bezier(0.34,1.56,0.64,1)',
+                        }}
+                      >
+                        {i+1}
+                      </span>
+                      <span style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:isActive?600:400,color:isActive?'var(--jio-color-primary)':'var(--jio-color-body)',transition:'all 0.3s'}}>{s.indexLabel}</span>
+                    </button>
+
+                    {/* Inline content panel — appears directly below this topic's header when active */}
+                    <div
+                      role="tabpanel"
+                      id={`tabpanel-${s.id}`}
+                      aria-labelledby={`tab-${s.id}`}
                       style={{
-                        background: isActive ? 'var(--jio-color-primary-pale)' : 'transparent',
-                        transform: isActive ? 'scaleY(1)' : 'scaleY(0)',
-                        transformOrigin: 'top',
-                        transition: 'transform 0.45s cubic-bezier(0.34,1.56,0.64,1), background 0.3s',
+                        maxHeight: isActive ? 600 : 0,
+                        opacity: isActive ? 1 : 0,
+                        overflow: 'hidden',
+                        transition: 'max-height 0.5s cubic-bezier(0.16,1,0.3,1), opacity 0.4s cubic-bezier(0.16,1,0.3,1)',
                       }}
                     >
                       {isActive && (
-                        <span
-                          className="absolute left-0 top-0 w-full rounded-full"
-                          style={{
-                            background: 'var(--jio-color-primary)',
-                            height: `${progress * 100}%`,
-                            transition: isPaused ? 'none' : 'height 0.05s linear',
-                          }}
-                        />
+                        <div
+                          key={`pointers-${s.id}-${transitionKey}`}
+                          className="flex flex-col gap-3 pl-14 pr-4 pb-3 pt-2"
+                        >
+                          {showSectionTitle&&<h3 style={{fontFamily:F,fontSize:'1.25rem',fontWeight:600,lineHeight:1.25,letterSpacing:'-0.015em',color:'var(--jio-color-heading)',margin:0}}>{s.sectionTitle}</h3>}
+                          {s.pointers&&s.pointers.length>0&&<ul className="flex flex-col gap-2.5">{s.pointers.map((p,pi)=><li key={pi} className="flex items-start gap-3 group" style={{animation: `swoopInItem 0.5s cubic-bezier(0.34,1.56,0.64,1) ${0.05 + pi * 0.06}s both`}}>
+                            <span className="mt-1 w-5 h-5 rounded-full bg-[var(--jio-color-primary-pale)] flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="var(--jio-color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
+                            <div><p className="transition-colors duration-200 group-hover:text-[var(--jio-color-primary)]" style={{fontFamily:F,fontSize:'0.875rem',fontWeight:600,color:'var(--jio-color-heading)',margin:0}}>{p.title}</p>{p.subtext&&<p style={{fontFamily:F,fontSize:'0.8125rem',lineHeight:1.5,color:'var(--jio-color-body)',margin:'2px 0 0'}}>{p.subtext}</p>}</div>
+                          </li>)}</ul>}
+                          {s.cta&&<div className="mt-1"><JioButton type="primary" size="medium" label={s.cta.label} href={s.cta.href} /></div>}
+                        </div>
                       )}
-                    </span>
-                    <span
-                      className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
-                      style={{
-                        background:isActive?'var(--jio-color-primary)':'#E5E7EB',
-                        color:isActive?'#fff':'#6B7280',
-                        transform: isActive ? 'scale(1.15)' : 'scale(1)',
-                        transition: 'all 0.4s cubic-bezier(0.34,1.56,0.64,1)',
-                      }}
-                    >
-                      {i+1}
-                    </span>
-                    <span style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:isActive?600:400,color:isActive?'var(--jio-color-primary)':'var(--jio-color-body)',transition:'all 0.3s'}}>{s.indexLabel}</span>
-                  </button>
+                    </div>
+                  </div>
                 );
               })}
             </div>
-
-            {/* Active section pointers — ARIA tabpanel */}
-            {active && (
-              <div
-                key={`pointers-${activeId}-${transitionKey}`}
-                role="tabpanel"
-                id={`tabpanel-${activeId}`}
-                aria-labelledby={`tab-${activeId}`}
-                className="flex flex-col gap-4 pl-2"
-                style={{ animation: 'fadeSlideUp 0.5s cubic-bezier(0.16,1,0.3,1) both' }}
-              >
-                {showSectionTitle&&<h3 style={{fontFamily:F,fontSize:'1.375rem',fontWeight:600,lineHeight:1.25,letterSpacing:'-0.015em',color:'var(--jio-color-heading)',margin:0}}>{active.sectionTitle}</h3>}
-                {active.pointers&&active.pointers.length>0&&<ul className="flex flex-col gap-3">{active.pointers.map((p,i)=><li key={i} className="flex items-start gap-3 group" style={{animation: `swoopInItem 0.6s cubic-bezier(0.34,1.56,0.64,1) ${0.1 + i * 0.08}s both`}}>
-                  <span className="mt-1 w-5 h-5 rounded-full bg-[var(--jio-color-primary-pale)] flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="var(--jio-color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
-                  <div><p className="transition-colors duration-200 group-hover:text-[var(--jio-color-primary)]" style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:600,color:'var(--jio-color-heading)',margin:0}}>{p.title}</p>{p.subtext&&<p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.5,color:'var(--jio-color-body)',margin:'2px 0 0'}}>{p.subtext}</p>}</div>
-                </li>)}</ul>}
-                {active.cta&&<div className="mt-2"><JioButton type="primary" size="medium" label={active.cta.label} href={active.cta.href} /></div>}
-              </div>
-            )}
           </div>
 
           {/* RIGHT HALF — 3D Flip Card Graphic */}

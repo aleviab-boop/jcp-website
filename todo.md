@@ -1419,4 +1419,8 @@
 
 ## Remove Solutions Cards Section
 - [x] Remove "Commerce solutions for every business model" section from homepage
+- [x] Checkpoint saved
+
+## Commerce Channels Section — Content Below Topic Header
+- [x] Restructure so active topic's content (bullet points) appears directly below its header, not separated below all topics
 - [ ] Checkpoint saved
