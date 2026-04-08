@@ -1415,4 +1415,8 @@
 - [x] Remove "AI ACTIVE" StatusBeacon overlapping badge from AI Engine graphic
 - [x] Remove "ENTERPRISE" StatusBeacon overlapping badge from Enterprise Ready graphic (verified: no ENTERPRISE badge exists in EnterpriseReadyGraphic)
 - [x] Fix white gaps/border in blog tile image containers (fixed height h-48, object-cover, dark bg)
+- [x] Checkpoint saved
+
+## Remove Solutions Cards Section
+- [x] Remove "Commerce solutions for every business model" section from homepage
 - [ ] Checkpoint saved

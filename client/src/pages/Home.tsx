@@ -3568,48 +3568,6 @@ export default function Home() {
         ]}
       />
 
-      {/* ══════════════════════════════════════════════════════════════════════
-          PRODUCT CARDS — Solutions / use cases
-         ══════════════════════════════════════════════════════════════════════ */}
-      <ProductCards
-        label="Solutions"
-        title="Commerce solutions for every business model"
-        subtext="Whether you're scaling a D2C brand or running a multi-vendor marketplace, JCP has a solution built for your needs."
-        showSelectorTab={false}
-        grid="3-grid"
-        cards={[
-          {
-            title: "Omnichannel Retail",
-            body: "Unify your online and offline channels with a single commerce platform. Deliver consistent experiences across web, app, and store.",
-            cta: { label: "Learn more", href: "/solutions/omnichannel-retail" },
-          },
-          {
-            title: "Quick Commerce",
-            body: "Enable 10-minute delivery with dark store management, real-time rider allocation, and hyperlocal inventory optimisation.",
-            cta: { label: "Learn more", href: "/solutions/quick-commerce" },
-          },
-          {
-            title: "Marketplace",
-            body: "Launch and scale multi-vendor marketplaces with seller onboarding, commission engines, and automated payouts.",
-            cta: { label: "Learn more", href: "/solutions/marketplace" },
-          },
-          {
-            title: "D2C Commerce",
-            body: "Build direct-to-consumer brands with AI personalisation, subscription management, and loyalty programmes.",
-            cta: { label: "Learn more", href: "/solutions/d2c" },
-          },
-          {
-            title: "Global Commerce",
-            body: "Expand internationally with multi-currency checkout, localised storefronts, and cross-border logistics built in.",
-            cta: { label: "Learn more", href: "/solutions/global-expansion" },
-          },
-          {
-            title: "Enterprise OMS",
-            body: "Orchestrate orders across warehouses, dark stores, and 3PLs with intelligent routing and SLA guarantees.",
-            cta: { label: "Learn more", href: "/order-management-system" },
-          },
-        ]}
-      />
 
       {/* ══════════════════════════════════════════════════════════════════════
           WHAT'S NEW — Category-tabbed product update log
