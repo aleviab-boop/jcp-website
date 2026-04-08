@@ -1442,4 +1442,8 @@
 - [x] Fix tooltip positioning so descriptions don't overflow into other nodes
 - [x] Remove stats badges that add visual clutter
 - [x] Clean, professional layout with proper breathing room
+- [x] Checkpoint saved
+
+## Remove Use Case Section
+- [x] Remove "Built for every commerce model" use case section from homepage
 - [ ] Checkpoint saved

@@ -3332,38 +3332,6 @@ export default function Home() {
         ]}
       />
 
-      {/* ══════════════════════════════════════════════════════════════════════
-          ACCORDION — Use cases / FAQ
-         ══════════════════════════════════════════════════════════════════════ */}
-      <Accordion
-        label="Use Cases"
-        title="Built for every commerce model"
-        subtext="Whether you're running a single brand, a marketplace, or a hyperlocal delivery network — JCP adapts to your model."
-        showButton={true}
-        buttonCta={{ label: "View all solutions", href: "/solutions" }}
-        items={[
-          {
-            title: "Omnichannel Retail",
-            body: "Unify online and offline channels into a seamless customer experience. Sync inventory, orders, and loyalty across every touchpoint — from your flagship store to your mobile app.",
-          },
-          {
-            title: "Marketplace Scale",
-            body: "Power multi-vendor marketplaces with seller management, commission engines, and automated payouts at any scale. JCP handles the complexity so you can focus on growth.",
-          },
-          {
-            title: "Hyperlocal / Quick Commerce",
-            body: "Enable 10-minute delivery with dark store management, real-time rider allocation, and hyperlocal inventory optimisation. Built for the speed India's consumers expect.",
-          },
-          {
-            title: "Global Expansion",
-            body: "Launch in new markets with multi-currency checkout, localised storefronts, cross-border logistics, and tax compliance built in. Go global without the operational overhead.",
-          },
-          {
-            title: "D2C Brands",
-            body: "Launch and scale direct-to-consumer brands with AI-powered personalisation, subscription management, and loyalty programmes that drive repeat purchases.",
-          },
-        ]}
-      />
 
       {/* ══════════════════════════════════════════════════════════════════════
           50:50 — Enterprise trust (image left)
