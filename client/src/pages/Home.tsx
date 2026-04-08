@@ -120,6 +120,59 @@ function AutoPlayVideo({ src }: { src: string }) {
   );
 }
 
+/* ── LazySection: defers rendering children until the placeholder scrolls into view ── */
+function LazySection({ children, minHeight = 400 }: { children: React.ReactNode; minHeight?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setVisible(true); io.disconnect(); } },
+      { rootMargin: '200px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  if (!visible) return <div ref={ref} style={{ minHeight }} />;
+  return <>{children}</>;
+}
+
+/* ── LazyVideo: defers video download until component mounts, shows gradient placeholder ── */
+function LazyVideo({ src, className = "", style = {} }: { src: string; className?: string; style?: React.CSSProperties }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    // Use requestIdleCallback (or setTimeout fallback) to defer video loading
+    const load = () => {
+      if (videoRef.current) {
+        videoRef.current.src = src;
+        videoRef.current.load();
+      }
+    };
+    const id = typeof requestIdleCallback !== 'undefined'
+      ? requestIdleCallback(load)
+      : setTimeout(load, 100) as unknown as number;
+    return () => {
+      if (typeof cancelIdleCallback !== 'undefined') cancelIdleCallback(id);
+      else clearTimeout(id);
+    };
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      className={className}
+      autoPlay muted loop playsInline
+      preload="none"
+      onCanPlay={() => setLoaded(true)}
+      style={{ ...style, transition: 'opacity 0.6s ease', opacity: loaded ? (style.opacity ?? 1) : 0 }}
+      aria-hidden="true"
+    />
+  );
+}
+
 function ScrollReveal({ children, className = "", id, ...rest }: { children: React.ReactNode; className?: string; id?: string; [k: string]: any }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.3"] });
@@ -2046,23 +2099,31 @@ function PageLoader({ onComplete }: { onComplete: () => void }) {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
+    // On mobile (< 768px) or slow connections, skip the loader entirely
+    const isMobile = window.innerWidth < 768;
+    const isSlow = (navigator as any).connection?.effectiveType === '2g' || (navigator as any).connection?.effectiveType === 'slow-2g';
+    if (isMobile || isSlow) {
+      setCounter(100);
+      setDone(true);
+      document.body.classList.add('jcp-loaded');
+      onComplete();
+      return;
+    }
+
     let frame: number;
     let start: number | null = null;
-    const duration = 1800; // ms
+    const duration = 900; // ms (reduced from 1800)
     const step = (ts: number) => {
       if (!start) start = ts;
       const p = Math.min((ts - start) / duration, 1);
-      // Quartic ease-out
       const eased = 1 - Math.pow(1 - p, 4);
       setCounter(Math.floor(eased * 100));
       if (p < 1) {
         frame = requestAnimationFrame(step);
       } else {
-        setTimeout(() => {
-          setDone(true);
-          document.body.classList.add('jcp-loaded');
-          setTimeout(onComplete, 900);
-        }, 200);
+        setDone(true);
+        document.body.classList.add('jcp-loaded');
+        setTimeout(onComplete, 400);
       }
     };
     frame = requestAnimationFrame(step);
@@ -2882,21 +2943,17 @@ export default function Home() {
           HERO — Full-bleed video background (jiocommerce.io style)
          ══════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden min-h-screen flex flex-col justify-center" style={{ background: '#0a0f28' }}>
-        {/* Background video — desktop */}
-        <video
+        {/* Background video — desktop (lazy loaded to avoid blocking first paint) */}
+        <LazyVideo
           className="absolute inset-0 w-full h-full object-cover hidden md:block"
           src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-desktop_49c6ea13.mp4"
-          autoPlay muted loop playsInline
           style={{ opacity: 0.85 }}
-          aria-hidden="true"
         />
-        {/* Background video — mobile */}
-        <video
+        {/* Background video — mobile (lazy loaded) */}
+        <LazyVideo
           className="absolute inset-0 w-full h-full object-cover md:hidden"
           src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-mobile_4870fe61.mp4"
-          autoPlay muted loop playsInline
           style={{ opacity: 0.85 }}
-          aria-hidden="true"
         />
         {/* Dark gradient overlay for text readability */}
         <div
@@ -3012,6 +3069,8 @@ export default function Home() {
 
         </div>
       </section>
+      {/* ── Below-fold: deferred until user scrolls near ── */}
+      <LazySection minHeight={600}>
       {/* ══════════════════════════════════════════════════════════════════════
           LOGO STRIP — Trusted brands marquee
          ══════════════════════════════════════════════════════════════════════ */}
@@ -3682,6 +3741,7 @@ export default function Home() {
         primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "Talk to an Expert", href: "/contact-us" }}
       />
+      </LazySection>
 
     </SiteLayout>
   );
