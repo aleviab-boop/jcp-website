@@ -1,12 +1,14 @@
 /**
- * SolutionsHubGraphic — v11
+ * SolutionsHubGraphic — v12
  *
- * Key fixes:
- * 1. All 6 modules placed at equal 60° intervals on a true circle (R=210px).
- * 2. Icon overlay is centered exactly on the SVG module point (translate -50%,-50%).
- * 3. Label is a SEPARATE absolutely-positioned div, placed below the isometric block
- *    (block extends ~30px below the module point, so label top = moduleY + 50px).
+ * Key improvements:
+ * 1. All 6 modules placed at equal 60° intervals on a true circle (R=200px).
+ * 2. Icon overlay centered exactly on SVG module point (translate -50%,-50%).
+ * 3. Label is a SEPARATE absolutely-positioned div, placed below the isometric block.
  * 4. Tooltip appears next to the icon, not below the label.
+ * 5. Touch support: tap to toggle tooltip on mobile.
+ * 6. Responsive: SVG scales naturally via aspect-ratio container; icon sizes are
+ *    proportional to the SVG coordinate space (not fixed px).
  */
 
 import { useState, useRef, useEffect } from "react";
@@ -21,31 +23,30 @@ const MODULES = [
   { id: "oms",          label: "Enterprise OMS",    icon: "📦", color: "#F59E0B", topColor: "#F59E0B", leftColor: "#D97706", rightColor: "#FBBF24", desc: "Intelligent order orchestration across warehouses." },
 ];
 
-/* ─── Layout constants ─── */
+/* ─── Layout constants (SVG coordinate space) ─── */
 const VW = 900;
 const VH = 700;
 const CX = VW / 2;   // 450
 const CY = VH / 2;   // 350
-const R  = 215;       // single radius — equal distance for all 6 modules
+const R  = 200;       // equal radius for all 6 modules
 
 /**
- * 6 modules at 60° intervals starting from the top (270° = -90° = straight up).
+ * 6 modules at 60° intervals starting from the top (270° = straight up).
  * Angles: 270°, 330°, 30°, 90°, 150°, 210°  (clockwise from top)
  */
 const ANGLES_DEG = [270, 330, 30, 90, 150, 210];
 
 function toRad(deg: number) { return (deg * Math.PI) / 180; }
 
-const MODULE_SVG_POSITIONS = ANGLES_DEG.map((deg, i) => {
+const MODULE_SVG_POSITIONS = ANGLES_DEG.map((deg) => {
   const rad = toRad(deg);
   const x = CX + R * Math.cos(rad);
   const y = CY + R * Math.sin(rad);
-  // Determine tooltip side based on angle
   let side: "top" | "bottom" | "left" | "right";
-  if (deg === 270)       side = "top";
-  else if (deg === 90)   side = "bottom";
-  else if (deg > 90 && deg < 270) side = "left";
-  else                   side = "right";
+  if (deg === 270)                    side = "top";
+  else if (deg === 90)                side = "bottom";
+  else if (deg > 90 && deg < 270)    side = "left";
+  else                                side = "right";
   return { x, y, side };
 });
 
@@ -115,8 +116,8 @@ function StaticSvgBackground({ hoveredIdx }: { hoveredIdx: number | null }) {
       </pattern>
       <rect width={VW} height={VH} fill="url(#solDotGrid3)" />
 
-      {/* Decorative concentric ellipses */}
-      {[140, 210, 280].map((r, i) => (
+      {/* Decorative concentric circles */}
+      {[130, 200, 270].map((r, i) => (
         <circle key={i} cx={CX} cy={CY} r={r} fill="none" stroke="#6366F1" strokeWidth={0.5} strokeDasharray="3 6" opacity={0.04 + i * 0.01} />
       ))}
 
@@ -144,8 +145,7 @@ function StaticSvgBackground({ hoveredIdx }: { hoveredIdx: number | null }) {
         );
       })}
 
-      {/* Isometric blocks at each module position — drawn BELOW the icon circle center */}
-      {/* Block is offset +28px below module center so it appears as a pedestal under the icon */}
+      {/* Isometric blocks — pedestal under each icon (+28px below module center) */}
       {MODULE_SVG_POSITIONS.map((pos, i) => {
         const mod = MODULES[i];
         const dimmed = hoveredIdx !== null && hoveredIdx !== i;
@@ -183,13 +183,13 @@ function StaticSvgBackground({ hoveredIdx }: { hoveredIdx: number | null }) {
 
 /* ─── Tooltip ─── */
 function Tooltip({ mod, side }: { mod: typeof MODULES[0]; side: string }) {
-  const GAP = 12; // px gap between icon edge and tooltip
+  const GAP = 12;
   const ICON = 70;
 
   const base: React.CSSProperties = {
     position: "absolute",
     zIndex: 100,
-    width: 200,
+    width: 190,
     pointerEvents: "none",
   };
 
@@ -218,7 +218,7 @@ function Tooltip({ mod, side }: { mod: typeof MODULES[0]; side: string }) {
 
   return (
     <div style={tooltipStyle}>
-      <div style={{ background: "rgba(30,27,75,0.95)", backdropFilter: "blur(8px)", borderRadius: 12, padding: "14px 18px", boxShadow: "0 8px 32px rgba(0,0,0,0.18)" }}>
+      <div style={{ background: "rgba(30,27,75,0.95)", backdropFilter: "blur(8px)", borderRadius: 12, padding: "12px 16px", boxShadow: "0 8px 32px rgba(0,0,0,0.18)" }}>
         <div style={{ color: mod.color, fontWeight: 700, fontSize: 13, marginBottom: 5, fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)' }}>{mod.label}</div>
         <div style={{ color: "rgba(255,255,255,0.88)", fontSize: 12, lineHeight: 1.5, fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)' }}>{mod.desc}</div>
       </div>
@@ -228,17 +228,7 @@ function Tooltip({ mod, side }: { mod: typeof MODULES[0]; side: string }) {
 }
 
 /* ─── Module Overlay ─── */
-/**
- * The overlay div is centered exactly on the SVG module point via translate(-50%,-50%).
- * The icon circle (70px) is centered in the div.
- * The label is a SEPARATE absolutely-positioned element, placed below the block.
- *
- * The isometric block in the SVG is drawn at pos.y with w=46, depth=13.
- * Block bottom in SVG coords ≈ pos.y + (46/2)*0.6 + 13 ≈ pos.y + 27px.
- * In percentage terms relative to the container height (VH=700):
- *   blockBottomPct = (pos.y + 27) / VH * 100
- */
-function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onLeave }: {
+function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onLeave, onTap, scale = 1 }: {
   mod: typeof MODULES[0];
   pos: { leftPct: number; topPct: number; side: string };
   svgPos: { x: number; y: number };
@@ -246,14 +236,17 @@ function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onL
   isAnyHovered: boolean;
   onEnter: () => void;
   onLeave: () => void;
+  onTap: () => void;
+  scale?: number;
 }) {
   const dimmed = isAnyHovered && !isHovered;
-  const iconSize = 70;
+  // Scale icon size proportionally: 70px at full 900px width, min 32px on small screens
+  const iconSize = Math.max(32, Math.round(70 * scale));
 
-  // Block is drawn at svgPos.y + 28 (pedestal offset), extends down by (w/2)*0.6 + depth
-  // w=46, depth=13 → blockBottom = (svgPos.y + 28) + 23*0.6 + 13 = svgPos.y + 28 + 26.8 ≈ svgPos.y + 55
-  // Add 6px padding below block bottom for visual breathing room
-  const blockBottomSvgY = svgPos.y + 55 + 6;
+  // Block bottom in SVG coords: block drawn at svgPos.y + 28, w=46, depth=13
+  // blockBottom ≈ (svgPos.y + 28) + (23*0.6) + 13 = svgPos.y + 54.8 ≈ svgPos.y + 55
+  // Add 8px breathing room below block
+  const blockBottomSvgY = svgPos.y + 55 + 8;
   const labelTopPct = (blockBottomSvgY / VH) * 100;
 
   return (
@@ -269,9 +262,12 @@ function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onL
           cursor: "pointer",
           width: iconSize,
           height: iconSize,
+          // Expand touch target on mobile
+          WebkitTapHighlightColor: "transparent",
         }}
         onMouseEnter={onEnter}
         onMouseLeave={onLeave}
+        onTouchStart={(e) => { e.preventDefault(); onTap(); }}
       >
         <div
           style={{
@@ -292,7 +288,7 @@ function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onL
           }}
         >
           {mod.icon}
-          {/* Glow ring on hover */}
+          {/* Glow ring on hover/active */}
           {isHovered && (
             <div
               style={{
@@ -318,7 +314,7 @@ function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onL
           style={{
             left: `${pos.leftPct}%`,
             top: `${labelTopPct}%`,
-            transform: "translate(-50%, 4px)",
+            transform: "translate(-50%, 0)",
             zIndex: 8,
             pointerEvents: "none",
             opacity: dimmed ? 0.25 : 1,
@@ -327,13 +323,14 @@ function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onL
         >
           <span
             style={{
-              fontSize: 12,
+              fontSize: Math.max(8, Math.round(11 * scale)),
               fontWeight: 700,
               color: "#1E1B4B",
               fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
               whiteSpace: "nowrap",
               textAlign: "center",
               display: "block",
+              lineHeight: 1.3,
             }}
           >
             {mod.label}
@@ -348,7 +345,23 @@ function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onL
 export function SolutionsHubGraphic() {
   const [hovered, setHovered] = useState<number | null>(null);
   const [visible, setVisible] = useState(false);
+  const [containerWidth, setContainerWidth] = useState(900);
   const outerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Track container width for responsive icon scaling
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => {
+      setContainerWidth(entry.contentRect.width || 900);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Scale factor: ratio of actual rendered width to SVG viewBox width
+  const scale = Math.min(containerWidth / VW, 1);
 
   useEffect(() => {
     const el = outerRef.current;
@@ -360,12 +373,24 @@ export function SolutionsHubGraphic() {
     return () => obs.disconnect();
   }, []);
 
+  // Close tooltip when tapping outside (mobile)
+  useEffect(() => {
+    if (hovered === null) return;
+    const handler = (e: TouchEvent) => {
+      const target = e.target as Element;
+      if (!outerRef.current?.contains(target)) setHovered(null);
+    };
+    document.addEventListener('touchstart', handler, { passive: true });
+    return () => document.removeEventListener('touchstart', handler);
+  }, [hovered]);
+
   return (
     <div ref={outerRef} className="w-full flex flex-col items-center">
       <div
+        ref={containerRef}
         className="relative w-full"
         style={{
-          maxWidth: 1000,
+          maxWidth: 900,
           opacity: visible ? 1 : 0,
           transform: visible ? "scale(1) translateY(0)" : "scale(0.95) translateY(20px)",
           transition: "opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1)",
@@ -389,6 +414,8 @@ export function SolutionsHubGraphic() {
               isAnyHovered={hovered !== null}
               onEnter={() => setHovered(i)}
               onLeave={() => setHovered(null)}
+              onTap={() => setHovered(prev => prev === i ? null : i)}
+              scale={scale}
             />
           ))}
         </div>

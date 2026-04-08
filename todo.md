@@ -1476,4 +1476,36 @@
 - [x] Fix label overlap: render label as a separate absolutely-positioned element below the block, not inside the icon flex column
 - [x] Moved isometric block +28px below module center so it appears as a pedestal under the icon
 - [x] Label positioned at blockBottomSvgY = svgPos.y + 61px to clear the block
+- [x] Checkpoint saved
+
+## Section Spacing Consistency
+- [ ] Audit all section padding/margin values in Home.tsx
+- [ ] Standardize all sections to use consistent vertical padding (py-20 md:py-28 or equivalent)
+- [ ] Ensure section dividers and background transitions don't add extra unintended gaps
+- [ ] Checkpoint saved
+
+## Mobile Responsiveness Audit & Fix
+- [ ] Audit homepage on 375px (iPhone SE) and 390px (iPhone 14) viewports
+- [ ] Fix navigation: hamburger menu, logo sizing, CTA buttons on mobile
+- [ ] Fix hero section: text sizing, layout, CTA buttons on mobile
+- [ ] Fix Solutions Hub graphic: scale and readability on mobile
+- [ ] Fix section typography: headings, body text, spacing on mobile
+- [ ] Fix any horizontal overflow / scroll issues
+- [ ] Fix card grids: ensure they stack properly on mobile
+- [ ] Fix footer layout on mobile
+- [ ] Checkpoint saved
+
+## Mobile Responsiveness Audit & Fixes
+- [x] Hero section: reduced pt-28 to pt-20 md:pt-28 and pb-20 to pb-16 md:pb-20 for mobile
+- [x] StatGrid: fixed border on 2-col mobile layout (even:border-r-0 md:even:border-r md:last:border-r-0)
+- [x] StatGrid: reduced py-10 to py-8 md:py-10 and px-6 to px-4 md:px-6 for mobile
+- [x] All ScrollReveal sections: standardized to py-14 md:py-24 (or py-14 md:py-20 for lighter sections)
+- [x] Solutions Hub: added ResizeObserver to track container width and scale icon sizes proportionally
+- [x] Solutions Hub: icon size scales from 70px (desktop) down to min 32px (mobile)
+- [x] Solutions Hub: label font size scales proportionally with container width
+- [x] Solutions Hub: touch support (tap to toggle tooltip, tap outside to dismiss)
+- [x] Typography: all liquis-heading-* classes already use clamp() for fluid scaling
+- [x] Added missing liquis-heading-sm class with clamp(1.25rem, 3.5vw, 2rem)
+- [x] Navigation: already has hamburger menu with lg:hidden/hidden lg:flex
+- [x] overflow-x: hidden already set on html and body
 - [ ] Checkpoint saved

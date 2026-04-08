@@ -233,6 +233,10 @@
   }
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  body {
+    overflow-x: hidden;
   }
 }
 
@@ -241,20 +245,17 @@
   /* Hero heading: 48px / Medium / 120% line-height / -2% letter-spacing / #131313 */
   .jio-heading-hero {
     font-family: 'Jio Type', system-ui, sans-serif;
-    font-size: 3rem; /* 48px */
+    font-size: clamp(1.875rem, 6vw, 3rem);
     font-weight: 500;
-    line-height: 1.2;
+    line-height: 1.15;
     letter-spacing: -0.02em;
     color: #131313;
-  }
-  @media (min-width: 768px) {
-    .jio-heading-hero { font-size: clamp(2.5rem, 4vw, 3rem); }
   }
 
   /* Section heading: 40px / Medium / 120% / -2% */
   .jio-heading-xl {
     font-family: 'Jio Type', system-ui, sans-serif;
-    font-size: 2.5rem; /* 40px */
+    font-size: clamp(1.625rem, 5vw, 2.5rem);
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: -0.02em;
@@ -264,7 +265,7 @@
   /* Sub-section heading: 32px / Medium / 120% / -2% */
   .jio-heading-lg {
     font-family: 'Jio Type', system-ui, sans-serif;
-    font-size: 2rem; /* 32px */
+    font-size: clamp(1.375rem, 4vw, 2rem);
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: -0.02em;
@@ -274,7 +275,7 @@
   /* Card/feature heading: 24px / Medium / 120% / -2% */
   .jio-heading-md {
     font-family: 'Jio Type', system-ui, sans-serif;
-    font-size: 1.5rem; /* 24px */
+    font-size: clamp(1.125rem, 3vw, 1.5rem);
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: -0.02em;
@@ -314,15 +315,15 @@
   /* Backward-compat aliases — keep old class names working */
   .liquis-heading-hero {
     font-family: 'Jio Type', system-ui, sans-serif;
-    font-size: 3rem;
+    font-size: clamp(1.875rem, 6vw, 3rem);
     font-weight: 500;
-    line-height: 1.2;
+    line-height: 1.15;
     letter-spacing: -0.02em;
     color: #131313;
   }
   .liquis-heading-xl {
     font-family: 'Jio Type', system-ui, sans-serif;
-    font-size: 2.5rem;
+    font-size: clamp(1.625rem, 5vw, 2.5rem);
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: -0.02em;
@@ -330,7 +331,7 @@
   }
   .liquis-heading-lg {
     font-family: 'Jio Type', system-ui, sans-serif;
-    font-size: 2rem;
+    font-size: clamp(1.375rem, 4vw, 2rem);
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: -0.02em;
@@ -338,8 +339,17 @@
   }
   .liquis-heading-md {
     font-family: 'Jio Type', system-ui, sans-serif;
-    font-size: 1.5rem;
+    font-size: clamp(1.125rem, 3vw, 1.5rem);
     font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #131313;
+  }
+  /* Section sub-heading: between md and lg — used for section titles */
+  .liquis-heading-sm {
+    font-family: 'Jio Type', system-ui, sans-serif;
+    font-size: clamp(1.25rem, 3.5vw, 2rem);
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.02em;
     color: #131313;

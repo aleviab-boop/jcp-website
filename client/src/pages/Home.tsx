@@ -712,7 +712,7 @@ function PlatformInAction() {
   const tab = DEMO_TABS[activeTab];
 
   return (
-    <ScrollReveal id="platform-demo" className="py-20 glass-section-purple">
+    <ScrollReveal id="platform-demo" className="py-14 md:py-20 glass-section-purple">
       <div className="container" ref={sectionRef}>
         {/* Section header */}
         <div className="text-center mb-12">
@@ -2223,7 +2223,7 @@ function StatGrid() {
       {HERO_STATS.map((s, i) => (
         <motion.div
           key={s.label}
-          className="stat-cell-hover py-10 px-6 text-center border-r last:border-r-0"
+          className="stat-cell-hover py-8 md:py-10 px-4 md:px-6 text-center border-r even:border-r-0 md:even:border-r md:last:border-r-0"
           style={{ borderColor: 'rgba(255,255,255,0.4)' }}
           initial={{ opacity: 0, rotateX: 40, y: 30, scale: 0.85 }}
           animate={inView ? { opacity: 1, rotateX: 0, y: 0, scale: 1 } : {}}
@@ -2612,7 +2612,7 @@ function WhatsNewSection() {
   const goTo = (idx: number) => setSlideIndex(Math.max(0, Math.min(idx, totalPages - 1)));
 
   return (
-    <ScrollReveal id="editions" className="py-20 relative overflow-hidden glass-section-purple">
+    <ScrollReveal id="editions" className="py-14 md:py-20 relative overflow-hidden glass-section-purple">
       {/* Decorative blobs */}
       <div className="liquis-blob liquis-blob-indigo" style={{ width: 500, height: 500, top: "-20%", left: "5%", opacity: 0.06, filter: "blur(100px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
       <div className="liquis-blob liquis-blob-violet" style={{ width: 350, height: 350, bottom: "-10%", right: "5%", opacity: 0.05, filter: "blur(80px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
@@ -2904,7 +2904,7 @@ export default function Home() {
           aria-hidden="true"
         />
 
-        <div className="container relative z-10 pt-28 pb-20 flex-1 flex flex-col">
+        <div className="container relative z-10 pt-20 md:pt-28 pb-16 md:pb-20 flex-1 flex flex-col">
           {/* Main hero content */}
           <div className="max-w-2xl flex-1 flex flex-col justify-center">
             {/* Eyebrow badge */}
@@ -3008,7 +3008,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           LOGO STRIP — Trusted brands marquee
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="logo-strip" className="py-16 border-y overflow-hidden glass-panel" style={{ borderColor: "rgba(255,255,255,0.4)" }}>
+      <ScrollReveal id="logo-strip" className="py-10 md:py-16 border-y overflow-hidden glass-panel" style={{ borderColor: "rgba(255,255,255,0.4)" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
           <motion.span
             initial={{ opacity: 0, y: -20, scale: 0.9 }}
@@ -3062,7 +3062,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           VIDEO — Platform intro video
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="platform-video" className="py-24 relative overflow-hidden glass-section-purple">
+      <ScrollReveal id="platform-video" className="py-14 md:py-24 relative overflow-hidden glass-section-purple">
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(54,53,241,0.06) 1px, transparent 0)", backgroundSize: "40px 40px" }} />
         <div className="container relative">
           <div className="text-center mb-12">
@@ -3219,7 +3219,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           SOLUTIONS HUB — Isometric graphic with JCP at center
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="solutions" className="py-24 glass-panel">
+      <ScrollReveal id="solutions" className="py-14 md:py-24 glass-panel">
         <div className="container">
           <div className="text-center mb-6">
             <span className="liquis-chapter-label block mb-3">Solutions</span>
@@ -3568,7 +3568,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           BLOG — Latest articles from the JCP team
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="blog" className="py-24 glass-panel">
+      <ScrollReveal id="blog" className="py-14 md:py-24 glass-panel">
         <div className="container">
           <div className="flex items-end justify-between mb-10">
             <div>
