@@ -1456,4 +1456,12 @@
 ## Solutions Hub — Reduce Spacing & Clamp Tooltips
 - [x] Reduce horizontal/vertical radius of module positions to bring them closer together (R_H 320→240, R_V 270→210)
 - [x] Clamp tooltip positions so descriptions never go outside the SVG viewBox (foreignObject with clamped Y)
+- [x] Checkpoint saved
+
+## Solutions Hub — Larger Icons & Clean Tooltips
+- [x] Increase icon circle sizes for better mobile visibility (70px HTML circles with emoji icons)
+- [x] Fix tooltip shape: uniform rounded rectangle with consistent 12px border-radius and arrow
+- [x] Hide module label text when tooltip is showing to avoid duplication
+- [x] Switched to HTML overlay approach for reliable hover events (no more SVG coordinate issues)
+- [x] Tested all 4 tooltip positions (top, right, left, bottom) — all working correctly
 - [ ] Checkpoint saved
