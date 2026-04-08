@@ -1423,4 +1423,10 @@
 
 ## Commerce Channels Section — Content Below Topic Header
 - [x] Restructure so active topic's content (bullet points) appears directly below its header, not separated below all topics
+- [x] Checkpoint saved
+
+## Solutions Section — Isometric Hub Graphic
+- [x] Build isometric SVG graphic: JCP center hub with 6 modules (Omnichannel Retail, Quick Commerce, Marketplace, D2C Commerce, Global Commerce, Enterprise OMS) connected via animated lines
+- [x] Re-add "Commerce solutions for every business model" section to homepage with the new graphic
+- [x] Hover interactions on each module node (glow, tooltip, dimming of other nodes)
 - [ ] Checkpoint saved

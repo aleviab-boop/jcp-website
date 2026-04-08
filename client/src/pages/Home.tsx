@@ -24,6 +24,7 @@ import {
 } from "@/components/AnimatedOverlay";
 import { IsometricHeroScene } from "@/components/IsometricHeroScene";
 import { PlatformIsometricGraphic } from "@/components/PlatformIsometricGraphic";
+import { SolutionsHubGraphic } from "@/components/SolutionsHubGraphic";
 import { trpc } from "@/lib/trpc";
 import {
   motion, useScroll, useTransform, useInView as useFMInView,
@@ -3214,6 +3215,29 @@ export default function Home() {
           },
         ]}
       />
+
+      {/* ══════════════════════════════════════════════════════════════════════
+          SOLUTIONS HUB — Isometric graphic with JCP at center
+         ══════════════════════════════════════════════════════════════════════ */}
+      <ScrollReveal id="solutions" className="py-24 glass-panel">
+        <div className="container">
+          <div className="text-center mb-6">
+            <span className="liquis-chapter-label block mb-3">Solutions</span>
+            <h2 className="liquis-heading-sm" style={{ color: '#141414' }}>Commerce solutions for every business model</h2>
+            <p className="text-base text-gray-600 mt-4 max-w-2xl mx-auto">
+              Whether you're scaling a D2C brand or running a multi-vendor marketplace, JCP has a solution built for your needs.
+            </p>
+          </div>
+          <SolutionsHubGraphic />
+          <div className="text-center mt-6">
+            <Link href="/solutions">
+              <Button variant="outline" className="border-indigo-500 text-indigo-600 hover:bg-indigo-50">
+                View all solutions <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </ScrollReveal>
 
       {/* ══════════════════════════════════════════════════════════════════════
           PRODUCT CARDS — Without selector tab
