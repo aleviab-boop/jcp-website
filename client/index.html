@@ -1,72 +1,83 @@
 <!doctype html>
 <html lang="en">
+
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <title>Jio Commerce Platform</title>
     <meta name="description" content="The unified commerce platform powering India's largest retail brands — from storefront to fulfilment, catalog to AI-driven growth." />
-    <!-- Resource hints -->
+
+    <!-- Resource hints: preconnect to CDN for faster font/asset loading -->
     <link rel="preconnect" href="https://d2xsxph8kpxj0f.cloudfront.net" crossorigin />
     <link rel="dns-prefetch" href="https://d2xsxph8kpxj0f.cloudfront.net" />
-    <!-- Preload critical font weights -->
+
+    <!-- Preload the two most-used font weights (regular + medium) for critical text -->
     <link rel="preload" as="font" type="font/ttf" crossorigin
       href="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType_a2ba1585.ttf" />
     <link rel="preload" as="font" type="font/ttf" crossorigin
       href="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-Medium_b56bf8cc.ttf" />
-    <style>
-      /* Critical inline CSS */
-      html, body { margin: 0; padding: 0; background: #0a0a14; color: #fff; font-family: 'Jio Type', system-ui, -apple-system, sans-serif; }
-      @font-face { font-family:'Jio Type'; font-weight:300; font-style:normal; font-display:swap; src:url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-Light_c3066743.ttf') format('truetype'); }
-      @font-face { font-family:'Jio Type'; font-weight:300; font-style:italic; font-display:swap; src:url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-LightItalic_1aad73c5.ttf') format('truetype'); }
-      @font-face { font-family:'Jio Type'; font-weight:400; font-style:normal; font-display:swap; src:url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType_a2ba1585.ttf') format('truetype'); }
-      @font-face { font-family:'Jio Type'; font-weight:500; font-style:normal; font-display:swap; src:url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-Medium_b56bf8cc.ttf') format('truetype'); }
-      @font-face { font-family:'Jio Type'; font-weight:500; font-style:italic; font-display:swap; src:url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-MediumItalic_d97fdbb6.ttf') format('truetype'); }
-      @font-face { font-family:'Jio Type'; font-weight:700; font-style:normal; font-display:swap; src:url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-Bold_97a48044.ttf') format('truetype'); }
 
-      /* ── Loading shell: visible instantly while JS downloads ── */
-      .app-shell { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
-      .shell-nav { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-bottom:1px solid rgba(255,255,255,0.06); }
-      .shell-logo { width:36px; height:36px; border-radius:8px; background:#4f46e5; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; color:#fff; }
-      .shell-nav-links { display:flex; gap:20px; }
-      .shell-nav-links span { width:52px; height:10px; background:rgba(255,255,255,0.06); border-radius:4px; display:block; }
-      .shell-hero { flex:1; display:flex; flex-direction:column; justify-content:center; padding:48px 20px 32px; max-width:600px; }
-      .shell-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(99,102,241,0.12); color:#a5b4fc; border:1px solid rgba(99,102,241,0.2); border-radius:999px; padding:5px 14px; font-size:12px; font-weight:500; width:fit-content; margin-bottom:20px; }
-      .shell-hero h1 { font-size:clamp(1.75rem,5.5vw,2.75rem); font-weight:500; line-height:1.15; margin:0 0 14px; }
-      .shell-hero h1 em { font-style:italic; color:#818cf8; }
-      .shell-hero p { font-size:0.95rem; line-height:1.6; color:rgba(255,255,255,0.6); margin:0 0 28px; }
-      .shell-cta { display:flex; gap:10px; flex-wrap:wrap; }
-      .shell-cta-pri { display:inline-flex; align-items:center; gap:6px; background:#4f46e5; color:#fff; border:none; border-radius:8px; padding:11px 24px; font-size:14px; font-weight:500; }
-      .shell-cta-sec { display:inline-flex; align-items:center; gap:6px; background:transparent; color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:11px 24px; font-size:14px; font-weight:500; }
-      @keyframes shell-fade { 0%,100%{opacity:1} 50%{opacity:0.6} }
-      .app-shell { animation: shell-fade 1.8s ease-in-out infinite; }
-      @media(min-width:768px) {
-        .shell-nav { padding:16px 40px; }
-        .shell-hero { padding:80px 40px 40px; }
-        .shell-nav-links span { width:64px; height:12px; }
+    <!-- Jio Type font family (self-hosted via CDN) -->
+    <style>
+      /* Critical inline CSS: prevent flash of unstyled content */
+      html { background: #fff; }
+      body { margin: 0; font-family: system-ui, sans-serif; }
+
+      @font-face {
+        font-family: 'Jio Type';
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-Light_c3066743.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'Jio Type';
+        font-weight: 300;
+        font-style: italic;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-LightItalic_1aad73c5.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'Jio Type';
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType_a2ba1585.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'Jio Type';
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-Medium_b56bf8cc.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'Jio Type';
+        font-weight: 500;
+        font-style: italic;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-MediumItalic_d97fdbb6.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'Jio Type';
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-Bold_97a48044.ttf') format('truetype');
       }
     </style>
   </head>
+
   <body>
-    <div id="root">
-      <!-- Static loading shell: renders instantly before any JS executes -->
-      <div class="app-shell" aria-hidden="true">
-        <nav class="shell-nav">
-          <div class="shell-logo">JCP</div>
-          <div class="shell-nav-links"><span></span><span></span><span></span></div>
-        </nav>
-        <div class="shell-hero">
-          <div class="shell-badge">✦ Introducing JCP 2026 Edition</div>
-          <h1>AI-native commerce <em>that runs end-to-end.</em></h1>
-          <p>The unified commerce platform powering India's largest retail brands — from storefront to fulfilment, catalog to AI-driven growth.</p>
-          <div class="shell-cta">
-            <button class="shell-cta-pri">Request a Demo ›</button>
-            <button class="shell-cta-sec">▶ Explore Editions 2025</button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <!-- Analytics: deferred so it never blocks page render -->
-    <script defer src="%VITE_ANALYTICS_ENDPOINT%/umami" data-website-id="%VITE_ANALYTICS_WEBSITE_ID%"></script>
+    <script
+      defer
+      src="%VITE_ANALYTICS_ENDPOINT%/umami"
+      data-website-id="%VITE_ANALYTICS_WEBSITE_ID%"></script>
   </body>
+
 </html>
