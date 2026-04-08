@@ -3042,7 +3042,7 @@ export default function Home() {
                 <img
                   src={brand.logoUrl}
                   alt={brand.name}
-                  className="h-10 w-auto object-contain transition-all duration-500 grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100"
+                  className="h-10 w-auto object-contain transition-all duration-500 opacity-85 group-hover:opacity-100"
                   style={{}}
                   onError={(e) => {
                     (e.target as HTMLImageElement).style.display = "none";

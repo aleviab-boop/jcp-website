@@ -1374,3 +1374,7 @@
 ## Isometric Section Spacing Fix
 - [x] Fix excessive whitespace gap between isometric graphic and the next section
 - [x] Checkpoint saved
+
+## Brand Logo Colour Fix
+- [x] Restore original colours on trusted brand logos (remove grayscale filter)
+- [ ] Checkpoint saved
