@@ -1464,4 +1464,9 @@
 - [x] Hide module label text when tooltip is showing to avoid duplication
 - [x] Switched to HTML overlay approach for reliable hover events (no more SVG coordinate issues)
 - [x] Tested all 4 tooltip positions (top, right, left, bottom) — all working correctly
+- [x] Checkpoint saved
+
+## Solutions Hub — Fix Label Overlap
+- [x] Fix module label text overlapping icon circles and isometric blocks
+- [x] Add sufficient margin-top between icon and label so label sits clearly below the block (marginTop 8px → 32px, transform -75% → -80%)
 - [ ] Checkpoint saved

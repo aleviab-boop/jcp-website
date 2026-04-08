@@ -272,7 +272,7 @@ function ModuleOverlay({ mod, pos, isHovered, isAnyHovered, onEnter, onLeave }: 
       style={{
         left: `${pos.leftPct}%`,
         top: `${pos.topPct}%`,
-        transform: "translate(-50%, -75%)",
+        transform: "translate(-50%, -80%)",
         zIndex: isHovered ? 50 : 10,
         cursor: "pointer",
       }}
@@ -326,10 +326,10 @@ function ModuleOverlay({ mod, pos, isHovered, isAnyHovered, onEnter, onLeave }: 
           {mod.icon}
         </div>
 
-        {/* Label */}
+        {/* Label — sits below the icon circle + isometric block */}
         <span
           style={{
-            marginTop: 8,
+            marginTop: 32,
             fontSize: 13,
             fontWeight: 700,
             color: "#1E1B4B",
