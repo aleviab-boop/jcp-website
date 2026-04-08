@@ -1377,4 +1377,10 @@
 
 ## Brand Logo Colour Fix
 - [x] Restore original colours on trusted brand logos (remove grayscale filter)
-- [ ] Checkpoint saved
+- [x] Checkpoint saved
+
+## Platform Overview Isometric Graphic
+- [x] Review current Platform Overview section content and reference jiocommerce.io style
+- [x] Design and build isometric SVG for Platform Overview (6 pillars: Composable Architecture, AI-Native Intelligence, Enterprise Scale, 300+ Integrations, India-First Design, Continuous Innovation)
+- [x] Integrate new graphic into the section
+- [x] Checkpoint saved

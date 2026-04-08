@@ -23,6 +23,7 @@ import {
   RippleCircle,
 } from "@/components/AnimatedOverlay";
 import { IsometricHeroScene } from "@/components/IsometricHeroScene";
+import { PlatformIsometricGraphic } from "@/components/PlatformIsometricGraphic";
 import { trpc } from "@/lib/trpc";
 import {
   motion, useScroll, useTransform, useInView as useFMInView,
@@ -3427,7 +3428,8 @@ export default function Home() {
         title="One platform. Every commerce channel."
         subtext="JCP unifies e-commerce, in-store, order management, catalog, and warehouse into a single composable platform — built for enterprise scale."
         type="feature"
-        imageNode={<PlatformOrbitGraphic />}
+        imageNode={<PlatformIsometricGraphic />}
+        showFeatures={false}
         primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "View all features", href: "/products" }}
         features={[
