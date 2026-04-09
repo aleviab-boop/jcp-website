@@ -1583,3 +1583,12 @@
 - [x] Fixed malformed onError handler in Home.tsx brand logo img (regex edge case)
 - [x] All 21 tests passing
 - [x] Checkpoint saved
+
+## Flickering Orb/Circle Graphics Fix
+- [x] Located: GlowHalo, PulseDot, RippleCircle, and OrbitRing in AnimatedOverlay.tsx
+- [x] Fixed GlowHalo: removed opacity oscillation, now pure scale-only animation
+- [x] Fixed PulseDot core dot: removed opacity flicker, slowed from 1.8s to 2.4s
+- [x] Fixed RippleCircle: added repeatDelay:0.1 to prevent harsh pop-in at cycle boundary
+- [x] Added willChange:transform + translateZ(0) to OrbitRing, GlowHalo for GPU compositing
+- [x] All 21 tests passing, 0 TypeScript errors
+- [x] Checkpoint saved
