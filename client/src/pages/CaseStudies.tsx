@@ -568,8 +568,8 @@ const CASE_STUDIES = [
   {
     id: "jiomart",
     brand: "JioMart",
-    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_cc56ebf3.png",
-    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_d764985b.png",
+    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_2c175930.webp",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_5aa07fd2.webp",
     logoHeight: 32,
     industry: "Grocery & Quick Commerce",
     accent: BRAND_ACCENT.JioMart,
@@ -596,8 +596,8 @@ const CASE_STUDIES = [
   {
     id: "tira",
     brand: "Tira Beauty",
-    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_9105094d.png",
-    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_e4bc4377.png",
+    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_13f4d803.webp",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_47bf4ad2.webp",
     logoHeight: 26,
     industry: "Omnichannel Beauty Retail",
     accent: BRAND_ACCENT.Tira,
@@ -624,7 +624,7 @@ const CASE_STUDIES = [
   {
     id: "ajio",
     brand: "Ajio",
-    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b8d7f993.jpg",
+    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b4465741.webp",
     logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6.png",
     logoHeight: 28,
     industry: "Fashion E-Commerce Marketplace",
@@ -652,8 +652,8 @@ const CASE_STUDIES = [
   {
     id: "netmeds",
     brand: "Netmeds",
-    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_71a1db42.png",
-    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_b9181a92.png",
+    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_d2c2eb34.webp",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_fa4bed58.webp",
     logoHeight: 36,
     industry: "Online Pharmacy & Healthcare",
     accent: BRAND_ACCENT.Netmeds,

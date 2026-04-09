@@ -1561,4 +1561,12 @@
 - [x] Fix-admin-editor script kept in build (vendor has real deps on admin-editor, script stubs them correctly)
 - [x] Fixed preload stub to call e() instead of Promise.resolve() - this was the root crash cause
 - [x] Build verified: 75 chunks clean, preload stub correct, SolutionsHubGraphic not lazy
+- [x] Checkpoint saved and published
+
+## WebP Conversion for All Image Assets
+- [x] Download all PNG/JPG hero images and brand logos (39 images)
+- [x] Convert to WebP at quality 82 (avg 91% size reduction: 38 MB → 3.3 MB)
+- [x] Upload WebP images to CDN (39/39 success)
+- [x] Replace all old image URLs in source code with new WebP URLs (58 replacements across 12 files)
+- [x] Build verified: 6728 modules, no errors, 70 webp references in source
 - [ ] Checkpoint saved and published

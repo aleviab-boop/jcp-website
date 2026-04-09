@@ -37,8 +37,8 @@ import {
 const BRAND_LOGOS: Record<string, { logo: string; url?: string; invert?: boolean }> = {
   "Boltic":          { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/boltic-icon_91dc2963.png",  url: "https://www.boltic.io",    invert: true },
   "Kaily":           { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/kaily-icon_293374cd.svg",   url: "https://www.kaily.ai",    invert: true },
-  "Pixelbin":        { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pixelbin-logo_8b4af3d7.png", url: "https://www.pixelbin.io", invert: true },
-  "Magic Canvas":    { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pixelbin-logo_8b4af3d7.png", url: "https://www.pixelbin.io", invert: true },
+  "Pixelbin":        { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pixelbin-logo_2616ace9.webp", url: "https://www.pixelbin.io", invert: true },
+  "Magic Canvas":    { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pixelbin-logo_2616ace9.webp", url: "https://www.pixelbin.io", invert: true },
   "JCP":             { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/fynd-logo_2f3dbca6.png",    invert: true },
   "JioCommerce":     { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/fynd-logo_2f3dbca6.png",    invert: true },
   "Theme Editor":    { logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/fynd-logo_2f3dbca6.png",    invert: true },

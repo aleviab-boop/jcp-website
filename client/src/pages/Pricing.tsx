@@ -87,7 +87,7 @@ export default function Pricing() {
       {/* Hero image background */}
       <div
         className="absolute inset-0 bg-cover bg-right bg-no-repeat"
-        style={{ backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-pricing-QPLQQHT9H6qA6momdUzZd7.png)` }}
+        style={{ backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-pricing_cf732ceb.webp)` }}
         aria-hidden="true"
       />
       <div

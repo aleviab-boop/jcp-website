@@ -34,7 +34,7 @@ export default function AboutUs() {
       {/* Hero image background */}
       <div
         className="absolute inset-0 bg-cover bg-right bg-no-repeat"
-        style={{ backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-about-us-93hKnjZcFqm7akFCikRLS2.png)` }}
+        style={{ backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-about-us_979335e7.webp)` }}
         aria-hidden="true"
       />
       <div
