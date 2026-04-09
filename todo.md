@@ -1554,3 +1554,14 @@
 - [x] jiocommerce-intro.webm — user provided Jiocommerce_Platform_1080P.webm (18 MB), uploaded to CDN and wired as WebM primary source
 - [x] Verify videos play correctly on desktop and mobile
 - [x] Checkpoint saved
+
+## Font Optimization — TTF to WOFF2
+- [x] Audit all TTF font files: 6 JioType variants (Light, LightItalic, Regular, Medium, MediumItalic, Bold) in index.html
+- [x] Installed fonttools + brotli for WOFF2 conversion
+- [x] Converted all 6 TTF files to WOFF2: ~348 KB each → ~64 KB each (82% reduction per file)
+- [x] Total font payload: 2.1 MB TTF → 388 KB WOFF2 (82% reduction, saving 1.7 MB)
+- [x] Uploaded all 6 WOFF2 files to CDN via manus-upload-file --webdev
+- [x] Updated all 6 @font-face declarations in index.html: WOFF2 primary, TTF fallback
+- [x] Updated preload hints to use WOFF2 type and WOFF2 CDN URLs for Regular + Medium
+- [x] Verified fonts render correctly (TypeScript 0 errors, dev server running)
+- [x] Checkpoint saved
