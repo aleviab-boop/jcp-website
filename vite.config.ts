@@ -388,8 +388,11 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          // React core — always needed
-          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
+          // React core — always needed (includes scheduler to prevent circular dependency)
+          // Without scheduler here, react-core imports scheduler from vendor,
+          // but vendor imports React from react-core → circular dep → vendor executes
+          // before React is initialized → next-themes calls React.createContext on undefined → crash
+          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/scheduler/')) {
             return 'react-core';
           }
           // tRPC + tanstack-query — needed on every page

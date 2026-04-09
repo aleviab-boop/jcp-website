@@ -1611,3 +1611,12 @@
 - [x] Created Rollup plugin (fixAdminEditorImportsPlugin) in vite.config.ts that runs inside generateBundle hook
 - [x] Plugin runs inside Vite's build pipeline — no separate post-build script needed (kept as safety net)
 - [ ] Verify live site renders correctly on all devices after publish (pending publish)
+
+## Blank Page Fix v3 — Circular Dependency (react-core ↔ vendor)
+- [x] Diagnosed: vendor.js calls React.createContext() at top level (from next-themes)
+- [x] Diagnosed: react-core imports scheduler from vendor, vendor imports React from react-core → circular dependency
+- [x] Diagnosed: In ES modules, circular deps cause vendor to execute before react-core finishes → React is undefined → createContext crashes
+- [x] Fix: Added 'scheduler' to react-core manualChunk in vite.config.ts
+- [x] Result: react-core has ZERO imports (no circular dep), vendor imports react-core one-way
+- [x] All 21 tests passing, 0 TypeScript errors
+- [ ] Verify live site renders correctly on all devices after publish
