@@ -1605,3 +1605,9 @@
 - [x] admin-editor (11 MB) is now truly lazy — only loaded when admin pages are visited
 - [x] All 21 tests passing, 0 TypeScript errors
 - [x] Checkpoint saved and published
+
+## Blank Page Fix v2 — Source-Level Restructure (Post-Build Script Not Working on Platform)
+- [ ] Diagnose why post-build fix script doesn't apply on the platform's build server
+- [ ] Restructure source code to eliminate admin-editor cross-chunk dependency at source level
+- [ ] Remove dependency on post-build script — fix must work with vanilla pnpm build
+- [ ] Verify live site renders correctly on all devices after publish
