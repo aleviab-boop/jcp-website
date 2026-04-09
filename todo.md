@@ -1607,7 +1607,7 @@
 - [x] Checkpoint saved and published
 
 ## Blank Page Fix v2 — Source-Level Restructure (Post-Build Script Not Working on Platform)
-- [ ] Diagnose why post-build fix script doesn't apply on the platform's build server
-- [ ] Restructure source code to eliminate admin-editor cross-chunk dependency at source level
-- [ ] Remove dependency on post-build script — fix must work with vanilla pnpm build
-- [ ] Verify live site renders correctly on all devices after publish
+- [x] Diagnosed: platform was serving stale build from old checkpoint with broken preload-helper-89e78ca1.js
+- [x] Created Rollup plugin (fixAdminEditorImportsPlugin) in vite.config.ts that runs inside generateBundle hook
+- [x] Plugin runs inside Vite's build pipeline — no separate post-build script needed (kept as safety net)
+- [ ] Verify live site renders correctly on all devices after publish (pending publish)
