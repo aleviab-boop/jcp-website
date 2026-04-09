@@ -45,8 +45,7 @@ export function OrbitRing({
         opacity,
         top: "50%",
         left: "50%",
-        transform: "translate(-50%, -50%) translateZ(0)",
-        willChange: "transform",
+        transform: "translate(-50%, -50%)",
       }}
       animate={{ rotate: 360 }}
       transition={{ duration: speed, repeat: Infinity, ease: "linear" }}
@@ -121,9 +120,9 @@ export function PulseDot({
       {/* Core dot */}
       <motion.div
         className="rounded-full"
-        style={{ width: size, height: size, background: color, willChange: "transform" }}
-        animate={{ scale: [1, 1.2, 1] }}
-        transition={{ duration: 2.4, repeat: Infinity, delay, ease: "easeInOut" }}
+        style={{ width: size, height: size, background: color }}
+        animate={{ scale: [1, 1.3, 1], opacity: [1, 0.7, 1] }}
+        transition={{ duration: 1.8, repeat: Infinity, delay, ease: "easeInOut" }}
       />
     </div>
   );
@@ -242,12 +241,11 @@ export function RippleCircle({
           animate={{
             width: [0, maxSize],
             height: [0, maxSize],
-            opacity: [0.5, 0],
+            opacity: [0.6, 0],
           }}
           transition={{
             duration: speed,
             repeat: Infinity,
-            repeatDelay: 0.1,
             delay: (i * speed) / rings,
             ease: "easeOut",
           }}
@@ -285,11 +283,10 @@ export function GlowHalo({
         background: `radial-gradient(circle, ${color} 0%, transparent 70%)`,
         left: x,
         top: y,
-        transform: "translate(-50%, -50%) translateZ(0)",
+        transform: "translate(-50%, -50%)",
         opacity,
-        willChange: "transform",
       }}
-      animate={{ scale: [1, 1.18, 1] }}
+      animate={{ scale: [1, 1.25, 1], opacity: [opacity, opacity * 0.5, opacity] }}
       transition={{ duration: speed, repeat: Infinity, ease: "easeInOut" }}
     />
   );

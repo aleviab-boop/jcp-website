@@ -19,7 +19,7 @@ export function Footer({
   const logoEl = isValidElement(logo)
     ? logo
     : logo && typeof logo === 'object' && 'src' in (logo as object)
-      ? <img src={(logo as { src: string; alt: string }).src} alt={(logo as { src: string; alt: string }).alt} style={{ height: 32, width: 'auto' }} loading="lazy" decoding="async" />
+      ? <img src={(logo as { src: string; alt: string }).src} alt={(logo as { src: string; alt: string }).alt} style={{ height: 32, width: 'auto' }} />
       : null;
 
   // Resolve columns — accept both `columns` and `linkGroups`

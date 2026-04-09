@@ -13,7 +13,7 @@ export function Quote({ device='desktop', showTopPadding=true, showBottomPadding
         {showSubtext&&subtext&&<p className="mt-4" style={{fontFamily:F,fontSize:'1rem',lineHeight:1.6,color:'var(--jio-color-body)'}}>{subtext}</p>}
         {showPersonnel&&(personName||avatarSrc)&&(
           <div className="mt-8 flex items-center justify-center gap-3">
-            {showImage&&avatarSrc&&<img src={avatarSrc} alt={personName??''} className="w-12 h-12 rounded-full object-cover" loading="lazy" decoding="async"/>}
+            {showImage&&avatarSrc&&<img src={avatarSrc} alt={personName??''} className="w-12 h-12 rounded-full object-cover"/>}
             <div className="text-left">
               {personName&&<p style={{fontFamily:F,fontSize:'0.9375rem',fontWeight:600,color:'var(--jio-color-heading)',margin:0}}>{personName}</p>}
               {showDesignation&&designation&&<p style={{fontFamily:F,fontSize:'0.8125rem',color:'#6B7280',margin:0}}>{designation}</p>}

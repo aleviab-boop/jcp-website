@@ -568,8 +568,8 @@ const CASE_STUDIES = [
   {
     id: "jiomart",
     brand: "JioMart",
-    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_cc56ebf3_11c82c3d.webp",
-    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_d764985b_1c745663.webp",
+    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_cc56ebf3.png",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_d764985b.png",
     logoHeight: 32,
     industry: "Grocery & Quick Commerce",
     accent: BRAND_ACCENT.JioMart,
@@ -596,8 +596,8 @@ const CASE_STUDIES = [
   {
     id: "tira",
     brand: "Tira Beauty",
-    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_9105094d_c78e3f12.webp",
-    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_e4bc4377_06dadbe3.webp",
+    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_9105094d.png",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_e4bc4377.png",
     logoHeight: 26,
     industry: "Omnichannel Beauty Retail",
     accent: BRAND_ACCENT.Tira,
@@ -624,8 +624,8 @@ const CASE_STUDIES = [
   {
     id: "ajio",
     brand: "Ajio",
-    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b8d7f993_4bb3acfa.webp",
-    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6_a6ea5d3c.webp",
+    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b8d7f993.jpg",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6.png",
     logoHeight: 28,
     industry: "Fashion E-Commerce Marketplace",
     accent: BRAND_ACCENT.Ajio,
@@ -652,8 +652,8 @@ const CASE_STUDIES = [
   {
     id: "netmeds",
     brand: "Netmeds",
-    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_71a1db42_1b8be4de.webp",
-    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_b9181a92_d143daa2.webp",
+    logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_71a1db42.png",
+    logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_b9181a92.png",
     logoHeight: 36,
     industry: "Online Pharmacy & Healthcare",
     accent: BRAND_ACCENT.Netmeds,
@@ -715,7 +715,7 @@ function CaseStudyCardInner({ study, index }: { study: typeof CASE_STUDIES[0]; i
           <div className="mb-5 flex items-center gap-4">
             <div className="rounded-2xl p-3 border" style={{ background: accent.bg, borderColor: accent.border }}>
               <img src={study.logo} alt={study.brand}
-                style={{ height: study.logoHeight, maxWidth: 140, objectFit: "contain", display: "block" }} loading="lazy" decoding="async" />
+                style={{ height: study.logoHeight, maxWidth: 140, objectFit: "contain", display: "block" }} />
             </div>
             <div>
               <div className="text-xs text-gray-400 font-medium">{study.industry}</div>
@@ -994,7 +994,7 @@ function CaseStudiesHero() {
                 style={{ background: "rgba(255,255,255,0.85)", borderColor: "rgba(54,53,241,0.15)", boxShadow: "0 2px 8px rgba(54,53,241,0.08)" }}
               >
                 <img src={cs.logo} alt={cs.brand}
-                  style={{ height: cs.logoHeight * 0.75, maxWidth: 100, objectFit: "contain" }} loading="lazy" decoding="async" />
+                  style={{ height: cs.logoHeight * 0.75, maxWidth: 100, objectFit: "contain" }} />
               </motion.a>
             ))}
           </div>

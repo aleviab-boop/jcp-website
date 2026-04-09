@@ -23,13 +23,13 @@ export function ContactUs({ type='trusted', device='desktop', image, partnerLogo
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           {/* Left image panel */}
           <div className="relative rounded-3xl overflow-hidden" style={{minHeight:480,background:'var(--jio-color-heading)'}}>
-            {image&&<img src={image} alt="Contact" className="absolute inset-0 w-full h-full object-cover opacity-60" loading="lazy" decoding="async"/>}
+            {image&&<img src={image} alt="Contact" className="absolute inset-0 w-full h-full object-cover opacity-60"/>}
             <div className="relative z-10 p-8 sm:p-10 flex flex-col justify-between h-full" style={{minHeight:480}}>
               {overlayTitle&&<div>
                 <h2 style={{fontFamily:F,fontSize:'clamp(1.5rem,3vw,2.25rem)',fontWeight:500,lineHeight:1.2,letterSpacing:'-0.02em',color:'#fff',margin:'0 0 12px'}}>{overlayTitle}</h2>
                 {overlayBody&&<p style={{fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'rgba(255,255,255,0.7)'}}>{overlayBody}</p>}
               </div>}
-              {type==='trusted'&&partnerLogos.length>0&&<div className="mt-auto pt-8"><p className="mb-4 text-xs font-semibold tracking-widest uppercase" style={{color:'rgba(255,255,255,0.45)'}}>Trusted by</p><div className="flex flex-wrap gap-4">{partnerLogos.map((logo,i)=><img key={i} src={logo} alt="" style={{height:28,filter:'brightness(0) invert(1)',opacity:0.6}} loading="lazy" decoding="async"/>)}</div></div>}
+              {type==='trusted'&&partnerLogos.length>0&&<div className="mt-auto pt-8"><p className="mb-4 text-xs font-semibold tracking-widest uppercase" style={{color:'rgba(255,255,255,0.45)'}}>Trusted by</p><div className="flex flex-wrap gap-4">{partnerLogos.map((logo,i)=><img key={i} src={logo} alt="" style={{height:28,filter:'brightness(0) invert(1)',opacity:0.6}}/>)}</div></div>}
               {overlayCtaLabel&&overlayCtaHref&&<a href={overlayCtaHref} className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold w-fit" style={{background:'rgba(255,255,255,0.12)',color:'#fff',textDecoration:'none'}}>{overlayCtaLabel}</a>}
             </div>
           </div>

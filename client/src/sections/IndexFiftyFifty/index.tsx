@@ -356,7 +356,7 @@ function FlipCard({ activeId, transitionKey, sections, active }: {
       {/* Dynamic graphic */}
       <div key={`graphic-inner-${displayId}`}>
         {GraphicComponent ? <GraphicComponent /> : (
-          active?.image && <img src={active.image} alt={active.sectionTitle} className="w-full h-full object-cover" loading="lazy" decoding="async" />
+          active?.image && <img src={active.image} alt={active.sectionTitle} className="w-full h-full object-cover" />
         )}
       </div>
     </div>

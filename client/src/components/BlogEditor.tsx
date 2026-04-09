@@ -69,7 +69,7 @@ function MarkdownRenderer({ content }: { content: string }) {
     // Blockquotes
     .replace(/^> (.+)$/gm, '<blockquote class="border-l-4 border-primary pl-4 italic text-muted-foreground my-2">$1</blockquote>')
     // Images
-    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="rounded-lg max-w-full my-3" loading="lazy" decoding="async" />')
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="rounded-lg max-w-full my-3" />')
     // Links
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-primary underline" target="_blank" rel="noopener">$1</a>')
     // Horizontal rule
@@ -201,7 +201,7 @@ export function FeaturedImageUploader({ value, onChange }: { value?: string; onC
       <Label className="text-xs font-medium">Featured Image</Label>
       {value ? (
         <div className="relative group rounded-lg overflow-hidden border bg-muted">
-          <img src={value} alt="Featured" className="w-full h-40 object-cover" loading="lazy" decoding="async" />
+          <img src={value} alt="Featured" className="w-full h-40 object-cover" />
           <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
             <Button type="button" size="sm" variant="secondary" className="h-7 text-xs gap-1" onClick={() => inputRef.current?.click()}>
               <Upload className="w-3.5 h-3.5" /> Replace

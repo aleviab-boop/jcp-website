@@ -149,7 +149,7 @@ function DetailHero({ data }: { data: CaseStudyData }) {
             <div className="mb-6 inline-flex items-center justify-center px-5 py-3 rounded-2xl border"
               style={{ background: "rgba(255,255,255,0.07)", borderColor: "rgba(255,255,255,0.15)" }}>
               <img src={data.logoWhite ?? data.logo} alt={data.brand}
-                style={{ height: data.logoHeight, maxWidth: 160, objectFit: "contain" }} loading="lazy" decoding="async" />
+                style={{ height: data.logoHeight, maxWidth: 160, objectFit: "contain" }} />
             </div>
 
             <div className="flex flex-wrap gap-2 mb-4">

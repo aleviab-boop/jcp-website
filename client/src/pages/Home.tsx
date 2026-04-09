@@ -82,7 +82,7 @@ const cascadeCard = (i: number) => ({
 });
 
 /* Scroll-linked reveal */
-function AutoPlayVideo({ src, webmSrc }: { src: string; webmSrc?: string }) {
+function AutoPlayVideo({ src }: { src: string }) {
   const videoRef = React.useRef<HTMLVideoElement>(null);
   React.useEffect(() => {
     const video = videoRef.current;
@@ -113,7 +113,6 @@ function AutoPlayVideo({ src, webmSrc }: { src: string; webmSrc?: string }) {
         preload="metadata"
         style={{ background: "#000" }}
       >
-        {webmSrc && <source src={webmSrc} type="video/webm" />}
         <source src={src} type="video/mp4" />
         Your browser does not support the video tag.
       </video>
@@ -1987,17 +1986,17 @@ const TESTIMONIALS = [
 const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ";
 const INTEGRATIONS = [
   { name: "Razorpay",         category: "Payments",   logo: `${CDN}/razorpay_98f0cf80.webp` },
-  { name: "Shiprocket",       category: "Logistics",  logo: `${CDN}/shiprocket_c08a3e3c_010f0403.webp` },
+  { name: "Shiprocket",       category: "Logistics",  logo: `${CDN}/shiprocket_c08a3e3c.png` },
   { name: "Salesforce",       category: "CRM",        logo: `${CDN}/salesforce_f9488b54.png` },
-  { name: "SAP",              category: "ERP",        logo: `${CDN}/sap_e95d9dda_56de5292.webp` },
-  { name: "Google Analytics", category: "Analytics",  logo: `${CDN}/google-analytics_96b7aee9_2c28ea5b.webp` },
+  { name: "SAP",              category: "ERP",        logo: `${CDN}/sap_e95d9dda.png` },
+  { name: "Google Analytics", category: "Analytics",  logo: `${CDN}/google-analytics_96b7aee9.png` },
   { name: "WhatsApp Business",category: "Messaging",  logo: `${CDN}/whatsapp-business_b3d8845f.webp` },
   { name: "Delhivery",        category: "Logistics",  logo: `${CDN}/delhivery_fd6c7365.png` },
-  { name: "PayU",             category: "Payments",   logo: `${CDN}/payu_8cdaa61f_01061c27.webp` },
-  { name: "CleverTap",        category: "Marketing",  logo: `${CDN}/clevertap_a926bb89_63683d94.webp` },
-  { name: "Unicommerce",      category: "Inventory",  logo: `${CDN}/unicommerce_a9eb2ab7_f389fa51.webp` },
-  { name: "ONDC",             category: "Network",    logo: `${CDN}/ondc_e18dee5c_c472efa3.webp` },
-  { name: "Meta Ads",         category: "Advertising",logo: `${CDN}/meta-ads_f6d1aea7_ae88662d.webp` },
+  { name: "PayU",             category: "Payments",   logo: `${CDN}/payu_8cdaa61f.png` },
+  { name: "CleverTap",        category: "Marketing",  logo: `${CDN}/clevertap_a926bb89.jpg` },
+  { name: "Unicommerce",      category: "Inventory",  logo: `${CDN}/unicommerce_a9eb2ab7.png` },
+  { name: "ONDC",             category: "Network",    logo: `${CDN}/ondc_e18dee5c.jpg` },
+  { name: "Meta Ads",         category: "Advertising",logo: `${CDN}/meta-ads_f6d1aea7.png` },
 ];
 
 const AI_VALUE_ITEMS = [
@@ -2021,10 +2020,10 @@ const USE_CASES = [
 ];
 
 const CASE_STUDIES = [
-  { brand: "JioMart", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_cc56ebf3_11c82c3d.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_d764985b_1c745663.webp", logoHeight: 36, outcome: "Scaled to 200+ cities with unified commerce operations and AI-powered demand forecasting.", metrics: ["200+ cities", "3× order growth", "99.9% uptime"] },
-  { brand: "Tira Beauty", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_9105094d_c78e3f12.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_e4bc4377_06dadbe3.webp", logoHeight: 28, outcome: "Launched omnichannel beauty retail with personalised recommendations driving 40% repeat purchases.", metrics: ["40% repeat rate", "2.5× AOV lift", "50+ stores"] },
-  { brand: "Ajio", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b8d7f993_4bb3acfa.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6_a6ea5d3c.webp", logoHeight: 32, outcome: "Transformed marketplace operations with intelligent order routing and automated seller management.", metrics: ["10K+ sellers", "99.2% SLA", "25% cost reduction"] },
-  { brand: "Netmeds", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_71a1db42_1b8be4de.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_b9181a92_d143daa2.webp", logoHeight: 40, outcome: "Enabled hyperlocal pharmacy delivery with real-time inventory sync across 1,000+ partner stores.", metrics: ["1,000+ stores", "30-min delivery", "95% fill rate"] },
+  { brand: "JioMart", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_cc56ebf3.png", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_d764985b.png", logoHeight: 36, outcome: "Scaled to 200+ cities with unified commerce operations and AI-powered demand forecasting.", metrics: ["200+ cities", "3× order growth", "99.9% uptime"] },
+  { brand: "Tira Beauty", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_9105094d.png", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_e4bc4377.png", logoHeight: 28, outcome: "Launched omnichannel beauty retail with personalised recommendations driving 40% repeat purchases.", metrics: ["40% repeat rate", "2.5× AOV lift", "50+ stores"] },
+  { brand: "Ajio", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b8d7f993.jpg", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6.png", logoHeight: 32, outcome: "Transformed marketplace operations with intelligent order routing and automated seller management.", metrics: ["10K+ sellers", "99.2% SLA", "25% cost reduction"] },
+  { brand: "Netmeds", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_71a1db42.png", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_b9181a92.png", logoHeight: 40, outcome: "Enabled hyperlocal pharmacy delivery with real-time inventory sync across 1,000+ partner stores.", metrics: ["1,000+ stores", "30-min delivery", "95% fill rate"] },
 ];
 
 const ENTERPRISE_TRUST = [
@@ -2828,26 +2827,22 @@ export default function Home() {
           HERO — Full-bleed video background (jiocommerce.io style)
          ══════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden min-h-screen flex flex-col justify-center" style={{ background: '#0a0f28' }}>
-        {/* Background video — desktop (WebM primary, MP4 fallback) */}
+        {/* Background video — desktop */}
         <video
           className="absolute inset-0 w-full h-full object-cover hidden md:block"
+          src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-desktop_49c6ea13.mp4"
           autoPlay muted loop playsInline
           style={{ opacity: 0.85 }}
           aria-hidden="true"
-        >
-          <source src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-desktop_8a9d9d38.webm" type="video/webm" />
-          <source src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-desktop_49c6ea13.mp4" type="video/mp4" />
-        </video>
-        {/* Background video — mobile (WebM primary, MP4 fallback) */}
+        />
+        {/* Background video — mobile */}
         <video
           className="absolute inset-0 w-full h-full object-cover md:hidden"
+          src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-mobile_4870fe61.mp4"
           autoPlay muted loop playsInline
           style={{ opacity: 0.85 }}
           aria-hidden="true"
-        >
-          <source src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-mobile_2e371792.webm" type="video/webm" />
-          <source src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-mobile_4870fe61.mp4" type="video/mp4" />
-        </video>
+        />
         {/* Dark gradient overlay for text readability */}
         <div
           className="absolute inset-0"
@@ -3004,8 +2999,6 @@ export default function Home() {
                       parent.appendChild(span);
                     }
                   }}
-                  loading="lazy"
-                  decoding="async"
                 />
               </motion.div>
             ))}
@@ -3061,7 +3054,7 @@ export default function Home() {
                   LIVE
                 </motion.div>
               </div>
-              <AutoPlayVideo src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiocommerce-intro_cb4a6e1d.mp4" webmSrc="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/Jiocommerce_Platform_1080P_7a5babcd.webm" />
+              <AutoPlayVideo src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiocommerce-intro_cb4a6e1d.mp4" />
             </motion.div>
             <div className="flex flex-wrap items-center justify-center gap-8 mt-8">
               {[
@@ -3367,27 +3360,27 @@ export default function Home() {
         columnsPerRow={3}
         cards={[
           {
-            icon: <img src={`${CDN}/razorpay_98f0cf80.webp`} alt="Razorpay" style={{ width: 32, height: 32, objectFit: "contain" }} loading="lazy" decoding="async" />,
+            icon: <img src={`${CDN}/razorpay_98f0cf80.webp`} alt="Razorpay" style={{ width: 32, height: 32, objectFit: "contain" }} />,
             label: "Razorpay",
             paragraph: "Seamless payment processing with UPI, cards, wallets, and BNPL — all in one integration.",
           },
           {
-            icon: <img src={`${CDN}/shiprocket_c08a3e3c_010f0403.webp`} alt="Shiprocket" style={{ width: 32, height: 32, objectFit: "contain" }} loading="lazy" decoding="async" />,
+            icon: <img src={`${CDN}/shiprocket_c08a3e3c.png`} alt="Shiprocket" style={{ width: 32, height: 32, objectFit: "contain" }} />,
             label: "Shiprocket",
             paragraph: "Multi-carrier shipping with real-time tracking, NDR management, and automated returns.",
           },
           {
-            icon: <img src={`${CDN}/salesforce_f9488b54.png`} alt="Salesforce" style={{ width: 32, height: 32, objectFit: "contain" }} loading="lazy" decoding="async" />,
+            icon: <img src={`${CDN}/salesforce_f9488b54.png`} alt="Salesforce" style={{ width: 32, height: 32, objectFit: "contain" }} />,
             label: "Salesforce",
             paragraph: "Bi-directional CRM sync for unified customer profiles, order history, and loyalty data.",
           },
           {
-            icon: <img src={`${CDN}/sap_e95d9dda_56de5292.webp`} alt="SAP" style={{ width: 32, height: 32, objectFit: "contain" }} loading="lazy" decoding="async" />,
+            icon: <img src={`${CDN}/sap_e95d9dda.png`} alt="SAP" style={{ width: 32, height: 32, objectFit: "contain" }} />,
             label: "SAP",
             paragraph: "ERP integration for finance, procurement, and supply chain — no double-entry required.",
           },
           {
-            icon: <img src={`${CDN}/whatsapp-business_b3d8845f.webp`} alt="WhatsApp Business" style={{ width: 32, height: 32, objectFit: "contain" }} loading="lazy" decoding="async" />,
+            icon: <img src={`${CDN}/whatsapp-business_b3d8845f.webp`} alt="WhatsApp Business" style={{ width: 32, height: 32, objectFit: "contain" }} />,
             label: "WhatsApp Business",
             paragraph: "Order updates, abandoned cart recovery, and customer support via WhatsApp.",
           },
@@ -3581,7 +3574,7 @@ export default function Home() {
                     <Card className="group liquis-card overflow-hidden cursor-pointer h-full glass-card glass-shimmer">
                       <div className="overflow-hidden relative rounded-t-2xl h-48" style={{ background: "#0a0a1a" }}>
                         {post.featuredImageUrl ? (
-                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover block transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy" decoding="async" />
+                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover block transition-transform duration-700 ease-out group-hover:scale-105" />
                         ) : (
                           <div className="flex flex-col items-center justify-center gap-2 h-full" style={{ background: "linear-gradient(135deg, rgba(54,53,241,0.12), rgba(139,92,246,0.08))" }}>
                             <BarChart3 className="w-10 h-10" style={{ color: "#3635F1" }} />

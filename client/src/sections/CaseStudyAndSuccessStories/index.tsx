@@ -472,7 +472,7 @@ function FlipCardContent({ card, device, activeIdx, F }: { card: any; device: st
         <div key={`auth-${contentKey}`} className="flex items-center gap-3 mb-6" style={{
           animation: 'flipCardSwoopAuth 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.3s both',
         }}>
-          {(card as any).avatar && <img src={(card as any).avatar} alt={(card as any).author} className="w-10 h-10 rounded-full object-cover" loading="lazy" decoding="async" />}
+          {(card as any).avatar && <img src={(card as any).avatar} alt={(card as any).author} className="w-10 h-10 rounded-full object-cover" />}
           <div>
             <p style={{fontFamily:F,fontSize:'0.875rem',fontWeight:600,color:'#fff',margin:0}}>{(card as any).author}</p>
             {(card as any).role && <p style={{fontFamily:F,fontSize:'0.75rem',color:'rgba(255,255,255,0.5)',margin:0}}>{(card as any).role}</p>}

@@ -1,11 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-/* Admin/blog editor CSS — imported globally so Vite bundles them into the main
-   CSS file rather than placing them in __vite__mapDeps. This prevents Vite from
-   putting __vite__preloadHelper inside the 11MB admin-editor JS chunk, which
-   would force a static import of the entire chunk on every page load. */
-@import "@uiw/react-md-editor/markdown-editor.css";
-@import "@uiw/react-markdown-preview/markdown.css";
 
 @custom-variant dark (&:is(.dark *));
 

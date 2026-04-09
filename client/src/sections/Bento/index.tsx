@@ -31,7 +31,7 @@ export function Bento({ device='desktop', grid='assymetric-horizontal', showHead
         <div className={`grid ${gridClass} gap-5`}>
           {cards.map((card,i)=>(
             <div key={i} className={`flex flex-col rounded-2xl overflow-hidden bg-white border border-[#E5E7EB] hover:shadow-md transition-shadow ${getSpan(card.imageSize,i)}`}>
-              {card.image&&<div className="w-full overflow-hidden" style={{height:card.imageSize==='portrait'?320:200}}><img src={card.image} alt={card.subtitle} className="w-full h-full object-cover" loading="lazy" decoding="async"/></div>}
+              {card.image&&<div className="w-full overflow-hidden" style={{height:card.imageSize==='portrait'?320:200}}><img src={card.image} alt={card.subtitle} className="w-full h-full object-cover"/></div>}
               <div className="flex flex-col gap-2 p-6 flex-1">
                 <h3 style={{fontFamily:F,fontSize:'1.0625rem',fontWeight:600,lineHeight:1.35,letterSpacing:'-0.01em',color:'var(--jio-color-heading)',margin:0}}>{card.subtitle}</h3>
                 <p style={{fontFamily:F,fontSize:'0.875rem',lineHeight:1.6,color:'var(--jio-color-body)',margin:0}}>{card.body}</p>

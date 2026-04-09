@@ -95,7 +95,7 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
           </div>}
         </div>}
         <div className={`grid ${hasImage?'grid-cols-1 lg:grid-cols-2 gap-12 items-start':'grid-cols-1'}`}>
-          {hasImage&&imagePosition==='left'&&<div className="rounded-2xl overflow-hidden img-hover-scale" style={{...imageRevealStyle, borderRadius:20}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block" loading="lazy" decoding="async"/></div>}
+          {hasImage&&imagePosition==='left'&&<div className="rounded-2xl overflow-hidden img-hover-scale" style={{...imageRevealStyle, borderRadius:20}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
           <div className="flex flex-col">
             {showSubsectionTitle&&subsectionTitle&&<h3 className="mb-4" style={{...reveal(0.1), fontFamily:F,fontSize:'1.125rem',fontWeight:600,color:'var(--jio-color-heading)'}}>{subsectionTitle}</h3>}
             <div className="flex flex-col">
@@ -152,7 +152,7 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
             </div>
             {showButton&&buttonCta&&<div className="mt-6" style={reveal(0.3)}><JioButton type="primary" size="medium" label={buttonCta.label} href={buttonCta.href} /></div>}
           </div>
-          {hasImage&&imagePosition!=='left'&&<div className="rounded-2xl overflow-hidden img-hover-scale" style={{...imageRevealStyle, borderRadius:20}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block" loading="lazy" decoding="async"/></div>}
+          {hasImage&&imagePosition!=='left'&&<div className="rounded-2xl overflow-hidden img-hover-scale" style={{...imageRevealStyle, borderRadius:20}}><img src={image!.src} alt={image!.alt} className="w-full h-auto block"/></div>}
         </div>
       </div>
     </section>

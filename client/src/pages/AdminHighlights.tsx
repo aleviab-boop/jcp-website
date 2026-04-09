@@ -139,7 +139,7 @@ export default function AdminHighlights() {
                       src={h.imageUrl}
                       alt={h.title}
                       className="w-full h-full object-cover"
-                      style={{ minHeight: "90px", maxHeight: "110px" }} loading="lazy" decoding="async"
+                      style={{ minHeight: "90px", maxHeight: "110px" }}
                     />
                   </div>
                 )}
@@ -264,7 +264,7 @@ export default function AdminHighlights() {
                 placeholder="https://cdn.example.com/image.png"
               />
               {editForm.imageUrl && (
-                <img src={editForm.imageUrl} alt="preview" className="mt-2 rounded h-20 object-cover" loading="lazy" decoding="async" />
+                <img src={editForm.imageUrl} alt="preview" className="mt-2 rounded h-20 object-cover" />
               )}
             </div>
             <div className="grid grid-cols-2 gap-3">
