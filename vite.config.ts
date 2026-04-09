@@ -150,6 +150,8 @@ function vitePluginManusDebugCollector(): Plugin {
   };
 }
 
+
+
 const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector()];
 
 export default defineConfig({
@@ -174,6 +176,11 @@ export default defineConfig({
     // Lazy chunks still load on demand; we just don't eagerly preload all of them.
     // Build: 2026-04-09 (forced fresh deployment)
     modulePreload: false,
+    // Bundle all CSS into a single file so admin-editor.css is NOT in __vite__mapDeps.
+    // Without this, Vite places __vite__preloadHelper inside the 11MB admin-editor JS chunk
+    // because admin-editor.css is the only CSS in mapDeps, forcing a static import of the
+    // entire 11MB chunk on every page load.
+    cssCodeSplit: false,
     rollupOptions: {
       output: {
         manualChunks(id) {
