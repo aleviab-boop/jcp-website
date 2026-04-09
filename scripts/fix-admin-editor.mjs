@@ -127,8 +127,11 @@ for (const fileName of allFiles) {
           : def;
         replacements.push(renamed);
       } else if (expName === '_') {
-        // Preload helper stub: returns resolved promise, accepts (deps, importFn) args
-        replacements.push(`function ${localAlias}(e,n){return Promise.resolve()}`);
+        // Preload helper stub: must call e() (the import function) and return its promise.
+        // The real __vite__preload signature is (importFn, deps) — it preloads deps then
+        // calls importFn(). Our stub skips preloading but MUST still call importFn so
+        // the dynamic import resolves to the actual module instead of undefined.
+        replacements.push(`function ${localAlias}(e,n){return e()}`);
       } else {
         // No-op stub
         replacements.push(`function ${localAlias}(){}`);

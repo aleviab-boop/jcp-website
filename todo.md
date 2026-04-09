@@ -1545,3 +1545,11 @@
 - [x] Fix: removed streamdown from admin-editor manualChunk so it falls into vendor chunk instead
 - [x] Build verified: all non-admin chunks clean, no static admin-editor imports anywhere
 - [x] Checkpoint saved and published
+
+## Fix Preload Stub Bug in fix-admin-editor Script
+- [x] Diagnosed: preload stub `function F(e,n){return Promise.resolve()}` ignored the import function e()
+- [x] This caused all lazy imports (SolutionsHubGraphic, etc.) to resolve to undefined instead of the actual module
+- [x] Fix: changed stub to `function F(e,n){return e()}` so it calls the import function
+- [x] Fixed in both scripts/fix-admin-editor.mjs and vite.config.ts plugin
+- [x] Build verified: correct stub present, no wrong stub
+- [x] Checkpoint saved and published

@@ -262,7 +262,10 @@ function fixAdminEditorImportsPlugin(): Plugin {
               // For the preload helper (_), use a stub that returns a resolved promise
               // so dynamic imports still work (just without preloading)
               if (expName === '_') {
-                replacements.push(`function ${localAlias}(e,n){return Promise.resolve()}`);
+                // Must call e() (the import function) so dynamic imports resolve to the actual module.
+                // The real __vite__preload(importFn, deps) preloads deps then calls importFn().
+                // Our stub skips preloading but MUST call importFn to avoid undefined module.
+                replacements.push(`function ${localAlias}(e,n){return e()}`);
               } else {
                 replacements.push(`function ${localAlias}(){}`);
               }
