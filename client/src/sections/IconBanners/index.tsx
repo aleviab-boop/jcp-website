@@ -77,7 +77,7 @@ export function IconBanners({
               {/* Image (only-content / with-pointers) */}
               {property !== 'with-icons' && card.image && (
                 <div className="w-full rounded-xl overflow-hidden" style={{ height: 160 }}>
-                  <img src={card.image} alt={card.heading} className="w-full h-full object-cover" />
+                  <img src={card.image} alt={card.heading} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                 </div>
               )}
 

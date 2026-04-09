@@ -64,7 +64,7 @@ export function FeatureSplitSection(props: FeatureSplitSectionProps) {
         <div className={`grid ${hasImage ? 'grid-cols-1 lg:grid-cols-2 gap-12 items-start' : 'grid-cols-1'}`}>
           {hasImage && imagePosition === 'left' && (
             <div className="rounded-2xl overflow-hidden sticky top-24" style={{ borderRadius: 20 }}>
-              <img src={image!.src} alt={image!.alt} className="w-full h-auto block" />
+              <img src={image!.src} alt={image!.alt} className="w-full h-auto block" loading="lazy" decoding="async" />
             </div>
           )}
           <div className="flex flex-col">
@@ -147,7 +147,7 @@ export function FeatureSplitSection(props: FeatureSplitSectionProps) {
           </div>
           {hasImage && imagePosition !== 'left' && (
             <div className="rounded-2xl overflow-hidden sticky top-24" style={{ borderRadius: 20 }}>
-              <img src={image!.src} alt={image!.alt} className="w-full h-auto block" />
+              <img src={image!.src} alt={image!.alt} className="w-full h-auto block" loading="lazy" decoding="async" />
             </div>
           )}
         </div>

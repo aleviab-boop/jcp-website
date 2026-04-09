@@ -134,7 +134,7 @@ export default function Blog() {
                     <div className="grid md:grid-cols-2">
                       <div className="bg-gradient-to-br from-[#3635F1]/10 to-[#6464FF]/10 flex items-center justify-center overflow-hidden">
                         {featured.featuredImageUrl ? (
-                          <img src={featured.featuredImageUrl} alt={featured.title} className="w-full h-auto block group-hover:scale-105 transition-transform duration-300" style={{ minHeight: "160px", objectFit: "contain" }} />
+                          <img src={featured.featuredImageUrl} alt={featured.title} className="w-full h-auto block group-hover:scale-105 transition-transform duration-300" style={{ minHeight: "160px", objectFit: "contain" }} loading="lazy" decoding="async" />
                         ) : (
                           <BarChart3 className="w-16 h-16 text-[#3635F1]/30" />
                         )}
@@ -185,7 +185,7 @@ export default function Blog() {
                     <Card className="group hover:shadow-lg transition-all duration-300 border-border/50 overflow-hidden cursor-pointer h-full">
                       <div className="bg-gradient-to-br from-[#3635F1]/10 to-[#6464FF]/10 flex items-center justify-center overflow-hidden">
                         {post.featuredImageUrl ? (
-                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-auto block group-hover:scale-105 transition-transform duration-300" style={{ objectFit: "contain" }} />
+                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-auto block group-hover:scale-105 transition-transform duration-300" style={{ objectFit: "contain" }} loading="lazy" decoding="async" />
                         ) : (
                           <BarChart3 className="w-10 h-10 text-[#3635F1]/20" />
                         )}

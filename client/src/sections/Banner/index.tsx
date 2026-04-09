@@ -127,7 +127,7 @@ export function Banner(props: BannerProps) {
             </div>
             {showImage && imageSrc && imagePosition !== 'none' && (
               <div className={`flex-shrink-0 ${isImgBottom ? 'w-full' : 'w-full lg:w-1/2'} rounded-2xl overflow-hidden img-hover-scale`} style={imgReveal}>
-                <img src={imageSrc} alt={heading || ''} className="w-full h-auto block" />
+                <img src={imageSrc} alt={heading || ''} className="w-full h-auto block" loading="lazy" decoding="async" />
               </div>
             )}
           </div>

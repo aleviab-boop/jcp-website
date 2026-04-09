@@ -3004,6 +3004,8 @@ export default function Home() {
                       parent.appendChild(span);
                     }
                   }}
+                  loading="lazy"
+                  decoding="async"
                 />
               </motion.div>
             ))}
@@ -3365,27 +3367,27 @@ export default function Home() {
         columnsPerRow={3}
         cards={[
           {
-            icon: <img src={`${CDN}/razorpay_98f0cf80.webp`} alt="Razorpay" style={{ width: 32, height: 32, objectFit: "contain" }} />,
+            icon: <img src={`${CDN}/razorpay_98f0cf80.webp`} alt="Razorpay" style={{ width: 32, height: 32, objectFit: "contain" }} loading="lazy" decoding="async" />,
             label: "Razorpay",
             paragraph: "Seamless payment processing with UPI, cards, wallets, and BNPL — all in one integration.",
           },
           {
-            icon: <img src={`${CDN}/shiprocket_c08a3e3c_010f0403.webp`} alt="Shiprocket" style={{ width: 32, height: 32, objectFit: "contain" }} />,
+            icon: <img src={`${CDN}/shiprocket_c08a3e3c_010f0403.webp`} alt="Shiprocket" style={{ width: 32, height: 32, objectFit: "contain" }} loading="lazy" decoding="async" />,
             label: "Shiprocket",
             paragraph: "Multi-carrier shipping with real-time tracking, NDR management, and automated returns.",
           },
           {
-            icon: <img src={`${CDN}/salesforce_f9488b54.png`} alt="Salesforce" style={{ width: 32, height: 32, objectFit: "contain" }} />,
+            icon: <img src={`${CDN}/salesforce_f9488b54.png`} alt="Salesforce" style={{ width: 32, height: 32, objectFit: "contain" }} loading="lazy" decoding="async" />,
             label: "Salesforce",
             paragraph: "Bi-directional CRM sync for unified customer profiles, order history, and loyalty data.",
           },
           {
-            icon: <img src={`${CDN}/sap_e95d9dda_56de5292.webp`} alt="SAP" style={{ width: 32, height: 32, objectFit: "contain" }} />,
+            icon: <img src={`${CDN}/sap_e95d9dda_56de5292.webp`} alt="SAP" style={{ width: 32, height: 32, objectFit: "contain" }} loading="lazy" decoding="async" />,
             label: "SAP",
             paragraph: "ERP integration for finance, procurement, and supply chain — no double-entry required.",
           },
           {
-            icon: <img src={`${CDN}/whatsapp-business_b3d8845f.webp`} alt="WhatsApp Business" style={{ width: 32, height: 32, objectFit: "contain" }} />,
+            icon: <img src={`${CDN}/whatsapp-business_b3d8845f.webp`} alt="WhatsApp Business" style={{ width: 32, height: 32, objectFit: "contain" }} loading="lazy" decoding="async" />,
             label: "WhatsApp Business",
             paragraph: "Order updates, abandoned cart recovery, and customer support via WhatsApp.",
           },
@@ -3579,7 +3581,7 @@ export default function Home() {
                     <Card className="group liquis-card overflow-hidden cursor-pointer h-full glass-card glass-shimmer">
                       <div className="overflow-hidden relative rounded-t-2xl h-48" style={{ background: "#0a0a1a" }}>
                         {post.featuredImageUrl ? (
-                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover block transition-transform duration-700 ease-out group-hover:scale-105" />
+                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover block transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy" decoding="async" />
                         ) : (
                           <div className="flex flex-col items-center justify-center gap-2 h-full" style={{ background: "linear-gradient(135deg, rgba(54,53,241,0.12), rgba(139,92,246,0.08))" }}>
                             <BarChart3 className="w-10 h-10" style={{ color: "#3635F1" }} />

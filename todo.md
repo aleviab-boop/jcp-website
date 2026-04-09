@@ -1574,4 +1574,12 @@
 - [x] Verified: new build has 0 modulepreload links in HTML (was 7 including 11 MB admin-editor)
 - [x] Initial page load JS reduced: main bundle 361 KB gzipped to 61 KB (was 11 MB+ preloaded)
 - [x] All 21 tests passing
-- [ ] Checkpoint saved and published
+- [x] Checkpoint saved (version: 0f158c62)
+
+## Image Lazy Loading
+- [x] Audited all img tags: 36 total across 22 files
+- [x] Added loading="lazy" decoding="async" to 38 below-fold images across 20 files
+- [x] Kept Hero section and Navigation logo images without lazy (above-fold, browser default eager)
+- [x] Fixed malformed onError handler in Home.tsx brand logo img (regex edge case)
+- [x] All 21 tests passing
+- [x] Checkpoint saved

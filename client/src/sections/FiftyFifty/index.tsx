@@ -115,7 +115,7 @@ export function FiftyFifty({ imagePosition='right', device='desktop', showHeader
           {/* Image / imageNode side with parallax + clip-path wipe */}
           {hasMedia&&<div className={`relative ${imageOrder}`} style={mediaStyle}>
             <div ref={parallaxRef} className="rounded-3xl overflow-hidden relative img-hover-scale glass-card" style={{borderRadius:24}}>
-              {imageNode ? imageNode : <img src={image} alt={title} className="w-full h-auto block"/>}
+              {imageNode ? imageNode : <img src={image} alt={title} className="w-full h-auto block" loading="lazy" decoding="async"/>}
               {overlays}
             </div>
             {floatingBadge}

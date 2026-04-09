@@ -715,7 +715,7 @@ function CaseStudyCardInner({ study, index }: { study: typeof CASE_STUDIES[0]; i
           <div className="mb-5 flex items-center gap-4">
             <div className="rounded-2xl p-3 border" style={{ background: accent.bg, borderColor: accent.border }}>
               <img src={study.logo} alt={study.brand}
-                style={{ height: study.logoHeight, maxWidth: 140, objectFit: "contain", display: "block" }} />
+                style={{ height: study.logoHeight, maxWidth: 140, objectFit: "contain", display: "block" }} loading="lazy" decoding="async" />
             </div>
             <div>
               <div className="text-xs text-gray-400 font-medium">{study.industry}</div>
@@ -994,7 +994,7 @@ function CaseStudiesHero() {
                 style={{ background: "rgba(255,255,255,0.85)", borderColor: "rgba(54,53,241,0.15)", boxShadow: "0 2px 8px rgba(54,53,241,0.08)" }}
               >
                 <img src={cs.logo} alt={cs.brand}
-                  style={{ height: cs.logoHeight * 0.75, maxWidth: 100, objectFit: "contain" }} />
+                  style={{ height: cs.logoHeight * 0.75, maxWidth: 100, objectFit: "contain" }} loading="lazy" decoding="async" />
               </motion.a>
             ))}
           </div>

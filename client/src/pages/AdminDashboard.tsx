@@ -2012,7 +2012,7 @@ function TrustedBrandsSection() {
           <Card key={brand.id} className={`relative group ${!brand.isActive ? 'opacity-50' : ''}`}>
             <CardContent className="p-3 flex flex-col items-center gap-2">
               {brand.logoUrl ? (
-                <img src={brand.logoUrl} alt={brand.name} className="h-8 w-auto max-w-[80px] object-contain" />
+                <img src={brand.logoUrl} alt={brand.name} className="h-8 w-auto max-w-[80px] object-contain" loading="lazy" decoding="async" />
               ) : (
                 <div className="h-8 flex items-center justify-center">
                   <Globe className="w-6 h-6 text-muted-foreground" />
@@ -2064,7 +2064,7 @@ function TrustedBrandsSection() {
             <div className="space-y-3">
               <div><Label>Brand Name *</Label><Input value={editBrand.name} onChange={e => setEditBrand((b: any) => ({ ...b, name: e.target.value }))} className="mt-1" /></div>
               <div><Label>Logo URL</Label><Input value={editBrand.logoUrl ?? ""} onChange={e => setEditBrand((b: any) => ({ ...b, logoUrl: e.target.value }))} placeholder="https://cdn.example.com/logo.png" className="mt-1" /></div>
-              {editBrand.logoUrl && <img src={editBrand.logoUrl} alt="preview" className="h-10 object-contain" />}
+              {editBrand.logoUrl && <img src={editBrand.logoUrl} alt="preview" className="h-10 object-contain" loading="lazy" decoding="async" />}
               <div><Label>Website URL</Label><Input value={editBrand.websiteUrl ?? ""} onChange={e => setEditBrand((b: any) => ({ ...b, websiteUrl: e.target.value }))} className="mt-1" /></div>
               <div><Label>Display Order</Label><Input type="number" value={editBrand.displayOrder ?? 0} onChange={e => setEditBrand((b: any) => ({ ...b, displayOrder: parseInt(e.target.value) || 0 }))} className="mt-1 w-24" /></div>
             </div>

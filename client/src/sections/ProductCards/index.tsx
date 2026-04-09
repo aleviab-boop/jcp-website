@@ -73,7 +73,7 @@ function FlipProductCard({ card, index, visible }: { card: any; index: number; v
         <div className="product-flip-face product-flip-front glass-card glass-shimmer">
           {card.showImage !== false && card.image && (
             <div className="w-full overflow-hidden" style={{ height: 180, background: 'var(--jio-color-bg-soft)', borderRadius: '16px 16px 0 0' }}>
-              <img src={card.image} alt={card.title} className="w-full h-full object-cover" />
+              <img src={card.image} alt={card.title} className="w-full h-full object-cover" loading="lazy" decoding="async" />
             </div>
           )}
           <div className="flex flex-col gap-3 p-6 flex-1">
