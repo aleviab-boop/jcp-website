@@ -79,8 +79,17 @@ for (const [exportName, localName] of Object.entries(exportedVars)) {
 }
 
 // Step 4: Fix each chunk that imports from admin-editor
+const adminFileEscaped = adminFile.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Pattern for named imports: import{g}from"./admin-editor-xxx.js";
 const importPattern = new RegExp(
-  `import\\{([^}]+)\\}from"\\./` + adminFile.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + `";`,
+  `import\\{([^}]+)\\}from"\\./${adminFileEscaped}";`,
+  'g'
+);
+
+// Pattern for side-effect imports: import"./admin-editor-xxx.js";
+const sideEffectPattern = new RegExp(
+  `import"\./${adminFileEscaped}";`,
   'g'
 );
 
@@ -94,7 +103,13 @@ for (const fileName of allFiles) {
 
   if (!original.includes(adminFile)) continue; // fast skip
 
-  const fixed = original.replace(importPattern, (_match, imports) => {
+  // First remove side-effect imports (no named bindings needed)
+  let fixed = original.replace(sideEffectPattern, () => {
+    console.log(`[fix-admin-editor] Removed side-effect import in: ${fileName}`);
+    return ''; // just remove it
+  });
+
+  fixed = fixed.replace(importPattern, (_match, imports) => {
     const parts = imports.split(',').map(s => s.trim());
     const replacements = [];
 

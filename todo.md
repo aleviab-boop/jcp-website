@@ -1520,7 +1520,7 @@
 - [x] Optimize Vite build: manualChunks splitting react-core, trpc-query, ui-components, admin-editor, icons, animation, vendor
 - [x] Result: main index bundle reduced from 3,781 KB to 374 KB (90% reduction); homepage gzipped from 848 KB to ~237 KB
 - [x] Admin editor (mermaid + syntax highlighters) isolated to admin-editor chunk — only loads on /admin
-- [ ] Checkpoint saved
+- [x] Checkpoint saved
 
 ## Remove PageLoader Animation
 - [x] Remove PageLoader component function from Home.tsx
@@ -1529,4 +1529,11 @@
 - [x] Remove PageLoader CSS (.jcp-loader, .loader-panel, .loader-counter) from index.css
 - [x] Remove jcp-loaded body class dependency (body.jcp-loaded rules removed)
 - [x] Changed all loaderDone-gated animations to animate immediately
-- [ ] Checkpoint saved
+- [x] Checkpoint saved
+
+## Fix SolutionsHubGraphic Runtime Crash (Published Site)
+- [x] Diagnose TypeError: Cannot read properties of undefined (reading 'SolutionsHubGraphic')
+- [x] Root cause: SolutionsHubGraphic chunk had side-effect-only import of admin-editor (import"./admin-editor-xxx.js")
+- [x] Update scripts/fix-admin-editor.mjs to also remove side-effect-only admin-editor imports
+- [x] Build verified: 61 chunks fixed, zero static admin-editor imports in any non-admin chunk
+- [x] Checkpoint saved and published
