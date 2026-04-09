@@ -1537,3 +1537,11 @@
 - [x] Update scripts/fix-admin-editor.mjs to also remove side-effect-only admin-editor imports
 - [x] Build verified: 61 chunks fixed, zero static admin-editor imports in any non-admin chunk
 - [x] Checkpoint saved and published
+
+## Fix Root Cause: streamdown in admin-editor chunk
+- [x] Diagnosed: streamdown was assigned to admin-editor manualChunk in vite.config.ts
+- [x] DynamicLandingPage, AIChatBox, BlogDetail all import streamdown directly
+- [x] This caused those lazy pages to statically depend on admin-editor (11MB), pulling it in on every page load
+- [x] Fix: removed streamdown from admin-editor manualChunk so it falls into vendor chunk instead
+- [x] Build verified: all non-admin chunks clean, no static admin-editor imports anywhere
+- [x] Checkpoint saved and published

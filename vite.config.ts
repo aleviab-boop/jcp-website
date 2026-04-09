@@ -326,9 +326,11 @@ export default defineConfig({
             return 'ui-components';
           }
           // Heavy admin-only: markdown editor + mermaid + syntax highlighters
-          // Also include streamdown and react-syntax-highlighter here to prevent
-          // them from landing in vendor and pulling in Prism/refractor top-level
-          // side effects before React is initialized.
+          // NOTE: streamdown is intentionally NOT in this list — it is used by
+          // DynamicLandingPage, AIChatBox, and BlogDetail (all lazy-loaded pages).
+          // Putting streamdown here would cause those pages to statically import
+          // the 11 MB admin-editor chunk, crashing the site on every page load.
+          // streamdown falls through to the vendor chunk instead.
           if (
             id.includes('@uiw/react-md-editor') ||
             id.includes('@uiw/react-markdown-preview') ||
@@ -337,7 +339,6 @@ export default defineConfig({
             id.includes('@codemirror') ||
             id.includes('shiki') ||
             id.includes('highlight.js') ||
-            id.includes('streamdown') ||
             id.includes('react-syntax-highlighter') ||
             id.includes('refractor') ||
             id.includes('prismjs') ||
