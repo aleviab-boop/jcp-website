@@ -92,9 +92,12 @@ export function Navigation({
 
   return (
     <header style={{
-      position: sticky ? 'sticky' : 'relative',
+      position: 'fixed',
       top: 0,
+      left: 0,
+      right: 0,
       zIndex: 50,
+      width: '100%',
       fontFamily: F,
       background: '#ffffff',
       borderBottom: '1px solid rgba(229,231,235,0.8)',

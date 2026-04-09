@@ -74,6 +74,8 @@ export default function SiteLayout({ children, className = "" }: SiteLayoutProps
       </div>
 
       <JcpNavigation />
+      {/* Spacer to push content below the fixed navbar (h-16 = 64px) */}
+      <div className="h-16 shrink-0" aria-hidden="true" />
       {/* Main content — no z-index set to avoid creating a stacking context
           that would block backdrop-filter from seeing the orbs */}
       <main className="flex-1 relative">{children}</main>

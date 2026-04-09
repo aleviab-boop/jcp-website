@@ -1579,4 +1579,10 @@
 ## Make Navbar Always Visible (Remove Transparent Mode)
 - [x] Removed all transparent hero logic from Navigation/index.tsx — navbar is always solid white
 - [x] scrolled/transparentHero variables removed; navTextColor always #374151
+- [x] Checkpoint saved and published
+
+## Fix Sticky Navbar While Scrolling
+- [x] Root cause: overflow-x: hidden on html element breaks position: sticky
+- [x] Switched navbar to position: fixed (left:0, right:0, top:0, width:100%)
+- [x] Added h-16 spacer div in SiteLayout.tsx to push content below fixed navbar
 - [ ] Checkpoint saved and published
