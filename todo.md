@@ -1553,3 +1553,12 @@
 - [x] Fixed in both scripts/fix-admin-editor.mjs and vite.config.ts plugin
 - [x] Build verified: correct stub present, no wrong stub
 - [x] Checkpoint saved and published
+
+## Remove Lazy Loading for SVG Graphics (Eliminate Chunk-Splitting Crash)
+- [x] Remove lazy() for IsometricHeroScene, PlatformIsometricGraphic, SolutionsHubGraphic in Home.tsx
+- [x] Replace SolutionsHubGraphic with a simpler inline version if it is too heavy (not needed, 19KB is fine)
+- [x] Simplified vite.config.ts (fixAdminEditorImportsPlugin was already unused in plugins array)
+- [x] Fix-admin-editor script kept in build (vendor has real deps on admin-editor, script stubs them correctly)
+- [x] Fixed preload stub to call e() instead of Promise.resolve() - this was the root crash cause
+- [x] Build verified: 75 chunks clean, preload stub correct, SolutionsHubGraphic not lazy
+- [ ] Checkpoint saved and published

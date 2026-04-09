@@ -1,4 +1,4 @@
-import React, { useRef, useState, useCallback, useEffect, useMemo, lazy, Suspense } from "react";
+import React, { useRef, useState, useCallback, useEffect, useMemo } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { JioButton } from "@/sections/Foundation";
@@ -22,16 +22,10 @@ import {
   DataStream, CornerBrackets, NetworkNodes, StatusBeacon, HexGrid,
   RippleCircle,
 } from "@/components/AnimatedOverlay";
-// Heavy SVG graphics — lazy loaded to reduce initial bundle size
-const IsometricHeroScene = lazy(() =>
-  import("@/components/IsometricHeroScene").then(m => ({ default: m.IsometricHeroScene }))
-);
-const PlatformIsometricGraphic = lazy(() =>
-  import("@/components/PlatformIsometricGraphic").then(m => ({ default: m.PlatformIsometricGraphic }))
-);
-const SolutionsHubGraphic = lazy(() =>
-  import("@/components/SolutionsHubGraphic").then(m => ({ default: m.SolutionsHubGraphic }))
-);
+// SVG graphics — direct imports (each <70KB, negligible vs 2.5MB initial load)
+import { IsometricHeroScene } from "@/components/IsometricHeroScene";
+import { PlatformIsometricGraphic } from "@/components/PlatformIsometricGraphic";
+import { SolutionsHubGraphic } from "@/components/SolutionsHubGraphic";
 import { trpc } from "@/lib/trpc";
 import {
   motion, useScroll, useTransform, useInView as useFMInView,
@@ -3180,9 +3174,7 @@ export default function Home() {
               Whether you're scaling a D2C brand or running a multi-vendor marketplace, JCP has a solution built for your needs.
             </p>
           </div>
-          <Suspense fallback={<div style={{ minHeight: 500 }} />}>
-            <SolutionsHubGraphic />
-          </Suspense>
+          <SolutionsHubGraphic />
           <div className="text-center mt-6">
             <Link href="/solutions">
               <Button variant="outline" className="border-indigo-500 text-indigo-600 hover:bg-indigo-50">
@@ -3250,9 +3242,7 @@ export default function Home() {
         title="Built for enterprise commerce at India scale"
         subtext="The platform trusted by 100+ enterprise brands to handle billions of transactions with 99.9% uptime."
         heroGraphic={
-          <Suspense fallback={<div style={{ minHeight: 400 }} />}>
-            <IsometricHeroScene />
-          </Suspense>
+          <IsometricHeroScene />
         }
         hideCards
         columnsPerRow={3}
@@ -3332,9 +3322,7 @@ export default function Home() {
         subtext="JCP unifies e-commerce, in-store, order management, catalog, and warehouse into a single composable platform — built for enterprise scale."
         type="feature"
         imageNode={
-          <Suspense fallback={<div style={{ minHeight: 400 }} />}>
-            <PlatformIsometricGraphic />
-          </Suspense>
+          <PlatformIsometricGraphic />
         }
         showFeatures={false}
         showBottomPadding={false}
