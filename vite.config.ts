@@ -172,6 +172,7 @@ export default defineConfig({
     // Disable automatic modulepreload injection — prevents the 11MB admin-editor chunk
     // (which contains mermaid/shiki/streamdown) from being preloaded on every page.
     // Lazy chunks still load on demand; we just don't eagerly preload all of them.
+    // Build: 2026-04-09 (forced fresh deployment)
     modulePreload: false,
     rollupOptions: {
       output: {
