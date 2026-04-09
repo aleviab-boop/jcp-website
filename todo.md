@@ -1620,3 +1620,13 @@
 - [x] Result: react-core has ZERO imports (no circular dep), vendor imports react-core one-way
 - [x] All 21 tests passing, 0 TypeScript errors
 - [ ] Verify live site renders correctly on all devices after publish
+
+## Blank Page Fix v4 — Mermaid Prism Language Stub
+- [x] Diagnosed: vendor.js crashes because inlined mermaid Prism language function (N3/t$) lacks displayName
+- [x] Diagnosed: refractor calls register(t$) which checks t$.displayName — undefined → throws "Expected function for syntax"
+- [x] Fix: Rollup plugin now provides safe stubs for N3 (mermaid with displayName), HM (Streamdown→null), qve (markdown preview→null)
+- [x] Verified: vendor.js has `function T$(e){}T$.displayName="mermaid";` stub — no crash
+- [x] Verified: All 11 core chunks have zero admin-editor references
+- [x] Verified: No circular dependencies (react-core has zero imports)
+- [x] All 21 tests passing
+- [ ] Verify live site renders correctly on all devices after publish

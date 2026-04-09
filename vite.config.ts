@@ -294,12 +294,34 @@ function fixAdminEditorImportsPlugin(): Plugin {
         let inlineCode = '';
         let allFound = true;
 
+        // These admin-editor exports are DANGEROUS to inline because they have
+        // side effects, need displayName, or are complex components.
+        // We provide safe stubs instead.
+        const STUB_EXPORTS: Record<string, (localName: string) => string> = {
+          // N3 = mermaid Prism language registrar. Refractor calls register(fn)
+          // which checks fn.displayName. Without it, throws "Expected function for syntax".
+          // Stub: a no-op function with displayName so refractor skips registration.
+          'N3': (l) => `function ${l}(e){}${l}.displayName="mermaid";`,
+          // HM = Streamdown component - only needed in admin pages
+          'HM': (l) => `var ${l}=function(){return null};`,
+          // qve = React markdown preview module - only needed in admin pages  
+          'qve': (l) => `var ${l}=Object.freeze({__proto__:null,default:function(){return null}});`,
+        };
+
         for (const { exported, local } of symbolMap) {
           const adminVarName = adminExports[exported];
           if (!adminVarName) {
             console.log(`[fix-admin-editor]   ⚠️ Export '${exported}' not found`);
             allFound = false;
             break;
+          }
+
+          // Check if this export needs a stub instead of inlining
+          if (STUB_EXPORTS[adminVarName]) {
+            const stubCode = STUB_EXPORTS[adminVarName](local);
+            inlineCode += stubCode + '\n';
+            console.log(`[fix-admin-editor]   ✅ Stubbed '${adminVarName}' as '${local}' (${stubCode.length} chars)`);
+            continue;
           }
 
           let funcCode = extractDefinitionFromCode(adminCode, adminVarName);
