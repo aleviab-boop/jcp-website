@@ -84,35 +84,22 @@ export function Navigation({
         domain: (child as any).domain ?? 'all',
       })).filter(item => !activeDomain || categories.length <= 1 || item.domain === activeDomain);
 
-  // ── Transparent hero logic ──
-  // When transparentHero is true and user hasn't scrolled, nav is fully transparent with white text.
-  // Once scrolled OR a mega-menu is open, it transitions to the glass style.
-  const isTransparent = transparentHero && !scrolled && !openLabel && !mobileOpen;
-
-  // Color tokens for transparent vs glass states
-  const navTextColor = isTransparent ? 'rgba(255,255,255,0.9)' : '#374151';
-  const navActiveTextColor = isTransparent ? '#fff' : 'var(--jio-color-primary)';
-  const navActiveBg = isTransparent ? 'rgba(255,255,255,0.12)' : 'var(--jio-color-primary-pale)';
-  const hamburgerStroke = isTransparent ? '#fff' : 'var(--jio-color-heading)';
+  // Navbar is always fully opaque white
+  const navTextColor = '#374151';
+  const navActiveTextColor = 'var(--jio-color-primary)';
+  const navActiveBg = 'var(--jio-color-primary-pale)';
+  const hamburgerStroke = 'var(--jio-color-heading)';
 
   return (
-    <header data-transparent={isTransparent ? 'true' : 'false'} style={{
+    <header style={{
       position: sticky ? 'sticky' : 'relative',
       top: 0,
       zIndex: 50,
       fontFamily: F,
-      background: isTransparent
-        ? 'transparent'
-        : scrolled ? 'rgba(255,255,255,0.98)' : 'rgba(255,255,255,0.92)',
-      backdropFilter: isTransparent ? 'none' : 'blur(20px) saturate(1.5)',
-      WebkitBackdropFilter: isTransparent ? 'none' : 'blur(20px) saturate(1.5)',
-      borderBottom: isTransparent
-        ? '1px solid transparent'
-        : scrolled ? '1px solid rgba(229,231,235,0.8)' : '1px solid rgba(229,231,235,0.6)',
-      boxShadow: isTransparent
-        ? 'none'
-        : scrolled ? '0 1px 12px rgba(54,53,241,0.06)' : '0 1px 8px rgba(0,0,0,0.04)',
-      transition: 'background 0.35s ease, backdrop-filter 0.35s ease, border-bottom 0.35s ease, box-shadow 0.35s ease',
+      background: '#ffffff',
+      borderBottom: '1px solid rgba(229,231,235,0.8)',
+      boxShadow: scrolled ? '0 1px 12px rgba(54,53,241,0.06)' : '0 1px 4px rgba(0,0,0,0.04)',
+      transition: 'box-shadow 0.25s ease',
     }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Logo */}

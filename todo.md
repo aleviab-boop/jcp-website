@@ -1574,4 +1574,9 @@
 ## Fix Navbar Transparency Issue
 - [x] Found Navigation/index.tsx — transparentHero logic was using rgba(255,255,255,0.55) when scrolled
 - [x] Fixed: scrolled state now uses rgba(255,255,255,0.98), non-scrolled uses rgba(255,255,255,0.92)
+- [x] Checkpoint saved and published
+
+## Make Navbar Always Visible (Remove Transparent Mode)
+- [x] Removed all transparent hero logic from Navigation/index.tsx — navbar is always solid white
+- [x] scrolled/transparentHero variables removed; navTextColor always #374151
 - [ ] Checkpoint saved and published
