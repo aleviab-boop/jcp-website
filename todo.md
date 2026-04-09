@@ -1569,4 +1569,9 @@
 - [x] Upload WebP images to CDN (39/39 success)
 - [x] Replace all old image URLs in source code with new WebP URLs (58 replacements across 12 files)
 - [x] Build verified: 6728 modules, no errors, 70 webp references in source
+- [x] Checkpoint saved and published
+
+## Fix Navbar Transparency Issue
+- [x] Found Navigation/index.tsx — transparentHero logic was using rgba(255,255,255,0.55) when scrolled
+- [x] Fixed: scrolled state now uses rgba(255,255,255,0.98), non-scrolled uses rgba(255,255,255,0.92)
 - [ ] Checkpoint saved and published

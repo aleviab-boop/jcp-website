@@ -103,15 +103,15 @@ export function Navigation({
       fontFamily: F,
       background: isTransparent
         ? 'transparent'
-        : scrolled ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.3)',
+        : scrolled ? 'rgba(255,255,255,0.98)' : 'rgba(255,255,255,0.92)',
       backdropFilter: isTransparent ? 'none' : 'blur(20px) saturate(1.5)',
       WebkitBackdropFilter: isTransparent ? 'none' : 'blur(20px) saturate(1.5)',
       borderBottom: isTransparent
         ? '1px solid transparent'
-        : scrolled ? '1px solid rgba(255,255,255,0.5)' : '1px solid transparent',
+        : scrolled ? '1px solid rgba(229,231,235,0.8)' : '1px solid rgba(229,231,235,0.6)',
       boxShadow: isTransparent
         ? 'none'
-        : scrolled ? '0 1px 12px rgba(54,53,241,0.04)' : 'none',
+        : scrolled ? '0 1px 12px rgba(54,53,241,0.06)' : '0 1px 8px rgba(0,0,0,0.04)',
       transition: 'background 0.35s ease, backdrop-filter 0.35s ease, border-bottom 0.35s ease, box-shadow 0.35s ease',
     }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
