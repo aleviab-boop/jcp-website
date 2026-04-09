@@ -1592,3 +1592,16 @@
 - [x] Added willChange:transform + translateZ(0) to OrbitRing, GlowHalo for GPU compositing
 - [x] All 21 tests passing, 0 TypeScript errors
 - [x] Checkpoint saved
+
+## Blank Page Fix — Eliminate All Static admin-editor Imports
+- [x] Diagnosed: vendor.js statically imports admin-editor.js (11 MB) for getDefaultExportFromCjs (pE) and mermaid prism language (N3)
+- [x] Diagnosed: react-core.js statically imports admin-editor.js for getDefaultExportFromCjs (pE)
+- [x] Diagnosed: index.js (main entry) statically imports admin-editor.js for __vite__preloadHelper (te)
+- [x] Diagnosed: AdminDashboard.js, BlogDetail.js, DynamicLandingPage.js also statically import admin-editor
+- [x] Root cause: Rollup places shared CJS helpers in the first chunk that uses them (admin-editor), then all other chunks must statically import admin-editor to get them
+- [x] Fix: Rewrote scripts/fix-preload-helper.mjs to scan ALL chunks for admin-editor static imports and inline the needed functions directly into each chunk
+- [x] Result: 6 chunks fixed, zero static imports of admin-editor from eagerly-loaded chunks
+- [x] Import chain now: index → react-core, vendor, ui-components, icons, animation (no admin-editor!)
+- [x] admin-editor (11 MB) is now truly lazy — only loaded when admin pages are visited
+- [x] All 21 tests passing, 0 TypeScript errors
+- [x] Checkpoint saved and published
