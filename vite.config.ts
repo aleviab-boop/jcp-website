@@ -169,6 +169,10 @@ export default defineConfig({
     emptyOutDir: true,
     // Increase warning threshold — we now use code splitting so individual chunks are smaller
     chunkSizeWarningLimit: 600,
+    // Disable automatic modulepreload injection — prevents the 11MB admin-editor chunk
+    // (which contains mermaid/shiki/streamdown) from being preloaded on every page.
+    // Lazy chunks still load on demand; we just don't eagerly preload all of them.
+    modulePreload: false,
     rollupOptions: {
       output: {
         manualChunks(id) {
@@ -184,7 +188,9 @@ export default defineConfig({
           if (id.includes('@radix-ui') || id.includes('class-variance-authority') || id.includes('clsx') || id.includes('tailwind-merge')) {
             return 'ui-components';
           }
-          // Heavy admin-only: markdown editor + mermaid + syntax highlighters
+          // Heavy admin-only: markdown editor + mermaid + syntax highlighters + streamdown
+          // streamdown statically imports mermaid and shiki, so it must live in this chunk
+          // to prevent these heavy libs from being modulepreloaded on every page
           if (
             id.includes('@uiw/react-md-editor') ||
             id.includes('@uiw/react-markdown-preview') ||
@@ -192,7 +198,16 @@ export default defineConfig({
             id.includes('cytoscape') ||
             id.includes('@codemirror') ||
             id.includes('shiki') ||
-            id.includes('highlight.js')
+            id.includes('highlight.js') ||
+            id.includes('streamdown') ||
+            id.includes('katex') ||
+            id.includes('rehype-katex') ||
+            id.includes('remark-math') ||
+            id.includes('react-markdown') ||
+            id.includes('rehype-raw') ||
+            id.includes('rehype-harden') ||
+            id.includes('remark-gfm') ||
+            id.includes('marked')
           ) {
             return 'admin-editor';
           }

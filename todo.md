@@ -1565,3 +1565,13 @@
 - [x] Updated preload hints to use WOFF2 type and WOFF2 CDN URLs for Regular + Medium
 - [x] Verified fonts render correctly (TypeScript 0 errors, dev server running)
 - [x] Checkpoint saved
+
+## Mobile Loading Fix
+- [x] Investigated: published site was running an older build; root cause was 11 MB admin-editor chunk injected as modulepreload on every page
+- [x] Root cause traced: streamdown (used in BlogDetail + DynamicLandingPage) statically bundles mermaid + shiki, pulling them into admin-editor chunk which Vite preloads for all lazy routes
+- [x] Fix: added streamdown and all its heavy deps (katex, react-markdown, rehype-*, remark-*, marked) to admin-editor manual chunk
+- [x] Fix: set modulePreload: false in vite.config.ts to stop Vite from injecting 11 MB admin-editor as modulepreload on every page
+- [x] Verified: new build has 0 modulepreload links in HTML (was 7 including 11 MB admin-editor)
+- [x] Initial page load JS reduced: main bundle 361 KB gzipped to 61 KB (was 11 MB+ preloaded)
+- [x] All 21 tests passing
+- [ ] Checkpoint saved and published
