@@ -29,7 +29,7 @@ const P = {
 
 /* ─── Canvas ─── */
 const VW = 1100;
-const VH = 820;
+const VH = 870;
 const CX = VW / 2; // 550 — exact center
 
 /* ─── Station data ─── */
@@ -186,6 +186,12 @@ function CentralHub() {
       <line x1={hx} y1={hy - 98} x2={hx} y2={hy - 135} stroke={P.dark2} strokeWidth={2} />
       <circle cx={hx} cy={hy - 137} r={3.5} fill={P.teal} stroke={P.dark1} strokeWidth={1} />
 
+      {/* Hub label */}
+      <text x={hx} y={hy - 160} textAnchor="middle" fill={P.dark1}
+        fontSize={14} fontWeight={800} fontFamily='"Inter", sans-serif'>JCP Platform Hub</text>
+      <text x={hx} y={hy - 146} textAnchor="middle" fill={P.dark3}
+        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Unified commerce engine</text>
+
       {/* Small cubes on disc — symmetrical: 2 left, 2 right */}
       <IsoBox cx={hx - 65} cy={hy + 12} w={12} d={12} h={12} topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
       <IsoBox cx={hx + 65} cy={hy + 12} w={12} d={12} h={12} topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} strokeW={1} />
@@ -252,6 +258,14 @@ function StorefrontStation({ highlighted }: { highlighted: boolean }) {
       {/* Small accent cube */}
       <IsoBox cx={sx - 55} cy={sy + 5} w={9} d={9} h={9}
         topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} strokeW={1} />
+
+      {/* Station label */}
+      <text x={sx} y={sy + 68} textAnchor="middle" fill={P.dark1}
+        fontSize={13} fontWeight={700} fontFamily='"Inter", sans-serif'>D2C Storefront</text>
+      <text x={sx} y={sy + 83} textAnchor="middle" fill={P.dark3}
+        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Launch branded online stores</text>
+      <text x={sx} y={sy + 96} textAnchor="middle" fill={P.dark3}
+        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>with native checkout</text>
     </g>
   );
 }
@@ -322,6 +336,14 @@ function AnalyticsStation({ highlighted }: { highlighted: boolean }) {
       {/* Small accent cube */}
       <IsoBox cx={ax + 55} cy={ay + 5} w={9} d={9} h={9}
         topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
+
+      {/* Station label */}
+      <text x={ax} y={ay + 68} textAnchor="middle" fill={P.dark1}
+        fontSize={13} fontWeight={700} fontFamily='"Inter", sans-serif'>Analytics Dashboard</text>
+      <text x={ax} y={ay + 83} textAnchor="middle" fill={P.dark3}
+        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Real-time insights &amp; AI</text>
+      <text x={ax} y={ay + 96} textAnchor="middle" fill={P.dark3}
+        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>forecasting for growth</text>
     </g>
   );
 }
@@ -381,6 +403,14 @@ function MarketplaceStation({ highlighted }: { highlighted: boolean }) {
         `}
         fill={P.gold} stroke={P.dark1} strokeWidth={1} opacity={0.25}
       />
+
+      {/* Station label */}
+      <text x={mx} y={my + 62} textAnchor="middle" fill={P.dark1}
+        fontSize={13} fontWeight={700} fontFamily='"Inter", sans-serif'>Marketplace Network</text>
+      <text x={mx} y={my + 77} textAnchor="middle" fill={P.dark3}
+        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Multi-vendor B2B &amp; B2C</text>
+      <text x={mx} y={my + 90} textAnchor="middle" fill={P.dark3}
+        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>marketplace at scale</text>
 
       {/* 5 seller nodes — symmetrically placed */}
       {[
