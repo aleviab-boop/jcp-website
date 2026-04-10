@@ -2069,38 +2069,18 @@ const AI_FEATURES = [
 
 function AICommerceDarkCard() {
   const [active, setActive] = useState(0);
-  const [prev, setPrev] = useState<number | null>(null);
-  const [flipping, setFlipping] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useFMInView(ref, { once: true, amount: 0.2 });
-
-  const goTo = (next: number) => {
-    if (flipping || next === active) return;
-    setPrev(active);
-    setFlipping(true);
-    // After exit flip completes, swap active
-    setTimeout(() => {
-      setActive(next);
-      setFlipping(false);
-      setPrev(null);
-    }, 480);
-  };
 
   // Auto-cycle through features
   useEffect(() => {
     const timer = setInterval(() => {
-      if (!flipping) {
-        const next = (active + 1) % AI_FEATURES.length;
-        goTo(next);
-      }
-    }, 3800);
+      setActive(prev => (prev + 1) % AI_FEATURES.length);
+    }, 3500);
     return () => clearInterval(timer);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, flipping]);
+  }, []);
 
   const feat = AI_FEATURES[active];
-  const prevFeat = prev !== null ? AI_FEATURES[prev] : null;
-  const nextPreview = AI_FEATURES[(active + 1) % AI_FEATURES.length];
 
   return (
     <section
@@ -2114,7 +2094,7 @@ function AICommerceDarkCard() {
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 0" }}>
 
         {/* Feature tag pill */}
-        <div style={{ display: "flex", justifyContent: "center", marginBottom: 32 }}>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 24 }}>
           <AnimatePresence mode="wait">
             <motion.div
               key={active}
@@ -2129,10 +2109,11 @@ function AICommerceDarkCard() {
                 background: "rgba(99,100,255,0.18)",
                 border: "1px solid rgba(99,100,255,0.35)",
                 borderRadius: 999,
-                padding: "6px 16px",
+                padding: "6px 14px",
                 color: "#a5b4fc",
                 fontSize: 13,
                 fontWeight: 500,
+                letterSpacing: "0.01em",
               }}
             >
               <Sparkles size={13} />
@@ -2141,144 +2122,169 @@ function AICommerceDarkCard() {
           </AnimatePresence>
         </div>
 
-        {/* 3D Card Stage */}
+        {/* 3D Card Stage — perspective container */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           style={{
-            perspective: "1400px",
-            perspectiveOrigin: "50% 40%",
             position: "relative",
-            height: 300,
+            height: 340,
             marginBottom: 56,
+            perspective: "1200px",
+            perspectiveOrigin: "50% 50%",
           }}
         >
-          {/* Ambient glow */}
+          {/* Background glow */}
           <div style={{
             position: "absolute",
             inset: 0,
-            background: "radial-gradient(ellipse 60% 70% at 50% 60%, rgba(99,100,255,0.15) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse 60% 50% at 50% 60%, rgba(99,100,255,0.18) 0%, transparent 70%)",
             pointerEvents: "none",
           }} />
 
-          {/* Card deck wrapper — centred */}
-          <div style={{
-            position: "absolute",
-            left: "50%",
-            top: "50%",
-            transform: "translate(-50%, -50%)",
-            width: "min(560px, 90vw)",
-            height: 280,
-          }}>
+          {/* Three-panel row */}
+          <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 20, height: "100%" }}>
 
-            {/* STACKED DECK: next card peeking behind-right */}
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                borderRadius: 22,
-                overflow: "hidden",
-                border: "1px solid rgba(255,255,255,0.07)",
-                background: "rgba(255,255,255,0.03)",
-                transform: "translateX(28px) translateY(10px) rotateY(-6deg) scale(0.95)",
-                transformOrigin: "right center",
-                boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
-                zIndex: 1,
-              }}
-            >
-              <img
-                src={nextPreview.image}
-                alt=""
-                style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.45 }}
-              />
-            </div>
-
-            {/* EXITING card: flips left (rotateY 0 → -90deg) */}
-            {flipping && prevFeat && (
-              <motion.div
-                key={`exit-${prev}`}
-                initial={{ rotateY: 0, x: 0, opacity: 1, zIndex: 4 }}
-                animate={{ rotateY: -90, x: -60, opacity: 0, zIndex: 4 }}
-                transition={{ duration: 0.48, ease: [0.4, 0, 0.2, 1] }}
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  borderRadius: 22,
-                  overflow: "hidden",
-                  border: "1px solid rgba(255,255,255,0.12)",
-                  boxShadow: "0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(99,100,255,0.15)",
-                  transformOrigin: "left center",
-                  transformStyle: "preserve-3d",
-                  backfaceVisibility: "hidden",
-                }}
-              >
-                <img
-                  src={prevFeat.image}
-                  alt={prevFeat.title}
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                />
-                <div style={{
-                  position: "absolute",
-                  bottom: 16, right: 16,
-                  background: "rgba(10,22,40,0.85)",
-                  backdropFilter: "blur(12px)",
-                  border: "1px solid rgba(99,100,255,0.3)",
-                  borderRadius: 12,
-                  padding: "10px 16px",
-                  textAlign: "center",
-                }}>
-                  <div style={{ fontSize: 22, fontWeight: 700, color: "#a5b4fc", lineHeight: 1 }}>{prevFeat.stat}</div>
-                  <div style={{ fontSize: 11, color: "rgba(255,255,255,0.55)", marginTop: 2 }}>{prevFeat.statLabel}</div>
-                </div>
-              </motion.div>
-            )}
-
-            {/* ENTERING card: flips in from right (rotateY 90 → 0) */}
+            {/* Left ghost panel — rotated inward for 3D depth */}
             <motion.div
-              key={`enter-${active}`}
-              initial={{ rotateY: flipping ? 90 : 0, x: flipping ? 60 : 0, opacity: flipping ? 0 : 1, zIndex: 3 }}
-              animate={{ rotateY: 0, x: 0, opacity: 1, zIndex: 3 }}
-              transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1], delay: flipping ? 0.08 : 0 }}
+              animate={{ opacity: 0.38, scale: 0.88 }}
               style={{
-                position: "absolute",
-                inset: 0,
-                borderRadius: 22,
+                width: 220,
+                height: 210,
+                borderRadius: 18,
                 overflow: "hidden",
-                border: "1px solid rgba(255,255,255,0.14)",
-                boxShadow: "0 40px 100px rgba(0,0,0,0.65), 0 0 0 1px rgba(99,100,255,0.18), inset 0 1px 0 rgba(255,255,255,0.08)",
+                border: "1px solid rgba(255,255,255,0.08)",
+                background: "rgba(255,255,255,0.04)",
+                flexShrink: 0,
+                transform: "rotateY(18deg) translateX(12px) scale(0.9)",
                 transformOrigin: "right center",
-                transformStyle: "preserve-3d",
-                backfaceVisibility: "hidden",
+                boxShadow: "8px 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05)",
               }}
+              className="hidden md:block"
             >
               <img
-                src={feat.image}
-                alt={feat.title}
+                src={AI_FEATURES[(active + 2) % AI_FEATURES.length].image}
+                alt=""
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
-              {/* Gloss overlay for 3D depth */}
+              {/* Dark tint overlay */}
+              <div style={{ position: "absolute", inset: 0, background: "rgba(10,18,40,0.45)" }} />
+            </motion.div>
+
+            {/* Centre main panel — 3D depth card */}
+            <div style={{ position: "relative", flexShrink: 0, zIndex: 2 }}>
+              {/* Shadow layer 3 (deepest) */}
               <div style={{
                 position: "absolute",
                 inset: 0,
-                background: "linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 50%, rgba(0,0,0,0.15) 100%)",
-                pointerEvents: "none",
+                borderRadius: 22,
+                background: "rgba(60,60,180,0.18)",
+                transform: "translateY(18px) translateX(6px) scale(0.97)",
+                filter: "blur(18px)",
+                zIndex: 0,
               }} />
-              {/* Stat badge */}
+              {/* Shadow layer 2 */}
               <div style={{
                 position: "absolute",
-                bottom: 16, right: 16,
-                background: "rgba(10,22,40,0.88)",
-                backdropFilter: "blur(14px)",
-                border: "1px solid rgba(99,100,255,0.35)",
-                borderRadius: 14,
-                padding: "12px 18px",
-                textAlign: "center",
-                boxShadow: "0 8px 24px rgba(0,0,0,0.4)",
-              }}>
-                <div style={{ fontSize: 24, fontWeight: 700, color: "#a5b4fc", lineHeight: 1 }}>{feat.stat}</div>
-                <div style={{ fontSize: 11, color: "rgba(255,255,255,0.55)", marginTop: 3 }}>{feat.statLabel}</div>
-              </div>
+                inset: 0,
+                borderRadius: 22,
+                background: "rgba(0,0,0,0.55)",
+                transform: "translateY(10px) translateX(3px) scale(0.98)",
+                filter: "blur(10px)",
+                zIndex: 0,
+              }} />
+              {/* Main card */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active}
+                  initial={{ opacity: 0, scale: 0.93, rotateY: -8, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, rotateY: 0, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.93, rotateY: 8, y: -16 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  style={{
+                    position: "relative",
+                    width: "min(520px, 82vw)",
+                    height: 270,
+                    borderRadius: 22,
+                    overflow: "hidden",
+                    border: "1px solid rgba(255,255,255,0.14)",
+                    boxShadow: [
+                      "0 2px 0 rgba(255,255,255,0.08) inset",   /* top edge highlight */
+                      "0 40px 80px rgba(0,0,0,0.7)",             /* deep drop shadow */
+                      "0 0 0 1px rgba(99,100,255,0.2)",          /* indigo ring */
+                      "20px 20px 60px rgba(0,0,0,0.5)",          /* right-bottom depth */
+                    ].join(", "),
+                    transformStyle: "preserve-3d",
+                    zIndex: 1,
+                  }}
+                >
+                  <img
+                    src={feat.image}
+                    alt={feat.title}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                  {/* Top-left gloss streak */}
+                  <div style={{
+                    position: "absolute",
+                    top: 0, left: 0, right: 0,
+                    height: "45%",
+                    background: "linear-gradient(160deg, rgba(255,255,255,0.09) 0%, transparent 60%)",
+                    pointerEvents: "none",
+                  }} />
+                  {/* Bottom vignette */}
+                  <div style={{
+                    position: "absolute",
+                    bottom: 0, left: 0, right: 0,
+                    height: "40%",
+                    background: "linear-gradient(to top, rgba(5,10,30,0.7) 0%, transparent 100%)",
+                    pointerEvents: "none",
+                  }} />
+                  {/* Stat badge — floating with backdrop blur */}
+                  <div style={{
+                    position: "absolute",
+                    bottom: 18,
+                    right: 18,
+                    background: "rgba(8,16,38,0.82)",
+                    backdropFilter: "blur(16px)",
+                    WebkitBackdropFilter: "blur(16px)",
+                    border: "1px solid rgba(99,100,255,0.4)",
+                    borderRadius: 14,
+                    padding: "11px 18px",
+                    textAlign: "center",
+                    boxShadow: "0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08)",
+                  }}>
+                    <div style={{ fontSize: 23, fontWeight: 700, color: "#a5b4fc", lineHeight: 1 }}>{feat.stat}</div>
+                    <div style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", marginTop: 3 }}>{feat.statLabel}</div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Right ghost panel — rotated inward for 3D depth */}
+            <motion.div
+              animate={{ opacity: 0.38, scale: 0.88 }}
+              style={{
+                width: 220,
+                height: 210,
+                borderRadius: 18,
+                overflow: "hidden",
+                border: "1px solid rgba(255,255,255,0.08)",
+                background: "rgba(255,255,255,0.04)",
+                flexShrink: 0,
+                transform: "rotateY(-18deg) translateX(-12px) scale(0.9)",
+                transformOrigin: "left center",
+                boxShadow: "-8px 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05)",
+              }}
+              className="hidden md:block"
+            >
+              <img
+                src={AI_FEATURES[(active + 1) % AI_FEATURES.length].image}
+                alt=""
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
+              {/* Dark tint overlay */}
+              <div style={{ position: "absolute", inset: 0, background: "rgba(10,18,40,0.45)" }} />
             </motion.div>
           </div>
         </motion.div>
@@ -2364,7 +2370,7 @@ function AICommerceDarkCard() {
             {AI_FEATURES.map((f, i) => (
               <button
                 key={i}
-                onClick={() => goTo(i)}
+                onClick={() => setActive(i)}
                 style={{
                   textAlign: "left",
                   background: active === i ? "rgba(99,100,255,0.12)" : "transparent",

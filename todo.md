@@ -1627,3 +1627,9 @@
 - [x] Add stacked "deck" effect: next card visible behind/right with 3D depth and tilt
 - [x] Gloss overlay on active card for premium 3D depth feel
 - [x] Checkpoint saved and published
+
+## AI Commerce Section: Restore Layout + 3D Card Depth
+- [x] Revert to original 3-panel layout (left ghost, center main, right ghost)
+- [x] Add 3D depth to main card: layered shadow stack (indigo glow + drop shadow), top-edge highlight, gloss streak, bottom vignette, floating stat badge with backdrop blur
+- [x] Ghost panels rotated inward (rotateY ±18deg) for perspective depth illusion
+- [x] Checkpoint saved
