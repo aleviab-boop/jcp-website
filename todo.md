@@ -1739,3 +1739,10 @@
 - [x] Card rotates at 4s, panel at 5s (offset timing for visual variety)
 - [x] Hover intensifies glow opacity
 - [ ] Checkpoint saved
+
+## Commerce Channels: Stop Rotation & Match Background
+- [x] Remove rotating animation from card and panel borders
+- [x] Make card background match the border gradient color (static subtle blue border)
+- [x] Replaced conic-gradient rotation with static 1px solid rgba(0,120,255,0.25) border
+- [x] Kept ambient glow behind card/panel, 3D tilt, shine overlay, and floating particles
+- [ ] Checkpoint saved

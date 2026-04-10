@@ -2688,135 +2688,13 @@ function CommerceChannelsSection() {
           0% { left: -100%; }
           100% { left: 200%; }
         }
-        @keyframes ccBorderRotate {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
         .cc-glow-border {
           position: relative;
           border-radius: 20px;
-          isolation: isolate;
-        }
-        .cc-glow-border::before {
-          content: '';
-          position: absolute;
-          inset: -2px;
-          border-radius: 22px;
-          background: conic-gradient(
-            from 0deg,
-            transparent 0%,
-            rgba(0,120,255,0.05) 10%,
-            rgba(0,150,255,0.6) 20%,
-            rgba(0,200,255,0.8) 25%,
-            rgba(100,200,255,0.6) 30%,
-            rgba(0,150,255,0.3) 35%,
-            transparent 45%,
-            transparent 55%,
-            rgba(0,100,255,0.05) 60%,
-            rgba(0,120,255,0.4) 70%,
-            rgba(0,180,255,0.6) 75%,
-            rgba(0,120,255,0.3) 80%,
-            transparent 90%,
-            transparent 100%
-          );
-          animation: ccBorderRotate 4s linear infinite;
-          z-index: -1;
-          opacity: 0.7;
-          transition: opacity 0.3s ease;
-        }
-        .cc-glow-border:hover::before {
-          opacity: 1;
-        }
-        .cc-glow-border::after {
-          content: '';
-          position: absolute;
-          inset: -2px;
-          border-radius: 22px;
-          background: conic-gradient(
-            from 0deg,
-            transparent 0%,
-            rgba(0,120,255,0.05) 10%,
-            rgba(0,150,255,0.6) 20%,
-            rgba(0,200,255,0.8) 25%,
-            rgba(100,200,255,0.6) 30%,
-            rgba(0,150,255,0.3) 35%,
-            transparent 45%,
-            transparent 55%,
-            rgba(0,100,255,0.05) 60%,
-            rgba(0,120,255,0.4) 70%,
-            rgba(0,180,255,0.6) 75%,
-            rgba(0,120,255,0.3) 80%,
-            transparent 90%,
-            transparent 100%
-          );
-          animation: ccBorderRotate 4s linear infinite;
-          z-index: -1;
-          filter: blur(12px);
-          opacity: 0.5;
-          transition: opacity 0.3s ease;
-        }
-        .cc-glow-border:hover::after {
-          opacity: 0.8;
         }
         .cc-glow-border-panel {
           position: relative;
           border-radius: 18px;
-          isolation: isolate;
-        }
-        .cc-glow-border-panel::before {
-          content: '';
-          position: absolute;
-          inset: -2px;
-          border-radius: 20px;
-          background: conic-gradient(
-            from 180deg,
-            transparent 0%,
-            rgba(0,150,255,0.05) 15%,
-            rgba(0,180,255,0.5) 25%,
-            rgba(0,220,255,0.7) 30%,
-            rgba(0,180,255,0.4) 35%,
-            transparent 50%,
-            transparent 65%,
-            rgba(0,120,255,0.3) 75%,
-            rgba(0,160,255,0.5) 80%,
-            rgba(0,120,255,0.2) 85%,
-            transparent 100%
-          );
-          animation: ccBorderRotate 5s linear infinite;
-          z-index: -1;
-          opacity: 0.6;
-          transition: opacity 0.3s ease;
-        }
-        .cc-glow-border-panel:hover::before {
-          opacity: 1;
-        }
-        .cc-glow-border-panel::after {
-          content: '';
-          position: absolute;
-          inset: -2px;
-          border-radius: 20px;
-          background: conic-gradient(
-            from 180deg,
-            transparent 0%,
-            rgba(0,150,255,0.05) 15%,
-            rgba(0,180,255,0.5) 25%,
-            rgba(0,220,255,0.7) 30%,
-            rgba(0,180,255,0.4) 35%,
-            transparent 50%,
-            transparent 65%,
-            rgba(0,120,255,0.3) 75%,
-            rgba(0,160,255,0.5) 80%,
-            rgba(0,120,255,0.2) 85%,
-            transparent 100%
-          );
-          animation: ccBorderRotate 5s linear infinite;
-          z-index: -1;
-          filter: blur(10px);
-          opacity: 0.4;
-          transition: opacity 0.3s ease;
-        }
-        .cc-glow-border-panel:hover::after {
-          opacity: 0.7;
         }
         .cc-layout { flex-direction: column !important; }
         .cc-left-col { flex-direction: row !important; gap: 12px !important; justify-content: center !important; flex-wrap: wrap !important; }
@@ -3026,11 +2904,11 @@ function CommerceChannelsSection() {
               }} />
 
               <div style={{
-                background: "linear-gradient(145deg, rgba(15,23,42,0.97) 0%, rgba(10,16,32,0.99) 100%)",
+                background: "linear-gradient(145deg, rgba(12,20,40,0.98) 0%, rgba(8,14,30,0.99) 100%)",
                 borderRadius: 20,
                 overflow: "hidden",
-                border: "none",
-                boxShadow: "0 24px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05)",
+                border: "1px solid rgba(0,120,255,0.25)",
+                boxShadow: "0 24px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06), 0 0 30px rgba(0,87,255,0.1)",
                 position: "relative",
                 backdropFilter: "blur(20px)",
                 zIndex: 1,
@@ -3188,11 +3066,11 @@ function CommerceChannelsSection() {
                   exit={{ opacity: 0, y: -16, rotateX: 5 }}
                   transition={{ duration: 0.4, ease: "easeOut" }}
                   style={{
-                    background: "linear-gradient(145deg, rgba(15,23,42,0.97) 0%, rgba(10,16,32,0.99) 100%)",
+                    background: "linear-gradient(145deg, rgba(12,20,40,0.98) 0%, rgba(8,14,30,0.99) 100%)",
                     borderRadius: 18,
                     overflow: "hidden",
-                    border: "none",
-                    boxShadow: "0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04)",
+                    border: "1px solid rgba(0,120,255,0.25)",
+                    boxShadow: "0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05), 0 0 24px rgba(0,87,255,0.08)",
                     padding: "20px 0",
                     backdropFilter: "blur(20px)",
                     position: "relative",
