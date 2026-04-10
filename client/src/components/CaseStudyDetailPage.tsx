@@ -414,7 +414,7 @@ function DetailCTA({ data }: { data: CaseStudyData }) {
   return (
     <div className="py-20 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #0A0F1E 0%, #1a1040 100%)" }}>
       <div className="absolute inset-0 pointer-events-none">
-        <OrbitRing color="#3635F1" size={400} speed={18} opacity={0.08} />
+        <OrbitRing color="#0057FF" size={400} speed={18} opacity={0.08} />
         <GlowHalo color={accent.primary} size={500} opacity={0.07} x="80%" y="50%" />
         <FloatingParticles color={accent.primary} count={10} />
       </div>

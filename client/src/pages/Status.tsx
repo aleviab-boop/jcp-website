@@ -36,7 +36,7 @@ const incidents = [
 export default function Status() {
   return (
     <SiteLayout>
-      <section className="bg-gradient-to-br from-[#3635F1] via-[#3635F1]/90 to-[#3635F1]/20 text-white py-20 px-6">
+      <section className="bg-gradient-to-br from-[#0057FF] via-[#0057FF]/90 to-[#0057FF]/20 text-white py-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <div className="flex items-center justify-center gap-2 mb-4">
             <CheckCircle2 className="w-8 h-8 text-green-400" />

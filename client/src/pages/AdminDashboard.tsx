@@ -338,9 +338,9 @@ function BlogsSection() {
                     excerpt={editBlog.excerpt ?? ""}
                   />
                   {/* ─── SEO Editor ─────────────────────────────── */}
-                  <div className="rounded-xl border border-[#3635F1]/20 bg-[#3635F1]/5 p-3 space-y-3">
+                  <div className="rounded-xl border border-[#0057FF]/20 bg-[#0057FF]/5 p-3 space-y-3">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-semibold text-[#3635F1] uppercase tracking-wide">SEO Override</span>
+                      <span className="text-xs font-semibold text-[#0057FF] uppercase tracking-wide">SEO Override</span>
                       <span className="text-[10px] text-muted-foreground">Leave blank to use auto-derived values</span>
                     </div>
 
@@ -411,7 +411,7 @@ function BlogsSection() {
                       {Array.isArray(editBlog.keywords) && editBlog.keywords.length > 0 && (
                         <div className="flex flex-wrap gap-1 pt-1">
                           {(editBlog.keywords as string[]).map((kw: string) => (
-                            <span key={kw} className="text-[10px] bg-[#3635F1]/10 text-[#3635F1] px-2 py-0.5 rounded-full">{kw}</span>
+                            <span key={kw} className="text-[10px] bg-[#0057FF]/10 text-[#0057FF] px-2 py-0.5 rounded-full">{kw}</span>
                           ))}
                         </div>
                       )}

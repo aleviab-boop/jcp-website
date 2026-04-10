@@ -36,7 +36,7 @@ export function Comparison({ breakpoint='desktop', showLabel=true, showSubtext=t
                       <tr key={fi} style={{background:rowIdx%2===0?'#FAFAFA':'#fff'}}>
                         <td style={{padding:'14px 12px',fontSize:'0.9375rem',color:'var(--jio-color-heading)',borderBottom:'1px solid #F3F4F6'}}>{feat}</td>
                         {columns.map((col,ci)=>(
-                          <td key={ci} style={{padding:'14px 12px',textAlign:'center',borderBottom:'1px solid #F3F4F6',background:ci===0?'rgba(54,53,241,0.03)':'transparent'}}>
+                          <td key={ci} style={{padding:'14px 12px',textAlign:'center',borderBottom:'1px solid #F3F4F6',background:ci===0?'rgba(0,87,255,0.03)':'transparent'}}>
                             {col.values[rowIdx]
                               ?<svg className="mx-auto" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="var(--jio-color-primary-pale)"/><path d="M6 10l2.5 2.5L14 7" stroke="var(--jio-color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                               :<svg className="mx-auto" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#F3F4F6"/><path d="M7 13l6-6M13 13L7 7" stroke="#D1D5DB" strokeWidth="1.5" strokeLinecap="round"/></svg>

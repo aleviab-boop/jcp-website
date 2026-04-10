@@ -188,7 +188,7 @@ export function CaseStudyAndSuccessStories({ device='desktop', cardType='case-st
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {showHeader&&<div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
           <div>
-            {label&&<span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{...reveal(0), background:'rgba(54,53,241,0.25)',color:'#A5A4FF'}}>{label}</span>}
+            {label&&<span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{...reveal(0), background:'rgba(0,87,255,0.25)',color:'#A5A4FF'}}>{label}</span>}
             <h2 style={{...reveal(0.08), fontFamily:F,fontSize:device==='mobile'?'clamp(1.5rem,5vw,2rem)':'clamp(2rem,3.5vw,2.75rem)',fontWeight:500,lineHeight:1.15,letterSpacing:'-0.02em',color:'#fff',margin:0}}>{title}</h2>
             {subtext&&<p className="mt-3" style={{...reveal(0.15), fontFamily:F,fontSize:'1rem',lineHeight:1.65,color:'rgba(255,255,255,0.65)'}}>{subtext}</p>}
           </div>
@@ -394,13 +394,13 @@ export function CaseStudyAndSuccessStories({ device='desktop', cardType='case-st
           position: absolute;
           inset: 0;
           border-radius: 5px;
-          background: rgba(54,53,241,0.3);
+          background: rgba(0,87,255,0.3);
         }
         .flip-slider-dot-fill {
           position: absolute;
           inset: 0;
           border-radius: 5px;
-          background: var(--jio-color-primary, #3635F1);
+          background: var(--jio-color-primary, #0057FF);
           transform-origin: left;
           transition: transform 0.1s linear;
         }
@@ -443,14 +443,14 @@ function FlipCardContent({ card, device, activeIdx, F }: { card: any; device: st
 
   return (
     <>
-      {card.label&&<span className="inline-block mb-6 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{background:'rgba(54,53,241,0.25)',color:'#A5A4FF'}}>{card.label}</span>}
+      {card.label&&<span className="inline-block mb-6 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{background:'rgba(0,87,255,0.25)',color:'#A5A4FF'}}>{card.label}</span>}
 
       {/* Large quote mark with 3D flip drop */}
       <div key={`qm-${contentKey}`} style={{
         fontSize: '4rem',
         lineHeight: 1,
         fontWeight: 700,
-        color: 'rgba(54,53,241,0.4)',
+        color: 'rgba(0,87,255,0.4)',
         marginBottom: -12,
         animation: 'flipCardQuoteDrop 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards',
       }}>"</div>

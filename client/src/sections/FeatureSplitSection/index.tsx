@@ -39,7 +39,7 @@ export function FeatureSplitSection(props: FeatureSplitSectionProps) {
         {showHeader && (title || label) && (
           <div className="mb-10 max-w-3xl">
             {label && (
-              <span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{ background: onDarkBg ? 'rgba(54,53,241,0.25)' : 'var(--jio-color-primary-pale)', color: onDarkBg ? '#A5A4FF' : 'var(--jio-color-primary)' }}>
+              <span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{ background: onDarkBg ? 'rgba(0,87,255,0.25)' : 'var(--jio-color-primary-pale)', color: onDarkBg ? '#A5A4FF' : 'var(--jio-color-primary)' }}>
                 {label}
               </span>
             )}
@@ -86,7 +86,7 @@ export function FeatureSplitSection(props: FeatureSplitSectionProps) {
                     key={i}
                     className="relative transition-all duration-200"
                     style={{
-                      background: isActive ? (onDarkBg ? 'rgba(54,53,241,0.12)' : 'var(--jio-color-bg-faq-active,#F3F5FF)') : 'transparent',
+                      background: isActive ? (onDarkBg ? 'rgba(0,87,255,0.12)' : 'var(--jio-color-bg-faq-active,#F3F5FF)') : 'transparent',
                       borderRadius: isActive ? 12 : 0,
                       marginBottom: 2,
                     }}

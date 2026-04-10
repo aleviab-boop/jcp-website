@@ -50,7 +50,7 @@ export default function AboutUs() {
               </span>
               <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-6">
                 Building the Future of{" "}
-                <span className="bg-gradient-to-r from-[#6464FF] to-[#3635F1] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#6464FF] to-[#0057FF] bg-clip-text text-transparent">
                   Unified Commerce
                 </span>
               </h1>
@@ -58,7 +58,7 @@ export default function AboutUs() {
                 Jio Commerce, powered by Fynd, is India's leading unified commerce platform. We help enterprise brands transform their retail operations with AI-driven technology that connects every channel, touchpoint, and customer interaction.
               </p>
               <Link href="/contact-us">
-                <Button className="bg-[#3635F1] hover:bg-[#2A29C0] text-white gap-2 h-12 px-6">
+                <Button className="bg-[#0057FF] hover:bg-[#0041CC] text-white gap-2 h-12 px-6">
                   Join Our Journey <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
@@ -81,7 +81,7 @@ export default function AboutUs() {
       <section className="py-16 md:py-20 bg-background">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#3635F1]/10 text-[#3635F1] mb-4">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#0057FF]/10 text-[#0057FF] mb-4">
               Our Mission
             </span>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-6">
@@ -106,8 +106,8 @@ export default function AboutUs() {
               return (
                 <Card key={value.title} className="text-center border-border/50">
                   <CardContent className="p-6">
-                    <div className="w-12 h-12 rounded-xl bg-[#3635F1]/10 flex items-center justify-center mx-auto mb-4">
-                      <Icon className="w-6 h-6 text-[#3635F1]" />
+                    <div className="w-12 h-12 rounded-xl bg-[#0057FF]/10 flex items-center justify-center mx-auto mb-4">
+                      <Icon className="w-6 h-6 text-[#0057FF]" />
                     </div>
                     <h3 className="font-semibold text-foreground mb-2">{value.title}</h3>
                     <p className="text-sm text-muted-foreground">{value.description}</p>
@@ -129,13 +129,13 @@ export default function AboutUs() {
             {milestones.map((milestone, i) => (
               <div key={milestone.year} className="flex gap-6 mb-8 last:mb-0">
                 <div className="flex flex-col items-center">
-                  <div className="w-12 h-12 rounded-full bg-[#3635F1] flex items-center justify-center text-white font-bold text-sm shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-[#0057FF] flex items-center justify-center text-white font-bold text-sm shrink-0">
                     {milestone.year.slice(2)}
                   </div>
-                  {i < milestones.length - 1 && <div className="w-0.5 h-full bg-[#3635F1]/20 mt-2" />}
+                  {i < milestones.length - 1 && <div className="w-0.5 h-full bg-[#0057FF]/20 mt-2" />}
                 </div>
                 <div className="pb-8">
-                  <p className="text-xs font-medium text-[#3635F1] mb-1">{milestone.year}</p>
+                  <p className="text-xs font-medium text-[#0057FF] mb-1">{milestone.year}</p>
                   <h3 className="font-semibold text-foreground mb-1">{milestone.title}</h3>
                   <p className="text-sm text-muted-foreground">{milestone.description}</p>
                 </div>
@@ -150,7 +150,7 @@ export default function AboutUs() {
         <div className="container">
           <div className="max-w-3xl mx-auto text-center">
             <div className="flex items-center justify-center gap-3 mb-6">
-              <Building className="w-8 h-8 text-[#3635F1]" />
+              <Building className="w-8 h-8 text-[#0057FF]" />
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">Powered by Fynd</h2>
             </div>
             <p className="text-base leading-relaxed text-muted-foreground leading-relaxed mb-6">
@@ -162,7 +162,7 @@ export default function AboutUs() {
                 <span className="text-sm font-medium text-foreground">Reliance-backed</span>
               </div>
               <div className="flex items-center gap-2 bg-background rounded-lg px-4 py-2 border border-border/50">
-                <Users className="w-4 h-4 text-[#3635F1]" />
+                <Users className="w-4 h-4 text-[#0057FF]" />
                 <span className="text-sm font-medium text-foreground">1000+ Engineers</span>
               </div>
               <div className="flex items-center gap-2 bg-background rounded-lg px-4 py-2 border border-border/50">
@@ -183,7 +183,7 @@ export default function AboutUs() {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/contact-us">
-              <Button className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 h-12 px-6">
+              <Button className="bg-white text-[#0057FF] hover:bg-white/90 gap-2 h-12 px-6">
                 Contact Us <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>

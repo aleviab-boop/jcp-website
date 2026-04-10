@@ -20,7 +20,7 @@ interface OverlayProps {
 /* ─── 1. OrbitRing ──────────────────────────────────────────────────────── */
 /** A spinning dashed ring that orbits the centre of its container. */
 export function OrbitRing({
-  color = "#3635F1",
+  color = "#0057FF",
   size = 180,
   speed = 8,
   dashed = true,
@@ -55,7 +55,7 @@ export function OrbitRing({
 
 /** Two counter-rotating rings for a gyroscope effect. */
 export function DoubleOrbitRing({
-  color = "#3635F1",
+  color = "#0057FF",
   innerSize = 120,
   outerSize = 200,
   className = "",
@@ -76,7 +76,7 @@ export function DoubleOrbitRing({
 /* ─── 2. PulseDot ───────────────────────────────────────────────────────── */
 /** A glowing dot that pulses with a ripple ring. */
 export function PulseDot({
-  color = "#3635F1",
+  color = "#0057FF",
   size = 10,
   x = "50%",
   y = "50%",
@@ -131,7 +131,7 @@ export function PulseDot({
 /* ─── 3. ScanLine ───────────────────────────────────────────────────────── */
 /** A horizontal scan line that sweeps top-to-bottom repeatedly. */
 export function ScanLine({
-  color = "#3635F1",
+  color = "#0057FF",
   opacity = 0.18,
   speed = 3,
   className = "",
@@ -159,7 +159,7 @@ export function ScanLine({
 /* ─── 4. FloatingParticles ──────────────────────────────────────────────── */
 /** Small dots that drift upward and fade out, like floating data particles. */
 export function FloatingParticles({
-  color = "#3635F1",
+  color = "#0057FF",
   count = 12,
   className = "",
 }: {
@@ -207,7 +207,7 @@ export function FloatingParticles({
 /* ─── 5. RippleCircle ───────────────────────────────────────────────────── */
 /** Expanding concentric circles from the centre — like a sonar ping. */
 export function RippleCircle({
-  color = "#3635F1",
+  color = "#0057FF",
   rings = 3,
   maxSize = 200,
   speed = 2.5,
@@ -258,7 +258,7 @@ export function RippleCircle({
 /* ─── 6. GlowHalo ───────────────────────────────────────────────────────── */
 /** A soft radial glow that breathes in and out. */
 export function GlowHalo({
-  color = "#3635F1",
+  color = "#0057FF",
   size = 300,
   opacity = 0.12,
   speed = 4,
@@ -295,7 +295,7 @@ export function GlowHalo({
 /* ─── 7. DataStream ─────────────────────────────────────────────────────── */
 /** Vertical lines of dashes that stream downward like falling data. */
 export function DataStream({
-  color = "#3635F1",
+  color = "#0057FF",
   columns = 6,
   className = "",
 }: {
@@ -333,7 +333,7 @@ export function DataStream({
 /* ─── 8. CornerBrackets ─────────────────────────────────────────────────── */
 /** Animated corner brackets that pulse — like a targeting reticle. */
 export function CornerBrackets({
-  color = "#3635F1",
+  color = "#0057FF",
   size = 20,
   thickness = 2,
   className = "",
@@ -373,7 +373,7 @@ export function CornerBrackets({
 /* ─── 9. NetworkNodes ───────────────────────────────────────────────────── */
 /** A mini animated network graph overlay with nodes and connecting lines. */
 export function NetworkNodes({
-  color = "#3635F1",
+  color = "#0057FF",
   nodeCount = 5,
   className = "",
 }: {
@@ -457,7 +457,7 @@ export function StatusBeacon({
 /* ─── 11. AnimatedBorderGlow ────────────────────────────────────────────── */
 /** A glowing animated border that rotates around the container edge. */
 export function AnimatedBorderGlow({
-  color = "#3635F1",
+  color = "#0057FF",
   speed = 4,
   className = "",
 }: {
@@ -481,7 +481,7 @@ export function AnimatedBorderGlow({
 /* ─── 12. HexGrid ───────────────────────────────────────────────────────── */
 /** Faint animated hexagonal grid overlay — tech/data aesthetic. */
 export function HexGrid({
-  color = "#3635F1",
+  color = "#0057FF",
   opacity = 0.06,
   className = "",
 }: {

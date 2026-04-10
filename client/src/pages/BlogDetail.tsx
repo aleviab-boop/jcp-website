@@ -62,7 +62,7 @@ export default function BlogDetail() {
     return (
       <SiteLayout>
         <div className="min-h-[60vh] flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-[#3635F1]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#0057FF]" />
           <span className="ml-3 text-muted-foreground">Loading article...</span>
         </div>
       </SiteLayout>
@@ -97,7 +97,7 @@ export default function BlogDetail() {
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-4 flex-wrap">
               {post.category && (
-                <span className="text-xs font-medium text-[#3635F1] bg-white/90 px-3 py-1 rounded-full">
+                <span className="text-xs font-medium text-[#0057FF] bg-white/90 px-3 py-1 rounded-full">
                   {post.category}
                 </span>
               )}
@@ -161,7 +161,7 @@ export default function BlogDetail() {
       <section className="py-12 bg-background">
         <div className="container">
           <div className="max-w-3xl mx-auto">
-            <article className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-[#3635F1] prose-strong:text-foreground prose-li:text-muted-foreground">
+            <article className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-[#0057FF] prose-strong:text-foreground prose-li:text-muted-foreground">
               <Streamdown>{post.htmlContent || post.content || ""}</Streamdown>
             </article>
 
@@ -191,9 +191,9 @@ export default function BlogDetail() {
 
             {/* SEO Metadata (visible for admin) */}
             {(post.metaTitle || post.metaDescription) && (
-              <Card className="mt-8 border-[#3635F1]/20 bg-[#3635F1]/5">
+              <Card className="mt-8 border-[#0057FF]/20 bg-[#0057FF]/5">
                 <CardContent className="p-4">
-                  <h4 className="text-sm font-semibold text-[#3635F1] mb-2">SEO Metadata</h4>
+                  <h4 className="text-sm font-semibold text-[#0057FF] mb-2">SEO Metadata</h4>
                   {post.metaTitle && (
                     <p className="text-xs text-muted-foreground mb-1"><strong>Title:</strong> {post.metaTitle}</p>
                   )}
@@ -215,7 +215,7 @@ export default function BlogDetail() {
             Explore our full library of commerce insights, technology deep-dives, and industry analysis.
           </p>
           <Link href="/blog">
-            <Button className="bg-white text-[#3635F1] hover:bg-white/90 gap-2">
+            <Button className="bg-white text-[#0057FF] hover:bg-white/90 gap-2">
               Browse All Articles <ArrowLeft className="w-4 h-4 rotate-180" />
             </Button>
           </Link>

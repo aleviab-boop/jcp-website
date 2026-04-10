@@ -201,7 +201,7 @@ function CursorGlow() {
         translateX: "-50%", translateY: "-50%",
         width: 320, height: 320,
         borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(54,53,241,0.10) 0%, rgba(139,92,246,0.05) 40%, transparent 70%)",
+        background: "radial-gradient(circle, rgba(0,87,255,0.10) 0%, rgba(139,92,246,0.05) 40%, transparent 70%)",
         filter: "blur(2px)",
       }}
     />
@@ -215,7 +215,7 @@ function ScrollProgressBar() {
   return (
     <motion.div
       className="fixed top-0 left-0 right-0 z-[9998] origin-left h-[3px]"
-      style={{ scaleX, background: "linear-gradient(90deg, #3635F1, #8B5CF6, #6464FF)" }}
+      style={{ scaleX, background: "linear-gradient(90deg, #0057FF, #8B5CF6, #3B82F6)" }}
     />
   );
 }
@@ -240,7 +240,7 @@ function ParticleField() {
           style={{
             left: `${p.x}%`, top: `${p.y}%`,
             width: p.size, height: p.size,
-            background: p.id % 3 === 0 ? "#3635F1" : p.id % 3 === 1 ? "#8B5CF6" : "#6464FF",
+            background: p.id % 3 === 0 ? "#0057FF" : p.id % 3 === 1 ? "#8B5CF6" : "#3B82F6",
             opacity: p.opacity,
           }}
           animate={{
@@ -268,21 +268,21 @@ function FeatureCard({ feat, i }: { feat: { icon: any; title: string; desc: stri
       animate={inView ? cascadeCard(i).show : cascadeCard(i).hidden}
       className="liquis-card p-7 group"
       style={{ transformStyle: "preserve-3d" }}
-      whileHover={{ y: -10, scale: 1.03, boxShadow: "0 24px 60px rgba(54,53,241,0.14)", borderColor: "#3635F1" }}
+      whileHover={{ y: -10, scale: 1.03, boxShadow: "0 24px 60px rgba(0,87,255,0.14)", borderColor: "#0057FF" }}
     >
       <motion.div
         className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
-        style={{ background: "rgba(54,53,241,0.08)" }}
-        whileHover={{ scale: 1.2, rotate: 12, background: "rgba(54,53,241,0.15)" }}
+        style={{ background: "rgba(0,87,255,0.08)" }}
+        whileHover={{ scale: 1.2, rotate: 12, background: "rgba(0,87,255,0.15)" }}
         transition={{ duration: 0.3 }}
       >
-        <Icon className="w-6 h-6" style={{ color: "#3635F1" }} />
+        <Icon className="w-6 h-6" style={{ color: "#0057FF" }} />
       </motion.div>
       <h3 className="text-lg font-bold mb-2" style={{ color: "#141414" }}>{feat.title}</h3>
       <p className="liquis-body-sm">{feat.desc}</p>
       <motion.div
         className="mt-4 flex items-center gap-1 text-sm font-semibold"
-        style={{ color: "#3635F1" }}
+        style={{ color: "#0057FF" }}
         initial={{ opacity: 0, x: -8 }}
         whileHover={{ opacity: 1, x: 0 }}
       >
@@ -331,11 +331,11 @@ function MetricCard({ value, suffix, label, index = 0 }: { value: number; suffix
       {/* Hover glow ring */}
       <motion.div
         className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity"
-        style={{ background: "radial-gradient(ellipse at center, rgba(54,53,241,0.08) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(ellipse at center, rgba(0,87,255,0.08) 0%, transparent 70%)" }}
       />
       <motion.div
         className="text-5xl md:text-6xl font-extrabold mb-2 tabular-nums relative"
-        style={{ color: "#3635F1" }}
+        style={{ color: "#0057FF" }}
         animate={inView ? { scale: [0.8, 1.12, 1] } : {}}
         transition={{ duration: 0.7, delay: 0.3 + index * 0.13 }}
       >
@@ -355,7 +355,7 @@ function MetricCard({ value, suffix, label, index = 0 }: { value: number; suffix
 function OrdersTabScreen() {
   const ALL_ORDERS = [
     { id: "#8841", status: "Dispatched", color: "#10B981", route: "Mumbai → Delhi" },
-    { id: "#8840", status: "Processing", color: "#3635F1", route: "Bengaluru → Pune" },
+    { id: "#8840", status: "Processing", color: "#0057FF", route: "Bengaluru → Pune" },
     { id: "#8839", status: "Delivered", color: "#059669", route: "Chennai → Hyd" },
     { id: "#8838", status: "Pending", color: "#F59E0B", route: "Kolkata → Patna" },
     { id: "#8837", status: "Dispatched", color: "#10B981", route: "Ahmedabad → Surat" },
@@ -586,7 +586,7 @@ const DEMO_TABS = [
     id: "orders",
     label: "Order Management",
     icon: Package,
-    color: "#3635F1",
+    color: "#0057FF",
     headline: "Orchestrate every order, every channel",
     desc: "Route, track, and fulfil millions of orders across warehouses, dark stores, and 3PL partners — all in real time.",
     stats: [{ label: "On-time delivery", value: "99.2%" }, { label: "Avg. fulfilment time", value: "4.2h" }],
@@ -725,8 +725,8 @@ function PlatformInAction() {
             <motion.button
               onClick={() => setIsVideoOpen(true)}
               className="group inline-flex items-center gap-3 px-6 py-3 rounded-full font-semibold text-sm"
-              style={{ background: "#3635F1", color: "#FFFFFF", boxShadow: "0 4px 20px rgba(54,53,241,0.30)" }}
-              whileHover={{ scale: 1.04, boxShadow: "0 6px 28px rgba(54,53,241,0.45)" }}
+              style={{ background: "#0057FF", color: "#FFFFFF", boxShadow: "0 4px 20px rgba(0,87,255,0.30)" }}
+              whileHover={{ scale: 1.04, boxShadow: "0 6px 28px rgba(0,87,255,0.45)" }}
               whileTap={{ scale: 0.97 }}
             >
               <span
@@ -896,7 +896,7 @@ function AnimatedBar({ height, delay, color }: { height: number; delay: number; 
 function LiveOrderFeed() {
   const allOrders = [
     { id: "#8841", status: "Dispatched", city: "Mumbai", color: "#10B981" },
-    { id: "#8840", status: "Processing", city: "Delhi", color: "#3635F1" },
+    { id: "#8840", status: "Processing", city: "Delhi", color: "#0057FF" },
     { id: "#8839", status: "Delivered", city: "Bengaluru", color: "#059669" },
     { id: "#8838", status: "Pending", city: "Chennai", color: "#F59E0B" },
     { id: "#8837", status: "Dispatched", city: "Kolkata", color: "#10B981" },
@@ -964,7 +964,7 @@ function LiveDashboardPanel() {
       {/* Top KPI row */}
       <div className="grid grid-cols-3 gap-2">
         {[
-          { label: "GMV Today", val: 24.87, prefix: "₹", suffix: " Cr", color: "#3635F1" },
+          { label: "GMV Today", val: 24.87, prefix: "₹", suffix: " Cr", color: "#0057FF" },
           { label: "Orders", val: 1.84, prefix: "", suffix: "L", color: "#059669" },
           { label: "Conversion", val: 4.2, prefix: "", suffix: "%", color: "#7C3AED" },
         ].map((k) => (
@@ -1013,7 +1013,7 @@ function LiveDashboardPanel() {
             {/* Filled arc — animates with speedVal */}
             <motion.path
               d="M 12 52 A 38 38 0 0 1 88 52"
-              fill="none" stroke="#3635F1" strokeWidth="8" strokeLinecap="round"
+              fill="none" stroke="#0057FF" strokeWidth="8" strokeLinecap="round"
               strokeDasharray="120"
               animate={{ strokeDashoffset: 120 - (speedVal / 100) * 120 }}
               initial={{ strokeDashoffset: 120 - (99.2 / 100) * 120 }}
@@ -1021,7 +1021,7 @@ function LiveDashboardPanel() {
             />
 
           </svg>
-          <div className="text-base font-extrabold" style={{ color: "#3635F1" }}>{speedVal.toFixed(1)}%</div>
+          <div className="text-base font-extrabold" style={{ color: "#0057FF" }}>{speedVal.toFixed(1)}%</div>
           <div className="text-[9px] text-gray-400">on-time rate</div>
         </div>
       </div>
@@ -1055,7 +1055,7 @@ function HeroCommerceGraphic() {
   const [barPhase, setBarPhase] = useState(0);
   const orderRows = [
     { id: "#8841", city: "Mumbai",    status: "Dispatched", color: "#10B981" },
-    { id: "#8840", city: "Delhi",     status: "Processing", color: "#3635F1" },
+    { id: "#8840", city: "Delhi",     status: "Processing", color: "#0057FF" },
     { id: "#8839", city: "Bengaluru", status: "Delivered",  color: "#059669" },
     { id: "#8838", city: "Chennai",   status: "Pending",    color: "#F59E0B" },
     { id: "#8837", city: "Kolkata",   status: "Dispatched", color: "#10B981" },
@@ -1072,7 +1072,7 @@ function HeroCommerceGraphic() {
   }, []);
   const visibleOrders = [orderRows[orderIdx % orderRows.length], orderRows[(orderIdx + 1) % orderRows.length]];
   const kpis = [
-    { label: "GMV Today",    val: `\u20b9${(gmv / 100).toFixed(2)} Cr`, color: "#3635F1" },
+    { label: "GMV Today",    val: `\u20b9${(gmv / 100).toFixed(2)} Cr`, color: "#0057FF" },
     { label: "Order Volume", val: `${(orders / 100).toFixed(2)}L`,        color: "#059669" },
     { label: "Conversion",   val: `${conv.toFixed(2)}%`,                  color: "#7C3AED" },
     { label: "Fulfillment",  val: "99.2%",                                color: "#0891B2" },
@@ -1089,7 +1089,7 @@ function HeroCommerceGraphic() {
         <div className="flex gap-1.5 ml-2">
           {["E-Commerce","In-Store","Order Mgmt","Catalog"].map((tab, i) => (
             <span key={tab} className="text-[10px] font-semibold px-2 py-0.5 rounded-full" style={{
-              background: i === 0 ? "#3635F1" : "transparent",
+              background: i === 0 ? "#0057FF" : "transparent",
               color: i === 0 ? "#fff" : "#9CA3AF",
             }}>{tab}</span>
           ))}
@@ -1104,7 +1104,7 @@ function HeroCommerceGraphic() {
       {/* KPI row */}
       <div className="grid grid-cols-4 gap-2 mb-3">
         {kpis.map(k => (
-          <div key={k.label} className="rounded-xl p-2.5" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(54,53,241,0.06)" }}>
+          <div key={k.label} className="rounded-xl p-2.5" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(0,87,255,0.06)" }}>
             <div className="text-[9px] font-medium mb-0.5" style={{ color: "#9CA3AF" }}>{k.label}</div>
             <motion.div className="text-xs font-extrabold" style={{ color: k.color }}
               key={k.val} initial={{ y: -4, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.3 }}>
@@ -1115,12 +1115,12 @@ function HeroCommerceGraphic() {
       </div>
       {/* Charts row */}
       <div className="flex gap-2 mb-3">
-        <div className="flex-1 rounded-xl p-3" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(54,53,241,0.06)" }}>
+        <div className="flex-1 rounded-xl p-3" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(0,87,255,0.06)" }}>
           <div className="text-[9px] font-semibold mb-2" style={{ color: "#9CA3AF" }}>Revenue Trend (Last 30 Days)</div>
           <div className="flex items-end gap-0.5" style={{ height: 56 }}>
             {barBase.map((h, i) => (
               <motion.div key={i} className="flex-1 rounded-t-sm"
-                style={{ background: `linear-gradient(to top, #3635F1, #818CF8)`, transformOrigin: "bottom" }}
+                style={{ background: `linear-gradient(to top, #0057FF, #818CF8)`, transformOrigin: "bottom" }}
                 animate={{ scaleY: [h/100 * 0.8, h/100, h/100 * 0.9, h/100] }}
                 transition={{ duration: 6 + (i % 3), delay: (i * 0.15 + barPhase * 0.3) % 2, repeat: Infinity, ease: "easeInOut" }}
                 initial={{ scaleY: h / 100 }}
@@ -1131,22 +1131,22 @@ function HeroCommerceGraphic() {
             {barLabels.map((l, idx) => <div key={idx} className="flex-1 text-center" style={{ fontSize: 7, color: "#D1D5DB" }}>{l}</div>)}
           </div>
         </div>
-        <div className="w-24 rounded-xl p-2 flex flex-col items-center justify-center" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(54,53,241,0.06)" }}>
+        <div className="w-24 rounded-xl p-2 flex flex-col items-center justify-center" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(0,87,255,0.06)" }}>
           <div className="text-[9px] font-semibold mb-1" style={{ color: "#9CA3AF" }}>Fulfillment</div>
           <svg width="72" height="44" viewBox="0 0 100 60">
             <path d="M 12 52 A 38 38 0 0 1 88 52" fill="none" stroke="#EEF0FF" strokeWidth="8" strokeLinecap="round" />
-            <motion.path d="M 12 52 A 38 38 0 0 1 88 52" fill="none" stroke="#3635F1" strokeWidth="8" strokeLinecap="round"
+            <motion.path d="M 12 52 A 38 38 0 0 1 88 52" fill="none" stroke="#0057FF" strokeWidth="8" strokeLinecap="round"
               strokeDasharray="120"
               animate={{ strokeDashoffset: [120 - 0.985 * 120, 120 - 0.992 * 120, 120 - 0.988 * 120, 120 - 0.992 * 120] }}
               transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
             />
           </svg>
-          <div className="text-sm font-extrabold" style={{ color: "#3635F1" }}>99.2%</div>
+          <div className="text-sm font-extrabold" style={{ color: "#0057FF" }}>99.2%</div>
           <div style={{ fontSize: 8, color: "#9CA3AF" }}>on-time rate</div>
         </div>
       </div>
       {/* Live order feed */}
-      <div className="rounded-xl p-3" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(54,53,241,0.06)" }}>
+      <div className="rounded-xl p-3" style={{ background: "#FFFFFF", border: "1px solid #EEF0FF", boxShadow: "0 1px 4px rgba(0,87,255,0.06)" }}>
         <div className="flex items-center gap-1.5 mb-2">
           <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: "#10B981" }}
             animate={{ scale: [1, 1.5, 1], opacity: [1, 0.4, 1] }}
@@ -1198,8 +1198,8 @@ function AICommerceGraphic() {
         {/* Background glow */}
         <defs>
           <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#3635F1" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#3635F1" stopOpacity="0" />
+            <stop offset="0%" stopColor="#0057FF" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#0057FF" stopOpacity="0" />
           </radialGradient>
         </defs>
         <motion.ellipse cx={hubX} cy={hubY} rx={90} ry={90} fill="url(#hubGlow)"
@@ -1228,12 +1228,12 @@ function AICommerceGraphic() {
         <motion.rect
           x={hubX - 44} y={hubY - 44} width={88} height={88} rx={18}
           fill="url(#hubGrad)"
-          animate={{ filter: ["drop-shadow(0 4px 16px rgba(54,53,241,0.25))", "drop-shadow(0 6px 28px rgba(54,53,241,0.4))", "drop-shadow(0 4px 16px rgba(54,53,241,0.25))"] }}
+          animate={{ filter: ["drop-shadow(0 4px 16px rgba(0,87,255,0.25))", "drop-shadow(0 6px 28px rgba(0,87,255,0.4))", "drop-shadow(0 4px 16px rgba(0,87,255,0.25))"] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         />
         <defs>
           <linearGradient id="hubGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#3635F1" />
+            <stop offset="0%" stopColor="#0057FF" />
             <stop offset="100%" stopColor="#6366F1" />
           </linearGradient>
         </defs>
@@ -1310,29 +1310,29 @@ function EnterpriseReadyGraphic() {
       {/* SVG diagram */}
       <svg viewBox="0 0 560 340" width="100%" style={{ display: "block", overflow: "visible" }}>
         {/* Connection lines */}
-        <line className="jcp-er-conn" x1="140" y1="100" x2="280" y2="190" stroke="#3635F1" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.25"/>
+        <line className="jcp-er-conn" x1="140" y1="100" x2="280" y2="190" stroke="#0057FF" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.25"/>
         <line className="jcp-er-conn" x1="420" y1="100" x2="280" y2="190" stroke="#6366F1" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.25"/>
         <line className="jcp-er-conn" x1="140" y1="280" x2="280" y2="190" stroke="#0891B2" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.25"/>
         <line className="jcp-er-conn" x1="420" y1="280" x2="280" y2="190" stroke="#059669" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.25"/>
-        <line className="jcp-er-conn" x1="140" y1="100" x2="420" y2="100" stroke="#3635F1" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.18"/>
+        <line className="jcp-er-conn" x1="140" y1="100" x2="420" y2="100" stroke="#0057FF" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.18"/>
         <line className="jcp-er-conn" x1="140" y1="280" x2="420" y2="280" stroke="#0891B2" strokeWidth="1" strokeDasharray="5 4" strokeOpacity="0.18"/>
 
         {/* Travelling dots */}
-        <circle className="jcp-er-t0" r="4" fill="#3635F1" opacity="0.7"/>
+        <circle className="jcp-er-t0" r="4" fill="#0057FF" opacity="0.7"/>
         <circle className="jcp-er-t1" r="4" fill="#6366F1" opacity="0.7"/>
         <circle className="jcp-er-t2" r="4" fill="#0891B2" opacity="0.7"/>
         <circle className="jcp-er-t3" r="4" fill="#059669" opacity="0.7"/>
-        <circle className="jcp-er-t4" r="3" fill="#3635F1" opacity="0.5"/>
+        <circle className="jcp-er-t4" r="3" fill="#0057FF" opacity="0.5"/>
         <circle className="jcp-er-t5" r="3" fill="#0891B2" opacity="0.5"/>
 
         {/* ── Primary DC ── 140, 100 */}
-        <rect x="108" y="68" width="64" height="64" rx="14" fill="#FFFFFF" stroke="#3635F130" strokeWidth="1.5"/>
+        <rect x="108" y="68" width="64" height="64" rx="14" fill="#FFFFFF" stroke="#0057FF30" strokeWidth="1.5"/>
         {/* Server icon */}
-        <g transform="translate(126,82)" fill="none" stroke="#3635F1" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="0" y="0" width="28" height="10" rx="2" fill="#3635F1" fillOpacity="0.1"/>
-          <rect x="0" y="14" width="28" height="10" rx="2" fill="#3635F1" fillOpacity="0.1"/>
-          <circle cx="4" cy="5" r="1.5" fill="#3635F1"/>
-          <circle cx="4" cy="19" r="1.5" fill="#3635F1"/>
+        <g transform="translate(126,82)" fill="none" stroke="#0057FF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="0" y="0" width="28" height="10" rx="2" fill="#0057FF" fillOpacity="0.1"/>
+          <rect x="0" y="14" width="28" height="10" rx="2" fill="#0057FF" fillOpacity="0.1"/>
+          <circle cx="4" cy="5" r="1.5" fill="#0057FF"/>
+          <circle cx="4" cy="19" r="1.5" fill="#0057FF"/>
           <line x1="10" y1="5" x2="22" y2="5"/>
           <line x1="10" y1="19" x2="22" y2="19"/>
         </g>
@@ -1395,7 +1395,7 @@ function EnterpriseReadyGraphic() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginTop: 8 }}>
         {[
           { label: "Uptime SLA", val: "99.9%",  color: "#10B981" },
-          { label: "Regions",    val: "3+",     color: "#3635F1" },
+          { label: "Regions",    val: "3+",     color: "#0057FF" },
           { label: "Latency",    val: "< 50ms", color: "#0891B2" },
         ].map(m => (
           <div key={m.label} style={{ background: "#FFFFFF", border: "1px solid #E5E7EB", borderRadius: 12, padding: "8px 4px", textAlign: "center" }}>
@@ -1608,7 +1608,7 @@ function ECommerceScreen() {
   const queries = ["ethnic wear under ₹3000", "running shoes size 10", "gifts for her", "office formals"];
   const products = [
     { name: "Premium Kurta Set", price: "₹2,499", badge: "Bestseller", color: "#059669", stock: 24 },
-    { name: "Ethnic Fusion Dress", price: "₹3,199", badge: "New", color: "#3635F1", stock: 8 },
+    { name: "Ethnic Fusion Dress", price: "₹3,199", badge: "New", color: "#0057FF", stock: 8 },
     { name: "Casual Linen Shirt", price: "₹1,799", badge: "Sale", color: "#DC2626", stock: 51 },
     { name: "Silk Saree", price: "₹5,499", badge: "Trending", color: "#7C3AED", stock: 12 },
   ];
@@ -1646,8 +1646,8 @@ function ECommerceScreen() {
         {products.map((p, i) => (
           <motion.div key={p.name}
             className="bg-gray-50 rounded-xl p-3 border border-gray-100 flex flex-col gap-1.5 cursor-pointer"
-            whileHover={{ scale: 1.02, borderColor: "#3635F1" }}
-            animate={{ borderColor: i === checkoutStep ? "#3635F1" : "#F3F4F6" }}
+            whileHover={{ scale: 1.02, borderColor: "#0057FF" }}
+            animate={{ borderColor: i === checkoutStep ? "#0057FF" : "#F3F4F6" }}
             transition={{ duration: 0.3 }}>
             <div className="h-16 rounded-lg flex items-center justify-center" style={{ background: p.color + "15" }}>
               <ShoppingBag className="w-7 h-7" style={{ color: p.color }} />
@@ -1667,7 +1667,7 @@ function ECommerceScreen() {
           {steps.map((s, i) => (
             <div key={s} className="flex items-center gap-1">
               <motion.div className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold"
-                animate={{ background: i <= checkoutStep ? "#3635F1" : "#E5E7EB", color: i <= checkoutStep ? "#fff" : "#9CA3AF" }}
+                animate={{ background: i <= checkoutStep ? "#0057FF" : "#E5E7EB", color: i <= checkoutStep ? "#fff" : "#9CA3AF" }}
                 transition={{ duration: 0.4 }}>{i + 1}</motion.div>
               <span className={`text-[9px] font-medium ${i <= checkoutStep ? "text-indigo-700" : "text-gray-400"}`}>{s}</span>
               {i < 3 && <div className="w-4 h-px bg-gray-200 mx-1" />}
@@ -1690,7 +1690,7 @@ function InStoreScreen() {
   const [staffIdx, setStaffIdx] = useState(0);
   const transactions = [
     { id: "TXN-4821", item: "Silk Kurta", amount: "₹2,499", method: "UPI", color: "#059669" },
-    { id: "TXN-4822", item: "Sneakers", amount: "₹4,199", method: "Card", color: "#3635F1" },
+    { id: "TXN-4822", item: "Sneakers", amount: "₹4,199", method: "Card", color: "#0057FF" },
     { id: "TXN-4823", item: "Sunglasses", amount: "₹1,299", method: "Cash", color: "#7C3AED" },
     { id: "TXN-4824", item: "Tote Bag", amount: "₹899", method: "UPI", color: "#0891B2" },
     { id: "TXN-4825", item: "Watch", amount: "₹8,999", method: "EMI", color: "#DC2626" },
@@ -1790,7 +1790,7 @@ function OrderMgmtScreen() {
   ]);
   const [routeIdx, setRouteIdx] = useState(0);
   const stages = ["Placed", "Packed", "Shipped", "Delivered"];
-  const stageColors = ["#F59E0B", "#3635F1", "#0891B2", "#059669"];
+  const stageColors = ["#F59E0B", "#0057FF", "#0891B2", "#059669"];
   const routes = [
     { from: "WH-North", to: "Delhi", sla: "4.2h", cost: "₹48" },
     { from: "WH-South", to: "Chennai", sla: "2.8h", cost: "₹32" },
@@ -2001,8 +2001,8 @@ const AI_VALUE_ITEMS = [
 ];
 
 const SCROLL_STORY_CARDS = [
-  { icon: ShoppingBag, title: "Commerce", subtitle: "Sell", desc: "Storefronts + checkout that converts. Build beautiful, high-performance storefronts with one-click checkout, AI search, and real-time inventory across every channel.", color: "#3635F1", metrics: ["3.2× conversion lift", "Sub-second page loads"] },
-  { icon: Package, title: "Operations", subtitle: "Fulfil", desc: "Orders, inventory, warehouse, transport, and returns in one control plane. Orchestrate your entire supply chain with intelligent routing and SLA guarantees.", color: "#6464FF", metrics: ["99.2% on-time delivery", "40% faster fulfilment"] },
+  { icon: ShoppingBag, title: "Commerce", subtitle: "Sell", desc: "Storefronts + checkout that converts. Build beautiful, high-performance storefronts with one-click checkout, AI search, and real-time inventory across every channel.", color: "#0057FF", metrics: ["3.2× conversion lift", "Sub-second page loads"] },
+  { icon: Package, title: "Operations", subtitle: "Fulfil", desc: "Orders, inventory, warehouse, transport, and returns in one control plane. Orchestrate your entire supply chain with intelligent routing and SLA guarantees.", color: "#3B82F6", metrics: ["99.2% on-time delivery", "40% faster fulfilment"] },
   { icon: BarChart3, title: "Growth", subtitle: "Optimise", desc: "Insights + automation that continuously improve revenue and efficiency. AI-driven analytics, personalised marketing, and dynamic pricing that learn and adapt.", color: "#8B5CF6", metrics: ["2.8× ROAS improvement", "34% higher AOV"] },
 ];
 
@@ -2310,7 +2310,7 @@ function AICommerceDarkCard() {
               alignItems: "center",
               gap: 6,
               marginBottom: 16,
-              color: "#6464FF",
+              color: "#3B82F6",
               fontSize: 13,
               fontWeight: 600,
               letterSpacing: "0.06em",
@@ -2344,7 +2344,7 @@ function AICommerceDarkCard() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 8,
-                background: "#3635F1",
+                background: "#0057FF",
                 color: "#fff",
                 borderRadius: 10,
                 padding: "12px 24px",
@@ -2354,7 +2354,7 @@ function AICommerceDarkCard() {
                 transition: "background 0.2s",
               }}
               onMouseEnter={e => (e.currentTarget.style.background = "#2827c4")}
-              onMouseLeave={e => (e.currentTarget.style.background = "#3635F1")}
+              onMouseLeave={e => (e.currentTarget.style.background = "#0057FF")}
             >
               Explore AI Engine <ArrowRight size={16} />
             </a>
@@ -2409,7 +2409,7 @@ function AICommerceDarkCard() {
                   <motion.div
                     style={{
                       height: 2,
-                      background: "#6464FF",
+                      background: "#3B82F6",
                       borderRadius: 2,
                       marginTop: 12,
                       originX: 0,
@@ -2434,6 +2434,488 @@ function AICommerceDarkCard() {
           }
         }
       `}</style>
+    </section>
+  );
+}
+
+/* ── Commerce Channels: Shopify-style dark world map section ─── */
+const CHANNEL_DATA = [
+  {
+    id: "ecommerce",
+    label: "E-Commerce",
+    icon: ShoppingCart,
+    headline: "Build storefronts that convert",
+    pill: "🛒 Headless Commerce",
+    stat: "3.2×",
+    statLabel: "avg. conversion lift",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-tab-P23WQ3FMwT78FoKEhbbswe.webp",
+    ctaLabel: "Explore E-Commerce",
+    href: "/ecommerce-solutions",
+    panelTitle: "Storefront Capabilities",
+    panelItems: [
+      { label: "Headless & composable", meta: "Recommended", highlight: true },
+      { label: "One-click checkout", meta: "3.2× lift" },
+      { label: "AI-powered search", meta: "Built-in" },
+      { label: "Real-time inventory sync", meta: "< 50ms" },
+      { label: "Progressive Web App", meta: "Default" },
+    ],
+  },
+  {
+    id: "instore",
+    label: "In-Store",
+    icon: Store,
+    headline: "Bring digital intelligence to every store",
+    pill: "🏪 Smart POS",
+    stat: "40%",
+    statLabel: "faster checkout",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-tab-PPkDdnDz73TKtJuyTAyavo.webp",
+    ctaLabel: "Explore In-Store",
+    href: "/in-store-commerce",
+    panelTitle: "In-Store Features",
+    panelItems: [
+      { label: "Smart POS with offline mode", meta: "Recommended", highlight: true },
+      { label: "Buy Online, Pick Up In-Store", meta: "BOPIS" },
+      { label: "Mobile-assisted selling", meta: "Built-in" },
+      { label: "Staff performance dashboards", meta: "Default" },
+      { label: "Queue-busting checkout", meta: "< 30s" },
+    ],
+  },
+  {
+    id: "orders",
+    label: "Order Management",
+    icon: Package,
+    headline: "Orchestrate orders at enterprise scale",
+    pill: "📦 Smart Routing",
+    stat: "99.2%",
+    statLabel: "on-time delivery",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/order-management-tab-Hx2nNZbDjSh5pgn6Dhg3sR.webp",
+    ctaLabel: "Explore OMS",
+    href: "/order-management-system",
+    panelTitle: "OMS Capabilities",
+    panelItems: [
+      { label: "Rule-based order routing", meta: "Recommended", highlight: true },
+      { label: "Multi-warehouse fulfilment", meta: "Enterprise" },
+      { label: "Real-time order tracking", meta: "Built-in" },
+      { label: "Automated returns", meta: "Default" },
+      { label: "SLA monitoring", meta: "99.2%" },
+    ],
+  },
+  {
+    id: "catalog",
+    label: "Catalog",
+    icon: Layers,
+    headline: "Manage millions of products effortlessly",
+    pill: "🗂 AI Enrichment",
+    stat: "10×",
+    statLabel: "faster time-to-shelf",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-tab-4Jayfa39MzumyfVVR463Mn.webp",
+    ctaLabel: "Explore Catalog",
+    href: "/catalog-management",
+    panelTitle: "Catalog Features",
+    panelItems: [
+      { label: "AI content enrichment", meta: "Recommended", highlight: true },
+      { label: "Bulk import & export", meta: "Millions of SKUs" },
+      { label: "Multi-channel syndication", meta: "Built-in" },
+      { label: "Variant & bundle mgmt", meta: "Default" },
+      { label: "Real-time sync", meta: "< 100ms" },
+    ],
+  },
+];
+
+function CommerceChannelsSection() {
+  const [active, setActive] = useState(0);
+  const [prevActive, setPrevActive] = useState<number | null>(null);
+  const [pillKey, setPillKey] = useState(0);
+  const ref = useRef<HTMLElement>(null);
+  const inView = useFMInView(ref, { once: true, amount: 0.15 });
+
+  const handleSelect = (i: number) => {
+    if (i === active) return;
+    setPrevActive(active);
+    setActive(i);
+    setPillKey(k => k + 1);
+  };
+
+  // Auto-cycle
+  useEffect(() => {
+    const t = setInterval(() => {
+      setActive(prev => {
+        const next = (prev + 1) % CHANNEL_DATA.length;
+        setPillKey(k => k + 1);
+        return next;
+      });
+    }, 4000);
+    return () => clearInterval(t);
+  }, []);
+
+  const ch = CHANNEL_DATA[active];
+
+  return (
+    <section
+      ref={ref}
+      id="channels"
+      style={{
+        background: "#080e1a",
+        padding: "80px 24px",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      {/* Dotted world map SVG background */}
+      <svg
+        viewBox="0 0 1200 600"
+        style={{
+          position: "absolute",
+          right: "-5%",
+          top: "50%",
+          transform: "translateY(-50%)",
+          width: "72%",
+          height: "auto",
+          opacity: 0,
+          animation: "mapPulse 4s ease-in-out infinite",
+          pointerEvents: "none",
+        }}
+        aria-hidden
+      >
+        <defs>
+          <pattern id="dot" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.5" fill="#0057FF" />
+          </pattern>
+        </defs>
+        {/* World map silhouette as a filled path clipped by dots */}
+        <mask id="worldMask">
+          {/* North America */}
+          <ellipse cx="220" cy="220" rx="160" ry="130" fill="white" />
+          <ellipse cx="180" cy="310" rx="80" ry="60" fill="white" />
+          {/* South America */}
+          <ellipse cx="290" cy="420" rx="80" ry="110" fill="white" />
+          {/* Europe */}
+          <ellipse cx="560" cy="190" rx="80" ry="70" fill="white" />
+          {/* Africa */}
+          <ellipse cx="570" cy="360" rx="90" ry="130" fill="white" />
+          {/* Asia */}
+          <ellipse cx="820" cy="220" rx="200" ry="140" fill="white" />
+          {/* India */}
+          <ellipse cx="750" cy="310" rx="55" ry="70" fill="white" />
+          {/* SE Asia */}
+          <ellipse cx="920" cy="330" rx="70" ry="60" fill="white" />
+          {/* Australia */}
+          <ellipse cx="960" cy="450" rx="90" ry="65" fill="white" />
+        </mask>
+        <rect x="0" y="0" width="1200" height="600" fill="url(#dot)" mask="url(#worldMask)" />
+      </svg>
+
+      <style>{`
+        @keyframes mapPulse {
+          0%, 100% { opacity: 0.08; }
+          50% { opacity: 0.16; }
+        }
+        @media (max-width: 900px) {
+          .cc-layout { flex-direction: column !important; }
+          .cc-left-col { flex-direction: row !important; gap: 10px !important; }
+          .cc-right-panel { display: none !important; }
+        }
+      `}</style>
+
+      <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1 }}>
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={inView ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          style={{ marginBottom: 48 }}
+        >
+          <div style={{
+            fontSize: 12,
+            fontWeight: 700,
+            letterSpacing: "0.1em",
+            textTransform: "uppercase",
+            color: "#00C6FF",
+            marginBottom: 12,
+          }}>Commerce Channels</div>
+          <h2 style={{
+            fontSize: "clamp(2rem, 5vw, 3.5rem)",
+            fontWeight: 800,
+            lineHeight: 1.08,
+            letterSpacing: "-0.03em",
+            color: "#ffffff",
+            margin: 0,
+          }}>Every channel, one platform</h2>
+        </motion.div>
+
+        {/* Main layout: left selector | center card | right panel */}
+        <div
+          className="cc-layout"
+          style={{ display: "flex", alignItems: "center", gap: 28 }}
+        >
+          {/* LEFT: vertical channel selector */}
+          <motion.div
+            className="cc-left-col"
+            initial={{ opacity: 0, x: -30 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
+            style={{ display: "flex", flexDirection: "column", gap: 12, flexShrink: 0 }}
+          >
+            {CHANNEL_DATA.map((c, i) => {
+              const Icon = c.icon;
+              const isActive = i === active;
+              return (
+                <button
+                  key={c.id}
+                  onClick={() => handleSelect(i)}
+                  style={{
+                    width: 64,
+                    height: 64,
+                    borderRadius: 16,
+                    border: isActive
+                      ? "1.5px solid rgba(0,87,255,0.6)"
+                      : "1.5px solid rgba(0,87,255,0.2)",
+                    background: isActive
+                      ? "rgba(0,87,255,0.25)"
+                      : "rgba(255,255,255,0.04)",
+                    boxShadow: isActive ? "0 0 16px rgba(0,87,255,0.45)" : "none",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 4,
+                    cursor: "pointer",
+                    transition: "all 0.2s ease",
+                    transform: isActive ? "scale(1.05)" : "scale(1)",
+                    padding: 0,
+                  }}
+                  onMouseEnter={e => {
+                    if (!isActive) {
+                      (e.currentTarget as HTMLButtonElement).style.transform = "translateY(-2px)";
+                      (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 10px rgba(0,87,255,0.3)";
+                    }
+                  }}
+                  onMouseLeave={e => {
+                    if (!isActive) {
+                      (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
+                      (e.currentTarget as HTMLButtonElement).style.boxShadow = "none";
+                    }
+                  }}
+                >
+                  <Icon size={20} color={isActive ? "#60a5fa" : "rgba(255,255,255,0.45)"} />
+                  <span style={{
+                    fontSize: 9,
+                    fontWeight: 600,
+                    color: isActive ? "#93c5fd" : "rgba(255,255,255,0.35)",
+                    textAlign: "center",
+                    lineHeight: 1.2,
+                    maxWidth: 52,
+                    letterSpacing: "0.01em",
+                  }}>{c.label}</span>
+                </button>
+              );
+            })}
+          </motion.div>
+
+          {/* CENTER: floating product card */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={inView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
+            style={{ flex: "1 1 auto", minWidth: 0, position: "relative" }}
+          >
+            {/* Floating pill badge above card */}
+            <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={pillKey}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.25 }}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    background: "#ffffff",
+                    color: "#0057FF",
+                    borderRadius: 999,
+                    padding: "6px 16px",
+                    fontSize: 13,
+                    fontWeight: 600,
+                    boxShadow: "0 4px 16px rgba(0,0,0,0.25)",
+                  }}
+                >
+                  {ch.pill}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* White floating card */}
+            <div style={{
+              background: "#ffffff",
+              borderRadius: 20,
+              overflow: "hidden",
+              boxShadow: "0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08)",
+              maxWidth: 480,
+              margin: "0 auto",
+            }}>
+              {/* Card image */}
+              <div style={{ position: "relative", height: 260, overflow: "hidden" }}>
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={active}
+                    src={ch.image}
+                    alt={ch.headline}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                    }}
+                  />
+                </AnimatePresence>
+                {/* Stat badge on image */}
+                <div style={{
+                  position: "absolute",
+                  bottom: 12,
+                  right: 12,
+                  background: "rgba(8,14,26,0.85)",
+                  backdropFilter: "blur(12px)",
+                  border: "1px solid rgba(0,87,255,0.4)",
+                  borderRadius: 10,
+                  padding: "8px 14px",
+                  textAlign: "center",
+                }}>
+                  <div style={{ fontSize: 20, fontWeight: 700, color: "#60a5fa", lineHeight: 1 }}>{ch.stat}</div>
+                  <div style={{ fontSize: 10, color: "rgba(255,255,255,0.6)", marginTop: 2 }}>{ch.statLabel}</div>
+                </div>
+              </div>
+              {/* Card body */}
+              <div style={{ padding: "20px 24px 24px" }}>
+                <AnimatePresence mode="wait">
+                  <motion.h3
+                    key={`title-${active}`}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.25 }}
+                    style={{
+                      fontSize: 18,
+                      fontWeight: 700,
+                      color: "#0f172a",
+                      margin: "0 0 16px",
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    {ch.headline}
+                  </motion.h3>
+                </AnimatePresence>
+                <a
+                  href={ch.href}
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    textAlign: "center",
+                    background: "linear-gradient(135deg, #0057FF, #0041CC)",
+                    color: "#fff",
+                    borderRadius: 10,
+                    padding: "13px 24px",
+                    fontSize: 15,
+                    fontWeight: 700,
+                    textDecoration: "none",
+                    transition: "opacity 0.2s",
+                    letterSpacing: "0.01em",
+                  }}
+                  onMouseEnter={e => (e.currentTarget.style.opacity = "0.88")}
+                  onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
+                >
+                  {ch.ctaLabel}
+                </a>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* RIGHT: floating info panel */}
+          <motion.div
+            className="cc-right-panel"
+            initial={{ opacity: 0, x: 30 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
+            style={{ flexShrink: 0, width: 260 }}
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`panel-${active}`}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.3 }}
+                style={{
+                  background: "#ffffff",
+                  borderRadius: 18,
+                  overflow: "hidden",
+                  boxShadow: "0 20px 60px rgba(0,0,0,0.45)",
+                  padding: "20px 0",
+                }}
+              >
+                <div style={{
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: "#64748b",
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                  padding: "0 20px 12px",
+                  borderBottom: "1px solid #f1f5f9",
+                }}>
+                  {ch.panelTitle}
+                </div>
+                {ch.panelItems.map((item, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "11px 20px",
+                      transition: "background 0.15s",
+                      cursor: "default",
+                    }}
+                    onMouseEnter={e => (e.currentTarget.style.background = "rgba(0,87,255,0.05)")}
+                    onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
+                  >
+                    <span style={{ fontSize: 13, color: "#1e293b", fontWeight: 500 }}>{item.label}</span>
+                    <span style={{
+                      fontSize: 11,
+                      fontWeight: 600,
+                      color: item.highlight ? "#0057FF" : "#94a3b8",
+                      background: item.highlight ? "rgba(0,87,255,0.08)" : "transparent",
+                      borderRadius: 6,
+                      padding: item.highlight ? "2px 8px" : "0",
+                    }}>{item.meta}</span>
+                  </div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          </motion.div>
+        </div>
+
+        {/* Bottom: channel description */}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          style={{
+            marginTop: 40,
+            fontSize: 15,
+            color: "rgba(255,255,255,0.5)",
+            maxWidth: 560,
+            lineHeight: 1.65,
+          }}
+        >
+          From e-commerce to in-store, order management to catalog — JCP unifies every channel in a single platform.
+        </motion.p>
+      </div>
     </section>
   );
 }
@@ -2729,7 +3211,7 @@ function ShowreelWheel({ ready }: { ready: boolean }) {
       {/* Outer ring */}
       <div
         className="absolute inset-0 rounded-full"
-        style={{ border: '1px solid rgba(54,53,241,0.2)' }}
+        style={{ border: '1px solid rgba(0,87,255,0.2)' }}
       />
       {/* Spinning SVG text */}
       <svg
@@ -2749,7 +3231,7 @@ function ShowreelWheel({ ready }: { ready: boolean }) {
             fontWeight: 600,
             letterSpacing: '0.14em',
             textTransform: 'uppercase',
-            fill: '#3635F1',
+            fill: '#0057FF',
           }}
         >
           <textPath href="#showreel-circle">{TEXT}</textPath>
@@ -2759,11 +3241,11 @@ function ShowreelWheel({ ready }: { ready: boolean }) {
       <div className="absolute inset-0 flex items-center justify-center">
         <motion.div
           className="w-12 h-12 rounded-full flex items-center justify-center cursor-pointer"
-          style={{ background: 'rgba(54,53,241,0.08)' }}
-          whileHover={{ scale: 1.2, background: 'rgba(54,53,241,0.15)' }}
+          style={{ background: 'rgba(0,87,255,0.08)' }}
+          whileHover={{ scale: 1.2, background: 'rgba(0,87,255,0.15)' }}
           whileTap={{ scale: 0.95 }}
         >
-          <Play className="w-5 h-5 ml-0.5" style={{ color: '#3635F1' }} />
+          <Play className="w-5 h-5 ml-0.5" style={{ color: '#0057FF' }} />
         </motion.div>
       </div>
     </motion.div>
@@ -2831,7 +3313,7 @@ function StatGrid() {
           animate={inView ? { opacity: 1, rotateX: 0, y: 0, scale: 1 } : {}}
           transition={{ duration: 0.7, delay: 0.15 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="stat-val text-4xl md:text-5xl font-extrabold mb-1 tabular-nums" style={{ color: '#3635F1' }}>
+          <div className="stat-val text-4xl md:text-5xl font-extrabold mb-1 tabular-nums" style={{ color: '#0057FF' }}>
             <AnimatedCounter value={`${s.value}${s.suffix}`} duration={2200} delay={150 + i * 120} />
           </div>
           <div className="stat-lbl text-sm font-semibold mb-1" style={{ color: '#141414' }}>{s.label}</div>
@@ -3084,7 +3566,7 @@ function ScrollStorySection() {
           {/* Progress bar */}
           <div className="max-w-md mx-auto mb-10">
             <div className="h-1 rounded-full overflow-hidden" style={{ background: "#E5E7EB" }}>
-              <motion.div className="h-full rounded-full" style={{ width: progressWidth, background: "linear-gradient(90deg, #3635F1, #8B5CF6)" }} />
+              <motion.div className="h-full rounded-full" style={{ width: progressWidth, background: "linear-gradient(90deg, #0057FF, #8B5CF6)" }} />
             </div>
           </div>
 
@@ -3136,7 +3618,7 @@ function ScrollStorySection() {
 
 // Category definitions with product groupings
 const UPDATE_CATEGORIES = [
-  { id: "all", label: "All Updates", color: "#3635F1" },
+  { id: "all", label: "All Updates", color: "#0057FF" },
   { id: "AI & ML", label: "AI & Automation", color: "#7C3AED" },
   { id: "Commerce", label: "Commerce", color: "#0EA5E9" },
   { id: "Media & Design", label: "Media & Design", color: "#EC4899" },
@@ -3194,7 +3676,7 @@ function WhatsNewSection() {
     : allEntries.filter((e) => mapProductToCategory(e.product ?? null, e.category) === activeCategory);
 
   const getCategoryColor = (catId: string) =>
-    UPDATE_CATEGORIES.find((c) => c.id === catId)?.color ?? "#3635F1";
+    UPDATE_CATEGORIES.find((c) => c.id === catId)?.color ?? "#0057FF";
 
   const getCategoryLabel = (entry: { product: string | null; category: string }) => {
     const mapped = mapProductToCategory(entry.product, entry.category);
@@ -3255,7 +3737,7 @@ function WhatsNewSection() {
               <button
                 onClick={() => goTo(clampedIndex - 1)}
                 disabled={clampedIndex === 0}
-                className="absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full glass-btn flex items-center justify-center transition-all hover:bg-[#3635F1] hover:border-[#3635F1] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+                className="absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full glass-btn flex items-center justify-center transition-all hover:bg-[#0057FF] hover:border-[#0057FF] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
                 aria-label="Previous updates"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -3263,7 +3745,7 @@ function WhatsNewSection() {
               <button
                 onClick={() => goTo(clampedIndex + 1)}
                 disabled={clampedIndex >= totalPages - 1}
-                className="absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full glass-btn flex items-center justify-center transition-all hover:bg-[#3635F1] hover:border-[#3635F1] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+                className="absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full glass-btn flex items-center justify-center transition-all hover:bg-[#0057FF] hover:border-[#0057FF] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
                 aria-label="Next updates"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -3390,7 +3872,7 @@ function WhatsNewSection() {
                   style={{
                     width: i === clampedIndex ? 24 : 8,
                     height: 8,
-                    background: i === clampedIndex ? "#3635F1" : "#D1D5DB",
+                    background: i === clampedIndex ? "#0057FF" : "#D1D5DB",
                   }}
                 />
               ))}
@@ -3403,8 +3885,8 @@ function WhatsNewSection() {
           <Link href="/update-log">
             <motion.button
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm border-2 transition-all"
-              style={{ borderColor: "#3635F1", color: "#3635F1" }}
-              whileHover={{ background: "#3635F1", color: "#fff", scale: 1.04 }}
+              style={{ borderColor: "#0057FF", color: "#0057FF" }}
+              whileHover={{ background: "#0057FF", color: "#fff", scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
             >
               View all updates <ArrowRight className="w-4 h-4" />
@@ -3663,7 +4145,7 @@ export default function Home() {
           VIDEO — Platform intro video
          ══════════════════════════════════════════════════════════════════════ */}
       <ScrollReveal id="platform-video" className="py-14 md:py-24 relative overflow-hidden glass-section-purple">
-        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(54,53,241,0.06) 1px, transparent 0)", backgroundSize: "40px 40px" }} />
+        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(0,87,255,0.06) 1px, transparent 0)", backgroundSize: "40px 40px" }} />
         <div className="container relative">
           <div className="text-center mb-12">
             <span className="liquis-chapter-label block mb-3">Platform Demo</span>
@@ -3679,7 +4161,7 @@ export default function Home() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, ease: EASE }}
               className="relative rounded-2xl overflow-hidden"
-              style={{ boxShadow: "0 32px 80px rgba(54,53,241,0.18), 0 8px 24px rgba(0,0,0,0.10)" }}
+              style={{ boxShadow: "0 32px 80px rgba(0,87,255,0.18), 0 8px 24px rgba(0,0,0,0.10)" }}
             >
               <div className="flex items-center gap-2 px-4 py-3" style={{ background: "#1A1A2E" }}>
                 <div className="flex gap-1.5">
@@ -3726,68 +4208,9 @@ export default function Home() {
       <AICommerceDarkCard />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          50:50 WITH SELECTOR TAB — Platform channels (section title hidden)
+          SHOPIFY-STYLE DARK WORLD MAP — Commerce Channels
          ══════════════════════════════════════════════════════════════════════ */}
-      <IndexFiftyFifty
-        label="Commerce Channels"
-        title="Every channel, one platform"
-        subtext="From e-commerce to in-store, order management to catalog — JCP unifies every channel in a single platform."
-        showSectionTitle={false}
-        sections={[
-          {
-            id: "ecommerce",
-            indexLabel: "E-Commerce",
-            sectionTitle: "Build storefronts that convert",
-            image: `${CDN}/ecommerce-tab-P23WQ3FMwT78FoKEhbbswe.webp`,
-            pointers: [
-              { title: "Headless & composable architecture", subtext: "Build the exact experience your customers expect." },
-              { title: "One-click checkout optimisation", subtext: "3.2× average conversion lift across JCP brands." },
-              { title: "AI-powered search & discovery", subtext: "Surface the right product at the right moment." },
-              { title: "Real-time inventory sync", subtext: "Never oversell — inventory updates in milliseconds." },
-            ],
-            cta: { label: "Learn more", href: "/ecommerce-solutions" },
-          },
-          {
-            id: "instore",
-            indexLabel: "In-Store",
-            sectionTitle: "Bring digital intelligence to every store",
-            image: `${CDN}/instore-tab-PPkDdnDz73TKtJuyTAyavo.webp`,
-            pointers: [
-              { title: "Smart POS with offline mode", subtext: "Keep selling even when connectivity drops." },
-              { title: "Buy Online, Pick Up In-Store", subtext: "Seamless BOPIS with real-time inventory." },
-              { title: "Mobile-assisted selling", subtext: "Empower staff with product info and upsell prompts." },
-              { title: "Staff performance dashboards", subtext: "Track sales, conversions, and NPS by associate." },
-            ],
-            cta: { label: "Learn more", href: "/in-store-commerce" },
-          },
-          {
-            id: "orders",
-            indexLabel: "Order Management",
-            sectionTitle: "Orchestrate orders at enterprise scale",
-            image: `${CDN}/order-management-tab-Hx2nNZbDjSh5pgn6Dhg3sR.webp`,
-            pointers: [
-              { title: "Rule-based order routing", subtext: "Route to the nearest, cheapest, or fastest node." },
-              { title: "Multi-warehouse fulfilment", subtext: "Orchestrate across DCs, dark stores, and 3PLs." },
-              { title: "Real-time order tracking", subtext: "End-to-end visibility from checkout to doorstep." },
-              { title: "Automated returns processing", subtext: "Reduce manual effort and speed up refunds." },
-            ],
-            cta: { label: "Learn more", href: "/order-management-system" },
-          },
-          {
-            id: "catalog",
-            indexLabel: "Catalog",
-            sectionTitle: "Manage millions of products effortlessly",
-            image: `${CDN}/catalog-tab-4Jayfa39MzumyfVVR463Mn.webp`,
-            pointers: [
-              { title: "AI-powered content enrichment", subtext: "Generate titles, descriptions, and attributes at scale." },
-              { title: "Bulk import & export tools", subtext: "Move thousands of SKUs in minutes, not hours." },
-              { title: "Multi-channel syndication", subtext: "Push to every channel from a single source of truth." },
-              { title: "Variant & bundle management", subtext: "Handle complex product structures with ease." },
-            ],
-            cta: { label: "Learn more", href: "/catalog-management" },
-          },
-        ]}
-      />
+      <CommerceChannelsSection />
 
       {/* ══════════════════════════════════════════════════════════════════════
           SOLUTIONS HUB — Isometric graphic with JCP at center
@@ -4150,20 +4573,20 @@ export default function Home() {
                         {post.featuredImageUrl ? (
                           <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover block transition-transform duration-700 ease-out group-hover:scale-105" />
                         ) : (
-                          <div className="flex flex-col items-center justify-center gap-2 h-full" style={{ background: "linear-gradient(135deg, rgba(54,53,241,0.12), rgba(139,92,246,0.08))" }}>
-                            <BarChart3 className="w-10 h-10" style={{ color: "#3635F1" }} />
-                            <span className="text-xs font-medium uppercase tracking-widest" style={{ color: "#3635F1" }}>{post.category}</span>
+                          <div className="flex flex-col items-center justify-center gap-2 h-full" style={{ background: "linear-gradient(135deg, rgba(0,87,255,0.12), rgba(139,92,246,0.08))" }}>
+                            <BarChart3 className="w-10 h-10" style={{ color: "#0057FF" }} />
+                            <span className="text-xs font-medium uppercase tracking-widest" style={{ color: "#0057FF" }}>{post.category}</span>
                           </div>
                         )}
-                        <div className="absolute bottom-0 inset-x-0 h-1" style={{ background: "linear-gradient(to right, #3635F1, #8B5CF6, transparent)" }} />
+                        <div className="absolute bottom-0 inset-x-0 h-1" style={{ background: "linear-gradient(to right, #0057FF, #8B5CF6, transparent)" }} />
                       </div>
                       <CardContent className="p-5">
                         <div className="flex items-center gap-2 mb-3">
-                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: "rgba(54,53,241,0.08)", color: "#3635F1" }}>{post.category}</span>
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: "rgba(0,87,255,0.08)", color: "#0057FF" }}>{post.category}</span>
                           <span className="text-xs text-gray-400">{post.date}</span>
                           {post.readTime && <span className="text-xs text-gray-400">{post.readTime} min read</span>}
                         </div>
-                        <h3 className="font-bold mb-2 group-hover:text-[#3635F1] transition-colors line-clamp-2" style={{ color: "#141414" }}>{post.title}</h3>
+                        <h3 className="font-bold mb-2 group-hover:text-[#0057FF] transition-colors line-clamp-2" style={{ color: "#141414" }}>{post.title}</h3>
                         <p className="text-sm text-gray-500 line-clamp-2">{post.excerpt}</p>
                       </CardContent>
                     </Card>
@@ -4181,7 +4604,7 @@ export default function Home() {
           <div className="text-center mt-8">
             <Link href="/blog">
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-flex">
-                <Button variant="outline" className="h-11 px-7 rounded-xl font-semibold border-2" style={{ borderColor: "#3635F1", color: "#3635F1" }}>
+                <Button variant="outline" className="h-11 px-7 rounded-xl font-semibold border-2" style={{ borderColor: "#0057FF", color: "#0057FF" }}>
                   View All Articles <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               </motion.div>

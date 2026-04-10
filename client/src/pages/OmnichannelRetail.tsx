@@ -13,10 +13,10 @@ import {
 
 function OmnichannelHeroCards() {
   const CHANNELS = [
-    { icon: Monitor, label: "Web Store", color: "#3635F1", stat: "62% GMV" },
+    { icon: Monitor, label: "Web Store", color: "#0057FF", stat: "62% GMV" },
     { icon: Smartphone, label: "Mobile App", color: "#6464FF", stat: "28% GMV" },
     { icon: Store, label: "Physical Stores", color: "#8B5CF6", stat: "10% GMV" },
-    { icon: Globe, label: "Marketplace", color: "#3635F1", stat: "Live sync" },
+    { icon: Globe, label: "Marketplace", color: "#0057FF", stat: "Live sync" },
     { icon: Package, label: "Dark Stores", color: "#6464FF", stat: "Q-commerce" },
     { icon: ShoppingBag, label: "Social Commerce", color: "#8B5CF6", stat: "Growing" },
   ];
@@ -52,7 +52,7 @@ function OmnichannelHeroCards() {
         })}
       </div>
       <motion.div className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold"
-        style={{ color: "#3635F1" }}>
+        style={{ color: "#0057FF" }}>
         <motion.div className="w-2 h-2 rounded-full bg-green-500"
           animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
         Real-time sync active — <motion.span key={syncCount} initial={{ y: -6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.2 }}>{syncCount.toLocaleString()}</motion.span> events synced
@@ -152,10 +152,10 @@ function CountUp({ target, suffix, label, index }: { target: number; suffix: str
     <motion.div ref={ref} initial={spiral(index).hidden} animate={inView ? spiral(index).show : spiral(index).hidden}
       className="text-center p-8 rounded-2xl border relative overflow-hidden"
       style={{ background: "rgba(54,53,241,0.04)", borderColor: "rgba(54,53,241,0.12)" }}
-      whileHover={{ y: -8, boxShadow: "0 20px 50px rgba(54,53,241,0.15)", borderColor: "#3635F1" }}>
+      whileHover={{ y: -8, boxShadow: "0 20px 50px rgba(54,53,241,0.15)", borderColor: "#0057FF" }}>
       <motion.div className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none"
         style={{ background: "radial-gradient(ellipse at center, rgba(54,53,241,0.06) 0%, transparent 70%)" }} />
-      <div className="text-5xl font-extrabold mb-2 tabular-nums" style={{ color: "#3635F1" }}>{count}{suffix}</div>
+      <div className="text-5xl font-extrabold mb-2 tabular-nums" style={{ color: "#0057FF" }}>{count}{suffix}</div>
       <div className="text-gray-500 text-sm font-medium">{label}</div>
     </motion.div>
   );
@@ -180,14 +180,14 @@ export default function OmnichannelRetail() {
             <div>
               <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-6"
-                  style={{ background: "rgba(54,53,241,0.08)", color: "#3635F1" }}>
+                  style={{ background: "rgba(54,53,241,0.08)", color: "#0057FF" }}>
                   <Store className="w-4 h-4" /> Omnichannel Retail
                 </span>
               </motion.div>
               <motion.h1 className="font-serif text-5xl lg:text-6xl font-black leading-[1.05] mb-6" style={{ color: "#141414" }}
                 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1, ease: EASE }}>
                 One brand,{" "}
-                <span style={{ background: "linear-gradient(135deg, #3635F1 0%, #6464FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                <span style={{ background: "linear-gradient(135deg, #0057FF 0%, #6464FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                   every channel
                 </span>
               </motion.h1>
@@ -198,14 +198,14 @@ export default function OmnichannelRetail() {
               <motion.div className="flex flex-wrap gap-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3, ease: EASE }}>
                 <Link href="/contact-us">
                   <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
-                    <Button className="h-13 px-8 rounded-xl font-bold text-base shadow-lg" style={{ background: "#3635F1", color: "#fff" }}>
+                    <Button className="h-13 px-8 rounded-xl font-bold text-base shadow-lg" style={{ background: "#0057FF", color: "#fff" }}>
                       Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
                     </Button>
                   </motion.div>
                 </Link>
                 <Link href="/case-studies">
                   <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
-                    <Button variant="outline" className="h-13 px-8 rounded-xl font-semibold text-base border-2" style={{ borderColor: "#3635F1", color: "#3635F1" }}>
+                    <Button variant="outline" className="h-13 px-8 rounded-xl font-semibold text-base border-2" style={{ borderColor: "#0057FF", color: "#0057FF" }}>
                       See Case Studies
                     </Button>
                   </motion.div>
@@ -215,7 +215,7 @@ export default function OmnichannelRetail() {
               <motion.div className="flex flex-wrap gap-6 mt-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
                 {["500+ Brands", "99.9% Uptime", "Sub-second Sync", "PCI DSS Compliant"].map((b) => (
                   <div key={b} className="flex items-center gap-2 text-sm font-medium text-gray-500">
-                    <CheckCircle2 className="w-4 h-4" style={{ color: "#3635F1" }} /> {b}
+                    <CheckCircle2 className="w-4 h-4" style={{ color: "#0057FF" }} /> {b}
                   </div>
                 ))}
               </motion.div>
@@ -226,7 +226,7 @@ export default function OmnichannelRetail() {
                 {/* Central hub */}
                 <div className="flex items-center justify-center mb-6">
                   <motion.div className="w-20 h-20 rounded-2xl flex items-center justify-center shadow-xl"
-                    style={{ background: "linear-gradient(135deg, #3635F1 0%, #6464FF 100%)" }}
+                    style={{ background: "linear-gradient(135deg, #0057FF 0%, #6464FF 100%)" }}
                     animate={{ rotate: [0, 5, -5, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
                     <Layers className="w-10 h-10 text-white" />
                   </motion.div>
@@ -250,7 +250,7 @@ export default function OmnichannelRetail() {
             <span className="liquis-chapter-label block mb-3">Proven Results</span>
             <h2 className="liquis-heading-lg" style={{ color: "#141414" }}>
               Numbers that speak for{" "}
-              <span style={{ background: "linear-gradient(135deg, #3635F1 0%, #6464FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>themselves</span>
+              <span style={{ background: "linear-gradient(135deg, #0057FF 0%, #6464FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>themselves</span>
             </h2>
           </motion.div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
@@ -266,7 +266,7 @@ export default function OmnichannelRetail() {
             <span className="liquis-chapter-label block mb-3">How It Works</span>
             <h2 className="liquis-heading-lg" style={{ color: "#141414" }}>
               From siloed to unified{" "}
-              <span style={{ background: "linear-gradient(135deg, #3635F1 0%, #6464FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>in four steps</span>
+              <span style={{ background: "linear-gradient(135deg, #0057FF 0%, #6464FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>in four steps</span>
             </h2>
           </motion.div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -276,12 +276,12 @@ export default function OmnichannelRetail() {
                 <motion.div key={step.step} initial={cascade(i).hidden} whileInView={cascade(i).show} viewport={{ once: true, amount: 0.2 }}
                   className="relative p-7 rounded-2xl border group"
                   style={{ background: "#FFFFFF", borderColor: "rgba(54,53,241,0.1)" }}
-                  whileHover={{ y: -10, boxShadow: "0 24px 60px rgba(54,53,241,0.12)", borderColor: "#3635F1" }}>
+                  whileHover={{ y: -10, boxShadow: "0 24px 60px rgba(54,53,241,0.12)", borderColor: "#0057FF" }}>
                   <div className="text-5xl font-black mb-4 leading-none" style={{ color: "rgba(54,53,241,0.08)" }}>{step.step}</div>
                   <motion.div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
                     style={{ background: "rgba(54,53,241,0.08)" }}
                     whileHover={{ scale: 1.2, rotate: 10, background: "rgba(54,53,241,0.15)" }}>
-                    <Icon className="w-6 h-6" style={{ color: "#3635F1" }} />
+                    <Icon className="w-6 h-6" style={{ color: "#0057FF" }} />
                   </motion.div>
                   <h3 className="font-bold text-base mb-2" style={{ color: "#141414" }}>{step.title}</h3>
                   <p className="text-sm text-gray-500 leading-relaxed">{step.desc}</p>
@@ -302,7 +302,7 @@ export default function OmnichannelRetail() {
             <span className="liquis-chapter-label block mb-3">Platform Capabilities</span>
             <h2 className="liquis-heading-lg" style={{ color: "#141414" }}>
               Everything you need to{" "}
-              <span style={{ background: "linear-gradient(135deg, #3635F1 0%, #6464FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>unify retail</span>
+              <span style={{ background: "linear-gradient(135deg, #0057FF 0%, #6464FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>unify retail</span>
             </h2>
           </motion.div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" style={{ perspective: 1200 }}>
@@ -312,11 +312,11 @@ export default function OmnichannelRetail() {
                 <motion.div key={feat.title} initial={spiral(i).hidden} whileInView={spiral(i).show} viewport={{ once: true, amount: 0.2 }}
                   className="p-7 rounded-2xl border group"
                   style={{ background: "#FFFFFF", borderColor: "rgba(54,53,241,0.08)" }}
-                  whileHover={{ y: -10, scale: 1.02, boxShadow: "0 24px 60px rgba(54,53,241,0.14)", borderColor: "#3635F1" }}>
+                  whileHover={{ y: -10, scale: 1.02, boxShadow: "0 24px 60px rgba(54,53,241,0.14)", borderColor: "#0057FF" }}>
                   <motion.div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
                     style={{ background: "rgba(54,53,241,0.08)" }}
                     whileHover={{ scale: 1.2, rotate: 12, background: "rgba(54,53,241,0.15)" }}>
-                    <Icon className="w-6 h-6" style={{ color: "#3635F1" }} />
+                    <Icon className="w-6 h-6" style={{ color: "#0057FF" }} />
                   </motion.div>
                   <h3 className="font-bold text-base mb-2" style={{ color: "#141414" }}>{feat.title}</h3>
                   <p className="text-sm text-gray-500 leading-relaxed">{feat.desc}</p>
@@ -335,14 +335,14 @@ export default function OmnichannelRetail() {
               <span className="liquis-chapter-label block mb-4">Why JCP</span>
               <h2 className="liquis-heading-lg mb-6" style={{ color: "#141414" }}>
                 Built for the complexity of{" "}
-                <span style={{ background: "linear-gradient(135deg, #3635F1 0%, #6464FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>modern retail</span>
+                <span style={{ background: "linear-gradient(135deg, #0057FF 0%, #6464FF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>modern retail</span>
               </h2>
               <p className="text-gray-500 text-lg leading-relaxed mb-8">
                 Most platforms bolt on omnichannel as an afterthought. JCP was architected from day one for unified commerce — which means no workarounds, no data silos, and no compromises.
               </p>
               <Link href="/contact-us">
                 <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }} className="inline-flex">
-                  <Button className="h-12 px-8 rounded-xl font-bold" style={{ background: "#3635F1", color: "#fff" }}>
+                  <Button className="h-12 px-8 rounded-xl font-bold" style={{ background: "#0057FF", color: "#fff" }}>
                     Talk to a Specialist <ArrowRight className="ml-2 w-5 h-5" />
                   </Button>
                 </motion.div>
@@ -353,8 +353,8 @@ export default function OmnichannelRetail() {
                 <motion.div key={b} initial={cascade(i).hidden} whileInView={cascade(i).show} viewport={{ once: true, amount: 0.1 }}
                   className="flex items-center gap-3 p-4 rounded-xl border"
                   style={{ background: "#F7F8FA", borderColor: "rgba(54,53,241,0.08)" }}
-                  whileHover={{ x: 6, borderColor: "#3635F1", background: "rgba(54,53,241,0.04)" }}>
-                  <CheckCircle2 className="w-5 h-5 flex-shrink-0" style={{ color: "#3635F1" }} />
+                  whileHover={{ x: 6, borderColor: "#0057FF", background: "rgba(54,53,241,0.04)" }}>
+                  <CheckCircle2 className="w-5 h-5 flex-shrink-0" style={{ color: "#0057FF" }} />
                   <span className="text-sm font-medium" style={{ color: "#141414" }}>{b}</span>
                 </motion.div>
               ))}
@@ -375,7 +375,7 @@ export default function OmnichannelRetail() {
               <motion.div key={t.name} initial={spiral(i).hidden} whileInView={spiral(i).show} viewport={{ once: true, amount: 0.2 }}
                 className="p-8 rounded-2xl border"
                 style={{ background: "#FFFFFF", borderColor: "rgba(54,53,241,0.1)" }}
-                whileHover={{ y: -8, boxShadow: "0 20px 50px rgba(54,53,241,0.12)", borderColor: "#3635F1" }}>
+                whileHover={{ y: -8, boxShadow: "0 20px 50px rgba(54,53,241,0.12)", borderColor: "#0057FF" }}>
                 <div className="flex gap-1 mb-4">
                   {Array.from({ length: t.stars }).map((_, j) => <Star key={j} className="w-4 h-4 fill-current" style={{ color: "#F59E0B" }} />)}
                 </div>
@@ -402,7 +402,7 @@ export default function OmnichannelRetail() {
               <motion.div key={faq.q} initial={cascade(i).hidden} whileInView={cascade(i).show} viewport={{ once: true, amount: 0.1 }}
                 className="p-6 rounded-2xl border"
                 style={{ background: "#F7F8FA", borderColor: "rgba(54,53,241,0.08)" }}
-                whileHover={{ borderColor: "#3635F1" }}>
+                whileHover={{ borderColor: "#0057FF" }}>
                 <h3 className="font-bold mb-2" style={{ color: "#141414" }}>{faq.q}</h3>
                 <p className="text-sm text-gray-500 leading-relaxed">{faq.a}</p>
               </motion.div>
@@ -412,9 +412,9 @@ export default function OmnichannelRetail() {
       </Section>
 
       {/* ── CTA ── */}
-      <section className="py-24 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #3635F1 0%, #6464FF 60%, #8B5CF6 100%)" }}>
+      <section className="py-24 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #0057FF 0%, #6464FF 60%, #8B5CF6 100%)" }}>
         <motion.div className="absolute inset-0 pointer-events-none"
-          animate={{ background: ["linear-gradient(135deg, #3635F1 0%, #6464FF 60%, #8B5CF6 100%)", "linear-gradient(225deg, #3635F1 0%, #8B5CF6 50%, #6464FF 100%)", "linear-gradient(135deg, #3635F1 0%, #6464FF 60%, #8B5CF6 100%)"] }}
+          animate={{ background: ["linear-gradient(135deg, #0057FF 0%, #6464FF 60%, #8B5CF6 100%)", "linear-gradient(225deg, #0057FF 0%, #8B5CF6 50%, #6464FF 100%)", "linear-gradient(135deg, #0057FF 0%, #6464FF 60%, #8B5CF6 100%)"] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} />
         <div className="container relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }}>
@@ -430,7 +430,7 @@ export default function OmnichannelRetail() {
             <div className="flex flex-wrap gap-4 justify-center">
               <Link href="/contact-us">
                 <motion.div whileHover={{ scale: 1.06, y: -3 }} whileTap={{ scale: 0.96 }}>
-                  <Button className="bg-white font-bold px-10 h-14 rounded-xl shadow-xl text-base" style={{ color: "#3635F1" }}>
+                  <Button className="bg-white font-bold px-10 h-14 rounded-xl shadow-xl text-base" style={{ color: "#0057FF" }}>
                     Request a Demo <ArrowRight className="ml-2 w-5 h-5" />
                   </Button>
                 </motion.div>

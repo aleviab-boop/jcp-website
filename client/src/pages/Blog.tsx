@@ -70,7 +70,7 @@ export default function Blog() {
                 className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-white/50 h-11"
               />
             </div>
-            <Button onClick={handleSearch} className="bg-[#3635F1] hover:bg-[#2A29C0] text-white h-11">
+            <Button onClick={handleSearch} className="bg-[#0057FF] hover:bg-[#0041CC] text-white h-11">
               Search
             </Button>
           </div>
@@ -84,7 +84,7 @@ export default function Blog() {
             <button
               onClick={() => { setCategory(undefined); setPage(1); }}
               className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
-                !category ? "bg-[#3635F1] text-white" : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                !category ? "bg-[#0057FF] text-white" : "text-muted-foreground hover:text-foreground hover:bg-secondary"
               }`}
             >
               All {total > 0 && `(${total})`}
@@ -94,7 +94,7 @@ export default function Blog() {
                 key={cat.category}
                 onClick={() => { setCategory(cat.category); setPage(1); }}
                 className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
-                  category === cat.category ? "bg-[#3635F1] text-white" : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                  category === cat.category ? "bg-[#0057FF] text-white" : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                 }`}
               >
                 {cat.category} ({cat.count})
@@ -109,7 +109,7 @@ export default function Blog() {
         <div className="container">
           {isLoading ? (
             <div className="flex items-center justify-center py-20">
-              <Loader2 className="w-8 h-8 animate-spin text-[#3635F1]" />
+              <Loader2 className="w-8 h-8 animate-spin text-[#0057FF]" />
               <span className="ml-3 text-muted-foreground">Loading articles...</span>
             </div>
           ) : posts.length === 0 ? (
@@ -132,16 +132,16 @@ export default function Blog() {
                 <Link href={`/blog/${featured.slug}`}>
                   <Card className="mb-8 overflow-hidden border-border/50 hover:shadow-lg transition-all group cursor-pointer">
                     <div className="grid md:grid-cols-2">
-                      <div className="bg-gradient-to-br from-[#3635F1]/10 to-[#6464FF]/10 flex items-center justify-center overflow-hidden">
+                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 flex items-center justify-center overflow-hidden">
                         {featured.featuredImageUrl ? (
                           <img src={featured.featuredImageUrl} alt={featured.title} className="w-full h-auto block group-hover:scale-105 transition-transform duration-300" style={{ minHeight: "160px", objectFit: "contain" }} />
                         ) : (
-                          <BarChart3 className="w-16 h-16 text-[#3635F1]/30" />
+                          <BarChart3 className="w-16 h-16 text-[#0057FF]/30" />
                         )}
                       </div>
                       <CardContent className="p-6 md:p-8 flex flex-col justify-center">
                         <div className="flex items-center gap-2 mb-3 flex-wrap">
-                          <span className="text-xs font-medium text-[#3635F1] bg-[#3635F1]/10 px-2 py-0.5 rounded-full">
+                          <span className="text-xs font-medium text-[#0057FF] bg-[#0057FF]/10 px-2 py-0.5 rounded-full">
                             {featured.category || "Insights"}
                           </span>
                           {featured.publishedAt && (
@@ -156,7 +156,7 @@ export default function Blog() {
                             </span>
                           )}
                         </div>
-                        <h2 className="text-xl md:text-2xl font-bold text-foreground mb-3 group-hover:text-[#3635F1] transition-colors">
+                        <h2 className="text-xl md:text-2xl font-bold text-foreground mb-3 group-hover:text-[#0057FF] transition-colors">
                           {featured.title}
                         </h2>
                         <p className="text-muted-foreground mb-4">{featured.excerpt}</p>
@@ -169,7 +169,7 @@ export default function Blog() {
                             ))}
                           </div>
                         ) : null}
-                        <span className="text-sm font-medium text-[#3635F1] flex items-center gap-1 group-hover:underline">
+                        <span className="text-sm font-medium text-[#0057FF] flex items-center gap-1 group-hover:underline">
                           Read Full Article <ArrowRight className="w-4 h-4" />
                         </span>
                       </CardContent>
@@ -183,16 +183,16 @@ export default function Blog() {
                 {gridPosts.map((post: any) => (
                   <Link key={post.id} href={`/blog/${post.slug}`}>
                     <Card className="group hover:shadow-lg transition-all duration-300 border-border/50 overflow-hidden cursor-pointer h-full">
-                      <div className="bg-gradient-to-br from-[#3635F1]/10 to-[#6464FF]/10 flex items-center justify-center overflow-hidden">
+                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 flex items-center justify-center overflow-hidden">
                         {post.featuredImageUrl ? (
                           <img src={post.featuredImageUrl} alt={post.title} className="w-full h-auto block group-hover:scale-105 transition-transform duration-300" style={{ objectFit: "contain" }} />
                         ) : (
-                          <BarChart3 className="w-10 h-10 text-[#3635F1]/20" />
+                          <BarChart3 className="w-10 h-10 text-[#0057FF]/20" />
                         )}
                       </div>
                       <CardContent className="p-5">
                         <div className="flex items-center gap-2 mb-3 flex-wrap">
-                          <span className="text-xs font-medium text-[#3635F1] bg-[#3635F1]/10 px-2 py-0.5 rounded-full">
+                          <span className="text-xs font-medium text-[#0057FF] bg-[#0057FF]/10 px-2 py-0.5 rounded-full">
                             {post.category || "Insights"}
                           </span>
                           {post.publishedAt && (
@@ -207,7 +207,7 @@ export default function Blog() {
                             </span>
                           )}
                         </div>
-                        <h3 className="font-semibold text-foreground mb-2 group-hover:text-[#3635F1] transition-colors line-clamp-2">
+                        <h3 className="font-semibold text-foreground mb-2 group-hover:text-[#0057FF] transition-colors line-clamp-2">
                           {post.title}
                         </h3>
                         <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{post.excerpt}</p>
@@ -230,7 +230,7 @@ export default function Blog() {
                               <span className="text-[10px] text-muted-foreground">SEO {post.seoScore}</span>
                             </div>
                           )}
-                          <span className="text-xs font-medium text-[#3635F1] flex items-center gap-1 group-hover:underline">
+                          <span className="text-xs font-medium text-[#0057FF] flex items-center gap-1 group-hover:underline">
                             Read <ArrowRight className="w-3 h-3" />
                           </span>
                         </div>
@@ -253,7 +253,7 @@ export default function Blog() {
                         key={p}
                         variant={page === p ? "default" : "outline"}
                         onClick={() => setPage(p)}
-                        className={page === p ? "bg-[#3635F1] text-white" : ""}
+                        className={page === p ? "bg-[#0057FF] text-white" : ""}
                       >
                         {p}
                       </Button>
@@ -278,7 +278,7 @@ export default function Blog() {
           </p>
           <div className="flex max-w-md mx-auto gap-2">
             <Input placeholder="Enter your email" className="bg-white/10 border-white/20 text-white placeholder:text-white/40" />
-            <Button className="bg-white text-[#3635F1] hover:bg-white/90">Subscribe</Button>
+            <Button className="bg-white text-[#0057FF] hover:bg-white/90">Subscribe</Button>
           </div>
         </div>
       </section>

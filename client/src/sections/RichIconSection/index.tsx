@@ -197,7 +197,7 @@ export function RichIconSection({
                   className={`${largeIcon ? 'w-20 h-20 rounded-2xl' : 'w-12 h-12 rounded-xl'} flex items-center justify-center ${largeIcon ? 'mb-5' : 'mb-4'} flex-shrink-0`}
                   style={{
                     ...iconReveal(i),
-                    background: onDarkBg ? 'rgba(54,53,241,0.2)' : 'var(--jio-color-primary-pale)',
+                    background: onDarkBg ? 'rgba(0,87,255,0.2)' : 'var(--jio-color-primary-pale)',
                     color: 'var(--jio-color-primary)',
                   }}
                 >

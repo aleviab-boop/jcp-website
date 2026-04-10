@@ -84,7 +84,7 @@ export default function RequestDemoModal({ open, onClose }: RequestDemoModalProp
             transition={{ type: "spring", stiffness: 300, damping: 28 }}
           >
             {/* Gradient header */}
-            <div className="relative px-8 pt-8 pb-6" style={{ background: "linear-gradient(135deg, #3635F1 0%, #6B6BFF 100%)" }}>
+            <div className="relative px-8 pt-8 pb-6" style={{ background: "linear-gradient(135deg, #0057FF 0%, #6B6BFF 100%)" }}>
               <button
                 onClick={onClose}
                 className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
@@ -122,7 +122,7 @@ export default function RequestDemoModal({ open, onClose }: RequestDemoModalProp
                     <button
                       onClick={onClose}
                       className="mt-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-white"
-                      style={{ background: "#3635F1" }}
+                      style={{ background: "#0057FF" }}
                     >
                       Close
                     </button>
@@ -202,7 +202,7 @@ export default function RequestDemoModal({ open, onClose }: RequestDemoModalProp
                       type="submit"
                       disabled={submit.isPending}
                       className="w-full h-12 rounded-xl font-semibold text-white flex items-center justify-center gap-2 transition-opacity disabled:opacity-60"
-                      style={{ background: "linear-gradient(135deg, #3635F1 0%, #6B6BFF 100%)" }}
+                      style={{ background: "linear-gradient(135deg, #0057FF 0%, #6B6BFF 100%)" }}
                     >
                       {submit.isPending ? (
                         <><Loader2 className="w-4 h-4 animate-spin" /> Sending…</>

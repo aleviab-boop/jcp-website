@@ -28,14 +28,14 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
       <div
         className="absolute top-0 right-0 w-[55%] h-full pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse at 80% 30%, rgba(100,100,255,0.10) 0%, rgba(54,53,241,0.05) 40%, transparent 70%)",
+          background: "radial-gradient(ellipse at 80% 30%, rgba(100,100,255,0.10) 0%, rgba(0,87,255,0.05) 40%, transparent 70%)",
         }}
         aria-hidden="true"
       />
       {/* Paint blob decoration — bottom left */}
       <div
         className="absolute -bottom-16 -left-16 w-64 h-64 rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(54,53,241,0.06) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, rgba(0,87,255,0.06) 0%, transparent 70%)" }}
         aria-hidden="true"
       />
 
@@ -44,7 +44,7 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
           {/* Left: text content */}
           <div className="max-w-2xl">
             {badge && (
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#3635F1]/8 text-[#3635F1] border border-[#3635F1]/15 mb-6 tracking-wide uppercase"
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#0057FF]/8 text-[#0057FF] border border-[#0057FF]/15 mb-6 tracking-wide uppercase"
                 style={{ fontFamily: "'Jio Type', system-ui, sans-serif" }}>
                 {badge}
               </span>
@@ -62,7 +62,7 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
               }}
             >
               {title}
-              {highlight && <span style={{ color: "#3635F1" }}> {highlight}</span>}
+              {highlight && <span style={{ color: "#0057FF" }}> {highlight}</span>}
             </h1>
             {/* Body copy: 16px / Regular / Jio Type / 150% / -1% / #4B4F56 */}
             <p style={{
@@ -84,7 +84,7 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
                     style={{
                       height: "40px",
                       padding: "12px 16px",
-                      background: "#3635F1",
+                      background: "#0057FF",
                       color: "#FFFFFF",
                       fontFamily: "'Jio Type', system-ui, sans-serif",
                       fontSize: "1rem",
@@ -112,10 +112,10 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
                       fontWeight: 500,
                       lineHeight: 1.2,
                       letterSpacing: "-0.01em",
-                      borderColor: "rgba(54,53,241,0.30)",
-                      color: "#3635F1",
+                      borderColor: "rgba(0,87,255,0.30)",
+                      color: "#0057FF",
                     }}
-                    className="bg-transparent hover:bg-[#3635F1]/5"
+                    className="bg-transparent hover:bg-[#0057FF]/5"
                   >
                     {secondaryCta.label}
                   </Button>
@@ -141,11 +141,11 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
                 {/* Decorative indigo ring */}
                 <div
                   className="absolute -inset-4 rounded-3xl pointer-events-none"
-                  style={{ background: "linear-gradient(135deg, rgba(54,53,241,0.08) 0%, rgba(100,100,255,0.04) 100%)" }}
+                  style={{ background: "linear-gradient(135deg, rgba(0,87,255,0.08) 0%, rgba(100,100,255,0.04) 100%)" }}
                   aria-hidden="true"
                 />
                 {/* 5:4 ratio image — object-contain so no part of the image is cropped */}
-                <div style={{ borderRadius: "32px", overflow: "hidden", border: "1px solid rgba(54,53,241,0.10)", background: "rgba(54,53,241,0.03)" }}>
+                <div style={{ borderRadius: "32px", overflow: "hidden", border: "1px solid rgba(0,87,255,0.10)", background: "rgba(0,87,255,0.03)" }}>
                   <img
                     src={imageUrl}
                     alt={`${badge ?? "Platform"} illustration`}
@@ -185,7 +185,7 @@ export function FeatureGrid({ badge, title, subtitle, features, columns = 3 }: F
         {/* Section header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           {badge && (
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#3635F1]/8 text-[#3635F1] border border-[#3635F1]/15 mb-5 tracking-wide uppercase"
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#0057FF]/8 text-[#0057FF] border border-[#0057FF]/15 mb-5 tracking-wide uppercase"
               style={{ fontFamily: "'Jio Type', system-ui, sans-serif" }}>
               {badge}
             </span>
@@ -217,7 +217,7 @@ export function FeatureGrid({ badge, title, subtitle, features, columns = 3 }: F
         </div>
 
         {/* Horizontal rule */}
-        <div className="w-16 h-0.5 bg-[#3635F1] mx-auto mb-12 rounded-full" />
+        <div className="w-16 h-0.5 bg-[#0057FF] mx-auto mb-12 rounded-full" />
 
         {/* Rich icon cards: 278×171px | 24px radius | 24px padding | 16px gap | 32px icon | 1px border #C5C9D2 */}
         <div className={`grid grid-cols-1 md:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""} gap-6 justify-items-center`}>
@@ -245,7 +245,7 @@ export function FeatureGrid({ badge, title, subtitle, features, columns = 3 }: F
                     width: "32px",
                     height: "32px",
                     borderRadius: "4px",
-                    background: "rgba(54,53,241,0.08)",
+                    background: "rgba(0,87,255,0.08)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -253,7 +253,7 @@ export function FeatureGrid({ badge, title, subtitle, features, columns = 3 }: F
                   }}
                   className="group-hover:scale-105 transition-transform"
                 >
-                  <Icon className="w-4 h-4" style={{ color: "#3635F1" }} />
+                  <Icon className="w-4 h-4" style={{ color: "#0057FF" }} />
                 </div>
                 {/* Feature title: 18px / Medium / 140% / -2% / #1C1E21 */}
                 <div>
@@ -328,16 +328,16 @@ export function BenefitsSection({ title, subtitle, benefits }: BenefitsSectionPr
           )}
         </div>
 
-        <div className="w-16 h-0.5 bg-[#3635F1] mx-auto mb-12 rounded-full" />
+        <div className="w-16 h-0.5 bg-[#0057FF] mx-auto mb-12 rounded-full" />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
           {benefits.map((b) => (
             <div
               key={b.title}
-              className="flex gap-4 p-5 bg-white rounded-2xl border border-gray-100 hover:border-[#3635F1]/20 hover:shadow-sm transition-all duration-200"
+              className="flex gap-4 p-5 bg-white rounded-2xl border border-gray-100 hover:border-[#0057FF]/20 hover:shadow-sm transition-all duration-200"
             >
               <div className="shrink-0 mt-0.5">
-                <CheckCircle2 className="w-5 h-5" style={{ color: "#3635F1" }} />
+                <CheckCircle2 className="w-5 h-5" style={{ color: "#0057FF" }} />
               </div>
               <div>
                 {/* Feature pointer: 18px / Medium / 140% / -2% / #1C1E21 */}
@@ -386,7 +386,7 @@ export function MetricsSection({ title, subtitle, metrics }: MetricsSectionProps
   return (
     <section
       className="py-20 md:py-24 text-white"
-      style={{ background: "linear-gradient(135deg, #3635F1 0%, #6464FF 50%, #8B5CF6 100%)" }}
+      style={{ background: "linear-gradient(135deg, #0057FF 0%, #3B82F6 50%, #8B5CF6 100%)" }}
     >
       <div className="container">
         <div className="text-center max-w-2xl mx-auto mb-14">
@@ -493,7 +493,7 @@ export function FAQSection({ title = "Frequently Asked Questions", subtitle, faq
           )}
         </div>
 
-        <div className="w-16 h-0.5 bg-[#3635F1] mx-auto mb-12 rounded-full" />
+        <div className="w-16 h-0.5 bg-[#0057FF] mx-auto mb-12 rounded-full" />
 
         <div className="max-w-3xl mx-auto">
           <Accordion type="single" collapsible className="space-y-3">
@@ -501,10 +501,10 @@ export function FAQSection({ title = "Frequently Asked Questions", subtitle, faq
               <AccordionItem
                 key={i}
                 value={`faq-${i}`}
-                className="border border-gray-100 rounded-2xl px-5 bg-white hover:border-[#3635F1]/20 transition-colors"
+                className="border border-gray-100 rounded-2xl px-5 bg-white hover:border-[#0057FF]/20 transition-colors"
               >
                 <AccordionTrigger
-                  className="text-left hover:no-underline py-4 hover:text-[#3635F1] transition-colors"
+                  className="text-left hover:no-underline py-4 hover:text-[#0057FF] transition-colors"
                   style={{
                     fontFamily: "'Jio Type', system-ui, sans-serif",
                     fontSize: "1.125rem",
@@ -551,7 +551,7 @@ export function CTASection({ title, subtitle, primaryCta, secondaryCta }: CTASec
   return (
     <section
       className="py-20 md:py-24 text-white relative overflow-hidden"
-      style={{ background: "linear-gradient(135deg, #3635F1 0%, #6464FF 50%, #8B5CF6 100%)" }}
+      style={{ background: "linear-gradient(135deg, #0057FF 0%, #3B82F6 50%, #8B5CF6 100%)" }}
     >
       {/* Decorative blob */}
       <div
@@ -597,7 +597,7 @@ export function CTASection({ title, subtitle, primaryCta, secondaryCta }: CTASec
                   height: "40px",
                   padding: "12px 16px",
                   background: "#FFFFFF",
-                  color: "#3635F1",
+                  color: "#0057FF",
                   fontFamily: "'Jio Type', system-ui, sans-serif",
                   fontSize: "1rem",
                   fontWeight: 500,

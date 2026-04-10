@@ -6,7 +6,7 @@ const ISO_R = 'skewY(6deg)';
 
 /* ─── Color palette (inspired by jiocommerce.io warm isometric style) ─── */
 const C = {
-  primary: '#3635F1',
+  primary: '#0057FF',
   primaryLight: '#6C6BFF',
   primaryPale: '#E8E8FF',
   teal: '#00C9A7',

@@ -5,24 +5,24 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, ShoppingCart, Store, Package, Truck, RefreshCw, Globe, BarChart3, Megaphone, Zap, Layers } from "lucide-react";
 
 const solutions = [
-  { icon: ShoppingCart, title: "eCommerce Solutions", description: "Launch and scale your online store with a unified commerce platform built for enterprise.", href: "/ecommerce-solutions", color: "text-[#3635F1]" },
+  { icon: ShoppingCart, title: "eCommerce Solutions", description: "Launch and scale your online store with a unified commerce platform built for enterprise.", href: "/ecommerce-solutions", color: "text-[#0057FF]" },
   { icon: Store, title: "In-Store Commerce", description: "Bridge online and offline retail with smart POS, endless aisle, and unified inventory.", href: "/in-store-commerce", color: "text-[#6464FF]" },
-  { icon: Package, title: "Order Management", description: "Intelligent order routing, fulfillment orchestration, and real-time tracking.", href: "/order-management-system", color: "text-[#3635F1]" },
+  { icon: Package, title: "Order Management", description: "Intelligent order routing, fulfillment orchestration, and real-time tracking.", href: "/order-management-system", color: "text-[#0057FF]" },
   { icon: Truck, title: "Warehouse Management", description: "Optimize warehouse operations with AI-powered slotting, picking, and automation.", href: "/warehouse-management", color: "text-[#6464FF]" },
   { icon: Truck, title: "Transport Management", description: "End-to-end freight management with carrier integration and route optimization.", href: "/transport-management", color: "text-yellow-500" },
-  { icon: RefreshCw, title: "Returns & Refunds", description: "Turn returns into loyalty with automated reverse logistics and instant refunds.", href: "/returns-and-refunds", color: "text-[#3635F1]" },
+  { icon: RefreshCw, title: "Returns & Refunds", description: "Turn returns into loyalty with automated reverse logistics and instant refunds.", href: "/returns-and-refunds", color: "text-[#0057FF]" },
   { icon: Globe, title: "Global Commerce", description: "Multi-currency, multi-language cross-border commerce for international expansion.", href: "/global-commerce", color: "text-[#6464FF]" },
-  { icon: Layers, title: "Supply Chain & Logistics", description: "End-to-end supply chain visibility from supplier to customer.", href: "/supply-chain-logistics", color: "text-[#3635F1]" },
+  { icon: Layers, title: "Supply Chain & Logistics", description: "End-to-end supply chain visibility from supplier to customer.", href: "/supply-chain-logistics", color: "text-[#0057FF]" },
   { icon: Megaphone, title: "Marketing & Promotions", description: "Drive growth with targeted campaigns, loyalty programs, and abandoned cart recovery.", href: "/marketing-and-promotions", color: "text-yellow-500" },
-  { icon: Zap, title: "AI for Commerce", description: "ML-powered recommendations, search, pricing, and demand forecasting.", href: "/ai-for-commerce", color: "text-[#3635F1]" },
+  { icon: Zap, title: "AI for Commerce", description: "ML-powered recommendations, search, pricing, and demand forecasting.", href: "/ai-for-commerce", color: "text-[#0057FF]" },
   { icon: BarChart3, title: "Inventory Aggregation", description: "Unified inventory visibility across all channels, warehouses, and stores.", href: "/inventory-aggregation", color: "text-[#6464FF]" },
-  { icon: Package, title: "Fulfillment Optimization", description: "Optimize fulfillment costs and speed with intelligent node selection.", href: "/fulfillment-optimization", color: "text-[#3635F1]" },
+  { icon: Package, title: "Fulfillment Optimization", description: "Optimize fulfillment costs and speed with intelligent node selection.", href: "/fulfillment-optimization", color: "text-[#0057FF]" },
 ];
 
 export default function Solutions() {
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#3635F1] via-[#3635F1]/90 to-[#3635F1]/20 text-white py-20 px-6">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0057FF] via-[#0057FF]/90 to-[#0057FF]/20 text-white py-20 px-6">
       {/* Hero image background */}
       <div
         className="absolute inset-0 bg-cover bg-right bg-no-repeat"
@@ -68,13 +68,13 @@ export default function Solutions() {
         </div>
       </section>
 
-      <section className="py-16 px-6 bg-gradient-to-r from-[#3635F1] to-[#6464FF] text-white text-center">
+      <section className="py-16 px-6 bg-gradient-to-r from-[#0057FF] to-[#6464FF] text-white text-center">
         <h2 className="text-3xl font-bold mb-4">Not Sure Where to Start?</h2>
         <p className="text-white/80 mb-8 max-w-xl mx-auto">
           Our commerce experts will help you identify the right solutions for your specific business needs.
         </p>
         <Link href="/contact-us">
-          <Button className="bg-white text-[#3635F1] hover:bg-white/90">
+          <Button className="bg-white text-[#0057FF] hover:bg-white/90">
             Talk to an Expert <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
         </Link>

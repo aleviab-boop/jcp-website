@@ -258,7 +258,7 @@ export default function Editions2025() {
             </span>
             <h1 className="text-5xl md:text-7xl font-black tracking-tight text-white leading-none mb-4">
               World's Most<br />
-              <span className="bg-gradient-to-r from-[#6464FF] to-[#3635F1] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#6464FF] to-[#0057FF] bg-clip-text text-transparent">
                 Advanced
               </span>{" "}
               Commerce<br />Platform
@@ -316,7 +316,7 @@ export default function Editions2025() {
                   onClick={() => setActivePillar(p.id)}
                   className={`flex items-center gap-2 px-5 py-4 text-sm font-medium whitespace-nowrap border-b-2 transition-all ${
                     isActive
-                      ? "border-[#3635F1] text-[#3635F1]"
+                      ? "border-[#0057FF] text-[#0057FF]"
                       : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"
                   }`}
                 >
@@ -393,7 +393,7 @@ export default function Editions2025() {
       <section className="py-16 md:py-24 bg-background">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#3635F1]/10 text-[#3635F1] mb-4">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#0057FF]/10 text-[#0057FF] mb-4">
               Editions 2025
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-4">

@@ -1633,3 +1633,20 @@
 - [x] Add 3D depth to main card: layered shadow stack (indigo glow + drop shadow), top-edge highlight, gloss streak, bottom vignette, floating stat badge with backdrop blur
 - [x] Ghost panels rotated inward (rotateY ±18deg) for perspective depth illusion
 - [x] Checkpoint saved
+
+## Commerce Channels Section: Shopify-style Redesign
+- [ ] Locate and remove existing Commerce Channels section
+- [ ] Build CommerceChannelsSection: dark bg, dotted world map, left channel selector, center floating card, right info panel
+- [ ] Scroll-triggered entrance animations (framer-motion)
+- [ ] Channel selector: 4 tabs (E-Commerce, In-Store, Order Mgmt, Catalog) with active glow
+- [ ] Checkpoint saved
+
+## JioCommerce Brand Colour Palette — Full Site Implementation
+- [x] Update CSS variables in index.css with JioCommerce tokens (#0057FF primary, #0041CC dark, #3B82F6 secondary, #00C6FF cyan)
+- [x] Update global button, link, accent colours
+- [x] Update navbar, hero, and section backgrounds
+- [x] Update CTA buttons to use linear-gradient(135deg, #0057FF, #0041CC)
+- [x] Update all accent/highlight colours to #0057FF / #3B82F6 / #00C6FF
+- [x] Update dark sections to use #0A0A1A base
+- [x] Replaced all 0 remaining old purple (#3635F1) tokens across 40+ files
+- [x] Checkpoint saved

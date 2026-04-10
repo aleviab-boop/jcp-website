@@ -89,7 +89,7 @@ function NavDropdown({ label, items, isOpen, onToggle, onClose }: DropdownProps)
     <div ref={ref} className="relative">
         <button
         onClick={onToggle}
-        className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-[#3635F1] transition-colors py-2 px-1"
+        className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-[#0057FF] transition-colors py-2 px-1"
       >
         {label}
         <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
@@ -101,8 +101,8 @@ function NavDropdown({ label, items, isOpen, onToggle, onClose }: DropdownProps)
               const Icon = item.icon;
               const inner = (
                 <div className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#F7F8FA] transition-colors cursor-pointer group">
-                  <div className="w-8 h-8 rounded-lg bg-[#3635F1]/10 flex items-center justify-center shrink-0 group-hover:bg-[#3635F1]/20 transition-colors mt-0.5">
-                    <Icon className="w-4 h-4 text-[#3635F1]" />
+                  <div className="w-8 h-8 rounded-lg bg-[#0057FF]/10 flex items-center justify-center shrink-0 group-hover:bg-[#0057FF]/20 transition-colors mt-0.5">
+                    <Icon className="w-4 h-4 text-[#0057FF]" />
                   </div>
                   <div>
                     <p className="text-sm font-medium text-gray-800">{item.label}</p>
@@ -200,13 +200,13 @@ export default function SiteHeader() {
           <div className="hidden lg:flex items-center gap-3">
             {user?.role === "admin" ? (
               <Link href="/admin">
-                <Button variant="outline" className="gap-1.5 border-[#3635F1]/30 text-[#3635F1] hover:bg-[#3635F1]/5" size="sm">
+                <Button variant="outline" className="gap-1.5 border-[#0057FF]/30 text-[#0057FF] hover:bg-[#0057FF]/5" size="sm">
                   <LayoutDashboard className="w-3.5 h-3.5" /> Admin
                 </Button>
               </Link>
             ) : !user ? (
               <a href={getLoginUrl()}>
-                    <Button variant="ghost" className="gap-1.5 text-gray-600 hover:text-[#3635F1] hover:bg-[#3635F1]/5" size="sm">
+                    <Button variant="ghost" className="gap-1.5 text-gray-600 hover:text-[#0057FF] hover:bg-[#0057FF]/5" size="sm">
                   <LogIn className="w-3.5 h-3.5" /> Sign In
                 </Button>
               </a>
@@ -214,9 +214,9 @@ export default function SiteHeader() {
             <Button
               onClick={() => setDemoOpen(true)}
               className="text-white gap-1.5 shadow-sm rounded-lg cursor-pointer"
-              style={{ background: "#3635F1" }}
-              onMouseEnter={e => (e.currentTarget.style.background = "#2A29C0")}
-              onMouseLeave={e => (e.currentTarget.style.background = "#3635F1")}>
+              style={{ background: "#0057FF" }}
+              onMouseEnter={e => (e.currentTarget.style.background = "#0041CC")}
+              onMouseLeave={e => (e.currentTarget.style.background = "#0057FF")}>
               Request a Demo <ArrowRight className="w-3.5 h-3.5" />
             </Button>
             <RequestDemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
@@ -251,8 +251,8 @@ export default function SiteHeader() {
                       const Icon = item.icon;
                       return (
                         <Link key={item.href} href={item.href} onClick={() => { setMobileOpen(false); close(); }}>
-                            <div className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-500 hover:text-[#3635F1] rounded-lg hover:bg-gray-50 cursor-pointer">
-                            <Icon className="w-4 h-4 text-[#3635F1] shrink-0" />
+                            <div className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-500 hover:text-[#0057FF] rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <Icon className="w-4 h-4 text-[#0057FF] shrink-0" />
                             {item.label}
                           </div>
                         </Link>
@@ -266,7 +266,7 @@ export default function SiteHeader() {
               <div className="pt-3 border-t border-gray-100 space-y-2">
               {user?.role === "admin" && (
                 <Link href="/admin" onClick={() => setMobileOpen(false)}>
-                  <Button variant="outline" className="w-full gap-2 border-[#3635F1]/40 text-[#3635F1]">
+                  <Button variant="outline" className="w-full gap-2 border-[#0057FF]/40 text-[#0057FF]">
                     <LayoutDashboard className="w-4 h-4" /> Admin Dashboard
                   </Button>
                 </Link>
@@ -279,7 +279,7 @@ export default function SiteHeader() {
                 </a>
               )}
               <Link href="/contact-us" onClick={() => setMobileOpen(false)}>
-                <Button className="w-full bg-[#3635F1] hover:bg-[#2A29C0] text-white">Request a Demo</Button>
+                <Button className="w-full bg-[#0057FF] hover:bg-[#0041CC] text-white">Request a Demo</Button>
               </Link>
             </div>
           </div>

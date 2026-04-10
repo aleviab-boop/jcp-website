@@ -32,8 +32,8 @@ const plans = [
     icon: Building2,
     price: "Custom",
     description: "For enterprise retailers requiring full omnichannel capabilities.",
-    color: "text-[#3635F1]",
-    borderColor: "border-[#3635F1]/50",
+    color: "text-[#0057FF]",
+    borderColor: "border-[#0057FF]/50",
     features: [
       "Unlimited storefronts",
       "Full omnichannel suite",
@@ -83,7 +83,7 @@ export default function Pricing() {
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#3635F1] via-[#3635F1]/90 to-[#3635F1]/20 text-white py-20 px-6">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0057FF] via-[#0057FF]/90 to-[#0057FF]/20 text-white py-20 px-6">
       {/* Hero image background */}
       <div
         className="absolute inset-0 bg-cover bg-right bg-no-repeat"
@@ -118,11 +118,11 @@ export default function Pricing() {
               return (
                 <Card
                   key={plan.name}
-                  className={`relative ${plan.featured ? "border-2 border-[#3635F1] shadow-xl shadow-[#3635F1]/10 scale-105" : "border"} ${plan.borderColor}`}
+                  className={`relative ${plan.featured ? "border-2 border-[#0057FF] shadow-xl shadow-[#0057FF]/10 scale-105" : "border"} ${plan.borderColor}`}
                 >
                   {plan.featured && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                      <span className="bg-[#3635F1] text-white text-xs font-semibold px-4 py-1 rounded-full">
+                      <span className="bg-[#0057FF] text-white text-xs font-semibold px-4 py-1 rounded-full">
                         Most Popular
                       </span>
                     </div>
@@ -149,7 +149,7 @@ export default function Pricing() {
                     </ul>
                     <Link href={plan.href}>
                       <Button
-                        className={`w-full ${plan.featured ? "bg-[#3635F1] hover:bg-[#2A29C0] text-white" : ""}`}
+                        className={`w-full ${plan.featured ? "bg-[#0057FF] hover:bg-[#0041CC] text-white" : ""}`}
                         variant={plan.featured ? "default" : "outline"}
                       >
                         {plan.cta}
@@ -185,13 +185,13 @@ export default function Pricing() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 px-6 bg-gradient-to-r from-[#3635F1] to-[#6464FF] text-white text-center">
+      <section className="py-16 px-6 bg-gradient-to-r from-[#0057FF] to-[#6464FF] text-white text-center">
         <h2 className="text-3xl font-bold mb-4">Ready to Get Started?</h2>
         <p className="text-white/80 mb-8 max-w-xl mx-auto">
           Talk to our commerce experts to find the right plan for your business.
         </p>
         <Link href="/contact-us">
-          <Button className="bg-white text-[#3635F1] hover:bg-white/90">
+          <Button className="bg-white text-[#0057FF] hover:bg-white/90">
             Request a Demo <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
         </Link>

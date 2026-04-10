@@ -101,7 +101,7 @@ export function Navigation({
       fontFamily: F,
       background: '#ffffff',
       borderBottom: '1px solid rgba(229,231,235,0.8)',
-      boxShadow: scrolled ? '0 1px 12px rgba(54,53,241,0.06)' : '0 1px 4px rgba(0,0,0,0.04)',
+      boxShadow: scrolled ? '0 1px 12px rgba(0,87,255,0.06)' : '0 1px 4px rgba(0,0,0,0.04)',
       transition: 'box-shadow 0.25s ease',
     }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
@@ -170,7 +170,7 @@ export function Navigation({
       {openLabel && openItem && (
         <div
           className="hidden lg:block border-t"
-          style={{ borderColor: 'rgba(255,255,255,0.4)', background: 'rgba(255,255,255,0.6)', backdropFilter: 'blur(24px) saturate(1.5)', WebkitBackdropFilter: 'blur(24px) saturate(1.5)', boxShadow: '0 16px 48px rgba(54,53,241,0.08), inset 0 1px 0 rgba(255,255,255,0.7)' }}
+          style={{ borderColor: 'rgba(255,255,255,0.4)', background: 'rgba(255,255,255,0.6)', backdropFilter: 'blur(24px) saturate(1.5)', WebkitBackdropFilter: 'blur(24px) saturate(1.5)', boxShadow: '0 16px 48px rgba(0,87,255,0.08), inset 0 1px 0 rgba(255,255,255,0.7)' }}
           onMouseLeave={() => { setOpenLabel(null); setActiveDomain(null); }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex" style={{ minHeight: 280 }}>

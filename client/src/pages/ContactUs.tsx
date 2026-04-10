@@ -57,8 +57,8 @@ export default function ContactUs() {
               </div>
               <Card className="border-border/50">
                 <CardContent className="p-5 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-[#3635F1]/10 flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-[#3635F1]" />
+                  <div className="w-10 h-10 rounded-lg bg-[#0057FF]/10 flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5 text-[#0057FF]" />
                   </div>
                   <div>
                     <h3 className="font-medium text-foreground text-sm">Email</h3>
@@ -168,7 +168,7 @@ export default function ContactUs() {
                         <Label htmlFor="message">Message</Label>
                         <Textarea id="message" placeholder="Tell us about your requirements..." rows={4} />
                       </div>
-                      <div className="rounded-lg border border-[#3635F1]/20 bg-[#EEF0FF] px-4 py-3 text-sm text-[#3635F1] font-medium">
+                      <div className="rounded-lg border border-[#0057FF]/20 bg-[#EEF0FF] px-4 py-3 text-sm text-[#0057FF] font-medium">
                         For pricing information tailored to your business, please submit this form and a member of our team will be in touch.
                       </div>
                       {/* T&C checkbox — required per spec */}
@@ -178,16 +178,16 @@ export default function ContactUs() {
                           required
                           checked={agreedToTerms}
                           onChange={e => setAgreedToTerms(e.target.checked)}
-                          className="mt-0.5 shrink-0 w-4 h-4 rounded border-gray-300 accent-[#3635F1] cursor-pointer"
+                          className="mt-0.5 shrink-0 w-4 h-4 rounded border-gray-300 accent-[#0057FF] cursor-pointer"
                         />
                         <span className="text-xs text-muted-foreground leading-relaxed">
                           I agree to the{' '}
-                          <a href="/terms" className="text-[#3635F1] underline hover:no-underline">Terms &amp; Conditions</a>
+                          <a href="/terms" className="text-[#0057FF] underline hover:no-underline">Terms &amp; Conditions</a>
                           {' '}and{' '}
-                          <a href="/privacy" className="text-[#3635F1] underline hover:no-underline">Privacy Policy</a>
+                          <a href="/privacy" className="text-[#0057FF] underline hover:no-underline">Privacy Policy</a>
                         </span>
                       </label>
-                      <Button type="submit" disabled={!agreedToTerms} className="w-full bg-[#3635F1] hover:bg-[#2A29C0] text-white gap-2 h-11 disabled:opacity-50 disabled:cursor-not-allowed">
+                      <Button type="submit" disabled={!agreedToTerms} className="w-full bg-[#0057FF] hover:bg-[#0041CC] text-white gap-2 h-11 disabled:opacity-50 disabled:cursor-not-allowed">
                         Submit Request <ArrowRight className="w-4 h-4" />
                       </Button>
                     </form>

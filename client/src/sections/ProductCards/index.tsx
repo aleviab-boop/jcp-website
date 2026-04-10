@@ -24,7 +24,7 @@ function useReveal(threshold = 0.12) {
 
 /* Accent colors for card back faces */
 const CARD_ACCENTS = [
-  { bg: 'linear-gradient(135deg, #3635F1 0%, #6464FF 100%)', text: '#fff', accent: 'rgba(255,255,255,0.15)' },
+  { bg: 'linear-gradient(135deg, #0057FF 0%, #3B82F6 100%)', text: '#fff', accent: 'rgba(255,255,255,0.15)' },
   { bg: 'linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%)', text: '#fff', accent: 'rgba(255,255,255,0.15)' },
   { bg: 'linear-gradient(135deg, #0891B2 0%, #22D3EE 100%)', text: '#fff', accent: 'rgba(255,255,255,0.15)' },
   { bg: 'linear-gradient(135deg, #059669 0%, #34D399 100%)', text: '#fff', accent: 'rgba(255,255,255,0.15)' },

@@ -421,9 +421,9 @@ export default function MarketplaceScale() {
       </Section>
 
       {/* ── CTA ── */}
-      <section className="py-24 relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${A} 0%, ${A2} 60%, #3635F1 100%)` }}>
+      <section className="py-24 relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${A} 0%, ${A2} 60%, #0057FF 100%)` }}>
         <motion.div className="absolute inset-0 pointer-events-none"
-          animate={{ background: [`linear-gradient(135deg, ${A} 0%, ${A2} 60%, #3635F1 100%)`, `linear-gradient(225deg, ${A} 0%, #3635F1 50%, ${A2} 100%)`, `linear-gradient(135deg, ${A} 0%, ${A2} 60%, #3635F1 100%)`] }}
+          animate={{ background: [`linear-gradient(135deg, ${A} 0%, ${A2} 60%, #0057FF 100%)`, `linear-gradient(225deg, ${A} 0%, #0057FF 50%, ${A2} 100%)`, `linear-gradient(135deg, ${A} 0%, ${A2} 60%, #0057FF 100%)`] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} />
         <div className="container relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }}>

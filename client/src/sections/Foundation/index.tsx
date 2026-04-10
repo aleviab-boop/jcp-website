@@ -104,7 +104,7 @@ export function JioPagination({ device = 'web', type = 'horizontal', onDarkBg = 
   const btnBase = `flex items-center justify-center rounded-full transition-all duration-150 cursor-pointer`;
   const btnSize = device === 'mobile' ? 'w-8 h-8' : 'w-9 h-9';
   const activeColor = onDarkBg ? 'bg-white text-[var(--jio-color-primary)]' : 'bg-[var(--jio-color-primary)] text-white';
-  const inactiveColor = onDarkBg ? 'bg-white/20 text-white hover:bg-white/30' : 'bg-[#E7E7FF] text-[var(--jio-color-primary)] hover:bg-[var(--jio-color-primary)]/20';
+  const inactiveColor = onDarkBg ? 'bg-white/20 text-white hover:bg-white/30' : 'bg-[#E0EEFF] text-[var(--jio-color-primary)] hover:bg-[var(--jio-color-primary)]/20';
   const arrowColor = onDarkBg ? 'text-white' : 'text-[var(--jio-color-primary)]';
 
   if (type === 'vertical') {

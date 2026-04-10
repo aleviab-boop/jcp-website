@@ -99,7 +99,7 @@ function PageLoader() {
           height: 40,
           borderRadius: "50%",
           border: "3px solid #E5E7EB",
-          borderTopColor: "#3635F1",
+          borderTopColor: "#0057FF",
           animation: "spin 0.7s linear infinite",
         }}
       />

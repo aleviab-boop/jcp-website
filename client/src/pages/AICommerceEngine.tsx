@@ -12,7 +12,7 @@ import {
 
 /* ─── animation helpers ─────────────────────────────────────────────────── */
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const A = "#3635F1";   // JCP indigo
+const A = "#0057FF";   // JCP indigo
 const A2 = "#6C63FF";  // softer violet
 
 const spiral = (i: number) => ({

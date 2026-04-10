@@ -54,7 +54,7 @@ export default function SiteLayout({ children, className = "" }: SiteLayoutProps
           className="glass-orb"
           style={{
             width: 420, height: 420,
-            background: "radial-gradient(circle, rgba(54, 53, 241, 0.25), transparent 70%)",
+            background: "radial-gradient(circle, rgba(0, 87, 255, 0.25), transparent 70%)",
             bottom: "3%", left: "45%",
             animationDelay: "-18s",
             animationDuration: "26s",

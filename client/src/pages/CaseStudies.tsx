@@ -79,7 +79,7 @@ function AnimMetric({ value, suffix = "", label, delay = 0 }: { value: number; s
       transition={{ duration: 0.6, delay, ease: EASE }}
       className="text-center"
     >
-      <div className="text-3xl md:text-4xl font-extrabold tabular-nums" style={{ color: "#3635F1" }}>
+      <div className="text-3xl md:text-4xl font-extrabold tabular-nums" style={{ color: "#0057FF" }}>
         {count}{suffix}
       </div>
       <div className="text-xs text-gray-500 mt-1 font-medium">{label}</div>
@@ -741,8 +741,8 @@ function CaseStudyCardInner({ study, index }: { study: typeof CASE_STUDIES[0]; i
               <div className="text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: accent.primary }}>The Challenge</div>
               <p className="text-sm text-gray-600 leading-relaxed">{study.challenge}</p>
             </div>
-            <div className="rounded-xl p-4 border-l-4" style={{ background: "rgba(54,53,241,0.03)", borderColor: "#3635F1" }}>
-              <div className="text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#3635F1" }}>JCP Solution</div>
+            <div className="rounded-xl p-4 border-l-4" style={{ background: "rgba(54,53,241,0.03)", borderColor: "#0057FF" }}>
+              <div className="text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: "#0057FF" }}>JCP Solution</div>
               <p className="text-sm text-gray-600 leading-relaxed">{study.solution}</p>
             </div>
           </div>
@@ -958,8 +958,8 @@ function CaseStudiesHero() {
 
       {/* Overlay animations — light tones */}
       <div className="absolute inset-0 pointer-events-none">
-        <FloatingParticles color="#3635F1" count={12} />
-        <GlowHalo color="#3635F1" opacity={0.04} x="70%" y="50%" />
+        <FloatingParticles color="#0057FF" count={12} />
+        <GlowHalo color="#0057FF" opacity={0.04} x="70%" y="50%" />
       </div>
 
       <motion.div className="relative container py-24 md:py-32" style={{ opacity }}>
@@ -970,12 +970,12 @@ function CaseStudiesHero() {
           className="max-w-3xl"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-6 border"
-            style={{ background: "rgba(54,53,241,0.08)", borderColor: "rgba(54,53,241,0.2)", color: "#3635F1" }}>
+            style={{ background: "rgba(54,53,241,0.08)", borderColor: "rgba(54,53,241,0.2)", color: "#0057FF" }}>
             <Star className="w-3 h-3" /> Customer Success Stories
           </span>
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight" style={{ color: "#0F172A" }}>
             Real brands.{" "}
-            <span style={{ background: "linear-gradient(135deg, #3635F1, #8B5CF6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+            <span style={{ background: "linear-gradient(135deg, #0057FF, #8B5CF6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
               Real results.
             </span>
           </h1>
@@ -1049,7 +1049,7 @@ function MetricsBand() {
             transition={{ delay: i * 0.1, ease: EASE }}
             className="text-center"
           >
-            <div className="text-3xl md:text-4xl font-extrabold tabular-nums mb-1" style={{ color: "#3635F1" }}>
+            <div className="text-3xl md:text-4xl font-extrabold tabular-nums mb-1" style={{ color: "#0057FF" }}>
               {s.value.toLocaleString("en-IN")}{s.suffix}
             </div>
             <div className="text-xs text-gray-500">{s.label}</div>
@@ -1087,7 +1087,7 @@ export default function CaseStudies() {
       <ScrollReveal className="py-20" style={{ background: "linear-gradient(135deg, #0A0F1E 0%, #1a1040 100%)" }}>
         <div className="container text-center relative">
           <div className="absolute inset-0 pointer-events-none">
-            <OrbitRing color="#3635F1" speed={18} opacity={0.1} />
+            <OrbitRing color="#0057FF" speed={18} opacity={0.1} />
             <GlowHalo color="#8B5CF6" opacity={0.08} />
           </div>
           <motion.div
@@ -1102,7 +1102,7 @@ export default function CaseStudies() {
             </span>
             <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
               Write your own{" "}
-              <span style={{ background: "linear-gradient(135deg, #3635F1, #8B5CF6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+              <span style={{ background: "linear-gradient(135deg, #0057FF, #8B5CF6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                 success story
               </span>
             </h2>
@@ -1112,7 +1112,7 @@ export default function CaseStudies() {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link href="/contact-us">
                 <Button className="h-12 px-8 text-base font-semibold gap-2"
-                  style={{ background: "linear-gradient(135deg, #3635F1, #6464FF)", color: "white" }}>
+                  style={{ background: "linear-gradient(135deg, #0057FF, #6464FF)", color: "white" }}>
                   Request a Demo <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>

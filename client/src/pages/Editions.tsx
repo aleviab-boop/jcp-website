@@ -13,7 +13,7 @@ const EDITIONS = [
   {
     year: "2025",
     tag: "Latest",
-    tagColor: "#3635F1",
+    tagColor: "#0057FF",
     tagBg: "#EEF0FF",
     href: "https://www.jiocommerce.io/editions/2025",
     external: true,
@@ -26,7 +26,7 @@ const EDITIONS = [
       { icon: Layers, label: "Sell Everywhere", desc: "Unified inventory and order management across web, app, in-store, marketplace, and social commerce." },
       { icon: BarChart3, label: "Advanced Analytics", desc: "Real-time revenue intelligence with AI-generated insights and automated anomaly detection." },
     ],
-    gradient: "from-[#3635F1] to-[#6464FF]",
+    gradient: "from-[#0057FF] to-[#6464FF]",
     bgPattern: "radial-gradient(ellipse at 80% 20%, rgba(54,53,241,0.12) 0%, transparent 60%)",
   },
   {
@@ -69,12 +69,12 @@ export default function Editions() {
           transition={{ duration: 0.7, ease: EASE }}
           className="relative max-w-3xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 bg-[#EEF0FF] text-[#3635F1] text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
+          <div className="inline-flex items-center gap-2 bg-[#EEF0FF] text-[#0057FF] text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
             <Calendar />
             Annual platform releases
           </div>
           <h1 className="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
-            JCP <span className="text-[#3635F1]">Editions</span>
+            JCP <span className="text-[#0057FF]">Editions</span>
           </h1>
           <p className="text-xl text-gray-500 leading-relaxed">
             Every year, JCP ships a major platform edition — a cohesive set of capabilities built around a central theme. Each edition is a statement of where commerce is heading.
@@ -192,7 +192,7 @@ export default function Editions() {
             <motion.button
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#3635F1] text-white font-semibold text-base hover:bg-[#2a29d4] transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#0057FF] text-white font-semibold text-base hover:bg-[#2a29d4] transition-colors"
             >
               Request a Demo <ArrowRight />
             </motion.button>

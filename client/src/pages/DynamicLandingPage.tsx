@@ -132,7 +132,7 @@ function getSectionIcon(type: string, index: number) {
 }
 
 const sectionColors = [
-  { bg: "bg-[#3635F1]/10", text: "text-[#3635F1]" },
+  { bg: "bg-[#0057FF]/10", text: "text-[#0057FF]" },
   { bg: "bg-[#6464FF]/10", text: "text-[#6464FF]" },
   { bg: "bg-yellow-500/10", text: "text-yellow-500" },
   { bg: "bg-purple-100", text: "text-purple-600" },
@@ -153,7 +153,7 @@ export default function DynamicLandingPage() {
     return (
       <SiteLayout>
         <div className="min-h-[60vh] flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-[#3635F1]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#0057FF]" />
           <span className="ml-3 text-muted-foreground">Loading page...</span>
         </div>
       </SiteLayout>
@@ -182,7 +182,7 @@ export default function DynamicLandingPage() {
 
   // Determine hero gradient
   const gradientMap: Record<string, string> = {
-    blue: "from-[#3635F1] via-blue-700 to-blue-900",
+    blue: "from-[#0057FF] via-blue-700 to-blue-900",
     teal: "from-[#6464FF] via-teal-700 to-teal-900",
     purple: "from-purple-600 via-purple-700 to-purple-900",
     green: "from-emerald-600 via-emerald-700 to-emerald-900",
@@ -212,7 +212,7 @@ export default function DynamicLandingPage() {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/contact-us">
-                <Button className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
+                <Button className="bg-white text-[#0057FF] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
                   Get Started <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
@@ -233,7 +233,7 @@ export default function DynamicLandingPage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
               {heroStats.map((stat, i) => (
                 <div key={i}>
-                  <p className="text-3xl md:text-4xl font-extrabold text-[#3635F1] mb-1">{stat.value}</p>
+                  <p className="text-3xl md:text-4xl font-extrabold text-[#0057FF] mb-1">{stat.value}</p>
                   <p className="text-sm text-muted-foreground">{stat.label}</p>
                 </div>
               ))}
@@ -253,7 +253,7 @@ export default function DynamicLandingPage() {
             <section key={sectionIndex} className="py-16 md:py-20 bg-background">
               <div className="container">
                 <div className="max-w-4xl mx-auto">
-                  <article className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-[#3635F1]">
+                  <article className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-[#0057FF]">
                     <Streamdown>{section.items[0].description}</Streamdown>
                   </article>
                 </div>
@@ -275,7 +275,7 @@ export default function DynamicLandingPage() {
                   {section.items.map((item, i) => (
                     <div key={i} className="p-5 rounded-xl bg-background border border-border/50">
                       <div className="flex items-start gap-3">
-                        <HelpCircle className="w-5 h-5 text-[#3635F1] shrink-0 mt-0.5" />
+                        <HelpCircle className="w-5 h-5 text-[#0057FF] shrink-0 mt-0.5" />
                         <div>
                           <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>
                           <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
@@ -297,7 +297,7 @@ export default function DynamicLandingPage() {
                 <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">{section.title}</h2>
                 {section.subtitle && <p className="text-base leading-relaxed text-white/70 mb-8 max-w-2xl mx-auto">{section.subtitle}</p>}
                 <Link href="/contact-us">
-                  <Button className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
+                  <Button className="bg-white text-[#0057FF] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
                     Get Started <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>
@@ -368,7 +368,7 @@ export default function DynamicLandingPage() {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/contact-us">
-              <Button className="bg-white text-[#3635F1] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
+              <Button className="bg-white text-[#0057FF] hover:bg-white/90 gap-2 shadow-lg h-12 px-6">
                 Request a Demo <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>

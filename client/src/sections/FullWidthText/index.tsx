@@ -31,7 +31,7 @@ export function FullWidthText({
             <span
               className="inline-block mb-4 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase"
               style={{
-                background: onDarkBg ? 'rgba(54,53,241,0.25)' : 'var(--jio-color-primary-pale)',
+                background: onDarkBg ? 'rgba(0,87,255,0.25)' : 'var(--jio-color-primary-pale)',
                 color: onDarkBg ? '#A5A4FF' : 'var(--jio-color-primary)',
                 fontFamily: JIO_FONT,
               }}

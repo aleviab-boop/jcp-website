@@ -250,8 +250,8 @@ export default function DesignSystem() {
         {/* ── 7. Color tokens ──────────────────────────────────────────────── */}
         <Section title="Color Tokens" description="CSS variables that drive button colours. All defined in :root in index.css.">
           <div className="flex flex-wrap gap-4">
-            <Swatch name="--jio-color-primary" value="#3635F1" />
-            <Swatch name="--jio-color-primary-dark" value="#2A29C0" />
+            <Swatch name="--jio-color-primary" value="#0057FF" />
+            <Swatch name="--jio-color-primary-dark" value="#0041CC" />
             <Swatch name="--jio-color-primary-pale" value="#EEF0FE" />
             <Swatch name="--jio-color-heading" value="#131313" textLight />
             <Swatch name="--jio-color-body" value="#4B4F56" textLight />
