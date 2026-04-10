@@ -1635,11 +1635,11 @@
 - [x] Checkpoint saved
 
 ## Commerce Channels Section: Shopify-style Redesign
-- [ ] Locate and remove existing Commerce Channels section
-- [ ] Build CommerceChannelsSection: dark bg, dotted world map, left channel selector, center floating card, right info panel
-- [ ] Scroll-triggered entrance animations (framer-motion)
-- [ ] Channel selector: 4 tabs (E-Commerce, In-Store, Order Mgmt, Catalog) with active glow
-- [ ] Checkpoint saved
+- [x] Locate and remove existing Commerce Channels section
+- [x] Build CommerceChannelsSection: dark bg, dotted world map, left channel selector, center floating card, right info panel
+- [x] Scroll-triggered entrance animations (framer-motion)
+- [x] Channel selector: 4 tabs (E-Commerce, In-Store, Order Mgmt, Catalog) with active glow
+- [x] Checkpoint saved
 
 ## JioCommerce Brand Colour Palette — Full Site Implementation
 - [x] Update CSS variables in index.css with JioCommerce tokens (#0057FF primary, #0041CC dark, #3B82F6 secondary, #00C6FF cyan)
@@ -1649,4 +1649,18 @@
 - [x] Update all accent/highlight colours to #0057FF / #3B82F6 / #00C6FF
 - [x] Update dark sections to use #0A0A1A base
 - [x] Replaced all 0 remaining old purple (#3635F1) tokens across 40+ files
+- [x] Checkpoint saved
+
+## Shopify-Level Visual Depth System
+- [x] Global noise/grain SVG texture overlay on dark sections
+- [x] Section-to-section gradient blends (no hard cuts between sections)
+- [x] Ambient glow blobs behind hero, dark cards, and feature sections (JioCommerce brand palette only)
+- [x] Elevated card shadow system: 3-layer shadow stack (color glow + mid shadow + drop shadow + inset highlight)
+- [x] Button depth: gradient + inner highlight + shadow stack + active press state
+- [x] Section background depth: subtle radial gradients within each section
+- [x] Interactive hover depth: card lift + shadow expansion + border glow
+- [x] glass-orb-2 updated from violet to electric blue (#3B82F6)
+- [x] glass-page-bg updated to JioCommerce blue/cyan tints only
+- [x] glass-section-purple remapped to JioCommerce blue tint
+- [x] Blog section upgraded with blue-tinted radial background and elevated card shadows
 - [x] Checkpoint saved

@@ -3973,16 +3973,28 @@ export default function Home() {
           style={{ opacity: 0.85 }}
           aria-hidden="true"
         />
-        {/* Dark gradient overlay for text readability */}
+        {/* Dark gradient overlay for text readability + depth */}
         <div
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(to right, rgba(10,15,40,0.75) 0%, rgba(10,15,40,0.55) 45%, rgba(10,15,40,0.25) 100%)' }}
+          style={{ background: 'linear-gradient(135deg, rgba(10,15,40,0.82) 0%, rgba(10,15,40,0.60) 40%, rgba(0,87,255,0.08) 70%, transparent 100%)' }}
           aria-hidden="true"
         />
-        {/* Subtle bottom gradient for section transition */}
+        {/* Ambient blue glow — adds depth behind hero text */}
         <div
-          className="absolute bottom-0 inset-x-0 h-40"
-          style={{ background: 'linear-gradient(to bottom, transparent, rgba(10,15,40,0.9))' }}
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: 'radial-gradient(ellipse 60% 50% at 20% 50%, rgba(0,87,255,0.14) 0%, transparent 70%)' }}
+          aria-hidden="true"
+        />
+        {/* Bottom gradient — smooth section transition to white */}
+        <div
+          className="absolute bottom-0 inset-x-0 h-48"
+          style={{ background: 'linear-gradient(to bottom, transparent 0%, rgba(10,15,40,0.75) 60%, rgba(10,15,40,0.95) 100%)' }}
+          aria-hidden="true"
+        />
+        {/* Noise grain overlay for premium film texture */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ opacity: 0.025, backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E\")" }}
           aria-hidden="true"
         />
 
@@ -4014,7 +4026,7 @@ export default function Home() {
               transition={{ duration: 1, ease: EASE }}
             >
               AI-native commerce{' '}
-              <span style={{ fontStyle: 'italic', fontWeight: 300, background: 'linear-gradient(135deg, #6C8AFF 0%, #A78BFA 50%, #818CF8 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+              <span style={{ fontStyle: 'italic', fontWeight: 300, background: 'linear-gradient(135deg, #0057FF 0%, #3B82F6 50%, #00C6FF 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                 that runs end-to-end.
               </span>
             </motion.h1>
@@ -4090,7 +4102,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           LOGO STRIP — Trusted brands marquee
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="logo-strip" className="py-10 md:py-16 border-y overflow-hidden glass-panel" style={{ borderColor: "rgba(255,255,255,0.4)" }}>
+      <ScrollReveal id="logo-strip" className="py-10 md:py-16 border-y overflow-hidden" style={{ borderColor: "rgba(0,0,0,0.06)", background: "linear-gradient(180deg, #F8FAFF 0%, #FFFFFF 100%)", boxShadow: "inset 0 1px 0 rgba(0,87,255,0.06), inset 0 -1px 0 rgba(0,87,255,0.06)" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
           <motion.span
             initial={{ opacity: 0, y: -20, scale: 0.9 }}
@@ -4144,7 +4156,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           VIDEO — Platform intro video
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="platform-video" className="py-14 md:py-24 relative overflow-hidden glass-section-purple">
+      <ScrollReveal id="platform-video" className="py-14 md:py-24 relative overflow-hidden" style={{ background: "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,87,255,0.05) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 90% 100%, rgba(0,198,255,0.04) 0%, transparent 60%), #F8FAFF" }}>
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(0,87,255,0.06) 1px, transparent 0)", backgroundSize: "40px 40px" }} />
         <div className="container relative">
           <div className="text-center mb-12">
@@ -4215,7 +4227,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           SOLUTIONS HUB — Isometric graphic with JCP at center
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="solutions" className="py-14 md:py-24 glass-panel">
+      <ScrollReveal id="solutions" className="py-14 md:py-24" style={{ background: "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0,87,255,0.04) 0%, transparent 60%), #FFFFFF" }}>
         <div className="container">
           <div className="text-center mb-6">
             <span className="liquis-chapter-label block mb-3">Solutions</span>
@@ -4527,7 +4539,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           BLOG — Latest articles from the JCP team
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="blog" className="py-14 md:py-24 glass-panel">
+      <ScrollReveal id="blog" className="py-14 md:py-24" style={{ background: "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,87,255,0.04) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 100% 100%, rgba(0,198,255,0.03) 0%, transparent 60%), #F8FAFF" }}>
         <div className="container">
           <div className="flex items-end justify-between mb-10">
             <div>
@@ -4568,7 +4580,7 @@ export default function Home() {
               >
                 <Link href={post.slug ? `/blog/${post.slug}` : "/blog"}>
                   <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
-                    <Card className="group liquis-card overflow-hidden cursor-pointer h-full glass-card glass-shimmer">
+                    <Card className="group liquis-card overflow-hidden cursor-pointer h-full" style={{ background: "#FFFFFF", border: "1px solid rgba(0,87,255,0.08)", boxShadow: "0 2px 12px rgba(0,87,255,0.06), 0 1px 3px rgba(0,0,0,0.06)", borderRadius: "1rem", transition: "box-shadow 0.3s ease, transform 0.3s ease" }}>
                       <div className="overflow-hidden relative rounded-t-2xl h-48" style={{ background: "#0a0a1a" }}>
                         {post.featuredImageUrl ? (
                           <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover block transition-transform duration-700 ease-out group-hover:scale-105" />

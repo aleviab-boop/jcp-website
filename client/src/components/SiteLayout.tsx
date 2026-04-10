@@ -13,60 +13,59 @@ export default function SiteLayout({ children, className = "" }: SiteLayoutProps
       {/* Glassmorphism page-level gradient mesh — lowest layer */}
       <div className="glass-page-bg" aria-hidden="true" />
 
-      {/* Floating color orbs — these sit BEHIND content but ABOVE the gradient mesh.
-          Using fixed positioning with z-[-1] so they're behind all content
-          but visible through backdrop-filter blur on glass cards. */}
+      {/* Floating ambient orbs — JioCommerce brand palette only.
+          Fixed behind all content; visible through backdrop-filter blur on glass cards. */}
       <div
         className="fixed inset-0 overflow-hidden pointer-events-none"
         style={{ zIndex: -1 }}
         aria-hidden="true"
       >
-        {/* Primary brand blue — top left */}
+        {/* Primary royal blue — top left */}
         <div className="glass-orb glass-orb-1" />
-        {/* Violet — top right */}
+        {/* Lighter interactive blue — top right */}
         <div className="glass-orb glass-orb-2" />
-        {/* Cyan — bottom center-left */}
+        {/* Cyan accent — bottom center-left */}
         <div className="glass-orb glass-orb-3" />
-        {/* Gold — mid left */}
+        {/* Deep blue — mid left */}
         <div
           className="glass-orb"
           style={{
-            width: 480, height: 480,
-            background: "radial-gradient(circle, rgba(245, 169, 32, 0.3), transparent 70%)",
-            top: "50%", left: "5%",
+            width: 500, height: 500,
+            background: "radial-gradient(circle, rgba(0, 87, 255, 0.12), transparent 70%)",
+            top: "48%", left: "3%",
             animationDelay: "-5s",
             animationDuration: "28s",
           }}
         />
-        {/* Coral — lower right */}
+        {/* Cyan glow — lower right */}
         <div
           className="glass-orb"
           style={{
-            width: 520, height: 520,
-            background: "radial-gradient(circle, rgba(255, 107, 107, 0.25), transparent 70%)",
-            top: "65%", right: "5%",
+            width: 460, height: 460,
+            background: "radial-gradient(circle, rgba(0, 198, 255, 0.10), transparent 70%)",
+            top: "62%", right: "4%",
             animationDelay: "-10s",
             animationDuration: "24s",
           }}
         />
-        {/* Deep blue — bottom center */}
+        {/* Royal blue — bottom center */}
         <div
           className="glass-orb"
           style={{
             width: 420, height: 420,
-            background: "radial-gradient(circle, rgba(0, 87, 255, 0.25), transparent 70%)",
+            background: "radial-gradient(circle, rgba(0, 87, 255, 0.10), transparent 70%)",
             bottom: "3%", left: "45%",
             animationDelay: "-18s",
             animationDuration: "26s",
           }}
         />
-        {/* Teal — mid right */}
+        {/* Electric blue — mid right */}
         <div
           className="glass-orb"
           style={{
             width: 380, height: 380,
-            background: "radial-gradient(circle, rgba(0, 213, 255, 0.2), transparent 70%)",
-            top: "35%", right: "25%",
+            background: "radial-gradient(circle, rgba(59, 130, 246, 0.10), transparent 70%)",
+            top: "33%", right: "22%",
             animationDelay: "-12s",
             animationDuration: "30s",
           }}
