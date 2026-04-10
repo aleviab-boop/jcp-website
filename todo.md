@@ -1683,3 +1683,11 @@
 - [x] JioCommerce brand palette: #0057FF blue, #00C6FF cyan, #F5A920 gold, lavender/white fills, black outlines
 - [x] Integrated into Solutions section, replaces old radial hub graphic
 - [x] Checkpoint saved
+
+## Solutions Isometric Graphic: Refinement
+- [x] Fix overlapping labels — moved station labels 54-60px below blocks with white pill backgrounds
+- [x] Fix JCP text visibility — placed on white circle with blue border on tower face
+- [x] Spread stations further apart (left=160, right=840, bottom=center+280)
+- [x] Reduced floating cubes from 8 to 4 for cleaner composition
+- [x] Added white pill backgrounds behind each label for readability
+- [x] Checkpoint saved
