@@ -234,7 +234,7 @@ function Tooltip({ mod, side, scale = 1 }: { mod: typeof MODULES[0]; side: strin
 }
 
 /* ─── Module Overlay ─── */
-function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onLeave, onTap, scale = 1 }: {
+function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onLeave, onTap, scale = 1, suppressTooltip = false }: {
   mod: typeof MODULES[0];
   pos: { leftPct: number; topPct: number; side: string };
   svgPos: { x: number; y: number };
@@ -244,6 +244,7 @@ function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onL
   onLeave: () => void;
   onTap: () => void;
   scale?: number;
+  suppressTooltip?: boolean;
 }) {
   const dimmed = isAnyHovered && !isHovered;
   // Scale icon size proportionally: 70px at full 900px width, min 32px on small screens
@@ -309,8 +310,8 @@ function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onL
           )}
         </div>
 
-        {/* Tooltip anchored to icon */}
-        {isHovered && <Tooltip mod={mod} side={pos.side} scale={scale} />}
+        {/* Tooltip anchored to icon — hidden on mobile (suppressTooltip), shown via panel below graphic */}
+        {isHovered && !suppressTooltip && <Tooltip mod={mod} side={pos.side} scale={scale} />}
       </div>
 
       {/* Label — absolutely positioned below the isometric block */}
@@ -390,6 +391,9 @@ export function SolutionsHubGraphic() {
     return () => document.removeEventListener('touchstart', handler);
   }, [hovered]);
 
+  const isMobile = scale < 0.55;
+  const activeModule = hovered !== null ? MODULES[hovered] : null;
+
   return (
     <div ref={outerRef} className="w-full flex flex-col items-center">
       <div
@@ -422,9 +426,42 @@ export function SolutionsHubGraphic() {
               onLeave={() => setHovered(null)}
               onTap={() => setHovered(prev => prev === i ? null : i)}
               scale={scale}
+              suppressTooltip={isMobile}
             />
           ))}
         </div>
+
+        {/* Mobile info panel — shown below the graphic instead of floating tooltip */}
+        {isMobile && (
+          <div
+            style={{
+              minHeight: 72,
+              marginTop: 8,
+              transition: "opacity 0.2s ease",
+              opacity: activeModule ? 1 : 0,
+            }}
+          >
+            {activeModule && (
+              <div
+                style={{
+                  background: "rgba(30,27,75,0.95)",
+                  backdropFilter: "blur(8px)",
+                  borderRadius: 12,
+                  padding: "12px 16px",
+                  boxShadow: "0 8px 32px rgba(0,0,0,0.18)",
+                  margin: "0 8px",
+                }}
+              >
+                <div style={{ color: activeModule.color, fontWeight: 700, fontSize: 13, marginBottom: 5, fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)' }}>
+                  {activeModule.label}
+                </div>
+                <div style={{ color: "rgba(255,255,255,0.88)", fontSize: 12, lineHeight: 1.5, fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)' }}>
+                  {activeModule.desc}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1591,4 +1591,10 @@
 - [x] Found SolutionsHubGraphic.tsx — right-side tooltips overflow on mobile
 - [x] Fixed: flip right-side tooltips to left when scale < 0.55; narrow tooltip width at scale < 0.45; maxWidth: calc(100vw - 32px)
 - [x] Passed scale prop from ModuleOverlay to Tooltip for responsive positioning
+- [x] Checkpoint saved and published
+
+## Fix Hub Diagram Left-Side Tooltip Overflow on Mobile
+- [x] On mobile (scale < 0.55), suppress floating tooltip entirely
+- [x] Added mobile info panel below the graphic — always centered, never overflows
+- [x] Added suppressTooltip prop to ModuleOverlay
 - [ ] Checkpoint saved and published
