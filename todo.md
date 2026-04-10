@@ -1620,3 +1620,10 @@
 - [x] IsometricHeroScene SVG redesigned: dark mode palette, glowing accents, animated connection dots
 - [x] 6 feature cards: dark glass style, colored icon badges, hover lift + color fill effect
 - [x] Checkpoint saved and published
+
+## AI Commerce Section: 3D Card Flip Animation
+- [x] Find AICommerceDarkCard component carousel structure
+- [x] Implement 3D perspective flip: active card flips left (rotateY -90deg → exit), next card flips in from right (rotateY +90deg → 0)
+- [x] Add stacked "deck" effect: next card visible behind/right with 3D depth and tilt
+- [x] Gloss overlay on active card for premium 3D depth feel
+- [x] Checkpoint saved and published
