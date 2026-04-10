@@ -1745,4 +1745,9 @@
 - [x] Make card background match the border gradient color (static subtle blue border)
 - [x] Replaced conic-gradient rotation with static 1px solid rgba(0,120,255,0.25) border
 - [x] Kept ambient glow behind card/panel, 3D tilt, shine overlay, and floating particles
+- [x] Checkpoint saved
+
+## Commerce Channels: Make Dot Grid Background More Visible
+- [x] Added full-section dot grid: radial-gradient 28px spacing, rgba(0,100,255,0.28) opacity
+- [x] Increased world map SVG dot radius from 1.5 to 2.5px, opacity from 0 to 0.18
 - [ ] Checkpoint saved

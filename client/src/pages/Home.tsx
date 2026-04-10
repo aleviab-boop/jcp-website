@@ -2611,6 +2611,16 @@ function CommerceChannelsSection() {
         overflow: "hidden",
       }}
     >
+      {/* Full-section dot grid background */}
+      <div style={{
+        position: "absolute",
+        inset: 0,
+        backgroundImage: "radial-gradient(circle, rgba(0,100,255,0.28) 1.5px, transparent 1.5px)",
+        backgroundSize: "28px 28px",
+        pointerEvents: "none",
+        zIndex: 0,
+      }} aria-hidden />
+
       {/* Dotted world map SVG background */}
       <svg
         viewBox="0 0 1200 600"
@@ -2621,15 +2631,16 @@ function CommerceChannelsSection() {
           transform: "translateY(-50%)",
           width: "72%",
           height: "auto",
-          opacity: 0,
+          opacity: 0.18,
           animation: "mapPulse 4s ease-in-out infinite",
           pointerEvents: "none",
+          zIndex: 1,
         }}
         aria-hidden
       >
         <defs>
           <pattern id="dot" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.5" fill="#0057FF" />
+            <circle cx="2" cy="2" r="2.5" fill="#0057FF" />
           </pattern>
         </defs>
         <mask id="worldMask">
