@@ -182,23 +182,29 @@ function StaticSvgBackground({ hoveredIdx }: { hoveredIdx: number | null }) {
 }
 
 /* ─── Tooltip ─── */
-function Tooltip({ mod, side }: { mod: typeof MODULES[0]; side: string }) {
+function Tooltip({ mod, side, scale = 1 }: { mod: typeof MODULES[0]; side: string; scale?: number }) {
   const GAP = 12;
-  const ICON = 70;
+  const ICON = Math.max(32, Math.round(70 * scale));
+  // On small screens (scale < 0.5), flip right-side tooltips to left to avoid overflow
+  const effectiveSide = (side === "right" && scale < 0.55) ? "left" : side;
+  // Tooltip width: narrower on small screens
+  const tooltipWidth = scale < 0.45 ? 150 : 190;
 
   const base: React.CSSProperties = {
     position: "absolute",
     zIndex: 100,
-    width: 190,
+    width: tooltipWidth,
     pointerEvents: "none",
+    // Prevent overflow beyond viewport
+    maxWidth: "calc(100vw - 32px)",
   };
 
   let tooltipStyle: React.CSSProperties;
-  if (side === "top") {
+  if (effectiveSide === "top") {
     tooltipStyle = { ...base, bottom: ICON + GAP, left: "50%", transform: "translateX(-50%)" };
-  } else if (side === "bottom") {
+  } else if (effectiveSide === "bottom") {
     tooltipStyle = { ...base, top: ICON + GAP, left: "50%", transform: "translateX(-50%)" };
-  } else if (side === "right") {
+  } else if (effectiveSide === "right") {
     tooltipStyle = { ...base, left: ICON + GAP, top: "50%", transform: "translateY(-50%)" };
   } else {
     tooltipStyle = { ...base, right: ICON + GAP, top: "50%", transform: "translateY(-50%)" };
@@ -304,7 +310,7 @@ function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onL
         </div>
 
         {/* Tooltip anchored to icon */}
-        {isHovered && <Tooltip mod={mod} side={pos.side} />}
+        {isHovered && <Tooltip mod={mod} side={pos.side} scale={scale} />}
       </div>
 
       {/* Label — absolutely positioned below the isometric block */}

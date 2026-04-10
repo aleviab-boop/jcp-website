@@ -1585,4 +1585,10 @@
 - [x] Root cause: overflow-x: hidden on html element breaks position: sticky
 - [x] Switched navbar to position: fixed (left:0, right:0, top:0, width:100%)
 - [x] Added h-16 spacer div in SiteLayout.tsx to push content below fixed navbar
+- [x] Checkpoint saved and published
+
+## Fix Hub Diagram Tooltip Overflow on Mobile
+- [x] Found SolutionsHubGraphic.tsx — right-side tooltips overflow on mobile
+- [x] Fixed: flip right-side tooltips to left when scale < 0.55; narrow tooltip width at scale < 0.45; maxWidth: calc(100vw - 32px)
+- [x] Passed scale prop from ModuleOverlay to Tooltip for responsive positioning
 - [ ] Checkpoint saved and published
