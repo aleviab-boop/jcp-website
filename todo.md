@@ -1664,3 +1664,10 @@
 - [x] glass-section-purple remapped to JioCommerce blue tint
 - [x] Blog section upgraded with blue-tinted radial background and elevated card shadows
 - [x] Checkpoint saved
+
+## Real-Life Images for Commerce Channels & AI Commerce Engine
+- [x] Generated 4 photorealistic images for Commerce Channels (E-Commerce, In-Store, Order Mgmt, Catalog) with Indian characters
+- [x] Generated 3 photorealistic images for AI Commerce Engine (Inventory AI, Catalog AI, Personalisation) with Indian characters
+- [x] All images uploaded to CDN (compressed WebP format, 2752×1536px)
+- [x] CDN URLs wired into CHANNEL_TABS and AI_FEATURES arrays in Home.tsx (11 replacements)
+- [x] Checkpoint saved
