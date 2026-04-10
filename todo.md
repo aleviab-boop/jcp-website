@@ -1730,4 +1730,12 @@
 - [x] Increase ambient glow intensity behind card/panel
 - [x] Updated pill badge to dark glassmorphism with blue border
 - [x] Updated text colors to light for readability on dark bg
+- [x] Checkpoint saved
+
+## Commerce Channels: Animated Rotating Border Gradient
+- [x] Add rotating conic-gradient border animation to the product card
+- [x] Add rotating conic-gradient border animation to the capabilities panel
+- [x] Removed static borders, replaced with animated conic-gradient ::before + blurred ::after pseudo-elements
+- [x] Card rotates at 4s, panel at 5s (offset timing for visual variety)
+- [x] Hover intensifies glow opacity
 - [ ] Checkpoint saved
