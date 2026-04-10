@@ -1604,4 +1604,11 @@
 - [x] Removed FlipIcon from back face
 - [x] Added min-height: 280px to card face so button is never cut off
 - [x] Added onClick tap-to-flip for mobile; updated hint text to "Tap to explore"
-- [ ] Checkpoint saved and published
+- [x] Checkpoint saved and published
+
+## Redesign AI Section (Shopify-style Dark Card)
+- [x] Find "AI that works for your business" section in Home.tsx
+- [x] Rebuild with dark gradient background (dark navy), floating UI mockup cards, text below
+- [x] Match Shopify layout: large dark card, floating screenshot panels, title + description below visual
+- [x] AICommerceDarkCard component: auto-cycling feature tabs, animated mockup panels, stat badges, progress bar
+- [x] Checkpoint saved and published

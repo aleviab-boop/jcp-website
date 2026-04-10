@@ -2037,6 +2037,350 @@ const ENTERPRISE_TRUST = [
 /* ── Page Loader: curtain reveal with counter ─────────────────────────────── */
 /* PageLoader removed for faster mobile load */
 
+/* ── AI Commerce Dark Card — Shopify-style full-width dark section ─────────── */
+const AI_CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ";
+
+const AI_FEATURES = [
+  {
+    tag: "Demand Forecasting",
+    title: "Predict & optimise inventory",
+    desc: "Reduce stockouts by up to 40% with AI-powered demand forecasting across every SKU and location.",
+    image: `${AI_CDN}/order-management-tab-Hx2nNZbDjSh5pgn6Dhg3sR.webp`,
+    stat: "40%",
+    statLabel: "fewer stockouts",
+  },
+  {
+    tag: "Catalog AI",
+    title: "Generate catalog content at scale",
+    desc: "10× faster time-to-shelf with AI copywriting, auto-tagging, and multi-channel syndication.",
+    image: `${AI_CDN}/catalog-tab-4Jayfa39MzumyfVVR463Mn.webp`,
+    stat: "10×",
+    statLabel: "faster time-to-shelf",
+  },
+  {
+    tag: "Personalisation",
+    title: "Personalise journeys in real time",
+    desc: "2× higher conversion with contextual recommendations powered by real-time behavioural signals.",
+    image: `${AI_CDN}/ecommerce-tab-P23WQ3FMwT78FoKEhbbswe.webp`,
+    stat: "2×",
+    statLabel: "conversion lift",
+  },
+];
+
+function AICommerceDarkCard() {
+  const [active, setActive] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useFMInView(ref, { once: true, amount: 0.2 });
+
+  // Auto-cycle through features
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActive(prev => (prev + 1) % AI_FEATURES.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const feat = AI_FEATURES[active];
+
+  return (
+    <section
+      ref={ref}
+      style={{
+        background: "linear-gradient(135deg, #0a1628 0%, #0d2137 40%, #0f1f2e 70%, #0c1a2e 100%)",
+        padding: "0 16px",
+        margin: "60px 0",
+      }}
+    >
+      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 0" }}>
+        {/* Top: floating mockup panels */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            position: "relative",
+            height: 340,
+            marginBottom: 56,
+            overflow: "hidden",
+          }}
+        >
+          {/* Background glow */}
+          <div style={{
+            position: "absolute",
+            inset: 0,
+            background: "radial-gradient(ellipse 60% 50% at 50% 60%, rgba(99,100,255,0.18) 0%, transparent 70%)",
+            pointerEvents: "none",
+          }} />
+
+          {/* Feature tag pill at top */}
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 24 }}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ duration: 0.3 }}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  background: "rgba(99,100,255,0.18)",
+                  border: "1px solid rgba(99,100,255,0.35)",
+                  borderRadius: 999,
+                  padding: "6px 14px",
+                  color: "#a5b4fc",
+                  fontSize: 13,
+                  fontWeight: 500,
+                  letterSpacing: "0.01em",
+                }}
+              >
+                <Sparkles size={13} />
+                {feat.tag}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Floating screenshot panel — main */}
+          <div style={{ display: "flex", justifyContent: "center", alignItems: "flex-start", gap: 16, height: 260 }}>
+            {/* Left ghost panel */}
+            <motion.div
+              animate={{ opacity: 0.35, scale: 0.88, x: 0 }}
+              style={{
+                width: 220,
+                height: 200,
+                borderRadius: 16,
+                overflow: "hidden",
+                border: "1px solid rgba(255,255,255,0.08)",
+                background: "rgba(255,255,255,0.04)",
+                flexShrink: 0,
+                alignSelf: "center",
+                display: "none",
+              }}
+              className="hidden md:block"
+            >
+              <img
+                src={AI_FEATURES[(active + 2) % AI_FEATURES.length].image}
+                alt=""
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
+            </motion.div>
+
+            {/* Centre main panel */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, scale: 0.92, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.92, y: -20 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                style={{
+                  width: "min(520px, 100%)",
+                  height: 260,
+                  borderRadius: 20,
+                  overflow: "hidden",
+                  border: "1px solid rgba(255,255,255,0.12)",
+                  boxShadow: "0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(99,100,255,0.15)",
+                  flexShrink: 0,
+                  position: "relative",
+                }}
+              >
+                <img
+                  src={feat.image}
+                  alt={feat.title}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
+                {/* Stat badge overlay */}
+                <div style={{
+                  position: "absolute",
+                  bottom: 16,
+                  right: 16,
+                  background: "rgba(10,22,40,0.85)",
+                  backdropFilter: "blur(12px)",
+                  border: "1px solid rgba(99,100,255,0.3)",
+                  borderRadius: 12,
+                  padding: "10px 16px",
+                  textAlign: "center",
+                }}>
+                  <div style={{ fontSize: 22, fontWeight: 700, color: "#a5b4fc", lineHeight: 1 }}>{feat.stat}</div>
+                  <div style={{ fontSize: 11, color: "rgba(255,255,255,0.55)", marginTop: 2 }}>{feat.statLabel}</div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Right ghost panel */}
+            <motion.div
+              animate={{ opacity: 0.35, scale: 0.88 }}
+              style={{
+                width: 220,
+                height: 200,
+                borderRadius: 16,
+                overflow: "hidden",
+                border: "1px solid rgba(255,255,255,0.08)",
+                background: "rgba(255,255,255,0.04)",
+                flexShrink: 0,
+                alignSelf: "center",
+              }}
+              className="hidden md:block"
+            >
+              <img
+                src={AI_FEATURES[(active + 1) % AI_FEATURES.length].image}
+                alt=""
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
+            </motion.div>
+          </div>
+        </motion.div>
+
+        {/* Bottom: two-column text layout like Shopify */}
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "48px 64px",
+          alignItems: "start",
+        }}
+          className="ai-dark-card-grid"
+        >
+          {/* Left: main heading + CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.2 }}
+          >
+            <div style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              marginBottom: 16,
+              color: "#6464FF",
+              fontSize: 13,
+              fontWeight: 600,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+            }}>
+              <Brain size={14} />
+              AI Commerce Engine
+            </div>
+            <h2 style={{
+              fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
+              fontWeight: 700,
+              lineHeight: 1.15,
+              letterSpacing: "-0.02em",
+              color: "#ffffff",
+              margin: "0 0 20px",
+            }}>
+              AI that works for your business,{" "}
+              <span style={{ color: "#a5b4fc" }}>not the other way around</span>
+            </h2>
+            <p style={{
+              fontSize: "1rem",
+              lineHeight: 1.65,
+              color: "rgba(255,255,255,0.6)",
+              margin: "0 0 28px",
+            }}>
+              JCP's AI layer is embedded across every module — from demand forecasting to personalised recommendations — so intelligence is built in, not bolted on.
+            </p>
+            <a
+              href="/ai-commerce-engine"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                background: "#3635F1",
+                color: "#fff",
+                borderRadius: 10,
+                padding: "12px 24px",
+                fontSize: 15,
+                fontWeight: 600,
+                textDecoration: "none",
+                transition: "background 0.2s",
+              }}
+              onMouseEnter={e => (e.currentTarget.style.background = "#2827c4")}
+              onMouseLeave={e => (e.currentTarget.style.background = "#3635F1")}
+            >
+              Explore AI Engine <ArrowRight size={16} />
+            </a>
+          </motion.div>
+
+          {/* Right: feature selector tabs */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.35 }}
+            style={{ display: "flex", flexDirection: "column", gap: 12 }}
+          >
+            {AI_FEATURES.map((f, i) => (
+              <button
+                key={i}
+                onClick={() => setActive(i)}
+                style={{
+                  textAlign: "left",
+                  background: active === i ? "rgba(99,100,255,0.12)" : "transparent",
+                  border: active === i ? "1px solid rgba(99,100,255,0.3)" : "1px solid rgba(255,255,255,0.06)",
+                  borderRadius: 14,
+                  padding: "16px 20px",
+                  cursor: "pointer",
+                  transition: "all 0.25s",
+                }}
+              >
+                <div style={{
+                  fontSize: 15,
+                  fontWeight: 600,
+                  color: active === i ? "#e0e7ff" : "rgba(255,255,255,0.55)",
+                  marginBottom: 4,
+                  transition: "color 0.25s",
+                }}>
+                  {f.title}
+                </div>
+                <AnimatePresence>
+                  {active === i && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
+                      style={{ overflow: "hidden" }}
+                    >
+                      <p style={{ fontSize: 13, color: "rgba(255,255,255,0.45)", margin: "4px 0 0", lineHeight: 1.5 }}>
+                        {f.desc}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+                {/* Progress bar for active item */}
+                {active === i && (
+                  <motion.div
+                    style={{
+                      height: 2,
+                      background: "#6464FF",
+                      borderRadius: 2,
+                      marginTop: 12,
+                      originX: 0,
+                    }}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 3.5, ease: "linear" }}
+                  />
+                )}
+              </button>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Responsive CSS */}
+      <style>{`
+        @media (max-width: 768px) {
+          .ai-dark-card-grid {
+            grid-template-columns: 1fr !important;
+            gap: 32px !important;
+          }
+        }
+      `}</style>
+    </section>
+  );
+}
+
 /* ── Hero Line Reveal: iventions-style translateY(110%) reveal ────────────── */
 function HeroLineReveal({ ready }: { ready: boolean }) {
   const LINES = [
@@ -3067,36 +3411,9 @@ export default function Home() {
       </ScrollReveal>
 
       {/* ══════════════════════════════════════════════════════════════════════
-          50:50 — AI Commerce Engine (image right)
+          SHOPIFY-STYLE DARK CARD — AI Commerce Engine
          ══════════════════════════════════════════════════════════════════════ */}
-      <FiftyFifty
-        label="AI Commerce Engine"
-        title="AI that works for your business, not the other way around"
-        subtext="JCP's AI layer is embedded across every module — from demand forecasting to personalised recommendations — so intelligence is built in, not bolted on."
-        imagePosition="right"
-        imageNode={<AICommerceGraphic />}
-        primaryCta={{ label: "Explore AI Engine", href: "/ai-commerce-engine" }}
-        pointers={[
-          { title: "Predict & optimise inventory", subtext: "Reduce stockouts by up to 40% with demand forecasting." },
-          { title: "Auto-route for SLA at lowest cost", subtext: "Save 15–25% on logistics spend with intelligent routing." },
-          { title: "Generate catalog content at scale", subtext: "10× faster time-to-shelf with AI copywriting." },
-          { title: "Personalise journeys in real time", subtext: "2× higher conversion with contextual recommendations." },
-        ]}
-        showPointer={true}
-        overlays={<>
-          {/* Concentric orbit rings — AI neural-network theme, light violet tones */}
-          <OrbitRing color="#C4B5FD" size={280} speed={20} opacity={0.10} />
-          <OrbitRing color="#A78BFA" size={170} speed={12} opacity={0.08} dashed />
-          {/* Soft glow centred on the AI brain graphic */}
-          <GlowHalo color="#7C3AED" opacity={0.05} size={340} speed={7} />
-          {/* Rising particles — data flowing through the AI engine */}
-          <FloatingParticles color="#C4B5FD" count={16} />
-          {/* Subtle pulse beacons at module positions */}
-          <PulseDot color="#A78BFA" size={8} x="72%" y="22%" delay={0} />
-          <PulseDot color="#818CF8" size={6} x="28%" y="72%" delay={0.9} />
-          <PulseDot color="#C4B5FD" size={5} x="55%" y="82%" delay={1.6} />
-        </>}
-      />
+      <AICommerceDarkCard />
 
       {/* ══════════════════════════════════════════════════════════════════════
           50:50 WITH SELECTOR TAB — Platform channels (section title hidden)
