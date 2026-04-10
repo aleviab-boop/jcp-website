@@ -1691,3 +1691,18 @@
 - [x] Reduced floating cubes from 8 to 4 for cleaner composition
 - [x] Added white pill backgrounds behind each label for readability
 - [x] Checkpoint saved
+
+## Solutions Isometric Graphic: Interactive Tooltips
+- [x] Add hover/click tooltips to each station block (D2C, Analytics, Marketplace)
+- [x] Tooltip shows solution description in a styled popover
+- [x] Tooltip appears on hover (desktop) and click/tap (mobile)
+- [x] Checkpoint saved
+
+## Extension Ecosystem: Shopify-style Icon Grid Redesign
+- [x] Scrape extension icons from JioCommerce.io and Fynd extensions
+- [x] Build dark background section with massive icon grid (5 rows, auto-scrolling horizontally)
+- [x] Overlay heading + description on left side with dark gradient fade
+- [x] Replace both old extension/integration sections in Home.tsx with new ExtensionEcosystem component
+- [x] 28 real brand logos (Razorpay, Salesforce, Flipkart, etc.) + 32 emoji-based category icons
+- [x] Alternating scroll directions, blur on edge rows, gradient depth overlays
+- [ ] Checkpoint saved

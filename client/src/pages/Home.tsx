@@ -26,6 +26,7 @@ import {
 import { IsometricHeroScene } from "@/components/IsometricHeroScene";
 import { PlatformIsometricGraphic } from "@/components/PlatformIsometricGraphic";
 import { SolutionsHubGraphic } from "@/components/SolutionsHubGraphic";
+import { ExtensionEcosystem } from "@/components/ExtensionEcosystem";
 import { trpc } from "@/lib/trpc";
 import {
   motion, useScroll, useTransform, useInView as useFMInView,
@@ -4363,47 +4364,9 @@ export default function Home() {
       />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          RICH ICON — Integration ecosystem
+          EXTENSION ECOSYSTEM — Shopify-style scrolling marquee grid
          ══════════════════════════════════════════════════════════════════════ */}
-      <RichIconSection
-        label="Ecosystem"
-        title="Connects with your entire stack"
-        subtext="300+ pre-built integrations across payments, logistics, CRM, ERP, and marketing — ready to plug in."
-        columnsPerRow={3}
-        cards={[
-          {
-            icon: <img src={`${CDN}/razorpay_98f0cf80.webp`} alt="Razorpay" style={{ width: 32, height: 32, objectFit: "contain" }} />,
-            label: "Razorpay",
-            paragraph: "Seamless payment processing with UPI, cards, wallets, and BNPL — all in one integration.",
-          },
-          {
-            icon: <img src={`${CDN}/shiprocket_c08a3e3c.png`} alt="Shiprocket" style={{ width: 32, height: 32, objectFit: "contain" }} />,
-            label: "Shiprocket",
-            paragraph: "Multi-carrier shipping with real-time tracking, NDR management, and automated returns.",
-          },
-          {
-            icon: <img src={`${CDN}/salesforce_f9488b54.png`} alt="Salesforce" style={{ width: 32, height: 32, objectFit: "contain" }} />,
-            label: "Salesforce",
-            paragraph: "Bi-directional CRM sync for unified customer profiles, order history, and loyalty data.",
-          },
-          {
-            icon: <img src={`${CDN}/sap_e95d9dda.png`} alt="SAP" style={{ width: 32, height: 32, objectFit: "contain" }} />,
-            label: "SAP",
-            paragraph: "ERP integration for finance, procurement, and supply chain — no double-entry required.",
-          },
-          {
-            icon: <img src={`${CDN}/whatsapp-business_b3d8845f.webp`} alt="WhatsApp Business" style={{ width: 32, height: 32, objectFit: "contain" }} />,
-            label: "WhatsApp Business",
-            paragraph: "Order updates, abandoned cart recovery, and customer support via WhatsApp.",
-          },
-          {
-            icon: <Code2 style={{ width: 24, height: 24 }} />,
-            label: "300+ More",
-            paragraph: "ONDC, Meta Ads, CleverTap, Delhivery, PayU, and hundreds more — or build your own with our open APIs.",
-            ctaLabel: "View all integrations",
-          },
-        ]}
-      />
+      <ExtensionEcosystem />
 
       {/* ══════════════════════════════════════════════════════════════════════
           CASE STUDY & CUSTOMER STORIES — Combined dark section
@@ -4453,50 +4416,6 @@ export default function Home() {
               { value: "95%", label: "Fill rate" },
               { value: "3×", label: "Order volume growth", type: "profit" },
             ],
-          },
-        ]}
-      />
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          RICH ICON LARGE — Extension ecosystem (improved sizing & typography)
-         ══════════════════════════════════════════════════════════════════════ */}
-      <RichIconSection
-        label="Extension Ecosystem"
-        title="300+ integrations. Endless possibilities."
-        subtext="JCP's open extension platform lets you connect any tool, build custom workflows, and extend the platform for your unique business needs."
-        columnsPerRow={3}
-        largeIcon={true}
-        primaryCta={{ label: "Explore all integrations", href: "/extension-ecosystem" }}
-        cards={[
-          {
-            icon: <Puzzle style={{ width: 32, height: 32 }} />,
-            label: "Pre-built Connectors",
-            paragraph: "300+ ready-to-use integrations for payments, logistics, CRM, ERP, marketing, and analytics — activate in minutes.",
-          },
-          {
-            icon: <Code2 style={{ width: 32, height: 32 }} />,
-            label: "Developer-First APIs",
-            paragraph: "RESTful and GraphQL APIs with comprehensive documentation, SDKs, and sandbox environments for rapid development.",
-          },
-          {
-            icon: <Store style={{ width: 32, height: 32 }} />,
-            label: "Extension Marketplace",
-            paragraph: "Browse and install certified extensions from our partner ecosystem — vetted for security, performance, and reliability.",
-          },
-          {
-            icon: <Zap style={{ width: 32, height: 32 }} />,
-            label: "Workflow Automation",
-            paragraph: "Build no-code automation workflows that trigger across your entire commerce stack — no engineering required.",
-          },
-          {
-            icon: <Shield style={{ width: 32, height: 32 }} />,
-            label: "Enterprise Security",
-            paragraph: "Every extension is sandboxed, permission-scoped, and audited. Your data stays secure regardless of integrations.",
-          },
-          {
-            icon: <Headphones style={{ width: 32, height: 32 }} />,
-            label: "Partner Support",
-            paragraph: "Dedicated integration support from our partner engineering team — from scoping to go-live and beyond.",
           },
         ]}
       />
