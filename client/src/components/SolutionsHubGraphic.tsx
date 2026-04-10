@@ -1,45 +1,36 @@
 /**
- * SolutionsHubGraphic — High-Quality Isometric Commerce Hub
+ * SolutionsHubGraphic — Clean Isometric Commerce Hub
  *
- * 30° isometric projection with multi-face shading, gradient layering,
- * ambient occlusion shadows, and professional color palette.
- *
- * Scene: JCP unified commerce platform hub
- * - CENTER: Central cylindrical server tower (the platform core)
- * - LEFT: D2C Storefront — isometric laptop/screen with storefront UI
- * - RIGHT: Analytics Dashboard — isometric monitor with bar charts
- * - BOTTOM: Marketplace Network — isometric building with connected nodes
- * - Floating data cubes, cards, and connection paths
+ * Symmetrical layout: hub at exact center, 3 stations equidistant.
+ * No moving animations. Every element meaningful and aligned.
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/* ─── Color palette (from prompt) ─── */
+/* ─── Color palette ─── */
 const P = {
-  // Structural darks
   dark1: "#2B2B2B",
   dark2: "#3C3C3B",
   dark3: "#484848",
-  shadow: "#3D3D40",
-  // Neutral surfaces
   white: "#FCFCFC",
   offWhite: "#F9F9F9",
   cream: "#EDEAE0",
   warmBg: "#FEFDFB",
-  // Warm accent
   gold: "#E8BA65",
   goldLt: "#F0D08A",
   goldDk: "#C99A3D",
-  // Cool accent
   purple: "#7C7CE9",
   purpleLt: "#8282EB",
   purpleDk: "#6262C7",
-  purpleGlow: "#9B9BF5",
-  // Teal accent
   teal: "#63C2AC",
   tealLt: "#8AD4C2",
   tealDk: "#4AA08C",
 };
+
+/* ─── Canvas ─── */
+const VW = 1100;
+const VH = 820;
+const CX = VW / 2; // 550 — exact center
 
 /* ─── Station data ─── */
 const STATIONS = [
@@ -49,9 +40,9 @@ const STATIONS = [
     description:
       "Launch and scale your direct-to-consumer brand with a fully customisable storefront, native checkout, and built-in marketing tools — all powered by JCP.",
     color: P.purple,
-    hitArea: { x: 50, y: 280, w: 320, h: 260 },
+    hitArea: { x: 80, y: 310, w: 280, h: 220 },
     tooltipSide: "right" as const,
-    tooltipAnchor: { x: 240, y: 400 },
+    tooltipAnchor: { x: 220, y: 420 },
   },
   {
     id: "analytics",
@@ -59,9 +50,9 @@ const STATIONS = [
     description:
       "Real-time dashboards, cohort analysis, and AI-driven forecasting to help you understand customer behaviour and optimise every funnel stage.",
     color: P.teal,
-    hitArea: { x: 700, y: 280, w: 320, h: 260 },
+    hitArea: { x: 740, y: 310, w: 280, h: 220 },
     tooltipSide: "left" as const,
-    tooltipAnchor: { x: 860, y: 400 },
+    tooltipAnchor: { x: 880, y: 420 },
   },
   {
     id: "marketplace",
@@ -69,27 +60,23 @@ const STATIONS = [
     description:
       "Multi-vendor marketplace engine with seller onboarding, commission management, bulk ordering, and B2B pricing tiers — ready for enterprise scale.",
     color: P.gold,
-    hitArea: { x: 380, y: 560, w: 320, h: 240 },
+    hitArea: { x: 380, y: 540, w: 340, h: 220 },
     tooltipSide: "top" as const,
-    tooltipAnchor: { x: 540, y: 600 },
+    tooltipAnchor: { x: CX, y: 610 },
   },
 ] as const;
 
-const VW = 1256;
-const VH = 904;
-
 /* ─── Isometric helpers ─── */
-// 30° isometric: x-axis goes right-down, y-axis goes left-down, z goes up
-const ISO_COS = Math.cos(Math.PI / 6); // ~0.866
-const ISO_SIN = 0.5;
+const COS30 = Math.cos(Math.PI / 6);
+const SIN30 = 0.5;
 
-function isoPoint(cx: number, cy: number, ix: number, iy: number, iz: number = 0): string {
-  const sx = cx + (ix - iy) * ISO_COS;
-  const sy = cy + (ix + iy) * ISO_SIN - iz;
+function iso(cx: number, cy: number, ix: number, iy: number, iz: number = 0): string {
+  const sx = cx + (ix - iy) * COS30;
+  const sy = cy + (ix + iy) * SIN30 - iz;
   return `${sx.toFixed(1)},${sy.toFixed(1)}`;
 }
 
-/* ─── Isometric Box (3 visible faces) ─── */
+/* ─── Isometric Box ─── */
 function IsoBox({
   cx, cy, w, d, h,
   topColor, leftColor, rightColor,
@@ -101,297 +88,317 @@ function IsoBox({
   topColor: string; leftColor: string; rightColor: string;
   strokeColor?: string; strokeW?: number; opacity?: number;
 }) {
-  // Top face
-  const topPts = [
-    isoPoint(cx, cy, -w/2, -d/2, h),
-    isoPoint(cx, cy, w/2, -d/2, h),
-    isoPoint(cx, cy, w/2, d/2, h),
-    isoPoint(cx, cy, -w/2, d/2, h),
+  const top = [
+    iso(cx, cy, -w / 2, -d / 2, h),
+    iso(cx, cy, w / 2, -d / 2, h),
+    iso(cx, cy, w / 2, d / 2, h),
+    iso(cx, cy, -w / 2, d / 2, h),
   ].join(" ");
-  // Left face
-  const leftPts = [
-    isoPoint(cx, cy, -w/2, d/2, h),
-    isoPoint(cx, cy, w/2, d/2, h),
-    isoPoint(cx, cy, w/2, d/2, 0),
-    isoPoint(cx, cy, -w/2, d/2, 0),
+  const left = [
+    iso(cx, cy, -w / 2, d / 2, h),
+    iso(cx, cy, w / 2, d / 2, h),
+    iso(cx, cy, w / 2, d / 2, 0),
+    iso(cx, cy, -w / 2, d / 2, 0),
   ].join(" ");
-  // Right face
-  const rightPts = [
-    isoPoint(cx, cy, w/2, -d/2, h),
-    isoPoint(cx, cy, w/2, d/2, h),
-    isoPoint(cx, cy, w/2, d/2, 0),
-    isoPoint(cx, cy, w/2, -d/2, 0),
+  const right = [
+    iso(cx, cy, w / 2, -d / 2, h),
+    iso(cx, cy, w / 2, d / 2, h),
+    iso(cx, cy, w / 2, d / 2, 0),
+    iso(cx, cy, w / 2, -d / 2, 0),
   ].join(" ");
 
   return (
     <g opacity={opacity}>
-      <polygon points={leftPts} fill={leftColor} stroke={strokeColor} strokeWidth={strokeW} strokeLinejoin="round" />
-      <polygon points={rightPts} fill={rightColor} stroke={strokeColor} strokeWidth={strokeW} strokeLinejoin="round" />
-      <polygon points={topPts} fill={topColor} stroke={strokeColor} strokeWidth={strokeW} strokeLinejoin="round" />
+      <polygon points={left} fill={leftColor} stroke={strokeColor} strokeWidth={strokeW} strokeLinejoin="round" />
+      <polygon points={right} fill={rightColor} stroke={strokeColor} strokeWidth={strokeW} strokeLinejoin="round" />
+      <polygon points={top} fill={topColor} stroke={strokeColor} strokeWidth={strokeW} strokeLinejoin="round" />
     </g>
   );
 }
 
-/* ─── Ambient occlusion shadow ─── */
-function AmbientShadow({ cx, cy, rx, ry }: { cx: number; cy: number; rx: number; ry: number }) {
+/* ─── Shadow ellipse ─── */
+function Shadow({ cx, cy, rx, ry }: { cx: number; cy: number; rx: number; ry: number }) {
+  return <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={P.dark1} opacity={0.1} />;
+}
+
+/* ─── Cylinder helper ─── */
+function Cylinder({
+  cx, cy, rx, ry, h,
+  topColor, sideColor, bottomColor,
+}: {
+  cx: number; cy: number; rx: number; ry: number; h: number;
+  topColor: string; sideColor: string; bottomColor: string;
+}) {
   return (
-    <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={P.dark1} opacity={0.12} />
+    <g>
+      <ellipse cx={cx} cy={cy + h} rx={rx} ry={ry} fill={bottomColor} stroke={P.dark1} strokeWidth={1.5} />
+      <path
+        d={`M ${cx - rx} ${cy} L ${cx - rx} ${cy + h} A ${rx} ${ry} 0 0 0 ${cx + rx} ${cy + h} L ${cx + rx} ${cy} A ${rx} ${ry} 0 0 1 ${cx - rx} ${cy}`}
+        fill={sideColor} stroke={P.dark1} strokeWidth={1.5}
+      />
+      <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={topColor} stroke={P.dark1} strokeWidth={1.5} />
+    </g>
   );
 }
 
-/* ─── Central Platform Tower ─── */
-function CentralTower() {
-  const cx = 540;
-  const cy = 340;
+/* ═══════════════════════════════════════════════════════
+   CENTRAL HUB — at exact center (CX, 310)
+   ═══════════════════════════════════════════════════════ */
+function CentralHub() {
+  const hx = CX;
+  const hy = 310;
 
   return (
     <g>
-      {/* Base disc shadow */}
-      <AmbientShadow cx={cx} cy={cy + 60} rx={120} ry={40} />
+      <Shadow cx={hx} cy={hy + 55} rx={105} ry={35} />
 
-      {/* Base disc — bottom ring */}
-      <ellipse cx={cx} cy={cy + 30} rx={100} ry={35} fill={P.dark2} stroke={P.dark1} strokeWidth={1.5} />
-      {/* Base disc — side */}
-      <path d={`M ${cx - 100} ${cy + 15} L ${cx - 100} ${cy + 30} A 100 35 0 0 0 ${cx + 100} ${cy + 30} L ${cx + 100} ${cy + 15} A 100 35 0 0 1 ${cx - 100} ${cy + 15}`}
-        fill={P.cream} stroke={P.dark1} strokeWidth={1.5} />
-      {/* Base disc — top */}
-      <ellipse cx={cx} cy={cy + 15} rx={100} ry={35} fill={P.white} stroke={P.dark1} strokeWidth={1.5} />
+      {/* Base disc */}
+      <Cylinder cx={hx} cy={hy + 10} rx={95} ry={32} h={20} topColor={P.white} sideColor={P.cream} bottomColor={P.dark2} />
 
-      {/* Purple ring band */}
-      <path d={`M ${cx - 90} ${cy + 5} L ${cx - 90} ${cy + 15} A 90 32 0 0 0 ${cx + 90} ${cy + 15} L ${cx + 90} ${cy + 5} A 90 32 0 0 1 ${cx - 90} ${cy + 5}`}
-        fill={P.purple} stroke={P.dark1} strokeWidth={1.5} opacity={0.85} />
+      {/* Purple ring on disc */}
+      <path
+        d={`M ${hx - 88} ${hy + 15} L ${hx - 88} ${hy + 25} A 88 30 0 0 0 ${hx + 88} ${hy + 25} L ${hx + 88} ${hy + 15}`}
+        fill={P.purple} stroke={P.dark1} strokeWidth={1.2} opacity={0.7}
+      />
 
-      {/* Middle cylinder — side */}
-      <path d={`M ${cx - 50} ${cy - 40} L ${cx - 50} ${cy + 10} A 50 18 0 0 0 ${cx + 50} ${cy + 10} L ${cx + 50} ${cy - 40} A 50 18 0 0 1 ${cx - 50} ${cy - 40}`}
-        fill={P.dark3} stroke={P.dark1} strokeWidth={1.5} />
-      {/* Teal stripes on cylinder */}
-      {[-30, -15, 0].map((yOff, i) => (
-        <path key={`stripe-${i}`}
-          d={`M ${cx - 48} ${cy + yOff - 5} L ${cx - 48} ${cy + yOff} A 48 17 0 0 0 ${cx + 48} ${cy + yOff} L ${cx + 48} ${cy + yOff - 5}`}
-          fill={P.teal} opacity={0.5} />
+      {/* Main cylinder body */}
+      <Cylinder cx={hx} cy={hy - 50} rx={45} ry={16} h={55} topColor={P.offWhite} sideColor={P.dark3} bottomColor={P.dark2} />
+
+      {/* Teal stripes on body */}
+      {[-35, -20, -5].map((yOff, i) => (
+        <path key={`s${i}`}
+          d={`M ${hx - 44} ${hy + yOff} L ${hx - 44} ${hy + yOff + 8} A 44 15 0 0 0 ${hx + 44} ${hy + yOff + 8} L ${hx + 44} ${hy + yOff}`}
+          fill={P.teal} opacity={0.35}
+        />
       ))}
-      {/* Middle cylinder — top */}
-      <ellipse cx={cx} cy={cy - 40} rx={50} ry={18} fill={P.offWhite} stroke={P.dark1} strokeWidth={1.5} />
 
-      {/* Upper drum */}
-      <path d={`M ${cx - 35} ${cy - 70} L ${cx - 35} ${cy - 45} A 35 12 0 0 0 ${cx + 35} ${cy - 45} L ${cx + 35} ${cy - 70} A 35 12 0 0 1 ${cx - 35} ${cy - 70}`}
-        fill={P.cream} stroke={P.dark1} strokeWidth={1.5} />
-      {/* Gold band on upper drum */}
-      <path d={`M ${cx - 34} ${cy - 60} L ${cx - 34} ${cy - 52} A 34 11 0 0 0 ${cx + 34} ${cy - 52} L ${cx + 34} ${cy - 60}`}
-        fill={P.gold} opacity={0.7} />
-      {/* Upper drum top */}
-      <ellipse cx={cx} cy={cy - 70} rx={35} ry={12} fill={P.white} stroke={P.dark1} strokeWidth={1.5} />
+      {/* Upper drum with gold band */}
+      <Cylinder cx={hx} cy={hy - 80} rx={32} ry={11} h={25} topColor={P.white} sideColor={P.cream} bottomColor={P.dark3} />
+      <path
+        d={`M ${hx - 31} ${hy - 68} L ${hx - 31} ${hy - 60} A 31 10 0 0 0 ${hx + 31} ${hy - 60} L ${hx + 31} ${hy - 68}`}
+        fill={P.gold} opacity={0.6}
+      />
 
-      {/* Top cap / antenna base */}
-      <ellipse cx={cx} cy={cy - 80} rx={18} ry={6} fill={P.teal} stroke={P.dark1} strokeWidth={1.2} />
-      <path d={`M ${cx - 18} ${cy - 85} L ${cx - 18} ${cy - 80} A 18 6 0 0 0 ${cx + 18} ${cy - 80} L ${cx + 18} ${cy - 85}`}
-        fill={P.tealDk} stroke={P.dark1} strokeWidth={1.2} />
-      <ellipse cx={cx} cy={cy - 85} rx={18} ry={6} fill={P.tealLt} stroke={P.dark1} strokeWidth={1.2} />
+      {/* Top cap */}
+      <Cylinder cx={hx} cy={hy - 92} rx={16} ry={5.5} h={8} topColor={P.tealLt} sideColor={P.tealDk} bottomColor={P.teal} />
 
       {/* Antenna */}
-      <line x1={cx} y1={cy - 91} x2={cx} y2={cy - 140} stroke={P.dark2} strokeWidth={2} />
-      <circle cx={cx} cy={cy - 142} r={3} fill={P.teal} stroke={P.dark1} strokeWidth={1} />
+      <line x1={hx} y1={hy - 98} x2={hx} y2={hy - 135} stroke={P.dark2} strokeWidth={2} />
+      <circle cx={hx} cy={hy - 137} r={3.5} fill={P.teal} stroke={P.dark1} strokeWidth={1} />
 
-      {/* Small cubes on disc edge */}
-      <IsoBox cx={cx - 70} cy={cy + 8} w={14} d={14} h={14} topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
-      <IsoBox cx={cx + 75} cy={cy + 5} w={14} d={14} h={14} topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} strokeW={1} />
-      <IsoBox cx={cx - 30} cy={cy + 25} w={12} d={12} h={12} topColor={P.goldLt} leftColor={P.goldDk} rightColor={P.gold} strokeW={1} />
-      <IsoBox cx={cx + 40} cy={cy + 22} w={12} d={12} h={12} topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
+      {/* Small cubes on disc — symmetrical: 2 left, 2 right */}
+      <IsoBox cx={hx - 65} cy={hy + 12} w={12} d={12} h={12} topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
+      <IsoBox cx={hx + 65} cy={hy + 12} w={12} d={12} h={12} topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} strokeW={1} />
+      <IsoBox cx={hx - 30} cy={hy + 25} w={10} d={10} h={10} topColor={P.goldLt} leftColor={P.goldDk} rightColor={P.gold} strokeW={1} />
+      <IsoBox cx={hx + 30} cy={hy + 25} w={10} d={10} h={10} topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
     </g>
   );
 }
 
-/* ─── D2C Storefront — Isometric laptop/screen with storefront ─── */
+/* ═══════════════════════════════════════════════════════
+   D2C STOREFRONT — left station (CX - 330, 450)
+   ═══════════════════════════════════════════════════════ */
 function StorefrontStation({ highlighted }: { highlighted: boolean }) {
-  const cx = 240;
-  const cy = 440;
+  const sx = CX - 330; // 220
+  const sy = 450;
 
   return (
-    <g style={{ filter: highlighted ? `drop-shadow(0 0 20px ${P.purple})` : "none", transition: "filter 0.3s" }}>
-      {/* Shadow */}
-      <AmbientShadow cx={cx} cy={cy + 50} rx={90} ry={30} />
+    <g style={{ filter: highlighted ? `drop-shadow(0 0 18px ${P.purple})` : "none", transition: "filter 0.3s" }}>
+      <Shadow cx={sx} cy={sy + 45} rx={85} ry={28} />
 
       {/* Base platform */}
-      <IsoBox cx={cx} cy={cy + 20} w={140} d={100} h={12}
+      <IsoBox cx={sx} cy={sy + 18} w={130} d={90} h={10}
         topColor={P.white} leftColor={P.cream} rightColor={P.dark3} />
 
-      {/* Screen back panel */}
-      <polygon
-        points={`${cx - 50},${cy - 80} ${cx + 30},${cy - 110} ${cx + 30},${cy - 20} ${cx - 50},${cy + 10}`}
-        fill={P.dark2} stroke={P.dark1} strokeWidth={1.5} strokeLinejoin="round"
-      />
-      {/* Screen bezel */}
-      <polygon
-        points={`${cx - 45},${cy - 75} ${cx + 25},${cy - 103} ${cx + 25},${cy - 25} ${cx - 45},${cy + 3}`}
-        fill={P.purpleDk} stroke={P.dark1} strokeWidth={1} strokeLinejoin="round"
-      />
-      {/* Screen content area */}
-      <polygon
-        points={`${cx - 40},${cy - 70} ${cx + 20},${cy - 96} ${cx + 20},${cy - 30} ${cx - 40},${cy - 4}`}
-        fill={P.purpleLt} stroke="none" opacity={0.3}
-      />
-      {/* Storefront UI lines on screen */}
-      <line x1={cx - 35} y1={cy - 60} x2={cx + 15} y2={cy - 83} stroke={P.white} strokeWidth={1.5} opacity={0.6} />
-      <line x1={cx - 35} y1={cy - 50} x2={cx + 5} y2={cy - 68} stroke={P.white} strokeWidth={1} opacity={0.4} />
-      <line x1={cx - 35} y1={cy - 40} x2={cx + 10} y2={cy - 56} stroke={P.white} strokeWidth={1} opacity={0.4} />
-      {/* Product grid squares on screen */}
-      <rect x={cx - 35} y={cy - 30} width={18} height={12} rx={2} fill={P.gold} opacity={0.5}
-        transform={`skewY(-33) translate(${cx - 35 - (cx - 35)}, 0)`} />
+      {/* Laptop base */}
+      <IsoBox cx={sx - 5} cy={sy - 5} w={80} d={55} h={5}
+        topColor={P.offWhite} leftColor={P.cream} rightColor={P.dark3} />
 
-      {/* Shopping bag next to screen */}
-      <IsoBox cx={cx + 55} cy={cy - 5} w={22} d={18} h={28}
+      {/* Laptop screen — isometric box standing upright */}
+      <IsoBox cx={sx - 5} cy={sy - 45} w={75} d={6} h={50}
+        topColor={P.dark3} leftColor={P.purpleDk} rightColor={P.dark2} />
+
+      {/* Screen content — purple glow area on front face */}
+      <polygon
+        points={`
+          ${iso(sx - 5, sy - 45, 75 / 2, -3, 46)}
+          ${iso(sx - 5, sy - 45, 75 / 2, -3, 6)}
+          ${iso(sx - 5, sy - 45, 75 / 2, 3, 6)}
+          ${iso(sx - 5, sy - 45, 75 / 2, 3, 46)}
+        `}
+        fill={P.purple} opacity={0.2}
+      />
+
+      {/* UI lines on screen (right face = front) */}
+      {[38, 30, 22, 14].map((z, i) => {
+        const x1p = iso(sx - 5, sy - 45, 75 / 2, -2, z);
+        const x2p = iso(sx - 5, sy - 45, 75 / 2, 2, z);
+        return (
+          <line key={`ui${i}`}
+            x1={parseFloat(x1p.split(",")[0])} y1={parseFloat(x1p.split(",")[1])}
+            x2={parseFloat(x2p.split(",")[0])} y2={parseFloat(x2p.split(",")[1])}
+            stroke={P.white} strokeWidth={i === 0 ? 2 : 1.2} opacity={i === 0 ? 0.7 : 0.4}
+          />
+        );
+      })}
+
+      {/* Shopping bag */}
+      <IsoBox cx={sx + 50} cy={sy - 5} w={18} d={14} h={24}
         topColor={P.goldLt} leftColor={P.gold} rightColor={P.goldDk} />
       {/* Bag handle */}
-      <path d={`M ${cx + 50} ${cy - 35} Q ${cx + 55} ${cy - 48} ${cx + 60} ${cy - 35}`}
+      <path d={`M ${sx + 46} ${sy - 30} Q ${sx + 50} ${sy - 40} ${sx + 54} ${sy - 30}`}
         fill="none" stroke={P.dark2} strokeWidth={1.5} />
 
-      {/* Small cube */}
-      <IsoBox cx={cx - 60} cy={cy + 5} w={10} d={10} h={10}
+      {/* Small accent cube */}
+      <IsoBox cx={sx - 55} cy={sy + 5} w={9} d={9} h={9}
         topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} strokeW={1} />
     </g>
   );
 }
 
-/* ─── Analytics Dashboard — Isometric monitor with charts ─── */
+/* ═══════════════════════════════════════════════════════
+   ANALYTICS DASHBOARD — right station (CX + 330, 450)
+   ═══════════════════════════════════════════════════════ */
 function AnalyticsStation({ highlighted }: { highlighted: boolean }) {
-  const cx = 860;
-  const cy = 440;
+  const ax = CX + 330; // 880
+  const ay = 450;
 
   return (
-    <g style={{ filter: highlighted ? `drop-shadow(0 0 20px ${P.teal})` : "none", transition: "filter 0.3s" }}>
-      {/* Shadow */}
-      <AmbientShadow cx={cx} cy={cy + 50} rx={90} ry={30} />
+    <g style={{ filter: highlighted ? `drop-shadow(0 0 18px ${P.teal})` : "none", transition: "filter 0.3s" }}>
+      <Shadow cx={ax} cy={ay + 45} rx={85} ry={28} />
 
       {/* Base platform */}
-      <IsoBox cx={cx} cy={cy + 20} w={140} d={100} h={12}
+      <IsoBox cx={ax} cy={ay + 18} w={130} d={90} h={10}
         topColor={P.white} leftColor={P.cream} rightColor={P.dark3} />
 
       {/* Monitor stand */}
-      <IsoBox cx={cx} cy={cy - 5} w={16} d={12} h={20}
+      <IsoBox cx={ax} cy={ay - 5} w={14} d={10} h={18}
         topColor={P.offWhite} leftColor={P.cream} rightColor={P.dark3} strokeW={1} />
 
-      {/* Monitor back */}
+      {/* Monitor body */}
+      <IsoBox cx={ax} cy={ay - 50} w={80} d={8} h={55}
+        topColor={P.dark3} leftColor={P.dark2} rightColor={P.dark2} />
+
+      {/* Screen glow on front face (left face in iso) */}
       <polygon
-        points={`${cx - 55},${cy - 90} ${cx + 35},${cy - 120} ${cx + 35},${cy - 25} ${cx - 55},${cy + 5}`}
-        fill={P.dark2} stroke={P.dark1} strokeWidth={1.5} strokeLinejoin="round"
-      />
-      {/* Monitor screen */}
-      <polygon
-        points={`${cx - 50},${cy - 85} ${cx + 30},${cy - 113} ${cx + 30},${cy - 30} ${cx - 50},${cy}`}
-        fill={P.dark3} stroke={P.dark1} strokeWidth={1} strokeLinejoin="round"
+        points={`
+          ${iso(ax, ay - 50, -80 / 2, -4, 51)}
+          ${iso(ax, ay - 50, -80 / 2, -4, 5)}
+          ${iso(ax, ay - 50, -80 / 2, 4, 5)}
+          ${iso(ax, ay - 50, -80 / 2, 4, 51)}
+        `}
+        fill={P.teal} opacity={0.15}
       />
 
-      {/* Bar chart on screen */}
+      {/* Bar chart bars on left face */}
       {[
-        { x: -42, h: 25, color: P.teal },
-        { x: -32, h: 35, color: P.tealLt },
-        { x: -22, h: 20, color: P.gold },
-        { x: -12, h: 42, color: P.teal },
-        { x: -2, h: 30, color: P.goldLt },
-        { x: 8, h: 38, color: P.tealLt },
-        { x: 18, h: 28, color: P.gold },
-      ].map((bar, i) => (
-        <line key={`bar-${i}`}
-          x1={cx + bar.x} y1={cy - 35 - (bar.x * 0.37)}
-          x2={cx + bar.x} y2={cy - 35 - (bar.x * 0.37) - bar.h}
-          stroke={bar.color} strokeWidth={6} strokeLinecap="round" opacity={0.85}
-        />
-      ))}
-
-      {/* Trend line */}
-      <polyline
-        points={`${cx - 42},${cy - 55} ${cx - 30},${cy - 65} ${cx - 18},${cy - 58} ${cx - 5},${cy - 75} ${cx + 8},${cy - 70} ${cx + 20},${cy - 82}`}
-        fill="none" stroke={P.purpleLt} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"
-      />
+        { offset: 42, h: 22, color: P.teal },
+        { offset: 34, h: 32, color: P.tealLt },
+        { offset: 26, h: 18, color: P.gold },
+        { offset: 18, h: 38, color: P.teal },
+        { offset: 10, h: 26, color: P.goldLt },
+      ].map((bar, i) => {
+        const bx = -80 / 2;
+        const baseZ = 8;
+        const p1 = iso(ax, ay - 50, bx, -3 + (4 - i) * 1.2, baseZ);
+        const p2 = iso(ax, ay - 50, bx, -3 + (4 - i) * 1.2, baseZ + bar.h);
+        return (
+          <line key={`b${i}`}
+            x1={parseFloat(p1.split(",")[0])} y1={parseFloat(p1.split(",")[1])}
+            x2={parseFloat(p2.split(",")[0])} y2={parseFloat(p2.split(",")[1])}
+            stroke={bar.color} strokeWidth={5} strokeLinecap="round" opacity={0.8}
+          />
+        );
+      })}
 
       {/* KPI badge */}
-      <rect x={cx + 30} y={cy - 55} width={36} height={20} rx={4}
-        fill={P.teal} stroke={P.dark1} strokeWidth={1} />
-      <text x={cx + 48} y={cy - 42} textAnchor="middle" fill={P.white}
-        fontSize={9} fontWeight={700} fontFamily="Inter, sans-serif">+24%</text>
+      <g>
+        <rect x={ax + 25} y={ay - 60} width={34} height={18} rx={4}
+          fill={P.teal} stroke={P.dark1} strokeWidth={1} />
+        <text x={ax + 42} y={ay - 48} textAnchor="middle" fill={P.white}
+          fontSize={9} fontWeight={700} fontFamily="Inter, sans-serif">+24%</text>
+      </g>
 
-      {/* Small floating cubes */}
-      <IsoBox cx={cx + 55} cy={cy - 10} w={10} d={10} h={10}
+      {/* Small accent cube */}
+      <IsoBox cx={ax + 55} cy={ay + 5} w={9} d={9} h={9}
         topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
-      <IsoBox cx={cx - 55} cy={cy + 10} w={8} d={8} h={8}
-        topColor={P.goldLt} leftColor={P.goldDk} rightColor={P.gold} strokeW={1} />
     </g>
   );
 }
 
-/* ─── Marketplace Network — Isometric building with seller nodes ─── */
+/* ═══════════════════════════════════════════════════════
+   MARKETPLACE — bottom station (CX, 660)
+   ═══════════════════════════════════════════════════════ */
 function MarketplaceStation({ highlighted }: { highlighted: boolean }) {
-  const cx = 540;
-  const cy = 680;
+  const mx = CX;
+  const my = 660;
 
   return (
-    <g style={{ filter: highlighted ? `drop-shadow(0 0 20px ${P.gold})` : "none", transition: "filter 0.3s" }}>
-      {/* Shadow */}
-      <AmbientShadow cx={cx} cy={cy + 40} rx={100} ry={35} />
+    <g style={{ filter: highlighted ? `drop-shadow(0 0 18px ${P.gold})` : "none", transition: "filter 0.3s" }}>
+      <Shadow cx={mx} cy={my + 40} rx={95} ry={32} />
 
       {/* Base platform */}
-      <IsoBox cx={cx} cy={cy + 10} w={160} d={110} h={14}
+      <IsoBox cx={mx} cy={my + 10} w={150} d={100} h={12}
         topColor={P.white} leftColor={P.cream} rightColor={P.dark3} />
 
-      {/* Main building body */}
-      <IsoBox cx={cx} cy={cy - 30} w={80} d={60} h={50}
+      {/* Warehouse building */}
+      <IsoBox cx={mx} cy={my - 30} w={70} d={50} h={45}
         topColor={P.offWhite} leftColor={P.cream} rightColor={P.dark3} />
 
-      {/* Building front face detail — door */}
-      <polygon
-        points={`${cx + 40 * ISO_COS},${cy - 30 + 40 * ISO_SIN - 50 + 20} ${cx + 40 * ISO_COS + 15 * ISO_COS},${cy - 30 + 40 * ISO_SIN - 50 + 20 + 15 * ISO_SIN} ${cx + 40 * ISO_COS + 15 * ISO_COS},${cy - 30 + 40 * ISO_SIN + 15 * ISO_SIN} ${cx + 40 * ISO_COS},${cy - 30 + 40 * ISO_SIN}`}
-        fill={P.tealDk} stroke={P.dark1} strokeWidth={1} opacity={0.6}
-      />
-
-      {/* Building windows on left face */}
-      {[0, 1].map((row) =>
-        [0, 1].map((col) => {
-          const wx = -40 + col * 22;
-          const wy = -30 + row * 18;
-          return (
-            <polygon key={`win-${row}-${col}`}
-              points={`
-                ${isoPoint(cx, cy - 55 + wy, wx, 30, 0)}
-                ${isoPoint(cx, cy - 55 + wy, wx + 14, 30, 0)}
-                ${isoPoint(cx, cy - 55 + wy + 12, wx + 14, 30, 0)}
-                ${isoPoint(cx, cy - 55 + wy + 12, wx, 30, 0)}
-              `}
-              fill={P.purpleLt} stroke={P.dark1} strokeWidth={0.8} opacity={0.4}
-            />
-          );
-        })
+      {/* Windows on left face — 2x2 grid */}
+      {[0, 1].map(row =>
+        [0, 1].map(col => (
+          <polygon key={`w${row}${col}`}
+            points={`
+              ${iso(mx, my - 30, -35 + col * 20, 25, 40 - row * 16)}
+              ${iso(mx, my - 30, -35 + col * 20 + 12, 25, 40 - row * 16)}
+              ${iso(mx, my - 30, -35 + col * 20 + 12, 25, 40 - row * 16 - 10)}
+              ${iso(mx, my - 30, -35 + col * 20, 25, 40 - row * 16 - 10)}
+            `}
+            fill={P.purpleLt} stroke={P.dark1} strokeWidth={0.8} opacity={0.35}
+          />
+        ))
       )}
 
-      {/* Roof accent */}
+      {/* Door on right face */}
       <polygon
         points={`
-          ${isoPoint(cx, cy - 30, -40, -30, 50)}
-          ${isoPoint(cx, cy - 30, 40, -30, 50)}
-          ${isoPoint(cx, cy - 30, 40, 30, 50)}
-          ${isoPoint(cx, cy - 30, -40, 30, 50)}
+          ${iso(mx, my - 30, 35, -10, 0)}
+          ${iso(mx, my - 30, 35, 5, 0)}
+          ${iso(mx, my - 30, 35, 5, 22)}
+          ${iso(mx, my - 30, 35, -10, 22)}
         `}
-        fill={P.gold} stroke={P.dark1} strokeWidth={1} opacity={0.3}
+        fill={P.tealDk} stroke={P.dark1} strokeWidth={1} opacity={0.5}
       />
 
-      {/* Seller nodes around building */}
+      {/* Gold roof accent */}
+      <polygon
+        points={`
+          ${iso(mx, my - 30, -35, -25, 45)}
+          ${iso(mx, my - 30, 35, -25, 45)}
+          ${iso(mx, my - 30, 35, 25, 45)}
+          ${iso(mx, my - 30, -35, 25, 45)}
+        `}
+        fill={P.gold} stroke={P.dark1} strokeWidth={1} opacity={0.25}
+      />
+
+      {/* 5 seller nodes — symmetrically placed */}
       {[
-        { angle: -120, dist: 85 },
-        { angle: -60, dist: 85 },
-        { angle: 0, dist: 90 },
-        { angle: 60, dist: 85 },
-        { angle: 120, dist: 85 },
+        { angle: -144, dist: 80 },
+        { angle: -72, dist: 80 },
+        { angle: 0, dist: 85 },
+        { angle: 72, dist: 80 },
+        { angle: 144, dist: 80 },
       ].map((node, i) => {
         const rad = (node.angle * Math.PI) / 180;
-        const nx = cx + Math.cos(rad) * node.dist;
-        const ny = cy - 10 + Math.sin(rad) * node.dist * 0.45;
+        const nx = mx + Math.cos(rad) * node.dist;
+        const ny = my - 10 + Math.sin(rad) * node.dist * 0.42;
         return (
-          <g key={`seller-${i}`}>
-            {/* Connection line */}
-            <line x1={cx} y1={cy - 10} x2={nx} y2={ny}
-              stroke={P.gold} strokeWidth={1.5} strokeDasharray="4,3" opacity={0.5} />
-            {/* Node dot */}
-            <circle cx={nx} cy={ny} r={8} fill={P.white} stroke={P.dark1} strokeWidth={1.5} />
-            <circle cx={nx} cy={ny} r={4} fill={P.teal} />
+          <g key={`sel${i}`}>
+            <line x1={mx} y1={my - 10} x2={nx} y2={ny}
+              stroke={P.gold} strokeWidth={1.2} strokeDasharray="4,3" opacity={0.4} />
+            <circle cx={nx} cy={ny} r={7} fill={P.white} stroke={P.dark1} strokeWidth={1.2} />
+            <circle cx={nx} cy={ny} r={3.5} fill={P.teal} />
           </g>
         );
       })}
@@ -399,133 +406,126 @@ function MarketplaceStation({ highlighted }: { highlighted: boolean }) {
   );
 }
 
-/* ─── Floating elements — books and cards ─── */
-function FloatingElements() {
-  return (
-    <g>
-      {/* Book top-left */}
-      <g>
-        <AmbientShadow cx={130} cy={250} rx={25} ry={10} />
-        <IsoBox cx={130} cy={230} w={40} d={30} h={8}
-          topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} />
-        <IsoBox cx={130} cy={222} w={38} d={28} h={6}
-          topColor={P.white} leftColor={P.cream} rightColor={P.dark3} strokeW={1} />
-      </g>
-
-      {/* Card top-right area */}
-      <g>
-        <AmbientShadow cx={920} cy={220} rx={22} ry={8} />
-        <IsoBox cx={920} cy={200} w={36} d={26} h={5}
-          topColor={P.white} leftColor={P.cream} rightColor={P.dark3} />
-        <IsoBox cx={920} cy={195} w={34} d={24} h={4}
-          topColor={P.goldLt} leftColor={P.gold} rightColor={P.goldDk} strokeW={1} />
-      </g>
-
-      {/* Book top-right */}
-      <g>
-        <AmbientShadow cx={1000} cy={280} rx={20} ry={8} />
-        <IsoBox cx={1000} cy={265} w={32} d={24} h={6}
-          topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} />
-        <IsoBox cx={1000} cy={259} w={30} d={22} h={5}
-          topColor={P.white} leftColor={P.offWhite} rightColor={P.cream} strokeW={1} />
-      </g>
-
-      {/* Scattered data cubes */}
-      <IsoBox cx={380} cy={510} w={12} d={12} h={12}
-        topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} strokeW={1} />
-      <IsoBox cx={720} cy={500} w={10} d={10} h={10}
-        topColor={P.goldLt} leftColor={P.goldDk} rightColor={P.gold} strokeW={1} />
-      <IsoBox cx={340} cy={300} w={10} d={10} h={10}
-        topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
-      <IsoBox cx={760} cy={310} w={10} d={10} h={10}
-        topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} strokeW={1} />
-
-      {/* Card near marketplace */}
-      <g>
-        <AmbientShadow cx={380} cy={680} rx={18} ry={7} />
-        <IsoBox cx={380} cy={665} w={28} d={20} h={4}
-          topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
-      </g>
-    </g>
-  );
-}
-
-/* ─── Connection paths from hub to stations ─── */
-function ConnectionPaths() {
-  const hubX = 540;
-  const hubY = 340;
+/* ═══════════════════════════════════════════════════════
+   CONNECTION PATHS — static dashed lines, no animation
+   ═══════════════════════════════════════════════════════ */
+function Connections() {
+  const hx = CX;
+  const hy = 310;
+  const leftX = CX - 330;
+  const leftY = 450;
+  const rightX = CX + 330;
+  const rightY = 450;
+  const bottomY = 660;
 
   return (
     <g>
-      {/* Hub → D2C Storefront (left) */}
+      {/* Hub → D2C (left) */}
       <path
-        d={`M ${hubX - 100} ${hubY + 15} C ${hubX - 180} ${hubY + 40}, ${hubX - 250} ${hubY + 60}, 280 ${440 - 20}`}
-        fill="none" stroke={P.purple} strokeWidth={2} strokeDasharray="8,5" opacity={0.45}
+        d={`M ${hx - 95} ${hy + 20} C ${hx - 180} ${hy + 60}, ${leftX + 100} ${leftY - 40}, ${leftX + 60} ${leftY - 15}`}
+        fill="none" stroke={P.purple} strokeWidth={1.8} strokeDasharray="6,4" opacity={0.35}
       />
-      {/* Animated packet */}
-      <circle r={5} fill={P.purple}>
-        <animateMotion
-          path={`M ${hubX - 100} ${hubY + 15} C ${hubX - 180} ${hubY + 40}, ${hubX - 250} ${hubY + 60}, 280 ${440 - 20}`}
-          dur="3.5s" repeatCount="indefinite" />
-      </circle>
-      {/* Node dot on path */}
-      <circle cx={hubX - 180} cy={hubY + 45} r={4} fill={P.dark1} />
+      <circle cx={(hx - 95 + leftX + 60) / 2 - 30} cy={(hy + 20 + leftY - 15) / 2} r={3.5} fill={P.dark1} opacity={0.5} />
 
-      {/* Hub → Analytics (right) */}
+      {/* Hub → Analytics (right) — mirror of left */}
       <path
-        d={`M ${hubX + 100} ${hubY + 15} C ${hubX + 180} ${hubY + 40}, ${hubX + 250} ${hubY + 60}, 820 ${440 - 20}`}
-        fill="none" stroke={P.teal} strokeWidth={2} strokeDasharray="8,5" opacity={0.45}
+        d={`M ${hx + 95} ${hy + 20} C ${hx + 180} ${hy + 60}, ${rightX - 100} ${rightY - 40}, ${rightX - 60} ${rightY - 15}`}
+        fill="none" stroke={P.teal} strokeWidth={1.8} strokeDasharray="6,4" opacity={0.35}
       />
-      <circle r={5} fill={P.teal}>
-        <animateMotion
-          path={`M ${hubX + 100} ${hubY + 15} C ${hubX + 180} ${hubY + 40}, ${hubX + 250} ${hubY + 60}, 820 ${440 - 20}`}
-          dur="4s" repeatCount="indefinite" />
-      </circle>
-      <circle cx={hubX + 180} cy={hubY + 45} r={4} fill={P.dark1} />
+      <circle cx={(hx + 95 + rightX - 60) / 2 + 30} cy={(hy + 20 + rightY - 15) / 2} r={3.5} fill={P.dark1} opacity={0.5} />
 
       {/* Hub → Marketplace (bottom) */}
       <path
-        d={`M ${hubX} ${hubY + 60} C ${hubX} ${hubY + 140}, ${hubX} ${hubY + 220}, ${hubX} ${680 - 60}`}
-        fill="none" stroke={P.gold} strokeWidth={2} strokeDasharray="8,5" opacity={0.45}
+        d={`M ${hx} ${hy + 50} C ${hx} ${hy + 130}, ${hx} ${bottomY - 120}, ${hx} ${bottomY - 55}`}
+        fill="none" stroke={P.gold} strokeWidth={1.8} strokeDasharray="6,4" opacity={0.35}
       />
-      <circle r={5} fill={P.gold}>
-        <animateMotion
-          path={`M ${hubX} ${hubY + 60} C ${hubX} ${hubY + 140}, ${hubX} ${hubY + 220}, ${hubX} ${680 - 60}`}
-          dur="4.5s" repeatCount="indefinite" />
-      </circle>
-      <circle cx={hubX} cy={hubY + 170} r={4} fill={P.dark1} />
+      <circle cx={hx} cy={(hy + 50 + bottomY - 55) / 2} r={3.5} fill={P.dark1} opacity={0.5} />
     </g>
   );
 }
 
-/* ─── Background ─── */
+/* ═══════════════════════════════════════════════════════
+   FLOATING ACCENTS — symmetrical pairs
+   ═══════════════════════════════════════════════════════ */
+function FloatingAccents() {
+  return (
+    <g>
+      {/* Book pair — top-left and top-right, mirrored */}
+      <g>
+        <Shadow cx={CX - 380} cy={260} rx={22} ry={8} />
+        <IsoBox cx={CX - 380} cy={245} w={36} d={26} h={7}
+          topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} />
+        <IsoBox cx={CX - 380} cy={238} w={34} d={24} h={5}
+          topColor={P.white} leftColor={P.cream} rightColor={P.dark3} strokeW={1} />
+      </g>
+      <g>
+        <Shadow cx={CX + 380} cy={260} rx={22} ry={8} />
+        <IsoBox cx={CX + 380} cy={245} w={36} d={26} h={7}
+          topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} />
+        <IsoBox cx={CX + 380} cy={238} w={34} d={24} h={5}
+          topColor={P.white} leftColor={P.offWhite} rightColor={P.cream} strokeW={1} />
+      </g>
+
+      {/* Card pair — mid-area, mirrored */}
+      <g>
+        <Shadow cx={CX - 420} cy={380} rx={16} ry={6} />
+        <IsoBox cx={CX - 420} cy={370} w={26} d={18} h={4}
+          topColor={P.white} leftColor={P.cream} rightColor={P.dark3} strokeW={1} />
+        <IsoBox cx={CX - 420} cy={366} w={24} d={16} h={3}
+          topColor={P.goldLt} leftColor={P.gold} rightColor={P.goldDk} strokeW={1} />
+      </g>
+      <g>
+        <Shadow cx={CX + 420} cy={380} rx={16} ry={6} />
+        <IsoBox cx={CX + 420} cy={370} w={26} d={18} h={4}
+          topColor={P.white} leftColor={P.cream} rightColor={P.dark3} strokeW={1} />
+        <IsoBox cx={CX + 420} cy={366} w={24} d={16} h={3}
+          topColor={P.goldLt} leftColor={P.gold} rightColor={P.goldDk} strokeW={1} />
+      </g>
+
+      {/* Symmetric data cubes — 4 cubes, 2 per side */}
+      <IsoBox cx={CX - 200} cy={520} w={10} d={10} h={10}
+        topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} strokeW={1} />
+      <IsoBox cx={CX + 200} cy={520} w={10} d={10} h={10}
+        topColor={P.goldLt} leftColor={P.goldDk} rightColor={P.gold} strokeW={1} />
+      <IsoBox cx={CX - 250} cy={340} w={8} d={8} h={8}
+        topColor={P.goldLt} leftColor={P.goldDk} rightColor={P.gold} strokeW={1} />
+      <IsoBox cx={CX + 250} cy={340} w={8} d={8} h={8}
+        topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
+    </g>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════
+   BACKGROUND — subtle radial glow
+   ═══════════════════════════════════════════════════════ */
 function Background() {
   return (
     <g>
-      {/* Warm radial glow */}
       <defs>
-        <radialGradient id="warmGlow" cx="43%" cy="38%" r="45%">
-          <stop offset="0%" stopColor={P.gold} stopOpacity={0.06} />
-          <stop offset="60%" stopColor={P.purple} stopOpacity={0.03} />
+        <radialGradient id="bgGlow" cx="50%" cy="40%" r="50%">
+          <stop offset="0%" stopColor={P.gold} stopOpacity={0.05} />
+          <stop offset="50%" stopColor={P.purple} stopOpacity={0.02} />
           <stop offset="100%" stopColor={P.warmBg} stopOpacity={0} />
         </radialGradient>
       </defs>
-      <rect x={0} y={0} width={VW} height={VH} fill="url(#warmGlow)" />
+      <rect x={0} y={0} width={VW} height={VH} fill="url(#bgGlow)" />
     </g>
   );
 }
 
-/* ─── Main component ─── */
+/* ═══════════════════════════════════════════════════════
+   MAIN COMPONENT
+   ═══════════════════════════════════════════════════════ */
 export default function SolutionsHubGraphic() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState(800);
   const [activeStation, setActiveStation] = useState<string | null>(null);
   const [clickLocked, setClickLocked] = useState(false);
-  const activeStationRef = useRef(activeStation);
-  const clickLockedRef = useRef(clickLocked);
+  const activeRef = useRef(activeStation);
+  const lockRef = useRef(clickLocked);
 
-  useEffect(() => { activeStationRef.current = activeStation; }, [activeStation]);
-  useEffect(() => { clickLockedRef.current = clickLocked; }, [clickLocked]);
+  useEffect(() => { activeRef.current = activeStation; }, [activeStation]);
+  useEffect(() => { lockRef.current = clickLocked; }, [clickLocked]);
 
   const measure = useCallback(() => {
     if (containerRef.current) setContainerWidth(containerRef.current.offsetWidth);
@@ -551,26 +551,26 @@ export default function SolutionsHubGraphic() {
         width="100%"
         height="auto"
         style={{ display: "block" }}
-        aria-label="JCP Solutions Hub — D2C Storefront, Analytics Dashboard, and Marketplace Network connected through the central JCP platform"
+        aria-label="JCP Solutions Hub — D2C Storefront, Analytics Dashboard, and Marketplace Network connected through the central platform"
       >
         <Background />
-        <ConnectionPaths />
-        <FloatingElements />
+        <Connections />
+        <FloatingAccents />
         <StorefrontStation highlighted={activeStation === "d2c"} />
         <AnalyticsStation highlighted={activeStation === "analytics"} />
         <MarketplaceStation highlighted={activeStation === "marketplace"} />
-        <CentralTower />
+        <CentralHub />
       </svg>
 
-      {/* HTML overlay hit areas */}
+      {/* Hit areas */}
       {STATIONS.map((s) => (
         <div
           key={`hit-${s.id}`}
-          onMouseEnter={() => { if (!clickLockedRef.current) setActiveStation(s.id); }}
-          onMouseLeave={() => { if (!clickLockedRef.current) setActiveStation(null); }}
+          onMouseEnter={() => { if (!lockRef.current) setActiveStation(s.id); }}
+          onMouseLeave={() => { if (!lockRef.current) setActiveStation(null); }}
           onClick={(e) => {
             e.stopPropagation();
-            if (activeStationRef.current === s.id && clickLockedRef.current) {
+            if (activeRef.current === s.id && lockRef.current) {
               setActiveStation(null);
               setClickLocked(false);
             } else {
@@ -590,27 +590,27 @@ export default function SolutionsHubGraphic() {
         />
       ))}
 
-      {/* Tooltip overlays */}
+      {/* Tooltips */}
       {STATIONS.map((s) => {
         const visible = activeStation === s.id;
-        const anchorX = s.tooltipAnchor.x * scale;
-        const anchorY = s.tooltipAnchor.y * scale;
+        const ax = s.tooltipAnchor.x * scale;
+        const ay = s.tooltipAnchor.y * scale;
 
         let left: number, top: number;
         if (s.tooltipSide === "right") {
-          left = anchorX + 40 * scale;
-          top = anchorY - 30 * scale;
+          left = ax + 40 * scale;
+          top = ay - 30 * scale;
         } else if (s.tooltipSide === "left") {
-          left = anchorX - tooltipW - 40 * scale;
-          top = anchorY - 30 * scale;
+          left = ax - tooltipW - 40 * scale;
+          top = ay - 30 * scale;
         } else {
-          left = anchorX - tooltipW / 2;
-          top = anchorY - 130 * scale;
+          left = ax - tooltipW / 2;
+          top = ay - 120 * scale;
         }
 
         if (scale < 0.55) {
           left = (containerWidth - tooltipW) / 2;
-          top = anchorY + 60 * scale;
+          top = ay + 60 * scale;
         }
 
         left = Math.max(8, Math.min(left, containerWidth - tooltipW - 8));
@@ -619,8 +619,8 @@ export default function SolutionsHubGraphic() {
           <div
             key={`tip-${s.id}`}
             onClick={(e) => e.stopPropagation()}
-            onMouseEnter={() => { if (!clickLockedRef.current) setActiveStation(s.id); }}
-            onMouseLeave={() => { if (!clickLockedRef.current) setActiveStation(null); }}
+            onMouseEnter={() => { if (!lockRef.current) setActiveStation(s.id); }}
+            onMouseLeave={() => { if (!lockRef.current) setActiveStation(null); }}
             style={{
               position: "absolute",
               left,

@@ -1784,4 +1784,12 @@
 - [x] Floating books, cards, and scattered data cubes
 - [x] Animated data flow packets along connection paths
 - [x] Tooltip click interaction preserved on all 3 stations
+- [x] Checkpoint saved
+
+## Solutions Hub: Clean Up Isometric Graphic
+- [x] Make layout symmetrical — hub at CX=550 center, left at CX-330, right at CX+330, bottom at CX
+- [x] Align all elements to proper isometric grid using IsoBox helper with 30° projection
+- [x] Remove all distracting animations — completely static, no animateMotion or floating
+- [x] Balanced layout: mirrored books, cards, data cubes symmetrically on both sides
+- [x] Clean connection paths with static dashed lines and node dots
 - [ ] Checkpoint saved
