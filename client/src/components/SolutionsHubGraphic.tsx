@@ -1,35 +1,36 @@
 /**
- * SolutionsHubGraphic — JioCommerce.io Isometric Style (v4 — Fixed Tooltips)
+ * SolutionsHubGraphic — Professional Isometric Hub Illustration
+ *
+ * Closely matches the reference SVG: central cylindrical tower on a disc platform,
+ * connected satellite platforms (Analytics bars, Media play, Commerce circle),
+ * wire connections with node dots, floating books/cards, and small data cubes.
  *
  * Interactive tooltips on each station block:
  * - Hover (desktop) shows a description popover
  * - Click/tap (mobile) toggles a locked popover
- * - Smooth fade-in animation
- * - Pure HTML overlay hit areas — no SVG event propagation issues
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/* ─── Brand palette ─── */
-const B = {
-  blue:    "#0057FF",
-  blueDk:  "#0041CC",
-  blueLt:  "#3B82F6",
-  cyan:    "#00C6FF",
-  cyanDk:  "#0099CC",
-  gold:    "#F5A920",
-  goldDk:  "#D4870A",
-  goldLt:  "#FBBF24",
-  lavender:"#A5B4FC",
-  lavDk:   "#6366F1",
-  lavLt:   "#C7D2FE",
-  white:   "#FFFFFF",
-  offWhite:"#F0F4FF",
-  black:   "#0A0A1A",
-  teal:    "#00C6A0",
-  tealDk:  "#009977",
-  tealLt:  "#67E8F9",
-  gray:    "#64748B",
+/* ─── Color palette matching reference SVG ─── */
+const C = {
+  purple:    "#8C8CCA",
+  purpleDk:  "#6464C8",
+  purpleLt:  "#C8C8F0",
+  lavender:  "#E6E6F5",
+  teal:      "#50C8AA",
+  tealDk:    "#3AAA8A",
+  tealLt:    "#64C8AA",
+  gold:      "#C8AA50",
+  goldLt:    "#F0D264",
+  goldDk:    "#C8A050",
+  white:     "#FFFFFF",
+  offWhite:  "#F0F0F0",
+  warmBg:    "#FEFDFB",
+  black:     "#1A1A2E",
+  outline:   "#2A2A3E",
+  gray:      "#64748B",
+  blue:      "#0057FF",
 };
 
 /* ─── Station data with descriptions ─── */
@@ -38,36 +39,33 @@ const STATIONS = [
     id: "d2c",
     label: "D2C & Brand Commerce",
     description: "Launch and scale your direct-to-consumer brand with a fully customisable storefront, native checkout, and built-in marketing tools — all powered by JCP.",
-    color: B.blue,
-    position: { cx: 160, cy: 430 },
-    labelOffset: 60,
+    color: C.blue,
+    hitArea: { x: 80, y: 380, w: 180, h: 140 },
     tooltipSide: "right" as const,
+    tooltipAnchor: { x: 170, y: 420 },
   },
   {
     id: "analytics",
     label: "Analytics & Insights",
     description: "Real-time dashboards, cohort analysis, and AI-driven forecasting to help you understand customer behaviour and optimise every funnel stage.",
-    color: B.teal,
-    position: { cx: 840, cy: 410 },
-    labelOffset: 58,
+    color: C.teal,
+    hitArea: { x: 680, y: 300, w: 200, h: 160 },
     tooltipSide: "left" as const,
+    tooltipAnchor: { x: 780, y: 380 },
   },
   {
     id: "marketplace",
     label: "Marketplace & B2B",
     description: "Multi-vendor marketplace engine with seller onboarding, commission management, bulk ordering, and B2B pricing tiers — ready for enterprise scale.",
-    color: B.lavDk,
-    position: { cx: 500, cy: 590 },
-    labelOffset: 54,
+    color: C.purpleDk,
+    hitArea: { x: 380, y: 520, w: 200, h: 140 },
     tooltipSide: "top" as const,
+    tooltipAnchor: { x: 480, y: 540 },
   },
 ] as const;
 
-/* ─── SVG viewport ─── */
 const VW = 1000;
-const VH = 780;
-const CX = VW / 2;
-const CY = 310;
+const VH = 720;
 
 /* ─── Isometric helpers ─── */
 function isoTop(cx: number, cy: number, w: number, h: number) {
@@ -80,10 +78,10 @@ function isoRight(cx: number, cy: number, w: number, h: number, depth: number) {
   return `${cx},${cy + h} ${cx + w},${cy} ${cx + w},${cy + depth} ${cx},${cy + h + depth}`;
 }
 
-/* ─── IsoBox ─── */
+/* ─── IsoBox: basic isometric box ─── */
 function IsoBox({
   cx, cy, w, h, depth, topFill, leftFill, rightFill,
-  stroke = B.black, strokeWidth = 1.5, opacity = 1,
+  stroke = C.outline, strokeWidth = 2, opacity = 1,
 }: {
   cx: number; cy: number; w: number; h: number; depth: number;
   topFill: string; leftFill: string; rightFill: string;
@@ -91,14 +89,14 @@ function IsoBox({
 }) {
   return (
     <g opacity={opacity}>
-      <polygon points={isoLeft(cx, cy, w, h, depth)}  fill={leftFill}  stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
+      <polygon points={isoLeft(cx, cy, w, h, depth)} fill={leftFill} stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
       <polygon points={isoRight(cx, cy, w, h, depth)} fill={rightFill} stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
-      <polygon points={isoTop(cx, cy, w, h)}           fill={topFill}   stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
+      <polygon points={isoTop(cx, cy, w, h)} fill={topFill} stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
     </g>
   );
 }
 
-/* ─── Floating cube with gentle bob ─── */
+/* ─── Small floating cube with gentle bob ─── */
 function FloatingCube({ cx, cy, size, topFill, leftFill, rightFill, delay = 0 }: {
   cx: number; cy: number; size: number;
   topFill: string; leftFill: string; rightFill: string;
@@ -108,344 +106,367 @@ function FloatingCube({ cx, cy, size, topFill, leftFill, rightFill, delay = 0 }:
     <g>
       <animateTransform
         attributeName="transform" type="translate"
-        values="0,0; 0,-5; 0,0"
+        values="0,0; 0,-6; 0,0"
         dur="4s" begin={`${delay}s`} repeatCount="indefinite" additive="sum"
       />
       <IsoBox cx={cx} cy={cy} w={size} h={size * 0.5} depth={size * 0.7}
-        topFill={topFill} leftFill={leftFill} rightFill={rightFill} strokeWidth={1.2} />
+        topFill={topFill} leftFill={leftFill} rightFill={rightFill} strokeWidth={1.8} />
     </g>
   );
 }
 
-/* ─── Central Tower ─── */
-function CentralTower() {
-  const tx = CX;
-  const platformY = CY + 70;
-  const baseRx = 100;
-  const baseRy = 32;
-  const towerTop = CY - 100;
-  const towerBot = platformY - 8;
-  const towerH = towerBot - towerTop;
-  const halfW = 20;
+/* ─── Central cylindrical tower with disc platform ─── */
+function CentralHub() {
+  const cx = 460;
+  const discY = 340;
+  const discRx = 120;
+  const discRy = 40;
+
+  // Tower dimensions
+  const towerW = 28;
+  const towerTop = 140;
+  const towerBot = discY - 10;
 
   return (
     <g>
-      <ellipse cx={tx} cy={platformY} rx={baseRx + 6} ry={baseRy + 3}
-        fill={B.blueDk} stroke={B.black} strokeWidth={1.5} />
-      <ellipse cx={tx} cy={platformY} rx={baseRx} ry={baseRy}
-        fill={B.white} stroke={B.black} strokeWidth={1.5} />
-      <ellipse cx={tx} cy={platformY} rx={baseRx - 18} ry={baseRy - 6}
-        fill={B.offWhite} stroke={B.black} strokeWidth={0.8} />
+      {/* Disc platform — outer ring (purple) */}
+      <ellipse cx={cx} cy={discY + 8} rx={discRx + 4} ry={discRy + 2}
+        fill={C.outline} stroke={C.outline} strokeWidth={2} />
+      <ellipse cx={cx} cy={discY} rx={discRx + 4} ry={discRy + 2}
+        fill={C.purpleDk} stroke={C.outline} strokeWidth={2} />
+      {/* Disc platform — inner white surface */}
+      <ellipse cx={cx} cy={discY - 2} rx={discRx - 8} ry={discRy - 4}
+        fill={C.white} stroke={C.outline} strokeWidth={2} />
+      <ellipse cx={cx} cy={discY - 4} rx={discRx - 20} ry={discRy - 8}
+        fill={C.lavender} stroke={C.outline} strokeWidth={1} opacity={0.5} />
 
+      {/* Small cubes sitting on disc edges */}
       {[
-        { a: -0.4, top: B.blue,    l: B.blueDk,  r: B.blueLt },
-        { a:  0.4, top: B.white,   l: "#DDE4FF",  r: B.offWhite },
-        { a:  1.0, top: B.gold,    l: B.goldDk,  r: B.goldLt },
-        { a:  1.8, top: B.lavender,l: B.lavDk,   r: B.lavLt },
-        { a:  2.5, top: B.cyan,    l: B.cyanDk,  r: B.tealLt },
-        { a:  3.2, top: B.white,   l: "#DDE4FF",  r: B.offWhite },
-      ].map((m, i) => {
-        const r = baseRx - 28;
-        const px = tx + r * Math.cos(m.a);
-        const py = platformY + (baseRy - 8) * Math.sin(m.a) - 6;
+        { angle: -0.6, top: C.purpleLt, left: C.purpleDk, right: C.purple },
+        { angle: 0.3, top: C.goldLt, left: C.goldDk, right: C.gold },
+        { angle: 1.2, top: C.tealLt, left: C.tealDk, right: C.teal },
+        { angle: 2.0, top: C.white, left: C.purpleLt, right: C.lavender },
+        { angle: 2.8, top: C.tealLt, left: C.tealDk, right: C.teal },
+        { angle: 3.6, top: C.goldLt, left: C.gold, right: C.goldDk },
+      ].map((cube, i) => {
+        const r = discRx - 24;
+        const px = cx + r * Math.cos(cube.angle);
+        const py = discY + (discRy - 10) * Math.sin(cube.angle) - 8;
         return (
-          <IsoBox key={i} cx={px} cy={py} w={12} h={6} depth={8}
-            topFill={m.top} leftFill={m.l} rightFill={m.r} strokeWidth={0.8} />
+          <IsoBox key={i} cx={px} cy={py} w={10} h={5} depth={7}
+            topFill={cube.top} leftFill={cube.left} rightFill={cube.right} strokeWidth={1.5} />
         );
       })}
 
+      {/* Tower body — left face */}
       <polygon
-        points={`${tx - halfW},${towerBot} ${tx - halfW},${towerTop} ${tx},${towerTop - 8} ${tx},${towerBot + 8}`}
-        fill={B.lavender} stroke={B.black} strokeWidth={1.5}
-      />
+        points={`${cx - towerW},${towerBot} ${cx - towerW},${towerTop + 10} ${cx},${towerTop} ${cx},${towerBot + 10}`}
+        fill={C.outline} stroke={C.outline} strokeWidth={2} />
+      {/* Tower body — right face */}
       <polygon
-        points={`${tx + halfW},${towerBot} ${tx + halfW},${towerTop} ${tx},${towerTop - 8} ${tx},${towerBot + 8}`}
-        fill={B.lavLt} stroke={B.black} strokeWidth={1.5}
-      />
+        points={`${cx + towerW},${towerBot} ${cx + towerW},${towerTop + 10} ${cx},${towerTop} ${cx},${towerBot + 10}`}
+        fill={C.purpleLt} stroke={C.outline} strokeWidth={2} />
 
-      <rect x={tx - 5} y={towerTop} width={10} height={towerH} fill={B.teal} stroke={B.black} strokeWidth={0.8} />
-
-      {[0.2, 0.45, 0.7].map((t, i) => (
-        <rect key={i} x={tx - halfW} y={towerTop + towerH * t} width={halfW * 2} height={6}
-          fill={B.gold} stroke={B.black} strokeWidth={0.6} />
+      {/* Teal vertical stripes on tower */}
+      {[-18, -10, -2, 6, 14].map((offset, i) => (
+        <rect key={i} x={cx + offset - 2} y={towerTop + 20} width={4}
+          height={towerBot - towerTop - 30}
+          fill={C.teal} stroke="none" opacity={0.7} />
       ))}
 
-      <ellipse cx={tx} cy={towerTop - 8} rx={halfW} ry={8}
-        fill={B.black} stroke={B.black} strokeWidth={1} />
-      <ellipse cx={tx} cy={towerTop - 12} rx={halfW} ry={8}
-        fill={B.lavDk} stroke={B.black} strokeWidth={1.5} />
+      {/* Gold horizontal bands */}
+      {[0.25, 0.55, 0.85].map((t, i) => {
+        const y = towerTop + (towerBot - towerTop) * t;
+        return (
+          <rect key={i} x={cx - towerW} y={y} width={towerW * 2} height={8}
+            fill={C.goldLt} stroke={C.outline} strokeWidth={1.2} />
+        );
+      })}
 
-      <line x1={tx} y1={towerTop - 12} x2={tx} y2={towerTop - 60}
-        stroke={B.black} strokeWidth={1.5} />
-      <circle cx={tx} cy={towerTop - 60} r={4} fill={B.teal} stroke={B.black} strokeWidth={1} />
+      {/* Tower top cap — cylinder top */}
+      <ellipse cx={cx} cy={towerTop} rx={towerW + 4} ry={12}
+        fill={C.outline} stroke={C.outline} strokeWidth={1.5} />
+      <ellipse cx={cx} cy={towerTop - 6} rx={towerW + 4} ry={12}
+        fill={C.purpleDk} stroke={C.outline} strokeWidth={2} />
+      {/* Small teal cylinder on top */}
+      <rect x={cx - 8} y={towerTop - 30} width={16} height={24}
+        fill={C.teal} stroke={C.outline} strokeWidth={1.5} rx={2} />
+      <ellipse cx={cx} cy={towerTop - 30} rx={8} ry={4}
+        fill={C.tealLt} stroke={C.outline} strokeWidth={1.5} />
 
-      <circle cx={tx} cy={CY + 10} r={22} fill={B.white} stroke={B.blue} strokeWidth={2} />
-      <text x={tx} y={CY + 16} textAnchor="middle" fill={B.blue}
-        fontSize={16} fontWeight={800} fontFamily='"Inter",sans-serif'>
-        JCP
-      </text>
+      {/* Antenna */}
+      <line x1={cx} y1={towerTop - 34} x2={cx} y2={towerTop - 70}
+        stroke={C.outline} strokeWidth={2} />
+      <circle cx={cx} cy={towerTop - 70} r={3} fill={C.teal} stroke={C.outline} strokeWidth={1.5} />
     </g>
   );
 }
 
-/* ─── Station: Play/Media (D2C) ─── */
-function StationPlay({ cx, cy, highlighted }: { cx: number; cy: number; highlighted: boolean }) {
+/* ─── Left platform: Media/Play button (D2C) ─── */
+function MediaPlatform({ highlighted }: { highlighted: boolean }) {
+  const cx = 170;
+  const cy = 430;
   return (
-    <g style={{ filter: highlighted ? `drop-shadow(0 0 12px ${B.blue})` : "none", transition: "filter 0.3s" }}>
-      <IsoBox cx={cx} cy={cy} w={60} h={30} depth={16}
-        topFill={B.white} leftFill={B.blue} rightFill={B.lavLt} />
-      <polygon points={isoLeft(cx, cy, 60, 30, 6)} fill={B.gold} stroke={B.black} strokeWidth={0.8} />
-      <polygon points={`${cx - 12},${cy - 12} ${cx - 12},${cy + 2} ${cx + 12},${cy - 5}`}
-        fill={B.gold} stroke={B.black} strokeWidth={1} />
-      <IsoBox cx={cx + 68} cy={cy + 24} w={10} h={5} depth={7}
-        topFill={B.gold} leftFill={B.goldDk} rightFill={B.goldLt} strokeWidth={0.8} />
+    <g style={{ filter: highlighted ? `drop-shadow(0 0 14px ${C.blue})` : "none", transition: "filter 0.3s" }}>
+      {/* Rounded square base */}
+      <IsoBox cx={cx} cy={cy} w={70} h={35} depth={20}
+        topFill={C.white} leftFill={C.purpleDk} rightFill={C.goldDk} />
+      {/* Play triangle */}
+      <polygon
+        points={`${cx - 15},${cy - 16} ${cx - 15},${cy + 2} ${cx + 18},${cy - 7}`}
+        fill={C.goldLt} stroke={C.outline} strokeWidth={2} strokeLinejoin="round" />
+      {/* Small cube nearby */}
+      <FloatingCube cx={cx + 78} cy={cy + 18} size={10}
+        topFill={C.purpleLt} leftFill={C.purpleDk} rightFill={C.purple} delay={0.5} />
     </g>
   );
 }
 
-/* ─── Station: Chart/Analytics ─── */
-function StationChart({ cx, cy, highlighted }: { cx: number; cy: number; highlighted: boolean }) {
+/* ─── Right platform: Analytics bar chart ─── */
+function AnalyticsPlatform({ highlighted }: { highlighted: boolean }) {
+  const cx = 780;
+  const cy = 380;
   return (
-    <g style={{ filter: highlighted ? `drop-shadow(0 0 12px ${B.teal})` : "none", transition: "filter 0.3s" }}>
-      <IsoBox cx={cx} cy={cy} w={60} h={30} depth={16}
-        topFill={B.offWhite} leftFill={B.lavender} rightFill={B.lavLt} />
+    <g style={{ filter: highlighted ? `drop-shadow(0 0 14px ${C.teal})` : "none", transition: "filter 0.3s" }}>
+      {/* Stepped base */}
+      <IsoBox cx={cx} cy={cy + 10} w={80} h={40} depth={14}
+        topFill={C.white} leftFill={C.purpleLt} rightFill={C.offWhite} />
+      <IsoBox cx={cx} cy={cy + 10} w={80} h={40} depth={6}
+        topFill={C.lavender} leftFill={C.outline} rightFill={C.goldDk} />
+
+      {/* Bar chart bars */}
       {[
-        { dx: -14, h: 16, fill: B.gold },
-        { dx: 0,   h: 24, fill: B.teal },
-        { dx: 14,  h: 12, fill: B.blue },
+        { offset: -35, height: 50, fill: C.goldLt, side: C.goldDk },
+        { offset: -12, height: 70, fill: C.teal, side: C.tealDk },
+        { offset: 11, height: 40, fill: C.purpleLt, side: C.purpleDk },
+        { offset: 34, height: 60, fill: C.goldLt, side: C.gold },
       ].map((bar, i) => (
-        <rect key={i} x={cx + bar.dx - 4} y={cy - bar.h / 2 - 4} width={8} height={bar.h}
-          fill={bar.fill} stroke={B.black} strokeWidth={0.6} rx={1} />
+        <g key={i}>
+          <rect x={cx + bar.offset - 8} y={cy - bar.height + 5} width={16} height={bar.height}
+            fill={bar.fill} stroke={C.outline} strokeWidth={1.5} rx={1} />
+          {/* Bar right face for 3D effect */}
+          <polygon
+            points={`${cx + bar.offset + 8},${cy - bar.height + 5} ${cx + bar.offset + 14},${cy - bar.height + 2} ${cx + bar.offset + 14},${cy + 2} ${cx + bar.offset + 8},${cy + 5}`}
+            fill={bar.side} stroke={C.outline} strokeWidth={1} />
+        </g>
       ))}
-      <IsoBox cx={cx - 68} cy={cy + 24} w={10} h={5} depth={7}
-        topFill={B.blue} leftFill={B.blueDk} rightFill={B.blueLt} strokeWidth={0.8} />
+
+      {/* Small cube nearby */}
+      <FloatingCube cx={cx - 100} cy={cy + 30} size={9}
+        topFill={C.tealLt} leftFill={C.tealDk} rightFill={C.teal} delay={1.2} />
     </g>
   );
 }
 
-/* ─── Station: Target/Marketplace ─── */
-function StationTarget({ cx, cy, highlighted }: { cx: number; cy: number; highlighted: boolean }) {
+/* ─── Bottom platform: Commerce circle ─── */
+function CommercePlatform({ highlighted }: { highlighted: boolean }) {
+  const cx = 480;
+  const cy = 580;
   return (
-    <g style={{ filter: highlighted ? `drop-shadow(0 0 12px ${B.lavDk})` : "none", transition: "filter 0.3s" }}>
-      <IsoBox cx={cx} cy={cy} w={55} h={28} depth={14}
-        topFill={B.white} leftFill={B.teal} rightFill={B.tealLt} />
-      <ellipse cx={cx} cy={cy - 3} rx={18} ry={8} fill={B.lavender} stroke={B.black} strokeWidth={1} />
-      <ellipse cx={cx} cy={cy - 3} rx={10} ry={4.5} fill={B.lavDk} stroke={B.black} strokeWidth={0.8} />
-      <IsoBox cx={cx + 8} cy={cy - 40} w={10} h={5} depth={7}
-        topFill={B.teal} leftFill={B.tealDk} rightFill="#34D399" strokeWidth={0.8} />
+    <g style={{ filter: highlighted ? `drop-shadow(0 0 14px ${C.purpleDk})` : "none", transition: "filter 0.3s" }}>
+      {/* Rounded square base */}
+      <IsoBox cx={cx} cy={cy} w={65} h={32} depth={18}
+        topFill={C.white} leftFill={C.outline} rightFill={C.tealDk} />
+      {/* Purple ellipse on top */}
+      <ellipse cx={cx} cy={cy - 4} rx={28} ry={14}
+        fill={C.purpleDk} stroke={C.outline} strokeWidth={2} />
+      <ellipse cx={cx} cy={cy - 6} rx={22} ry={11}
+        fill={C.purple} stroke="none" opacity={0.6} />
     </g>
   );
 }
 
-/* ─── Curved connection line ─── */
-function CurvedLine({ x1, y1, x2, y2, cpx, cpy, color, delay = 0 }: {
-  x1: number; y1: number; x2: number; y2: number;
-  cpx: number; cpy: number; color: string; delay?: number;
-}) {
-  const pathD = `M${x1},${y1} Q${cpx},${cpy} ${x2},${y2}`;
-  const id = `iso-p-${Math.round(x2)}-${Math.round(y2)}`;
+/* ─── Wire connections between hub and platforms ─── */
+function WireConnections() {
+  const hubCx = 460;
+  const hubCy = 340;
+
+  return (
+    <g fill="none" stroke={C.outline} strokeWidth={2}>
+      {/* Hub to Media platform (left) */}
+      <path d={`M ${hubCx - 100} ${hubCy + 20} C ${hubCx - 160} ${hubCy + 40}, ${hubCx - 180} ${hubCy + 60}, 240 430`} />
+      <circle cx={hubCx - 130} cy={hubCy + 30} r={4} fill={C.outline} stroke="none" />
+
+      {/* Hub to Analytics platform (right) */}
+      <path d={`M ${hubCx + 100} ${hubCy + 10} C ${hubCx + 180} ${hubCy + 20}, ${hubCx + 220} ${hubCy + 30}, 700 380`} />
+      <circle cx={hubCx + 160} cy={hubCy + 20} r={4} fill={C.outline} stroke="none" />
+
+      {/* Hub to Commerce platform (bottom) */}
+      <path d={`M ${hubCx + 20} ${hubCy + 40} C ${hubCx + 30} ${hubCy + 100}, ${hubCx + 40} ${hubCy + 140}, 480 560`} />
+      <circle cx={hubCx + 30} cy={hubCy + 100} r={4} fill={C.outline} stroke="none" />
+
+      {/* Small cubes along wires */}
+      <FloatingCube cx={hubCx - 80} cy={hubCy + 60} size={8}
+        topFill={C.purpleLt} leftFill={C.purpleDk} rightFill={C.purple} delay={0.8} />
+      <FloatingCube cx={hubCx + 120} cy={hubCy + 50} size={7}
+        topFill={C.tealLt} leftFill={C.tealDk} rightFill={C.teal} delay={1.5} />
+      <FloatingCube cx={hubCx + 50} cy={hubCy + 130} size={8}
+        topFill={C.goldLt} leftFill={C.goldDk} rightFill={C.gold} delay={2.0} />
+    </g>
+  );
+}
+
+/* ─── Floating book/card elements ─── */
+function FloatingBooks() {
   return (
     <g>
-      <path d={pathD} fill="none" stroke={B.black} strokeWidth={1.5} strokeLinecap="round" />
-      <circle cx={cpx} cy={cpy} r={4} fill={color} stroke={B.black} strokeWidth={1} />
-      <circle r={3} fill={color}>
-        <animateMotion dur="4s" repeatCount="indefinite" begin={`${delay}s`}>
-          <mpath xlinkHref={`#${id}`} />
-        </animateMotion>
-      </circle>
-      <path id={id} d={pathD} fill="none" stroke="none" />
+      {/* Book top-right area */}
+      <g>
+        <animateTransform attributeName="transform" type="translate"
+          values="0,0; 0,-4; 0,0" dur="5s" begin="0.3s" repeatCount="indefinite" additive="sum" />
+        {/* Book 1 — purple */}
+        <IsoBox cx={680} cy={180} w={32} h={16} depth={6}
+          topFill={C.white} leftFill={C.purpleDk} rightFill={C.purpleLt} strokeWidth={2} />
+        <rect x={680 - 30} y={180 - 14} width={28} height={4}
+          fill={C.goldLt} stroke={C.outline} strokeWidth={1} rx={1} />
+      </g>
+
+      <g>
+        <animateTransform attributeName="transform" type="translate"
+          values="0,0; 0,-5; 0,0" dur="4.5s" begin="1s" repeatCount="indefinite" additive="sum" />
+        {/* Book 2 — teal, smaller */}
+        <IsoBox cx={740} cy={220} w={26} h={13} depth={5}
+          topFill={C.white} leftFill={C.teal} rightFill={C.tealLt} strokeWidth={2} />
+      </g>
+
+      {/* Book left area — purple large */}
+      <g>
+        <animateTransform attributeName="transform" type="translate"
+          values="0,0; 0,-5; 0,0" dur="5.5s" begin="0.7s" repeatCount="indefinite" additive="sum" />
+        <IsoBox cx={140} cy={280} w={36} h={18} depth={8}
+          topFill={C.purpleDk} leftFill={C.purple} rightFill={C.purpleLt} strokeWidth={2} />
+      </g>
+
+      {/* Card top-right — small lavender */}
+      <g>
+        <animateTransform attributeName="transform" type="translate"
+          values="0,0; 0,-3; 0,0" dur="4s" begin="1.5s" repeatCount="indefinite" additive="sum" />
+        <IsoBox cx={770} cy={160} w={28} h={14} depth={4}
+          topFill={C.lavender} leftFill={C.purple} rightFill={C.purpleLt} strokeWidth={1.8} />
+      </g>
     </g>
+  );
+}
+
+/* ─── Scattered floating data cubes ─── */
+function ScatteredCubes() {
+  return (
+    <g>
+      <FloatingCube cx={300} cy={200} size={11} topFill={C.purpleLt} leftFill={C.purpleDk} rightFill={C.purple} delay={0.2} />
+      <FloatingCube cx={620} cy={250} size={9} topFill={C.tealLt} leftFill={C.tealDk} rightFill={C.teal} delay={0.9} />
+      <FloatingCube cx={850} cy={300} size={10} topFill={C.goldLt} leftFill={C.goldDk} rightFill={C.gold} delay={1.4} />
+      <FloatingCube cx={200} cy={520} size={8} topFill={C.tealLt} leftFill={C.tealDk} rightFill={C.teal} delay={1.8} />
+      <FloatingCube cx={650} cy={520} size={9} topFill={C.purpleLt} leftFill={C.purpleDk} rightFill={C.purple} delay={2.2} />
+    </g>
+  );
+}
+
+/* ─── Background glow ─── */
+function BackgroundGlow() {
+  return (
+    <ellipse cx={460} cy={320} rx={350} ry={200}
+      fill={C.warmBg} stroke="none" opacity={0.4} />
   );
 }
 
 /* ─── Main component ─── */
-export function SolutionsHubGraphic() {
+export default function SolutionsHubGraphic() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [containerWidth, setContainerWidth] = useState(800);
   const [activeStation, setActiveStation] = useState<string | null>(null);
   const [clickLocked, setClickLocked] = useState(false);
-  const [containerWidth, setContainerWidth] = useState(920);
+  const activeStationRef = useRef(activeStation);
+  const clickLockedRef = useRef(clickLocked);
 
-  // Track container width for tooltip positioning
+  useEffect(() => { activeStationRef.current = activeStation; }, [activeStation]);
+  useEffect(() => { clickLockedRef.current = clickLocked; }, [clickLocked]);
+
+  const measure = useCallback(() => {
+    if (containerRef.current) setContainerWidth(containerRef.current.offsetWidth);
+  }, []);
+
   useEffect(() => {
-    const obs = new ResizeObserver(entries => {
-      for (const e of entries) setContainerWidth(e.contentRect.width);
-    });
-    if (containerRef.current) obs.observe(containerRef.current);
-    return () => obs.disconnect();
-  }, []);
-
-  // Use refs to avoid stale closures
-  const clickLockedRef = useRef(false);
-  const activeStationRef = useRef<string | null>(null);
-  clickLockedRef.current = clickLocked;
-  activeStationRef.current = activeStation;
-
-  // Close tooltip when clicking anywhere on the container background (not on a station)
-  const handleContainerClick = useCallback(() => {
-    if (clickLockedRef.current) {
-      setActiveStation(null);
-      setClickLocked(false);
-    }
-  }, []);
-
-  const platY = CY + 70;
-  const cLeft   = { x: CX - 90, y: platY + 15 };
-  const cRight  = { x: CX + 90, y: platY + 15 };
-  const cBottom = { x: CX,      y: platY + 30 };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure]);
 
   const scale = containerWidth / VW;
-  const tooltipW = Math.min(280, containerWidth - 24);
+  const tooltipW = Math.min(280, containerWidth * 0.7);
 
   return (
     <div
       ref={containerRef}
-      onClick={handleContainerClick}
-      style={{
-        width: "100%",
-        maxWidth: 920,
-        margin: "0 auto",
-        aspectRatio: `${VW} / ${VH}`,
-        position: "relative",
-        userSelect: "none",
-      }}
+      onClick={() => { setActiveStation(null); setClickLocked(false); }}
+      style={{ position: "relative", width: "100%", maxWidth: 900, margin: "0 auto" }}
     >
-      {/* SVG — purely visual, no event handlers on SVG elements */}
       <svg
         viewBox={`0 0 ${VW} ${VH}`}
-        style={{ width: "100%", height: "100%", display: "block", overflow: "visible", pointerEvents: "none" }}
-        preserveAspectRatio="xMidYMid meet"
+        width="100%"
+        height="auto"
+        style={{ display: "block" }}
+        aria-label="JCP Solutions Hub — isometric illustration"
       >
-        {/* Background glow ellipse */}
-        <ellipse cx={CX} cy={CY + 80} rx={400} ry={240}
-          fill="rgba(0,87,255,0.035)" />
-
-        {/* Floating cubes */}
-        <FloatingCube cx={100} cy={110} size={28}
-          topFill={B.lavender} leftFill={B.lavDk} rightFill={B.lavLt} delay={0} />
-        <FloatingCube cx={880} cy={90} size={24}
-          topFill={B.offWhite} leftFill={B.lavLt} rightFill={B.white} delay={1} />
-        <FloatingCube cx={920} cy={150} size={18}
-          topFill={B.teal} leftFill={B.tealDk} rightFill={B.tealLt} delay={1.8} />
-        <FloatingCube cx={60} cy={380} size={16}
-          topFill={B.gold} leftFill={B.goldDk} rightFill={B.goldLt} delay={2.5} />
-
-        {/* Connection lines */}
-        <CurvedLine
-          x1={cLeft.x} y1={cLeft.y}
-          x2={STATIONS[0].position.cx + 60} y2={STATIONS[0].position.cy + 20}
-          cpx={CX - 180} cpy={CY + 150}
-          color={B.gold} delay={0}
-        />
-        <CurvedLine
-          x1={cRight.x} y1={cRight.y}
-          x2={STATIONS[1].position.cx - 60} y2={STATIONS[1].position.cy + 20}
-          cpx={CX + 180} cpy={CY + 130}
-          color={B.blue} delay={1.3}
-        />
-        <CurvedLine
-          x1={cBottom.x} y1={cBottom.y}
-          x2={STATIONS[2].position.cx} y2={STATIONS[2].position.cy - 28}
-          cpx={CX + 40} cpy={CY + 190}
-          color={B.teal} delay={0.7}
-        />
-
-        {/* Central Tower */}
-        <CentralTower />
-
-        {/* Station blocks — visual only */}
-        <StationPlay cx={STATIONS[0].position.cx} cy={STATIONS[0].position.cy} highlighted={activeStation === "d2c"} />
-        <StationChart cx={STATIONS[1].position.cx} cy={STATIONS[1].position.cy} highlighted={activeStation === "analytics"} />
-        <StationTarget cx={STATIONS[2].position.cx} cy={STATIONS[2].position.cy} highlighted={activeStation === "marketplace"} />
-
-        {/* Labels — visual only */}
-        {STATIONS.map((s) => {
-          const hl = activeStation === s.id;
-          const labelW = s.label.length * 7.5 + 24;
-          const labelCx = s.position.cx;
-          const labelCy = s.position.cy + s.labelOffset;
-          return (
-            <g key={`label-${s.id}`}>
-              <rect x={labelCx - labelW / 2} y={labelCy - 12} width={labelW} height={24} rx={12}
-                fill={hl ? s.color : B.white}
-                stroke={s.color} strokeWidth={hl ? 2 : 1.2}
-                style={{ transition: "all 0.3s" }}
-              />
-              <text x={labelCx} y={labelCy + 4} textAnchor="middle"
-                fill={hl ? B.white : s.color} fontSize={12} fontWeight={700}
-                fontFamily='"Inter",sans-serif'
-                style={{ transition: "fill 0.3s" }}>
-                {s.label}
-              </text>
-            </g>
-          );
-        })}
+        <BackgroundGlow />
+        <WireConnections />
+        <MediaPlatform highlighted={activeStation === "d2c"} />
+        <AnalyticsPlatform highlighted={activeStation === "analytics"} />
+        <CommercePlatform highlighted={activeStation === "marketplace"} />
+        <CentralHub />
+        <FloatingBooks />
+        <ScatteredCubes />
       </svg>
 
-      {/* HTML overlay hit areas — these handle ALL mouse/touch events */}
-      {STATIONS.map((s) => {
-        const hitX = (s.position.cx - 75) * scale;
-        const hitY = (s.position.cy - 45) * scale;
-        const hitW = 150 * scale;
-        const hitH = (90 + s.labelOffset) * scale;
-        return (
-          <div
-            key={`hit-${s.id}`}
-            onMouseEnter={() => {
-              if (!clickLockedRef.current) setActiveStation(s.id);
-            }}
-            onMouseLeave={() => {
-              if (!clickLockedRef.current) setActiveStation(null);
-            }}
-            onClick={(e) => {
-              e.stopPropagation(); // prevent container click from closing
-              if (activeStationRef.current === s.id && clickLockedRef.current) {
-                // Second click on same station — close
-                setActiveStation(null);
-                setClickLocked(false);
-              } else {
-                // First click — lock open
-                setActiveStation(s.id);
-                setClickLocked(true);
-              }
-            }}
-            style={{
-              position: "absolute",
-              left: hitX,
-              top: hitY,
-              width: hitW,
-              height: hitH,
-              cursor: "pointer",
-              zIndex: 10,
-            }}
-          />
-        );
-      })}
+      {/* HTML overlay hit areas */}
+      {STATIONS.map((s) => (
+        <div
+          key={`hit-${s.id}`}
+          onMouseEnter={() => { if (!clickLockedRef.current) setActiveStation(s.id); }}
+          onMouseLeave={() => { if (!clickLockedRef.current) setActiveStation(null); }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (activeStationRef.current === s.id && clickLockedRef.current) {
+              setActiveStation(null);
+              setClickLocked(false);
+            } else {
+              setActiveStation(s.id);
+              setClickLocked(true);
+            }
+          }}
+          style={{
+            position: "absolute",
+            left: s.hitArea.x * scale,
+            top: s.hitArea.y * scale,
+            width: s.hitArea.w * scale,
+            height: s.hitArea.h * scale,
+            cursor: "pointer",
+            zIndex: 10,
+          }}
+        />
+      ))}
 
       {/* Tooltip overlays */}
       {STATIONS.map((s) => {
         const visible = activeStation === s.id;
-        const { position, tooltipSide, label, description, color } = s;
-
-        // Convert SVG coords to pixel coords
-        const stationPxX = position.cx * scale;
-        const stationPxY = position.cy * scale;
+        const anchorX = s.tooltipAnchor.x * scale;
+        const anchorY = s.tooltipAnchor.y * scale;
 
         let left: number, top: number;
-        if (tooltipSide === "right") {
-          left = stationPxX + 75 * scale;
-          top = stationPxY - 20 * scale;
-        } else if (tooltipSide === "left") {
-          left = stationPxX - tooltipW - 75 * scale;
-          top = stationPxY - 20 * scale;
+        if (s.tooltipSide === "right") {
+          left = anchorX + 40 * scale;
+          top = anchorY - 30 * scale;
+        } else if (s.tooltipSide === "left") {
+          left = anchorX - tooltipW - 40 * scale;
+          top = anchorY - 30 * scale;
         } else {
-          left = stationPxX - tooltipW / 2;
-          top = stationPxY - 140 * scale;
+          left = anchorX - tooltipW / 2;
+          top = anchorY - 130 * scale;
         }
 
-        // On small screens, flip right tooltips to below, left tooltips to below
+        // On small screens, center tooltip below station
         if (scale < 0.55) {
           left = (containerWidth - tooltipW) / 2;
-          top = stationPxY + (s.labelOffset + 30) * scale;
+          top = anchorY + 60 * scale;
         }
 
         // Clamp to container bounds
@@ -454,14 +475,9 @@ export function SolutionsHubGraphic() {
         return (
           <div
             key={`tip-${s.id}`}
-            onClick={(e) => e.stopPropagation()} // prevent closing when clicking tooltip
-            onMouseEnter={() => {
-              // Keep tooltip visible when hovering over it
-              if (!clickLockedRef.current) setActiveStation(s.id);
-            }}
-            onMouseLeave={() => {
-              if (!clickLockedRef.current) setActiveStation(null);
-            }}
+            onClick={(e) => e.stopPropagation()}
+            onMouseEnter={() => { if (!clickLockedRef.current) setActiveStation(s.id); }}
+            onMouseLeave={() => { if (!clickLockedRef.current) setActiveStation(null); }}
             style={{
               position: "absolute",
               left,
@@ -474,20 +490,18 @@ export function SolutionsHubGraphic() {
               pointerEvents: visible ? "auto" : "none",
             }}
           >
-            <div
-              style={{
-                background: B.white,
-                border: `2px solid ${color}`,
-                borderRadius: 12,
-                padding: "14px 16px",
-                boxShadow: `0 8px 32px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,87,255,0.08)`,
-                fontFamily: '"Inter", sans-serif',
-              }}
-            >
+            <div style={{
+              background: C.white,
+              border: `2px solid ${s.color}`,
+              borderRadius: 12,
+              padding: "14px 16px",
+              boxShadow: "0 8px 32px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,87,255,0.06)",
+              fontFamily: '"Inter", sans-serif',
+            }}>
               <div style={{
                 fontSize: 13,
                 fontWeight: 700,
-                color: color,
+                color: s.color,
                 marginBottom: 6,
                 display: "flex",
                 alignItems: "center",
@@ -495,16 +509,16 @@ export function SolutionsHubGraphic() {
               }}>
                 <span style={{
                   width: 8, height: 8, borderRadius: "50%",
-                  background: color, display: "inline-block", flexShrink: 0,
+                  background: s.color, display: "inline-block", flexShrink: 0,
                 }} />
-                {label}
+                {s.label}
               </div>
               <div style={{
                 fontSize: 12,
                 lineHeight: 1.5,
-                color: B.gray,
+                color: C.gray,
               }}>
-                {description}
+                {s.description}
               </div>
             </div>
           </div>

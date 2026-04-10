@@ -25,7 +25,7 @@ import {
 // SVG graphics — direct imports (each <70KB, negligible vs 2.5MB initial load)
 import { IsometricHeroScene } from "@/components/IsometricHeroScene";
 import { PlatformIsometricGraphic } from "@/components/PlatformIsometricGraphic";
-import { SolutionsHubGraphic } from "@/components/SolutionsHubGraphic";
+import SolutionsHubGraphic from "@/components/SolutionsHubGraphic";
 import { ExtensionEcosystem } from "@/components/ExtensionEcosystem";
 import { trpc } from "@/lib/trpc";
 import {
