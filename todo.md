@@ -1709,4 +1709,16 @@
 
 ## Bug Fix: Commerce Channel Buttons Stacking Vertically on Desktop
 - [x] Fix E-Commerce, In-Store, Order Management, Catalog buttons to display horizontally on desktop
+- [x] Checkpoint saved
+
+## Commerce Channels Section: 3D Effects & Interactivity
+- [x] Add 3D perspective tilt on hover for the product card (mouse-tracking parallax)
+- [x] Add 3D tilt effect on the capabilities panel
+- [x] Add depth/shadow animations on tab buttons (active glow pulse, hover lift)
+- [x] Add floating pill badge parallax movement
+- [x] Add smooth card flip/rotate transition when switching channels
+- [x] Add glassmorphism + subtle reflections for depth
+- [x] Progress bar indicator under active tab for auto-cycle timing
+- [x] Floating ambient particles in background
+- [x] Shine overlay on card hover
 - [ ] Checkpoint saved

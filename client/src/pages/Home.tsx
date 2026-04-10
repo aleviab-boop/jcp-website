@@ -2523,29 +2523,78 @@ const CHANNEL_DATA = [
   },
 ];
 
+/* ── 3D Tilt Hook ─────────────────────────────────────────────── */
+function use3DTilt(maxTilt = 12) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [style, setStyle] = useState<React.CSSProperties>({});
+  const raf = useRef(0);
+
+  const handleMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    cancelAnimationFrame(raf.current);
+    raf.current = requestAnimationFrame(() => {
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const tiltX = (0.5 - y) * maxTilt;
+      const tiltY = (x - 0.5) * maxTilt;
+      setStyle({
+        transform: `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.02,1.02,1.02)`,
+        transition: "transform 0.1s ease-out",
+      });
+    });
+  }, [maxTilt]);
+
+  const handleLeave = useCallback(() => {
+    cancelAnimationFrame(raf.current);
+    setStyle({
+      transform: "perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)",
+      transition: "transform 0.5s ease-out",
+    });
+  }, []);
+
+  return { ref, style, handleMove, handleLeave };
+}
+
 function CommerceChannelsSection() {
   const [active, setActive] = useState(0);
   const [prevActive, setPrevActive] = useState<number | null>(null);
   const [pillKey, setPillKey] = useState(0);
-  const ref = useRef<HTMLElement>(null);
-  const inView = useFMInView(ref, { once: true, amount: 0.15 });
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useFMInView(sectionRef, { once: true, amount: 0.15 });
+  const [progress, setProgress] = useState(0);
+  const progressRef = useRef(0);
+  const cardTilt = use3DTilt(10);
+  const panelTilt = use3DTilt(8);
 
   const handleSelect = (i: number) => {
     if (i === active) return;
     setPrevActive(active);
     setActive(i);
     setPillKey(k => k + 1);
+    setProgress(0);
+    progressRef.current = 0;
   };
 
-  // Auto-cycle
+  // Auto-cycle with progress bar
   useEffect(() => {
+    const CYCLE_MS = 5000;
+    const TICK_MS = 30;
+    const increment = (TICK_MS / CYCLE_MS) * 100;
     const t = setInterval(() => {
-      setActive(prev => {
-        const next = (prev + 1) % CHANNEL_DATA.length;
-        setPillKey(k => k + 1);
-        return next;
-      });
-    }, 4000);
+      progressRef.current += increment;
+      setProgress(progressRef.current);
+      if (progressRef.current >= 100) {
+        progressRef.current = 0;
+        setProgress(0);
+        setActive(prev => {
+          const next = (prev + 1) % CHANNEL_DATA.length;
+          setPillKey(k => k + 1);
+          return next;
+        });
+      }
+    }, TICK_MS);
     return () => clearInterval(t);
   }, []);
 
@@ -2553,7 +2602,7 @@ function CommerceChannelsSection() {
 
   return (
     <section
-      ref={ref}
+      ref={sectionRef}
       id="channels"
       style={{
         background: "#080e1a",
@@ -2583,37 +2632,79 @@ function CommerceChannelsSection() {
             <circle cx="2" cy="2" r="1.5" fill="#0057FF" />
           </pattern>
         </defs>
-        {/* World map silhouette as a filled path clipped by dots */}
         <mask id="worldMask">
-          {/* North America */}
           <ellipse cx="220" cy="220" rx="160" ry="130" fill="white" />
           <ellipse cx="180" cy="310" rx="80" ry="60" fill="white" />
-          {/* South America */}
           <ellipse cx="290" cy="420" rx="80" ry="110" fill="white" />
-          {/* Europe */}
           <ellipse cx="560" cy="190" rx="80" ry="70" fill="white" />
-          {/* Africa */}
           <ellipse cx="570" cy="360" rx="90" ry="130" fill="white" />
-          {/* Asia */}
           <ellipse cx="820" cy="220" rx="200" ry="140" fill="white" />
-          {/* India */}
           <ellipse cx="750" cy="310" rx="55" ry="70" fill="white" />
-          {/* SE Asia */}
           <ellipse cx="920" cy="330" rx="70" ry="60" fill="white" />
-          {/* Australia */}
           <ellipse cx="960" cy="450" rx="90" ry="65" fill="white" />
         </mask>
         <rect x="0" y="0" width="1200" height="600" fill="url(#dot)" mask="url(#worldMask)" />
       </svg>
+
+      {/* Ambient floating particles */}
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }} aria-hidden>
+        {[...Array(6)].map((_, i) => (
+          <div key={i} style={{
+            position: "absolute",
+            width: 4 + i * 2,
+            height: 4 + i * 2,
+            borderRadius: "50%",
+            background: `rgba(0,87,255,${0.15 + i * 0.04})`,
+            left: `${10 + i * 15}%`,
+            top: `${20 + (i % 3) * 25}%`,
+            animation: `ccFloat${i % 3} ${4 + i}s ease-in-out infinite`,
+            filter: "blur(1px)",
+          }} />
+        ))}
+      </div>
 
       <style>{`
         @keyframes mapPulse {
           0%, 100% { opacity: 0.08; }
           50% { opacity: 0.16; }
         }
+        @keyframes ccFloat0 {
+          0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+          50% { transform: translateY(-30px) translateX(10px); opacity: 0.7; }
+        }
+        @keyframes ccFloat1 {
+          0%, 100% { transform: translateY(0) translateX(0); opacity: 0.2; }
+          50% { transform: translateY(20px) translateX(-15px); opacity: 0.6; }
+        }
+        @keyframes ccFloat2 {
+          0%, 100% { transform: translateY(0) translateX(0); opacity: 0.25; }
+          50% { transform: translateY(-20px) translateX(20px); opacity: 0.65; }
+        }
+        @keyframes ccTabGlow {
+          0%, 100% { box-shadow: 0 0 12px rgba(0,87,255,0.35); }
+          50% { box-shadow: 0 0 24px rgba(0,87,255,0.65), 0 0 48px rgba(0,87,255,0.2); }
+        }
+        @keyframes ccShine {
+          0% { left: -100%; }
+          100% { left: 200%; }
+        }
         .cc-layout { flex-direction: column !important; }
         .cc-left-col { flex-direction: row !important; gap: 12px !important; justify-content: center !important; flex-wrap: wrap !important; }
-        .cc-content-row { display: flex; align-items: flex-start; gap: 28px; width: 100%; }
+        .cc-content-row { display: flex; align-items: flex-start; gap: 28px; width: 100%; justify-content: center; }
+        .cc-3d-card { transform-style: preserve-3d; will-change: transform; }
+        .cc-3d-card .cc-card-shine {
+          position: absolute; inset: 0; pointer-events: none; z-index: 2;
+          background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.06) 45%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.06) 55%, transparent 60%);
+          opacity: 0; transition: opacity 0.3s;
+        }
+        .cc-3d-card:hover .cc-card-shine { opacity: 1; }
+        .cc-panel-item {
+          transition: all 0.2s ease;
+        }
+        .cc-panel-item:hover {
+          background: rgba(0,87,255,0.06) !important;
+          transform: translateX(4px);
+        }
         @media (max-width: 900px) {
           .cc-right-panel { display: none !important; }
           .cc-content-row { flex-direction: column !important; }
@@ -2646,12 +2737,12 @@ function CommerceChannelsSection() {
           }}>Every channel, one platform</h2>
         </motion.div>
 
-        {/* Main layout: tabs on top, then card + panel side by side */}
+        {/* Main layout */}
         <div
           className="cc-layout"
           style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: 28 }}
         >
-          {/* TOP: horizontal channel selector */}
+          {/* TOP: horizontal channel selector with progress indicators */}
           <motion.div
             className="cc-left-col"
             initial={{ opacity: 0, y: -20 }}
@@ -2667,55 +2758,81 @@ function CommerceChannelsSection() {
                   key={c.id}
                   onClick={() => handleSelect(i)}
                   style={{
-                    minWidth: 120,
-                    height: 52,
+                    minWidth: 140,
+                    height: 56,
                     borderRadius: 14,
                     border: isActive
-                      ? "1.5px solid rgba(0,87,255,0.6)"
+                      ? "1.5px solid rgba(0,87,255,0.7)"
                       : "1.5px solid rgba(0,87,255,0.2)",
                     background: isActive
-                      ? "rgba(0,87,255,0.25)"
+                      ? "rgba(0,87,255,0.2)"
                       : "rgba(255,255,255,0.04)",
-                    boxShadow: isActive ? "0 0 16px rgba(0,87,255,0.45)" : "none",
+                    animation: isActive ? "ccTabGlow 2s ease-in-out infinite" : "none",
                     display: "flex",
-                    flexDirection: "row",
+                    flexDirection: "column",
                     alignItems: "center",
                     justifyContent: "center",
-                    gap: 8,
+                    gap: 2,
                     cursor: "pointer",
-                    transition: "all 0.2s ease",
-                    transform: isActive ? "scale(1.03)" : "scale(1)",
-                    padding: "0 16px",
+                    transition: "all 0.25s cubic-bezier(0.4,0,0.2,1)",
+                    transform: isActive ? "translateY(-3px) scale(1.04)" : "scale(1)",
+                    padding: "6px 16px 4px",
+                    position: "relative",
+                    overflow: "hidden",
                   }}
                   onMouseEnter={e => {
                     if (!isActive) {
-                      (e.currentTarget as HTMLButtonElement).style.transform = "translateY(-2px)";
-                      (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 10px rgba(0,87,255,0.3)";
+                      (e.currentTarget as HTMLButtonElement).style.transform = "translateY(-3px) scale(1.02)";
+                      (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 8px 24px rgba(0,87,255,0.3)";
+                      (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(0,87,255,0.4)";
                     }
                   }}
                   onMouseLeave={e => {
                     if (!isActive) {
                       (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
                       (e.currentTarget as HTMLButtonElement).style.boxShadow = "none";
+                      (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(0,87,255,0.2)";
                     }
                   }}
                 >
-                  <Icon size={18} color={isActive ? "#60a5fa" : "rgba(255,255,255,0.45)"} />
-                  <span style={{
-                    fontSize: 13,
-                    fontWeight: 600,
-                    color: isActive ? "#93c5fd" : "rgba(255,255,255,0.45)",
-                    whiteSpace: "nowrap",
-                    letterSpacing: "0.01em",
-                  }}>{c.label}</span>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <Icon size={16} color={isActive ? "#60a5fa" : "rgba(255,255,255,0.45)"} />
+                    <span style={{
+                      fontSize: 13,
+                      fontWeight: 600,
+                      color: isActive ? "#93c5fd" : "rgba(255,255,255,0.45)",
+                      whiteSpace: "nowrap",
+                      letterSpacing: "0.01em",
+                    }}>{c.label}</span>
+                  </div>
+                  {/* Progress bar under active tab */}
+                  {isActive && (
+                    <div style={{
+                      width: "80%",
+                      height: 2,
+                      borderRadius: 1,
+                      background: "rgba(255,255,255,0.1)",
+                      marginTop: 4,
+                      overflow: "hidden",
+                    }}>
+                      <div style={{
+                        width: `${progress}%`,
+                        height: "100%",
+                        borderRadius: 1,
+                        background: "linear-gradient(90deg, #0057FF, #00C6FF)",
+                        transition: "width 0.03s linear",
+                      }} />
+                    </div>
+                  )}
                 </button>
               );
             })}
           </motion.div>
 
-          {/* BOTTOM ROW: card + panel side by side */}
+          {/* BOTTOM ROW: 3D card + 3D panel side by side */}
           <div className="cc-content-row">
-          {/* CENTER: floating product card */}
+
+          {/* CENTER: 3D floating product card */}
           <motion.div
             initial={{ opacity: 0, scale: 0.92 }}
             animate={inView ? { opacity: 1, scale: 1 } : {}}
@@ -2727,10 +2844,10 @@ function CommerceChannelsSection() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={pillKey}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25 }}
+                  initial={{ opacity: 0, y: 12, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -12, scale: 0.9 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
@@ -2741,7 +2858,7 @@ function CommerceChannelsSection() {
                     padding: "6px 16px",
                     fontSize: 13,
                     fontWeight: 600,
-                    boxShadow: "0 4px 16px rgba(0,0,0,0.25)",
+                    boxShadow: "0 4px 20px rgba(0,87,255,0.3), 0 0 0 1px rgba(0,87,255,0.1)",
                   }}
                 >
                   {ch.pill}
@@ -2749,157 +2866,237 @@ function CommerceChannelsSection() {
               </AnimatePresence>
             </div>
 
-            {/* White floating card */}
-            <div style={{
-              background: "#ffffff",
-              borderRadius: 20,
-              overflow: "hidden",
-              boxShadow: "0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08)",
-              maxWidth: 480,
-              margin: "0 auto",
-            }}>
-              {/* Card image */}
-              <div style={{ position: "relative", height: 260, overflow: "hidden" }}>
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={active}
-                    src={ch.image}
-                    alt={ch.headline}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3 }}
+            {/* 3D Tilt Card Wrapper */}
+            <div
+              ref={cardTilt.ref}
+              className="cc-3d-card"
+              onMouseMove={cardTilt.handleMove}
+              onMouseLeave={cardTilt.handleLeave}
+              style={{
+                ...cardTilt.style,
+                maxWidth: 480,
+                margin: "0 auto",
+                borderRadius: 20,
+                position: "relative",
+              }}
+            >
+              {/* Ambient glow behind card */}
+              <div style={{
+                position: "absolute",
+                inset: -20,
+                borderRadius: 30,
+                background: "radial-gradient(ellipse at center, rgba(0,87,255,0.15) 0%, transparent 70%)",
+                filter: "blur(20px)",
+                zIndex: -1,
+                pointerEvents: "none",
+              }} />
+
+              <div style={{
+                background: "#ffffff",
+                borderRadius: 20,
+                overflow: "hidden",
+                boxShadow: "0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.6)",
+                position: "relative",
+              }}>
+                {/* Shine overlay */}
+                <div className="cc-card-shine" />
+
+                {/* Card image with parallax zoom */}
+                <div style={{ position: "relative", height: 260, overflow: "hidden" }}>
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={active}
+                      src={ch.image}
+                      alt={ch.headline}
+                      initial={{ opacity: 0, scale: 1.1 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ duration: 0.5, ease: "easeOut" }}
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        transformOrigin: "center center",
+                      }}
+                    />
+                  </AnimatePresence>
+                  {/* Gradient overlay on image */}
+                  <div style={{
+                    position: "absolute",
+                    inset: 0,
+                    background: "linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.15) 100%)",
+                    pointerEvents: "none",
+                  }} />
+                  {/* Stat badge on image — 3D pop */}
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.8, y: 10 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{ delay: 0.3, duration: 0.4, ease: "easeOut" }}
                     style={{
                       position: "absolute",
-                      inset: 0,
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
-                </AnimatePresence>
-                {/* Stat badge on image */}
-                <div style={{
-                  position: "absolute",
-                  bottom: 12,
-                  right: 12,
-                  background: "rgba(8,14,26,0.85)",
-                  backdropFilter: "blur(12px)",
-                  border: "1px solid rgba(0,87,255,0.4)",
-                  borderRadius: 10,
-                  padding: "8px 14px",
-                  textAlign: "center",
-                }}>
-                  <div style={{ fontSize: 20, fontWeight: 700, color: "#60a5fa", lineHeight: 1 }}>{ch.stat}</div>
-                  <div style={{ fontSize: 10, color: "rgba(255,255,255,0.6)", marginTop: 2 }}>{ch.statLabel}</div>
-                </div>
-              </div>
-              {/* Card body */}
-              <div style={{ padding: "20px 24px 24px" }}>
-                <AnimatePresence mode="wait">
-                  <motion.h3
-                    key={`title-${active}`}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.25 }}
-                    style={{
-                      fontSize: 18,
-                      fontWeight: 700,
-                      color: "#0f172a",
-                      margin: "0 0 16px",
-                      lineHeight: 1.3,
+                      bottom: 12,
+                      right: 12,
+                      background: "rgba(8,14,26,0.9)",
+                      backdropFilter: "blur(16px)",
+                      border: "1px solid rgba(0,87,255,0.5)",
+                      borderRadius: 12,
+                      padding: "10px 16px",
+                      textAlign: "center",
+                      boxShadow: "0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,87,255,0.2)",
+                      transform: "translateZ(30px)",
                     }}
                   >
-                    {ch.headline}
-                  </motion.h3>
-                </AnimatePresence>
-                <a
-                  href={ch.href}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    textAlign: "center",
-                    background: "linear-gradient(135deg, #0057FF, #0041CC)",
-                    color: "#fff",
-                    borderRadius: 10,
-                    padding: "13px 24px",
-                    fontSize: 15,
-                    fontWeight: 700,
-                    textDecoration: "none",
-                    transition: "opacity 0.2s",
-                    letterSpacing: "0.01em",
-                  }}
-                  onMouseEnter={e => (e.currentTarget.style.opacity = "0.88")}
-                  onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
-                >
-                  {ch.ctaLabel}
-                </a>
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={`stat-${active}`}
+                        initial={{ opacity: 0, scale: 0.5 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.5 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <div style={{ fontSize: 22, fontWeight: 800, color: "#60a5fa", lineHeight: 1 }}>{ch.stat}</div>
+                        <div style={{ fontSize: 10, color: "rgba(255,255,255,0.6)", marginTop: 3 }}>{ch.statLabel}</div>
+                      </motion.div>
+                    </AnimatePresence>
+                  </motion.div>
+                </div>
+                {/* Card body */}
+                <div style={{ padding: "20px 24px 24px" }}>
+                  <AnimatePresence mode="wait">
+                    <motion.h3
+                      key={`title-${active}`}
+                      initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
+                      transition={{ duration: 0.35, ease: "easeOut" }}
+                      style={{
+                        fontSize: 18,
+                        fontWeight: 700,
+                        color: "#0f172a",
+                        margin: "0 0 16px",
+                        lineHeight: 1.3,
+                      }}
+                    >
+                      {ch.headline}
+                    </motion.h3>
+                  </AnimatePresence>
+                  <a
+                    href={ch.href}
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      textAlign: "center",
+                      background: "linear-gradient(135deg, #0057FF, #0041CC)",
+                      color: "#fff",
+                      borderRadius: 10,
+                      padding: "13px 24px",
+                      fontSize: 15,
+                      fontWeight: 700,
+                      textDecoration: "none",
+                      transition: "all 0.25s ease",
+                      letterSpacing: "0.01em",
+                      position: "relative",
+                      overflow: "hidden",
+                      boxShadow: "0 4px 16px rgba(0,87,255,0.3)",
+                    }}
+                    onMouseEnter={e => {
+                      e.currentTarget.style.boxShadow = "0 8px 32px rgba(0,87,255,0.5)";
+                      e.currentTarget.style.transform = "translateY(-1px)";
+                    }}
+                    onMouseLeave={e => {
+                      e.currentTarget.style.boxShadow = "0 4px 16px rgba(0,87,255,0.3)";
+                      e.currentTarget.style.transform = "translateY(0)";
+                    }}
+                  >
+                    {ch.ctaLabel}
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>
 
-          {/* RIGHT: floating info panel */}
+          {/* RIGHT: 3D floating info panel */}
           <motion.div
             className="cc-right-panel"
             initial={{ opacity: 0, x: 30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
-            style={{ flexShrink: 0, width: 260 }}
+            style={{ flexShrink: 0, width: 280 }}
           >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`panel-${active}`}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.3 }}
-                style={{
-                  background: "#ffffff",
-                  borderRadius: 18,
-                  overflow: "hidden",
-                  boxShadow: "0 20px 60px rgba(0,0,0,0.45)",
-                  padding: "20px 0",
-                }}
-              >
-                <div style={{
-                  fontSize: 12,
-                  fontWeight: 700,
-                  color: "#64748b",
-                  letterSpacing: "0.06em",
-                  textTransform: "uppercase",
-                  padding: "0 20px 12px",
-                  borderBottom: "1px solid #f1f5f9",
-                }}>
-                  {ch.panelTitle}
-                </div>
-                {ch.panelItems.map((item, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "11px 20px",
-                      transition: "background 0.15s",
-                      cursor: "default",
-                    }}
-                    onMouseEnter={e => (e.currentTarget.style.background = "rgba(0,87,255,0.05)")}
-                    onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
-                  >
-                    <span style={{ fontSize: 13, color: "#1e293b", fontWeight: 500 }}>{item.label}</span>
-                    <span style={{
-                      fontSize: 11,
-                      fontWeight: 600,
-                      color: item.highlight ? "#0057FF" : "#94a3b8",
-                      background: item.highlight ? "rgba(0,87,255,0.08)" : "transparent",
-                      borderRadius: 6,
-                      padding: item.highlight ? "2px 8px" : "0",
-                    }}>{item.meta}</span>
+            <div
+              ref={panelTilt.ref}
+              className="cc-3d-card"
+              onMouseMove={panelTilt.handleMove}
+              onMouseLeave={panelTilt.handleLeave}
+              style={{ ...panelTilt.style, position: "relative" }}
+            >
+              {/* Panel ambient glow */}
+              <div style={{
+                position: "absolute",
+                inset: -16,
+                borderRadius: 26,
+                background: "radial-gradient(ellipse at center, rgba(0,198,255,0.1) 0%, transparent 70%)",
+                filter: "blur(16px)",
+                zIndex: -1,
+                pointerEvents: "none",
+              }} />
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`panel-${active}`}
+                  initial={{ opacity: 0, y: 16, rotateX: -5 }}
+                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                  exit={{ opacity: 0, y: -16, rotateX: 5 }}
+                  transition={{ duration: 0.4, ease: "easeOut" }}
+                  style={{
+                    background: "rgba(255,255,255,0.97)",
+                    borderRadius: 18,
+                    overflow: "hidden",
+                    boxShadow: "0 20px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.1), inset 0 1px 0 rgba(255,255,255,0.8)",
+                    padding: "20px 0",
+                    backdropFilter: "blur(20px)",
+                  }}
+                >
+                  <div style={{
+                    fontSize: 12,
+                    fontWeight: 700,
+                    color: "#0057FF",
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                    padding: "0 20px 12px",
+                    borderBottom: "1px solid rgba(0,87,255,0.1)",
+                  }}>
+                    {ch.panelTitle}
                   </div>
-                ))}
-              </motion.div>
-            </AnimatePresence>
+                  {ch.panelItems.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="cc-panel-item"
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        padding: "12px 20px",
+                        cursor: "default",
+                      }}
+                    >
+                      <span style={{ fontSize: 13, color: "#1e293b", fontWeight: 500 }}>{item.label}</span>
+                      <span style={{
+                        fontSize: 11,
+                        fontWeight: 600,
+                        color: item.highlight ? "#0057FF" : "#94a3b8",
+                        background: item.highlight ? "rgba(0,87,255,0.08)" : "transparent",
+                        borderRadius: 6,
+                        padding: item.highlight ? "3px 10px" : "0",
+                        border: item.highlight ? "1px solid rgba(0,87,255,0.15)" : "none",
+                      }}>{item.meta}</span>
+                    </div>
+                  ))}
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </motion.div>
           </div>{/* end cc-content-row */}
         </div>
