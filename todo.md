@@ -1676,3 +1676,10 @@
 - [x] Fixed channel selector buttons — increased height to 80px, width to 72px, font size 8px with word-break and overflow-wrap
 - [x] All labels (E-Commerce, In-Store, Order Management, Catalog) now fit cleanly inside boxes
 - [x] Checkpoint saved
+
+## Solutions Section: JioCommerce-style Isometric Graphic
+- [x] Built SolutionsHubGraphic SVG: central tall tower with cylindrical base, orbiting mini-cubes on platform ring, curved connection lines with animated dot nodes, 3 station blocks (Play/D2C, Chart/Analytics, Target/Marketplace)
+- [x] Floating cubes in corners (lavender, teal, gold, blue)
+- [x] JioCommerce brand palette: #0057FF blue, #00C6FF cyan, #F5A920 gold, lavender/white fills, black outlines
+- [x] Integrated into Solutions section, replaces old radial hub graphic
+- [x] Checkpoint saved

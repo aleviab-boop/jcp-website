@@ -1,470 +1,378 @@
 /**
- * SolutionsHubGraphic — v12
+ * SolutionsHubGraphic — JioCommerce.io Isometric Style
  *
- * Key improvements:
- * 1. All 6 modules placed at equal 60° intervals on a true circle (R=200px).
- * 2. Icon overlay centered exactly on SVG module point (translate -50%,-50%).
- * 3. Label is a SEPARATE absolutely-positioned div, placed below the isometric block.
- * 4. Tooltip appears next to the icon, not below the label.
- * 5. Touch support: tap to toggle tooltip on mobile.
- * 6. Responsive: SVG scales naturally via aspect-ratio container; icon sizes are
- *    proportional to the SVG coordinate space (not fixed px).
+ * Matches the reference illustration:
+ * - Central tall tower with cylindrical platform base
+ * - 3 orbiting "station" blocks connected by curved lines with dot nodes
+ * - Small floating cubes scattered around
+ * - JioCommerce brand palette: #0057FF blue, #00C6FF cyan, #F5A920 gold, lavender, white
+ * - Black outlines, flat isometric style
  */
 
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
-/* ─── Module Data ─── */
-const MODULES = [
-  { id: "omnichannel", label: "Omnichannel Retail", icon: "🏪", color: "#6366F1", topColor: "#6366F1", leftColor: "#4338CA", rightColor: "#818CF8", desc: "Unified online & offline selling across web, app, and store." },
-  { id: "quickcommerce", label: "Quick Commerce",   icon: "⚡", color: "#06B6D4", topColor: "#06B6D4", leftColor: "#0891B2", rightColor: "#22D3EE", desc: "10-minute delivery with dark stores and real-time routing." },
-  { id: "marketplace",  label: "Marketplace",       icon: "🏬", color: "#8B5CF6", topColor: "#8B5CF6", leftColor: "#7C3AED", rightColor: "#A78BFA", desc: "Multi-vendor marketplaces with seller onboarding and payouts." },
-  { id: "d2c",          label: "D2C Commerce",      icon: "👤", color: "#EC4899", topColor: "#EC4899", leftColor: "#DB2777", rightColor: "#F472B6", desc: "Direct-to-consumer brands with AI personalisation." },
-  { id: "global",       label: "Global Commerce",   icon: "🌐", color: "#10B981", topColor: "#10B981", leftColor: "#059669", rightColor: "#34D399", desc: "Multi-currency, cross-border logistics and localised checkout." },
-  { id: "oms",          label: "Enterprise OMS",    icon: "📦", color: "#F59E0B", topColor: "#F59E0B", leftColor: "#D97706", rightColor: "#FBBF24", desc: "Intelligent order orchestration across warehouses." },
-];
+/* ─── Brand palette ─── */
+const B = {
+  blue:    "#0057FF",
+  blueDk:  "#0041CC",
+  blueLt:  "#3B82F6",
+  cyan:    "#00C6FF",
+  cyanDk:  "#0099CC",
+  gold:    "#F5A920",
+  goldDk:  "#D4870A",
+  lavender:"#A5B4FC",
+  lavDk:   "#6366F1",
+  lavLt:   "#C7D2FE",
+  white:   "#FFFFFF",
+  offWhite:"#F0F4FF",
+  black:   "#0A0A1A",
+  teal:    "#00C6A0",
+  tealDk:  "#009977",
+};
 
-/* ─── Layout constants (SVG coordinate space) ─── */
-const VW = 900;
-const VH = 700;
-const CX = VW / 2;   // 450
-const CY = VH / 2;   // 350
-const R  = 200;       // equal radius for all 6 modules
+/* ─── SVG viewport ─── */
+const VW = 960;
+const VH = 720;
+const CX = VW / 2;   // 480
+const CY = VH / 2 - 30; // 330 — slightly above center to give tower room
 
-/**
- * 6 modules at 60° intervals starting from the top (270° = straight up).
- * Angles: 270°, 330°, 30°, 90°, 150°, 210°  (clockwise from top)
- */
-const ANGLES_DEG = [270, 330, 30, 90, 150, 210];
+/* ─── Isometric helpers ─── */
+// Standard isometric: x-axis goes right-down, y-axis goes left-down, z-axis goes up
+// We use a simplified flat isometric for the SVG
 
-function toRad(deg: number) { return (deg * Math.PI) / 180; }
+/** Draw an isometric box top face (diamond) */
+function isoTop(cx: number, cy: number, w: number, h: number) {
+  // w = half-width in iso units, h = half-height in iso units
+  return `${cx},${cy - h} ${cx + w},${cy} ${cx},${cy + h} ${cx - w},${cy}`;
+}
 
-const MODULE_SVG_POSITIONS = ANGLES_DEG.map((deg) => {
-  const rad = toRad(deg);
-  const x = CX + R * Math.cos(rad);
-  const y = CY + R * Math.sin(rad);
-  let side: "top" | "bottom" | "left" | "right";
-  if (deg === 270)                    side = "top";
-  else if (deg === 90)                side = "bottom";
-  else if (deg > 90 && deg < 270)    side = "left";
-  else                                side = "right";
-  return { x, y, side };
-});
+/** Draw an isometric box left face */
+function isoLeft(cx: number, cy: number, w: number, h: number, depth: number) {
+  const topBL = `${cx - w},${cy}`;
+  const topBR = `${cx},${cy + h}`;
+  const botBR = `${cx},${cy + h + depth}`;
+  const botBL = `${cx - w},${cy + depth}`;
+  return `${topBL} ${topBR} ${botBR} ${botBL}`;
+}
 
-/* Convert SVG coords to percentage positions */
-const MODULE_POSITIONS = MODULE_SVG_POSITIONS.map(p => ({
-  leftPct: (p.x / VW) * 100,
-  topPct:  (p.y / VH) * 100,
-  side: p.side,
-}));
+/** Draw an isometric box right face */
+function isoRight(cx: number, cy: number, w: number, h: number, depth: number) {
+  const topBL = `${cx},${cy + h}`;
+  const topBR = `${cx + w},${cy}`;
+  const botBR = `${cx + w},${cy + depth}`;
+  const botBL = `${cx},${cy + h + depth}`;
+  return `${topBL} ${topBR} ${botBR} ${botBL}`;
+}
 
-/* ─── Isometric Block (SVG) ─── */
-function IsoBlock({ x, y, w, depth, topColor, leftColor, rightColor }: {
-  x: number; y: number; w: number; depth: number;
-  topColor: string; leftColor: string; rightColor: string;
+/* ─── IsoBox component ─── */
+function IsoBox({
+  cx, cy, w, h, depth,
+  topFill, leftFill, rightFill,
+  stroke = B.black, strokeWidth = 1.5,
+  opacity = 1,
+}: {
+  cx: number; cy: number; w: number; h: number; depth: number;
+  topFill: string; leftFill: string; rightFill: string;
+  stroke?: string; strokeWidth?: number; opacity?: number;
 }) {
-  const hw = w / 2;
-  const top   = `${x},${y} ${x + hw},${y + hw * 0.3} ${x},${y + hw * 0.6} ${x - hw},${y + hw * 0.3}`;
-  const left  = `${x - hw},${y + hw * 0.3} ${x},${y + hw * 0.6} ${x},${y + hw * 0.6 + depth} ${x - hw},${y + hw * 0.3 + depth}`;
-  const right = `${x + hw},${y + hw * 0.3} ${x},${y + hw * 0.6} ${x},${y + hw * 0.6 + depth} ${x + hw},${y + hw * 0.3 + depth}`;
   return (
-    <g>
-      <polygon points={left}  fill={leftColor} />
-      <polygon points={right} fill={rightColor} />
-      <polygon points={top}   fill={topColor} />
+    <g opacity={opacity}>
+      <polygon points={isoLeft(cx, cy, w, h, depth)}  fill={leftFill}  stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
+      <polygon points={isoRight(cx, cy, w, h, depth)} fill={rightFill} stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
+      <polygon points={isoTop(cx, cy, w, h)}           fill={topFill}   stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
     </g>
   );
 }
 
-/* ─── Connection Line with animated dot (SVG) ─── */
-function ConnectionLine({ x1, y1, x2, y2, color, delay }: {
-  x1: number; y1: number; x2: number; y2: number; color: string; delay: number;
+/* ─── Small floating cube ─── */
+function FloatingCube({ cx, cy, size, topFill, leftFill, rightFill, delay = 0 }: {
+  cx: number; cy: number; size: number;
+  topFill: string; leftFill: string; rightFill: string;
+  delay?: number;
 }) {
-  const id = `sol-pulse-${Math.round(x2)}-${Math.round(y2)}`;
+  const w = size; const h = size * 0.5; const d = size * 0.8;
   return (
     <g>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={1.2} strokeDasharray="5 4" opacity={0.2} />
-      <circle r={3} fill={color} opacity={0.5}>
-        <animateMotion dur="3.5s" repeatCount="indefinite" begin={`${delay}s`}>
-          <mpath xlinkHref={`#${id}`} />
-        </animateMotion>
-      </circle>
-      <path id={id} d={`M${x1},${y1} L${x2},${y2}`} fill="none" stroke="none" />
+      <animateTransform
+        attributeName="transform" type="translate"
+        values={`0,0; 0,-6; 0,0`}
+        dur="3.5s" begin={`${delay}s`} repeatCount="indefinite"
+        additive="sum"
+      />
+      <IsoBox cx={cx} cy={cy} w={w} h={h} depth={d} topFill={topFill} leftFill={leftFill} rightFill={rightFill} strokeWidth={1.2} />
     </g>
   );
 }
 
-/* ─── Static SVG Background ─── */
-function StaticSvgBackground({ hoveredIdx }: { hoveredIdx: number | null }) {
+/* ─── Central Tower ─── */
+function CentralTower({ cx, cy }: { cx: number; cy: number }) {
+  // Elliptical platform base
+  const baseRx = 110; const baseRy = 36;
+  const baseY = cy + 60;
+
+  // Tower cylinder segments (stacked rings going up)
+  const towerX = cx;
+  const towerBaseY = baseY - 10;
+  const towerH = 180;
+
   return (
-    <svg
-      viewBox={`0 0 ${VW} ${VH}`}
-      className="w-full h-full"
-      style={{ display: "block", pointerEvents: "none" }}
-      preserveAspectRatio="xMidYMid meet"
-    >
-      <defs>
-        <linearGradient id="solHubGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%"   stopColor="#6366F1" />
-          <stop offset="50%"  stopColor="#8B5CF6" />
-          <stop offset="100%" stopColor="#06B6D4" />
-        </linearGradient>
-      </defs>
+    <g>
+      {/* Platform base — outer dark ring */}
+      <ellipse cx={cx} cy={baseY} rx={baseRx + 8} ry={baseRy + 4} fill={B.blueDk} stroke={B.black} strokeWidth={1.5} />
+      {/* Platform base — inner white ring */}
+      <ellipse cx={cx} cy={baseY} rx={baseRx} ry={baseRy} fill={B.white} stroke={B.black} strokeWidth={1.5} />
+      {/* Platform base — inner teal ring */}
+      <ellipse cx={cx} cy={baseY} rx={baseRx - 20} ry={baseRy - 7} fill={B.offWhite} stroke={B.black} strokeWidth={1} />
 
-      {/* Dot grid */}
-      <pattern id="solDotGrid3" width="40" height="40" patternUnits="userSpaceOnUse">
-        <circle cx="20" cy="20" r="0.6" fill="#6366F1" opacity={0.04} />
-      </pattern>
-      <rect width={VW} height={VH} fill="url(#solDotGrid3)" />
+      {/* Small connector dots on platform ring */}
+      {[0.15, 0.5, 0.85].map((t, i) => {
+        const angle = t * Math.PI * 2;
+        const ex = cx + (baseRx - 4) * Math.cos(angle);
+        const ey = baseY + (baseRy - 2) * Math.sin(angle);
+        return <circle key={i} cx={ex} cy={ey} r={5} fill={B.gold} stroke={B.black} strokeWidth={1} />;
+      })}
 
-      {/* Decorative concentric circles */}
-      {[130, 200, 270].map((r, i) => (
-        <circle key={i} cx={CX} cy={CY} r={r} fill="none" stroke="#6366F1" strokeWidth={0.5} strokeDasharray="3 6" opacity={0.04 + i * 0.01} />
-      ))}
-
-      {/* Connection lines from center to each module */}
-      {MODULE_SVG_POSITIONS.map((pos, i) => (
-        <ConnectionLine
-          key={MODULES[i].id}
-          x1={CX} y1={CY}
-          x2={pos.x} y2={pos.y}
-          color={MODULES[i].color}
-          delay={i * 0.5}
-        />
-      ))}
-
-      {/* Outer ring connections between adjacent modules */}
-      {MODULE_SVG_POSITIONS.map((pos, i) => {
-        const next = MODULE_SVG_POSITIONS[(i + 1) % MODULE_SVG_POSITIONS.length];
+      {/* Small isometric cubes orbiting the platform */}
+      {[
+        { angle: -0.3, color: B.blue,    lc: B.blueDk,  rc: B.blueLt  },
+        { angle:  0.3, color: B.white,   lc: "#E0E8FF",  rc: B.offWhite },
+        { angle:  0.9, color: B.gold,    lc: B.goldDk,  rc: "#FBBF24"  },
+        { angle:  1.5, color: B.white,   lc: "#E0E8FF",  rc: B.offWhite },
+        { angle:  2.1, color: B.lavender,lc: B.lavDk,   rc: B.lavLt   },
+        { angle:  2.7, color: B.cyan,    lc: B.cyanDk,  rc: "#67E8F9"  },
+      ].map((m, i) => {
+        const r = baseRx - 30;
+        const px = cx + r * Math.cos(m.angle);
+        const py = baseY + (baseRy - 10) * Math.sin(m.angle) - 8;
         return (
-          <line
-            key={`ring-${i}`}
-            x1={pos.x} y1={pos.y}
-            x2={next.x} y2={next.y}
-            stroke="#CBD5E1" strokeWidth={0.6} strokeDasharray="3 5" opacity={0.12}
-          />
+          <IsoBox key={i} cx={px} cy={py} w={14} h={7} depth={10}
+            topFill={m.color} leftFill={m.lc} rightFill={m.rc} strokeWidth={1} />
         );
       })}
 
-      {/* Isometric blocks — pedestal under each icon (+28px below module center) */}
-      {MODULE_SVG_POSITIONS.map((pos, i) => {
-        const mod = MODULES[i];
-        const dimmed = hoveredIdx !== null && hoveredIdx !== i;
+      {/* Tower body — right face */}
+      <polygon
+        points={`${towerX + 22},${towerBaseY} ${towerX + 22},${towerBaseY - towerH} ${towerX},${towerBaseY - towerH - 10} ${towerX},${towerBaseY + 10}`}
+        fill={B.lavLt} stroke={B.black} strokeWidth={1.5}
+      />
+      {/* Tower body — left face */}
+      <polygon
+        points={`${towerX - 22},${towerBaseY} ${towerX - 22},${towerBaseY - towerH} ${towerX},${towerBaseY - towerH - 10} ${towerX},${towerBaseY + 10}`}
+        fill={B.lavender} stroke={B.black} strokeWidth={1.5}
+      />
+
+      {/* Tower vertical stripe — teal */}
+      <rect x={towerX - 6} y={towerBaseY - towerH} width={12} height={towerH + 10} fill={B.teal} stroke={B.black} strokeWidth={1} />
+
+      {/* Tower horizontal bands (gold) */}
+      {[0.25, 0.5, 0.75].map((t, i) => (
+        <rect key={i} x={towerX - 22} y={towerBaseY - towerH * t} width={44} height={8} fill={B.gold} stroke={B.black} strokeWidth={0.8} />
+      ))}
+
+      {/* Tower top cap — cylinder */}
+      <ellipse cx={towerX} cy={towerBaseY - towerH - 10} rx={22} ry={9} fill={B.black} stroke={B.black} strokeWidth={1} />
+      <ellipse cx={towerX} cy={towerBaseY - towerH - 14} rx={22} ry={9} fill={B.lavDk} stroke={B.black} strokeWidth={1.5} />
+
+      {/* Antenna */}
+      <line x1={towerX} y1={towerBaseY - towerH - 14} x2={towerX} y2={towerBaseY - towerH - 80} stroke={B.black} strokeWidth={2} />
+      <circle cx={towerX} cy={towerBaseY - towerH - 80} r={4} fill={B.teal} stroke={B.black} strokeWidth={1} />
+
+      {/* "JCP" label on tower */}
+      <text x={towerX} y={towerBaseY - towerH * 0.5} textAnchor="middle" fill={B.black}
+        fontSize={13} fontWeight={800} fontFamily='"Inter","JioType",sans-serif' opacity={0.6}>JCP</text>
+    </g>
+  );
+}
+
+/* ─── Station Block: Play/Media (left) ─── */
+function StationPlay({ cx, cy }: { cx: number; cy: number }) {
+  const bw = 70; const bh = 35; const bd = 20;
+  return (
+    <g>
+      {/* Main platform box */}
+      <IsoBox cx={cx} cy={cy} w={bw} h={bh} depth={bd} topFill={B.white} leftFill={B.blue} rightFill={B.lavLt} />
+      {/* Gold accent strip on left face bottom */}
+      <polygon points={isoLeft(cx, cy, bw, bh, 8)} fill={B.gold} stroke={B.black} strokeWidth={1} />
+      {/* Play triangle on top face */}
+      <polygon
+        points={`${cx - 14},${cy - 14} ${cx - 14},${cy + 2} ${cx + 14},${cy - 6}`}
+        fill={B.gold} stroke={B.black} strokeWidth={1}
+      />
+      {/* Small connector cube */}
+      <IsoBox cx={cx + bw + 12} cy={cy + bh - 4} w={12} h={6} depth={9} topFill={B.gold} leftFill={B.goldDk} rightFill="#FBBF24" strokeWidth={1} />
+    </g>
+  );
+}
+
+/* ─── Station Block: Analytics/Chart (right) ─── */
+function StationChart({ cx, cy }: { cx: number; cy: number }) {
+  const bw = 70; const bh = 35; const bd = 20;
+  // Bar chart on top face (isometric projection)
+  const bars = [
+    { h: 18, fill: B.gold },
+    { h: 28, fill: B.teal },
+    { h: 14, fill: B.blue },
+  ];
+  return (
+    <g>
+      <IsoBox cx={cx} cy={cy} w={bw} h={bh} depth={bd} topFill={B.offWhite} leftFill={B.lavender} rightFill={B.lavLt} />
+      {/* Bars on top face — simplified as vertical rects */}
+      {bars.map((bar, i) => {
+        const bx = cx - 18 + i * 18;
+        const by = cy - bar.h / 2;
         return (
-          <g key={`block-${i}`} style={{ transition: "opacity 0.3s", opacity: dimmed ? 0.25 : 1 }}>
-            <IsoBlock
-              x={pos.x} y={pos.y + 28}
-              w={46} depth={13}
-              topColor={mod.topColor}
-              leftColor={mod.leftColor}
-              rightColor={mod.rightColor}
-            />
+          <g key={i}>
+            <rect x={bx - 5} y={by - bar.h / 2} width={10} height={bar.h} fill={bar.fill} stroke={B.black} strokeWidth={0.8} rx={1} />
           </g>
         );
       })}
-
-      {/* Center JCP Hub */}
-      <circle cx={CX} cy={CY} r={60} fill="none" stroke="url(#solHubGrad3)" strokeWidth={1.5} strokeDasharray="6 5" opacity={0.2}>
-        <animateTransform attributeName="transform" type="rotate" from={`0 ${CX} ${CY}`} to={`360 ${CX} ${CY}`} dur="25s" repeatCount="indefinite" />
-      </circle>
-      <circle cx={CX} cy={CY} r={44} fill="#6366F1" opacity={0.06}>
-        <animate attributeName="r" values="40;50;40" dur="3.5s" repeatCount="indefinite" />
-      </circle>
-      <IsoBlock x={CX} y={CY - 20} w={52} depth={16} topColor="#4F46E5" leftColor="#3730A3" rightColor="#6366F1" />
-      <circle cx={CX} cy={CY - 26} r={30} fill="white" stroke="#4F46E5" strokeWidth={2.5} />
-      <text x={CX} y={CY - 19} textAnchor="middle" fill="#4F46E5" fontSize={20} fontWeight={800} fontFamily='var(--jio-font, "JioType", "Inter", sans-serif)'>
-        JCP
-      </text>
-      <text x={CX} y={CY + 26} textAnchor="middle" fill="#1E1B4B" fontSize={12} fontWeight={600} fontFamily='var(--jio-font, "JioType", "Inter", sans-serif)' opacity={0.45}>
-        Commerce Hub
-      </text>
-    </svg>
+      {/* Small connector cube */}
+      <IsoBox cx={cx - bw - 12} cy={cy + bh - 4} w={12} h={6} depth={9} topFill={B.blue} leftFill={B.blueDk} rightFill={B.blueLt} strokeWidth={1} />
+    </g>
   );
 }
 
-/* ─── Tooltip ─── */
-function Tooltip({ mod, side, scale = 1 }: { mod: typeof MODULES[0]; side: string; scale?: number }) {
-  const GAP = 12;
-  const ICON = Math.max(32, Math.round(70 * scale));
-  // On small screens (scale < 0.5), flip right-side tooltips to left to avoid overflow
-  const effectiveSide = (side === "right" && scale < 0.55) ? "left" : side;
-  // Tooltip width: narrower on small screens
-  const tooltipWidth = scale < 0.45 ? 150 : 190;
-
-  const base: React.CSSProperties = {
-    position: "absolute",
-    zIndex: 100,
-    width: tooltipWidth,
-    pointerEvents: "none",
-    // Prevent overflow beyond viewport
-    maxWidth: "calc(100vw - 32px)",
-  };
-
-  let tooltipStyle: React.CSSProperties;
-  if (effectiveSide === "top") {
-    tooltipStyle = { ...base, bottom: ICON + GAP, left: "50%", transform: "translateX(-50%)" };
-  } else if (effectiveSide === "bottom") {
-    tooltipStyle = { ...base, top: ICON + GAP, left: "50%", transform: "translateX(-50%)" };
-  } else if (effectiveSide === "right") {
-    tooltipStyle = { ...base, left: ICON + GAP, top: "50%", transform: "translateY(-50%)" };
-  } else {
-    tooltipStyle = { ...base, right: ICON + GAP, top: "50%", transform: "translateY(-50%)" };
-  }
-
-  const arrowBase: React.CSSProperties = { position: "absolute", width: 0, height: 0 };
-  let arrowStyle: React.CSSProperties;
-  if (side === "top") {
-    arrowStyle = { ...arrowBase, bottom: -6, left: "50%", transform: "translateX(-50%)", borderLeft: "7px solid transparent", borderRight: "7px solid transparent", borderTop: "7px solid rgba(30,27,75,0.95)" };
-  } else if (side === "bottom") {
-    arrowStyle = { ...arrowBase, top: -6, left: "50%", transform: "translateX(-50%)", borderLeft: "7px solid transparent", borderRight: "7px solid transparent", borderBottom: "7px solid rgba(30,27,75,0.95)" };
-  } else if (side === "left") {
-    arrowStyle = { ...arrowBase, right: -6, top: "50%", transform: "translateY(-50%)", borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderLeft: "7px solid rgba(30,27,75,0.95)" };
-  } else {
-    arrowStyle = { ...arrowBase, left: -6, top: "50%", transform: "translateY(-50%)", borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderRight: "7px solid rgba(30,27,75,0.95)" };
-  }
-
+/* ─── Station Block: Circle/Target (bottom) ─── */
+function StationTarget({ cx, cy }: { cx: number; cy: number }) {
+  const bw = 65; const bh = 32; const bd = 18;
   return (
-    <div style={tooltipStyle}>
-      <div style={{ background: "rgba(30,27,75,0.95)", backdropFilter: "blur(8px)", borderRadius: 12, padding: "12px 16px", boxShadow: "0 8px 32px rgba(0,0,0,0.18)" }}>
-        <div style={{ color: mod.color, fontWeight: 700, fontSize: 13, marginBottom: 5, fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)' }}>{mod.label}</div>
-        <div style={{ color: "rgba(255,255,255,0.88)", fontSize: 12, lineHeight: 1.5, fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)' }}>{mod.desc}</div>
-      </div>
-      <div style={arrowStyle} />
-    </div>
+    <g>
+      <IsoBox cx={cx} cy={cy} w={bw} h={bh} depth={bd} topFill={B.white} leftFill={B.teal} rightFill="#67E8F9" />
+      {/* Circle on top face */}
+      <ellipse cx={cx} cy={cy - 4} rx={22} ry={10} fill={B.lavender} stroke={B.black} strokeWidth={1.2} />
+      <ellipse cx={cx} cy={cy - 4} rx={12} ry={5.5} fill={B.lavDk} stroke={B.black} strokeWidth={1} />
+      {/* Small connector cube */}
+      <IsoBox cx={cx + 8} cy={cy - bh - 14} w={12} h={6} depth={9} topFill={B.teal} leftFill={B.tealDk} rightFill="#34D399" strokeWidth={1} />
+    </g>
   );
 }
 
-/* ─── Module Overlay ─── */
-function ModuleOverlay({ mod, pos, svgPos, isHovered, isAnyHovered, onEnter, onLeave, onTap, scale = 1, suppressTooltip = false }: {
-  mod: typeof MODULES[0];
-  pos: { leftPct: number; topPct: number; side: string };
-  svgPos: { x: number; y: number };
-  isHovered: boolean;
-  isAnyHovered: boolean;
-  onEnter: () => void;
-  onLeave: () => void;
-  onTap: () => void;
-  scale?: number;
-  suppressTooltip?: boolean;
+/* ─── Curved connection line with dot node ─── */
+function CurvedLine({ x1, y1, x2, y2, cpx, cpy, color, delay = 0 }: {
+  x1: number; y1: number; x2: number; y2: number;
+  cpx: number; cpy: number; color: string; delay?: number;
 }) {
-  const dimmed = isAnyHovered && !isHovered;
-  // Scale icon size proportionally: 70px at full 900px width, min 32px on small screens
-  const iconSize = Math.max(32, Math.round(70 * scale));
-
-  // Block bottom in SVG coords: block drawn at svgPos.y + 28, w=46, depth=13
-  // blockBottom ≈ (svgPos.y + 28) + (23*0.6) + 13 = svgPos.y + 54.8 ≈ svgPos.y + 55
-  // Add 8px breathing room below block
-  const blockBottomSvgY = svgPos.y + 55 + 8;
-  const labelTopPct = (blockBottomSvgY / VH) * 100;
-
+  const pathD = `M${x1},${y1} Q${cpx},${cpy} ${x2},${y2}`;
+  const id = `iso-path-${Math.round(x2)}-${Math.round(y2)}`;
   return (
-    <>
-      {/* Icon circle — centered on the SVG module point */}
-      <div
-        className="absolute"
-        style={{
-          left: `${pos.leftPct}%`,
-          top: `${pos.topPct}%`,
-          transform: "translate(-50%, -50%)",
-          zIndex: isHovered ? 50 : 10,
-          cursor: "pointer",
-          width: iconSize,
-          height: iconSize,
-          // Expand touch target on mobile
-          WebkitTapHighlightColor: "transparent",
-        }}
-        onMouseEnter={onEnter}
-        onMouseLeave={onLeave}
-        onTouchStart={(e) => { e.preventDefault(); onTap(); }}
-      >
-        <div
-          style={{
-            width: iconSize,
-            height: iconSize,
-            borderRadius: "50%",
-            background: "white",
-            border: `3px solid ${mod.color}`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: iconSize * 0.45,
-            transition: "transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease",
-            transform: isHovered ? "scale(1.12)" : "scale(1)",
-            boxShadow: isHovered ? `0 0 24px ${mod.color}40` : "0 2px 10px rgba(0,0,0,0.08)",
-            opacity: dimmed ? 0.25 : 1,
-            position: "relative",
-          }}
-        >
-          {mod.icon}
-          {/* Glow ring on hover/active */}
-          {isHovered && (
-            <div
-              style={{
-                position: "absolute",
-                inset: -12,
-                borderRadius: "50%",
-                background: `radial-gradient(circle, ${mod.color}20 0%, transparent 70%)`,
-                animation: "pulse 2.5s ease-in-out infinite",
-                pointerEvents: "none",
-              }}
-            />
-          )}
-        </div>
-
-        {/* Tooltip anchored to icon — hidden on mobile (suppressTooltip), shown via panel below graphic */}
-        {isHovered && !suppressTooltip && <Tooltip mod={mod} side={pos.side} scale={scale} />}
-      </div>
-
-      {/* Label — absolutely positioned below the isometric block */}
-      {!isHovered && (
-        <div
-          className="absolute"
-          style={{
-            left: `${pos.leftPct}%`,
-            top: `${labelTopPct}%`,
-            transform: "translate(-50%, 0)",
-            zIndex: 8,
-            pointerEvents: "none",
-            opacity: dimmed ? 0.25 : 1,
-            transition: "opacity 0.3s ease",
-          }}
-        >
-          <span
-            style={{
-              fontSize: Math.max(8, Math.round(11 * scale)),
-              fontWeight: 700,
-              color: "#1E1B4B",
-              fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
-              whiteSpace: "nowrap",
-              textAlign: "center",
-              display: "block",
-              lineHeight: 1.3,
-            }}
-          >
-            {mod.label}
-          </span>
-        </div>
-      )}
-    </>
+    <g>
+      <path d={pathD} fill="none" stroke={B.black} strokeWidth={1.5} strokeLinecap="round" />
+      {/* Dot node at midpoint */}
+      <circle cx={cpx} cy={cpy} r={4} fill={color} stroke={B.black} strokeWidth={1} />
+      {/* Animated traveling dot */}
+      <circle r={3.5} fill={color}>
+        <animateMotion dur="4s" repeatCount="indefinite" begin={`${delay}s`}>
+          <mpath xlinkHref={`#${id}`} />
+        </animateMotion>
+      </circle>
+      <path id={id} d={pathD} fill="none" stroke="none" />
+    </g>
   );
 }
 
-/* ─── Main Graphic ─── */
+/* ─── Main exported component ─── */
 export function SolutionsHubGraphic() {
-  const [hovered, setHovered] = useState<number | null>(null);
-  const [visible, setVisible] = useState(false);
-  const [containerWidth, setContainerWidth] = useState(900);
-  const outerRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
 
-  // Track container width for responsive icon scaling
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => {
-      setContainerWidth(entry.contentRect.width || 900);
+    const obs = new ResizeObserver(entries => {
+      for (const e of entries) {
+        setScale(e.contentRect.width / VW);
+      }
     });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  // Scale factor: ratio of actual rendered width to SVG viewBox width
-  const scale = Math.min(containerWidth / VW, 1);
-
-  useEffect(() => {
-    const el = outerRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setVisible(true); obs.unobserve(el); }
-    }, { threshold: 0.1 });
-    obs.observe(el);
+    if (containerRef.current) obs.observe(containerRef.current);
     return () => obs.disconnect();
   }, []);
 
-  // Close tooltip when tapping outside (mobile)
-  useEffect(() => {
-    if (hovered === null) return;
-    const handler = (e: TouchEvent) => {
-      const target = e.target as Element;
-      if (!outerRef.current?.contains(target)) setHovered(null);
-    };
-    document.addEventListener('touchstart', handler, { passive: true });
-    return () => document.removeEventListener('touchstart', handler);
-  }, [hovered]);
+  // Station positions
+  const stationLeft   = { cx: CX - 280, cy: CY + 80 };
+  const stationRight  = { cx: CX + 280, cy: CY + 60 };
+  const stationBottom = { cx: CX,       cy: CY + 240 };
 
-  const isMobile = scale < 0.55;
-  const activeModule = hovered !== null ? MODULES[hovered] : null;
+  // Tower base connection points
+  const towerBaseY = CY + 60 + 10; // matches CentralTower baseY + 10
+  const connLeft   = { x: CX - 100, y: towerBaseY + 10 };
+  const connRight  = { x: CX + 100, y: towerBaseY + 10 };
+  const connBottom = { x: CX,       y: towerBaseY + 30 };
 
   return (
-    <div ref={outerRef} className="w-full flex flex-col items-center">
-      <div
-        ref={containerRef}
-        className="relative w-full"
-        style={{
-          maxWidth: 900,
-          opacity: visible ? 1 : 0,
-          transform: visible ? "scale(1) translateY(0)" : "scale(0.95) translateY(20px)",
-          transition: "opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1)",
-        }}
+    <div
+      ref={containerRef}
+      style={{
+        width: "100%",
+        maxWidth: 900,
+        margin: "0 auto",
+        aspectRatio: `${VW} / ${VH}`,
+        position: "relative",
+        userSelect: "none",
+      }}
+    >
+      <svg
+        viewBox={`0 0 ${VW} ${VH}`}
+        style={{ width: "100%", height: "100%", display: "block", overflow: "visible" }}
+        preserveAspectRatio="xMidYMid meet"
       >
-        {/* Aspect ratio container matching SVG viewBox 900:700 */}
-        <div className="relative w-full" style={{ paddingBottom: `${(VH / VW) * 100}%` }}>
-          {/* Static SVG background layer */}
-          <div className="absolute inset-0">
-            <StaticSvgBackground hoveredIdx={hovered} />
-          </div>
+        {/* ── Background ellipse glow (like the cream oval in reference) ── */}
+        <ellipse cx={CX} cy={CY + 80} rx={380} ry={200}
+          fill="rgba(0,87,255,0.04)" />
 
-          {/* HTML overlay layer — one icon + one label per module */}
-          {MODULES.map((mod, i) => (
-            <ModuleOverlay
-              key={mod.id}
-              mod={mod}
-              pos={MODULE_POSITIONS[i]}
-              svgPos={MODULE_SVG_POSITIONS[i]}
-              isHovered={hovered === i}
-              isAnyHovered={hovered !== null}
-              onEnter={() => setHovered(i)}
-              onLeave={() => setHovered(null)}
-              onTap={() => setHovered(prev => prev === i ? null : i)}
-              scale={scale}
-              suppressTooltip={isMobile}
-            />
-          ))}
-        </div>
+        {/* ── Floating cubes (corners) ── */}
+        {/* Top-left */}
+        <FloatingCube cx={120} cy={120} size={32} topFill={B.lavender} leftFill={B.lavDk} rightFill={B.lavLt} delay={0} />
+        {/* Top-right large */}
+        <FloatingCube cx={800} cy={100} size={38} topFill={B.offWhite} leftFill="#C7D2FE" rightFill={B.white} delay={0.8} />
+        {/* Top-right small */}
+        <FloatingCube cx={860} cy={160} size={24} topFill={B.teal} leftFill={B.tealDk} rightFill="#67E8F9" delay={1.5} />
+        {/* Far left */}
+        <FloatingCube cx={60} cy={320} size={20} topFill={B.gold} leftFill={B.goldDk} rightFill="#FBBF24" delay={2.1} />
+        {/* Far right */}
+        <FloatingCube cx={900} cy={380} size={26} topFill={B.blue} leftFill={B.blueDk} rightFill={B.blueLt} delay={0.4} />
 
-        {/* Mobile info panel — shown below the graphic instead of floating tooltip */}
-        {isMobile && (
-          <div
-            style={{
-              minHeight: 72,
-              marginTop: 8,
-              transition: "opacity 0.2s ease",
-              opacity: activeModule ? 1 : 0,
-            }}
-          >
-            {activeModule && (
-              <div
-                style={{
-                  background: "rgba(30,27,75,0.95)",
-                  backdropFilter: "blur(8px)",
-                  borderRadius: 12,
-                  padding: "12px 16px",
-                  boxShadow: "0 8px 32px rgba(0,0,0,0.18)",
-                  margin: "0 8px",
-                }}
-              >
-                <div style={{ color: activeModule.color, fontWeight: 700, fontSize: 13, marginBottom: 5, fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)' }}>
-                  {activeModule.label}
-                </div>
-                <div style={{ color: "rgba(255,255,255,0.88)", fontSize: 12, lineHeight: 1.5, fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)' }}>
-                  {activeModule.desc}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+        {/* ── Connection lines (drawn BEFORE stations so stations appear on top) ── */}
+        {/* Left station connection */}
+        <CurvedLine
+          x1={connLeft.x} y1={connLeft.y}
+          x2={stationLeft.cx + 70} y2={stationLeft.cy + 20}
+          cpx={CX - 190} cpy={CY + 130}
+          color={B.gold} delay={0}
+        />
+        {/* Right station connection */}
+        <CurvedLine
+          x1={connRight.x} y1={connRight.y}
+          x2={stationRight.cx - 70} y2={stationRight.cy + 20}
+          cpx={CX + 190} cpy={CY + 110}
+          color={B.blue} delay={1.2}
+        />
+        {/* Bottom station connection */}
+        <CurvedLine
+          x1={connBottom.x} y1={connBottom.y}
+          x2={stationBottom.cx} y2={stationBottom.cy - 32}
+          cpx={CX + 30} cpy={CY + 160}
+          color={B.teal} delay={0.6}
+        />
+
+        {/* ── Central Tower ── */}
+        <CentralTower cx={CX} cy={CY} />
+
+        {/* ── Station blocks ── */}
+        <StationPlay  cx={stationLeft.cx}   cy={stationLeft.cy} />
+        <StationChart cx={stationRight.cx}  cy={stationRight.cy} />
+        <StationTarget cx={stationBottom.cx} cy={stationBottom.cy} />
+
+        {/* ── Labels under each station ── */}
+        {[
+          { cx: stationLeft.cx,   cy: stationLeft.cy   + 48, label: "D2C & Brand Commerce",  color: B.blue },
+          { cx: stationRight.cx,  cy: stationRight.cy  + 46, label: "Analytics & Insights",  color: B.teal },
+          { cx: stationBottom.cx, cy: stationBottom.cy + 44, label: "Marketplace & B2B",      color: B.lavDk },
+        ].map((l, i) => (
+          <text key={i} x={l.cx} y={l.cy} textAnchor="middle"
+            fill={l.color} fontSize={13} fontWeight={700}
+            fontFamily='"Inter","JioType",sans-serif'>
+            {l.label}
+          </text>
+        ))}
+      </svg>
     </div>
   );
 }
-
-export default SolutionsHubGraphic;
