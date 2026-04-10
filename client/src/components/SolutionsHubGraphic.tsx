@@ -1,371 +1,338 @@
 /**
- * SolutionsHubGraphic — Professional Isometric Hub Illustration
+ * SolutionsHubGraphic — Meaningful Isometric Commerce Hub
  *
- * Closely matches the reference SVG: central cylindrical tower on a disc platform,
- * connected satellite platforms (Analytics bars, Media play, Commerce circle),
- * wire connections with node dots, floating books/cards, and small data cubes.
- *
- * Interactive tooltips on each station block:
- * - Hover (desktop) shows a description popover
- * - Click/tap (mobile) toggles a locked popover
+ * Every element has a clear purpose:
+ * - CENTER: JCP Platform hub (server/cloud node) — the unified commerce brain
+ * - LEFT: D2C Storefront — laptop showing a shop with shopping bag
+ * - RIGHT: Analytics Dashboard — monitor with bar chart + line graph
+ * - BOTTOM: Marketplace Network — warehouse/building with seller nodes
+ * - CONNECTIONS: Data flow lines with animated packets
+ * - LABELS: Each station has a visible text label
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/* ─── Color palette matching reference SVG ─── */
+/* ─── Color palette ─── */
 const C = {
-  purple:    "#8C8CCA",
-  purpleDk:  "#6464C8",
-  purpleLt:  "#C8C8F0",
-  lavender:  "#E6E6F5",
-  teal:      "#50C8AA",
-  tealDk:    "#3AAA8A",
-  tealLt:    "#64C8AA",
-  gold:      "#C8AA50",
-  goldLt:    "#F0D264",
-  goldDk:    "#C8A050",
-  white:     "#FFFFFF",
-  offWhite:  "#F0F0F0",
-  warmBg:    "#FEFDFB",
-  black:     "#1A1A2E",
-  outline:   "#2A2A3E",
-  gray:      "#64748B",
   blue:      "#0057FF",
+  blueLt:    "#3B82F6",
+  blueDk:    "#003BB5",
+  indigo:    "#4F46E5",
+  indigoLt:  "#818CF8",
+  teal:      "#10B981",
+  tealDk:    "#059669",
+  tealLt:    "#6EE7B7",
+  amber:     "#F59E0B",
+  amberLt:   "#FCD34D",
+  amberDk:   "#D97706",
+  purple:    "#7C3AED",
+  purpleLt:  "#A78BFA",
+  white:     "#FFFFFF",
+  offWhite:  "#F8FAFC",
+  slate100:  "#F1F5F9",
+  slate200:  "#E2E8F0",
+  slate300:  "#CBD5E1",
+  slate500:  "#64748B",
+  slate700:  "#334155",
+  slate900:  "#0F172A",
+  warmBg:    "#FEFDFB",
 };
 
-/* ─── Station data with descriptions ─── */
+/* ─── Station data ─── */
 const STATIONS = [
   {
     id: "d2c",
     label: "D2C & Brand Commerce",
     description: "Launch and scale your direct-to-consumer brand with a fully customisable storefront, native checkout, and built-in marketing tools — all powered by JCP.",
     color: C.blue,
-    hitArea: { x: 80, y: 380, w: 180, h: 140 },
+    hitArea: { x: 40, y: 240, w: 260, h: 200 },
     tooltipSide: "right" as const,
-    tooltipAnchor: { x: 170, y: 420 },
+    tooltipAnchor: { x: 200, y: 340 },
   },
   {
     id: "analytics",
     label: "Analytics & Insights",
     description: "Real-time dashboards, cohort analysis, and AI-driven forecasting to help you understand customer behaviour and optimise every funnel stage.",
     color: C.teal,
-    hitArea: { x: 680, y: 300, w: 200, h: 160 },
+    hitArea: { x: 640, y: 200, w: 280, h: 220 },
     tooltipSide: "left" as const,
-    tooltipAnchor: { x: 780, y: 380 },
+    tooltipAnchor: { x: 780, y: 320 },
   },
   {
     id: "marketplace",
     label: "Marketplace & B2B",
     description: "Multi-vendor marketplace engine with seller onboarding, commission management, bulk ordering, and B2B pricing tiers — ready for enterprise scale.",
-    color: C.purpleDk,
-    hitArea: { x: 380, y: 520, w: 200, h: 140 },
+    color: C.purple,
+    hitArea: { x: 320, y: 460, w: 280, h: 200 },
     tooltipSide: "top" as const,
-    tooltipAnchor: { x: 480, y: 540 },
+    tooltipAnchor: { x: 460, y: 490 },
   },
 ] as const;
 
-const VW = 1000;
-const VH = 720;
+const VW = 960;
+const VH = 680;
 
-/* ─── Isometric helpers ─── */
-function isoTop(cx: number, cy: number, w: number, h: number) {
-  return `${cx},${cy - h} ${cx + w},${cy} ${cx},${cy + h} ${cx - w},${cy}`;
-}
-function isoLeft(cx: number, cy: number, w: number, h: number, depth: number) {
-  return `${cx - w},${cy} ${cx},${cy + h} ${cx},${cy + h + depth} ${cx - w},${cy + depth}`;
-}
-function isoRight(cx: number, cy: number, w: number, h: number, depth: number) {
-  return `${cx},${cy + h} ${cx + w},${cy} ${cx + w},${cy + depth} ${cx},${cy + h + depth}`;
-}
-
-/* ─── IsoBox: basic isometric box ─── */
-function IsoBox({
-  cx, cy, w, h, depth, topFill, leftFill, rightFill,
-  stroke = C.outline, strokeWidth = 2, opacity = 1,
-}: {
-  cx: number; cy: number; w: number; h: number; depth: number;
-  topFill: string; leftFill: string; rightFill: string;
-  stroke?: string; strokeWidth?: number; opacity?: number;
-}) {
-  return (
-    <g opacity={opacity}>
-      <polygon points={isoLeft(cx, cy, w, h, depth)} fill={leftFill} stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
-      <polygon points={isoRight(cx, cy, w, h, depth)} fill={rightFill} stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
-      <polygon points={isoTop(cx, cy, w, h)} fill={topFill} stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
-    </g>
-  );
-}
-
-/* ─── Small floating cube with gentle bob ─── */
-function FloatingCube({ cx, cy, size, topFill, leftFill, rightFill, delay = 0 }: {
-  cx: number; cy: number; size: number;
-  topFill: string; leftFill: string; rightFill: string;
-  delay?: number;
-}) {
-  return (
-    <g>
-      <animateTransform
-        attributeName="transform" type="translate"
-        values="0,0; 0,-6; 0,0"
-        dur="4s" begin={`${delay}s`} repeatCount="indefinite" additive="sum"
-      />
-      <IsoBox cx={cx} cy={cy} w={size} h={size * 0.5} depth={size * 0.7}
-        topFill={topFill} leftFill={leftFill} rightFill={rightFill} strokeWidth={1.8} />
-    </g>
-  );
-}
-
-/* ─── Central cylindrical tower with disc platform ─── */
+/* ─── Central JCP Platform Hub ─── */
 function CentralHub() {
   const cx = 460;
-  const discY = 340;
-  const discRx = 120;
-  const discRy = 40;
-
-  // Tower dimensions
-  const towerW = 28;
-  const towerTop = 140;
-  const towerBot = discY - 10;
-
+  const cy = 260;
+  
   return (
     <g>
-      {/* Disc platform — outer ring (purple) */}
-      <ellipse cx={cx} cy={discY + 8} rx={discRx + 4} ry={discRy + 2}
-        fill={C.outline} stroke={C.outline} strokeWidth={2} />
-      <ellipse cx={cx} cy={discY} rx={discRx + 4} ry={discRy + 2}
-        fill={C.purpleDk} stroke={C.outline} strokeWidth={2} />
-      {/* Disc platform — inner white surface */}
-      <ellipse cx={cx} cy={discY - 2} rx={discRx - 8} ry={discRy - 4}
-        fill={C.white} stroke={C.outline} strokeWidth={2} />
-      <ellipse cx={cx} cy={discY - 4} rx={discRx - 20} ry={discRy - 8}
-        fill={C.lavender} stroke={C.outline} strokeWidth={1} opacity={0.5} />
-
-      {/* Small cubes sitting on disc edges */}
-      {[
-        { angle: -0.6, top: C.purpleLt, left: C.purpleDk, right: C.purple },
-        { angle: 0.3, top: C.goldLt, left: C.goldDk, right: C.gold },
-        { angle: 1.2, top: C.tealLt, left: C.tealDk, right: C.teal },
-        { angle: 2.0, top: C.white, left: C.purpleLt, right: C.lavender },
-        { angle: 2.8, top: C.tealLt, left: C.tealDk, right: C.teal },
-        { angle: 3.6, top: C.goldLt, left: C.gold, right: C.goldDk },
-      ].map((cube, i) => {
-        const r = discRx - 24;
-        const px = cx + r * Math.cos(cube.angle);
-        const py = discY + (discRy - 10) * Math.sin(cube.angle) - 8;
-        return (
-          <IsoBox key={i} cx={px} cy={py} w={10} h={5} depth={7}
-            topFill={cube.top} leftFill={cube.left} rightFill={cube.right} strokeWidth={1.5} />
-        );
-      })}
-
-      {/* Tower body — left face */}
+      {/* Platform base — isometric hexagonal shape */}
       <polygon
-        points={`${cx - towerW},${towerBot} ${cx - towerW},${towerTop + 10} ${cx},${towerTop} ${cx},${towerBot + 10}`}
-        fill={C.outline} stroke={C.outline} strokeWidth={2} />
-      {/* Tower body — right face */}
+        points={`${cx},${cy - 50} ${cx + 60},${cy - 20} ${cx + 60},${cy + 20} ${cx},${cy + 50} ${cx - 60},${cy + 20} ${cx - 60},${cy - 20}`}
+        fill={C.blue} stroke={C.slate900} strokeWidth={2} strokeLinejoin="round"
+      />
+      {/* Inner glow ring */}
       <polygon
-        points={`${cx + towerW},${towerBot} ${cx + towerW},${towerTop + 10} ${cx},${towerTop} ${cx},${towerBot + 10}`}
-        fill={C.purpleLt} stroke={C.outline} strokeWidth={2} />
-
-      {/* Teal vertical stripes on tower */}
-      {[-18, -10, -2, 6, 14].map((offset, i) => (
-        <rect key={i} x={cx + offset - 2} y={towerTop + 20} width={4}
-          height={towerBot - towerTop - 30}
-          fill={C.teal} stroke="none" opacity={0.7} />
-      ))}
-
-      {/* Gold horizontal bands */}
-      {[0.25, 0.55, 0.85].map((t, i) => {
-        const y = towerTop + (towerBot - towerTop) * t;
-        return (
-          <rect key={i} x={cx - towerW} y={y} width={towerW * 2} height={8}
-            fill={C.goldLt} stroke={C.outline} strokeWidth={1.2} />
-        );
-      })}
-
-      {/* Tower top cap — cylinder top */}
-      <ellipse cx={cx} cy={towerTop} rx={towerW + 4} ry={12}
-        fill={C.outline} stroke={C.outline} strokeWidth={1.5} />
-      <ellipse cx={cx} cy={towerTop - 6} rx={towerW + 4} ry={12}
-        fill={C.purpleDk} stroke={C.outline} strokeWidth={2} />
-      {/* Small teal cylinder on top */}
-      <rect x={cx - 8} y={towerTop - 30} width={16} height={24}
-        fill={C.teal} stroke={C.outline} strokeWidth={1.5} rx={2} />
-      <ellipse cx={cx} cy={towerTop - 30} rx={8} ry={4}
-        fill={C.tealLt} stroke={C.outline} strokeWidth={1.5} />
-
-      {/* Antenna */}
-      <line x1={cx} y1={towerTop - 34} x2={cx} y2={towerTop - 70}
-        stroke={C.outline} strokeWidth={2} />
-      <circle cx={cx} cy={towerTop - 70} r={3} fill={C.teal} stroke={C.outline} strokeWidth={1.5} />
+        points={`${cx},${cy - 36} ${cx + 44},${cy - 14} ${cx + 44},${cy + 14} ${cx},${cy + 36} ${cx - 44},${cy + 14} ${cx - 44},${cy - 14}`}
+        fill="none" stroke={C.blueLt} strokeWidth={1.5} strokeLinejoin="round" opacity={0.7}
+      />
+      {/* JCP text */}
+      <text x={cx} y={cy + 2} textAnchor="middle" dominantBaseline="middle"
+        fill={C.white} fontSize={18} fontWeight={800} fontFamily="Inter, sans-serif"
+        letterSpacing={2}>JCP</text>
+      {/* Subtle pulse ring */}
+      <polygon
+        points={`${cx},${cy - 56} ${cx + 66},${cy - 24} ${cx + 66},${cy + 24} ${cx},${cy + 56} ${cx - 66},${cy + 24} ${cx - 66},${cy - 24}`}
+        fill="none" stroke={C.blueLt} strokeWidth={1} strokeLinejoin="round" opacity={0.3}
+      >
+        <animate attributeName="opacity" values="0.3;0.1;0.3" dur="3s" repeatCount="indefinite" />
+      </polygon>
+      {/* Label */}
+      <text x={cx} y={cy - 68} textAnchor="middle"
+        fill={C.slate700} fontSize={11} fontWeight={700} fontFamily="Inter, sans-serif"
+        letterSpacing={1}>PLATFORM HUB</text>
     </g>
   );
 }
 
-/* ─── Left platform: Media/Play button (D2C) ─── */
-function MediaPlatform({ highlighted }: { highlighted: boolean }) {
-  const cx = 170;
-  const cy = 430;
+/* ─── D2C Storefront — Isometric laptop with shop screen ─── */
+function StorefrontStation({ highlighted }: { highlighted: boolean }) {
+  const cx = 160;
+  const cy = 340;
+  
   return (
-    <g style={{ filter: highlighted ? `drop-shadow(0 0 14px ${C.blue})` : "none", transition: "filter 0.3s" }}>
-      {/* Rounded square base */}
-      <IsoBox cx={cx} cy={cy} w={70} h={35} depth={20}
-        topFill={C.white} leftFill={C.purpleDk} rightFill={C.goldDk} />
-      {/* Play triangle */}
-      <polygon
-        points={`${cx - 15},${cy - 16} ${cx - 15},${cy + 2} ${cx + 18},${cy - 7}`}
-        fill={C.goldLt} stroke={C.outline} strokeWidth={2} strokeLinejoin="round" />
-      {/* Small cube nearby */}
-      <FloatingCube cx={cx + 78} cy={cy + 18} size={10}
-        topFill={C.purpleLt} leftFill={C.purpleDk} rightFill={C.purple} delay={0.5} />
+    <g style={{ filter: highlighted ? `drop-shadow(0 0 16px ${C.blue})` : "none", transition: "filter 0.3s" }}>
+      {/* Laptop base — isometric rectangle */}
+      <polygon points={`${cx - 70},${cy + 10} ${cx + 10},${cy + 40} ${cx + 90},${cy + 10} ${cx + 10},${cy - 20}`}
+        fill={C.slate200} stroke={C.slate900} strokeWidth={2} strokeLinejoin="round" />
+      {/* Laptop screen — back panel */}
+      <polygon points={`${cx - 50},${cy - 80} ${cx + 30},${cy - 110} ${cx + 30},${cy - 30} ${cx - 50},${cy}`}
+        fill={C.slate700} stroke={C.slate900} strokeWidth={2} strokeLinejoin="round" />
+      {/* Screen content area */}
+      <polygon points={`${cx - 44},${cy - 74} ${cx + 24},${cy - 102} ${cx + 24},${cy - 36} ${cx - 44},${cy - 8}`}
+        fill={C.white} stroke="none" />
+      {/* Storefront elements on screen */}
+      {/* Header bar */}
+      <polygon points={`${cx - 44},${cy - 74} ${cx + 24},${cy - 102} ${cx + 24},${cy - 92} ${cx - 44},${cy - 64}`}
+        fill={C.blue} stroke="none" />
+      {/* Product grid — 2 small boxes */}
+      <polygon points={`${cx - 38},${cy - 56} ${cx - 14},${cy - 68} ${cx - 14},${cy - 52} ${cx - 38},${cy - 40}`}
+        fill={C.slate100} stroke={C.slate300} strokeWidth={0.8} />
+      <polygon points={`${cx - 8},${cy - 70} ${cx + 18},${cy - 82} ${cx + 18},${cy - 66} ${cx - 8},${cy - 54}`}
+        fill={C.slate100} stroke={C.slate300} strokeWidth={0.8} />
+      {/* Cart icon — small circle */}
+      <circle cx={cx + 16} cy={cy - 97} r={3} fill={C.white} opacity={0.9} />
+      
+      {/* Shopping bag next to laptop */}
+      <g>
+        <rect x={cx + 56} y={cy - 30} width={24} height={28} rx={3}
+          fill={C.blue} stroke={C.slate900} strokeWidth={1.5} />
+        <path d={`M ${cx + 62} ${cy - 30} Q ${cx + 68} ${cy - 42} ${cx + 74} ${cy - 30}`}
+          fill="none" stroke={C.slate900} strokeWidth={1.5} />
+        <rect x={cx + 60} y={cy - 22} width={16} height={2} rx={1} fill={C.white} opacity={0.5} />
+      </g>
+      
+      {/* Label */}
+      <text x={cx + 10} y={cy + 60} textAnchor="middle"
+        fill={C.slate700} fontSize={11} fontWeight={700} fontFamily="Inter, sans-serif">
+        D2C Storefront
+      </text>
     </g>
   );
 }
 
-/* ─── Right platform: Analytics bar chart ─── */
-function AnalyticsPlatform({ highlighted }: { highlighted: boolean }) {
+/* ─── Analytics Dashboard — Isometric monitor with charts ─── */
+function AnalyticsStation({ highlighted }: { highlighted: boolean }) {
   const cx = 780;
-  const cy = 380;
+  const cy = 310;
+  
   return (
-    <g style={{ filter: highlighted ? `drop-shadow(0 0 14px ${C.teal})` : "none", transition: "filter 0.3s" }}>
-      {/* Stepped base */}
-      <IsoBox cx={cx} cy={cy + 10} w={80} h={40} depth={14}
-        topFill={C.white} leftFill={C.purpleLt} rightFill={C.offWhite} />
-      <IsoBox cx={cx} cy={cy + 10} w={80} h={40} depth={6}
-        topFill={C.lavender} leftFill={C.outline} rightFill={C.goldDk} />
-
-      {/* Bar chart bars */}
+    <g style={{ filter: highlighted ? `drop-shadow(0 0 16px ${C.teal})` : "none", transition: "filter 0.3s" }}>
+      {/* Monitor stand */}
+      <rect x={cx - 6} y={cy + 2} width={12} height={20}
+        fill={C.slate300} stroke={C.slate900} strokeWidth={1.5} />
+      <ellipse cx={cx} cy={cy + 24} rx={20} ry={6}
+        fill={C.slate200} stroke={C.slate900} strokeWidth={1.5} />
+      
+      {/* Monitor body — isometric rectangle */}
+      <polygon points={`${cx - 70},${cy - 90} ${cx + 10},${cy - 120} ${cx + 90},${cy - 60} ${cx + 10},${cy - 30}`}
+        fill={C.slate700} stroke={C.slate900} strokeWidth={2} strokeLinejoin="round" />
+      {/* Screen */}
+      <polygon points={`${cx - 62},${cy - 86} ${cx + 6},${cy - 114} ${cx + 82},${cy - 56} ${cx + 14},${cy - 28}`}
+        fill={C.slate900} stroke="none" />
+      
+      {/* Bar chart on screen */}
       {[
-        { offset: -35, height: 50, fill: C.goldLt, side: C.goldDk },
-        { offset: -12, height: 70, fill: C.teal, side: C.tealDk },
-        { offset: 11, height: 40, fill: C.purpleLt, side: C.purpleDk },
-        { offset: 34, height: 60, fill: C.goldLt, side: C.gold },
+        { ox: -40, h: 18, fill: C.tealLt },
+        { ox: -22, h: 30, fill: C.teal },
+        { ox: -4, h: 22, fill: C.tealLt },
+        { ox: 14, h: 38, fill: C.teal },
+        { ox: 32, h: 28, fill: C.tealLt },
+        { ox: 50, h: 42, fill: C.teal },
       ].map((bar, i) => (
+        <rect key={i} x={cx + bar.ox - 6} y={cy - 40 - bar.h - (i * 2.5)}
+          width={12} height={bar.h} rx={1}
+          fill={bar.fill} opacity={0.9}>
+          <animate attributeName="height" values={`${bar.h};${bar.h + 6};${bar.h}`}
+            dur={`${2 + i * 0.3}s`} repeatCount="indefinite" />
+        </rect>
+      ))}
+      
+      {/* Trend line overlay */}
+      <polyline
+        points={`${cx - 46},${cy - 52} ${cx - 28},${cy - 62} ${cx - 10},${cy - 56} ${cx + 8},${cy - 72} ${cx + 26},${cy - 64} ${cx + 44},${cy - 78} ${cx + 56},${cy - 82}`}
+        fill="none" stroke={C.amberLt} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" opacity={0.9}
+      />
+      
+      {/* KPI badge */}
+      <g>
+        <rect x={cx + 50} y={cy - 20} width={44} height={22} rx={6}
+          fill={C.teal} stroke={C.slate900} strokeWidth={1.2} />
+        <text x={cx + 72} y={cy - 6} textAnchor="middle"
+          fill={C.white} fontSize={9} fontWeight={700} fontFamily="Inter, sans-serif">+24%</text>
+      </g>
+      
+      {/* Label */}
+      <text x={cx} y={cy + 48} textAnchor="middle"
+        fill={C.slate700} fontSize={11} fontWeight={700} fontFamily="Inter, sans-serif">
+        Analytics Dashboard
+      </text>
+    </g>
+  );
+}
+
+/* ─── Marketplace Network — Warehouse with connected seller nodes ─── */
+function MarketplaceStation({ highlighted }: { highlighted: boolean }) {
+  const cx = 460;
+  const cy = 530;
+  
+  return (
+    <g style={{ filter: highlighted ? `drop-shadow(0 0 16px ${C.purple})` : "none", transition: "filter 0.3s" }}>
+      {/* Central warehouse building */}
+      {/* Front face */}
+      <polygon points={`${cx - 40},${cy - 30} ${cx},${cy - 50} ${cx},${cy + 10} ${cx - 40},${cy + 30}`}
+        fill={C.purpleLt} stroke={C.slate900} strokeWidth={2} strokeLinejoin="round" />
+      {/* Right face */}
+      <polygon points={`${cx},${cy - 50} ${cx + 40},${cy - 30} ${cx + 40},${cy + 30} ${cx},${cy + 10}`}
+        fill={C.purple} stroke={C.slate900} strokeWidth={2} strokeLinejoin="round" />
+      {/* Roof */}
+      <polygon points={`${cx - 40},${cy - 30} ${cx},${cy - 50} ${cx + 40},${cy - 30} ${cx},${cy - 10}`}
+        fill={C.indigoLt} stroke={C.slate900} strokeWidth={2} strokeLinejoin="round" />
+      {/* Door */}
+      <rect x={cx - 28} y={cy - 10} width={16} height={22} rx={2}
+        fill={C.slate700} stroke={C.slate900} strokeWidth={1} />
+      {/* Window */}
+      <rect x={cx + 10} y={cy - 24} width={14} height={10} rx={1}
+        fill={C.amberLt} stroke={C.slate900} strokeWidth={1} opacity={0.8} />
+      
+      {/* Seller nodes — small circles connected to warehouse */}
+      {[
+        { x: cx - 90, y: cy + 10, color: C.blue },
+        { x: cx - 70, y: cy + 50, color: C.teal },
+        { x: cx + 70, y: cy + 50, color: C.amber },
+        { x: cx + 90, y: cy + 10, color: C.indigo },
+        { x: cx, y: cy + 60, color: C.tealDk },
+      ].map((node, i) => (
         <g key={i}>
-          <rect x={cx + bar.offset - 8} y={cy - bar.height + 5} width={16} height={bar.height}
-            fill={bar.fill} stroke={C.outline} strokeWidth={1.5} rx={1} />
-          {/* Bar right face for 3D effect */}
-          <polygon
-            points={`${cx + bar.offset + 8},${cy - bar.height + 5} ${cx + bar.offset + 14},${cy - bar.height + 2} ${cx + bar.offset + 14},${cy + 2} ${cx + bar.offset + 8},${cy + 5}`}
-            fill={bar.side} stroke={C.outline} strokeWidth={1} />
+          {/* Connection line */}
+          <line x1={cx} y1={cy + 10} x2={node.x} y2={node.y}
+            stroke={C.slate300} strokeWidth={1.5} strokeDasharray="4,3" />
+          {/* Seller node */}
+          <circle cx={node.x} cy={node.y} r={10}
+            fill={C.white} stroke={node.color} strokeWidth={2} />
+          {/* Person icon inside */}
+          <circle cx={node.x} cy={node.y - 3} r={3} fill={node.color} />
+          <path d={`M ${node.x - 5} ${node.y + 5} Q ${node.x} ${node.y + 1} ${node.x + 5} ${node.y + 5}`}
+            fill={node.color} stroke="none" />
         </g>
       ))}
-
-      {/* Small cube nearby */}
-      <FloatingCube cx={cx - 100} cy={cy + 30} size={9}
-        topFill={C.tealLt} leftFill={C.tealDk} rightFill={C.teal} delay={1.2} />
+      
+      {/* Label */}
+      <text x={cx} y={cy + 84} textAnchor="middle"
+        fill={C.slate700} fontSize={11} fontWeight={700} fontFamily="Inter, sans-serif">
+        Marketplace Network
+      </text>
     </g>
   );
 }
 
-/* ─── Bottom platform: Commerce circle ─── */
-function CommercePlatform({ highlighted }: { highlighted: boolean }) {
-  const cx = 480;
-  const cy = 580;
-  return (
-    <g style={{ filter: highlighted ? `drop-shadow(0 0 14px ${C.purpleDk})` : "none", transition: "filter 0.3s" }}>
-      {/* Rounded square base */}
-      <IsoBox cx={cx} cy={cy} w={65} h={32} depth={18}
-        topFill={C.white} leftFill={C.outline} rightFill={C.tealDk} />
-      {/* Purple ellipse on top */}
-      <ellipse cx={cx} cy={cy - 4} rx={28} ry={14}
-        fill={C.purpleDk} stroke={C.outline} strokeWidth={2} />
-      <ellipse cx={cx} cy={cy - 6} rx={22} ry={11}
-        fill={C.purple} stroke="none" opacity={0.6} />
-    </g>
-  );
-}
-
-/* ─── Wire connections between hub and platforms ─── */
-function WireConnections() {
-  const hubCx = 460;
-  const hubCy = 340;
-
-  return (
-    <g fill="none" stroke={C.outline} strokeWidth={2}>
-      {/* Hub to Media platform (left) */}
-      <path d={`M ${hubCx - 100} ${hubCy + 20} C ${hubCx - 160} ${hubCy + 40}, ${hubCx - 180} ${hubCy + 60}, 240 430`} />
-      <circle cx={hubCx - 130} cy={hubCy + 30} r={4} fill={C.outline} stroke="none" />
-
-      {/* Hub to Analytics platform (right) */}
-      <path d={`M ${hubCx + 100} ${hubCy + 10} C ${hubCx + 180} ${hubCy + 20}, ${hubCx + 220} ${hubCy + 30}, 700 380`} />
-      <circle cx={hubCx + 160} cy={hubCy + 20} r={4} fill={C.outline} stroke="none" />
-
-      {/* Hub to Commerce platform (bottom) */}
-      <path d={`M ${hubCx + 20} ${hubCy + 40} C ${hubCx + 30} ${hubCy + 100}, ${hubCx + 40} ${hubCy + 140}, 480 560`} />
-      <circle cx={hubCx + 30} cy={hubCy + 100} r={4} fill={C.outline} stroke="none" />
-
-      {/* Small cubes along wires */}
-      <FloatingCube cx={hubCx - 80} cy={hubCy + 60} size={8}
-        topFill={C.purpleLt} leftFill={C.purpleDk} rightFill={C.purple} delay={0.8} />
-      <FloatingCube cx={hubCx + 120} cy={hubCy + 50} size={7}
-        topFill={C.tealLt} leftFill={C.tealDk} rightFill={C.teal} delay={1.5} />
-      <FloatingCube cx={hubCx + 50} cy={hubCy + 130} size={8}
-        topFill={C.goldLt} leftFill={C.goldDk} rightFill={C.gold} delay={2.0} />
-    </g>
-  );
-}
-
-/* ─── Floating book/card elements ─── */
-function FloatingBooks() {
+/* ─── Data flow connections from hub to stations ─── */
+function DataFlowConnections() {
+  const hubX = 460;
+  const hubY = 260;
+  
   return (
     <g>
-      {/* Book top-right area */}
-      <g>
-        <animateTransform attributeName="transform" type="translate"
-          values="0,0; 0,-4; 0,0" dur="5s" begin="0.3s" repeatCount="indefinite" additive="sum" />
-        {/* Book 1 — purple */}
-        <IsoBox cx={680} cy={180} w={32} h={16} depth={6}
-          topFill={C.white} leftFill={C.purpleDk} rightFill={C.purpleLt} strokeWidth={2} />
-        <rect x={680 - 30} y={180 - 14} width={28} height={4}
-          fill={C.goldLt} stroke={C.outline} strokeWidth={1} rx={1} />
-      </g>
-
-      <g>
-        <animateTransform attributeName="transform" type="translate"
-          values="0,0; 0,-5; 0,0" dur="4.5s" begin="1s" repeatCount="indefinite" additive="sum" />
-        {/* Book 2 — teal, smaller */}
-        <IsoBox cx={740} cy={220} w={26} h={13} depth={5}
-          topFill={C.white} leftFill={C.teal} rightFill={C.tealLt} strokeWidth={2} />
-      </g>
-
-      {/* Book left area — purple large */}
-      <g>
-        <animateTransform attributeName="transform" type="translate"
-          values="0,0; 0,-5; 0,0" dur="5.5s" begin="0.7s" repeatCount="indefinite" additive="sum" />
-        <IsoBox cx={140} cy={280} w={36} h={18} depth={8}
-          topFill={C.purpleDk} leftFill={C.purple} rightFill={C.purpleLt} strokeWidth={2} />
-      </g>
-
-      {/* Card top-right — small lavender */}
-      <g>
-        <animateTransform attributeName="transform" type="translate"
-          values="0,0; 0,-3; 0,0" dur="4s" begin="1.5s" repeatCount="indefinite" additive="sum" />
-        <IsoBox cx={770} cy={160} w={28} h={14} depth={4}
-          topFill={C.lavender} leftFill={C.purple} rightFill={C.purpleLt} strokeWidth={1.8} />
-      </g>
+      {/* Hub → D2C Storefront (left) */}
+      <path
+        d={`M ${hubX - 60} ${hubY + 10} C ${hubX - 140} ${hubY + 40}, ${hubX - 200} ${hubY + 60}, 220 320`}
+        fill="none" stroke={C.blue} strokeWidth={2} strokeDasharray="8,4" opacity={0.5}
+      />
+      {/* Animated data packet */}
+      <circle r={4} fill={C.blue}>
+        <animateMotion
+          path={`M ${hubX - 60} ${hubY + 10} C ${hubX - 140} ${hubY + 40}, ${hubX - 200} ${hubY + 60}, 220 320`}
+          dur="3s" repeatCount="indefinite" />
+      </circle>
+      
+      {/* Hub → Analytics (right) */}
+      <path
+        d={`M ${hubX + 60} ${hubY} C ${hubX + 160} ${hubY + 10}, ${hubX + 240} ${hubY + 30}, 740 290`}
+        fill="none" stroke={C.teal} strokeWidth={2} strokeDasharray="8,4" opacity={0.5}
+      />
+      <circle r={4} fill={C.teal}>
+        <animateMotion
+          path={`M ${hubX + 60} ${hubY} C ${hubX + 160} ${hubY + 10}, ${hubX + 240} ${hubY + 30}, 740 290`}
+          dur="3.5s" repeatCount="indefinite" />
+      </circle>
+      
+      {/* Hub → Marketplace (bottom) */}
+      <path
+        d={`M ${hubX} ${hubY + 50} C ${hubX} ${hubY + 120}, ${hubX} ${hubY + 180}, 460 480`}
+        fill="none" stroke={C.purple} strokeWidth={2} strokeDasharray="8,4" opacity={0.5}
+      />
+      <circle r={4} fill={C.purple}>
+        <animateMotion
+          path={`M ${hubX} ${hubY + 50} C ${hubX} ${hubY + 120}, ${hubX} ${hubY + 180}, 460 480`}
+          dur="4s" repeatCount="indefinite" />
+      </circle>
     </g>
   );
 }
 
-/* ─── Scattered floating data cubes ─── */
-function ScatteredCubes() {
+/* ─── Subtle background ─── */
+function Background() {
   return (
     <g>
-      <FloatingCube cx={300} cy={200} size={11} topFill={C.purpleLt} leftFill={C.purpleDk} rightFill={C.purple} delay={0.2} />
-      <FloatingCube cx={620} cy={250} size={9} topFill={C.tealLt} leftFill={C.tealDk} rightFill={C.teal} delay={0.9} />
-      <FloatingCube cx={850} cy={300} size={10} topFill={C.goldLt} leftFill={C.goldDk} rightFill={C.gold} delay={1.4} />
-      <FloatingCube cx={200} cy={520} size={8} topFill={C.tealLt} leftFill={C.tealDk} rightFill={C.teal} delay={1.8} />
-      <FloatingCube cx={650} cy={520} size={9} topFill={C.purpleLt} leftFill={C.purpleDk} rightFill={C.purple} delay={2.2} />
+      {/* Warm radial glow behind hub */}
+      <radialGradient id="hubGlow" cx="48%" cy="40%" r="40%">
+        <stop offset="0%" stopColor={C.blue} stopOpacity={0.06} />
+        <stop offset="100%" stopColor={C.blue} stopOpacity={0} />
+      </radialGradient>
+      <rect x={0} y={0} width={VW} height={VH} fill="url(#hubGlow)" />
+      
+      {/* Subtle grid dots — representing data infrastructure */}
+      {Array.from({ length: 12 }).map((_, row) =>
+        Array.from({ length: 16 }).map((_, col) => (
+          <circle key={`${row}-${col}`}
+            cx={30 + col * 60} cy={20 + row * 56}
+            r={1.2} fill={C.slate300} opacity={0.4} />
+        ))
+      )}
     </g>
-  );
-}
-
-/* ─── Background glow ─── */
-function BackgroundGlow() {
-  return (
-    <ellipse cx={460} cy={320} rx={350} ry={200}
-      fill={C.warmBg} stroke="none" opacity={0.4} />
   );
 }
 
@@ -405,16 +372,14 @@ export default function SolutionsHubGraphic() {
         width="100%"
         height="auto"
         style={{ display: "block" }}
-        aria-label="JCP Solutions Hub — isometric illustration"
+        aria-label="JCP Solutions Hub — D2C Storefront, Analytics Dashboard, and Marketplace Network connected through the central JCP platform"
       >
-        <BackgroundGlow />
-        <WireConnections />
-        <MediaPlatform highlighted={activeStation === "d2c"} />
-        <AnalyticsPlatform highlighted={activeStation === "analytics"} />
-        <CommercePlatform highlighted={activeStation === "marketplace"} />
+        <Background />
+        <DataFlowConnections />
+        <StorefrontStation highlighted={activeStation === "d2c"} />
+        <AnalyticsStation highlighted={activeStation === "analytics"} />
+        <MarketplaceStation highlighted={activeStation === "marketplace"} />
         <CentralHub />
-        <FloatingBooks />
-        <ScatteredCubes />
       </svg>
 
       {/* HTML overlay hit areas */}
@@ -463,13 +428,11 @@ export default function SolutionsHubGraphic() {
           top = anchorY - 130 * scale;
         }
 
-        // On small screens, center tooltip below station
         if (scale < 0.55) {
           left = (containerWidth - tooltipW) / 2;
           top = anchorY + 60 * scale;
         }
 
-        // Clamp to container bounds
         left = Math.max(8, Math.min(left, containerWidth - tooltipW - 8));
 
         return (
@@ -516,7 +479,7 @@ export default function SolutionsHubGraphic() {
               <div style={{
                 fontSize: 12,
                 lineHeight: 1.5,
-                color: C.gray,
+                color: C.slate500,
               }}>
                 {s.description}
               </div>
