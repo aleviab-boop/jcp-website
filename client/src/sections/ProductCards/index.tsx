@@ -32,14 +32,7 @@ const CARD_ACCENTS = [
   { bg: 'linear-gradient(135deg, #D97706 0%, #FBBF24 100%)', text: '#fff', accent: 'rgba(255,255,255,0.15)' },
 ];
 
-/* Icon for the back face */
-function FlipIcon() {
-  return (
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" style={{ opacity: 0.6 }}>
-      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  );
-}
+/* Icon removed per design request */
 
 function FlipProductCard({ card, index, visible }: { card: any; index: number; visible: boolean }) {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -62,6 +55,7 @@ function FlipProductCard({ card, index, visible }: { card: any; index: number; v
       style={enterStyle}
       onMouseEnter={() => setIsFlipped(true)}
       onMouseLeave={() => setIsFlipped(false)}
+      onClick={() => setIsFlipped(prev => !prev)}
     >
       <div
         className="product-flip-inner"
@@ -82,7 +76,7 @@ function FlipProductCard({ card, index, visible }: { card: any; index: number; v
             {card.cta && (
               <div className="mt-auto pt-2">
                 <span className="inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: 'var(--jio-color-primary)' }}>
-                  Hover to explore
+                  Tap to explore
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{ animation: 'flipHintPulse 2s ease-in-out infinite' }}>
                     <path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
@@ -99,9 +93,6 @@ function FlipProductCard({ card, index, visible }: { card: any; index: number; v
         >
           <div className="flex flex-col justify-between h-full p-6">
             <div>
-              <div className="mb-4">
-                <FlipIcon />
-              </div>
               <h3 style={{ fontFamily: F, fontSize: '1.25rem', fontWeight: 600, lineHeight: 1.3, letterSpacing: '-0.01em', margin: '0 0 12px' }}>{card.title}</h3>
               {card.subtext2 && <p style={{ fontFamily: F, fontSize: '0.8125rem', lineHeight: 1.5, opacity: 0.8, margin: '0 0 16px' }}>{card.subtext2}</p>}
               {card.pointers && card.pointers.length > 0 && (
@@ -157,6 +148,7 @@ function FlipProductCard({ card, index, visible }: { card: any; index: number; v
           -webkit-backface-visibility: hidden;
           display: flex;
           flex-direction: column;
+          min-height: 280px;
         }
         .product-flip-front {
           position: relative;

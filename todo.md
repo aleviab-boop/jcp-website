@@ -1597,4 +1597,11 @@
 - [x] On mobile (scale < 0.55), suppress floating tooltip entirely
 - [x] Added mobile info panel below the graphic — always centered, never overflows
 - [x] Added suppressTooltip prop to ModuleOverlay
+- [x] Checkpoint saved and published
+
+## Fix "Catalog at Scale" Card on Mobile
+- [x] Found ProductCards/index.tsx — FlipProductCard back face had FlipIcon (lightning bolt)
+- [x] Removed FlipIcon from back face
+- [x] Added min-height: 280px to card face so button is never cut off
+- [x] Added onClick tap-to-flip for mobile; updated hint text to "Tap to explore"
 - [ ] Checkpoint saved and published
