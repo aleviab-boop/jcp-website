@@ -1800,4 +1800,13 @@
 - [x] Add descriptive tagline below Marketplace Network: "Multi-vendor B2B & B2C marketplace at scale"
 - [x] Add tagline above central Platform Hub: "Unified commerce engine"
 - [x] Increased canvas height to 870px to fit all taglines
+- [x] Checkpoint saved
+
+## Solutions Hub: Fix Overlapping Taglines
+- [x] Move taglines further below each station to avoid overlap with cubes/nodes
+- [x] Reposition or remove floating cubes that collide with label text
+- [x] Ensure clear spacing between station graphics and their labels
+- [x] Added white pill backgrounds behind labels for readability
+- [x] Repositioned seller nodes to stay above label area
+- [x] Increased canvas height to 920px for more bottom room
 - [ ] Checkpoint saved

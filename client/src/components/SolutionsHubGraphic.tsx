@@ -3,6 +3,7 @@
  *
  * Symmetrical layout: hub at exact center, 3 stations equidistant.
  * No moving animations. Every element meaningful and aligned.
+ * Taglines positioned below each station with clear spacing.
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -29,7 +30,7 @@ const P = {
 
 /* ─── Canvas ─── */
 const VW = 1100;
-const VH = 870;
+const VH = 920; // increased from 870 to give more room for bottom taglines
 const CX = VW / 2; // 550 — exact center
 
 /* ─── Station data ─── */
@@ -186,7 +187,7 @@ function CentralHub() {
       <line x1={hx} y1={hy - 98} x2={hx} y2={hy - 135} stroke={P.dark2} strokeWidth={2} />
       <circle cx={hx} cy={hy - 137} r={3.5} fill={P.teal} stroke={P.dark1} strokeWidth={1} />
 
-      {/* Hub label */}
+      {/* Hub label — positioned above antenna */}
       <text x={hx} y={hy - 160} textAnchor="middle" fill={P.dark1}
         fontSize={14} fontWeight={800} fontFamily='"Inter", sans-serif'>JCP Platform Hub</text>
       <text x={hx} y={hy - 146} textAnchor="middle" fill={P.dark3}
@@ -259,12 +260,14 @@ function StorefrontStation({ highlighted }: { highlighted: boolean }) {
       <IsoBox cx={sx - 55} cy={sy + 5} w={9} d={9} h={9}
         topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} strokeW={1} />
 
-      {/* Station label */}
-      <text x={sx} y={sy + 68} textAnchor="middle" fill={P.dark1}
+      {/* Station label — white pill background for readability */}
+      <rect x={sx - 95} y={sy + 60} width={190} height={48} rx={8}
+        fill={P.warmBg} opacity={0.9} />
+      <text x={sx} y={sy + 78} textAnchor="middle" fill={P.dark1}
         fontSize={13} fontWeight={700} fontFamily='"Inter", sans-serif'>D2C Storefront</text>
-      <text x={sx} y={sy + 83} textAnchor="middle" fill={P.dark3}
+      <text x={sx} y={sy + 93} textAnchor="middle" fill={P.dark3}
         fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Launch branded online stores</text>
-      <text x={sx} y={sy + 96} textAnchor="middle" fill={P.dark3}
+      <text x={sx} y={sy + 104} textAnchor="middle" fill={P.dark3}
         fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>with native checkout</text>
     </g>
   );
@@ -337,12 +340,14 @@ function AnalyticsStation({ highlighted }: { highlighted: boolean }) {
       <IsoBox cx={ax + 55} cy={ay + 5} w={9} d={9} h={9}
         topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
 
-      {/* Station label */}
-      <text x={ax} y={ay + 68} textAnchor="middle" fill={P.dark1}
+      {/* Station label — white pill background for readability */}
+      <rect x={ax - 95} y={ay + 60} width={190} height={48} rx={8}
+        fill={P.warmBg} opacity={0.9} />
+      <text x={ax} y={ay + 78} textAnchor="middle" fill={P.dark1}
         fontSize={13} fontWeight={700} fontFamily='"Inter", sans-serif'>Analytics Dashboard</text>
-      <text x={ax} y={ay + 83} textAnchor="middle" fill={P.dark3}
+      <text x={ax} y={ay + 93} textAnchor="middle" fill={P.dark3}
         fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Real-time insights &amp; AI</text>
-      <text x={ax} y={ay + 96} textAnchor="middle" fill={P.dark3}
+      <text x={ax} y={ay + 104} textAnchor="middle" fill={P.dark3}
         fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>forecasting for growth</text>
     </g>
   );
@@ -404,34 +409,36 @@ function MarketplaceStation({ highlighted }: { highlighted: boolean }) {
         fill={P.gold} stroke={P.dark1} strokeWidth={1} opacity={0.25}
       />
 
-      {/* Station label */}
-      <text x={mx} y={my + 62} textAnchor="middle" fill={P.dark1}
-        fontSize={13} fontWeight={700} fontFamily='"Inter", sans-serif'>Marketplace Network</text>
-      <text x={mx} y={my + 77} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Multi-vendor B2B &amp; B2C</text>
-      <text x={mx} y={my + 90} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>marketplace at scale</text>
-
-      {/* 5 seller nodes — symmetrically placed */}
+      {/* 5 seller nodes — repositioned to stay ABOVE the label area */}
       {[
-        { angle: -144, dist: 80 },
-        { angle: -72, dist: 80 },
-        { angle: 0, dist: 85 },
-        { angle: 72, dist: 80 },
-        { angle: 144, dist: 80 },
+        { angle: -150, dist: 90 },
+        { angle: -90, dist: 75 },
+        { angle: -30, dist: 90 },
+        { angle: 150, dist: 90 },
+        { angle: 30, dist: 90 },
       ].map((node, i) => {
         const rad = (node.angle * Math.PI) / 180;
         const nx = mx + Math.cos(rad) * node.dist;
-        const ny = my - 10 + Math.sin(rad) * node.dist * 0.42;
+        const ny = my - 15 + Math.sin(rad) * node.dist * 0.42;
         return (
           <g key={`sel${i}`}>
-            <line x1={mx} y1={my - 10} x2={nx} y2={ny}
+            <line x1={mx} y1={my - 15} x2={nx} y2={ny}
               stroke={P.gold} strokeWidth={1.2} strokeDasharray="4,3" opacity={0.4} />
             <circle cx={nx} cy={ny} r={7} fill={P.white} stroke={P.dark1} strokeWidth={1.2} />
             <circle cx={nx} cy={ny} r={3.5} fill={P.teal} />
           </g>
         );
       })}
+
+      {/* Station label — positioned well below the platform with white pill background */}
+      <rect x={mx - 105} y={my + 58} width={210} height={48} rx={8}
+        fill={P.warmBg} opacity={0.9} />
+      <text x={mx} y={my + 76} textAnchor="middle" fill={P.dark1}
+        fontSize={13} fontWeight={700} fontFamily='"Inter", sans-serif'>Marketplace Network</text>
+      <text x={mx} y={my + 91} textAnchor="middle" fill={P.dark3}
+        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Multi-vendor B2B &amp; B2C</text>
+      <text x={mx} y={my + 102} textAnchor="middle" fill={P.dark3}
+        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>marketplace at scale</text>
     </g>
   );
 }
@@ -475,7 +482,7 @@ function Connections() {
 }
 
 /* ═══════════════════════════════════════════════════════
-   FLOATING ACCENTS — symmetrical pairs
+   FLOATING ACCENTS — symmetrical pairs, repositioned to avoid label overlap
    ═══════════════════════════════════════════════════════ */
 function FloatingAccents() {
   return (
@@ -496,27 +503,29 @@ function FloatingAccents() {
           topColor={P.white} leftColor={P.offWhite} rightColor={P.cream} strokeW={1} />
       </g>
 
-      {/* Card pair — mid-area, mirrored */}
+      {/* Card pair — mid-area, mirrored — moved further out to avoid label overlap */}
       <g>
-        <Shadow cx={CX - 420} cy={380} rx={16} ry={6} />
-        <IsoBox cx={CX - 420} cy={370} w={26} d={18} h={4}
+        <Shadow cx={CX - 430} cy={400} rx={16} ry={6} />
+        <IsoBox cx={CX - 430} cy={390} w={26} d={18} h={4}
           topColor={P.white} leftColor={P.cream} rightColor={P.dark3} strokeW={1} />
-        <IsoBox cx={CX - 420} cy={366} w={24} d={16} h={3}
+        <IsoBox cx={CX - 430} cy={386} w={24} d={16} h={3}
           topColor={P.goldLt} leftColor={P.gold} rightColor={P.goldDk} strokeW={1} />
       </g>
       <g>
-        <Shadow cx={CX + 420} cy={380} rx={16} ry={6} />
-        <IsoBox cx={CX + 420} cy={370} w={26} d={18} h={4}
+        <Shadow cx={CX + 430} cy={400} rx={16} ry={6} />
+        <IsoBox cx={CX + 430} cy={390} w={26} d={18} h={4}
           topColor={P.white} leftColor={P.cream} rightColor={P.dark3} strokeW={1} />
-        <IsoBox cx={CX + 420} cy={366} w={24} d={16} h={3}
+        <IsoBox cx={CX + 430} cy={386} w={24} d={16} h={3}
           topColor={P.goldLt} leftColor={P.gold} rightColor={P.goldDk} strokeW={1} />
       </g>
 
-      {/* Symmetric data cubes — 4 cubes, 2 per side */}
-      <IsoBox cx={CX - 200} cy={520} w={10} d={10} h={10}
+      {/* Symmetric data cubes — moved away from label areas */}
+      {/* Left & right cubes moved to y=480 (between stations, not overlapping labels) */}
+      <IsoBox cx={CX - 210} cy={480} w={10} d={10} h={10}
         topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} strokeW={1} />
-      <IsoBox cx={CX + 200} cy={520} w={10} d={10} h={10}
+      <IsoBox cx={CX + 210} cy={480} w={10} d={10} h={10}
         topColor={P.goldLt} leftColor={P.goldDk} rightColor={P.gold} strokeW={1} />
+      {/* Upper cubes stay at y=340 — safe zone */}
       <IsoBox cx={CX - 250} cy={340} w={8} d={8} h={8}
         topColor={P.goldLt} leftColor={P.goldDk} rightColor={P.gold} strokeW={1} />
       <IsoBox cx={CX + 250} cy={340} w={8} d={8} h={8}
