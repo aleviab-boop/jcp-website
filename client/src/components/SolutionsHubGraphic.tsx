@@ -30,7 +30,7 @@ const P = {
 
 /* ─── Canvas ─── */
 const VW = 1100;
-const VH = 920; // increased from 870 to give more room for bottom taglines
+const VH = 1000; // increased to give generous room between graphics and taglines
 const CX = VW / 2; // 550 — exact center
 
 /* ─── Station data ─── */
@@ -256,18 +256,18 @@ function StorefrontStation({ highlighted }: { highlighted: boolean }) {
       <path d={`M ${sx + 46} ${sy - 30} Q ${sx + 50} ${sy - 40} ${sx + 54} ${sy - 30}`}
         fill="none" stroke={P.dark2} strokeWidth={1.5} />
 
-      {/* Small accent cube */}
-      <IsoBox cx={sx - 55} cy={sy + 5} w={9} d={9} h={9}
+      {/* Small accent cube — moved further from label area */}
+      <IsoBox cx={sx + 70} cy={sy - 15} w={9} d={9} h={9}
         topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} strokeW={1} />
 
-      {/* Station label — white pill background for readability */}
-      <rect x={sx - 95} y={sy + 60} width={190} height={48} rx={8}
+      {/* Station label — pushed well below platform with generous gap */}
+      <rect x={sx - 95} y={sy + 90} width={190} height={48} rx={8}
         fill={P.warmBg} opacity={0.9} />
-      <text x={sx} y={sy + 78} textAnchor="middle" fill={P.dark1}
+      <text x={sx} y={sy + 108} textAnchor="middle" fill={P.dark1}
         fontSize={13} fontWeight={700} fontFamily='"Inter", sans-serif'>D2C Storefront</text>
-      <text x={sx} y={sy + 93} textAnchor="middle" fill={P.dark3}
+      <text x={sx} y={sy + 123} textAnchor="middle" fill={P.dark3}
         fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Launch branded online stores</text>
-      <text x={sx} y={sy + 104} textAnchor="middle" fill={P.dark3}
+      <text x={sx} y={sy + 134} textAnchor="middle" fill={P.dark3}
         fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>with native checkout</text>
     </g>
   );
@@ -336,18 +336,18 @@ function AnalyticsStation({ highlighted }: { highlighted: boolean }) {
           fontSize={9} fontWeight={700} fontFamily="Inter, sans-serif">+24%</text>
       </g>
 
-      {/* Small accent cube */}
-      <IsoBox cx={ax + 55} cy={ay + 5} w={9} d={9} h={9}
+      {/* Small accent cube — moved further from label area */}
+      <IsoBox cx={ax - 70} cy={ay - 15} w={9} d={9} h={9}
         topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
 
-      {/* Station label — white pill background for readability */}
-      <rect x={ax - 95} y={ay + 60} width={190} height={48} rx={8}
+      {/* Station label — pushed well below platform with generous gap */}
+      <rect x={ax - 95} y={ay + 90} width={190} height={48} rx={8}
         fill={P.warmBg} opacity={0.9} />
-      <text x={ax} y={ay + 78} textAnchor="middle" fill={P.dark1}
+      <text x={ax} y={ay + 108} textAnchor="middle" fill={P.dark1}
         fontSize={13} fontWeight={700} fontFamily='"Inter", sans-serif'>Analytics Dashboard</text>
-      <text x={ax} y={ay + 93} textAnchor="middle" fill={P.dark3}
+      <text x={ax} y={ay + 123} textAnchor="middle" fill={P.dark3}
         fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Real-time insights &amp; AI</text>
-      <text x={ax} y={ay + 104} textAnchor="middle" fill={P.dark3}
+      <text x={ax} y={ay + 134} textAnchor="middle" fill={P.dark3}
         fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>forecasting for growth</text>
     </g>
   );
@@ -430,14 +430,14 @@ function MarketplaceStation({ highlighted }: { highlighted: boolean }) {
         );
       })}
 
-      {/* Station label — positioned well below the platform with white pill background */}
-      <rect x={mx - 105} y={my + 58} width={210} height={48} rx={8}
+      {/* Station label — pushed well below the building with generous gap */}
+      <rect x={mx - 105} y={my + 88} width={210} height={48} rx={8}
         fill={P.warmBg} opacity={0.9} />
-      <text x={mx} y={my + 76} textAnchor="middle" fill={P.dark1}
+      <text x={mx} y={my + 106} textAnchor="middle" fill={P.dark1}
         fontSize={13} fontWeight={700} fontFamily='"Inter", sans-serif'>Marketplace Network</text>
-      <text x={mx} y={my + 91} textAnchor="middle" fill={P.dark3}
+      <text x={mx} y={my + 121} textAnchor="middle" fill={P.dark3}
         fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Multi-vendor B2B &amp; B2C</text>
-      <text x={mx} y={my + 102} textAnchor="middle" fill={P.dark3}
+      <text x={mx} y={my + 132} textAnchor="middle" fill={P.dark3}
         fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>marketplace at scale</text>
     </g>
   );
@@ -519,13 +519,8 @@ function FloatingAccents() {
           topColor={P.goldLt} leftColor={P.gold} rightColor={P.goldDk} strokeW={1} />
       </g>
 
-      {/* Symmetric data cubes — moved away from label areas */}
-      {/* Left & right cubes moved to y=480 (between stations, not overlapping labels) */}
-      <IsoBox cx={CX - 210} cy={480} w={10} d={10} h={10}
-        topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} strokeW={1} />
-      <IsoBox cx={CX + 210} cy={480} w={10} d={10} h={10}
-        topColor={P.goldLt} leftColor={P.goldDk} rightColor={P.gold} strokeW={1} />
-      {/* Upper cubes stay at y=340 — safe zone */}
+      {/* Symmetric data cubes — positioned in safe zones away from all labels */}
+      {/* Upper cubes at y=340 — safe zone between hub and stations */}
       <IsoBox cx={CX - 250} cy={340} w={8} d={8} h={8}
         topColor={P.goldLt} leftColor={P.goldDk} rightColor={P.gold} strokeW={1} />
       <IsoBox cx={CX + 250} cy={340} w={8} d={8} h={8}

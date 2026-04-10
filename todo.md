@@ -1818,4 +1818,12 @@
 - [x] Reduced marquee rows from 5 to 4 to match smaller icon count
 - [x] Removed emoji from Commerce Channel pills (Headless Commerce, Smart POS, Smart Routing, AI Enrichment)
 - [x] Verified grid shows only real brand logos, no emoji clutter
+- [x] Checkpoint saved
+
+## Solutions Hub: Fix Tag/Graphic Overlap (Round 2)
+- [x] Move D2C Storefront and Analytics Dashboard labels further below their platforms (+30px offset)
+- [x] Ensure floating cubes don't collide with label text areas (removed lower cubes, repositioned accent cubes)
+- [x] Increase vertical spacing between station graphics and taglines
+- [x] Verify Marketplace Network label has clear space below its building
+- [x] Increased canvas height from 920 to 1000 for extra room
 - [ ] Checkpoint saved
