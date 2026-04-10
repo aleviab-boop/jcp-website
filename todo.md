@@ -1721,4 +1721,13 @@
 - [x] Progress bar indicator under active tab for auto-cycle timing
 - [x] Floating ambient particles in background
 - [x] Shine overlay on card hover
+- [x] Checkpoint saved
+
+## Commerce Channels: Improve 3D Effect Visibility
+- [x] Change card from white to dark glassmorphism style so tilt/shadows are visible against dark bg
+- [x] Change capabilities panel from white to dark glassmorphism style
+- [x] Add stronger glowing borders and edge highlights to card and panel
+- [x] Increase ambient glow intensity behind card/panel
+- [x] Updated pill badge to dark glassmorphism with blue border
+- [x] Updated text colors to light for readability on dark bg
 - [ ] Checkpoint saved

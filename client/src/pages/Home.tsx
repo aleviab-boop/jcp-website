@@ -2691,18 +2691,20 @@ function CommerceChannelsSection() {
         .cc-layout { flex-direction: column !important; }
         .cc-left-col { flex-direction: row !important; gap: 12px !important; justify-content: center !important; flex-wrap: wrap !important; }
         .cc-content-row { display: flex; align-items: flex-start; gap: 28px; width: 100%; justify-content: center; }
-        .cc-3d-card { transform-style: preserve-3d; will-change: transform; }
+        .cc-3d-card { transform-style: preserve-3d; will-change: transform; transition: transform 0.1s ease-out, box-shadow 0.3s ease; }
         .cc-3d-card .cc-card-shine {
           position: absolute; inset: 0; pointer-events: none; z-index: 2;
-          background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.06) 45%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.06) 55%, transparent 60%);
+          background: linear-gradient(105deg, transparent 30%, rgba(0,150,255,0.08) 40%, rgba(0,180,255,0.18) 50%, rgba(0,150,255,0.08) 60%, transparent 70%);
           opacity: 0; transition: opacity 0.3s;
+          border-radius: inherit;
         }
         .cc-3d-card:hover .cc-card-shine { opacity: 1; }
+        .cc-3d-card:hover { box-shadow: 0 0 40px rgba(0,87,255,0.25), 0 20px 60px rgba(0,0,0,0.5) !important; }
         .cc-panel-item {
           transition: all 0.2s ease;
         }
         .cc-panel-item:hover {
-          background: rgba(0,87,255,0.06) !important;
+          background: rgba(0,150,255,0.12) !important;
           transform: translateX(4px);
         }
         @media (max-width: 900px) {
@@ -2852,13 +2854,15 @@ function CommerceChannelsSection() {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 6,
-                    background: "#ffffff",
-                    color: "#0057FF",
+                    background: "rgba(0,87,255,0.15)",
+                    color: "#60a5fa",
                     borderRadius: 999,
                     padding: "6px 16px",
                     fontSize: 13,
                     fontWeight: 600,
-                    boxShadow: "0 4px 20px rgba(0,87,255,0.3), 0 0 0 1px rgba(0,87,255,0.1)",
+                    border: "1px solid rgba(0,120,255,0.4)",
+                    boxShadow: "0 4px 20px rgba(0,87,255,0.3), 0 0 30px rgba(0,120,255,0.15)",
+                    backdropFilter: "blur(12px)",
                   }}
                 >
                   {ch.pill}
@@ -2883,20 +2887,22 @@ function CommerceChannelsSection() {
               {/* Ambient glow behind card */}
               <div style={{
                 position: "absolute",
-                inset: -20,
-                borderRadius: 30,
-                background: "radial-gradient(ellipse at center, rgba(0,87,255,0.15) 0%, transparent 70%)",
-                filter: "blur(20px)",
+                inset: -30,
+                borderRadius: 40,
+                background: "radial-gradient(ellipse at center, rgba(0,87,255,0.35) 0%, rgba(0,150,255,0.15) 40%, transparent 70%)",
+                filter: "blur(30px)",
                 zIndex: -1,
                 pointerEvents: "none",
               }} />
 
               <div style={{
-                background: "#ffffff",
+                background: "linear-gradient(145deg, rgba(15,23,42,0.95) 0%, rgba(10,16,32,0.98) 100%)",
                 borderRadius: 20,
                 overflow: "hidden",
-                boxShadow: "0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.6)",
+                border: "1px solid rgba(0,120,255,0.3)",
+                boxShadow: "0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,120,255,0.15), inset 0 1px 0 rgba(255,255,255,0.05), 0 0 60px rgba(0,87,255,0.12)",
                 position: "relative",
+                backdropFilter: "blur(20px)",
               }}>
                 {/* Shine overlay */}
                 <div className="cc-card-shine" />
@@ -2974,7 +2980,7 @@ function CommerceChannelsSection() {
                       style={{
                         fontSize: 18,
                         fontWeight: 700,
-                        color: "#0f172a",
+                        color: "#e2e8f0",
                         margin: "0 0 16px",
                         lineHeight: 1.3,
                       }}
@@ -3035,10 +3041,10 @@ function CommerceChannelsSection() {
               {/* Panel ambient glow */}
               <div style={{
                 position: "absolute",
-                inset: -16,
-                borderRadius: 26,
-                background: "radial-gradient(ellipse at center, rgba(0,198,255,0.1) 0%, transparent 70%)",
-                filter: "blur(16px)",
+                inset: -24,
+                borderRadius: 32,
+                background: "radial-gradient(ellipse at center, rgba(0,198,255,0.3) 0%, rgba(0,120,255,0.12) 40%, transparent 70%)",
+                filter: "blur(24px)",
                 zIndex: -1,
                 pointerEvents: "none",
               }} />
@@ -3051,10 +3057,11 @@ function CommerceChannelsSection() {
                   exit={{ opacity: 0, y: -16, rotateX: 5 }}
                   transition={{ duration: 0.4, ease: "easeOut" }}
                   style={{
-                    background: "rgba(255,255,255,0.97)",
+                    background: "linear-gradient(145deg, rgba(15,23,42,0.95) 0%, rgba(10,16,32,0.98) 100%)",
                     borderRadius: 18,
                     overflow: "hidden",
-                    boxShadow: "0 20px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.1), inset 0 1px 0 rgba(255,255,255,0.8)",
+                    border: "1px solid rgba(0,150,255,0.25)",
+                    boxShadow: "0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,120,255,0.1), inset 0 1px 0 rgba(255,255,255,0.04), 0 0 40px rgba(0,150,255,0.08)",
                     padding: "20px 0",
                     backdropFilter: "blur(20px)",
                   }}
@@ -3066,7 +3073,7 @@ function CommerceChannelsSection() {
                     letterSpacing: "0.06em",
                     textTransform: "uppercase",
                     padding: "0 20px 12px",
-                    borderBottom: "1px solid rgba(0,87,255,0.1)",
+                    borderBottom: "1px solid rgba(0,120,255,0.2)",
                   }}>
                     {ch.panelTitle}
                   </div>
@@ -3082,15 +3089,15 @@ function CommerceChannelsSection() {
                         cursor: "default",
                       }}
                     >
-                      <span style={{ fontSize: 13, color: "#1e293b", fontWeight: 500 }}>{item.label}</span>
+                      <span style={{ fontSize: 13, color: "#cbd5e1", fontWeight: 500 }}>{item.label}</span>
                       <span style={{
                         fontSize: 11,
                         fontWeight: 600,
-                        color: item.highlight ? "#0057FF" : "#94a3b8",
-                        background: item.highlight ? "rgba(0,87,255,0.08)" : "transparent",
+                        color: item.highlight ? "#60a5fa" : "#64748b",
+                        background: item.highlight ? "rgba(0,120,255,0.15)" : "transparent",
                         borderRadius: 6,
                         padding: item.highlight ? "3px 10px" : "0",
-                        border: item.highlight ? "1px solid rgba(0,87,255,0.15)" : "none",
+                        border: item.highlight ? "1px solid rgba(0,120,255,0.3)" : "none",
                       }}>{item.meta}</span>
                     </div>
                   ))}
