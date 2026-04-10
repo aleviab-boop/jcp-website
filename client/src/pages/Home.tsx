@@ -2381,6 +2381,259 @@ function AICommerceDarkCard() {
   );
 }
 
+/* ── Enterprise Capabilities: Premium dark section ────────────── */
+function EnterpriseCapabilitiesSection() {
+  const ref = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setVisible(true); obs.unobserve(el); }
+    }, { threshold: 0.1 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const CAPS = [
+    {
+      icon: <Shield size={20} />,
+      color: '#818CF8',
+      bg: 'rgba(99,102,241,0.12)',
+      border: 'rgba(99,102,241,0.25)',
+      label: 'Enterprise Security',
+      body: 'SOC 2 Type II, PCI DSS Level 1, GDPR compliant. End-to-end encryption with regular penetration testing.',
+    },
+    {
+      icon: <Zap size={20} />,
+      color: '#60A5FA',
+      bg: 'rgba(96,165,250,0.12)',
+      border: 'rgba(96,165,250,0.25)',
+      label: 'Instant Scalability',
+      body: 'Microservices architecture handling 1B+ orders. Horizontally scalable to meet any traffic surge.',
+    },
+    {
+      icon: <Layers size={20} />,
+      color: '#A78BFA',
+      bg: 'rgba(167,139,250,0.12)',
+      border: 'rgba(167,139,250,0.25)',
+      label: 'Composable Architecture',
+      body: 'Modular, API-first design. Integrate with your existing stack or build entirely on JCP.',
+    },
+    {
+      icon: <Headphones size={20} />,
+      color: '#F472B6',
+      bg: 'rgba(244,114,182,0.12)',
+      border: 'rgba(244,114,182,0.25)',
+      label: '24/7 Expert Support',
+      body: 'Dedicated success managers, priority SLA response, and proactive monitoring for enterprise accounts.',
+    },
+    {
+      icon: <TrendingUp size={20} />,
+      color: '#34D399',
+      bg: 'rgba(52,211,153,0.12)',
+      border: 'rgba(52,211,153,0.25)',
+      label: 'Continuous Innovation',
+      body: '150+ new features shipped in 2025. Quarterly releases with zero-downtime deployments.',
+    },
+    {
+      icon: <Globe size={20} />,
+      color: '#FBBF24',
+      bg: 'rgba(251,191,36,0.12)',
+      border: 'rgba(251,191,36,0.25)',
+      label: 'India-First Platform',
+      body: "Built for India's unique commerce landscape — UPI, COD, regional languages, and hyperlocal delivery.",
+    },
+  ];
+
+  const JIO = 'var(--jio-font, "JioType", "Inter", sans-serif)';
+
+  return (
+    <section
+      ref={ref as React.Ref<HTMLElement>}
+      style={{
+        background: 'linear-gradient(160deg, #0d1117 0%, #0f1623 50%, #0d1117 100%)',
+        padding: '96px 0',
+        position: 'relative',
+        overflow: 'hidden',
+        fontFamily: JIO,
+      }}
+    >
+      {/* Ambient glow */}
+      <div style={{
+        position: 'absolute', top: '20%', left: '50%', transform: 'translateX(-50%)',
+        width: 800, height: 400, borderRadius: '50%',
+        background: 'radial-gradient(ellipse, rgba(99,102,241,0.08) 0%, transparent 70%)',
+        pointerEvents: 'none',
+      }} />
+      {/* Subtle top border */}
+      <div style={{
+        position: 'absolute', top: 0, left: 0, right: 0, height: 1,
+        background: 'linear-gradient(90deg, transparent, rgba(99,102,241,0.3), transparent)',
+      }} />
+      {/* Subtle bottom border */}
+      <div style={{
+        position: 'absolute', bottom: 0, left: 0, right: 0, height: 1,
+        background: 'linear-gradient(90deg, transparent, rgba(99,102,241,0.2), transparent)',
+      }} />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div
+          className="text-center mb-12"
+          style={{
+            opacity: visible ? 1 : 0,
+            transform: visible ? 'translateY(0)' : 'translateY(24px)',
+            transition: 'opacity 0.7s ease, transform 0.7s ease',
+          }}
+        >
+          <span
+            style={{
+              display: 'inline-block',
+              marginBottom: 14,
+              padding: '4px 14px',
+              borderRadius: 999,
+              fontSize: 11,
+              fontWeight: 600,
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase' as const,
+              color: '#818CF8',
+              background: 'rgba(99,102,241,0.12)',
+              border: '1px solid rgba(99,102,241,0.25)',
+              fontFamily: JIO,
+            }}
+          >
+            Why JCP
+          </span>
+          <h2
+            style={{
+              fontFamily: JIO,
+              fontSize: 'clamp(2rem, 3.5vw, 2.75rem)',
+              fontWeight: 500,
+              lineHeight: 1.15,
+              letterSpacing: '-0.025em',
+              color: '#FFFFFF',
+              marginBottom: 16,
+            }}
+          >
+            Built for enterprise commerce{' '}
+            <span style={{
+              background: 'linear-gradient(135deg, #818CF8, #34D399)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}>at India scale</span>
+          </h2>
+          <p
+            style={{
+              fontFamily: JIO,
+              fontSize: '1.0625rem',
+              lineHeight: 1.65,
+              color: 'rgba(255,255,255,0.5)',
+              maxWidth: 560,
+              margin: '0 auto',
+            }}
+          >
+            The platform trusted by 100+ enterprise brands to handle billions of transactions with 99.9% uptime.
+          </p>
+        </div>
+
+        {/* Interactive graphic */}
+        <div
+          style={{
+            opacity: visible ? 1 : 0,
+            transform: visible ? 'translateY(0)' : 'translateY(32px)',
+            transition: 'opacity 0.8s ease 0.1s, transform 0.8s ease 0.1s',
+            marginBottom: 0,
+          }}
+        >
+          <IsometricHeroScene />
+        </div>
+
+        {/* Feature cards */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: 16,
+            marginTop: 48,
+          }}
+        >
+          {CAPS.map((cap, i) => (
+            <div
+              key={cap.label}
+              style={{
+                background: 'rgba(255,255,255,0.03)',
+                border: '1px solid rgba(255,255,255,0.07)',
+                borderRadius: 16,
+                padding: '24px 24px',
+                display: 'flex',
+                flexDirection: 'column' as const,
+                gap: 12,
+                opacity: visible ? 1 : 0,
+                transform: visible ? 'translateY(0)' : 'translateY(24px)',
+                transition: `opacity 0.6s ease ${0.2 + i * 0.07}s, transform 0.6s ease ${0.2 + i * 0.07}s`,
+                cursor: 'default',
+              }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLDivElement).style.background = cap.bg;
+                (e.currentTarget as HTMLDivElement).style.borderColor = cap.border;
+                (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-3px)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLDivElement).style.background = 'rgba(255,255,255,0.03)';
+                (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(255,255,255,0.07)';
+                (e.currentTarget as HTMLDivElement).style.transform = 'translateY(0)';
+              }}
+            >
+              <div
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: 10,
+                  background: cap.bg,
+                  border: `1px solid ${cap.border}`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: cap.color,
+                  flexShrink: 0,
+                }}
+              >
+                {cap.icon}
+              </div>
+              <div>
+                <div
+                  style={{
+                    fontFamily: JIO,
+                    fontSize: '0.9375rem',
+                    fontWeight: 600,
+                    color: '#FFFFFF',
+                    letterSpacing: '-0.01em',
+                    marginBottom: 6,
+                  }}
+                >
+                  {cap.label}
+                </div>
+                <div
+                  style={{
+                    fontFamily: JIO,
+                    fontSize: '0.8125rem',
+                    lineHeight: 1.6,
+                    color: 'rgba(255,255,255,0.45)',
+                  }}
+                >
+                  {cap.body}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ── Hero Line Reveal: iventions-style translateY(110%) reveal ────────────── */
 function HeroLineReveal({ ready }: { ready: boolean }) {
   const LINES = [
@@ -3552,50 +3805,9 @@ export default function Home() {
       />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          RICH ICON — Platform capabilities (3-col, standard icons)
+          PREMIUM DARK — Platform capabilities (Why JCP)
          ══════════════════════════════════════════════════════════════════════ */}
-      <RichIconSection
-        label="Why JCP"
-        title="Built for enterprise commerce at India scale"
-        subtext="The platform trusted by 100+ enterprise brands to handle billions of transactions with 99.9% uptime."
-        heroGraphic={
-          <IsometricHeroScene />
-        }
-        hideCards
-        columnsPerRow={3}
-        cards={[
-          {
-            icon: <Shield style={{ width: 24, height: 24 }} />,
-            label: "Enterprise Security",
-            paragraph: "SOC 2 Type II, PCI DSS Level 1, GDPR compliant. End-to-end encryption with regular penetration testing.",
-          },
-          {
-            icon: <Zap style={{ width: 24, height: 24 }} />,
-            label: "Instant Scalability",
-            paragraph: "Microservices architecture handling 1B+ orders. Horizontally scalable to meet any traffic surge.",
-          },
-          {
-            icon: <Layers style={{ width: 24, height: 24 }} />,
-            label: "Composable Architecture",
-            paragraph: "Modular, API-first design. Integrate with your existing stack or build entirely on JCP.",
-          },
-          {
-            icon: <Headphones style={{ width: 24, height: 24 }} />,
-            label: "24/7 Expert Support",
-            paragraph: "Dedicated success managers, priority SLA response, and proactive monitoring for enterprise accounts.",
-          },
-          {
-            icon: <TrendingUp style={{ width: 24, height: 24 }} />,
-            label: "Continuous Innovation",
-            paragraph: "150+ new features shipped in 2025. Quarterly releases with zero-downtime deployments.",
-          },
-          {
-            icon: <Globe style={{ width: 24, height: 24 }} />,
-            label: "India-First Platform",
-            paragraph: "Built for India's unique commerce landscape — UPI, COD, regional languages, and hyperlocal delivery.",
-          },
-        ]}
-      />
+      <EnterpriseCapabilitiesSection />
 
 
       {/* ══════════════════════════════════════════════════════════════════════

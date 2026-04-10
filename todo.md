@@ -1612,3 +1612,11 @@
 - [x] Match Shopify layout: large dark card, floating screenshot panels, title + description below visual
 - [x] AICommerceDarkCard component: auto-cycling feature tabs, animated mockup panels, stat badges, progress bar
 - [x] Checkpoint saved and published
+
+## Redesign Enterprise Capabilities Section (Shopify-style Premium Dark)
+- [x] Replace RichIconSection (light/playful) with EnterpriseCapabilitiesSection (dark premium)
+- [x] Dark navy gradient background with ambient glow and subtle border lines
+- [x] Gradient heading: "at India scale" in indigo-to-teal gradient
+- [x] IsometricHeroScene SVG redesigned: dark mode palette, glowing accents, animated connection dots
+- [x] 6 feature cards: dark glass style, colored icon badges, hover lift + color fill effect
+- [x] Checkpoint saved and published
