@@ -1810,3 +1810,12 @@
 - [x] Repositioned seller nodes to stay above label area
 - [x] Increased canvas height to 920px for more bottom room
 - [ ] Checkpoint saved
+
+## Extension Marketplace: Remove Unnecessary Emoji Icons
+- [x] Identified 33 emoji placeholder tiles in Extension Ecosystem marquee grid
+- [x] Removed all SVG_EXTENSIONS emoji array and SvgTile component
+- [x] Kept only 28 real brand logos (Razorpay, PayU, Salesforce, SAP, etc.)
+- [x] Reduced marquee rows from 5 to 4 to match smaller icon count
+- [x] Removed emoji from Commerce Channel pills (Headless Commerce, Smart POS, Smart Routing, AI Enrichment)
+- [x] Verified grid shows only real brand logos, no emoji clutter
+- [ ] Checkpoint saved

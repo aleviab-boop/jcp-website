@@ -2446,7 +2446,7 @@ const CHANNEL_DATA = [
     label: "E-Commerce",
     icon: ShoppingCart,
     headline: "Build storefronts that convert",
-    pill: "🛒 Headless Commerce",
+    pill: "Headless Commerce",
     stat: "3.2×",
     statLabel: "avg. conversion lift",
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-KzpvWYrpm55jwTkTyKHpZf.webp",
@@ -2466,7 +2466,7 @@ const CHANNEL_DATA = [
     label: "In-Store",
     icon: Store,
     headline: "Bring digital intelligence to every store",
-    pill: "🏪 Smart POS",
+    pill: "Smart POS",
     stat: "40%",
     statLabel: "faster checkout",
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-instore-PPChmsRRdLG8wjc38vnMSt.webp",
@@ -2486,7 +2486,7 @@ const CHANNEL_DATA = [
     label: "Order Management",
     icon: Package,
     headline: "Orchestrate orders at enterprise scale",
-    pill: "📦 Smart Routing",
+    pill: "Smart Routing",
     stat: "99.2%",
     statLabel: "on-time delivery",
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ordermgmt-B8Pc6puRMzKgJede7CmRwP.webp",
@@ -2506,7 +2506,7 @@ const CHANNEL_DATA = [
     label: "Catalog",
     icon: Layers,
     headline: "Manage millions of products effortlessly",
-    pill: "🗂 AI Enrichment",
+    pill: "AI Enrichment",
     stat: "10×",
     statLabel: "faster time-to-shelf",
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-catalog-dCwZNo66oMfvLAdgqc9H22.webp",
@@ -4431,7 +4431,7 @@ export default function Home() {
             <div className="flex flex-wrap items-center justify-center gap-8 mt-8">
               {[
                 { icon: "⚡", text: "5-minute platform walkthrough" },
-                { icon: "🏪", text: "Real JioMart & Tira demos" },
+                { icon: "🏬", text: "Real JioMart & Tira demos" },
                 { icon: "🤖", text: "AI-powered commerce in action" },
               ].map((item) => (
                 <div key={item.text} className="flex items-center gap-2 text-sm" style={{ color: "var(--jio-color-body)" }}>

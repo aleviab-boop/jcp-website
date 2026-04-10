@@ -9,7 +9,7 @@ import { Link } from "wouter";
 const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ";
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   EXTENSION DATA — icons from JioCommerce, Fynd, and partner brands
+   EXTENSION DATA — real brand logos only
    ═══════════════════════════════════════════════════════════════════════════ */
 interface ExtIcon {
   name: string;
@@ -62,51 +62,6 @@ const EXTENSIONS: ExtIcon[] = [
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   SVG PLACEHOLDER ICONS — for extensions without real logos
-   ═══════════════════════════════════════════════════════════════════════════ */
-interface SvgExtIcon {
-  name: string;
-  emoji: string;
-  bg: string;
-  color: string;
-}
-
-const SVG_EXTENSIONS: SvgExtIcon[] = [
-  { name: "Loyalty Engine", emoji: "🎯", bg: "#ff6b35", color: "#fff" },
-  { name: "AR Try-On", emoji: "👓", bg: "#8b5cf6", color: "#fff" },
-  { name: "Gamification", emoji: "🎮", bg: "#ec4899", color: "#fff" },
-  { name: "Reviews", emoji: "⭐", bg: "#f59e0b", color: "#fff" },
-  { name: "Size Guide", emoji: "📏", bg: "#06b6d4", color: "#fff" },
-  { name: "Bulk Upload", emoji: "📦", bg: "#10b981", color: "#fff" },
-  { name: "Tax Engine", emoji: "🧾", bg: "#6366f1", color: "#fff" },
-  { name: "Fraud Shield", emoji: "🛡️", bg: "#ef4444", color: "#fff" },
-  { name: "SEO Tools", emoji: "🔍", bg: "#14b8a6", color: "#fff" },
-  { name: "Email Marketing", emoji: "📧", bg: "#8b5cf6", color: "#fff" },
-  { name: "SMS Gateway", emoji: "💬", bg: "#3b82f6", color: "#fff" },
-  { name: "Inventory Sync", emoji: "🔄", bg: "#f97316", color: "#fff" },
-  { name: "Returns Portal", emoji: "↩️", bg: "#64748b", color: "#fff" },
-  { name: "Live Commerce", emoji: "📹", bg: "#dc2626", color: "#fff" },
-  { name: "Coupons", emoji: "🏷️", bg: "#a855f7", color: "#fff" },
-  { name: "Warehouse", emoji: "🏭", bg: "#78716c", color: "#fff" },
-  { name: "Chatbot", emoji: "🤖", bg: "#0ea5e9", color: "#fff" },
-  { name: "Analytics+", emoji: "📊", bg: "#22c55e", color: "#fff" },
-  { name: "A/B Testing", emoji: "🧪", bg: "#e11d48", color: "#fff" },
-  { name: "Subscriptions", emoji: "🔁", bg: "#7c3aed", color: "#fff" },
-  { name: "Wishlist", emoji: "❤️", bg: "#f43f5e", color: "#fff" },
-  { name: "Gift Cards", emoji: "🎁", bg: "#059669", color: "#fff" },
-  { name: "Multi-Currency", emoji: "💱", bg: "#0284c7", color: "#fff" },
-  { name: "Translations", emoji: "🌐", bg: "#4f46e5", color: "#fff" },
-  { name: "PDF Invoice", emoji: "📄", bg: "#475569", color: "#fff" },
-  { name: "Social Proof", emoji: "🔥", bg: "#ea580c", color: "#fff" },
-  { name: "Product Bundles", emoji: "📦", bg: "#16a34a", color: "#fff" },
-  { name: "Referrals", emoji: "🤝", bg: "#2563eb", color: "#fff" },
-  { name: "Checkout+", emoji: "🛒", bg: "#9333ea", color: "#fff" },
-  { name: "Store Locator", emoji: "📍", bg: "#dc2626", color: "#fff" },
-  { name: "Push Notify", emoji: "🔔", bg: "#f59e0b", color: "#fff" },
-  { name: "Abandoned Cart", emoji: "🛒", bg: "#7c3aed", color: "#fff" },
-];
-
-/* ═══════════════════════════════════════════════════════════════════════════
    TILE COMPONENT
    ═══════════════════════════════════════════════════════════════════════════ */
 function IconTile({ ext }: { ext: ExtIcon }) {
@@ -126,18 +81,6 @@ function IconTile({ ext }: { ext: ExtIcon }) {
   );
 }
 
-function SvgTile({ ext }: { ext: SvgExtIcon }) {
-  return (
-    <div
-      className="flex-shrink-0 w-[60px] h-[60px] sm:w-[68px] sm:h-[68px] md:w-[76px] md:h-[76px] rounded-2xl overflow-hidden flex items-center justify-center shadow-lg shadow-black/20 border border-white/10"
-      style={{ backgroundColor: ext.bg }}
-      title={ext.name}
-    >
-      <span className="text-2xl sm:text-3xl">{ext.emoji}</span>
-    </div>
-  );
-}
-
 /* ═══════════════════════════════════════════════════════════════════════════
    MARQUEE ROW — infinite horizontal scroll
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -147,7 +90,7 @@ function MarqueeRow({
   speed = 40,
   blur = false,
 }: {
-  items: (ExtIcon | SvgExtIcon)[];
+  items: ExtIcon[];
   direction?: "left" | "right";
   speed?: number;
   blur?: boolean;
@@ -174,28 +117,23 @@ function MarqueeRow({
           },
         }}
       >
-        {doubled.map((ext, i) =>
-          "src" in ext ? (
-            <IconTile key={`${ext.name}-${i}`} ext={ext as ExtIcon} />
-          ) : (
-            <SvgTile key={`${ext.name}-${i}`} ext={ext as SvgExtIcon} />
-          )
-        )}
+        {doubled.map((ext, i) => (
+          <IconTile key={`${ext.name}-${i}`} ext={ext} />
+        ))}
       </motion.div>
     </div>
   );
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   BUILD ROWS — distribute icons across 5 rows with alternating directions
+   BUILD ROWS — distribute icons across 4 rows with alternating directions
    ═══════════════════════════════════════════════════════════════════════════ */
 function buildRows() {
-  const all: (ExtIcon | SvgExtIcon)[] = [...EXTENSIONS, ...SVG_EXTENSIONS];
   // Shuffle deterministically
-  const shuffled = [...all].sort((a, b) => a.name.localeCompare(b.name));
+  const shuffled = [...EXTENSIONS].sort((a, b) => a.name.localeCompare(b.name));
 
-  const rowCount = 5;
-  const rows: (ExtIcon | SvgExtIcon)[][] = Array.from({ length: rowCount }, () => []);
+  const rowCount = 4;
+  const rows: ExtIcon[][] = Array.from({ length: rowCount }, () => []);
 
   shuffled.forEach((item, i) => {
     rows[i % rowCount].push(item);
