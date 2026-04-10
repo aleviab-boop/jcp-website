@@ -1671,3 +1671,8 @@
 - [x] All images uploaded to CDN (compressed WebP format, 2752×1536px)
 - [x] CDN URLs wired into CHANNEL_TABS and AI_FEATURES arrays in Home.tsx (11 replacements)
 - [x] Checkpoint saved
+
+## Commerce Channels: Fix Channel Selector Button Label Overflow
+- [x] Fixed channel selector buttons — increased height to 80px, width to 72px, font size 8px with word-break and overflow-wrap
+- [x] All labels (E-Commerce, In-Store, Order Management, Catalog) now fit cleanly inside boxes
+- [x] Checkpoint saved

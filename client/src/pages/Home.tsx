@@ -2664,8 +2664,8 @@ function CommerceChannelsSection() {
                   key={c.id}
                   onClick={() => handleSelect(i)}
                   style={{
-                    width: 64,
-                    height: 64,
+                    width: 72,
+                    height: 80,
                     borderRadius: 16,
                     border: isActive
                       ? "1.5px solid rgba(0,87,255,0.6)"
@@ -2697,15 +2697,18 @@ function CommerceChannelsSection() {
                     }
                   }}
                 >
-                  <Icon size={20} color={isActive ? "#60a5fa" : "rgba(255,255,255,0.45)"} />
+                  <Icon size={18} color={isActive ? "#60a5fa" : "rgba(255,255,255,0.45)"} />
                   <span style={{
-                    fontSize: 9,
+                    fontSize: 8,
                     fontWeight: 600,
                     color: isActive ? "#93c5fd" : "rgba(255,255,255,0.35)",
                     textAlign: "center",
-                    lineHeight: 1.2,
-                    maxWidth: 52,
+                    lineHeight: 1.15,
+                    maxWidth: 60,
                     letterSpacing: "0.01em",
+                    wordBreak: "break-word" as const,
+                    overflowWrap: "break-word" as const,
+                    padding: "0 4px",
                   }}>{c.label}</span>
                 </button>
               );
