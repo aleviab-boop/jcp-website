@@ -1705,4 +1705,8 @@
 - [x] Replace both old extension/integration sections in Home.tsx with new ExtensionEcosystem component
 - [x] 28 real brand logos (Razorpay, Salesforce, Flipkart, etc.) + 32 emoji-based category icons
 - [x] Alternating scroll directions, blur on edge rows, gradient depth overlays
+- [x] Checkpoint saved
+
+## Bug Fix: Commerce Channel Buttons Stacking Vertically on Desktop
+- [x] Fix E-Commerce, In-Store, Order Management, Catalog buttons to display horizontally on desktop
 - [ ] Checkpoint saved

@@ -2611,10 +2611,12 @@ function CommerceChannelsSection() {
           0%, 100% { opacity: 0.08; }
           50% { opacity: 0.16; }
         }
+        .cc-layout { flex-direction: column !important; }
+        .cc-left-col { flex-direction: row !important; gap: 12px !important; justify-content: center !important; flex-wrap: wrap !important; }
+        .cc-content-row { display: flex; align-items: flex-start; gap: 28px; width: 100%; }
         @media (max-width: 900px) {
-          .cc-layout { flex-direction: column !important; }
-          .cc-left-col { flex-direction: row !important; gap: 10px !important; }
           .cc-right-panel { display: none !important; }
+          .cc-content-row { flex-direction: column !important; }
         }
       `}</style>
 
@@ -2644,18 +2646,18 @@ function CommerceChannelsSection() {
           }}>Every channel, one platform</h2>
         </motion.div>
 
-        {/* Main layout: left selector | center card | right panel */}
+        {/* Main layout: tabs on top, then card + panel side by side */}
         <div
           className="cc-layout"
-          style={{ display: "flex", alignItems: "center", gap: 28 }}
+          style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: 28 }}
         >
-          {/* LEFT: vertical channel selector */}
+          {/* TOP: horizontal channel selector */}
           <motion.div
             className="cc-left-col"
-            initial={{ opacity: 0, x: -30 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
+            initial={{ opacity: 0, y: -20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-            style={{ display: "flex", flexDirection: "column", gap: 12, flexShrink: 0 }}
+            style={{ display: "flex", flexDirection: "row", gap: 12, justifyContent: "center", flexWrap: "wrap" }}
           >
             {CHANNEL_DATA.map((c, i) => {
               const Icon = c.icon;
@@ -2665,9 +2667,9 @@ function CommerceChannelsSection() {
                   key={c.id}
                   onClick={() => handleSelect(i)}
                   style={{
-                    width: 72,
-                    height: 80,
-                    borderRadius: 16,
+                    minWidth: 120,
+                    height: 52,
+                    borderRadius: 14,
                     border: isActive
                       ? "1.5px solid rgba(0,87,255,0.6)"
                       : "1.5px solid rgba(0,87,255,0.2)",
@@ -2676,14 +2678,14 @@ function CommerceChannelsSection() {
                       : "rgba(255,255,255,0.04)",
                     boxShadow: isActive ? "0 0 16px rgba(0,87,255,0.45)" : "none",
                     display: "flex",
-                    flexDirection: "column",
+                    flexDirection: "row",
                     alignItems: "center",
                     justifyContent: "center",
-                    gap: 4,
+                    gap: 8,
                     cursor: "pointer",
                     transition: "all 0.2s ease",
-                    transform: isActive ? "scale(1.05)" : "scale(1)",
-                    padding: 0,
+                    transform: isActive ? "scale(1.03)" : "scale(1)",
+                    padding: "0 16px",
                   }}
                   onMouseEnter={e => {
                     if (!isActive) {
@@ -2700,22 +2702,19 @@ function CommerceChannelsSection() {
                 >
                   <Icon size={18} color={isActive ? "#60a5fa" : "rgba(255,255,255,0.45)"} />
                   <span style={{
-                    fontSize: 8,
+                    fontSize: 13,
                     fontWeight: 600,
-                    color: isActive ? "#93c5fd" : "rgba(255,255,255,0.35)",
-                    textAlign: "center",
-                    lineHeight: 1.15,
-                    maxWidth: 60,
+                    color: isActive ? "#93c5fd" : "rgba(255,255,255,0.45)",
+                    whiteSpace: "nowrap",
                     letterSpacing: "0.01em",
-                    wordBreak: "break-word" as const,
-                    overflowWrap: "break-word" as const,
-                    padding: "0 4px",
                   }}>{c.label}</span>
                 </button>
               );
             })}
           </motion.div>
 
+          {/* BOTTOM ROW: card + panel side by side */}
+          <div className="cc-content-row">
           {/* CENTER: floating product card */}
           <motion.div
             initial={{ opacity: 0, scale: 0.92 }}
@@ -2902,6 +2901,7 @@ function CommerceChannelsSection() {
               </motion.div>
             </AnimatePresence>
           </motion.div>
+          </div>{/* end cc-content-row */}
         </div>
 
         {/* Bottom: channel description */}
