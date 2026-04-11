@@ -22,6 +22,8 @@ interface AnimatedCounterProps {
   style?: React.CSSProperties;
   /** Whether to only trigger once (default true) */
   once?: boolean;
+  /** If true, start animation immediately without waiting for IntersectionObserver */
+  autoStart?: boolean;
 }
 
 /* ── Helpers ────────────────────────────────────────────────────────────────── */
@@ -168,10 +170,11 @@ export function AnimatedCounter({
   className = "",
   style,
   once = true,
+  autoStart = false,
 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [started, setStarted] = useState(false);
-  const hasTriggered = useRef(false);
+  const [started, setStarted] = useState(autoStart);
+  const hasTriggered = useRef(autoStart);
 
   const { prefix, number: targetNumber, decimals, suffix, hasComma } = useMemo(
     () => parseValue(value),
@@ -183,8 +186,9 @@ export function AnimatedCounter({
     [targetNumber, decimals, hasComma]
   );
 
-  // IntersectionObserver trigger
+  // IntersectionObserver trigger (skip if autoStart)
   useEffect(() => {
+    if (autoStart) return;
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
@@ -201,7 +205,7 @@ export function AnimatedCounter({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [once]);
+  }, [once, autoStart]);
 
   // Check reduced motion preference
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);

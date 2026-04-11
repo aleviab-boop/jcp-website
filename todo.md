@@ -1993,3 +1993,8 @@
 - [x] Large heading with turquoise gradient accent text
 - [x] Responsive 3-column bento grid with 2-col-span wide cards and 1-col standard cards
 - [x] Framer Motion animations with staggered reveal
+
+## Case Study Stats: Numbers Not Visible
+- [x] Fix case study / testimonial stats section where numeric values are not rendering (only suffixes like %, ×, +, mo visible)
+- [x] Root cause: gradient text (WebkitTextFillColor: transparent + backgroundClip: text) doesn't propagate through overflow:hidden RollingDigit spans
+- [x] Fix: replaced gradient text with solid color (#F5A920) on the metric value span
