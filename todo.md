@@ -2055,3 +2055,8 @@
 
 ## JioMart Logo in Isometric Monitor Screen
 - [x] Add JioMart logo inside the blue monitor screen of the isometric illustration
+
+## Replace JioMart Logo with JCP Logo on D2C Storefront Screen
+- [x] Upload JCP logo to CDN
+- [x] Replace JioMart logo with JCP logo in SolutionsHubGraphic.tsx
+- [x] Ensure proper alignment with isometric screen perspective

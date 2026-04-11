@@ -226,50 +226,36 @@ function StorefrontStation({ highlighted }: { highlighted: boolean }) {
       <IsoBox cx={sx - 5} cy={sy - 45} w={75} d={6} h={50}
         topColor={P.dark3} leftColor={P.purpleDk} rightColor={P.dark2} />
 
-      {/* JioMart logo on screen — positioned on the LEFT face (the large visible screen face) */}
+      {/* JCP logo on screen — positioned on the LEFT face (the large visible screen face) */}
       {(() => {
         const screenCx = sx - 5;
         const screenCy = sy - 45;
-        // Left face inset area for white background
+        // Left face inset area for white/light background
         const bgTL = iso(screenCx, screenCy, -75 / 2 + 4, 3, 46);
         const bgTR = iso(screenCx, screenCy, 75 / 2 - 4, 3, 46);
         const bgBR = iso(screenCx, screenCy, 75 / 2 - 4, 3, 5);
         const bgBL = iso(screenCx, screenCy, -75 / 2 + 4, 3, 5);
 
-        // Logo clip area — full screen face with small inset
-        const clipTL = iso(screenCx, screenCy, -75 / 2 + 6, 3, 44);
-        const clipTR = iso(screenCx, screenCy, 75 / 2 - 6, 3, 44);
-        const clipBR = iso(screenCx, screenCy, 75 / 2 - 6, 3, 7);
-        const clipBL = iso(screenCx, screenCy, -75 / 2 + 6, 3, 7);
-
-        // Parse coordinates
-        const parsePt = (pt: string) => {
-          const [x, y] = pt.split(',').map(Number);
-          return { x, y };
-        };
-        const ctl = parsePt(clipTL);
-        const ctr = parsePt(clipTR);
-        const cbr = parsePt(clipBR);
-        const cbl = parsePt(clipBL);
-
-        // Bounding box of the clip parallelogram
-        const minX = Math.min(ctl.x, ctr.x, cbr.x, cbl.x);
-        const maxX = Math.max(ctl.x, ctr.x, cbr.x, cbl.x);
-        const minY = Math.min(ctl.y, ctr.y, cbr.y, cbl.y);
-        const maxY = Math.max(ctl.y, ctr.y, cbr.y, cbl.y);
+        // Clip area matching the screen face
+        const clipTL = iso(screenCx, screenCy, -75 / 2 + 5, 3, 45);
+        const clipTR = iso(screenCx, screenCy, 75 / 2 - 5, 3, 45);
+        const clipBR = iso(screenCx, screenCy, 75 / 2 - 5, 3, 6);
+        const clipBL = iso(screenCx, screenCy, -75 / 2 + 5, 3, 6);
 
         // Center of the face for logo placement
-        const faceCenterX = (ctl.x + ctr.x + cbr.x + cbl.x) / 4;
-        const faceCenterY = (ctl.y + ctr.y + cbr.y + cbl.y) / 4;
+        const centerPt = iso(screenCx, screenCy, 0, 3, 25);
+        const [fcx, fcy] = centerPt.split(',').map(Number);
 
-        const clipId = 'jiomart-logo-clip';
+        const clipId = 'jcp-logo-clip';
+        // JCP logo is square — size it to fit nicely within the screen
+        const logoSz = 30;
 
         return (
           <g>
-            {/* White background on screen face */}
+            {/* Light background on screen face */}
             <polygon
               points={`${bgTL} ${bgTR} ${bgBR} ${bgBL}`}
-              fill="white" opacity={0.93}
+              fill="#f0f4f8" opacity={0.95}
             />
             {/* Clip path matching the screen face */}
             <defs>
@@ -277,13 +263,13 @@ function StorefrontStation({ highlighted }: { highlighted: boolean }) {
                 <polygon points={`${clipTL} ${clipTR} ${clipBR} ${clipBL}`} />
               </clipPath>
             </defs>
-            {/* Logo image — positioned at center of face, sized to be prominent */}
+            {/* JCP logo icon — centered on the face */}
             <image
-              href="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_e35d7f7b.png"
-              x={faceCenterX - 25}
-              y={faceCenterY - 9}
-              width={50}
-              height={18}
+              href="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo-icon_55ae7506.png"
+              x={fcx - logoSz / 2}
+              y={fcy - logoSz / 2}
+              width={logoSz}
+              height={logoSz}
               clipPath={`url(#${clipId})`}
               style={{ pointerEvents: 'none' }}
               preserveAspectRatio="xMidYMid meet"
