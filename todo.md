@@ -2076,3 +2076,7 @@
 
 ## Remove Subtitle Lines from Station Labels
 - [x] Remove description one-liners under D2C Storefront, Analytics Dashboard, and Marketplace Network labels
+
+## Make JCP Logo Background Transparent
+- [x] Remove background from JCP logo PNG to make it transparent
+- [x] Upload transparent logo and update SolutionsHubGraphic.tsx

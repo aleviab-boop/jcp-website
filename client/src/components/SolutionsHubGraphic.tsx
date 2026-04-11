@@ -255,7 +255,7 @@ function StorefrontStation({ highlighted }: { highlighted: boolean }) {
             </defs>
             {/* JCP logo icon — centered on the face */}
             <image
-              href="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo-icon_55ae7506.png"
+              href="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo-icon-transparent_cc20fb8b.png"
               x={fcx - logoSz / 2}
               y={fcy - logoSz / 2}
               width={logoSz}
