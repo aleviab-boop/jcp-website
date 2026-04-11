@@ -1851,9 +1851,4 @@
 - [x] Fix half-visible icons: overflow hidden on container only, mask-image edge fade
 - [x] All icons fully visible with 72px/80px consistent sizing
 - [x] Pause on hover for interactivity
-- [x] Checkpoint saved
-
-## Remove Why JCP Cards Section
-- [x] Remove EnterpriseCapabilitiesSection component and its usage from Home.tsx
-- [x] Function renamed to _REMOVED suffix to keep code clean
 - [ ] Checkpoint saved
