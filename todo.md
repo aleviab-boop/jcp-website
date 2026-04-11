@@ -1975,4 +1975,9 @@
 
 ## Hero Section: Bottom Gradient Fade into Logo Strip
 - [x] Updated bottom gradient overlay: transparent → dark navy → #EEF0FB, height increased from 48 to 64 (h-64)
+- [x] Checkpoint saved
+
+## Platform Steps Section: Update Header & Add Subheader
+- [x] Replaced "It's easy to start selling" with "Go live in days, not months"
+- [x] Added subheader: "JCP gives India's fastest-growing brands everything they need to launch, sell, and scale — from a unified catalog to Jio Pay checkout, all on one platform."
 - [ ] Checkpoint saved

@@ -3793,15 +3793,31 @@ function ShopifyPlatformSteps() {
           initial={{ opacity: 0, y: 30 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, ease: EASE }}
-          className="text-center font-light tracking-tight mb-20"
+          className="text-center font-light tracking-tight mb-4"
           style={{
             fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
             fontSize: "clamp(2rem, 4.5vw, 3.5rem)",
             color: "#e5e5e5",
           }}
         >
-          It's easy to start selling
+          Go live in days, not months
         </motion.h2>
+
+        {/* Subheader */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={visible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
+          className="text-center mb-16 max-w-2xl mx-auto"
+          style={{
+            fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
+            fontSize: "clamp(1rem, 1.8vw, 1.125rem)",
+            color: "rgba(229,229,229,0.6)",
+            lineHeight: 1.65,
+          }}
+        >
+          JCP gives India's fastest-growing brands everything they need to launch, sell, and scale — from a unified catalog to Jio Pay checkout, all on one platform.
+        </motion.p>
 
         {/* Two-column layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
