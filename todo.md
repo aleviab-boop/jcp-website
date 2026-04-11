@@ -2080,3 +2080,8 @@
 ## Make JCP Logo Background Transparent
 - [x] Remove background from JCP logo PNG to make it transparent
 - [x] Upload transparent logo and update SolutionsHubGraphic.tsx
+
+## Match jiocommerce.io Favicon, Description, and Logo
+- [x] Copy favicon from jiocommerce.io
+- [x] Match meta description from jiocommerce.io
+- [x] Match header logo style from jiocommerce.io
