@@ -5429,6 +5429,12 @@ export default function Home() {
 
         </div>
       </section>
+
+      {/* ══════════════════════════════════════════════════════════════════════
+          POWERING COMMERCE ACROSS RELIANCE RETAIL — Lottie wheel diagram
+         ══════════════════════════════════════════════════════════════════════ */}
+      <PoweringCommerceRelianceRetail />
+
       {/* ══════════════════════════════════════════════════════════════════════
           LOGO STRIP — Trusted brands marquee
          ══════════════════════════════════════════════════════════════════════ */}
@@ -5597,11 +5603,6 @@ export default function Home() {
           PLATFORM OVERVIEW — Shopify-inspired channel cards grid
          ══════════════════════════════════════════════════════════════════════ */}
       <PlatformOverviewChannels />
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          POWERING COMMERCE ACROSS RELIANCE RETAIL — Lottie wheel diagram
-         ══════════════════════════════════════════════════════════════════════ */}
-      <PoweringCommerceRelianceRetail />
 
       {/* ══════════════════════════════════════════════════════════════════════
           EXTENSION ECOSYSTEM — Shopify-style scrolling marquee grid

@@ -2007,3 +2007,6 @@
 - [x] Placed between PlatformOverviewChannels and ExtensionEcosystem sections
 - [x] White background, bold heading, max-w-7xl animated wheel diagram with brand logos
 - [x] Verified rendering — animation plays with all segments and brand logos visible
+
+## Reposition Powering Commerce Section
+- [x] Move "Powering Commerce across Reliance Retail" section to just below the hero banner
