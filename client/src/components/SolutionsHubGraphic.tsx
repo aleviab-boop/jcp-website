@@ -31,6 +31,7 @@ const P = {
 /* ─── Canvas ─── */
 const VW = 1100;
 const VH = 830; // tightened to reduce whitespace above and below the graphic
+const VY = 120; // viewBox top offset — crops empty space above the content
 const CX = VW / 2; // 550 — exact center
 
 /* ─── Station data ─── */
@@ -581,7 +582,7 @@ export default function SolutionsHubGraphic() {
       style={{ position: "relative", width: "100%", maxWidth: 1100, margin: "0 auto" }}
     >
       <svg
-        viewBox={`0 0 ${VW} ${VH}`}
+        viewBox={`0 ${VY} ${VW} ${VH - VY}`}
         width="100%"
         height="auto"
         style={{ display: "block" }}
@@ -615,7 +616,7 @@ export default function SolutionsHubGraphic() {
           style={{
             position: "absolute",
             left: s.hitArea.x * scale,
-            top: s.hitArea.y * scale,
+            top: (s.hitArea.y - VY) * scale,
             width: s.hitArea.w * scale,
             height: s.hitArea.h * scale,
             cursor: "pointer",
@@ -628,7 +629,7 @@ export default function SolutionsHubGraphic() {
       {STATIONS.map((s) => {
         const visible = activeStation === s.id;
         const ax = s.tooltipAnchor.x * scale;
-        const ay = s.tooltipAnchor.y * scale;
+        const ay = (s.tooltipAnchor.y - VY) * scale;
 
         let left: number, top: number;
         if (s.tooltipSide === "right") {

@@ -1915,4 +1915,8 @@
 
 ## Solutions Section: Fix Excessive Whitespace
 - [x] Reduce top/bottom padding around the Solutions Hub isometric graphic (VH 1000→830, py-14→py-8)
+- [x] Checkpoint saved
+
+## Solutions Section: Fix Remaining Top Whitespace
+- [x] Crop SVG viewBox to start at y=120 (where content begins) instead of y=0
 - [ ] Checkpoint saved
