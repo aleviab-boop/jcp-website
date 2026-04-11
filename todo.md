@@ -1993,3 +1993,8 @@
 - [x] Powering Commerce across Reliance Retail Lottie animation section
 - [x] Redesign Platform Overview hub as isometric 3D graphic with meaningful elements only
 - [x] Checkpoint saved
+
+## Platform Overview: Shopify-style split layout redesign
+- [ ] Redesign with light top (headline + subtitle) + dark bottom (3D isometric cubes graphic)
+- [ ] Colourful cubes for each commerce channel around central JCP hub
+- [ ] Checkpoint saved
