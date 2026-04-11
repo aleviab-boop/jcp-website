@@ -134,7 +134,7 @@
   --jio-avatar-size-desktop: 64px;
   --jio-avatar-size-mobile: 56px;
   /* Light theme — JioCommerce brand palette */
-  --background: oklch(0.966 0.007 264);  /* #EEF0FB lavender-blue tint */
+  --background: oklch(0.960 0.010 264);  /* #EEEEF8 soft lavender-white */
   --foreground: oklch(0.033 0.000 296.8);
   --card: oklch(0.976 0.007 264);
   --card-foreground: oklch(0.033 0.000 296.8);
@@ -855,12 +855,8 @@
     z-index: -3;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 50% 40% at 15% 10%, rgba(0, 87, 255, 0.06) 0%, transparent 70%),
-      radial-gradient(ellipse 45% 35% at 85% 25%, rgba(59, 130, 246, 0.05) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 50% at 50% 60%, rgba(0, 198, 255, 0.04) 0%, transparent 70%),
-      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(0, 65, 204, 0.04) 0%, transparent 70%),
-      radial-gradient(ellipse 35% 35% at 20% 85%, rgba(0, 87, 255, 0.03) 0%, transparent 70%),
-      linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 50%, #F0F5FF 100%);
+      /* Flat lavender-white — matches user's colour swatch */
+      #EEEEF8;
   }
 
   /* Animated floating orbs behind content */
@@ -2533,4 +2529,50 @@
   );
   background-size: 300% 300%;
   animation: jcpBorderShimmer 4s ease infinite;
+}
+
+/* ─── Shopify-style Section Cards ───────────────────────────────────────────
+   Every homepage section floats as a rounded card above the lavender-white
+   page background, exactly like Shopify's marketing pages.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Base card shell — light sections (white/near-white content) */
+.shopify-section {
+  margin: 0 12px 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.9) inset,
+    0 2px 8px rgba(0,0,0,0.04),
+    0 8px 24px rgba(0,0,0,0.05);
+}
+
+/* Dark card shell — dark navy sections */
+.shopify-section-dark {
+  margin: 0 12px 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.18),
+    0 8px 32px rgba(0,0,0,0.22),
+    0 0 0 1px rgba(255,255,255,0.04) inset;
+}
+
+/* Responsive: full-width on mobile, 8px margin on small screens */
+@media (max-width: 640px) {
+  .shopify-section,
+  .shopify-section-dark {
+    margin: 0 6px 8px;
+    border-radius: 14px;
+  }
+}
+
+/* First section (hero) — no top margin, flush with nav */
+.shopify-section:first-of-type,
+.shopify-section-dark:first-of-type {
+  margin-top: 0;
 }

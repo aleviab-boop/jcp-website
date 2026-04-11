@@ -714,7 +714,7 @@ function PlatformInAction() {
   const tab = DEMO_TABS[activeTab];
 
   return (
-    <ScrollReveal id="platform-demo" className="py-14 md:py-20 glass-section-purple section-3d-block section-dark">
+    <ScrollReveal id="platform-demo" className="py-14 md:py-20 shopify-section-dark" style={{ background: 'linear-gradient(135deg, #0a1628 0%, #0d1f35 100%)' }}>
       <div className="container" ref={sectionRef}>
         {/* Section header */}
         <div className="text-center mb-12">
@@ -1315,7 +1315,7 @@ function EnterpriseReadyShopify() {
   return (
     <section
       ref={sectionRef as React.Ref<HTMLElement>}
-      className="section-3d-block section-dark"
+      className="shopify-section-dark"
       style={{
         background: 'linear-gradient(145deg, #020818 0%, #040d24 40%, #020d1e 100%)',
         padding: 'clamp(64px, 8vw, 120px) 0',
@@ -2543,11 +2543,10 @@ function AICommerceDarkCard() {
   return (
     <section
       ref={ref}
-      className="section-3d-block section-dark"
+      className="shopify-section-dark"
       style={{
         background: "linear-gradient(135deg, #0a1628 0%, #0d2137 40%, #0f1f2e 70%, #0c1a2e 100%)",
         padding: "0 16px",
-        margin: "60px 0",
       }}
     >
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 0" }}>
@@ -3102,7 +3101,7 @@ function CommerceChannelsSection() {
     <section
       ref={sectionRef}
       id="channels"
-      className="section-3d-block section-dark"
+      className="shopify-section-dark"
       style={{
         background: "#080e1a",
         padding: "80px 24px",
@@ -3787,7 +3786,7 @@ function ShopifyPlatformSteps() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden section-3d-block section-dark"
+      className="relative overflow-hidden shopify-section-dark"
       style={{ background: "linear-gradient(180deg, #0a0a0f 0%, #111118 100%)" }}
     >
       <div className="max-w-7xl mx-auto px-6 py-28 lg:py-36">
@@ -4033,7 +4032,7 @@ function EnterpriseCapabilitiesSection() {  const ref = useRef<HTMLElement>(null
   return (
     <section
       ref={ref as React.Ref<HTMLElement>}
-      className="why-jcp-section section-3d-block section-dark"
+      className="why-jcp-section shopify-section-dark"
       style={{
         padding: '96px 0',
         fontFamily: JIO,
@@ -4363,7 +4362,7 @@ function StatGrid() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useFMInView(ref, { once: true, amount: 0.3 });
   return (
-    <div ref={ref} className="grid grid-cols-2 md:grid-cols-4 glass-panel" style={{ borderTop: '1px solid rgba(255,255,255,0.5)', borderBottom: '1px solid rgba(255,255,255,0.3)' }}>
+    <div ref={ref} className="grid grid-cols-2 md:grid-cols-4 shopify-section" style={{ background: '#FFFFFF', borderTop: '1px solid rgba(0,0,0,0.06)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
       {HERO_STATS.map((s, i) => (
         <motion.div
           key={s.label}
@@ -4604,7 +4603,7 @@ function ScrollStorySection() {
   const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <div ref={containerRef} id="scroll-story" className="relative glass-section-teal section-3d-block section-light">
+    <div ref={containerRef} id="scroll-story" className="relative shopify-section" style={{ background: '#FFFFFF' }}>
       <div className="py-16">
         {/* Subtle background blobs */}
         <motion.div className="absolute inset-0 pointer-events-none" style={{ y: bgY }}>
@@ -4756,7 +4755,7 @@ function WhatsNewSection() {
   const goTo = (idx: number) => setSlideIndex(Math.max(0, Math.min(idx, totalPages - 1)));
 
   return (
-    <ScrollReveal id="editions" className="py-14 md:py-20 relative overflow-hidden glass-section-purple section-3d-block section-dark">
+    <ScrollReveal id="editions" className="py-14 md:py-20 relative overflow-hidden shopify-section" style={{ background: '#FFFFFF' }}>
       {/* Decorative blobs */}
       <div className="liquis-blob liquis-blob-indigo" style={{ width: 500, height: 500, top: "-20%", left: "5%", opacity: 0.06, filter: "blur(100px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
       <div className="liquis-blob liquis-blob-violet" style={{ width: 350, height: 350, bottom: "-10%", right: "5%", opacity: 0.05, filter: "blur(80px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
@@ -5162,7 +5161,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           LOGO STRIP — Trusted brands marquee
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="logo-strip" className="py-10 md:py-16 border-y overflow-hidden section-3d-block section-light" style={{ borderColor: "rgba(0,0,0,0.06)", background: "linear-gradient(180deg, #EEF0FB 0%, #EEF0FB 100%)", boxShadow: "inset 0 1px 0 rgba(0,87,255,0.06), inset 0 -1px 0 rgba(0,87,255,0.06)" }}>
+      <ScrollReveal id="logo-strip" className="py-10 md:py-16 overflow-hidden shopify-section" style={{ background: "#FFFFFF" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
           <motion.span
             initial={{ opacity: 0, y: -20, scale: 0.9 }}
@@ -5216,7 +5215,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           VIDEO — Platform intro video
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="platform-video" className="py-14 md:py-24 relative overflow-hidden section-3d-block section-light" style={{ background: "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,87,255,0.05) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 90% 100%, rgba(0,198,255,0.04) 0%, transparent 60%), #EEF0FB" }}>
+      <ScrollReveal id="platform-video" className="py-14 md:py-24 relative overflow-hidden shopify-section" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(0,87,255,0.06) 1px, transparent 0)", backgroundSize: "40px 40px" }} />
         <div className="container relative">
           <div className="text-center mb-12">
@@ -5287,7 +5286,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           SOLUTIONS HUB — Isometric graphic with JCP at center
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="solutions" className="py-8 md:py-14 section-3d-block section-light" style={{ background: "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0,87,255,0.04) 0%, transparent 60%), #EEF0FB" }}>
+      <ScrollReveal id="solutions" className="py-8 md:py-14 shopify-section" style={{ background: "#FFFFFF" }}>
         <div className="container">
           <div className="text-center mb-6">
             <span className="liquis-chapter-label block mb-3">Solutions</span>
@@ -5446,7 +5445,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           BLOG — Latest articles from the JCP team
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="blog" className="py-14 md:py-24 section-3d-block section-light" style={{ background: "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,87,255,0.04) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 100% 100%, rgba(0,198,255,0.03) 0%, transparent 60%), #EEF0FB" }}>
+      <ScrollReveal id="blog" className="py-14 md:py-24 shopify-section" style={{ background: "#FFFFFF" }}>
         <div className="container">
           <div className="flex items-end justify-between mb-10">
             <div>

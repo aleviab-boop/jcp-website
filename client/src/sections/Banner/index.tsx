@@ -77,7 +77,7 @@ export function Banner(props: BannerProps) {
   };
 
   return (
-    <section ref={sectionRef} style={{ padding: device === 'mobile' ? '24px 16px' : '40px 24px', fontFamily: F }}>
+    <section ref={sectionRef} className={isDark ? 'shopify-section-dark' : 'shopify-section'} style={{ padding: device === 'mobile' ? '24px 16px' : '40px 24px', fontFamily: F }}>
       <div className="max-w-7xl mx-auto">
         <div
           className={`overflow-hidden ${gradient ? 'gradient-bg-anim' : ''}`}
