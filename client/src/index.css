@@ -2367,26 +2367,17 @@
 .section-3d-block {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
 }
 
 /* Light section 3D block (lavender-blue bg sections) */
 .section-3d-block.section-light {
-  box-shadow:
-    0 -3px 0 0 rgba(0, 87, 255, 0.22),
-    0 -12px 40px -4px rgba(0, 87, 255, 0.14),
-    0 12px 48px -6px rgba(0, 0, 0, 0.18),
-    0 3px 0 0 rgba(0, 87, 255, 0.16) inset;
   border-top: 3px solid rgba(0, 87, 255, 0.20);
   border-bottom: 3px solid rgba(0, 87, 255, 0.14);
 }
 
 /* Dark section 3D block (navy bg sections) */
 .section-3d-block.section-dark {
-  box-shadow:
-    0 -4px 0 0 rgba(0, 87, 255, 0.45),
-    0 -16px 56px -4px rgba(0, 87, 255, 0.28),
-    0 16px 64px -6px rgba(0, 0, 0, 0.70),
-    0 4px 0 0 rgba(255, 255, 255, 0.08) inset;
   border-top: 3px solid rgba(0, 87, 255, 0.40);
   border-bottom: 3px solid rgba(0, 0, 0, 0.50);
 }

@@ -1965,4 +1965,10 @@
 - [x] Increased pseudo-element heights: dark top 3px→8px, dark bottom 3px→6px, light top 2px→6px, light bottom 2px→5px
 - [x] Boosted box-shadow spread and opacity significantly for stronger depth effect
 - [x] Added filter: blur(1px) to pseudo-elements for a soft glowing edge
+- [x] Checkpoint saved
+
+## Global: Remove White Gap Between Sections
+- [x] Removed outward box-shadow spreads that were causing white gap between sections
+- [x] Added overflow:hidden to .section-3d-block base to clip any bleed
+- [x] Kept border-top/bottom and pseudo-element glow lines for 3D edge effect
 - [ ] Checkpoint saved
