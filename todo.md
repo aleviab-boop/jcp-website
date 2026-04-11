@@ -1843,4 +1843,12 @@
 - [x] Give cards 3D premium shadow look (layered box-shadows, top-edge highlight, depth)
 - [x] Cards lift 8px on hover with intensified shadow
 - [x] Verify visual quality and performance
+- [x] Checkpoint saved
+
+## Extension Ecosystem: Marquee Smooth Scroll Fix
+- [x] Fix jerky marquee animation (pure CSS marquee-left/right keyframes, linear infinite)
+- [x] Ensure seamless loop: tripled icon set, shift by -33.333% per cycle
+- [x] Fix half-visible icons: overflow hidden on container only, mask-image edge fade
+- [x] All icons fully visible with 72px/80px consistent sizing
+- [x] Pause on hover for interactivity
 - [ ] Checkpoint saved

@@ -14,7 +14,7 @@ const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdk
 interface ExtIcon {
   name: string;
   src: string;
-  bg: string; // background color for the icon tile
+  bg: string;
 }
 
 const EXTENSIONS: ExtIcon[] = [
@@ -67,78 +67,80 @@ const EXTENSIONS: ExtIcon[] = [
 function IconTile({ ext }: { ext: ExtIcon }) {
   return (
     <div
-      className="flex-shrink-0 w-[60px] h-[60px] sm:w-[68px] sm:h-[68px] md:w-[76px] md:h-[76px] rounded-2xl overflow-hidden flex items-center justify-center shadow-lg shadow-black/20 border border-white/10"
+      className="flex-shrink-0 w-[72px] h-[72px] sm:w-[80px] sm:h-[80px] rounded-2xl overflow-hidden flex items-center justify-center shadow-lg shadow-black/30 border border-white/10"
       style={{ backgroundColor: ext.bg }}
       title={ext.name}
     >
       <img
         src={ext.src}
         alt={ext.name}
-        className="w-[80%] h-[80%] object-contain"
+        className="w-[78%] h-[78%] object-contain"
         loading="lazy"
+        draggable={false}
       />
     </div>
   );
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   MARQUEE ROW — infinite horizontal scroll
+   CSS MARQUEE ROW — pure CSS animation for buttery smooth scroll
+   Key fix: duplicate items 3× so there's always content filling the viewport,
+   and use CSS animation with translateX(-33.333%) to loop seamlessly.
    ═══════════════════════════════════════════════════════════════════════════ */
 function MarqueeRow({
   items,
   direction = "left",
-  speed = 40,
-  blur = false,
+  duration = 40,
+  dimmed = false,
 }: {
   items: ExtIcon[];
   direction?: "left" | "right";
-  speed?: number;
-  blur?: boolean;
+  duration?: number;
+  dimmed?: boolean;
 }) {
-  // Double the items for seamless loop
-  const doubled = useMemo(() => [...items, ...items], [items]);
-  const totalWidth = items.length * 88; // approximate width per tile + gap
+  // Triple the items: 3 copies means we always have content in view
+  // We animate by exactly -1/3 (one copy width), then reset — seamless
+  const tripled = useMemo(() => [...items, ...items, ...items], [items]);
+
+  const animClass = direction === "left" ? "marquee-left" : "marquee-right";
 
   return (
     <div
-      className={`relative overflow-hidden ${blur ? "opacity-40 blur-[1px]" : ""}`}
-      style={{ maskImage: "linear-gradient(to right, transparent, black 4%, black 96%, transparent)" }}
+      className="relative overflow-hidden"
+      style={{
+        // Fade edges for a polished look
+        WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+        maskImage: "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+      }}
     >
-      <motion.div
-        className="flex gap-3 sm:gap-4"
-        animate={{
-          x: direction === "left" ? [0, -totalWidth] : [-totalWidth, 0],
+      <div
+        className={`flex gap-3 sm:gap-4 ${animClass} ${dimmed ? "opacity-50" : "opacity-100"}`}
+        style={{
+          // width is auto — let content determine it
+          // animation-duration drives speed
+          animationDuration: `${duration}s`,
+          // Pause on hover for interactivity
+          willChange: "transform",
         }}
-        transition={{
-          x: {
-            duration: speed,
-            repeat: Infinity,
-            ease: "linear",
-          },
-        }}
+        onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.animationPlayState = "paused"; }}
+        onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.animationPlayState = "running"; }}
       >
-        {doubled.map((ext, i) => (
+        {tripled.map((ext, i) => (
           <IconTile key={`${ext.name}-${i}`} ext={ext} />
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   BUILD ROWS — distribute icons across 4 rows with alternating directions
+   BUILD ROWS — distribute icons across 4 rows
    ═══════════════════════════════════════════════════════════════════════════ */
-function buildRows() {
-  // Shuffle deterministically
-  const shuffled = [...EXTENSIONS].sort((a, b) => a.name.localeCompare(b.name));
-
+function buildRows(): ExtIcon[][] {
+  const sorted = [...EXTENSIONS].sort((a, b) => a.name.localeCompare(b.name));
   const rowCount = 4;
   const rows: ExtIcon[][] = Array.from({ length: rowCount }, () => []);
-
-  shuffled.forEach((item, i) => {
-    rows[i % rowCount].push(item);
-  });
-
+  sorted.forEach((item, i) => rows[i % rowCount].push(item));
   return rows;
 }
 
@@ -158,7 +160,7 @@ export function ExtensionEcosystem() {
         background: "linear-gradient(180deg, #020617 0%, #0a0f1e 40%, #0a0f1e 60%, #020617 100%)",
       }}
     >
-      {/* Content overlay — text on top-left */}
+      {/* Text content */}
       <div className="relative z-10 container mx-auto px-4 mb-12 md:mb-16">
         <motion.div
           className="max-w-xl"
@@ -201,29 +203,27 @@ export function ExtensionEcosystem() {
         </motion.div>
       </div>
 
-      {/* Scrolling icon grid */}
-      <div className="relative z-0 space-y-3 sm:space-y-4">
+      {/* Scrolling icon grid — no z-index clipping */}
+      <div className="space-y-3 sm:space-y-4">
         {rows.map((row, i) => (
           <MarqueeRow
             key={i}
             items={row}
             direction={i % 2 === 0 ? "left" : "right"}
-            speed={35 + i * 5}
-            blur={i === 0 || i === rows.length - 1}
+            duration={30 + i * 8}
+            dimmed={i === 0 || i === rows.length - 1}
           />
         ))}
       </div>
 
-      {/* Gradient overlays for depth */}
+      {/* Top/bottom depth fades */}
       <div className="absolute inset-0 pointer-events-none z-[5]">
-        {/* Top fade */}
         <div
-          className="absolute top-0 left-0 right-0 h-32"
+          className="absolute top-0 left-0 right-0 h-28"
           style={{ background: "linear-gradient(to bottom, #020617, transparent)" }}
         />
-        {/* Bottom fade */}
         <div
-          className="absolute bottom-0 left-0 right-0 h-32"
+          className="absolute bottom-0 left-0 right-0 h-28"
           style={{ background: "linear-gradient(to top, #020617, transparent)" }}
         />
       </div>
