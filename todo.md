@@ -2067,3 +2067,6 @@
 
 ## Remove White Background Behind JCP Logo
 - [x] Remove the light gray (#f0f4f8) background polygon behind the JCP logo on D2C Storefront screen
+
+## Change D2C Storefront Screen Background to White
+- [x] Change the D2C Storefront monitor screen face color to white so JCP logo blends with it
