@@ -3150,8 +3150,9 @@ function CommerceChannelsSection() {
   );
 }
 
-/* ── Enterprise Capabilities: Premium dark section ────────────── */
-function EnterpriseCapabilitiesSection() {
+/* ── Enterprise Capabilities: REMOVED (too basic) ─────────────── */
+// EnterpriseCapabilitiesSection removed
+function _EnterpriseCapabilitiesSection_REMOVED() {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -4567,11 +4568,6 @@ export default function Home() {
           },
         ]}
       />
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          PREMIUM DARK — Platform capabilities (Why JCP)
-         ══════════════════════════════════════════════════════════════════════ */}
-      <EnterpriseCapabilitiesSection />
 
 
       {/* ══════════════════════════════════════════════════════════════════════
