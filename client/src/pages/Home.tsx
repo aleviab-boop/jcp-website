@@ -1466,7 +1466,7 @@ function EnterpriseReadyShopify() {
             {/* Tab switcher */}
             <div style={{
               display: 'flex', gap: 2, marginBottom: 16,
-              background: 'rgba(255,255,255,0.05)', borderRadius: 10, padding: 3,
+              background: 'rgba(0,0,0,0.06)', borderRadius: 10, padding: 3,
               width: 'fit-content',
             }}>
               {(['checkout', 'dashboard'] as const).map(tab => (
@@ -1478,8 +1478,8 @@ function EnterpriseReadyShopify() {
                     padding: '7px 18px', borderRadius: 8, border: 'none',
                     cursor: 'pointer', transition: 'all 0.25s ease',
                     textTransform: 'capitalize' as const,
-                    background: activeTab === tab ? 'rgba(0,87,255,0.18)' : 'transparent',
-                    color: activeTab === tab ? '#7AE9D7' : 'rgba(255,255,255,0.4)',
+                    background: activeTab === tab ? '#0057FF' : 'rgba(255,255,255,0.12)',
+                    color: activeTab === tab ? '#FFFFFF' : 'rgba(255,255,255,0.75)',
                   }}
                 >
                   {tab}
@@ -1487,13 +1487,15 @@ function EnterpriseReadyShopify() {
               ))}
             </div>
 
-            {/* Mockup card */}
+            {/* Mockup card — shiny JCP turquoise border */}
+            <div className="jcp-shiny-border" style={{
+              padding: 2.5,
+              borderRadius: 22,
+              boxShadow: '0 0 28px rgba(30,202,174,0.5), 0 0 56px rgba(30,202,174,0.22), 0 20px 60px rgba(0,0,0,0.28)',
+            }}>
             <div style={{
-              background: 'linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)',
-              border: '1px solid rgba(255,255,255,0.08)',
+              background: '#FFFFFF',
               borderRadius: 20, padding: 0, overflow: 'hidden',
-              backdropFilter: 'blur(20px)',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05) inset',
             }}>
               <AnimatePresence mode="wait">
                 {activeTab === 'checkout' ? (
@@ -1508,8 +1510,8 @@ function EnterpriseReadyShopify() {
                     {/* Checkout header */}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
                       <div>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>Express Checkout</div>
-                        <div style={{ fontSize: 18, fontWeight: 600, color: '#FFFFFF', marginTop: 4 }}>Jio Pay</div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(0,0,0,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>Express Checkout</div>
+                        <div style={{ fontSize: 18, fontWeight: 600, color: '#0a0f1a', marginTop: 4 }}>Jio Pay</div>
                       </div>
                       <div style={{
                         display: 'flex', gap: 6,
@@ -1517,8 +1519,8 @@ function EnterpriseReadyShopify() {
                         {['UPI', 'Cards', 'COD'].map(method => (
                           <span key={method} style={{
                             fontSize: 10, fontWeight: 600, padding: '5px 10px',
-                            borderRadius: 6, background: 'rgba(30,202,174,0.1)',
-                            color: '#1ECAAE', border: '1px solid rgba(30,202,174,0.25)',
+                            borderRadius: 6, background: 'rgba(0,87,255,0.08)',
+                            color: '#0057FF', border: '1px solid rgba(0,87,255,0.2)',
                           }}>{method}</span>
                         ))}
                       </div>
@@ -1529,28 +1531,28 @@ function EnterpriseReadyShopify() {
                       {PRODUCTS.map((prod, i) => (
                         <div key={prod.name} style={{
                           display: 'flex', alignItems: 'center', gap: 12,
-                          background: 'rgba(255,255,255,0.04)', borderRadius: 12,
+                          background: '#F8F9FF', borderRadius: 12,
                           padding: '10px 14px',
-                          border: '1px solid rgba(255,255,255,0.06)',
+                          border: '1px solid rgba(0,0,0,0.06)',
                         }}>
                           <div style={{
                             width: 48, height: 48, borderRadius: 10, overflow: 'hidden',
-                            background: 'rgba(255,255,255,0.08)', flexShrink: 0,
+                            background: '#EEF0FB', flexShrink: 0,
                           }}>
                             <img src={prod.img} alt={prod.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                           </div>
                           <div style={{ flex: 1, minWidth: 0 }}>
-                            <div style={{ fontSize: 13, fontWeight: 600, color: '#FFFFFF' }}>{prod.name}</div>
-                            <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>{prod.variant}</div>
+                            <div style={{ fontSize: 13, fontWeight: 600, color: '#0a0f1a' }}>{prod.name}</div>
+                            <div style={{ fontSize: 11, color: 'rgba(0,0,0,0.4)' }}>{prod.variant}</div>
                           </div>
-                          <div style={{ fontSize: 13, fontWeight: 700, color: '#FFFFFF', whiteSpace: 'nowrap' as const }}>{prod.price}</div>
+                          <div style={{ fontSize: 13, fontWeight: 700, color: '#0a0f1a', whiteSpace: 'nowrap' as const }}>{prod.price}</div>
                         </div>
                       ))}
                     </div>
 
                     {/* Totals */}
                     <div style={{
-                      borderTop: '1px solid rgba(255,255,255,0.08)',
+                      borderTop: '1px solid rgba(0,0,0,0.08)',
                       paddingTop: 16,
                     }}>
                       {[
@@ -1562,17 +1564,17 @@ function EnterpriseReadyShopify() {
                           display: 'flex', justifyContent: 'space-between',
                           marginBottom: 8, fontSize: 12,
                         }}>
-                          <span style={{ color: 'rgba(255,255,255,0.5)' }}>{row.label}</span>
-                          <span style={{ color: row.highlight ? '#1ECAAE' : 'rgba(255,255,255,0.7)', fontWeight: 600 }}>{row.value}</span>
+                          <span style={{ color: 'rgba(0,0,0,0.5)' }}>{row.label}</span>
+                          <span style={{ color: row.highlight ? '#0057FF' : 'rgba(0,0,0,0.7)', fontWeight: 600 }}>{row.value}</span>
                         </div>
                       ))}
                       <div style={{
                         display: 'flex', justifyContent: 'space-between',
                         marginTop: 12, paddingTop: 12,
-                        borderTop: '1px solid rgba(255,255,255,0.08)',
+                        borderTop: '1px solid rgba(0,0,0,0.08)',
                       }}>
-                        <span style={{ fontSize: 14, fontWeight: 700, color: '#FFFFFF' }}>Total</span>
-                        <span style={{ fontSize: 18, fontWeight: 800, color: '#FFFFFF' }}>₹ 30,440</span>
+                        <span style={{ fontSize: 14, fontWeight: 700, color: '#0a0f1a' }}>Total</span>
+                        <span style={{ fontSize: 18, fontWeight: 800, color: '#0a0f1a' }}>₹ 30,440</span>
                       </div>
                     </div>
 
@@ -1600,15 +1602,15 @@ function EnterpriseReadyShopify() {
                     {/* Dashboard header */}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
                       <div>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>Live Dashboard</div>
-                        <div style={{ fontSize: 18, fontWeight: 600, color: '#FFFFFF', marginTop: 4 }}>Today's Performance</div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(0,0,0,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>Live Dashboard</div>
+                        <div style={{ fontSize: 18, fontWeight: 600, color: '#0a0f1a', marginTop: 4 }}>Today's Performance</div>
                       </div>
                       <div style={{
                         display: 'flex', alignItems: 'center', gap: 6,
-                        background: 'rgba(30,202,174,0.1)', borderRadius: 99, padding: '4px 12px',
+                        background: 'rgba(0,87,255,0.08)', borderRadius: 99, padding: '4px 12px',
                       }}>
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#1ECAAE', display: 'inline-block' }} />
-                        <span style={{ fontSize: 10, fontWeight: 700, color: '#1ECAAE' }}>LIVE</span>
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#0057FF', display: 'inline-block' }} />
+                        <span style={{ fontSize: 10, fontWeight: 700, color: '#0057FF' }}>LIVE</span>
                       </div>
                     </div>
 
@@ -1620,24 +1622,24 @@ function EnterpriseReadyShopify() {
                         { label: 'AOV', value: '₹ 2,274', change: '+3.1%', up: true },
                       ].map(m => (
                         <div key={m.label} style={{
-                          background: 'rgba(255,255,255,0.04)', borderRadius: 12,
-                          padding: '14px 12px', border: '1px solid rgba(255,255,255,0.06)',
+                          background: '#F8F9FF', borderRadius: 12,
+                          padding: '14px 12px', border: '1px solid rgba(0,0,0,0.06)',
                         }}>
-                          <div style={{ fontSize: 10, fontWeight: 600, color: 'rgba(255,255,255,0.4)', marginBottom: 6 }}>{m.label}</div>
-                          <div style={{ fontSize: 18, fontWeight: 700, color: '#FFFFFF', marginBottom: 4 }}>{m.value}</div>
-                          <div style={{ fontSize: 11, fontWeight: 600, color: m.up ? '#1ECAAE' : '#F87171' }}>{m.change}</div>
+                          <div style={{ fontSize: 10, fontWeight: 600, color: 'rgba(0,0,0,0.4)', marginBottom: 6 }}>{m.label}</div>
+                          <div style={{ fontSize: 18, fontWeight: 700, color: '#0a0f1a', marginBottom: 4 }}>{m.value}</div>
+                          <div style={{ fontSize: 11, fontWeight: 600, color: m.up ? '#0057FF' : '#EF4444' }}>{m.change}</div>
                         </div>
                       ))}
                     </div>
 
                     {/* Mini bar chart */}
                     <div style={{
-                      background: 'rgba(255,255,255,0.03)', borderRadius: 14,
-                      padding: '16px 14px', border: '1px solid rgba(255,255,255,0.06)',
+                      background: '#F8F9FF', borderRadius: 14,
+                      padding: '16px 14px', border: '1px solid rgba(0,0,0,0.06)',
                     }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                        <span style={{ fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,0.6)' }}>Hourly Orders</span>
-                        <span style={{ fontSize: 10, fontWeight: 600, color: 'rgba(255,255,255,0.3)' }}>Last 12h</span>
+                        <span style={{ fontSize: 12, fontWeight: 600, color: 'rgba(0,0,0,0.6)' }}>Hourly Orders</span>
+                        <span style={{ fontSize: 10, fontWeight: 600, color: 'rgba(0,0,0,0.3)' }}>Last 12h</span>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 80 }}>
                         {[35, 52, 78, 45, 90, 68, 95, 82, 60, 88, 72, 55].map((h, i) => (
@@ -1648,35 +1650,35 @@ function EnterpriseReadyShopify() {
                             transition={{ duration: 0.6, delay: 0.5 + i * 0.05, ease: EASE as any }}
                             style={{
                               flex: 1, borderRadius: 4,
-                              background: i === 6 ? 'linear-gradient(180deg, #F5A920, #FFD747)' : 'rgba(245,169,32,0.15)',
+                              background: i === 6 ? 'linear-gradient(180deg, #0057FF, #3B82F6)' : 'rgba(0,87,255,0.12)',
                               minHeight: 4,
                             }}
                           />
                         ))}
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
-                        <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.25)' }}>6 AM</span>
-                        <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.25)' }}>12 PM</span>
-                        <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.25)' }}>6 PM</span>
+                        <span style={{ fontSize: 9, color: 'rgba(0,0,0,0.3)' }}>6 AM</span>
+                        <span style={{ fontSize: 9, color: 'rgba(0,0,0,0.3)' }}>12 PM</span>
+                        <span style={{ fontSize: 9, color: 'rgba(0,0,0,0.3)' }}>6 PM</span>
                       </div>
                     </div>
 
                     {/* Top products */}
                     <div style={{ marginTop: 16 }}>
-                      <div style={{ fontSize: 11, fontWeight: 600, color: 'rgba(255,255,255,0.4)', marginBottom: 10, letterSpacing: '0.05em' }}>TOP SELLING</div>
+                      <div style={{ fontSize: 11, fontWeight: 600, color: 'rgba(0,0,0,0.4)', marginBottom: 10, letterSpacing: '0.05em' }}>TOP SELLING</div>
                       <div style={{ display: 'flex', gap: 8 }}>
                         {PRODUCTS.map((p, i) => (
                           <div key={p.name} style={{
                             flex: 1, display: 'flex', alignItems: 'center', gap: 8,
-                            background: 'rgba(255,255,255,0.04)', borderRadius: 10,
-                            padding: '8px 10px', border: '1px solid rgba(255,255,255,0.06)',
+                            background: '#F8F9FF', borderRadius: 10,
+                            padding: '8px 10px', border: '1px solid rgba(0,0,0,0.06)',
                           }}>
                             <div style={{ width: 32, height: 32, borderRadius: 8, overflow: 'hidden', flexShrink: 0 }}>
                               <img src={p.img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                             </div>
                             <div style={{ minWidth: 0 }}>
-                              <div style={{ fontSize: 11, fontWeight: 600, color: '#FFFFFF', whiteSpace: 'nowrap' as const, overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</div>
-                              <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)' }}>{p.price}</div>
+                              <div style={{ fontSize: 11, fontWeight: 600, color: '#0a0f1a', whiteSpace: 'nowrap' as const, overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</div>
+                              <div style={{ fontSize: 10, color: 'rgba(0,0,0,0.4)' }}>{p.price}</div>
                             </div>
                           </div>
                         ))}
@@ -1686,6 +1688,7 @@ function EnterpriseReadyShopify() {
                 )}
               </AnimatePresence>
             </div>
+            </div>{/* end shiny border wrapper */}
 
             {/* Floating Jio Pay badge */}
             <motion.div

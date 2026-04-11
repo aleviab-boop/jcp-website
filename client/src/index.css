@@ -2511,3 +2511,26 @@
 .section-perspective-top {
   transform-origin: top center;
 }
+
+/* ─── JCP Shiny Turquoise Border ─────────────────────────────────────────── */
+/* Wraps the checkout/dashboard mockup card with a shimmering teal-to-cyan
+   gradient border that mirrors the JCP logo colour flow.                     */
+@keyframes jcpBorderShimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.jcp-shiny-border {
+  background: linear-gradient(
+    135deg,
+    #1ECAAE 0%,
+    #7AE9D7 20%,
+    #0057FF 45%,
+    #3B82F6 60%,
+    #7AE9D7 80%,
+    #1ECAAE 100%
+  );
+  background-size: 300% 300%;
+  animation: jcpBorderShimmer 4s ease infinite;
+}

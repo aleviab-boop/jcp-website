@@ -1980,4 +1980,8 @@
 ## Platform Steps Section: Update Header & Add Subheader
 - [x] Replaced "It's easy to start selling" with "Go live in days, not months"
 - [x] Added subheader: "JCP gives India's fastest-growing brands everything they need to launch, sell, and scale — from a unified catalog to Jio Pay checkout, all on one platform."
+- [x] Checkpoint saved
+
+## Enterprise Ready: Light Checkout & Dashboard Mockup
+- [ ] Convert checkout and dashboard mockup from dark to light colour scheme
 - [ ] Checkpoint saved
