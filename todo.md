@@ -1958,4 +1958,11 @@
 - [x] Applied to all Home.tsx ScrollReveal sections (logo strip, platform video, solutions hub, blog)
 - [x] Applied to AICommerceDarkCard, CommerceChannelsSection, ShopifyPlatformSteps, EnterpriseCapabilitiesSection, EnterpriseReadyShopify, ScrollStorySection, WhatsNewSection
 - [x] Applied to ExtensionEcosystem, CaseStudyAndSuccessStories, Accordion, FullWidthMedia components
+- [x] Checkpoint saved
+
+## Global: Increase 3D Section Border Width
+- [x] Increased border-top/bottom from 1px to 3px on both dark and light variants
+- [x] Increased pseudo-element heights: dark top 3px→8px, dark bottom 3px→6px, light top 2px→6px, light bottom 2px→5px
+- [x] Boosted box-shadow spread and opacity significantly for stronger depth effect
+- [x] Added filter: blur(1px) to pseudo-elements for a soft glowing edge
 - [ ] Checkpoint saved
