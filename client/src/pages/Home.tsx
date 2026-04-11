@@ -3417,25 +3417,6 @@ function EnterpriseCapabilitiesSection() {
                 el.style.boxShadow = '';
               }}
             >
-              {/* Icon */}
-              <div
-                style={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: 9,
-                  background: cap.bg,
-                  border: `1px solid ${cap.border}`,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: cap.color,
-                  flexShrink: 0,
-                  marginBottom: 12,
-                }}
-              >
-                <span style={{ transform: 'scale(0.8)', display: 'flex' }}>{cap.icon}</span>
-              </div>
-
               {/* Big hero text */}
               <div
                 style={{

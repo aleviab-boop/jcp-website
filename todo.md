@@ -1870,4 +1870,4 @@
 - [x] Reduced hero text from clamp(2.25rem,4vw,3rem) to clamp(1.4rem,2.2vw,1.75rem)
 - [x] Reduced label font from 1rem to 0.78rem
 - [x] Limited tags to max 2 per card with smaller 0.65rem font
-- [ ] Checkpoint saved
+- [x] Checkpoint saved
