@@ -2544,9 +2544,50 @@
   position: relative;
   isolation: isolate;
   box-shadow:
-    0 1px 0 rgba(255,255,255,0.9) inset,
+    0 1px 0 rgba(255,255,255,0.95) inset,
     0 2px 8px rgba(0,0,0,0.04),
-    0 8px 24px rgba(0,0,0,0.05);
+    0 8px 24px rgba(0,0,0,0.06),
+    0 0 0 1px rgba(0,87,255,0.07);
+}
+
+/* Top blue glow edge for light cards */
+.shopify-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1.5px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0,87,255,0.25) 20%,
+    rgba(0,140,255,0.55) 50%,
+    rgba(0,87,255,0.25) 80%,
+    transparent 100%
+  );
+  border-radius: 0 0 2px 2px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Bottom shadow edge for light cards */
+.shopify-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0,87,255,0.12) 25%,
+    rgba(0,87,255,0.22) 50%,
+    rgba(0,87,255,0.12) 75%,
+    transparent 100%
+  );
+  border-radius: 2px 2px 0 0;
+  z-index: 3;
+  pointer-events: none;
 }
 
 /* Dark card shell — dark navy sections */
@@ -2559,7 +2600,49 @@
   box-shadow:
     0 2px 8px rgba(0,0,0,0.18),
     0 8px 32px rgba(0,0,0,0.22),
-    0 0 0 1px rgba(255,255,255,0.04) inset;
+    0 0 0 1px rgba(255,255,255,0.06) inset,
+    0 0 0 1.5px rgba(30,202,174,0.18);
+}
+
+/* Top teal glow edge for dark cards */
+.shopify-section-dark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 5%;
+  right: 5%;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(30,202,174,0.6) 20%,
+    rgba(122,233,215,1.0) 50%,
+    rgba(30,202,174,0.6) 80%,
+    transparent 100%
+  );
+  border-radius: 0 0 2px 2px;
+  z-index: 3;
+  pointer-events: none;
+  filter: blur(0.5px);
+}
+
+/* Bottom subtle glow for dark cards */
+.shopify-section-dark::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 1.5px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(30,202,174,0.3) 25%,
+    rgba(30,202,174,0.5) 50%,
+    rgba(30,202,174,0.3) 75%,
+    transparent 100%
+  );
+  border-radius: 2px 2px 0 0;
+  z-index: 3;
+  pointer-events: none;
 }
 
 /* Responsive: full-width on mobile, 8px margin on small screens */
