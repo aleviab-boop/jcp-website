@@ -1833,4 +1833,14 @@
 - [x] Replace full descriptions with concise pill-shaped terminology tags
 - [x] Use Shopify-inspired layout (large stat/keyword + label + tags)
 - [x] Verify visual impact and readability on both rows
+- [x] Checkpoint saved
+
+## Why JCP Section: Shopify Shimmer Background + 3D Cards
+- [x] Add shimmering HD gradient background (aurora/iridescent animated shimmer)
+- [x] Add CSS keyframe shimmer animation to background (aurora-shift 18s, shimmer-sweep 8s, orb-drift animations)
+- [x] Added 3 colored orb blobs (indigo, emerald, amber) with blur filters
+- [x] Added subtle grid overlay for depth
+- [x] Give cards 3D premium shadow look (layered box-shadows, top-edge highlight, depth)
+- [x] Cards lift 8px on hover with intensified shadow
+- [x] Verify visual quality and performance
 - [ ] Checkpoint saved

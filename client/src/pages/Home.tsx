@@ -3226,30 +3226,31 @@ function EnterpriseCapabilitiesSection() {
   return (
     <section
       ref={ref as React.Ref<HTMLElement>}
+      className="why-jcp-section"
       style={{
-        background: 'linear-gradient(160deg, #0d1117 0%, #0f1623 50%, #0d1117 100%)',
         padding: '96px 0',
-        position: 'relative',
-        overflow: 'hidden',
         fontFamily: JIO,
       }}
     >
-      {/* Ambient glow */}
+      {/* Aurora gradient layer */}
+      <div className="why-jcp-aurora" />
+      {/* Subtle grid */}
+      <div className="why-jcp-grid" />
+      {/* Shimmer sweep */}
+      <div className="why-jcp-shimmer" />
+      {/* Colored orb blobs */}
+      <div className="why-jcp-orb-1" />
+      <div className="why-jcp-orb-2" />
+      <div className="why-jcp-orb-3" />
+      {/* Top border */}
       <div style={{
-        position: 'absolute', top: '20%', left: '50%', transform: 'translateX(-50%)',
-        width: 800, height: 400, borderRadius: '50%',
-        background: 'radial-gradient(ellipse, rgba(99,102,241,0.08) 0%, transparent 70%)',
-        pointerEvents: 'none',
+        position: 'absolute', top: 0, left: 0, right: 0, height: 1, zIndex: 2,
+        background: 'linear-gradient(90deg, transparent, rgba(99,102,241,0.5), rgba(52,211,153,0.25), transparent)',
       }} />
-      {/* Subtle top border */}
+      {/* Bottom border */}
       <div style={{
-        position: 'absolute', top: 0, left: 0, right: 0, height: 1,
+        position: 'absolute', bottom: 0, left: 0, right: 0, height: 1, zIndex: 2,
         background: 'linear-gradient(90deg, transparent, rgba(99,102,241,0.3), transparent)',
-      }} />
-      {/* Subtle bottom border */}
-      <div style={{
-        position: 'absolute', bottom: 0, left: 0, right: 0, height: 1,
-        background: 'linear-gradient(90deg, transparent, rgba(99,102,241,0.2), transparent)',
       }} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -3338,30 +3339,33 @@ function EnterpriseCapabilitiesSection() {
           {CAPS.map((cap, i) => (
             <div
               key={cap.label}
+              className="premium-card-3d"
               style={{
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.07)',
-                borderRadius: 20,
                 padding: '32px 28px 28px',
                 display: 'flex',
                 flexDirection: 'column' as const,
                 gap: 0,
                 opacity: visible ? 1 : 0,
-                transform: visible ? 'translateY(0)' : 'translateY(24px)',
-                transition: `opacity 0.6s ease ${0.2 + i * 0.07}s, transform 0.6s ease ${0.2 + i * 0.07}s`,
+                transform: visible ? 'translateY(0) translateZ(0)' : 'translateY(24px) translateZ(0)',
+                transition: `opacity 0.6s ease ${0.2 + i * 0.07}s, transform 0.6s ease ${0.2 + i * 0.07}s, box-shadow 0.35s ease, background 0.35s ease, border-color 0.35s ease`,
                 cursor: 'default',
                 position: 'relative' as const,
                 overflow: 'hidden',
+                zIndex: 1,
               }}
               onMouseEnter={e => {
-                (e.currentTarget as HTMLDivElement).style.background = cap.bg;
-                (e.currentTarget as HTMLDivElement).style.borderColor = cap.border;
-                (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-4px)';
+                const el = e.currentTarget as HTMLDivElement;
+                el.style.background = `linear-gradient(145deg, ${cap.bg} 0%, rgba(255,255,255,0.02) 100%)`;
+                el.style.borderColor = cap.border;
+                el.style.transform = 'translateY(-8px) translateZ(0)';
+                el.style.boxShadow = `inset 0 1px 0 rgba(255,255,255,0.18), inset 1px 0 0 rgba(255,255,255,0.09), 0 8px 12px rgba(0,0,0,0.4), 0 20px 40px rgba(0,0,0,0.45), 0 40px 80px rgba(0,0,0,0.35), 0 0 80px ${cap.border.replace('0.3', '0.15')}`;
               }}
               onMouseLeave={e => {
-                (e.currentTarget as HTMLDivElement).style.background = 'rgba(255,255,255,0.03)';
-                (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(255,255,255,0.07)';
-                (e.currentTarget as HTMLDivElement).style.transform = 'translateY(0)';
+                const el = e.currentTarget as HTMLDivElement;
+                el.style.background = '';
+                el.style.borderColor = '';
+                el.style.transform = 'translateY(0) translateZ(0)';
+                el.style.boxShadow = '';
               }}
             >
               {/* Icon */}
