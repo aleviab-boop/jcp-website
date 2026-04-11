@@ -1911,4 +1911,8 @@
 - [x] Make mockup interactive: tab switcher (Checkout/Dashboard), auto-switch every 6s, animated bar chart, floating avatars
 - [x] Minimize text heaviness — replaced paragraphs with bold stats + visual mockup
 - [x] Fixed rupee symbol display (unicode escapes → actual ₹ character)
+- [x] Checkpoint saved
+
+## Solutions Section: Fix Excessive Whitespace
+- [x] Reduce top/bottom padding around the Solutions Hub isometric graphic (VH 1000→830, py-14→py-8)
 - [ ] Checkpoint saved

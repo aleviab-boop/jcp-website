@@ -30,7 +30,7 @@ const P = {
 
 /* ─── Canvas ─── */
 const VW = 1100;
-const VH = 1000; // increased to give generous room between graphics and taglines
+const VH = 830; // tightened to reduce whitespace above and below the graphic
 const CX = VW / 2; // 550 — exact center
 
 /* ─── Station data ─── */

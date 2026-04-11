@@ -5193,7 +5193,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           SOLUTIONS HUB — Isometric graphic with JCP at center
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="solutions" className="py-14 md:py-24" style={{ background: "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0,87,255,0.04) 0%, transparent 60%), #FFFFFF" }}>
+      <ScrollReveal id="solutions" className="py-8 md:py-14" style={{ background: "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0,87,255,0.04) 0%, transparent 60%), #FFFFFF" }}>
         <div className="container">
           <div className="text-center mb-6">
             <span className="liquis-chapter-label block mb-3">Solutions</span>
