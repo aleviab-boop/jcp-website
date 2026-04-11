@@ -2096,3 +2096,6 @@
 ## Fix Solutions Hub Graphic Dots and Animation
 - [x] Fix alignment of outer dots with their dashed connection lines
 - [x] Restore animated traveling dot effect on the dashed lines
+
+## Remove Italic from Hero Headline
+- [x] Change italic "that runs end-to-end." hero text to normal font style

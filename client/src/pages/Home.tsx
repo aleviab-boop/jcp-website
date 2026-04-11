@@ -4521,7 +4521,7 @@ function EnterpriseCapabilitiesSection() {  const ref = useRef<HTMLElement>(null
 function HeroLineReveal({ ready }: { ready: boolean }) {
   const LINES = [
     { text: "AI-native commerce", italic: false },
-    { text: "that runs end-to-end.", italic: true },
+    { text: "that runs end-to-end.", italic: false },
   ];
   return (
     <h1 className="liquis-heading-hero mb-6" style={{ color: "#141414", lineHeight: 1.1 }}>
@@ -5370,7 +5370,7 @@ export default function Home() {
               transition={{ duration: 1, ease: EASE }}
             >
               AI-native commerce{' '}
-              <span style={{ fontStyle: 'italic', fontWeight: 300, background: 'linear-gradient(135deg, #0057FF 0%, #3B82F6 50%, #00C6FF 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+              <span style={{ fontWeight: 300, background: 'linear-gradient(135deg, #0057FF 0%, #3B82F6 50%, #00C6FF 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                 that runs end-to-end.
               </span>
             </motion.h1>
