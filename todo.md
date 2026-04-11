@@ -1971,4 +1971,8 @@
 - [x] Removed outward box-shadow spreads that were causing white gap between sections
 - [x] Added overflow:hidden to .section-3d-block base to clip any bleed
 - [x] Kept border-top/bottom and pseudo-element glow lines for 3D edge effect
+- [x] Checkpoint saved
+
+## Hero Section: Bottom Gradient Fade into Logo Strip
+- [x] Updated bottom gradient overlay: transparent → dark navy → #EEF0FB, height increased from 48 to 64 (h-64)
 - [ ] Checkpoint saved

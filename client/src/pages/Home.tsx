@@ -5026,10 +5026,10 @@ export default function Home() {
           style={{ background: 'radial-gradient(ellipse 60% 50% at 20% 50%, rgba(0,87,255,0.14) 0%, transparent 70%)' }}
           aria-hidden="true"
         />
-        {/* Bottom gradient — smooth section transition to white */}
+        {/* Bottom gradient — smooth section transition to lavender-blue logo strip */}
         <div
-          className="absolute bottom-0 inset-x-0 h-48"
-          style={{ background: 'linear-gradient(to bottom, transparent 0%, rgba(10,15,40,0.75) 60%, rgba(10,15,40,0.95) 100%)' }}
+          className="absolute bottom-0 inset-x-0 h-64"
+          style={{ background: 'linear-gradient(to bottom, transparent 0%, rgba(10,15,40,0.55) 35%, rgba(20,24,60,0.82) 65%, #EEF0FB 100%)' }}
           aria-hidden="true"
         />
         {/* Noise grain overlay for premium film texture */}
