@@ -3891,13 +3891,13 @@ function ShopifyPlatformSteps() {
                 onClick={() => handleClick(i)}
                 className="group text-left w-full py-6 border-b transition-all duration-500 cursor-pointer"
                 style={{
-                  borderColor: i === active ? "rgba(59,130,246,0.5)" : "rgba(255,255,255,0.08)",
+                  borderColor: i === active ? "rgba(30,202,174,0.5)" : "rgba(255,255,255,0.08)",
                 }}
               >
                 <div className="flex items-baseline gap-5">
                   <span
                     className="font-mono text-sm tracking-widest transition-colors duration-500"
-                    style={{ color: i === active ? "#3b82f6" : "rgba(255,255,255,0.25)" }}
+                    style={{ color: i === active ? "#1ECAAE" : "rgba(255,255,255,0.25)" }}
                   >
                     {step.num}
                   </span>
@@ -3907,8 +3907,17 @@ function ShopifyPlatformSteps() {
                       fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
                       fontSize: "clamp(1.5rem, 3vw, 2.5rem)",
                       fontWeight: 300,
-                      color: i === active ? "#ffffff" : "rgba(255,255,255,0.2)",
                       letterSpacing: "-0.02em",
+                      ...(i === active ? {
+                        background: 'linear-gradient(135deg, #1ECAAE 0%, #7AE9D7 50%, #1ECAAE 100%)',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent',
+                        backgroundClip: 'text',
+                        backgroundSize: '200% 200%',
+                        filter: 'drop-shadow(0 0 12px rgba(30,202,174,0.45))',
+                      } : {
+                        color: 'rgba(255,255,255,0.2)',
+                      }),
                     }}
                   >
                     {step.title}
@@ -3927,7 +3936,7 @@ function ShopifyPlatformSteps() {
                       <Link href={step.href}>
                         <span
                           className="inline-flex items-center gap-2 mt-4 ml-10 text-sm font-medium transition-colors hover:text-white"
-                          style={{ color: "#3b82f6" }}
+                          style={{ color: "#1ECAAE" }}
                         >
                           Learn more <ArrowRight className="w-4 h-4" />
                         </span>
