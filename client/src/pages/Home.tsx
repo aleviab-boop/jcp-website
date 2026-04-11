@@ -1,4 +1,5 @@
 import React, { useRef, useState, useCallback, useEffect, useMemo } from "react";
+import Lottie from "lottie-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { JioButton } from "@/sections/Foundation";
@@ -40,6 +41,67 @@ import {
   Shield, Server, Headphones, Lock, Target, Rocket,
   MapPin, ShoppingBag, Clock, Award, Activity,
 } from "lucide-react";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   POWERING COMMERCE ACROSS RELIANCE RETAIL — Lottie diagram section
+   ═══════════════════════════════════════════════════════════════════════════ */
+const POWERING_COMMERCE_LOTTIE_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/powering-commerce_69126951.json";
+
+function PoweringCommerceSection() {
+  const [animData, setAnimData] = React.useState<object | null>(null);
+  const [loading, setLoading] = React.useState(true);
+  const [error, setError] = React.useState(false);
+
+  React.useEffect(() => {
+    fetch(POWERING_COMMERCE_LOTTIE_URL)
+      .then(r => r.json())
+      .then(data => { setAnimData(data); setLoading(false); })
+      .catch(() => { setError(true); setLoading(false); });
+  }, []);
+
+  return (
+    <section className="shopify-section" style={{ background: "#FFFFFF", padding: "60px 0 40px" }}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Heading */}
+        <div className="text-center mb-8">
+          <h2
+            style={{
+              fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
+              fontSize: "clamp(1.5rem, 3vw, 2rem)",
+              fontWeight: 700,
+              color: "#0a0a1a",
+              letterSpacing: "-0.02em",
+            }}
+          >
+            Powering Commerce across Reliance Retail
+          </h2>
+        </div>
+
+        {/* Lottie animation */}
+        <div className="relative w-full" style={{ minHeight: 400 }}>
+          {loading && (
+            <div className="flex items-center justify-center" style={{ height: 400 }}>
+              <div className="w-12 h-12 rounded-full border-4 border-t-transparent animate-spin" style={{ borderColor: "rgba(30,202,174,0.3)", borderTopColor: "#1ECAAE" }} />
+            </div>
+          )}
+          {error && (
+            <div className="flex items-center justify-center" style={{ height: 400, color: "#6B7280", fontSize: "0.875rem" }}>
+              Unable to load diagram. Please refresh.
+            </div>
+          )}
+          {animData && !loading && (
+            <Lottie
+              animationData={animData}
+              loop={true}
+              autoplay={true}
+              style={{ width: "100%", height: "auto", maxHeight: 640 }}
+            />
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ANIMATION CONSTANTS & HELPERS
@@ -5215,6 +5277,11 @@ export default function Home() {
           </div>
         </div>
       </ScrollReveal>
+
+      {/* ══════════════════════════════════════════════════════════════════════
+          POWERING COMMERCE ACROSS RELIANCE RETAIL — Lottie ecosystem diagram
+         ══════════════════════════════════════════════════════════════════════ */}
+      <PoweringCommerceSection />
 
       {/* ══════════════════════════════════════════════════════════════════════
           STATS — Count-up with hover inversion (iventions-style)
