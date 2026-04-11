@@ -1871,3 +1871,15 @@
 - [x] Reduced label font from 1rem to 0.78rem
 - [x] Limited tags to max 2 per card with smaller 0.65rem font
 - [x] Checkpoint saved
+
+## IsometricHeroScene: Convert 2D to 3D
+- [x] Convert shield to 3D isometric box with depth faces (platform base + lock + checkmark badge)
+- [x] Convert large gear/cog to 3D isometric cylinder (top/bottom ellipses + teeth)
+- [x] Convert small gear to 3D isometric cylinder (teal)
+- [x] Convert headphones to 3D isometric form (platform + ear cups + mic boom + signal waves)
+- [x] Convert bar chart to 3D isometric bars with depth (4 bars + trend line)
+- [x] Convert globe to 3D isometric sphere with latitude/longitude lines + orbiting dot + UPI badge
+- [x] Convert rocket to 3D isometric form (launch pad + depth fins + animated flame)
+- [x] Convert database cylinder to 3D isometric disk stack (3 layers + glow)
+- [x] Convert dashboard screen to 3D isometric monitor with stand and base
+- [ ] Checkpoint saved

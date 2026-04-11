@@ -465,7 +465,7 @@ export function IsometricHeroScene() {
             </g>
           </FlyIn>
 
-          {/* ═══ 3. SHIELD → Enterprise Security ═══ */}
+          {/* ═══ 3. SHIELD → Enterprise Security (3D Isometric) ═══ */}
           <FlyIn visible={v} from="left" delay={350} floatClass="iso-float-alt">
             <g
               style={{
@@ -476,15 +476,37 @@ export function IsometricHeroScene() {
               }}
             >
               <g filter="url(#cardShadow)">
-                <g transform="translate(180, 200)">
-                  <path d="M55 0 C55 0 110 10 110 10 L110 70 C110 100 55 120 55 120 C55 120 0 100 0 70 L0 10 Z"
-                    fill="rgba(99,102,241,0.15)" stroke="rgba(99,102,241,0.4)" strokeWidth="1.5" />
-                  <path d="M55 10 C55 10 100 18 100 18 L100 65 C100 90 55 108 55 108 C55 108 10 90 10 65 L10 18 Z"
+                {/* 3D Shield: top face (parallelogram), left face, right face */}
+                <g transform="translate(172, 185)">
+                  {/* Platform base - isometric top */}
+                  <path d="M60 110 L0 80 L60 50 L120 80 Z" fill="rgba(99,102,241,0.18)" stroke="rgba(99,102,241,0.3)" strokeWidth="1" />
+                  {/* Platform left face */}
+                  <path d="M0 80 L0 92 L60 122 L60 110 Z" fill="rgba(60,60,180,0.25)" />
+                  {/* Platform right face */}
+                  <path d="M120 80 L120 92 L60 122 L60 110 Z" fill="rgba(40,40,140,0.3)" />
+                  {/* Shield front face (3D box top) */}
+                  <path d="M60 8 L30 22 L30 60 C30 80 60 95 60 95 C60 95 90 80 90 60 L90 22 Z"
+                    fill="rgba(99,102,241,0.22)" stroke="rgba(99,102,241,0.5)" strokeWidth="1.5" />
+                  {/* Shield left depth face */}
+                  <path d="M30 22 L22 26 L22 64 C22 84 52 99 52 99 L60 95 C60 95 30 80 30 60 Z"
+                    fill="rgba(60,60,180,0.35)" />
+                  {/* Shield inner highlight */}
+                  <path d="M60 16 L36 28 L36 58 C36 74 60 87 60 87 C60 87 84 74 84 58 L84 28 Z"
                     fill="rgba(99,102,241,0.1)" />
-                  <rect x="35" y="40" width="40" height="30" rx="6" fill="rgba(99,102,241,0.25)" />
-                  <circle cx="55" cy="52" r="9" fill="rgba(99,102,241,0.4)" />
-                  <circle cx="55" cy="52" r="5" fill="#818CF8" opacity="0.9" />
-                  <rect x="52" y="59" width="6" height="10" rx="2" fill="#818CF8" opacity="0.7" />
+                  {/* Lock body - 3D box */}
+                  <path d="M52 52 L60 48 L68 52 L68 64 L60 68 L52 64 Z" fill="rgba(99,102,241,0.5)" stroke="rgba(129,140,248,0.6)" strokeWidth="1" />
+                  {/* Lock top face */}
+                  <path d="M52 52 L60 48 L68 52 L60 56 Z" fill="rgba(129,140,248,0.6)" />
+                  {/* Lock shackle */}
+                  <path d="M55 52 L55 44 C55 40 65 40 65 44 L65 52" stroke="#818CF8" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+                  {/* Keyhole */}
+                  <circle cx="60" cy="58" r="3" fill="rgba(13,17,23,0.8)" />
+                  <rect x="58.5" y="59" width="3" height="4" rx="1" fill="rgba(13,17,23,0.8)" />
+                  {/* Floating security badge */}
+                  <g transform="translate(82, 18)">
+                    <path d="M12 0 L24 4 L24 14 C24 22 12 28 12 28 C12 28 0 22 0 14 L0 4 Z" fill="rgba(52,211,153,0.7)" />
+                    <path d="M6 14 L10 18 L18 10" stroke="white" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                  </g>
                 </g>
               </g>
               <g style={{ opacity: currentId === 'security' ? 0 : 0.8, transition: 'opacity 0.3s ease' }}>
@@ -496,7 +518,7 @@ export function IsometricHeroScene() {
             </g>
           </FlyIn>
 
-          {/* ═══ 4. GLOBE → India-First ═══ */}
+          {/* ═══ 4. GLOBE → India-First (3D Isometric) ═══ */}
           <FlyIn visible={v} from="right" delay={500} floatClass="iso-float">
             <g
               style={{
@@ -507,18 +529,39 @@ export function IsometricHeroScene() {
               }}
             >
               <g filter="url(#cardShadow)">
-                <g transform="translate(810, 195)">
-                  <circle cx="55" cy="55" r="52" fill="rgba(52,211,153,0.06)" />
-                  <circle cx="55" cy="55" r="42" fill="rgba(13,17,23,0.8)" stroke="rgba(52,211,153,0.4)" strokeWidth="1.5" />
-                  <ellipse cx="55" cy="55" rx="20" ry="42" fill="none" stroke="rgba(52,211,153,0.2)" strokeWidth="1" />
-                  <line x1="13" y1="55" x2="97" y2="55" stroke="rgba(52,211,153,0.2)" strokeWidth="1" />
-                  <line x1="55" y1="13" x2="55" y2="97" stroke="rgba(52,211,153,0.2)" strokeWidth="1" />
-                  <path d="M40 35 Q55 25 70 35 Q75 50 65 60 Q55 70 45 60 Q35 50 40 35 Z" fill="rgba(52,211,153,0.2)" />
-                  <circle cx="55" cy="48" r="4" fill="#34D399" opacity="0.8" />
+                <g transform="translate(808, 190)">
+                  {/* Globe base platform - isometric */}
+                  <path d="M57 130 L10 108 L57 86 L104 108 Z" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.25)" strokeWidth="1" />
+                  <path d="M10 108 L10 118 L57 140 L57 130 Z" fill="rgba(20,120,80,0.3)" />
+                  <path d="M104 108 L104 118 L57 140 L57 130 Z" fill="rgba(15,90,60,0.35)" />
+                  {/* Globe sphere - outer glow */}
+                  <circle cx="57" cy="55" r="50" fill="rgba(52,211,153,0.05)" />
+                  {/* Globe sphere - main body */}
+                  <circle cx="57" cy="55" r="42" fill="rgba(13,17,23,0.85)" stroke="rgba(52,211,153,0.45)" strokeWidth="1.5" />
+                  {/* Latitude lines */}
+                  <ellipse cx="57" cy="55" rx="42" ry="14" fill="none" stroke="rgba(52,211,153,0.18)" strokeWidth="1" />
+                  <ellipse cx="57" cy="38" rx="32" ry="10" fill="none" stroke="rgba(52,211,153,0.12)" strokeWidth="0.8" />
+                  <ellipse cx="57" cy="72" rx="32" ry="10" fill="none" stroke="rgba(52,211,153,0.12)" strokeWidth="0.8" />
+                  {/* Longitude lines */}
+                  <ellipse cx="57" cy="55" rx="18" ry="42" fill="none" stroke="rgba(52,211,153,0.18)" strokeWidth="1" />
+                  <line x1="57" y1="13" x2="57" y2="97" stroke="rgba(52,211,153,0.15)" strokeWidth="0.8" />
+                  {/* India continent shape */}
+                  <path d="M44 38 Q57 28 70 38 Q76 52 66 62 Q57 72 48 62 Q38 52 44 38 Z" fill="rgba(52,211,153,0.25)" stroke="rgba(52,211,153,0.4)" strokeWidth="0.8" />
+                  {/* Location pin */}
+                  <circle cx="57" cy="50" r="5" fill="#34D399" opacity="0.9" />
+                  <circle cx="57" cy="50" r="2.5" fill="rgba(13,17,23,0.8)" />
+                  {/* Orbiting satellite dot */}
+                  <circle r="4" fill="#34D399" opacity="0.85">
+                    <animateMotion dur="6s" repeatCount="indefinite" path="M57,13 A44,44 0 1,1 56.99,13 Z" />
+                  </circle>
+                  {/* UPI badge floating */}
+                  <g transform="translate(82, 20)">
+                    <rect x="0" y="0" width="36" height="18" rx="9"
+                      fill="rgba(13,17,23,0.9)" stroke="rgba(52,211,153,0.6)" strokeWidth="1" />
+                    <text x="18" y="13" textAnchor="middle" fontSize="9" fontWeight="700"
+                      fill="#34D399" fontFamily="Inter, sans-serif">UPI</text>
+                  </g>
                 </g>
-                <circle r="4" fill="#34D399" opacity="0.8">
-                  <animateMotion dur="8s" repeatCount="indefinite" path="M865,250 A60,60 0 1,1 865,249.99 Z" />
-                </circle>
               </g>
               <g style={{ opacity: currentId === 'india' ? 0 : 0.8, transition: 'opacity 0.3s ease' }}>
                 <rect x="830" y="187" width="80" height="24" rx="12"
@@ -529,7 +572,7 @@ export function IsometricHeroScene() {
             </g>
           </FlyIn>
 
-          {/* ═══ 5. ROCKET → Continuous Innovation ═══ */}
+          {/* ═══ 5. ROCKET → Continuous Innovation (3D Isometric) ═══ */}
           <FlyIn visible={v} from="top" delay={300} floatClass="iso-float-alt">
             <g
               style={{
@@ -540,28 +583,42 @@ export function IsometricHeroScene() {
               }}
             >
               <g filter="url(#cardShadow)">
-                <g transform="translate(500, 30)">
-                  {/* Rocket body */}
-                  <ellipse cx="50" cy="80" rx="22" ry="50" fill="rgba(99,102,241,0.2)" stroke="rgba(99,102,241,0.4)" strokeWidth="1.5" />
-                  <ellipse cx="50" cy="65" rx="14" ry="28" fill="rgba(99,102,241,0.15)" />
-                  {/* Nose cone */}
-                  <path d="M30 38 C30 18 50 2 50 2 C50 2 70 18 70 38" fill="rgba(244,114,182,0.7)" />
-                  {/* Window */}
-                  <circle cx="50" cy="60" r="10" fill="rgba(13,17,23,0.9)" stroke="rgba(129,140,248,0.6)" strokeWidth="1.5" />
-                  <circle cx="50" cy="60" r="6" fill="rgba(99,102,241,0.3)" />
-                  <circle cx="48" cy="58" r="2" fill="rgba(255,255,255,0.4)" />
-                  {/* Fins */}
-                  <path d="M28 105 L12 125 L36 116 Z" fill="rgba(244,114,182,0.5)" />
-                  <path d="M72 105 L88 125 L64 116 Z" fill="rgba(244,114,182,0.5)" />
-                </g>
-                {/* Flame */}
-                <g transform="translate(500, 30)">
-                  <path d="M36 128 L50 160 L64 128" fill="rgba(244,114,182,0.7)">
-                    <animate attributeName="d" values="M36 128 L50 160 L64 128;M40 128 L50 150 L60 128;M36 128 L50 160 L64 128" dur="0.4s" repeatCount="indefinite" />
+                <g transform="translate(498, 18)">
+                  {/* Launch pad - isometric platform */}
+                  <path d="M52 155 L20 140 L52 125 L84 140 Z" fill="rgba(244,114,182,0.15)" stroke="rgba(244,114,182,0.3)" strokeWidth="1" />
+                  <path d="M20 140 L20 150 L52 165 L52 155 Z" fill="rgba(150,40,100,0.3)" />
+                  <path d="M84 140 L84 150 L52 165 L52 155 Z" fill="rgba(120,30,80,0.35)" />
+                  {/* Exhaust flame - outer */}
+                  <path d="M38 128 L52 162 L66 128" fill="rgba(244,114,182,0.6)">
+                    <animate attributeName="d" values="M38 128 L52 162 L66 128;M42 128 L52 150 L62 128;M38 128 L52 162 L66 128" dur="0.4s" repeatCount="indefinite" />
                   </path>
-                  <path d="M40 128 L50 148 L60 128" fill="rgba(251,191,36,0.8)">
-                    <animate attributeName="d" values="M40 128 L50 148 L60 128;M43 128 L50 140 L57 128;M40 128 L50 148 L60 128" dur="0.3s" repeatCount="indefinite" />
+                  {/* Exhaust flame - inner gold */}
+                  <path d="M42 128 L52 148 L62 128" fill="rgba(251,191,36,0.85)">
+                    <animate attributeName="d" values="M42 128 L52 148 L62 128;M45 128 L52 138 L59 128;M42 128 L52 148 L62 128" dur="0.3s" repeatCount="indefinite" />
                   </path>
+                  {/* Rocket body - left face (3D depth) */}
+                  <path d="M36 38 L28 42 L28 110 L36 114 Z" fill="rgba(70,50,160,0.5)" />
+                  {/* Rocket body - right face (3D depth) */}
+                  <path d="M68 38 L76 42 L76 110 L68 114 Z" fill="rgba(50,35,130,0.5)" />
+                  {/* Rocket body - front face */}
+                  <path d="M36 38 L36 114 L68 114 L68 38 Z" fill="rgba(99,102,241,0.25)" stroke="rgba(99,102,241,0.5)" strokeWidth="1.5" />
+                  {/* Nose cone - front */}
+                  <path d="M36 38 C36 18 52 2 52 2 C52 2 68 18 68 38 Z" fill="rgba(244,114,182,0.8)" />
+                  {/* Nose cone - left depth */}
+                  <path d="M36 38 L28 42 C28 22 44 6 52 2 Z" fill="rgba(180,50,100,0.6)" />
+                  {/* Window - 3D porthole */}
+                  <ellipse cx="52" cy="68" rx="12" ry="12" fill="rgba(13,17,23,0.9)" stroke="rgba(129,140,248,0.7)" strokeWidth="2" />
+                  <ellipse cx="52" cy="68" rx="8" ry="8" fill="rgba(99,102,241,0.35)" />
+                  <ellipse cx="49" cy="65" rx="3" ry="2" fill="rgba(255,255,255,0.35)" />
+                  {/* Left fin - 3D */}
+                  <path d="M36 100 L14 122 L36 116 Z" fill="rgba(244,114,182,0.6)" />
+                  <path d="M36 100 L28 104 L14 126 L14 122 Z" fill="rgba(150,40,100,0.5)" />
+                  {/* Right fin - 3D */}
+                  <path d="M68 100 L90 122 L68 116 Z" fill="rgba(244,114,182,0.6)" />
+                  <path d="M68 100 L76 104 L90 126 L90 122 Z" fill="rgba(150,40,100,0.5)" />
+                  {/* Speed lines */}
+                  <line x1="18" y1="75" x2="6" y2="75" stroke="rgba(244,114,182,0.4)" strokeWidth="1.5" strokeLinecap="round" />
+                  <line x1="16" y1="85" x2="4" y2="88" stroke="rgba(244,114,182,0.25)" strokeWidth="1" strokeLinecap="round" />
                 </g>
               </g>
               <g style={{ opacity: currentId === 'innovation' ? 0 : 0.8, transition: 'opacity 0.3s ease' }}>
@@ -573,34 +630,76 @@ export function IsometricHeroScene() {
             </g>
           </FlyIn>
 
-          {/* ═══ 6. LARGE GEAR — decorative ═══ */}
+          {/* ═══ 6. LARGE GEAR — decorative (3D Isometric Cog) ═══ */}
           <FlyIn visible={v} from="bottom-left" delay={650} floatClass="iso-rotate-slow" extraStyle={{ transformOrigin: '140px 430px' }}>
-            <g transform="translate(90, 380)">
-              <circle cx="50" cy="50" r="42" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" strokeWidth="1.5" />
-              <circle cx="50" cy="50" r="20" fill="rgba(13,17,23,0.8)" stroke="rgba(255,255,255,0.1)" strokeWidth="1.5" />
-              {[0, 90, 180, 270].map(angle => (
-                <rect key={angle} x="43" y="2" width="14" height="14" rx="3"
-                  fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" strokeWidth="1"
-                  transform={`rotate(${angle} 50 50)`} />
-              ))}
-              {[45, 135, 225, 315].map(angle => (
-                <rect key={angle} x="43" y="2" width="12" height="12" rx="2.5"
-                  fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" strokeWidth="1"
-                  transform={`rotate(${angle} 50 50)`} />
-              ))}
+            <g transform="translate(90, 378)">
+              {/* Gear base shadow */}
+              <ellipse cx="50" cy="58" rx="44" ry="14" fill="rgba(0,0,0,0.2)" />
+              {/* Gear body - bottom face (3D depth) */}
+              <ellipse cx="50" cy="56" rx="40" ry="13" fill="rgba(40,40,60,0.6)" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+              {/* Gear teeth bottom */}
+              {[0, 45, 90, 135, 180, 225, 270, 315].map(angle => {
+                const rad = (angle * Math.PI) / 180;
+                const x1 = 50 + Math.cos(rad) * 38;
+                const y1 = 56 + Math.sin(rad) * 12;
+                const x2 = 50 + Math.cos(rad) * 46;
+                const y2 = 56 + Math.sin(rad) * 14.5;
+                return <line key={`bt${angle}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(255,255,255,0.06)" strokeWidth="6" strokeLinecap="round" />;
+              })}
+              {/* Gear body - top face */}
+              <ellipse cx="50" cy="44" rx="40" ry="13" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)" strokeWidth="1.5" />
+              {/* Gear teeth top */}
+              {[0, 45, 90, 135, 180, 225, 270, 315].map(angle => {
+                const rad = (angle * Math.PI) / 180;
+                const x1 = 50 + Math.cos(rad) * 38;
+                const y1 = 44 + Math.sin(rad) * 12;
+                const x2 = 50 + Math.cos(rad) * 46;
+                const y2 = 44 + Math.sin(rad) * 14.5;
+                return <line key={`tt${angle}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(255,255,255,0.1)" strokeWidth="6" strokeLinecap="round" />;
+              })}
+              {/* Cylinder side connecting top/bottom */}
+              <path d="M10 44 L10 56" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+              <path d="M90 44 L90 56" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+              {/* Center hole - bottom */}
+              <ellipse cx="50" cy="56" rx="16" ry="5" fill="rgba(13,17,23,0.9)" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+              {/* Center hole - top */}
+              <ellipse cx="50" cy="44" rx="16" ry="5" fill="rgba(13,17,23,0.85)" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
+              {/* Center axle highlight */}
+              <ellipse cx="50" cy="44" rx="6" ry="2" fill="rgba(255,255,255,0.08)" />
             </g>
           </FlyIn>
 
-          {/* ═══ 7. SMALLER GEAR — decorative ═══ */}
+          {/* ═══ 7. SMALLER GEAR — decorative (3D Isometric) ═══ */}
           <FlyIn visible={v} from="bottom-right" delay={700} floatClass="iso-rotate-slow-reverse" extraStyle={{ transformOrigin: '960px 430px' }}>
-            <g transform="translate(920, 395)">
-              <circle cx="35" cy="35" r="30" fill="rgba(52,211,153,0.05)" stroke="rgba(52,211,153,0.2)" strokeWidth="1.5" />
-              <circle cx="35" cy="35" r="14" fill="rgba(13,17,23,0.8)" stroke="rgba(52,211,153,0.2)" strokeWidth="1.5" />
-              {[0, 90, 180, 270].map(angle => (
-                <rect key={angle} x="29" y="1" width="12" height="10" rx="2.5"
-                  fill="rgba(52,211,153,0.08)" stroke="rgba(52,211,153,0.2)" strokeWidth="1"
-                  transform={`rotate(${angle} 35 35)`} />
-              ))}
+            <g transform="translate(920, 393)">
+              {/* Gear bottom face */}
+              <ellipse cx="35" cy="44" rx="30" ry="10" fill="rgba(20,80,60,0.5)" stroke="rgba(52,211,153,0.12)" strokeWidth="1" />
+              {/* Gear teeth bottom */}
+              {[0, 60, 120, 180, 240, 300].map(angle => {
+                const rad = (angle * Math.PI) / 180;
+                const x1 = 35 + Math.cos(rad) * 28;
+                const y1 = 44 + Math.sin(rad) * 9;
+                const x2 = 35 + Math.cos(rad) * 34;
+                const y2 = 44 + Math.sin(rad) * 11;
+                return <line key={`sbt${angle}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(52,211,153,0.15)" strokeWidth="5" strokeLinecap="round" />;
+              })}
+              {/* Gear top face */}
+              <ellipse cx="35" cy="34" rx="30" ry="10" fill="rgba(52,211,153,0.06)" stroke="rgba(52,211,153,0.3)" strokeWidth="1.5" />
+              {/* Gear teeth top */}
+              {[0, 60, 120, 180, 240, 300].map(angle => {
+                const rad = (angle * Math.PI) / 180;
+                const x1 = 35 + Math.cos(rad) * 28;
+                const y1 = 34 + Math.sin(rad) * 9;
+                const x2 = 35 + Math.cos(rad) * 34;
+                const y2 = 34 + Math.sin(rad) * 11;
+                return <line key={`stt${angle}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(52,211,153,0.2)" strokeWidth="5" strokeLinecap="round" />;
+              })}
+              {/* Center hole bottom */}
+              <ellipse cx="35" cy="44" rx="12" ry="4" fill="rgba(13,17,23,0.9)" stroke="rgba(52,211,153,0.12)" strokeWidth="1" />
+              {/* Center hole top */}
+              <ellipse cx="35" cy="34" rx="12" ry="4" fill="rgba(13,17,23,0.85)" stroke="rgba(52,211,153,0.25)" strokeWidth="1.5" />
+              {/* Center axle */}
+              <ellipse cx="35" cy="34" rx="5" ry="1.5" fill="rgba(52,211,153,0.15)" />
             </g>
           </FlyIn>
 
@@ -644,7 +743,7 @@ export function IsometricHeroScene() {
             </g>
           </FlyIn>
 
-          {/* ═══ 10. HEADSET → 24/7 Expert Support ═══ */}
+          {/* ═══ 10. HEADSET → 24/7 Expert Support (3D Isometric) ═══ */}
           <FlyIn visible={v} from="bottom-left" delay={800} floatClass="iso-float-alt">
             <g
               style={{
@@ -655,12 +754,36 @@ export function IsometricHeroScene() {
               }}
             >
               <g filter="url(#cardShadow)">
-                <g transform="translate(30, 480)">
-                  <circle cx="40" cy="40" r="38" fill="rgba(167,139,250,0.08)" stroke="rgba(167,139,250,0.2)" strokeWidth="1" />
-                  <path d="M40 14 C26 14 16 24 16 36 V44" stroke="#A78BFA" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-                  <path d="M40 14 C54 14 64 24 64 36 V44" stroke="#A78BFA" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-                  <rect x="10" y="40" width="14" height="18" rx="7" fill="rgba(167,139,250,0.5)" stroke="#A78BFA" strokeWidth="1" />
-                  <rect x="56" y="40" width="14" height="18" rx="7" fill="rgba(167,139,250,0.5)" stroke="#A78BFA" strokeWidth="1" />
+                <g transform="translate(22, 472)">
+                  {/* Desk platform - isometric */}
+                  <path d="M48 100 L8 82 L48 64 L88 82 Z" fill="rgba(167,139,250,0.12)" stroke="rgba(167,139,250,0.25)" strokeWidth="1" />
+                  <path d="M8 82 L8 92 L48 110 L48 100 Z" fill="rgba(80,50,160,0.3)" />
+                  <path d="M88 82 L88 92 L48 110 L48 100 Z" fill="rgba(60,35,130,0.35)" />
+                  {/* Headset band - 3D arc with depth */}
+                  <path d="M18 55 C18 30 78 30 78 55" stroke="#A78BFA" strokeWidth="5" fill="none" strokeLinecap="round" />
+                  {/* Band depth shadow */}
+                  <path d="M18 58 C18 33 78 33 78 58" stroke="rgba(80,50,160,0.5)" strokeWidth="5" fill="none" strokeLinecap="round" />
+                  {/* Left ear cup - 3D box */}
+                  <path d="M12 55 L6 58 L6 74 L12 71 Z" fill="rgba(80,50,160,0.5)" />
+                  <rect x="12" y="52" width="14" height="22" rx="7" fill="rgba(167,139,250,0.55)" stroke="#A78BFA" strokeWidth="1.5" />
+                  <path d="M12 52 L6 55 L6 58 L12 55 Z" fill="rgba(120,80,220,0.4)" />
+                  {/* Left cup speaker detail */}
+                  <circle cx="19" cy="63" r="4" fill="rgba(13,17,23,0.6)" />
+                  <circle cx="19" cy="63" r="2" fill="rgba(167,139,250,0.4)" />
+                  {/* Right ear cup - 3D box */}
+                  <path d="M70 55 L76 58 L76 74 L70 71 Z" fill="rgba(60,35,130,0.5)" />
+                  <rect x="70" y="52" width="14" height="22" rx="7" fill="rgba(167,139,250,0.55)" stroke="#A78BFA" strokeWidth="1.5" />
+                  <path d="M84 52 L84 55 L76 58 L76 55 Z" fill="rgba(120,80,220,0.4)" />
+                  {/* Right cup speaker detail */}
+                  <circle cx="77" cy="63" r="4" fill="rgba(13,17,23,0.6)" />
+                  <circle cx="77" cy="63" r="2" fill="rgba(167,139,250,0.4)" />
+                  {/* Mic boom - 3D */}
+                  <path d="M12 70 C8 78 14 88 22 88" stroke="#A78BFA" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+                  <circle cx="22" cy="88" r="5" fill="rgba(167,139,250,0.5)" stroke="#A78BFA" strokeWidth="1.5" />
+                  <circle cx="22" cy="88" r="2.5" fill="rgba(13,17,23,0.8)" />
+                  {/* Signal waves from mic */}
+                  <path d="M28 85 C32 82 32 94 28 91" stroke="rgba(167,139,250,0.5)" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                  <path d="M32 83 C38 79 38 97 32 93" stroke="rgba(167,139,250,0.3)" strokeWidth="1" fill="none" strokeLinecap="round" />
                 </g>
               </g>
               <g style={{ opacity: currentId === 'support' ? 0 : 0.8, transition: 'opacity 0.3s ease' }}>
@@ -672,45 +795,112 @@ export function IsometricHeroScene() {
             </g>
           </FlyIn>
 
-          {/* ═══ 11. CHART — decorative ═══ */}
+          {/* ═══ 11. CHART — decorative (3D Isometric Bar Chart) ═══ */}
           <FlyIn visible={v} from="bottom-right" delay={850} floatClass="iso-float">
             <g filter="url(#cardShadow)">
-              <g transform="translate(990, 460)">
-                <rect x="0" y="0" width="80" height="60" rx="12"
-                  fill="rgba(13,17,23,0.8)" stroke="rgba(255,255,255,0.1)" strokeWidth="1.5" />
-                <rect x="12" y="34" width="10" height="18" rx="3" fill="rgba(99,102,241,0.3)" />
-                <rect x="26" y="22" width="10" height="30" rx="3" fill="rgba(99,102,241,0.5)" />
-                <rect x="40" y="12" width="10" height="40" rx="3" fill="#6366F1" />
-                <rect x="54" y="28" width="10" height="24" rx="3" fill="#34D399" />
-                <path d="M17 30 L31 18 L45 8 L59 24" stroke="#F472B6" strokeWidth="2" fill="none" strokeLinecap="round" />
+              <g transform="translate(985, 452)">
+                {/* Chart base platform */}
+                <path d="M45 78 L5 62 L45 46 L85 62 Z" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+                <path d="M5 62 L5 70 L45 86 L45 78 Z" fill="rgba(0,0,0,0.3)" />
+                <path d="M85 62 L85 70 L45 86 L45 78 Z" fill="rgba(0,0,0,0.2)" />
+                {/* Bar 1 (shortest) - 3D isometric */}
+                {/* Top face */}
+                <path d="M18 58 L10 54 L18 50 L26 54 Z" fill="rgba(99,102,241,0.6)" />
+                {/* Left face */}
+                <path d="M10 54 L10 62 L18 66 L18 58 Z" fill="rgba(60,60,180,0.5)" />
+                {/* Right face */}
+                <path d="M26 54 L26 62 L18 66 L18 58 Z" fill="rgba(40,40,140,0.6)" />
+                {/* Bar 2 (medium) - 3D isometric */}
+                <path d="M32 50 L24 46 L32 42 L40 46 Z" fill="rgba(99,102,241,0.75)" />
+                <path d="M24 46 L24 62 L32 66 L32 50 Z" fill="rgba(60,60,180,0.6)" />
+                <path d="M40 46 L40 62 L32 66 L32 50 Z" fill="rgba(40,40,140,0.7)" />
+                {/* Bar 3 (tallest) - 3D isometric */}
+                <path d="M46 42 L38 38 L46 34 L54 38 Z" fill="#6366F1" />
+                <path d="M38 38 L38 62 L46 66 L46 42 Z" fill="rgba(70,70,200,0.7)" />
+                <path d="M54 38 L54 62 L46 66 L46 42 Z" fill="rgba(50,50,160,0.8)" />
+                {/* Bar 4 (medium-short) - teal */}
+                <path d="M60 48 L52 44 L60 40 L68 44 Z" fill="#34D399" />
+                <path d="M52 44 L52 62 L60 66 L60 48 Z" fill="rgba(20,140,100,0.6)" />
+                <path d="M68 44 L68 62 L60 66 L60 48 Z" fill="rgba(15,110,80,0.7)" />
+                {/* Trend line floating above */}
+                <path d="M18 46 L32 38 L46 30 L60 36" stroke="#F472B6" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                {/* Trend line dots */}
+                <circle cx="18" cy="46" r="2.5" fill="#F472B6" />
+                <circle cx="32" cy="38" r="2.5" fill="#F472B6" />
+                <circle cx="46" cy="30" r="2.5" fill="#F472B6" />
+                <circle cx="60" cy="36" r="2.5" fill="#F472B6" />
               </g>
             </g>
           </FlyIn>
 
-          {/* ═══ 12. DATABASE CYLINDER — decorative ═══ */}
+          {/* ═══ 12. DATABASE CYLINDER — decorative (3D Isometric) ═══ */}
           <FlyIn visible={v} from="left" delay={600} floatClass="iso-float">
             <g filter="url(#cardShadow)">
-              <g transform="translate(340, 400)">
-                <ellipse cx="30" cy="50" rx="30" ry="10" fill="rgba(96,165,250,0.2)" stroke="rgba(96,165,250,0.3)" strokeWidth="1" />
-                <rect x="0" y="20" width="60" height="30" fill="rgba(96,165,250,0.08)" />
-                <ellipse cx="30" cy="20" rx="30" ry="10" fill="rgba(96,165,250,0.15)" stroke="rgba(96,165,250,0.3)" strokeWidth="1" />
-                <ellipse cx="30" cy="35" rx="30" ry="10" fill="none" stroke="rgba(96,165,250,0.15)" strokeWidth="0.8" />
-                <ellipse cx="30" cy="50" rx="30" ry="10" fill="none" stroke="rgba(96,165,250,0.3)" strokeWidth="1" />
+              <g transform="translate(335, 392)">
+                {/* Stack of 3 database disks with isometric depth */}
+                {/* Bottom disk */}
+                <path d="M35 72 L5 60 L35 48 L65 60 Z" fill="rgba(96,165,250,0.12)" stroke="rgba(96,165,250,0.2)" strokeWidth="1" />
+                <path d="M5 60 L5 68 L35 80 L35 72 Z" fill="rgba(30,80,160,0.4)" />
+                <path d="M65 60 L65 68 L35 80 L35 72 Z" fill="rgba(20,60,130,0.45)" />
+                <path d="M35 48 L5 60 L5 68 L35 56 Z" fill="rgba(40,100,200,0.3)" />
+                <path d="M35 48 L65 60 L65 68 L35 56 Z" fill="rgba(30,80,170,0.35)" />
+                <path d="M35 48 L5 60 L35 72 L65 60 Z" fill="rgba(96,165,250,0.18)" stroke="rgba(96,165,250,0.3)" strokeWidth="1" />
+                {/* Middle disk */}
+                <path d="M35 36 L5 24 L35 12 L65 24 Z" fill="rgba(96,165,250,0.12)" stroke="rgba(96,165,250,0.2)" strokeWidth="1" />
+                <path d="M5 24 L5 48 L35 60 L35 36 Z" fill="rgba(30,80,160,0.35)" />
+                <path d="M65 24 L65 48 L35 60 L35 36 Z" fill="rgba(20,60,130,0.4)" />
+                <path d="M35 12 L5 24 L35 36 L65 24 Z" fill="rgba(96,165,250,0.22)" stroke="rgba(96,165,250,0.35)" strokeWidth="1" />
+                {/* Data stripe on middle disk */}
+                <path d="M20 24 L35 18 L50 24" stroke="rgba(96,165,250,0.5)" strokeWidth="1.5" fill="none" />
+                {/* Top disk */}
+                <path d="M5 0 L35 -12 L65 0 Z" fill="rgba(30,80,160,0.3)" />
+                <path d="M65 0 L65 24 L35 36 L35 12 Z" fill="rgba(20,60,130,0.38)" />
+                <path d="M5 0 L5 24 L35 36 L35 12 Z" fill="rgba(30,80,160,0.32)" />
+                <path d="M35 -12 L5 0 L35 12 L65 0 Z" fill="rgba(96,165,250,0.28)" stroke="rgba(96,165,250,0.45)" strokeWidth="1.5" />
+                {/* Top disk data stripes */}
+                <path d="M20 0 L35 -6 L50 0" stroke="rgba(96,165,250,0.6)" strokeWidth="1.5" fill="none" />
+                <path d="M25 3 L35 -1 L45 3" stroke="rgba(96,165,250,0.35)" strokeWidth="1" fill="none" />
+                {/* Glowing indicator dot */}
+                <circle cx="50" cy="-4" r="3" fill="#60A5FA" opacity="0.9">
+                  <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2s" repeatCount="indefinite" />
+                </circle>
               </g>
             </g>
           </FlyIn>
 
-          {/* ═══ 13. DASHBOARD SCREEN — decorative ═══ */}
+          {/* ═══ 13. DASHBOARD SCREEN — decorative (3D Isometric Monitor) ═══ */}
           <FlyIn visible={v} from="right" delay={650} floatClass="iso-float-alt">
             <g filter="url(#cardShadow)">
-              <g transform="translate(680, 380)">
-                <rect x="0" y="0" width="80" height="55" rx="8"
-                  fill="rgba(13,17,23,0.9)" stroke="rgba(255,255,255,0.1)" strokeWidth="1.5" />
-                <rect x="8" y="8" width="64" height="3" rx="1.5" fill="rgba(99,102,241,0.4)" />
-                <rect x="8" y="16" width="45" height="3" rx="1.5" fill="rgba(52,211,153,0.4)" />
-                <rect x="8" y="24" width="55" height="3" rx="1.5" fill="rgba(251,191,36,0.4)" />
-                <rect x="8" y="32" width="38" height="3" rx="1.5" fill="rgba(244,114,182,0.4)" />
-                <rect x="8" y="40" width="50" height="3" rx="1.5" fill="rgba(167,139,250,0.4)" />
+              <g transform="translate(675, 372)">
+                {/* Monitor stand */}
+                <path d="M45 82 L35 78 L45 74 L55 78 Z" fill="rgba(255,255,255,0.06)" />
+                <path d="M35 78 L35 86 L45 90 L45 82 Z" fill="rgba(0,0,0,0.3)" />
+                <path d="M55 78 L55 86 L45 90 L45 82 Z" fill="rgba(0,0,0,0.2)" />
+                {/* Monitor base */}
+                <path d="M55 86 L25 74 L55 62 L85 74 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+                <path d="M25 74 L25 80 L55 92 L55 86 Z" fill="rgba(0,0,0,0.25)" />
+                <path d="M85 74 L85 80 L55 92 L55 86 Z" fill="rgba(0,0,0,0.2)" />
+                {/* Monitor body - left depth face */}
+                <path d="M4 8 L4 70 L12 74 L12 12 Z" fill="rgba(20,20,40,0.7)" />
+                {/* Monitor body - right depth face */}
+                <path d="M88 8 L88 70 L80 74 L80 12 Z" fill="rgba(15,15,30,0.7)" />
+                {/* Monitor body - bottom depth face */}
+                <path d="M4 70 L12 74 L80 74 L88 70 Z" fill="rgba(10,10,25,0.6)" />
+                {/* Monitor screen bezel */}
+                <rect x="4" y="4" width="84" height="66" rx="6"
+                  fill="rgba(13,17,23,0.95)" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
+                {/* Screen content - dashboard rows */}
+                <rect x="10" y="10" width="72" height="3" rx="1.5" fill="rgba(99,102,241,0.5)" />
+                <rect x="10" y="18" width="50" height="3" rx="1.5" fill="rgba(52,211,153,0.45)" />
+                <rect x="10" y="26" width="62" height="3" rx="1.5" fill="rgba(251,191,36,0.4)" />
+                <rect x="10" y="34" width="42" height="3" rx="1.5" fill="rgba(244,114,182,0.4)" />
+                <rect x="10" y="42" width="56" height="3" rx="1.5" fill="rgba(167,139,250,0.4)" />
+                {/* Mini chart in screen */}
+                <rect x="10" y="50" width="8" height="10" rx="1" fill="rgba(99,102,241,0.4)" />
+                <rect x="22" y="46" width="8" height="14" rx="1" fill="rgba(99,102,241,0.6)" />
+                <rect x="34" y="52" width="8" height="8" rx="1" fill="rgba(52,211,153,0.5)" />
+                {/* Screen top notch/camera */}
+                <circle cx="46" cy="7" r="1.5" fill="rgba(255,255,255,0.15)" />
               </g>
             </g>
           </FlyIn>
