@@ -325,37 +325,126 @@ function AnalyticsStation({ highlighted }: { highlighted: boolean }) {
       <IsoBox cx={ax} cy={ay - 50} w={80} d={8} h={55}
         topColor={P.dark3} leftColor={P.dark2} rightColor={P.dark2} />
 
-      {/* Screen glow on front face (left face in iso) */}
-      <polygon
-        points={`
-          ${iso(ax, ay - 50, -80 / 2, -4, 51)}
-          ${iso(ax, ay - 50, -80 / 2, -4, 5)}
-          ${iso(ax, ay - 50, -80 / 2, 4, 5)}
-          ${iso(ax, ay - 50, -80 / 2, 4, 51)}
-        `}
-        fill={P.teal} opacity={0.15}
-      />
+      {/* Screen background on front face (left face = iy=d/2=4) */}
+      {(() => {
+        const mcx = ax;
+        const mcy = ay - 50;
+        const w = 80;
+        const d = 8;
+        const my = d / 2; // front face at iy = 4
 
-      {/* Bar chart bars on left face */}
-      {[
-        { offset: 42, h: 22, color: P.teal },
-        { offset: 34, h: 32, color: P.tealLt },
-        { offset: 26, h: 18, color: P.gold },
-        { offset: 18, h: 38, color: P.teal },
-        { offset: 10, h: 26, color: P.goldLt },
-      ].map((bar, i) => {
-        const bx = -80 / 2;
+        // Screen background polygon on the front face
+        const bgTL = iso(mcx, mcy, -w / 2 + 3, my, 52);
+        const bgTR = iso(mcx, mcy, w / 2 - 3, my, 52);
+        const bgBR = iso(mcx, mcy, w / 2 - 3, my, 4);
+        const bgBL = iso(mcx, mcy, -w / 2 + 3, my, 4);
+
+        // Chart area
         const baseZ = 8;
-        const p1 = iso(ax, ay - 50, bx, -3 + (4 - i) * 1.2, baseZ);
-        const p2 = iso(ax, ay - 50, bx, -3 + (4 - i) * 1.2, baseZ + bar.h);
+        const topZ = 46;
+        const chartRange = topZ - baseZ;
+
+        const parsePt = (pt: string) => {
+          const [x, y] = pt.split(',').map(Number);
+          return { x, y };
+        };
+
+        // Grid lines (horizontal) on the front face
+        const gridLines = [0.25, 0.5, 0.75].map((frac) => {
+          const z = baseZ + chartRange * frac;
+          return {
+            p1: parsePt(iso(mcx, mcy, -w / 2 + 5, my, z)),
+            p2: parsePt(iso(mcx, mcy, w / 2 - 5, my, z)),
+          };
+        });
+
+        // Bar chart data — 7 bars spread across ix from -30 to 30
+        const bars = [
+          { ix: -28, h: 0.45, color: P.teal },
+          { ix: -19, h: 0.65, color: P.tealLt },
+          { ix: -10, h: 0.38, color: P.teal },
+          { ix: -1, h: 0.82, color: P.tealLt },
+          { ix: 8, h: 0.55, color: P.teal },
+          { ix: 17, h: 0.72, color: P.tealLt },
+          { ix: 26, h: 0.90, color: P.teal },
+        ];
+
+        // Line chart data points (overlaid trend line)
+        const linePoints = [
+          { ix: -32, frac: 0.30 },
+          { ix: -21, frac: 0.50 },
+          { ix: -10, frac: 0.35 },
+          { ix: 0, frac: 0.68 },
+          { ix: 10, frac: 0.55 },
+          { ix: 20, frac: 0.75 },
+          { ix: 30, frac: 0.92 },
+        ];
+
+        // Build line path
+        const linePts = linePoints.map(lp => {
+          const z = baseZ + chartRange * lp.frac;
+          return parsePt(iso(mcx, mcy, lp.ix, my, z));
+        });
+        const linePath = linePts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
+
+        // Build filled area under line
+        const areaBottom1 = parsePt(iso(mcx, mcy, linePoints[linePoints.length - 1].ix, my, baseZ));
+        const areaBottom2 = parsePt(iso(mcx, mcy, linePoints[0].ix, my, baseZ));
+        const areaPath = linePath + ` L${areaBottom1.x},${areaBottom1.y} L${areaBottom2.x},${areaBottom2.y} Z`;
+
+        // Clip path for the screen face
+        const clipId = 'analytics-screen-clip';
+
         return (
-          <line key={`b${i}`}
-            x1={parseFloat(p1.split(",")[0])} y1={parseFloat(p1.split(",")[1])}
-            x2={parseFloat(p2.split(",")[0])} y2={parseFloat(p2.split(",")[1])}
-            stroke={bar.color} strokeWidth={5} strokeLinecap="round" opacity={0.8}
-          />
+          <g>
+            {/* Dark screen background */}
+            <polygon
+              points={`${bgTL} ${bgTR} ${bgBR} ${bgBL}`}
+              fill="#0f1923" opacity={0.95}
+            />
+            {/* Clip to screen area */}
+            <defs>
+              <clipPath id={clipId}>
+                <polygon points={`${bgTL} ${bgTR} ${bgBR} ${bgBL}`} />
+              </clipPath>
+            </defs>
+            <g clipPath={`url(#${clipId})`}>
+              {/* Grid lines */}
+              {gridLines.map((gl, i) => (
+                <line key={`agrid${i}`}
+                  x1={gl.p1.x} y1={gl.p1.y} x2={gl.p2.x} y2={gl.p2.y}
+                  stroke="#ffffff" strokeWidth={0.5} opacity={0.12}
+                />
+              ))}
+
+              {/* Bar chart */}
+              {bars.map((bar, i) => {
+                const barH = chartRange * bar.h;
+                const pt1 = parsePt(iso(mcx, mcy, bar.ix, my, baseZ));
+                const pt2 = parsePt(iso(mcx, mcy, bar.ix, my, baseZ + barH));
+                return (
+                  <line key={`abar${i}`}
+                    x1={pt1.x} y1={pt1.y} x2={pt2.x} y2={pt2.y}
+                    stroke={bar.color} strokeWidth={5} strokeLinecap="round" opacity={0.8}
+                  />
+                );
+              })}
+
+              {/* Filled area under trend line */}
+              <path d={areaPath} fill={P.gold} opacity={0.2} />
+
+              {/* Trend line */}
+              <path d={linePath} fill="none" stroke={P.gold} strokeWidth={2} opacity={0.9} strokeLinejoin="round" />
+
+              {/* Trend line dots */}
+              {linePts.map((p, i) => (
+                <circle key={`adot${i}`} cx={p.x} cy={p.y} r={2}
+                  fill={P.goldLt} stroke={P.gold} strokeWidth={0.8} opacity={0.9} />
+              ))}
+            </g>
+          </g>
         );
-      })}
+      })()}
 
       {/* KPI badge */}
       <g>

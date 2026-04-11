@@ -2060,3 +2060,7 @@
 - [x] Upload JCP logo to CDN
 - [x] Replace JioMart logo with JCP logo in SolutionsHubGraphic.tsx
 - [x] Ensure proper alignment with isometric screen perspective
+
+## Add Graph to Analytics Dashboard Monitor Screen
+- [x] Add isometric bar/line chart graph inside the Analytics Dashboard monitor screen
+- [x] Ensure proper alignment with isometric screen perspective
