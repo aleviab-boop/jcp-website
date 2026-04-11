@@ -1079,7 +1079,7 @@ export default function CaseStudies() {
       <MetricsBand />
 
       {/* Deck-of-cards scroll stack */}
-      <section className="bg-white" style={{ paddingTop: "5rem", paddingBottom: "10rem" }}>
+      <section className="bg-[#F1F3FE]" style={{ paddingTop: "5rem", paddingBottom: "10rem" }}>
         <CaseStudiesDeck />
       </section>
 

@@ -8,7 +8,7 @@ export function ContactUs({ type='trusted', device='desktop', image, partnerLogo
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const vp = device==='mobile'?40:80;
   if(submitted||type==='thankyou') return (
-    <section style={{paddingTop:vp,paddingBottom:vp,fontFamily:F,background:'#fff'}}>
+    <section style={{paddingTop:vp,paddingBottom:vp,fontFamily:F,background:'#F1F3FE'}}>
       <div className="max-w-lg mx-auto px-4 text-center flex flex-col items-center gap-6">
         <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{background:'var(--jio-color-primary-pale)'}}><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 16l6 6 14-14" stroke="var(--jio-color-primary)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
         <h2 style={{fontFamily:F,fontSize:'clamp(1.5rem,4vw,2rem)',fontWeight:500,lineHeight:1.2,color:'var(--jio-color-heading)',margin:0}}>{thankYouTitle}</h2>
@@ -18,7 +18,7 @@ export function ContactUs({ type='trusted', device='desktop', image, partnerLogo
     </section>
   );
   return (
-    <section style={{paddingTop:vp,paddingBottom:vp,fontFamily:F,background:'#fff'}}>
+    <section style={{paddingTop:vp,paddingBottom:vp,fontFamily:F,background:'#F1F3FE'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           {/* Left image panel */}

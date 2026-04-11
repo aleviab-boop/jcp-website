@@ -95,7 +95,7 @@ function NavDropdown({ label, items, isOpen, onToggle, onClose }: DropdownProps)
         <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
       </button>
       {isOpen && (
-        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[520px] bg-white backdrop-blur-xl border border-gray-100 rounded-2xl shadow-2xl shadow-gray-200/60 p-4 z-50">
+        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[520px] bg-[#F1F3FE] backdrop-blur-xl border border-gray-100 rounded-2xl shadow-2xl shadow-gray-200/60 p-4 z-50">
           <div className={`grid ${items.length > 6 ? "grid-cols-2" : "grid-cols-1"} gap-1`}>
             {items.map((item) => {
               const Icon = item.icon;
@@ -134,7 +134,7 @@ export default function SiteHeader() {
   const close = () => setOpenMenu(null);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <header className="sticky top-0 z-50 bg-[#F1F3FE]/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
       <div className="container">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -234,7 +234,7 @@ export default function SiteHeader() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-gray-100 bg-white backdrop-blur-xl max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden border-t border-gray-100 bg-[#F1F3FE] backdrop-blur-xl max-h-[80vh] overflow-y-auto">
           <div className="container py-4 space-y-1">
             {Object.entries(NAV_ITEMS).map(([label, { items }]) => (
               <div key={label}>

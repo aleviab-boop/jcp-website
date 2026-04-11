@@ -5,7 +5,7 @@ const F = 'JioTypeW05, sans-serif';
 export function Comparison({ breakpoint='desktop', showLabel=true, showSubtext=true, showButtons=false, label, title, subtext, primaryButtonLabel, secondaryButtonLabel, featureGroups, columns }: ComparisonProps) {
   const allFeatures = featureGroups.flatMap(g=>g.features);
   return (
-    <section style={{paddingTop:breakpoint==='mobile'?40:80,paddingBottom:breakpoint==='mobile'?40:80,fontFamily:F,background:'#fff'}}>
+    <section style={{paddingTop:breakpoint==='mobile'?40:80,paddingBottom:breakpoint==='mobile'?40:80,fontFamily:F,background:'#F1F3FE'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {(label||title||subtext)&&<div className="text-center mb-12 max-w-3xl mx-auto">
           {showLabel&&label&&<span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{background:'var(--jio-color-primary-pale)',color:'var(--jio-color-primary)'}}>{label}</span>}
@@ -33,7 +33,7 @@ export function Comparison({ breakpoint='desktop', showLabel=true, showSubtext=t
                   {group.features.map((feat,fi)=>{
                     const rowIdx = featureGroups.slice(0,gi).reduce((acc,g)=>acc+g.features.length,0)+fi;
                     return (
-                      <tr key={fi} style={{background:rowIdx%2===0?'#FAFAFA':'#fff'}}>
+                      <tr key={fi} style={{background:rowIdx%2===0?'#FAFAFA':'#F1F3FE'}}>
                         <td style={{padding:'14px 12px',fontSize:'0.9375rem',color:'var(--jio-color-heading)',borderBottom:'1px solid #F3F4F6'}}>{feat}</td>
                         {columns.map((col,ci)=>(
                           <td key={ci} style={{padding:'14px 12px',textAlign:'center',borderBottom:'1px solid #F3F4F6',background:ci===0?'rgba(0,87,255,0.03)':'transparent'}}>

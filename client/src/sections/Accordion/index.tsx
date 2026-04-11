@@ -83,7 +83,7 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
   };
 
   return (
-    <section ref={sectionRef} className="shopify-section" style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#FFFFFF'}}>
+    <section ref={sectionRef} className="shopify-section" style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'#F1F3FE'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {showHeader&&<div className="mb-10 max-w-3xl">
           {label&&<span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{...reveal(0), background:'var(--jio-color-primary-pale)',color:'var(--jio-color-primary)'}}>{label}</span>}

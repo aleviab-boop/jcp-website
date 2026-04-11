@@ -21,7 +21,7 @@ export default function ContactUs() {
 
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden relative bg-white py-16 md:py-20">
+      <section className="relative overflow-hidden relative bg-[#F1F3FE] py-16 md:py-20">
       {/* Hero image background */}
       <div
         className="absolute inset-0 bg-cover bg-right bg-no-repeat"

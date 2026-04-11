@@ -23,7 +23,7 @@ interface HeroProps {
 export function HeroSection({ badge, title, highlight, subtitle, primaryCta, secondaryCta, stats, heroImageKey }: HeroProps) {
   const imageUrl = heroImageKey ? heroImages[heroImageKey] : undefined;
   return (
-    <section className="relative overflow-hidden bg-white border-b border-gray-100">
+    <section className="relative overflow-hidden bg-[#F1F3FE] border-b border-gray-100">
       {/* Soft lavender gradient blob — top right */}
       <div
         className="absolute top-0 right-0 w-[55%] h-full pointer-events-none"
@@ -180,7 +180,7 @@ interface FeatureGridProps {
 
 export function FeatureGrid({ badge, title, subtitle, features, columns = 3 }: FeatureGridProps) {
   return (
-    <section className="py-20 md:py-24 bg-white">
+    <section className="py-20 md:py-24 bg-[#F1F3FE]">
       <div className="container">
         {/* Section header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
@@ -300,7 +300,7 @@ interface BenefitsSectionProps {
 
 export function BenefitsSection({ title, subtitle, benefits }: BenefitsSectionProps) {
   return (
-    <section className="py-20 md:py-24" style={{ background: "#F7F8FA" }}>
+    <section className="py-20 md:py-24" style={{ background: "#F1F3FE" }}>
       <div className="container">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <h2
@@ -465,7 +465,7 @@ interface FAQSectionProps {
 
 export function FAQSection({ title = "Frequently Asked Questions", subtitle, faqs }: FAQSectionProps) {
   return (
-    <section className="py-20 md:py-24 bg-white">
+    <section className="py-20 md:py-24 bg-[#F1F3FE]">
       <div className="container">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <h2

@@ -431,7 +431,7 @@ export default function Editions2025() {
       </section>
 
       {/* ── CTA ──────────────────────────────────────────────────────── */}
-      <section className="py-16 md:py-24 relative bg-white">
+      <section className="py-16 md:py-24 relative bg-[#F1F3FE]">
         <div className="container text-center">
           <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
             Ready to Experience Editions 2025?

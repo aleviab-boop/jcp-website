@@ -2074,7 +2074,7 @@ function PlatformOverviewChannels() {
     <section
       ref={sectionRef}
       className="shopify-section"
-      style={{ background: "#FFFFFF", padding: "80px 0 60px" }}
+      style={{ background: "#F1F3FE", padding: "80px 0 60px" }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -2228,7 +2228,7 @@ function PoweringCommerceRelianceRetail() {
     <section
       ref={sectionRef}
       className="shopify-section"
-      style={{ background: "#FFFFFF" }}
+      style={{ background: "#F1F3FE" }}
       aria-label="Powering Commerce across Reliance Retail"
     >
       <div className="container py-16 md:py-24">
@@ -4633,7 +4633,7 @@ function StatGrid() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useFMInView(ref, { once: true, amount: 0.3 });
   return (
-    <div ref={ref} className="grid grid-cols-2 md:grid-cols-4 shopify-section" style={{ background: '#FFFFFF', borderTop: '1px solid rgba(0,0,0,0.06)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
+    <div ref={ref} className="grid grid-cols-2 md:grid-cols-4 shopify-section" style={{ background: '#F1F3FE', borderTop: '1px solid rgba(0,0,0,0.06)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
       {HERO_STATS.map((s, i) => (
         <motion.div
           key={s.label}
@@ -4874,7 +4874,7 @@ function ScrollStorySection() {
   const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <div ref={containerRef} id="scroll-story" className="relative shopify-section" style={{ background: '#FFFFFF' }}>
+    <div ref={containerRef} id="scroll-story" className="relative shopify-section" style={{ background: '#F1F3FE' }}>
       <div className="py-16">
         {/* Subtle background blobs */}
         <motion.div className="absolute inset-0 pointer-events-none" style={{ y: bgY }}>
@@ -5026,7 +5026,7 @@ function WhatsNewSection() {
   const goTo = (idx: number) => setSlideIndex(Math.max(0, Math.min(idx, totalPages - 1)));
 
   return (
-    <ScrollReveal id="editions" className="py-14 md:py-20 relative overflow-hidden shopify-section" style={{ background: '#FFFFFF' }}>
+    <ScrollReveal id="editions" className="py-14 md:py-20 relative overflow-hidden shopify-section" style={{ background: '#F1F3FE' }}>
       {/* Decorative blobs */}
       <div className="liquis-blob liquis-blob-indigo" style={{ width: 500, height: 500, top: "-20%", left: "5%", opacity: 0.06, filter: "blur(100px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
       <div className="liquis-blob liquis-blob-violet" style={{ width: 350, height: 350, bottom: "-10%", right: "5%", opacity: 0.05, filter: "blur(80px)", position: "absolute", borderRadius: "50%", pointerEvents: "none" }} />
@@ -5453,7 +5453,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           VIDEO — Platform intro video (LIGHT)
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="platform-video" className="py-14 md:py-24 relative overflow-hidden shopify-section" style={{ background: "#FFFFFF" }}>
+      <ScrollReveal id="platform-video" className="py-14 md:py-24 relative overflow-hidden shopify-section" style={{ background: "#F1F3FE" }}>
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(0,87,255,0.06) 1px, transparent 0)", backgroundSize: "40px 40px" }} />
         <div className="container relative">
           <div className="text-center mb-12">
@@ -5519,7 +5519,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           SOLUTIONS HUB — Isometric graphic with JCP at center (LIGHT)
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="solutions" className="py-8 md:py-14 shopify-section" style={{ background: "#FFFFFF" }}>
+      <ScrollReveal id="solutions" className="py-8 md:py-14 shopify-section" style={{ background: "#F1F3FE" }}>
         <div className="container">
           <div className="text-center mb-6">
             <span className="liquis-chapter-label block mb-3">Solutions</span>
@@ -5652,7 +5652,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           BLOG — Latest articles from the JCP team
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="blog" className="py-14 md:py-24 shopify-section" style={{ background: "#FFFFFF" }}>
+      <ScrollReveal id="blog" className="py-14 md:py-24 shopify-section" style={{ background: "#F1F3FE" }}>
         <div className="container">
           <div className="flex items-end justify-between mb-10">
             <div>

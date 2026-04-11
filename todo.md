@@ -2033,3 +2033,13 @@
 - [x] Updated all section components (Accordion, Banner, Bento, FullWidthText, RichIconSection, SelectorTab)
 - [x] Zero remaining 'Jio Type' or 'Inter' font references in codebase
 - [x] Verified: no TypeScript errors, font renders correctly on homepage
+
+## Change White Backgrounds to Lavender (#F1F3FE)
+- [x] Extracted exact color from screenshot: #F1F3FE (soft lavender)
+- [x] Updated CSS variables: --background, --jio-color-bg, --jio-color-white, --color-jio-bg
+- [x] Updated Home.tsx section backgrounds (PoweringCommerce, PlatformOverview, Stats, Video, etc.)
+- [x] Updated section components: Accordion, FullWidthMedia, Bento, Comparison, ContactUs
+- [x] Updated LandingPageSections.tsx (3 section-level backgrounds)
+- [x] Updated SiteHeader (sticky nav, dropdown, mobile menu)
+- [x] Updated inner pages: AboutUs, Blog, BlogDetail, CaseStudies, ContactUs, Editions2024, Editions2025, Pricing
+- [x] Verified: no TypeScript errors, lavender renders correctly on homepage

@@ -12,7 +12,7 @@
   --color-jio-text: #141414;
   --color-jio-text-mid: #4A4A4A;
   --color-jio-text-muted: #6B7280;
-  --color-jio-bg: #EEF0FB;
+  --color-jio-bg: #F1F3FE;
   --color-jio-bg-soft: #F1F3F5;
   --color-jio-bg-card: #F7F8FA;
   --color-jio-border: #E5E7EB;
@@ -104,7 +104,7 @@
   --jio-color-primary-dark: #0041CC;
   --jio-color-primary-pale: #EEF5FF;
   --jio-color-primary-light-bg: #E0EEFF;
-  --jio-color-bg: #EEF0FB;
+  --jio-color-bg: #F1F3FE;
   --jio-color-bg-soft: #F1F3F5;
   --jio-color-bg-card: #F7F8FA;
   --jio-color-bg-faq-active: #F3F5FF;
@@ -113,7 +113,7 @@
   --jio-color-banner-purple: #E8E8FC;
   --jio-color-banner-teal: #E6FAF7;
   --jio-color-quote-bg: #F1F3F5;
-  --jio-color-white: #FFFFFF;
+  --jio-color-white: #F1F3FE;
 
   /* Spacing */
   --jio-section-padding-desktop: 80px;
@@ -134,7 +134,7 @@
   --jio-avatar-size-desktop: 64px;
   --jio-avatar-size-mobile: 56px;
   /* Light theme — JioCommerce brand palette */
-  --background: oklch(0.960 0.010 264);  /* #EEEEF8 soft lavender-white */
+  --background: oklch(0.962 0.012 270);  /* #F1F3FE soft lavender */
   --foreground: oklch(0.033 0.000 296.8);
   --card: oklch(0.976 0.007 264);
   --card-foreground: oklch(0.033 0.000 296.8);

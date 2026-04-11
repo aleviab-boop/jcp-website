@@ -30,7 +30,7 @@ const stats = [
 export default function AboutUs() {
   return (
     <SiteLayout>
-      <section className="relative overflow-hidden relative bg-white py-16 md:py-24">
+      <section className="relative overflow-hidden relative bg-[#F1F3FE] py-16 md:py-24">
       {/* Hero image background */}
       <div
         className="absolute inset-0 bg-cover bg-right bg-no-repeat"

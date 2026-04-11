@@ -89,7 +89,7 @@ export default function BlogDetail() {
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="relative bg-white py-12 md:py-16">
+      <section className="relative bg-[#F1F3FE] py-12 md:py-16">
         <div className="container">
           <Link href="/blog" className="inline-flex items-center text-sm text-white/60 hover:text-white mb-6 gap-1">
             <ArrowLeft className="w-4 h-4" /> Back to Blog

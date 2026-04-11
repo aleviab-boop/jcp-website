@@ -48,7 +48,7 @@ export default function Blog() {
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="relative bg-white py-16 md:py-20">
+      <section className="relative bg-[#F1F3FE] py-16 md:py-20">
         <div className="container text-center">
           <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/20 mb-6">
             Blog & Insights
