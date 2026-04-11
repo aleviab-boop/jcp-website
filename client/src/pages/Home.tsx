@@ -3379,18 +3379,18 @@ function EnterpriseCapabilitiesSection() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: 20,
+            gridTemplateColumns: 'repeat(6, 1fr)',
+            gap: 14,
             marginTop: 56,
           }}
-          className="max-md:!grid-cols-2 max-sm:!grid-cols-1"
+          className="max-lg:!grid-cols-3 max-md:!grid-cols-2 max-sm:!grid-cols-1"
         >
           {CAPS.map((cap, i) => (
             <div
               key={cap.label}
               className="premium-card-3d"
               style={{
-                padding: '32px 28px 28px',
+                padding: '20px 18px 18px',
                 display: 'flex',
                 flexDirection: 'column' as const,
                 gap: 0,
@@ -3420,9 +3420,9 @@ function EnterpriseCapabilitiesSection() {
               {/* Icon */}
               <div
                 style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: 12,
+                  width: 34,
+                  height: 34,
+                  borderRadius: 9,
                   background: cap.bg,
                   border: `1px solid ${cap.border}`,
                   display: 'flex',
@@ -3430,22 +3430,22 @@ function EnterpriseCapabilitiesSection() {
                   justifyContent: 'center',
                   color: cap.color,
                   flexShrink: 0,
-                  marginBottom: 20,
+                  marginBottom: 12,
                 }}
               >
-                {cap.icon}
+                <span style={{ transform: 'scale(0.8)', display: 'flex' }}>{cap.icon}</span>
               </div>
 
               {/* Big hero text */}
               <div
                 style={{
                   fontFamily: JIO,
-                  fontSize: 'clamp(2.25rem, 4vw, 3rem)',
+                  fontSize: 'clamp(1.4rem, 2.2vw, 1.75rem)',
                   fontWeight: 700,
                   color: cap.color,
                   letterSpacing: '-0.03em',
                   lineHeight: 1,
-                  marginBottom: 6,
+                  marginBottom: 4,
                 }}
               >
                 {cap.heroText}
@@ -3455,30 +3455,30 @@ function EnterpriseCapabilitiesSection() {
               <div
                 style={{
                   fontFamily: JIO,
-                  fontSize: '1rem',
+                  fontSize: '0.78rem',
                   fontWeight: 600,
                   color: '#FFFFFF',
                   letterSpacing: '-0.01em',
-                  marginBottom: 16,
+                  marginBottom: 10,
                 }}
               >
                 {cap.label}
               </div>
 
-              {/* Terminology tags */}
-              <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 6 }}>
-                {cap.tags.map(tag => (
+              {/* Terminology tags — show max 2 to keep card compact */}
+              <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 4 }}>
+                {cap.tags.slice(0, 2).map(tag => (
                   <span
                     key={tag}
                     style={{
                       fontFamily: JIO,
-                      fontSize: '0.75rem',
+                      fontSize: '0.65rem',
                       fontWeight: 500,
-                      color: 'rgba(255,255,255,0.6)',
+                      color: 'rgba(255,255,255,0.55)',
                       background: 'rgba(255,255,255,0.06)',
                       border: '1px solid rgba(255,255,255,0.08)',
                       borderRadius: 999,
-                      padding: '4px 12px',
+                      padding: '3px 8px',
                       whiteSpace: 'nowrap' as const,
                     }}
                   >

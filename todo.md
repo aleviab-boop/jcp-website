@@ -1861,4 +1861,13 @@
 - [x] Auto-advance pauses 8s after user interaction, then resumes
 - [x] Side panels show indigo arrow hint badge on hover
 - [x] whileHover brightens side panels from 0.38 to 0.65 opacity
+- [x] Checkpoint saved
+
+## Why JCP Cards: Compact to Single Row
+- [x] Changed grid from 3-col to 6-col so all cards fit in one row
+- [x] Reduced card padding from 32px/28px to 20px/18px
+- [x] Reduced icon from 44px to 34px
+- [x] Reduced hero text from clamp(2.25rem,4vw,3rem) to clamp(1.4rem,2.2vw,1.75rem)
+- [x] Reduced label font from 1rem to 0.78rem
+- [x] Limited tags to max 2 per card with smaller 0.65rem font
 - [ ] Checkpoint saved
