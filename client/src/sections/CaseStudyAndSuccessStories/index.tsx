@@ -451,7 +451,11 @@ function FlipCardContent({ card, device, activeIdx, F }: { card: any; device: st
         fontSize: '4rem',
         lineHeight: 1,
         fontWeight: 700,
-        color: 'rgba(0,87,255,0.4)',
+        background: 'linear-gradient(135deg, #F5A920 0%, #FFD747 50%, #F5A920 100%)',
+        WebkitBackgroundClip: 'text',
+        WebkitTextFillColor: 'transparent',
+        backgroundClip: 'text',
+        filter: 'drop-shadow(0 0 10px rgba(245,169,32,0.5))',
         marginBottom: -12,
         animation: 'flipCardQuoteDrop 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards',
       }}>"</div>
@@ -488,8 +492,8 @@ function FlipCardContent({ card, device, activeIdx, F }: { card: any; device: st
             animation: `flipCardMetricIn 0.7s cubic-bezier(0.16,1,0.3,1) ${0.35 + i * 0.12}s both`,
           }}>
             <div className="flex items-baseline gap-1">
-              <span style={{fontFamily:F,fontSize:'clamp(1.75rem,3.5vw,2.5rem)',fontWeight:700,lineHeight:1,letterSpacing:'-0.03em',color:'#fff'}}><AnimatedCounter value={m.value} duration={1800} delay={350 + i * 120} /></span>
-              {m.type==='profit'&&<span style={{fontSize:'0.875rem',fontWeight:600,color:'#22C55E'}}>↑</span>}
+              <span style={{fontFamily:F,fontSize:'clamp(1.75rem,3.5vw,2.5rem)',fontWeight:700,lineHeight:1,letterSpacing:'-0.03em',background:'linear-gradient(135deg, #F5A920 0%, #FFD747 60%, #F5A920 100%)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text',filter:'drop-shadow(0 0 8px rgba(245,169,32,0.4))'}}><AnimatedCounter value={m.value} duration={1800} delay={350 + i * 120} /></span>
+              {m.type==='profit'&&<span style={{fontSize:'0.875rem',fontWeight:600,background:'linear-gradient(135deg, #F5A920, #FFD747)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>↑</span>}
               {m.type==='loss'&&<span style={{fontSize:'0.875rem',fontWeight:600,color:'#EF4444'}}>↓</span>}
             </div>
             <p style={{fontFamily:F,fontSize:'0.8125rem',lineHeight:1.5,color:'rgba(255,255,255,0.55)',margin:0}}>{m.label}</p>
