@@ -1949,4 +1949,13 @@
 - [x] Find the Commerce Channels section component
 - [x] Move tab buttons (E-Commerce, In-Store, Order Management, Catalog) to the left side (vertical stack with icon boxes + left accent bar)
 - [x] Add 3D perspective/depth styling: floor grid, perspective scene, enhanced card depth, left-slide hover animation
+- [x] Checkpoint saved
+
+## Global: 3D Block Section Border Transitions
+- [x] Audit all section boundaries in Home.tsx and index.css (~14 sections)
+- [x] Design 3D section transition system: .section-3d-block + .section-dark/.section-light variants
+- [x] CSS: top inset ridge shadow, bottom depth shadow, perspective border-image, subtle scale
+- [x] Applied to all Home.tsx ScrollReveal sections (logo strip, platform video, solutions hub, blog)
+- [x] Applied to AICommerceDarkCard, CommerceChannelsSection, ShopifyPlatformSteps, EnterpriseCapabilitiesSection, EnterpriseReadyShopify, ScrollStorySection, WhatsNewSection
+- [x] Applied to ExtensionEcosystem, CaseStudyAndSuccessStories, Accordion, FullWidthMedia components
 - [ ] Checkpoint saved

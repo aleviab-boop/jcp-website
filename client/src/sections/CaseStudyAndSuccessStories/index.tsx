@@ -183,6 +183,7 @@ export function CaseStudyAndSuccessStories({ device='desktop', cardType='case-st
       role="region"
       aria-label="Customer success stories"
       aria-roledescription="carousel"
+      className="section-3d-block section-dark"
       style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'var(--jio-color-heading)',outline:'none'}}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

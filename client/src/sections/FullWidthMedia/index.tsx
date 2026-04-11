@@ -46,7 +46,7 @@ export function FullWidthMedia({ type='feature', device='desktop', showHeader=tr
   });
 
   return (
-    <section ref={sectionRef} style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'transparent'}}>
+    <section ref={sectionRef} className="section-3d-block section-light" style={{paddingTop:showTopPadding?vp:0,paddingBottom:showBottomPadding?vp:0,fontFamily:F,background:'transparent'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {showHeader&&<div className="text-center mb-10 max-w-3xl mx-auto">
           {label&&<span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{...reveal(0), background:'var(--jio-color-primary-pale)',color:'var(--jio-color-primary)'}}>{label}</span>}

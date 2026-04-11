@@ -155,7 +155,7 @@ export function ExtensionEcosystem() {
   return (
     <section
       ref={ref}
-      className="relative w-full overflow-hidden py-20 md:py-28"
+      className="relative w-full overflow-hidden py-20 md:py-28 section-3d-block section-dark"
       style={{
         background: "linear-gradient(180deg, #020617 0%, #0a0f1e 40%, #0a0f1e 60%, #020617 100%)",
       }}

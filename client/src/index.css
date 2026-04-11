@@ -2354,3 +2354,165 @@
   }
 
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   3D SECTION BLOCK SYSTEM
+   Every section gets a "physical layer" feel at its borders using:
+   - Top edge: a thin highlight line + layered top shadow
+   - Bottom edge: a deep shadow that makes the section look raised
+   - Perspective-angled pseudo-element dividers for dark↔light transitions
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Base 3D block — applied to every section */
+.section-3d-block {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Light section 3D block (lavender-blue bg sections) */
+.section-3d-block.section-light {
+  box-shadow:
+    0 -1px 0 0 rgba(0, 87, 255, 0.10),
+    0 -4px 16px -2px rgba(0, 87, 255, 0.06),
+    0 4px 24px -4px rgba(0, 0, 0, 0.10),
+    0 1px 0 0 rgba(0, 87, 255, 0.08) inset;
+  border-top: 1px solid rgba(0, 87, 255, 0.08);
+  border-bottom: 1px solid rgba(0, 87, 255, 0.06);
+}
+
+/* Dark section 3D block (navy bg sections) */
+.section-3d-block.section-dark {
+  box-shadow:
+    0 -2px 0 0 rgba(0, 87, 255, 0.20),
+    0 -8px 32px -4px rgba(0, 87, 255, 0.12),
+    0 8px 40px -4px rgba(0, 0, 0, 0.50),
+    0 2px 0 0 rgba(255, 255, 255, 0.04) inset;
+  border-top: 1px solid rgba(0, 87, 255, 0.18);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.30);
+}
+
+/* Top angled edge pseudo-element for dark sections */
+.section-3d-block.section-dark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 87, 255, 0.5) 20%,
+    rgba(0, 198, 255, 0.7) 50%,
+    rgba(0, 87, 255, 0.5) 80%,
+    transparent 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Bottom edge glow for dark sections */
+.section-3d-block.section-dark::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 87, 255, 0.3) 30%,
+    rgba(0, 120, 255, 0.4) 50%,
+    rgba(0, 87, 255, 0.3) 70%,
+    transparent 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Top edge highlight for light sections */
+.section-3d-block.section-light::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 87, 255, 0.15) 25%,
+    rgba(0, 87, 255, 0.25) 50%,
+    rgba(0, 87, 255, 0.15) 75%,
+    transparent 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Bottom edge shadow for light sections */
+.section-3d-block.section-light::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 87, 255, 0.10) 25%,
+    rgba(0, 87, 255, 0.18) 50%,
+    rgba(0, 87, 255, 0.10) 75%,
+    transparent 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Angled clip-path divider — dark-to-light transition */
+.section-divider-dark-to-light {
+  position: relative;
+  z-index: 1;
+}
+.section-divider-dark-to-light::after {
+  content: '';
+  position: absolute;
+  bottom: -28px;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: #EEF0FB;
+  clip-path: polygon(0 50%, 100% 0%, 100% 100%, 0% 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Angled clip-path divider — light-to-dark transition */
+.section-divider-light-to-dark {
+  position: relative;
+  z-index: 1;
+}
+.section-divider-light-to-dark::after {
+  content: '';
+  position: absolute;
+  bottom: -28px;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: #040d24;
+  clip-path: polygon(0 0%, 100% 50%, 100% 100%, 0% 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Layered depth shadow for section cards/containers */
+.section-depth-shadow {
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.06) inset,
+    0 -1px 0 rgba(0,0,0,0.12) inset,
+    0 20px 60px rgba(0,0,0,0.15),
+    0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Perspective edge — adds a subtle 3D tilt to the top of a section */
+.section-perspective-top {
+  transform-origin: top center;
+}
