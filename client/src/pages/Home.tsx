@@ -2023,6 +2023,7 @@ const OVERVIEW_CHANNELS = [
     icon: ShoppingCart,
     span: "col-span-1 md:col-span-2",
     tall: true,
+    href: "/ecommerce-solutions",
   },
   {
     label: "In-Store POS",
@@ -2031,6 +2032,7 @@ const OVERVIEW_CHANNELS = [
     icon: Store,
     span: "col-span-1",
     tall: false,
+    href: "/in-store-commerce",
   },
   {
     label: "Order Management",
@@ -2039,6 +2041,7 @@ const OVERVIEW_CHANNELS = [
     icon: Package,
     span: "col-span-1",
     tall: false,
+    href: "/order-management-system",
   },
   {
     label: "Catalog",
@@ -2047,6 +2050,7 @@ const OVERVIEW_CHANNELS = [
     icon: Layers,
     span: "col-span-1",
     tall: false,
+    href: "/catalog-management",
   },
   {
     label: "Quick Commerce",
@@ -2055,6 +2059,7 @@ const OVERVIEW_CHANNELS = [
     icon: Clock,
     span: "col-span-1",
     tall: false,
+    href: "/channels",
   },
   {
     label: "Warehouse",
@@ -2063,6 +2068,7 @@ const OVERVIEW_CHANNELS = [
     icon: Truck,
     span: "col-span-1 md:col-span-2",
     tall: true,
+    href: "/warehouse-management",
   },
 ];
 
@@ -2123,9 +2129,9 @@ function PlatformOverviewChannels() {
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {OVERVIEW_CHANNELS.map((ch, i) => (
+            <Link key={ch.label} href={ch.href} className={`block ${ch.span}`}>
             <motion.div
-              key={ch.label}
-              className={`group relative rounded-2xl overflow-hidden cursor-pointer ${ch.span}`}
+              className={`group relative rounded-2xl overflow-hidden cursor-pointer w-full`}
               style={{
                 height: ch.tall ? 420 : 320,
                 boxShadow: "0 2px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04)",
@@ -2173,6 +2179,7 @@ function PlatformOverviewChannels() {
                 </p>
               </div>
             </motion.div>
+            </Link>
           ))}
         </div>
 

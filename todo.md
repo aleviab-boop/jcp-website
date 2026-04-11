@@ -2088,3 +2088,7 @@
 
 ## Fix Footer Logo on Dark Background
 - [x] Fix JcpFooter logo — brightness-0 invert filter causes Platform badge to appear as white box
+
+## Link Channel Cards to Internal Pages
+- [x] Find the "One platform. Every commerce channel." section component
+- [x] Add links to each card (E-Commerce, In-Store POS, Order Management, Catalog, Warehouse)
