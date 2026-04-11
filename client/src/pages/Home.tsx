@@ -3218,6 +3218,18 @@ const PLATFORM_STEPS = [
     href: "/cart-checkout",
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step3-payments-hiWF5TN7eRSQnRFkZHiqFU.webp",
   },
+  {
+    num: "04",
+    title: "Ship your orders",
+    href: "/order-management",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step4-shipping-ANBNY6MWeaYCxwbH65ycvz.webp",
+  },
+  {
+    num: "05",
+    title: "Grow with analytics",
+    href: "/analytics-insights",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step5-analytics-kuro6q9nWMkUA967YQbAES.webp",
+  },
 ];
 
 function ShopifyPlatformSteps() {

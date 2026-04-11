@@ -1892,4 +1892,12 @@
 - [x] Auto-advance every 5s, pauses 10s on user interaction
 - [x] Background card shows previous step at 50% opacity for depth
 - [x] Images uploaded to CDN (compressed webp)
+- [x] Checkpoint saved
+
+## Platform Steps: Add Steps 04 and 05
+- [x] Generate image for '04 Ship your orders' (Indian man scanning packages in warehouse)
+- [x] Generate image for '05 Grow with analytics' (Indian woman pointing at analytics dashboard)
+- [x] Images auto-uploaded to CDN via webdev asset pipeline
+- [x] Added both steps to PLATFORM_STEPS array with hrefs (/order-management, /analytics-insights)
+- [x] Verified all 5 steps compile and cycle correctly (no TS/LSP errors)
 - [ ] Checkpoint saved
