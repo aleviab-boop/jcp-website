@@ -2092,3 +2092,7 @@
 ## Link Channel Cards to Internal Pages
 - [x] Find the "One platform. Every commerce channel." section component
 - [x] Add links to each card (E-Commerce, In-Store POS, Order Management, Catalog, Warehouse)
+
+## Fix Solutions Hub Graphic Dots and Animation
+- [x] Fix alignment of outer dots with their dashed connection lines
+- [x] Restore animated traveling dot effect on the dashed lines

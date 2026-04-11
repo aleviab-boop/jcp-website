@@ -543,7 +543,7 @@ function MarketplaceStation({ highlighted }: { highlighted: boolean }) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   CONNECTION PATHS — static dashed lines, no animation
+   CONNECTION PATHS — dashed lines with animated traveling dots
    ═══════════════════════════════════════════════════════ */
 function Connections() {
   const hx = CX;
@@ -554,28 +554,45 @@ function Connections() {
   const rightY = 450;
   const bottomY = 660;
 
+  // Path definitions
+  const leftPath = `M ${hx - 95} ${hy + 20} C ${hx - 180} ${hy + 60}, ${leftX + 100} ${leftY - 40}, ${leftX + 60} ${leftY - 15}`;
+  const rightPath = `M ${hx + 95} ${hy + 20} C ${hx + 180} ${hy + 60}, ${rightX - 100} ${rightY - 40}, ${rightX - 60} ${rightY - 15}`;
+  const bottomPath = `M ${hx} ${hy + 50} C ${hx} ${hy + 130}, ${hx} ${bottomY - 120}, ${hx} ${bottomY - 55}`;
+
   return (
     <g>
       {/* Hub → D2C (left) */}
-      <path
-        d={`M ${hx - 95} ${hy + 20} C ${hx - 180} ${hy + 60}, ${leftX + 100} ${leftY - 40}, ${leftX + 60} ${leftY - 15}`}
+      <path id="path-left" d={leftPath}
         fill="none" stroke={P.purple} strokeWidth={1.8} strokeDasharray="6,4" opacity={0.35}
       />
-      <circle cx={(hx - 95 + leftX + 60) / 2 - 30} cy={(hy + 20 + leftY - 15) / 2} r={3.5} fill={P.dark1} opacity={0.5} />
+      {/* Midpoint dot on left path — on the curve */}
+      <circle r={3.5} fill={P.purple} opacity={0.7}>
+        <animateMotion dur="3s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#path-left" />
+        </animateMotion>
+      </circle>
 
       {/* Hub → Analytics (right) — mirror of left */}
-      <path
-        d={`M ${hx + 95} ${hy + 20} C ${hx + 180} ${hy + 60}, ${rightX - 100} ${rightY - 40}, ${rightX - 60} ${rightY - 15}`}
+      <path id="path-right" d={rightPath}
         fill="none" stroke={P.teal} strokeWidth={1.8} strokeDasharray="6,4" opacity={0.35}
       />
-      <circle cx={(hx + 95 + rightX - 60) / 2 + 30} cy={(hy + 20 + rightY - 15) / 2} r={3.5} fill={P.dark1} opacity={0.5} />
+      {/* Animated dot on right path */}
+      <circle r={3.5} fill={P.teal} opacity={0.7}>
+        <animateMotion dur="3s" begin="1s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#path-right" />
+        </animateMotion>
+      </circle>
 
       {/* Hub → Marketplace (bottom) */}
-      <path
-        d={`M ${hx} ${hy + 50} C ${hx} ${hy + 130}, ${hx} ${bottomY - 120}, ${hx} ${bottomY - 55}`}
+      <path id="path-bottom" d={bottomPath}
         fill="none" stroke={P.gold} strokeWidth={1.8} strokeDasharray="6,4" opacity={0.35}
       />
-      <circle cx={hx} cy={(hy + 50 + bottomY - 55) / 2} r={3.5} fill={P.dark1} opacity={0.5} />
+      {/* Animated dot on bottom path */}
+      <circle r={3.5} fill={P.gold} opacity={0.7}>
+        <animateMotion dur="3s" begin="2s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#path-bottom" />
+        </animateMotion>
+      </circle>
     </g>
   );
 }
