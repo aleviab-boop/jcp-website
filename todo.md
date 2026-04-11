@@ -2013,3 +2013,9 @@
 
 ## Remove Logo Strip Section
 - [x] Remove the "Trusted by India's leading brands" logo marquee section from homepage
+
+## Rearrange Homepage Sections (Light/Dark Alternation)
+- [x] Map current section order and backgrounds (light vs dark)
+- [x] Rearrange sections from AI Engine to Platform Overview for proper light/dark alternation
+- [x] New order: Hero(D) → Powering Commerce(L) → AI Engine(D) → Stats(L) → Commerce Channels(D) → Video(L) → Platform Steps(D) → Solutions Hub(L) → Enterprise Capabilities(D) → Platform Overview(L) → Enterprise Ready(D) → Extension Ecosystem
+- [x] Verify visual flow and save checkpoint

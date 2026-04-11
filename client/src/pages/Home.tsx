@@ -5431,17 +5431,27 @@ export default function Home() {
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════════
-          POWERING COMMERCE ACROSS RELIANCE RETAIL — Lottie wheel diagram
+          POWERING COMMERCE ACROSS RELIANCE RETAIL — Lottie wheel diagram (LIGHT)
          ══════════════════════════════════════════════════════════════════════ */}
       <PoweringCommerceRelianceRetail />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          STATS — Count-up with hover inversion (iventions-style)
+          SHOPIFY-STYLE DARK CARD — AI Commerce Engine (DARK)
+         ══════════════════════════════════════════════════════════════════════ */}
+      <AICommerceDarkCard />
+
+      {/* ══════════════════════════════════════════════════════════════════════
+          STATS — Count-up with hover inversion (LIGHT)
          ══════════════════════════════════════════════════════════════════════ */}
       <StatGrid />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          VIDEO — Platform intro video
+          SHOPIFY-STYLE DARK WORLD MAP — Commerce Channels (DARK)
+         ══════════════════════════════════════════════════════════════════════ */}
+      <CommerceChannelsSection />
+
+      {/* ══════════════════════════════════════════════════════════════════════
+          VIDEO — Platform intro video (LIGHT)
          ══════════════════════════════════════════════════════════════════════ */}
       <ScrollReveal id="platform-video" className="py-14 md:py-24 relative overflow-hidden shopify-section" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(0,87,255,0.06) 1px, transparent 0)", backgroundSize: "40px 40px" }} />
@@ -5502,17 +5512,12 @@ export default function Home() {
       </ScrollReveal>
 
       {/* ══════════════════════════════════════════════════════════════════════
-          SHOPIFY-STYLE DARK CARD — AI Commerce Engine
+          SHOPIFY-STYLE — Interactive Platform Steps (DARK)
          ══════════════════════════════════════════════════════════════════════ */}
-      <AICommerceDarkCard />
+      <ShopifyPlatformSteps />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          SHOPIFY-STYLE DARK WORLD MAP — Commerce Channels
-         ══════════════════════════════════════════════════════════════════════ */}
-      <CommerceChannelsSection />
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          SOLUTIONS HUB — Isometric graphic with JCP at center
+          SOLUTIONS HUB — Isometric graphic with JCP at center (LIGHT)
          ══════════════════════════════════════════════════════════════════════ */}
       <ScrollReveal id="solutions" className="py-8 md:py-14 shopify-section" style={{ background: "#FFFFFF" }}>
         <div className="container">
@@ -5535,28 +5540,22 @@ export default function Home() {
       </ScrollReveal>
 
       {/* ══════════════════════════════════════════════════════════════════════
-          SHOPIFY-STYLE — Interactive Platform Steps
-         ══════════════════════════════════════════════════════════════════════ */}
-      <ShopifyPlatformSteps />
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          PREMIUM DARK — Platform capabilities (Why JCP)
+          PREMIUM DARK — Platform capabilities / Why JCP (DARK)
          ══════════════════════════════════════════════════════════════════════ */}
       <EnterpriseCapabilitiesSection />
 
-
       {/* ══════════════════════════════════════════════════════════════════════
-          SHOPIFY-STYLE — Enterprise Ready (dark bg, bold stats + checkout mockup)
-         ══════════════════════════════════════════════════════════════════════ */}
-      <EnterpriseReadyShopify />
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          PLATFORM OVERVIEW — Shopify-inspired channel cards grid
+          PLATFORM OVERVIEW — Shopify-inspired channel cards grid (LIGHT)
          ══════════════════════════════════════════════════════════════════════ */}
       <PlatformOverviewChannels />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          EXTENSION ECOSYSTEM — Shopify-style scrolling marquee grid
+          SHOPIFY-STYLE — Enterprise Ready (dark bg, bold stats + checkout mockup) (DARK)
+         ══════════════════════════════════════════════════════════════════════ */}
+      <EnterpriseReadyShopify />
+
+      {/* ══════════════════════════════════════════════════════════════════════
+          EXTENSION ECOSYSTEM — Shopify-style scrolling marquee grid (DARK)
          ══════════════════════════════════════════════════════════════════════ */}
       <ExtensionEcosystem />
 
