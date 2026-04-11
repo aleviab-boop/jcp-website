@@ -1929,4 +1929,8 @@
 ## Enterprise Ready: Apply Official JCP Logo Colours
 - [x] Extract exact JCP logo colours from project assets (Blue #0057FF/#3B82F6, Amber #F5A920/#FFD747, Teal #1ECAAE/#7AE9D7)
 - [x] Apply logo colours to Enterprise Ready section accents, buttons, badges
+- [x] Checkpoint saved
+
+## Enterprise Ready: Rename JCP Pay to Jio Pay
+- [x] Replace all "JCP Pay" text with "Jio Pay" in the Enterprise Ready section (4 occurrences)
 - [ ] Checkpoint saved

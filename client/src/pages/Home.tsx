@@ -1508,7 +1508,7 @@ function EnterpriseReadyShopify() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
                       <div>
                         <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>Express Checkout</div>
-                        <div style={{ fontSize: 18, fontWeight: 600, color: '#FFFFFF', marginTop: 4 }}>JCP Pay</div>
+                        <div style={{ fontSize: 18, fontWeight: 600, color: '#FFFFFF', marginTop: 4 }}>Jio Pay</div>
                       </div>
                       <div style={{
                         display: 'flex', gap: 6,
@@ -1584,7 +1584,7 @@ function EnterpriseReadyShopify() {
                       cursor: 'pointer', fontFamily: JIO,
                       boxShadow: '0 4px 20px rgba(245,169,32,0.35)',
                     }}>
-                      Pay with JCP Pay
+                      Pay with Jio Pay
                     </button>
                   </motion.div>
                 ) : (
@@ -1686,7 +1686,7 @@ function EnterpriseReadyShopify() {
               </AnimatePresence>
             </div>
 
-            {/* Floating JCP Pay badge */}
+            {/* Floating Jio Pay badge */}
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
@@ -1699,7 +1699,7 @@ function EnterpriseReadyShopify() {
               }}
             >
               <Lock size={14} color="#FFFFFF" />
-              <span style={{ fontSize: 13, fontWeight: 700, color: '#FFFFFF', fontFamily: JIO }}>JCP Pay</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: '#FFFFFF', fontFamily: JIO }}>Jio Pay</span>
             </motion.div>
           </div>
         </div>
