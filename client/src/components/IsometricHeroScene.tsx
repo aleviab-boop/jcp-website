@@ -213,11 +213,11 @@ function FeatureTooltip({
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
           <div style={{ width: 8, height: 8, borderRadius: '50%', background: feature.color, boxShadow: `0 0 8px ${feature.color}` }} />
-          <span style={{ fontSize: 13, fontWeight: 600, color: feature.color, fontFamily: 'var(--jio-font, "Inter", sans-serif)', letterSpacing: '-0.01em' }}>
+          <span style={{ fontSize: 13, fontWeight: 600, color: feature.color, fontFamily: 'JioTypeW05, sans-serif', letterSpacing: '-0.01em' }}>
             {feature.title}
           </span>
         </div>
-        <p style={{ fontSize: 12, lineHeight: 1.5, color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--jio-font, "Inter", sans-serif)', margin: 0 }}>
+        <p style={{ fontSize: 12, lineHeight: 1.5, color: 'rgba(255,255,255,0.6)', fontFamily: 'JioTypeW05, sans-serif', margin: 0 }}>
           {feature.desc}
         </p>
       </div>
@@ -301,7 +301,7 @@ export function IsometricHeroScene() {
           style={{
             opacity: currentFeature ? 0 : (v ? 0.4 : 0),
             transition: 'opacity 0.4s ease 1.5s',
-            fontFamily: 'var(--jio-font, "Inter", sans-serif)',
+            fontFamily: 'JioTypeW05, sans-serif',
             fontSize: '0.75rem',
             color: 'rgba(255,255,255,0.35)',
             letterSpacing: '0.04em',
@@ -460,7 +460,7 @@ export function IsometricHeroScene() {
                 <rect x="505" y="425" width="90" height="24" rx="12"
                   fill="rgba(13,17,23,0.8)" stroke="rgba(96,165,250,0.5)" strokeWidth="1" />
                 <text x="550" y="441" textAnchor="middle" fontSize="10" fontWeight="600"
-                  fill="#60A5FA" fontFamily="Inter, sans-serif">Scalability</text>
+                  fill="#60A5FA" fontFamily="JioTypeW05, sans-serif">Scalability</text>
               </g>
             </g>
           </FlyIn>
@@ -513,7 +513,7 @@ export function IsometricHeroScene() {
                 <rect x="180" y="332" width="80" height="24" rx="12"
                   fill="rgba(13,17,23,0.8)" stroke="rgba(99,102,241,0.5)" strokeWidth="1" />
                 <text x="220" y="348" textAnchor="middle" fontSize="10" fontWeight="600"
-                  fill="#818CF8" fontFamily="Inter, sans-serif">Security</text>
+                  fill="#818CF8" fontFamily="JioTypeW05, sans-serif">Security</text>
               </g>
             </g>
           </FlyIn>
@@ -559,7 +559,7 @@ export function IsometricHeroScene() {
                     <rect x="0" y="0" width="36" height="18" rx="9"
                       fill="rgba(13,17,23,0.9)" stroke="rgba(52,211,153,0.6)" strokeWidth="1" />
                     <text x="18" y="13" textAnchor="middle" fontSize="9" fontWeight="700"
-                      fill="#34D399" fontFamily="Inter, sans-serif">UPI</text>
+                      fill="#34D399" fontFamily="JioTypeW05, sans-serif">UPI</text>
                   </g>
                 </g>
               </g>
@@ -567,7 +567,7 @@ export function IsometricHeroScene() {
                 <rect x="830" y="187" width="80" height="24" rx="12"
                   fill="rgba(13,17,23,0.8)" stroke="rgba(52,211,153,0.5)" strokeWidth="1" />
                 <text x="870" y="203" textAnchor="middle" fontSize="10" fontWeight="600"
-                  fill="#34D399" fontFamily="Inter, sans-serif">India-First</text>
+                  fill="#34D399" fontFamily="JioTypeW05, sans-serif">India-First</text>
               </g>
             </g>
           </FlyIn>
@@ -625,7 +625,7 @@ export function IsometricHeroScene() {
                 <rect x="508" y="18" width="85" height="24" rx="12"
                   fill="rgba(13,17,23,0.8)" stroke="rgba(244,114,182,0.5)" strokeWidth="1" />
                 <text x="550" y="34" textAnchor="middle" fontSize="10" fontWeight="600"
-                  fill="#F472B6" fontFamily="Inter, sans-serif">Innovation</text>
+                  fill="#F472B6" fontFamily="JioTypeW05, sans-serif">Innovation</text>
               </g>
             </g>
           </FlyIn>
@@ -718,15 +718,15 @@ export function IsometricHeroScene() {
                   fill="rgba(99,102,241,0.15)" stroke="rgba(99,102,241,0.4)" strokeWidth="1.5"
                   filter="url(#cardShadow)" />
                 <text x="45" y="25" textAnchor="middle" fontSize="14" fontWeight="700"
-                  fill="#818CF8" fontFamily="Inter, sans-serif">API</text>
+                  fill="#818CF8" fontFamily="JioTypeW05, sans-serif">API</text>
                 <text x="45" y="43" textAnchor="middle" fontSize="11"
-                  fill="rgba(255,255,255,0.5)" fontFamily="Inter, sans-serif">Gateway</text>
+                  fill="rgba(255,255,255,0.5)" fontFamily="JioTypeW05, sans-serif">Gateway</text>
               </g>
               <g style={{ opacity: currentId === 'architecture' ? 0 : 0.8, transition: 'opacity 0.3s ease' }}>
                 <rect x="95" y="82" width="100" height="24" rx="12"
                   fill="rgba(13,17,23,0.8)" stroke="rgba(99,102,241,0.5)" strokeWidth="1" />
                 <text x="145" y="98" textAnchor="middle" fontSize="10" fontWeight="600"
-                  fill="#818CF8" fontFamily="Inter, sans-serif">Architecture</text>
+                  fill="#818CF8" fontFamily="JioTypeW05, sans-serif">Architecture</text>
               </g>
             </g>
           </FlyIn>
@@ -739,7 +739,7 @@ export function IsometricHeroScene() {
                 filter="url(#cardShadow)" />
               <circle cx="45" cy="27" r="14" stroke="rgba(251,191,36,0.6)" strokeWidth="1.5" fill="none" />
               <text x="45" y="33" textAnchor="middle" fontSize="16" fontWeight="700"
-                fill="#FBBF24" fontFamily="Inter, sans-serif">₹</text>
+                fill="#FBBF24" fontFamily="JioTypeW05, sans-serif">₹</text>
             </g>
           </FlyIn>
 
@@ -790,7 +790,7 @@ export function IsometricHeroScene() {
                 <rect x="30" y="462" width="80" height="24" rx="12"
                   fill="rgba(13,17,23,0.8)" stroke="rgba(167,139,250,0.5)" strokeWidth="1" />
                 <text x="70" y="478" textAnchor="middle" fontSize="10" fontWeight="600"
-                  fill="#A78BFA" fontFamily="Inter, sans-serif">24/7 Support</text>
+                  fill="#A78BFA" fontFamily="JioTypeW05, sans-serif">24/7 Support</text>
               </g>
             </g>
           </FlyIn>
@@ -912,7 +912,7 @@ export function IsometricHeroScene() {
                 fill="rgba(13,17,23,0.9)" stroke="rgba(52,211,153,0.5)" strokeWidth="1.5"
                 filter="url(#cardShadow)" />
               <text x="45" y="26" textAnchor="middle" fontSize="15" fontWeight="700"
-                fill="#34D399" fontFamily="Inter, sans-serif">99.9%</text>
+                fill="#34D399" fontFamily="JioTypeW05, sans-serif">99.9%</text>
             </g>
           </FlyIn>
 
@@ -921,7 +921,7 @@ export function IsometricHeroScene() {
               <rect x="0" y="0" width="72" height="36" rx="18"
                 fill="rgba(99,102,241,0.8)" filter="url(#cardShadow)" />
               <text x="36" y="24" textAnchor="middle" fontSize="14" fontWeight="700"
-                fill={C.white} fontFamily="Inter, sans-serif">1B+</text>
+                fill={C.white} fontFamily="JioTypeW05, sans-serif">1B+</text>
             </g>
           </FlyIn>
 
@@ -930,7 +930,7 @@ export function IsometricHeroScene() {
               <rect x="0" y="0" width="68" height="34" rx="17"
                 fill="rgba(244,114,182,0.8)" filter="url(#cardShadow)" />
               <text x="34" y="23" textAnchor="middle" fontSize="14" fontWeight="700"
-                fill={C.white} fontFamily="Inter, sans-serif">24/7</text>
+                fill={C.white} fontFamily="JioTypeW05, sans-serif">24/7</text>
             </g>
           </FlyIn>
 
@@ -940,7 +940,7 @@ export function IsometricHeroScene() {
                 fill="rgba(13,17,23,0.9)" stroke="rgba(52,211,153,0.5)" strokeWidth="1.5"
                 filter="url(#cardShadow)" />
               <text x="30" y="23" textAnchor="middle" fontSize="13" fontWeight="700"
-                fill="#34D399" fontFamily="Inter, sans-serif">UPI</text>
+                fill="#34D399" fontFamily="JioTypeW05, sans-serif">UPI</text>
             </g>
           </FlyIn>
 
@@ -949,7 +949,7 @@ export function IsometricHeroScene() {
               <rect x="0" y="0" width="55" height="30" rx="15"
                 fill="url(#darkPurple)" filter="url(#cardShadow)" />
               <text x="27.5" y="20" textAnchor="middle" fontSize="12" fontWeight="700"
-                fill={C.white} fontFamily="Inter, sans-serif">AI</text>
+                fill={C.white} fontFamily="JioTypeW05, sans-serif">AI</text>
             </g>
           </FlyIn>
 

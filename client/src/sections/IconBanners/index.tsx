@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { JioButton } from '../Foundation';
 import type { IconBannersProps } from '../types';
-const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+const F = 'JioTypeW05, sans-serif';
 
 export function IconBanners({
   property = 'with-icons',

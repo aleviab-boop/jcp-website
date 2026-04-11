@@ -252,7 +252,7 @@ function IsoBlock({
         fontSize="12"
         fontWeight="700"
         fill="white"
-        fontFamily="'Inter',sans-serif"
+        fontFamily="'JioTypeW05', sans-serif"
         letterSpacing="0.3"
         pointerEvents="none"
       >
@@ -283,7 +283,7 @@ function IsoBlock({
             fontSize="10.5"
             fontWeight="500"
             fill="white"
-            fontFamily="'Inter',sans-serif"
+            fontFamily="'JioTypeW05', sans-serif"
             letterSpacing="0.15"
           >
             {block.tooltip}
@@ -324,7 +324,7 @@ export function PlatformIsometricGraphic() {
       style={{
         background: "linear-gradient(135deg, #F0F0FF 0%, #EEF2FF 50%, #F5F3FF 100%)",
         padding: "12px 0 4px",
-        fontFamily: "'Inter',sans-serif",
+        fontFamily: "'JioTypeW05', sans-serif",
         position: "relative",
         overflow: "hidden",
       }}
@@ -447,7 +447,7 @@ export function PlatformIsometricGraphic() {
           fontSize="11"
           fontWeight="600"
           fill="#6B63D8"
-          fontFamily="'Inter',sans-serif"
+          fontFamily="'JioTypeW05', sans-serif"
           letterSpacing="3"
           opacity="0.4"
         >

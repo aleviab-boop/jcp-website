@@ -1,7 +1,7 @@
 import React from 'react';
 import { JioButton } from '../Foundation';
 import type { BentoProps } from '../types';
-const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+const F = 'JioTypeW05, sans-serif';
 export function Bento({ device='desktop', grid='assymetric-horizontal', showHeader=true, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, cards }: BentoProps) {
   const vp = device==='mobile'?40:80;
   const gridClass = grid==='symmetric'?'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3':'grid-cols-1 sm:grid-cols-2 lg:grid-cols-12';

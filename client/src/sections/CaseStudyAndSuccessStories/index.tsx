@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { AnimatedCounter } from '@/components/AnimatedCounter';
 import type { CaseStudyAndSuccessStoriesProps } from '../types';
-const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+const F = 'JioTypeW05, sans-serif';
 
 function useReveal(threshold = 0.12) {
   const ref = useRef<HTMLDivElement>(null);

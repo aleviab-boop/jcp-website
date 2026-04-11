@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import type { RichIconSectionProps } from '../types';
 
-const JIO_FONT = 'var(--jio-font, "JioType", "Inter", sans-serif)';
+const JIO_FONT = 'JioTypeW05, sans-serif';
 
 function useReveal(threshold = 0.12) {
   const ref = useRef<HTMLElement>(null);

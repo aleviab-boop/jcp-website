@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { FAQProps } from '../types';
-const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+const F = 'JioTypeW05, sans-serif';
 export function FAQ({ device='desktop', showSubtext=true, title, subtext, items }: FAQProps) {
   const [openIdx, setOpenIdx] = useState<number|null>(items.findIndex(i=>i.defaultOpen)>=0?items.findIndex(i=>i.defaultOpen):null);
   const vp = device==='mobile'?40:80;

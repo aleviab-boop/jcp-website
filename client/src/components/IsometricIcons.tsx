@@ -149,7 +149,7 @@ export function IsoScalability({ size = 160 }: { size?: number }) {
       {/* Floating metric badge */}
       <g transform="translate(108, 65)">
         <rect x="0" y="0" width="40" height="22" rx="11" fill={C.white} stroke={C.teal} strokeWidth="1" />
-        <text x="20" y="15" textAnchor="middle" fontSize="9" fontWeight="700" fill={C.teal} fontFamily="Inter, sans-serif">1B+</text>
+        <text x="20" y="15" textAnchor="middle" fontSize="9" fontWeight="700" fill={C.teal} fontFamily="JioTypeW05, sans-serif">1B+</text>
       </g>
 
       {/* Floating speed indicator */}
@@ -181,8 +181,8 @@ export function IsoArchitecture({ size = 160 }: { size?: number }) {
       <g transform="translate(55, 15)">
         <rect x="0" y="0" width="50" height="35" rx="8" fill={C.primary} />
         <rect x="4" y="4" width="42" height="27" rx="6" fill={C.white} opacity="0.15" />
-        <text x="25" y="17" textAnchor="middle" fontSize="7" fontWeight="700" fill={C.white} fontFamily="Inter, sans-serif">API</text>
-        <text x="25" y="26" textAnchor="middle" fontSize="6" fill={C.white} opacity="0.8" fontFamily="Inter, sans-serif">Gateway</text>
+        <text x="25" y="17" textAnchor="middle" fontSize="7" fontWeight="700" fill={C.white} fontFamily="JioTypeW05, sans-serif">API</text>
+        <text x="25" y="26" textAnchor="middle" fontSize="6" fill={C.white} opacity="0.8" fontFamily="JioTypeW05, sans-serif">Gateway</text>
       </g>
 
       {/* Left block — Commerce */}
@@ -197,7 +197,7 @@ export function IsoArchitecture({ size = 160 }: { size?: number }) {
         <rect x="0" y="0" width="50" height="35" rx="8" fill={C.gold} />
         <rect x="4" y="4" width="42" height="27" rx="6" fill={C.white} opacity="0.15" />
         <circle cx="25" cy="17" r="8" stroke={C.white} strokeWidth="1.5" fill="none" />
-        <text x="25" y="20" textAnchor="middle" fontSize="8" fontWeight="700" fill={C.white} fontFamily="Inter, sans-serif">$</text>
+        <text x="25" y="20" textAnchor="middle" fontSize="8" fontWeight="700" fill={C.white} fontFamily="JioTypeW05, sans-serif">$</text>
       </g>
 
       {/* Bottom block — Data */}
@@ -281,7 +281,7 @@ export function IsoSupport({ size = 160 }: { size?: number }) {
       {/* 24/7 badge */}
       <g transform="translate(110, 25)">
         <rect x="0" y="0" width="40" height="22" rx="11" fill={C.primary} />
-        <text x="20" y="15" textAnchor="middle" fontSize="9" fontWeight="700" fill={C.white} fontFamily="Inter, sans-serif">24/7</text>
+        <text x="20" y="15" textAnchor="middle" fontSize="9" fontWeight="700" fill={C.white} fontFamily="JioTypeW05, sans-serif">24/7</text>
       </g>
 
       {/* Clock */}
@@ -377,7 +377,7 @@ export function IsoInnovation({ size = 160 }: { size?: number }) {
       {/* 150+ badge */}
       <g transform="translate(5, 100)">
         <rect x="0" y="0" width="44" height="22" rx="11" fill={C.primary} />
-        <text x="22" y="15" textAnchor="middle" fontSize="9" fontWeight="700" fill={C.white} fontFamily="Inter, sans-serif">150+</text>
+        <text x="22" y="15" textAnchor="middle" fontSize="9" fontWeight="700" fill={C.white} fontFamily="JioTypeW05, sans-serif">150+</text>
       </g>
 
       {/* Sparkle dots */}
@@ -420,26 +420,26 @@ export function IsoIndiaFirst({ size = 160 }: { size?: number }) {
       {/* UPI badge */}
       <g transform="translate(105, 20)">
         <rect x="0" y="0" width="44" height="24" rx="12" fill={C.white} stroke={C.teal} strokeWidth="1.5" />
-        <text x="22" y="16" textAnchor="middle" fontSize="9" fontWeight="700" fill={C.teal} fontFamily="Inter, sans-serif">UPI</text>
+        <text x="22" y="16" textAnchor="middle" fontSize="9" fontWeight="700" fill={C.teal} fontFamily="JioTypeW05, sans-serif">UPI</text>
       </g>
 
       {/* COD badge */}
       <g transform="translate(108, 55)">
         <rect x="0" y="0" width="40" height="22" rx="11" fill={C.goldLight} stroke={C.gold} strokeWidth="1" />
-        <text x="20" y="15" textAnchor="middle" fontSize="8" fontWeight="600" fill="#92400E" fontFamily="Inter, sans-serif">COD</text>
+        <text x="20" y="15" textAnchor="middle" fontSize="8" fontWeight="600" fill="#92400E" fontFamily="JioTypeW05, sans-serif">COD</text>
       </g>
 
       {/* Language icons */}
       <g transform="translate(5, 55)">
         <rect x="0" y="0" width="32" height="32" rx="8" fill={C.white} stroke="#E2E8F0" strokeWidth="1" />
-        <text x="16" y="15" textAnchor="middle" fontSize="9" fontWeight="600" fill={C.primary} fontFamily="Inter, sans-serif">हि</text>
-        <text x="16" y="26" textAnchor="middle" fontSize="7" fill={C.slate} fontFamily="Inter, sans-serif">Hindi</text>
+        <text x="16" y="15" textAnchor="middle" fontSize="9" fontWeight="600" fill={C.primary} fontFamily="JioTypeW05, sans-serif">हि</text>
+        <text x="16" y="26" textAnchor="middle" fontSize="7" fill={C.slate} fontFamily="JioTypeW05, sans-serif">Hindi</text>
       </g>
 
       <g transform="translate(5, 95)">
         <rect x="0" y="0" width="32" height="32" rx="8" fill={C.white} stroke="#E2E8F0" strokeWidth="1" />
-        <text x="16" y="15" textAnchor="middle" fontSize="9" fontWeight="600" fill={C.teal} fontFamily="Inter, sans-serif">த</text>
-        <text x="16" y="26" textAnchor="middle" fontSize="7" fill={C.slate} fontFamily="Inter, sans-serif">Tamil</text>
+        <text x="16" y="15" textAnchor="middle" fontSize="9" fontWeight="600" fill={C.teal} fontFamily="JioTypeW05, sans-serif">த</text>
+        <text x="16" y="26" textAnchor="middle" fontSize="7" fill={C.slate} fontFamily="JioTypeW05, sans-serif">Tamil</text>
       </g>
 
       {/* Delivery scooter icon (simplified) */}
@@ -456,7 +456,7 @@ export function IsoIndiaFirst({ size = 160 }: { size?: number }) {
       {/* Floating rupee symbol */}
       <g transform="translate(110, 120)">
         <circle cx="12" cy="12" r="12" fill={C.primaryPale} />
-        <text x="12" y="17" textAnchor="middle" fontSize="14" fontWeight="700" fill={C.primary} fontFamily="Inter, sans-serif">₹</text>
+        <text x="12" y="17" textAnchor="middle" fontSize="14" fontWeight="700" fill={C.primary} fontFamily="JioTypeW05, sans-serif">₹</text>
       </g>
 
       {/* Small dots */}

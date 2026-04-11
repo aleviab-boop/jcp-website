@@ -2019,3 +2019,17 @@
 - [x] Rearrange sections from AI Engine to Platform Overview for proper light/dark alternation
 - [x] New order: Hero(D) → Powering Commerce(L) → AI Engine(D) → Stats(L) → Commerce Channels(D) → Video(L) → Platform Steps(D) → Solutions Hub(L) → Enterprise Capabilities(D) → Platform Overview(L) → Enterprise Ready(D) → Extension Ecosystem
 - [x] Verify visual flow and save checkpoint
+
+## Font Compliance with jiocommerce.io
+- [x] Identified fonts: JioType W05 (primary, woff2) + Barlow Condensed (secondary)
+- [x] Downloaded all JioTypeW05 woff2 font files (Hairline, Light, Regular, Medium, Bold, Black + italics)
+- [x] Downloaded Barlow Condensed font files (Regular, Medium, MediumItalic)
+- [x] Uploaded all fonts to CDN
+- [x] Rewrote index.html with @font-face declarations for JioTypeW05 (woff2) and BarlowCondensed
+- [x] Updated index.css: --jio-font variable, body, h1-h6, and all 20+ utility classes
+- [x] Updated LandingPageSections.tsx (32 inline fontFamily references)
+- [x] Updated IsometricHeroScene.tsx, IsometricIcons.tsx, SolutionsHubGraphic.tsx
+- [x] Updated Home.tsx (all Inter and Jio Type references)
+- [x] Updated all section components (Accordion, Banner, Bento, FullWidthText, RichIconSection, SelectorTab)
+- [x] Zero remaining 'Jio Type' or 'Inter' font references in codebase
+- [x] Verified: no TypeScript errors, font renders correctly on homepage

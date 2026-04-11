@@ -1080,7 +1080,7 @@ function HeroCommerceGraphic() {
     { label: "Fulfillment",  val: "99.2%",                                color: "#0891B2" },
   ];
   return (
-    <div className="w-full" style={{ background: "#F8F9FF", borderRadius: 20, padding: 16, fontFamily: 'var(--jio-font,"Inter",sans-serif)' }}>
+    <div className="w-full" style={{ background: "#F8F9FF", borderRadius: 20, padding: 16, fontFamily: 'JioTypeW05, sans-serif' }}>
       {/* App bar */}
       <div className="flex items-center gap-2 mb-3 pb-3" style={{ borderBottom: "1px solid #EEF0FF" }}>
         <div className="flex gap-1">
@@ -1195,7 +1195,7 @@ function AICommerceGraphic() {
     { label: "Fraud Detection",      metric: "95%", sub: "accuracy",           color: "#059669", cx: 480, cy: 290 },
   ];
   return (
-    <div className="w-full" style={{ background: "linear-gradient(135deg, #F8F9FF 0%, #F0F4FF 100%)", borderRadius: 20, overflow: "hidden", fontFamily: 'var(--jio-font,"Inter",sans-serif)' }}>
+    <div className="w-full" style={{ background: "linear-gradient(135deg, #F8F9FF 0%, #F0F4FF 100%)", borderRadius: 20, overflow: "hidden", fontFamily: 'JioTypeW05, sans-serif' }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: "block" }}>
         {/* Background glow */}
         <defs>
@@ -1293,7 +1293,7 @@ function EnterpriseReadyShopify() {
     return () => clearInterval(timer);
   }, [visible]);
 
-  const JIO = 'var(--jio-font, "JioType", "Inter", sans-serif)';
+  const JIO = "'JioTypeW05', sans-serif";
 
   const AVATARS = [
     'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/avatar-indian-woman1-X7k8X2dEhoGepp2y3Ubcd7.webp',
@@ -1729,7 +1729,7 @@ function EnterpriseReadyGraphic() {
       background: "linear-gradient(135deg, #F0FDF8 0%, #F0F4FF 100%)",
       borderRadius: 20,
       padding: "20px 16px 16px",
-      fontFamily: 'var(--jio-font,"Inter",sans-serif)',
+      fontFamily: 'JioTypeW05, sans-serif',
     }}>
       <style>{`
         @keyframes jcp-er-dash { to { stroke-dashoffset: -20; } }
@@ -1932,7 +1932,7 @@ function PlatformOrbitGraphic() {
     <div className="w-full" style={{
       background: "linear-gradient(135deg, #F4F4FF 0%, #EEF0FF 100%)",
       padding: "40px 24px 32px",
-      fontFamily: 'var(--jio-font,"Inter",sans-serif)',
+      fontFamily: 'JioTypeW05, sans-serif',
     }}>
       <style>{`
         @keyframes jcp-po-dashflow { to{stroke-dashoffset:-24} }
@@ -2087,7 +2087,7 @@ function PlatformOverviewChannels() {
           <span className="liquis-chapter-label block mb-4">Platform Overview</span>
           <h2
             style={{
-              fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
+              fontFamily: 'JioTypeW05, sans-serif',
               fontSize: "clamp(2rem, 5vw, 3.25rem)",
               fontWeight: 500,
               lineHeight: 1.1,
@@ -2241,7 +2241,7 @@ function PoweringCommerceRelianceRetail() {
         >
           <h2
             className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-tight"
-            style={{ color: "#141414", fontFamily: "'Inter', sans-serif" }}
+            style={{ color: "#141414", fontFamily: "'JioTypeW05', sans-serif" }}
           >
             Powering Commerce across Reliance Retail
           </h2>
@@ -4059,7 +4059,7 @@ function ShopifyPlatformSteps() {
           transition={{ duration: 0.7, ease: EASE }}
           className="text-center font-light tracking-tight mb-4"
           style={{
-            fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
+            fontFamily: 'JioTypeW05, sans-serif',
             fontSize: "clamp(2rem, 4.5vw, 3.5rem)",
             color: "#e5e5e5",
           }}
@@ -4074,7 +4074,7 @@ function ShopifyPlatformSteps() {
           transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
           className="text-center mb-16 max-w-2xl mx-auto"
           style={{
-            fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
+            fontFamily: 'JioTypeW05, sans-serif',
             fontSize: "clamp(1rem, 1.8vw, 1.125rem)",
             color: "rgba(229,229,229,0.6)",
             lineHeight: 1.65,
@@ -4166,7 +4166,7 @@ function ShopifyPlatformSteps() {
                   <span
                     className="transition-all duration-500"
                     style={{
-                      fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
+                      fontFamily: 'JioTypeW05, sans-serif',
                       fontSize: "clamp(1.5rem, 3vw, 2.5rem)",
                       fontWeight: 300,
                       letterSpacing: "-0.02em",
@@ -4215,7 +4215,7 @@ function ShopifyPlatformSteps() {
                 <Button
                   variant="outline"
                   className="rounded-full px-8 py-3 text-white border-white/20 hover:bg-white hover:text-black transition-all duration-300"
-                  style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)' }}
+                  style={{ fontFamily: 'JioTypeW05, sans-serif' }}
                 >
                   Start your journey
                 </Button>
@@ -4298,7 +4298,7 @@ function EnterpriseCapabilitiesSection() {  const ref = useRef<HTMLElement>(null
     },
   ];
 
-  const JIO = 'var(--jio-font, "JioType", "Inter", sans-serif)';
+  const JIO = "'JioTypeW05', sans-serif";
 
   return (
     <section
@@ -4779,11 +4779,11 @@ function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
               stroke={isActive(0) ? "#fff" : "#6B63D8"}/>
           </g>
           <text fontSize="11" fill="#6B63D8" textAnchor="middle" x="140" y="56"
-            fontFamily="Inter, sans-serif" letterSpacing="2" fontWeight="500">SELL</text>
+            fontFamily="JioTypeW05, sans-serif" letterSpacing="2" fontWeight="500">SELL</text>
           <text fontSize="13" fill={isActive(0) ? "#fff" : "#3d3b8e"} textAnchor="middle" x="140" y="184"
-            fontFamily="Inter, sans-serif" fontWeight="500">Commerce</text>
+            fontFamily="JioTypeW05, sans-serif" fontWeight="500">Commerce</text>
           <text fontSize="11" fill={isActive(0) ? "#c8c6f0" : "#9895cc"} textAnchor="middle" x="140" y="199"
-            fontFamily="Inter, sans-serif">Conversion</text>
+            fontFamily="JioTypeW05, sans-serif">Conversion</text>
         </g>
 
         {/* ── FULFIL ── cx=340 cy=118 */}
@@ -4800,11 +4800,11 @@ function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
             <path d="M7.5 4.5 L20.5 11.5"/>
           </g>
           <text fontSize="11" fill="#4B45C2" textAnchor="middle" x="340" y="56"
-            fontFamily="Inter, sans-serif" letterSpacing="2" fontWeight="500">FULFIL</text>
+            fontFamily="JioTypeW05, sans-serif" letterSpacing="2" fontWeight="500">FULFIL</text>
           <text fontSize="13" fill="#fff" textAnchor="middle" x="340" y="184"
-            fontFamily="Inter, sans-serif" fontWeight="500">Operations</text>
+            fontFamily="JioTypeW05, sans-serif" fontWeight="500">Operations</text>
           <text fontSize="11" fill="#c8c6f0" textAnchor="middle" x="340" y="199"
-            fontFamily="Inter, sans-serif">On-time</text>
+            fontFamily="JioTypeW05, sans-serif">On-time</text>
         </g>
 
         {/* ── OPTIMISE ── cx=540 cy=118 */}
@@ -4831,11 +4831,11 @@ function CommerceCycleGraphic({ activeIdx }: { activeIdx: number }) {
               strokeWidth="1.4" strokeDasharray="2 2" fill="none"/>
           </g>
           <text fontSize="11" fill="#9895D8" textAnchor="middle" x="540" y="56"
-            fontFamily="Inter, sans-serif" letterSpacing="2" fontWeight="500">OPTIMISE</text>
+            fontFamily="JioTypeW05, sans-serif" letterSpacing="2" fontWeight="500">OPTIMISE</text>
           <text fontSize="13" fill={isActive(2) ? "#fff" : "#3d3b8e"} textAnchor="middle" x="540" y="184"
-            fontFamily="Inter, sans-serif" fontWeight="500">Growth</text>
+            fontFamily="JioTypeW05, sans-serif" fontWeight="500">Growth</text>
           <text fontSize="11" fill={isActive(2) ? "#c8c6f0" : "#9895cc"} textAnchor="middle" x="540" y="199"
-            fontFamily="Inter, sans-serif">ROAS</text>
+            fontFamily="JioTypeW05, sans-serif">ROAS</text>
         </g>
 
         {/* ── Orbit dot defs — circles injected via useEffect DOM manipulation (React strips animateMotion) ── */}
@@ -5364,7 +5364,7 @@ export default function Home() {
             {/* Subheading */}
             <motion.p
               className="text-lg max-w-lg mb-10"
-              style={{ color: 'rgba(255,255,255,0.8)', fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', lineHeight: 1.65 }}
+              style={{ color: 'rgba(255,255,255,0.8)', fontFamily: 'JioTypeW05, sans-serif', lineHeight: 1.65 }}
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.38, ease: EASE }}

@@ -1,7 +1,7 @@
 import React, { isValidElement } from 'react';
 import type { FooterProps } from '../types';
 
-const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+const F = 'JioTypeW05, sans-serif';
 
 export function Footer({
   device = 'desktop',

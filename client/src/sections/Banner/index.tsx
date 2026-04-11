@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { JioButton } from '../Foundation';
 import type { BannerProps } from '../types';
-const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+const F = 'JioTypeW05, sans-serif';
 
 function resolveBgColor(type?: string, bgColor?: string): string {
   if (bgColor) return bgColor;

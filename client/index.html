@@ -14,58 +14,127 @@
     <link rel="dns-prefetch" href="https://d2xsxph8kpxj0f.cloudfront.net" />
 
     <!-- Preload the two most-used font weights (regular + medium) for critical text -->
-    <link rel="preload" as="font" type="font/ttf" crossorigin
-      href="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType_a2ba1585.ttf" />
-    <link rel="preload" as="font" type="font/ttf" crossorigin
-      href="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-Medium_b56bf8cc.ttf" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+      href="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioTypeW05-Regular_76d155e9.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+      href="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioTypeW05-Medium_64c3810c.woff2" />
 
-    <!-- Jio Type font family (self-hosted via CDN) -->
+    <!-- JioType W05 font family (official Jio brand typeface, self-hosted via CDN) -->
     <style>
       /* Critical inline CSS: prevent flash of unstyled content */
       html { background: #fff; }
-      body { margin: 0; font-family: system-ui, sans-serif; }
+      body { margin: 0; font-family: 'JioTypeW05', sans-serif; }
 
+      /* === JioType W05 — Hairline === */
       @font-face {
-        font-family: 'Jio Type';
+        font-family: 'JioTypeW05';
+        font-weight: 100;
+        font-style: normal;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioTypeW05-Hairline_dfa78d0f.woff2') format('woff2');
+      }
+
+      /* === JioType W05 — Light === */
+      @font-face {
+        font-family: 'JioTypeW05';
         font-weight: 300;
         font-style: normal;
         font-display: swap;
-        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-Light_c3066743.ttf') format('truetype');
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioTypeW05-Light_00c24bd9.woff2') format('woff2');
       }
       @font-face {
-        font-family: 'Jio Type';
+        font-family: 'JioTypeW05';
         font-weight: 300;
         font-style: italic;
         font-display: swap;
-        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-LightItalic_1aad73c5.ttf') format('truetype');
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioTypeW05-LightItalic_2127de76.woff2') format('woff2');
       }
+
+      /* === JioType W05 — Regular === */
       @font-face {
-        font-family: 'Jio Type';
+        font-family: 'JioTypeW05';
         font-weight: 400;
         font-style: normal;
         font-display: swap;
-        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType_a2ba1585.ttf') format('truetype');
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioTypeW05-Regular_76d155e9.woff2') format('woff2');
       }
       @font-face {
-        font-family: 'Jio Type';
+        font-family: 'JioTypeW05';
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioTypeW05-Italic_20e32deb.woff2') format('woff2');
+      }
+
+      /* === JioType W05 — Medium === */
+      @font-face {
+        font-family: 'JioTypeW05';
         font-weight: 500;
         font-style: normal;
         font-display: swap;
-        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-Medium_b56bf8cc.ttf') format('truetype');
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioTypeW05-Medium_64c3810c.woff2') format('woff2');
       }
       @font-face {
-        font-family: 'Jio Type';
+        font-family: 'JioTypeW05';
         font-weight: 500;
         font-style: italic;
         font-display: swap;
-        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-MediumItalic_d97fdbb6.ttf') format('truetype');
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioTypeW05-MediumItalic_ac4f4f4e.woff2') format('woff2');
       }
+
+      /* === JioType W05 — Bold === */
       @font-face {
-        font-family: 'Jio Type';
+        font-family: 'JioTypeW05';
         font-weight: 700;
         font-style: normal;
         font-display: swap;
-        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioType-Bold_97a48044.ttf') format('truetype');
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioTypeW05-Bold_c2b70d96.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'JioTypeW05';
+        font-weight: 700;
+        font-style: italic;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioTypeW05-BoldItalic_1d1d4813.woff2') format('woff2');
+      }
+
+      /* === JioType W05 — Black === */
+      @font-face {
+        font-family: 'JioTypeW05';
+        font-weight: 900;
+        font-style: normal;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioTypeW05-Black_07284652.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'JioTypeW05';
+        font-weight: 900;
+        font-style: italic;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/JioTypeW05-BlackItalic_a0fed3d9.woff2') format('woff2');
+      }
+
+      /* === Barlow Condensed (secondary font) === */
+      @font-face {
+        font-family: 'BarlowCondensed';
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/BarlowCondensed-Regular_58b9f9ee.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'BarlowCondensed';
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/BarlowCondensed-Medium_e7430f81.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'BarlowCondensed';
+        font-weight: 500;
+        font-style: italic;
+        font-display: swap;
+        src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/BarlowCondensed-MediumItalic_8e007d78.ttf') format('truetype');
       }
     </style>
   </head>

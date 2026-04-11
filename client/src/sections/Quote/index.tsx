@@ -1,6 +1,6 @@
 import React from 'react';
 import type { QuoteProps } from '../types';
-const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+const F = 'JioTypeW05, sans-serif';
 export function Quote({ device='desktop', showTopPadding=true, showBottomPadding=true, showSubtext=false, showPersonnel=true, showImage=true, showDesignation=true, quote, subtext, personName, designation, avatarSrc }: QuoteProps) {
   const vp = device==='mobile'?40:80;
   return (

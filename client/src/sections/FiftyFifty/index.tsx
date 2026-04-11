@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { JioButton } from '../Foundation';
 import type { FiftyFiftyProps } from '../types';
-const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+const F = 'JioTypeW05, sans-serif';
 
 function useReveal(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);

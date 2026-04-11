@@ -45,15 +45,15 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
           <div className="max-w-2xl">
             {badge && (
               <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#0057FF]/8 text-[#0057FF] border border-[#0057FF]/15 mb-6 tracking-wide uppercase"
-                style={{ fontFamily: "'Jio Type', system-ui, sans-serif" }}>
+                style={{ fontFamily: "'JioTypeW05', sans-serif" }}>
                 {badge}
               </span>
             )}
-            {/* Hero heading: 48px / Medium / Jio Type / 120% / -2% / #131313 */}
+            {/* Hero heading: 48px / Medium / JioTypeW05 / 120% / -2% / #131313 */}
             <h1
               className="mb-6"
               style={{
-                fontFamily: "'Jio Type', system-ui, sans-serif",
+                fontFamily: "'JioTypeW05', sans-serif",
                 fontSize: "clamp(2.5rem, 5vw, 3rem)",
                 fontWeight: 500,
                 lineHeight: 1.2,
@@ -64,9 +64,9 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
               {title}
               {highlight && <span style={{ color: "#0057FF" }}> {highlight}</span>}
             </h1>
-            {/* Body copy: 16px / Regular / Jio Type / 150% / -1% / #4B4F56 */}
+            {/* Body copy: 16px / Regular / JioTypeW05 / 150% / -1% / #4B4F56 */}
             <p style={{
-              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontFamily: "'JioTypeW05', sans-serif",
               fontSize: "1rem",
               fontWeight: 400,
               lineHeight: 1.5,
@@ -86,7 +86,7 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
                       padding: "12px 16px",
                       background: "#0057FF",
                       color: "#FFFFFF",
-                      fontFamily: "'Jio Type', system-ui, sans-serif",
+                      fontFamily: "'JioTypeW05', sans-serif",
                       fontSize: "1rem",
                       fontWeight: 500,
                       lineHeight: 1.2,
@@ -107,7 +107,7 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
                     style={{
                       height: "40px",
                       padding: "12px 16px",
-                      fontFamily: "'Jio Type', system-ui, sans-serif",
+                      fontFamily: "'JioTypeW05', sans-serif",
                       fontSize: "1rem",
                       fontWeight: 500,
                       lineHeight: 1.2,
@@ -126,8 +126,8 @@ export function HeroSection({ badge, title, highlight, subtitle, primaryCta, sec
               <div className="flex flex-wrap gap-8 mt-12 pt-8 border-t border-gray-100">
                 {stats.map((s) => (
                   <div key={s.label}>
-                    <p style={{ fontFamily: "'Jio Type', system-ui, sans-serif", fontSize: "1.875rem", fontWeight: 700, color: "#131313", lineHeight: 1.2 }}>{s.value}</p>
-                    <p style={{ fontFamily: "'Jio Type', system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 400, color: "#4B4F56", marginTop: "0.25rem" }}>{s.label}</p>
+                    <p style={{ fontFamily: "'JioTypeW05', sans-serif", fontSize: "1.875rem", fontWeight: 700, color: "#131313", lineHeight: 1.2 }}>{s.value}</p>
+                    <p style={{ fontFamily: "'JioTypeW05', sans-serif", fontSize: "0.875rem", fontWeight: 400, color: "#4B4F56", marginTop: "0.25rem" }}>{s.label}</p>
                   </div>
                 ))}
               </div>
@@ -186,15 +186,15 @@ export function FeatureGrid({ badge, title, subtitle, features, columns = 3 }: F
         <div className="text-center max-w-2xl mx-auto mb-14">
           {badge && (
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#0057FF]/8 text-[#0057FF] border border-[#0057FF]/15 mb-5 tracking-wide uppercase"
-              style={{ fontFamily: "'Jio Type', system-ui, sans-serif" }}>
+              style={{ fontFamily: "'JioTypeW05', sans-serif" }}>
               {badge}
             </span>
           )}
-          {/* Section heading: 40px / Medium / Jio Type / 120% / -2% / #131313 */}
+          {/* Section heading: 40px / Medium / JioTypeW05 / 120% / -2% / #131313 */}
           <h2
             className="mb-4"
             style={{
-              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontFamily: "'JioTypeW05', sans-serif",
               fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
               fontWeight: 500,
               lineHeight: 1.2,
@@ -206,7 +206,7 @@ export function FeatureGrid({ badge, title, subtitle, features, columns = 3 }: F
           </h2>
           {subtitle && (
             <p style={{
-              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontFamily: "'JioTypeW05', sans-serif",
               fontSize: "1rem",
               fontWeight: 400,
               lineHeight: 1.5,
@@ -258,7 +258,7 @@ export function FeatureGrid({ badge, title, subtitle, features, columns = 3 }: F
                 {/* Feature title: 18px / Medium / 140% / -2% / #1C1E21 */}
                 <div>
                   <h3 style={{
-                    fontFamily: "'Jio Type', system-ui, sans-serif",
+                    fontFamily: "'JioTypeW05', sans-serif",
                     fontSize: "1.125rem",
                     fontWeight: 500,
                     lineHeight: 1.4,
@@ -268,7 +268,7 @@ export function FeatureGrid({ badge, title, subtitle, features, columns = 3 }: F
                   }}>{f.title}</h3>
                   {/* Body copy: 14px / Regular / 150% / -1% / #4B4F56 */}
                   <p style={{
-                    fontFamily: "'Jio Type', system-ui, sans-serif",
+                    fontFamily: "'JioTypeW05', sans-serif",
                     fontSize: "0.875rem",
                     fontWeight: 400,
                     lineHeight: 1.5,
@@ -306,7 +306,7 @@ export function BenefitsSection({ title, subtitle, benefits }: BenefitsSectionPr
           <h2
             className="mb-4"
             style={{
-              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontFamily: "'JioTypeW05', sans-serif",
               fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
               fontWeight: 500,
               lineHeight: 1.2,
@@ -318,7 +318,7 @@ export function BenefitsSection({ title, subtitle, benefits }: BenefitsSectionPr
           </h2>
           {subtitle && (
             <p style={{
-              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontFamily: "'JioTypeW05', sans-serif",
               fontSize: "1rem",
               fontWeight: 400,
               lineHeight: 1.5,
@@ -342,7 +342,7 @@ export function BenefitsSection({ title, subtitle, benefits }: BenefitsSectionPr
               <div>
                 {/* Feature pointer: 18px / Medium / 140% / -2% / #1C1E21 */}
                 <h3 style={{
-                  fontFamily: "'Jio Type', system-ui, sans-serif",
+                  fontFamily: "'JioTypeW05', sans-serif",
                   fontSize: "1.125rem",
                   fontWeight: 500,
                   lineHeight: 1.4,
@@ -352,7 +352,7 @@ export function BenefitsSection({ title, subtitle, benefits }: BenefitsSectionPr
                 }}>{b.title}</h3>
                 {/* Body copy: 14px / Regular / 150% / -1% / #4B4F56 */}
                 <p style={{
-                  fontFamily: "'Jio Type', system-ui, sans-serif",
+                  fontFamily: "'JioTypeW05', sans-serif",
                   fontSize: "0.875rem",
                   fontWeight: 400,
                   lineHeight: 1.5,
@@ -393,7 +393,7 @@ export function MetricsSection({ title, subtitle, metrics }: MetricsSectionProps
           <h2
             className="mb-4"
             style={{
-              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontFamily: "'JioTypeW05', sans-serif",
               fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
               fontWeight: 500,
               lineHeight: 1.2,
@@ -405,7 +405,7 @@ export function MetricsSection({ title, subtitle, metrics }: MetricsSectionProps
           </h2>
           {subtitle && (
             <p style={{
-              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontFamily: "'JioTypeW05', sans-serif",
               fontSize: "1rem",
               fontWeight: 400,
               lineHeight: 1.5,
@@ -421,7 +421,7 @@ export function MetricsSection({ title, subtitle, metrics }: MetricsSectionProps
           {metrics.map((m) => (
             <div key={m.label} className="text-center">
               <p style={{
-                fontFamily: "'Jio Type', system-ui, sans-serif",
+                fontFamily: "'JioTypeW05', sans-serif",
                 fontSize: "clamp(2rem, 4vw, 3rem)",
                 fontWeight: 700,
                 color: "#FFFFFF",
@@ -429,14 +429,14 @@ export function MetricsSection({ title, subtitle, metrics }: MetricsSectionProps
                 marginBottom: "0.5rem",
               }}>{m.value}</p>
               <p style={{
-                fontFamily: "'Jio Type', system-ui, sans-serif",
+                fontFamily: "'JioTypeW05', sans-serif",
                 fontSize: "0.875rem",
                 fontWeight: 500,
                 color: "rgba(255,255,255,0.80)",
               }}>{m.label}</p>
               {m.description && (
                 <p style={{
-                  fontFamily: "'Jio Type', system-ui, sans-serif",
+                  fontFamily: "'JioTypeW05', sans-serif",
                   fontSize: "0.75rem",
                   color: "rgba(255,255,255,0.50)",
                   marginTop: "0.25rem",
@@ -471,7 +471,7 @@ export function FAQSection({ title = "Frequently Asked Questions", subtitle, faq
           <h2
             className="mb-4"
             style={{
-              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontFamily: "'JioTypeW05', sans-serif",
               fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
               fontWeight: 500,
               lineHeight: 1.2,
@@ -483,7 +483,7 @@ export function FAQSection({ title = "Frequently Asked Questions", subtitle, faq
           </h2>
           {subtitle && (
             <p style={{
-              fontFamily: "'Jio Type', system-ui, sans-serif",
+              fontFamily: "'JioTypeW05', sans-serif",
               fontSize: "1rem",
               fontWeight: 400,
               lineHeight: 1.5,
@@ -506,7 +506,7 @@ export function FAQSection({ title = "Frequently Asked Questions", subtitle, faq
                 <AccordionTrigger
                   className="text-left hover:no-underline py-4 hover:text-[#0057FF] transition-colors"
                   style={{
-                    fontFamily: "'Jio Type', system-ui, sans-serif",
+                    fontFamily: "'JioTypeW05', sans-serif",
                     fontSize: "1.125rem",
                     fontWeight: 500,
                     lineHeight: 1.4,
@@ -519,7 +519,7 @@ export function FAQSection({ title = "Frequently Asked Questions", subtitle, faq
                 <AccordionContent
                   className="pb-4"
                   style={{
-                    fontFamily: "'Jio Type', system-ui, sans-serif",
+                    fontFamily: "'JioTypeW05', sans-serif",
                     fontSize: "1rem",
                     fontWeight: 400,
                     lineHeight: 1.5,
@@ -563,7 +563,7 @@ export function CTASection({ title, subtitle, primaryCta, secondaryCta }: CTASec
         <h2
           className="mb-4"
           style={{
-            fontFamily: "'Jio Type', system-ui, sans-serif",
+            fontFamily: "'JioTypeW05', sans-serif",
             fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
             fontWeight: 500,
             lineHeight: 1.2,
@@ -575,7 +575,7 @@ export function CTASection({ title, subtitle, primaryCta, secondaryCta }: CTASec
         </h2>
         {subtitle && (
           <p style={{
-            fontFamily: "'Jio Type', system-ui, sans-serif",
+            fontFamily: "'JioTypeW05', sans-serif",
             fontSize: "1rem",
             fontWeight: 400,
             lineHeight: 1.5,
@@ -598,7 +598,7 @@ export function CTASection({ title, subtitle, primaryCta, secondaryCta }: CTASec
                   padding: "12px 16px",
                   background: "#FFFFFF",
                   color: "#0057FF",
-                  fontFamily: "'Jio Type', system-ui, sans-serif",
+                  fontFamily: "'JioTypeW05', sans-serif",
                   fontSize: "1rem",
                   fontWeight: 500,
                   lineHeight: 1.2,
@@ -620,7 +620,7 @@ export function CTASection({ title, subtitle, primaryCta, secondaryCta }: CTASec
                 style={{
                   height: "40px",
                   padding: "12px 16px",
-                  fontFamily: "'Jio Type', system-ui, sans-serif",
+                  fontFamily: "'JioTypeW05', sans-serif",
                   fontSize: "1rem",
                   fontWeight: 500,
                   lineHeight: 1.2,

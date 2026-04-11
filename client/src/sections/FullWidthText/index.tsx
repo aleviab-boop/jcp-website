@@ -2,7 +2,7 @@ import React from 'react';
 import { JioButton } from '../Foundation';
 import type { FullWidthTextProps } from '../types';
 
-const JIO_FONT = 'var(--jio-font, "JioType", "Inter", sans-serif)';
+const JIO_FONT = 'JioTypeW05, sans-serif';
 
 export function FullWidthText({
   alignment = 'center',

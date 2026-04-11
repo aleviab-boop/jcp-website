@@ -190,9 +190,9 @@ function CentralHub() {
 
       {/* Hub label — positioned above antenna */}
       <text x={hx} y={hy - 160} textAnchor="middle" fill={P.dark1}
-        fontSize={14} fontWeight={800} fontFamily='"Inter", sans-serif'>JCP Platform Hub</text>
+        fontSize={14} fontWeight={800} fontFamily="JioTypeW05, sans-serif">JCP Platform Hub</text>
       <text x={hx} y={hy - 146} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Unified commerce engine</text>
+        fontSize={10.5} fontFamily="JioTypeW05, sans-serif" opacity={0.7}>Unified commerce engine</text>
 
       {/* Small cubes on disc — symmetrical: 2 left, 2 right */}
       <IsoBox cx={hx - 65} cy={hy + 12} w={12} d={12} h={12} topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
@@ -265,11 +265,11 @@ function StorefrontStation({ highlighted }: { highlighted: boolean }) {
       <rect x={sx - 95} y={sy + 90} width={190} height={48} rx={8}
         fill={P.warmBg} opacity={0.9} />
       <text x={sx} y={sy + 108} textAnchor="middle" fill={P.dark1}
-        fontSize={13} fontWeight={700} fontFamily='"Inter", sans-serif'>D2C Storefront</text>
+        fontSize={13} fontWeight={700} fontFamily="JioTypeW05, sans-serif">D2C Storefront</text>
       <text x={sx} y={sy + 123} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Launch branded online stores</text>
+        fontSize={10.5} fontFamily="JioTypeW05, sans-serif" opacity={0.7}>Launch branded online stores</text>
       <text x={sx} y={sy + 134} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>with native checkout</text>
+        fontSize={10.5} fontFamily="JioTypeW05, sans-serif" opacity={0.7}>with native checkout</text>
     </g>
   );
 }
@@ -334,7 +334,7 @@ function AnalyticsStation({ highlighted }: { highlighted: boolean }) {
         <rect x={ax + 25} y={ay - 60} width={34} height={18} rx={4}
           fill={P.teal} stroke={P.dark1} strokeWidth={1} />
         <text x={ax + 42} y={ay - 48} textAnchor="middle" fill={P.white}
-          fontSize={9} fontWeight={700} fontFamily="Inter, sans-serif">+24%</text>
+          fontSize={9} fontWeight={700} fontFamily="JioTypeW05, sans-serif">+24%</text>
       </g>
 
       {/* Small accent cube — moved further from label area */}
@@ -345,11 +345,11 @@ function AnalyticsStation({ highlighted }: { highlighted: boolean }) {
       <rect x={ax - 95} y={ay + 90} width={190} height={48} rx={8}
         fill={P.warmBg} opacity={0.9} />
       <text x={ax} y={ay + 108} textAnchor="middle" fill={P.dark1}
-        fontSize={13} fontWeight={700} fontFamily='"Inter", sans-serif'>Analytics Dashboard</text>
+        fontSize={13} fontWeight={700} fontFamily="JioTypeW05, sans-serif">Analytics Dashboard</text>
       <text x={ax} y={ay + 123} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Real-time insights &amp; AI</text>
+        fontSize={10.5} fontFamily="JioTypeW05, sans-serif" opacity={0.7}>Real-time insights &amp; AI</text>
       <text x={ax} y={ay + 134} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>forecasting for growth</text>
+        fontSize={10.5} fontFamily="JioTypeW05, sans-serif" opacity={0.7}>forecasting for growth</text>
     </g>
   );
 }
@@ -435,11 +435,11 @@ function MarketplaceStation({ highlighted }: { highlighted: boolean }) {
       <rect x={mx - 105} y={my + 88} width={210} height={48} rx={8}
         fill={P.warmBg} opacity={0.9} />
       <text x={mx} y={my + 106} textAnchor="middle" fill={P.dark1}
-        fontSize={13} fontWeight={700} fontFamily='"Inter", sans-serif'>Marketplace Network</text>
+        fontSize={13} fontWeight={700} fontFamily="JioTypeW05, sans-serif">Marketplace Network</text>
       <text x={mx} y={my + 121} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>Multi-vendor B2B &amp; B2C</text>
+        fontSize={10.5} fontFamily="JioTypeW05, sans-serif" opacity={0.7}>Multi-vendor B2B &amp; B2C</text>
       <text x={mx} y={my + 132} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily='"Inter", sans-serif' opacity={0.7}>marketplace at scale</text>
+        fontSize={10.5} fontFamily="JioTypeW05, sans-serif" opacity={0.7}>marketplace at scale</text>
     </g>
   );
 }
@@ -674,7 +674,7 @@ export default function SolutionsHubGraphic() {
               borderRadius: 12,
               padding: "14px 16px",
               boxShadow: `0 8px 32px rgba(0,0,0,0.12), 0 0 0 1px ${s.color}22`,
-              fontFamily: '"Inter", sans-serif',
+              fontFamily: 'JioTypeW05, sans-serif',
             }}>
               <div style={{
                 fontSize: 13,

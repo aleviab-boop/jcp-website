@@ -2,7 +2,7 @@ import React, { useState, useEffect, isValidElement } from 'react';
 import { useLocation } from 'wouter';
 import type { NavigationProps, NavItem } from '../types';
 
-const F = 'var(--jio-font,"JioType","Inter",sans-serif)';
+const F = 'JioTypeW05, sans-serif';
 
 export function Navigation({
   device = 'desktop',

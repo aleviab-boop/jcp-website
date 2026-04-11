@@ -1,7 +1,7 @@
 import React from 'react';
 import type { SelectorTabProps } from '../types';
 
-const JIO_FONT = 'var(--jio-font, "JioType", "Inter", sans-serif)';
+const JIO_FONT = 'JioTypeW05, sans-serif';
 
 /**
  * Assembly/Toggle — Section 2
