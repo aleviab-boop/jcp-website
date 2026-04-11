@@ -2049,20 +2049,20 @@ const OVERVIEW_CHANNELS = [
     tall: false,
   },
   {
-    label: "Warehouse",
-    desc: "Automated warehouse management with robotic picking and smart routing.",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-warehouse-j4AGdjP3NraTSGVZyzhJus.webp",
-    icon: Truck,
-    span: "col-span-1 md:col-span-2",
-    tall: true,
-  },
-  {
     label: "Quick Commerce",
     desc: "10-minute delivery infrastructure for hyperlocal fulfilment.",
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-quickcommerce-g9WcCDDJ7NayqgHHGQfgNB.webp",
     icon: Clock,
     span: "col-span-1",
     tall: false,
+  },
+  {
+    label: "Warehouse",
+    desc: "Automated warehouse management with robotic picking and smart routing.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-warehouse-j4AGdjP3NraTSGVZyzhJus.webp",
+    icon: Truck,
+    span: "col-span-1 md:col-span-2",
+    tall: true,
   },
 ];
 

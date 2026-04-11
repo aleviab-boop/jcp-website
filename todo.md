@@ -2043,3 +2043,7 @@
 - [x] Updated SiteHeader (sticky nav, dropdown, mobile menu)
 - [x] Updated inner pages: AboutUs, Blog, BlogDetail, CaseStudies, ContactUs, Editions2024, Editions2025, Pricing
 - [x] Verified: no TypeScript errors, lavender renders correctly on homepage
+
+## Platform Overview Bento Grid Fix
+- [x] Move Quick Commerce card to fill the blank spot in the bento grid layout
+- [x] Swapped Quick Commerce (row 2, col 3) before Warehouse (row 3, 2-col wide) to eliminate the gap
