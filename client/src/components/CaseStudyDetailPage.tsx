@@ -232,7 +232,7 @@ function MetricsBand({ data }: { data: CaseStudyData }) {
 function ChallengeSection({ data }: { data: CaseStudyData }) {
   const { accent } = data;
   return (
-    <ScrollReveal className="py-20 bg-white">
+    <ScrollReveal className="py-20" style={{ background: '#EEF0FB' }}>
       <div className="container max-w-5xl">
         <InViewFade className="text-center mb-14">
           <span className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border mb-4 inline-block"
@@ -282,7 +282,7 @@ function ChallengeSection({ data }: { data: CaseStudyData }) {
 function NarrativeSection({ data }: { data: CaseStudyData }) {
   const { accent } = data;
   return (
-    <ScrollReveal className="py-20" style={{ background: "#F8F9FF" }}>
+    <ScrollReveal className="py-20" style={{ background: "#EEF0FB" }}>
       <div className="container max-w-3xl">
         <InViewFade className="text-center mb-12">
           <span className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border mb-4 inline-block"
@@ -307,7 +307,7 @@ function NarrativeSection({ data }: { data: CaseStudyData }) {
 function TimelineSection({ data }: { data: CaseStudyData }) {
   const { accent } = data;
   return (
-    <ScrollReveal className="py-20 bg-white">
+    <ScrollReveal className="py-20" style={{ background: '#EEF0FB' }}>
       <div className="container max-w-3xl">
         <InViewFade className="text-center mb-14">
           <span className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border mb-4 inline-block"
@@ -374,7 +374,7 @@ function TimelineSection({ data }: { data: CaseStudyData }) {
 function ResultsSection({ data }: { data: CaseStudyData }) {
   const { accent } = data;
   return (
-    <ScrollReveal className="py-20" style={{ background: "#F8F9FF" }}>
+    <ScrollReveal className="py-20" style={{ background: "#EEF0FB" }}>
       <div className="container max-w-5xl">
         <InViewFade className="text-center mb-14">
           <span className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border mb-4 inline-block"

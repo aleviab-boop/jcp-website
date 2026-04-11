@@ -1933,4 +1933,14 @@
 
 ## Enterprise Ready: Rename JCP Pay to Jio Pay
 - [x] Replace all "JCP Pay" text with "Jio Pay" in the Enterprise Ready section (4 occurrences)
+- [x] Checkpoint saved
+
+## Global: Replace White Backgrounds with Lavender-Blue Tint (#EEF0FB)
+- [x] Audit all white/near-white section backgrounds in Home.tsx and index.css
+- [x] Replace --background CSS variable (oklch white → oklch 0.966 0.007 264 = #EEF0FB)
+- [x] Update glass-section-blue and glass-section-purple classes to use #EEF0FB
+- [x] Update 4 inline ScrollReveal section backgrounds in Home.tsx (#F8FAFF/#FFFFFF → #EEF0FB)
+- [x] Update Bento section background (#F8F9FF → #EEF0FB)
+- [x] Update Hero section background (var(--jio-color-white) → #EEF0FB)
+- [x] Update CaseStudyDetailPage section backgrounds (bg-white/F8F9FF → #EEF0FB)
 - [ ] Checkpoint saved

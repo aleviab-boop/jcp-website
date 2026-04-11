@@ -5068,7 +5068,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           LOGO STRIP — Trusted brands marquee
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="logo-strip" className="py-10 md:py-16 border-y overflow-hidden" style={{ borderColor: "rgba(0,0,0,0.06)", background: "linear-gradient(180deg, #F8FAFF 0%, #FFFFFF 100%)", boxShadow: "inset 0 1px 0 rgba(0,87,255,0.06), inset 0 -1px 0 rgba(0,87,255,0.06)" }}>
+      <ScrollReveal id="logo-strip" className="py-10 md:py-16 border-y overflow-hidden" style={{ borderColor: "rgba(0,0,0,0.06)", background: "linear-gradient(180deg, #EEF0FB 0%, #EEF0FB 100%)", boxShadow: "inset 0 1px 0 rgba(0,87,255,0.06), inset 0 -1px 0 rgba(0,87,255,0.06)" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
           <motion.span
             initial={{ opacity: 0, y: -20, scale: 0.9 }}
@@ -5122,7 +5122,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           VIDEO — Platform intro video
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="platform-video" className="py-14 md:py-24 relative overflow-hidden" style={{ background: "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,87,255,0.05) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 90% 100%, rgba(0,198,255,0.04) 0%, transparent 60%), #F8FAFF" }}>
+      <ScrollReveal id="platform-video" className="py-14 md:py-24 relative overflow-hidden" style={{ background: "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,87,255,0.05) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 90% 100%, rgba(0,198,255,0.04) 0%, transparent 60%), #EEF0FB" }}>
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(0,87,255,0.06) 1px, transparent 0)", backgroundSize: "40px 40px" }} />
         <div className="container relative">
           <div className="text-center mb-12">
@@ -5193,7 +5193,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           SOLUTIONS HUB — Isometric graphic with JCP at center
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="solutions" className="py-8 md:py-14" style={{ background: "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0,87,255,0.04) 0%, transparent 60%), #FFFFFF" }}>
+      <ScrollReveal id="solutions" className="py-8 md:py-14" style={{ background: "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0,87,255,0.04) 0%, transparent 60%), #EEF0FB" }}>
         <div className="container">
           <div className="text-center mb-6">
             <span className="liquis-chapter-label block mb-3">Solutions</span>
@@ -5352,7 +5352,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           BLOG — Latest articles from the JCP team
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="blog" className="py-14 md:py-24" style={{ background: "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,87,255,0.04) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 100% 100%, rgba(0,198,255,0.03) 0%, transparent 60%), #F8FAFF" }}>
+      <ScrollReveal id="blog" className="py-14 md:py-24" style={{ background: "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,87,255,0.04) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 100% 100%, rgba(0,198,255,0.03) 0%, transparent 60%), #EEF0FB" }}>
         <div className="container">
           <div className="flex items-end justify-between mb-10">
             <div>

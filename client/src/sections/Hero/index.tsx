@@ -34,7 +34,7 @@ export function Hero(props: HeroProps) {
   const imageOrder = isImgLeft ? 'lg:order-1' : 'lg:order-2';
   const fs = titleSize === 'heading-s' ? 'clamp(1.75rem,3.5vw,2.5rem)' : 'clamp(2.25rem,4.5vw,3.5rem)';
   return (
-    <section style={{ paddingTop: showTopPadding ? vp : 0, paddingBottom: showBottomPadding ? vp : 0, fontFamily: F, background: 'var(--jio-color-white)' }}>
+    <section style={{ paddingTop: showTopPadding ? vp : 0, paddingBottom: showBottomPadding ? vp : 0, fontFamily: F, background: '#EEF0FB' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className={`flex flex-col gap-5 ${contentOrder}`}>

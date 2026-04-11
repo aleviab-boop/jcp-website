@@ -12,7 +12,7 @@
   --color-jio-text: #141414;
   --color-jio-text-mid: #4A4A4A;
   --color-jio-text-muted: #6B7280;
-  --color-jio-bg: #FFFFFF;
+  --color-jio-bg: #EEF0FB;
   --color-jio-bg-soft: #F1F3F5;
   --color-jio-bg-card: #F7F8FA;
   --color-jio-border: #E5E7EB;
@@ -104,7 +104,7 @@
   --jio-color-primary-dark: #0041CC;
   --jio-color-primary-pale: #EEF5FF;
   --jio-color-primary-light-bg: #E0EEFF;
-  --jio-color-bg: #FFFFFF;
+  --jio-color-bg: #EEF0FB;
   --jio-color-bg-soft: #F1F3F5;
   --jio-color-bg-card: #F7F8FA;
   --jio-color-bg-faq-active: #F3F5FF;
@@ -134,7 +134,7 @@
   --jio-avatar-size-desktop: 64px;
   --jio-avatar-size-mobile: 56px;
   /* Light theme — JioCommerce brand palette */
-  --background: oklch(1 0 0);
+  --background: oklch(0.966 0.007 264);  /* #EEF0FB lavender-blue tint */
   --foreground: oklch(0.033 0.000 296.8);
   --card: oklch(0.976 0.007 264);
   --card-foreground: oklch(0.033 0.000 296.8);
@@ -1010,13 +1010,13 @@
 
   /* ── Glass Section with colored tint ── */
   .glass-section-blue {
-    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 87, 255, 0.04) 0%, transparent 60%), rgba(240, 245, 255, 0.6);
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 87, 255, 0.05) 0%, transparent 60%), #EEF0FB;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
-  /* Kept for backward compat — now maps to blue tint */
+  /* Kept for backward compat — now maps to lavender-blue tint */
   .glass-section-purple {
-    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 87, 255, 0.04) 0%, transparent 60%), rgba(240, 245, 255, 0.6);
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 87, 255, 0.05) 0%, transparent 60%), #EEF0FB;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
