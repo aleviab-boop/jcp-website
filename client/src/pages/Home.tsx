@@ -28,6 +28,7 @@ import { IsometricHeroScene } from "@/components/IsometricHeroScene";
 import { PlatformIsometricGraphic } from "@/components/PlatformIsometricGraphic";
 import SolutionsHubGraphic from "@/components/SolutionsHubGraphic";
 import { ExtensionEcosystem } from "@/components/ExtensionEcosystem";
+import IsometricCommerceHub from "@/components/IsometricCommerceHub";
 import { trpc } from "@/lib/trpc";
 import {
   motion, useScroll, useTransform, useInView as useFMInView,
@@ -208,96 +209,98 @@ function PlatformOverviewSection() {
       <div className="absolute pointer-events-none" style={{ width: 400, height: 400, right: "5%", bottom: "-10%", background: "radial-gradient(circle, rgba(245,169,32,0.06) 0%, transparent 70%)", filter: "blur(60px)" }} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Left — animated commerce network hub */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={isInView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="flex justify-center"
+        {/* Centred header */}
+        <div className="text-center mb-8">
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#1ECAAE", display: "block", marginBottom: 16 }}
           >
-            <CommerceNetworkHub />
+            Platform Overview
+          </motion.span>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "clamp(2rem, 4vw, 3.2rem)", fontWeight: 700, color: "#fff", lineHeight: 1.1, marginBottom: 16, letterSpacing: "-0.02em" }}
+          >
+            One platform.<br />
+            <span style={{ background: "linear-gradient(135deg, #1ECAAE, #7AE9D7)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Every commerce channel.</span>
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.35 }}
+            style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "1.1rem", color: "rgba(255,255,255,0.6)", lineHeight: 1.7, maxWidth: 600, margin: "0 auto" }}
+          >
+            JCP unifies e-commerce, in-store, order management, catalog, and warehouse into a single composable platform — built for enterprise scale.
+          </motion.p>
+        </div>
+
+        {/* Full-width isometric graphic */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={isInView ? { opacity: 1, scale: 1 } : {}}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="flex justify-center my-8"
+          style={{ maxWidth: 800, margin: "0 auto" }}
+        >
+          <IsometricCommerceHub />
+        </motion.div>
+
+        {/* Bottom bar: stats + callout + CTAs */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 mt-8">
+          {/* Stats row */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="flex gap-8"
+          >
+            {STATS.map(s => (
+              <div key={s.label} className="text-center">
+                <div style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "1.75rem", fontWeight: 800, color: s.accent, letterSpacing: "-0.02em" }}>{s.value}</div>
+                <div style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.6rem", fontWeight: 600, color: "rgba(255,255,255,0.4)", letterSpacing: "0.1em", textTransform: "uppercase", marginTop: 4 }}>{s.label}</div>
+              </div>
+            ))}
           </motion.div>
 
-          {/* Right — text content */}
-          <div>
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#1ECAAE", display: "block", marginBottom: 16 }}
-            >
-              Platform Overview
-            </motion.span>
+          {/* Stat callout card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.65 }}
+            className="inline-flex items-center gap-3 px-5 py-3 rounded-xl"
+            style={{ background: "rgba(30,202,174,0.08)", border: "1px solid rgba(30,202,174,0.2)" }}
+          >
+            <Sparkles className="w-5 h-5" style={{ color: "#1ECAAE" }} />
+            <div>
+              <div style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.7rem", fontWeight: 600, color: "rgba(255,255,255,0.5)", letterSpacing: "0.08em", textTransform: "uppercase" }}>EVERY 3 SECONDS</div>
+              <div style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.8rem", fontWeight: 600, color: "#1ECAAE" }}>AN ORDER IS PROCESSED ON JCP</div>
+            </div>
+          </motion.div>
 
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "clamp(2rem, 4vw, 3.2rem)", fontWeight: 700, color: "#fff", lineHeight: 1.1, marginBottom: 24, letterSpacing: "-0.02em" }}
-            >
-              One platform.<br />
-              <span style={{ background: "linear-gradient(135deg, #1ECAAE, #7AE9D7)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Every commerce channel.</span>
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.35 }}
-              style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "1.1rem", color: "rgba(255,255,255,0.6)", lineHeight: 1.7, marginBottom: 40, maxWidth: 480 }}
-            >
-              JCP unifies e-commerce, in-store, order management, catalog, and warehouse into a single composable platform — built for enterprise scale.
-            </motion.p>
-
-            {/* Stats row */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="flex gap-8 mb-10"
-            >
-              {STATS.map(s => (
-                <div key={s.label}>
-                  <div style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "1.75rem", fontWeight: 800, color: s.accent, letterSpacing: "-0.02em" }}>{s.value}</div>
-                  <div style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.6rem", fontWeight: 600, color: "rgba(255,255,255,0.4)", letterSpacing: "0.1em", textTransform: "uppercase", marginTop: 4 }}>{s.label}</div>
-                </div>
-              ))}
-            </motion.div>
-
-            {/* Stat callout card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.65 }}
-              className="inline-flex items-center gap-3 px-5 py-3 rounded-xl"
-              style={{ background: "rgba(30,202,174,0.08)", border: "1px solid rgba(30,202,174,0.2)" }}
-            >
-              <Sparkles className="w-5 h-5" style={{ color: "#1ECAAE" }} />
-              <div>
-                <div style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.7rem", fontWeight: 600, color: "rgba(255,255,255,0.5)", letterSpacing: "0.08em", textTransform: "uppercase" }}>EVERY 3 SECONDS</div>
-                <div style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.8rem", fontWeight: 600, color: "#1ECAAE" }}>AN ORDER IS PROCESSED ON JCP</div>
-              </div>
-            </motion.div>
-
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.8 }}
-              className="flex gap-4 mt-10"
-            >
-              <Link href="/contact-us">
-                <Button className="rounded-full px-8 py-3 text-sm font-semibold" style={{ background: "linear-gradient(135deg, #1ECAAE, #0fa88e)", color: "#fff", border: "none" }}>
-                  Request a Demo <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </Link>
-              <Link href="/products">
-                <Button variant="outline" className="rounded-full px-8 py-3 text-sm font-semibold" style={{ borderColor: "rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.8)" }}>
-                  View all features
-                </Button>
-              </Link>
-            </motion.div>
-          </div>
+          {/* CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.8 }}
+            className="flex gap-4"
+          >
+            <Link href="/contact-us">
+              <Button className="rounded-full px-8 py-3 text-sm font-semibold" style={{ background: "linear-gradient(135deg, #1ECAAE, #0fa88e)", color: "#fff", border: "none" }}>
+                Request a Demo <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+            <Link href="/products">
+              <Button variant="outline" className="rounded-full px-8 py-3 text-sm font-semibold" style={{ borderColor: "rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.8)" }}>
+                View all features
+              </Button>
+            </Link>
+          </motion.div>
         </div>
       </div>
     </section>
