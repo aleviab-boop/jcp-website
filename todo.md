@@ -2010,3 +2010,6 @@
 
 ## Reposition Powering Commerce Section
 - [x] Move "Powering Commerce across Reliance Retail" section to just below the hero banner
+
+## Remove Logo Strip Section
+- [x] Remove the "Trusted by India's leading brands" logo marquee section from homepage

@@ -5436,55 +5436,6 @@ export default function Home() {
       <PoweringCommerceRelianceRetail />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          LOGO STRIP — Trusted brands marquee
-         ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="logo-strip" className="py-10 md:py-16 overflow-hidden shopify-section" style={{ background: "#FFFFFF" }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
-          <motion.span
-            initial={{ opacity: 0, y: -20, scale: 0.9 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.34, 1.56, 0.64, 1] }}
-            style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--jio-color-body)", display: 'inline-block' }}
-          >
-            Trusted by India's leading brands
-          </motion.span>
-        </div>
-        <div className="overflow-hidden relative">
-          {/* Fade edges for seamless loop */}
-          <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: 'linear-gradient(to right, rgba(255,255,255,0.6), transparent)' }} />
-          <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: 'linear-gradient(to left, rgba(255,255,255,0.6), transparent)' }} />
-          <div className="flex animate-marquee gap-12 items-center" style={{ width: 'max-content' }}>
-            {[...brands, ...brands].map((brand: any, i: number) => (
-              <motion.div
-                key={i}
-                className="flex-shrink-0 flex flex-col items-center gap-2 px-4 group"
-                whileHover={{ scale: 1.15, rotateY: 12, transition: { duration: 0.3 } }}
-                style={{ perspective: 600 }}
-              >
-                <img
-                  src={brand.logoUrl}
-                  alt={brand.name}
-                  className="h-10 w-auto object-contain transition-all duration-500 opacity-85 group-hover:opacity-100"
-                  style={{}}
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = "none";
-                    const parent = (e.target as HTMLImageElement).parentElement;
-                    if (parent) {
-                      const span = document.createElement("span");
-                      span.style.cssText = 'font-family:var(--jio-font,"JioType","Inter",sans-serif);font-size:0.875rem;font-weight:600;color:#6B7280';
-                      span.textContent = brand.name;
-                      parent.appendChild(span);
-                    }
-                  }}
-                />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </ScrollReveal>
-
-      {/* ══════════════════════════════════════════════════════════════════════
           STATS — Count-up with hover inversion (iventions-style)
          ══════════════════════════════════════════════════════════════════════ */}
       <StatGrid />
