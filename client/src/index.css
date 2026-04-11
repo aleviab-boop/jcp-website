@@ -2555,19 +2555,20 @@
   content: '';
   position: absolute;
   top: 0;
-  left: 8%;
-  right: 8%;
-  height: 1.5px;
+  left: 1%;
+  right: 1%;
+  height: 3px;
   background: linear-gradient(90deg,
     transparent 0%,
-    rgba(0,87,255,0.25) 20%,
-    rgba(0,140,255,0.55) 50%,
-    rgba(0,87,255,0.25) 80%,
+    rgba(0,87,255,0.45) 8%,
+    rgba(0,140,255,0.85) 50%,
+    rgba(0,87,255,0.45) 92%,
     transparent 100%
   );
-  border-radius: 0 0 2px 2px;
+  border-radius: 0 0 3px 3px;
   z-index: 3;
   pointer-events: none;
+  filter: blur(0.5px);
 }
 
 /* Bottom shadow edge for light cards */
@@ -2575,19 +2576,20 @@
   content: '';
   position: absolute;
   bottom: 0;
-  left: 12%;
-  right: 12%;
-  height: 1px;
+  left: 1%;
+  right: 1%;
+  height: 2px;
   background: linear-gradient(90deg,
     transparent 0%,
-    rgba(0,87,255,0.12) 25%,
-    rgba(0,87,255,0.22) 50%,
-    rgba(0,87,255,0.12) 75%,
+    rgba(0,87,255,0.25) 8%,
+    rgba(0,87,255,0.50) 50%,
+    rgba(0,87,255,0.25) 92%,
     transparent 100%
   );
-  border-radius: 2px 2px 0 0;
+  border-radius: 3px 3px 0 0;
   z-index: 3;
   pointer-events: none;
+  filter: blur(0.5px);
 }
 
 /* Dark card shell — dark navy sections */
@@ -2609,40 +2611,41 @@
   content: '';
   position: absolute;
   top: 0;
-  left: 5%;
-  right: 5%;
-  height: 2px;
+  left: 1%;
+  right: 1%;
+  height: 3px;
   background: linear-gradient(90deg,
     transparent 0%,
-    rgba(30,202,174,0.6) 20%,
+    rgba(30,202,174,0.7) 8%,
     rgba(122,233,215,1.0) 50%,
-    rgba(30,202,174,0.6) 80%,
+    rgba(30,202,174,0.7) 92%,
     transparent 100%
   );
-  border-radius: 0 0 2px 2px;
+  border-radius: 0 0 3px 3px;
   z-index: 3;
   pointer-events: none;
   filter: blur(0.5px);
 }
 
-/* Bottom subtle glow for dark cards */
+/* Bottom teal glow for dark cards */
 .shopify-section-dark::after {
   content: '';
   position: absolute;
   bottom: 0;
-  left: 10%;
-  right: 10%;
-  height: 1.5px;
+  left: 1%;
+  right: 1%;
+  height: 2px;
   background: linear-gradient(90deg,
     transparent 0%,
-    rgba(30,202,174,0.3) 25%,
-    rgba(30,202,174,0.5) 50%,
-    rgba(30,202,174,0.3) 75%,
+    rgba(30,202,174,0.4) 8%,
+    rgba(30,202,174,0.75) 50%,
+    rgba(30,202,174,0.4) 92%,
     transparent 100%
   );
-  border-radius: 2px 2px 0 0;
+  border-radius: 3px 3px 0 0;
   z-index: 3;
   pointer-events: none;
+  filter: blur(0.5px);
 }
 
 /* Responsive: full-width on mobile, 8px margin on small screens */
