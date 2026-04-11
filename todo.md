@@ -2085,3 +2085,6 @@
 - [x] Copy favicon from jiocommerce.io
 - [x] Match meta description from jiocommerce.io
 - [x] Match header logo style from jiocommerce.io
+
+## Fix Footer Logo on Dark Background
+- [x] Fix JcpFooter logo — brightness-0 invert filter causes Platform badge to appear as white box
