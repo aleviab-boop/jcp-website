@@ -467,7 +467,11 @@ function FlipCardContent({ card, device, activeIdx, F }: { card: any; device: st
         fontWeight:500,
         lineHeight:1.35,
         letterSpacing:'-0.02em',
-        color:'#fff',
+        background:'linear-gradient(135deg, #F5A920 0%, #FFD747 40%, #FFC200 70%, #F5A920 100%)',
+        WebkitBackgroundClip:'text',
+        WebkitTextFillColor:'transparent',
+        backgroundClip:'text',
+        filter:'drop-shadow(0 0 14px rgba(245,169,32,0.35))',
         margin:'0 0 32px',
         animation: 'flipCardQuoteSlide 0.8s cubic-bezier(0.16,1,0.3,1) 0.1s both',
       }}>"{card.quote}"</blockquote>
