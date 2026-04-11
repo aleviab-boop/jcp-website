@@ -226,29 +226,71 @@ function StorefrontStation({ highlighted }: { highlighted: boolean }) {
       <IsoBox cx={sx - 5} cy={sy - 45} w={75} d={6} h={50}
         topColor={P.dark3} leftColor={P.purpleDk} rightColor={P.dark2} />
 
-      {/* Screen content — purple glow area on front face */}
-      <polygon
-        points={`
-          ${iso(sx - 5, sy - 45, 75 / 2, -3, 46)}
-          ${iso(sx - 5, sy - 45, 75 / 2, -3, 6)}
-          ${iso(sx - 5, sy - 45, 75 / 2, 3, 6)}
-          ${iso(sx - 5, sy - 45, 75 / 2, 3, 46)}
-        `}
-        fill={P.purple} opacity={0.2}
-      />
+      {/* JioMart logo on screen — positioned on the LEFT face (the large visible screen face) */}
+      {(() => {
+        const screenCx = sx - 5;
+        const screenCy = sy - 45;
+        // Left face inset area for white background
+        const bgTL = iso(screenCx, screenCy, -75 / 2 + 4, 3, 46);
+        const bgTR = iso(screenCx, screenCy, 75 / 2 - 4, 3, 46);
+        const bgBR = iso(screenCx, screenCy, 75 / 2 - 4, 3, 5);
+        const bgBL = iso(screenCx, screenCy, -75 / 2 + 4, 3, 5);
 
-      {/* UI lines on screen (right face = front) */}
-      {[38, 30, 22, 14].map((z, i) => {
-        const x1p = iso(sx - 5, sy - 45, 75 / 2, -2, z);
-        const x2p = iso(sx - 5, sy - 45, 75 / 2, 2, z);
+        // Logo clip area — full screen face with small inset
+        const clipTL = iso(screenCx, screenCy, -75 / 2 + 6, 3, 44);
+        const clipTR = iso(screenCx, screenCy, 75 / 2 - 6, 3, 44);
+        const clipBR = iso(screenCx, screenCy, 75 / 2 - 6, 3, 7);
+        const clipBL = iso(screenCx, screenCy, -75 / 2 + 6, 3, 7);
+
+        // Parse coordinates
+        const parsePt = (pt: string) => {
+          const [x, y] = pt.split(',').map(Number);
+          return { x, y };
+        };
+        const ctl = parsePt(clipTL);
+        const ctr = parsePt(clipTR);
+        const cbr = parsePt(clipBR);
+        const cbl = parsePt(clipBL);
+
+        // Bounding box of the clip parallelogram
+        const minX = Math.min(ctl.x, ctr.x, cbr.x, cbl.x);
+        const maxX = Math.max(ctl.x, ctr.x, cbr.x, cbl.x);
+        const minY = Math.min(ctl.y, ctr.y, cbr.y, cbl.y);
+        const maxY = Math.max(ctl.y, ctr.y, cbr.y, cbl.y);
+
+        // Center of the face for logo placement
+        const faceCenterX = (ctl.x + ctr.x + cbr.x + cbl.x) / 4;
+        const faceCenterY = (ctl.y + ctr.y + cbr.y + cbl.y) / 4;
+
+        const clipId = 'jiomart-logo-clip';
+
         return (
-          <line key={`ui${i}`}
-            x1={parseFloat(x1p.split(",")[0])} y1={parseFloat(x1p.split(",")[1])}
-            x2={parseFloat(x2p.split(",")[0])} y2={parseFloat(x2p.split(",")[1])}
-            stroke={P.white} strokeWidth={i === 0 ? 2 : 1.2} opacity={i === 0 ? 0.7 : 0.4}
-          />
+          <g>
+            {/* White background on screen face */}
+            <polygon
+              points={`${bgTL} ${bgTR} ${bgBR} ${bgBL}`}
+              fill="white" opacity={0.93}
+            />
+            {/* Clip path matching the screen face */}
+            <defs>
+              <clipPath id={clipId}>
+                <polygon points={`${clipTL} ${clipTR} ${clipBR} ${clipBL}`} />
+              </clipPath>
+            </defs>
+            {/* Logo image — positioned at center of face, sized to be prominent */}
+            <image
+              href="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_e35d7f7b.png"
+              x={faceCenterX - 25}
+              y={faceCenterY - 9}
+              width={50}
+              height={18}
+              clipPath={`url(#${clipId})`}
+              style={{ pointerEvents: 'none' }}
+              preserveAspectRatio="xMidYMid meet"
+            />
+          </g>
         );
-      })}
+      })()}
 
       {/* Shopping bag */}
       <IsoBox cx={sx + 50} cy={sy - 5} w={18} d={14} h={24}

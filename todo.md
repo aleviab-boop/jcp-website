@@ -2052,3 +2052,6 @@
 - [x] Add glossy turquoise border (matching JCP logo gradient) to the AI Engine carousel image cards
 - [x] Applied gradient border (#1ECAAE → #7AE9D7 → #0DA88E) to all 3 panels (left ghost, centre main, right ghost)
 - [x] Added turquoise glow shadow (rgba(30,202,174,0.25-0.35)) for glossy effect
+
+## JioMart Logo in Isometric Monitor Screen
+- [x] Add JioMart logo inside the blue monitor screen of the isometric illustration
