@@ -2070,3 +2070,6 @@
 
 ## Change D2C Storefront Screen Background to White
 - [x] Change the D2C Storefront monitor screen face color to white so JCP logo blends with it
+
+## Change D2C Storefront Screen to Lavender
+- [x] Change the D2C Storefront monitor screen face color to lavender

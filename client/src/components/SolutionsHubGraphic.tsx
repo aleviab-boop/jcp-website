@@ -224,7 +224,7 @@ function StorefrontStation({ highlighted }: { highlighted: boolean }) {
 
       {/* Laptop screen — isometric box standing upright */}
       <IsoBox cx={sx - 5} cy={sy - 45} w={75} d={6} h={50}
-        topColor={P.dark3} leftColor="#ffffff" rightColor={P.dark2} />
+        topColor={P.dark3} leftColor="#e8e0f0" rightColor={P.dark2} />
 
       {/* JCP logo on screen — positioned on the LEFT face (the large visible screen face) */}
       {(() => {
