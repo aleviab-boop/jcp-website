@@ -1985,3 +1985,11 @@
 ## Enterprise Ready: Light Checkout & Dashboard Mockup
 - [ ] Convert checkout and dashboard mockup from dark to light colour scheme
 - [ ] Checkpoint saved
+
+## Platform Overview: Shopify Editorial Redesign
+- [x] Redesign Platform Overview section in Shopify editorial style with channel cards and imagery (no isometric)
+- [x] Generated 6 AI channel card images (E-Commerce, In-Store POS, Order Management, Catalog, Warehouse, Quick Commerce)
+- [x] Built PlatformOverviewChannels component with bento grid layout, category pills, gradient overlays
+- [x] Large heading with turquoise gradient accent text
+- [x] Responsive 3-column bento grid with 2-col-span wide cards and 1-col standard cards
+- [x] Framer Motion animations with staggered reveal

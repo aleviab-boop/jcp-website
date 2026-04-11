@@ -2011,6 +2011,201 @@ function PlatformOrbitGraphic() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   PLATFORM OVERVIEW — Shopify-inspired channel cards grid
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const OVERVIEW_CHANNELS = [
+  {
+    label: "E-Commerce",
+    desc: "Headless storefronts that convert browsers into buyers across web and mobile.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-QATszwcMyzbLvgNfQdDEna.webp",
+    icon: ShoppingCart,
+    span: "col-span-1 md:col-span-2",
+    tall: true,
+  },
+  {
+    label: "In-Store POS",
+    desc: "Unified point-of-sale for modern retail experiences.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-instore-QKEa7hSXXWAraanjo2FoXn.webp",
+    icon: Store,
+    span: "col-span-1",
+    tall: false,
+  },
+  {
+    label: "Order Management",
+    desc: "Intelligent routing and multi-warehouse fulfilment at scale.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-orders-iKPVYrjkgGdpfEaenKZXfD.webp",
+    icon: Package,
+    span: "col-span-1",
+    tall: false,
+  },
+  {
+    label: "Catalog",
+    desc: "Manage millions of SKUs with AI-assisted enrichment and real-time sync.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-catalog-hbkV4T5QEN2JPKCVxBQyka.webp",
+    icon: Layers,
+    span: "col-span-1",
+    tall: false,
+  },
+  {
+    label: "Warehouse",
+    desc: "Automated warehouse management with robotic picking and smart routing.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-warehouse-j4AGdjP3NraTSGVZyzhJus.webp",
+    icon: Truck,
+    span: "col-span-1 md:col-span-2",
+    tall: true,
+  },
+  {
+    label: "Quick Commerce",
+    desc: "10-minute delivery infrastructure for hyperlocal fulfilment.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-quickcommerce-g9WcCDDJ7NayqgHHGQfgNB.webp",
+    icon: Clock,
+    span: "col-span-1",
+    tall: false,
+  },
+];
+
+function PlatformOverviewChannels() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useFMInView(sectionRef, { once: true, amount: 0.1 });
+
+  return (
+    <section
+      ref={sectionRef}
+      className="shopify-section"
+      style={{ background: "#FFFFFF", padding: "80px 0 60px" }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <motion.div
+          className="mb-14"
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, ease: EASE }}
+        >
+          <span className="liquis-chapter-label block mb-4">Platform Overview</span>
+          <h2
+            style={{
+              fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
+              fontSize: "clamp(2rem, 5vw, 3.25rem)",
+              fontWeight: 500,
+              lineHeight: 1.1,
+              letterSpacing: "-0.03em",
+              color: "#131313",
+              margin: 0,
+              maxWidth: 700,
+            }}
+          >
+            One platform.{" "}
+            <span
+              style={{
+                background: "linear-gradient(135deg, #1ECAAE 0%, #7AE9D7 50%, #1ECAAE 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+                filter: "drop-shadow(0 1px 6px rgba(30,202,174,0.35))",
+              }}
+            >
+              Every commerce channel.
+            </span>
+          </h2>
+          <p
+            className="liquis-body mt-5"
+            style={{ maxWidth: 620, color: "#4B4F56" }}
+          >
+            JCP unifies e-commerce, in-store, order management, catalog, and
+            warehouse into a single composable platform &mdash; built for
+            enterprise scale.
+          </p>
+        </motion.div>
+
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {OVERVIEW_CHANNELS.map((ch, i) => (
+            <motion.div
+              key={ch.label}
+              className={`group relative rounded-2xl overflow-hidden cursor-pointer ${ch.span}`}
+              style={{
+                height: ch.tall ? 420 : 320,
+                boxShadow: "0 2px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04)",
+              }}
+              initial={{ opacity: 0, y: 50, scale: 0.95 }}
+              animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+              transition={{ duration: 0.65, delay: 0.1 + i * 0.09, ease: EASE }}
+              whileHover={{ y: -6 }}
+            >
+              {/* Image */}
+              <img
+                src={ch.image}
+                alt={ch.label}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                loading="lazy"
+              />
+              {/* Gradient overlay */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: "linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.02) 100%)",
+                }}
+              />
+              {/* Category pill */}
+              <div className="absolute top-4 left-4 flex items-center gap-2">
+                <div
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md"
+                  style={{
+                    background: "rgba(255,255,255,0.92)",
+                    color: "#131313",
+                    boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
+                  }}
+                >
+                  <ch.icon className="w-3.5 h-3.5" style={{ color: "#1ECAAE" }} />
+                  {ch.label}
+                </div>
+              </div>
+              {/* Bottom text */}
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <p
+                  className="text-sm font-medium leading-relaxed"
+                  style={{ color: "rgba(255,255,255,0.92)" }}
+                >
+                  {ch.desc}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* CTAs */}
+        <motion.div
+          className="flex flex-wrap justify-center gap-3 mt-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.8, ease: EASE }}
+        >
+          <Link href="/contact-us">
+            <Button
+              className="h-12 px-8 rounded-xl font-semibold text-white"
+              style={{ background: "#0057FF" }}
+            >
+              Request a Demo <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </Link>
+          <Link href="/products">
+            <Button
+              variant="outline"
+              className="h-12 px-8 rounded-xl font-semibold border-2"
+              style={{ borderColor: "#0057FF", color: "#0057FF" }}
+            >
+              View All Features
+            </Button>
+          </Link>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    CHAPTER NAV CONFIG
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -5332,29 +5527,9 @@ export default function Home() {
       <EnterpriseReadyShopify />
 
       {/* ══════════════════════════════════════════════════════════════════════
-          FULL WIDTH MEDIA — Platform demo video
+          PLATFORM OVERVIEW — Shopify-inspired channel cards grid
          ══════════════════════════════════════════════════════════════════════ */}
-      <FullWidthMedia
-        label="Platform Overview"
-        title="One platform. Every commerce channel."
-        subtext="JCP unifies e-commerce, in-store, order management, catalog, and warehouse into a single composable platform — built for enterprise scale."
-        type="feature"
-        imageNode={
-          <PlatformIsometricGraphic />
-        }
-        showFeatures={false}
-        showBottomPadding={false}
-        primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
-        secondaryCta={{ label: "View all features", href: "/products" }}
-        features={[
-          { title: "Composable Architecture", subtext: "Modular, API-first design that integrates with your existing stack." },
-          { title: "AI-Native Intelligence", subtext: "Machine learning embedded across every module — not bolted on." },
-          { title: "Enterprise Scale", subtext: "99.9% uptime SLA with auto-scaling for any traffic surge." },
-          { title: "300+ Integrations", subtext: "Pre-built connectors for payments, logistics, CRM, and ERP." },
-          { title: "India-First Design", subtext: "Built for UPI, COD, regional languages, and hyperlocal delivery." },
-          { title: "Continuous Innovation", subtext: "150+ new features shipped in 2025 with zero-downtime deployments." },
-        ]}
-      />
+      <PlatformOverviewChannels />
 
       {/* ══════════════════════════════════════════════════════════════════════
           EXTENSION ECOSYSTEM — Shopify-style scrolling marquee grid
