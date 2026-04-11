@@ -2662,3 +2662,221 @@
 .shopify-section-dark:first-of-type {
   margin-top: 0;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOBILE OPTIMIZATION — Responsive polish for phones (≤ 640px) and tablets
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Hero section: tighter padding + smaller headline on phones ── */
+@media (max-width: 640px) {
+  /* Hero container */
+  .jcp-hero-section {
+    min-height: 100svh;
+  }
+
+  /* Hero headline: ensure it doesn't overflow on 375px screens */
+  .liquis-heading-hero,
+  .jio-heading-hero {
+    font-size: clamp(1.625rem, 8vw, 2.25rem) !important;
+    line-height: 1.18 !important;
+  }
+
+  /* Hero sub-text */
+  .jcp-hero-sub {
+    font-size: 0.9375rem !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Hero CTA buttons — stack vertically, full-width on very small screens */
+  .jcp-hero-ctas {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .jcp-hero-ctas > * {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Trust row — wrap tightly */
+  .jcp-trust-row {
+    gap: 12px !important;
+  }
+
+  /* Section padding — reduce on mobile */
+  .shopify-section,
+  .shopify-section-dark {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Section headings inside sections */
+  .jio-heading-xl,
+  .liquis-heading-xl {
+    font-size: clamp(1.5rem, 7vw, 2rem) !important;
+  }
+
+  .jio-heading-lg,
+  .liquis-heading-lg {
+    font-size: clamp(1.25rem, 6vw, 1.75rem) !important;
+  }
+
+  /* Chapter label */
+  .liquis-chapter-label {
+    font-size: 0.6875rem !important;
+  }
+}
+
+/* ── Navigation: larger tap targets, better mobile menu ── */
+@media (max-width: 1024px) {
+  /* Hamburger button — minimum 44×44px tap target */
+  .jcp-hamburger-btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 10px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Mobile menu items — minimum 44px height tap targets */
+  .jcp-mobile-nav-item {
+    min-height: 44px !important;
+    padding: 12px 16px !important;
+    font-size: 1rem !important;
+  }
+
+  /* Mobile sub-items */
+  .jcp-mobile-nav-subitem {
+    min-height: 40px !important;
+    padding: 10px 20px 10px 28px !important;
+  }
+
+  /* CTA slot in mobile nav — full width */
+  .jcp-nav-cta-slot {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+  .jcp-nav-cta-slot > * {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+/* ── Demo modal form: single-column on phones ── */
+@media (max-width: 640px) {
+  .jcp-demo-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .jcp-demo-modal-card {
+    border-radius: 1.25rem !important;
+    margin: 0.5rem !important;
+  }
+}
+
+/* ── Footer: better stacking + larger tap targets on mobile ── */
+@media (max-width: 640px) {
+  .jcp-footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  /* Brand block takes full width on mobile */
+  .jcp-footer-brand {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Footer links — larger tap targets */
+  .jcp-footer-link {
+    padding: 6px 0 !important;
+    min-height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  /* Social icons — larger tap target */
+  .jcp-footer-social-btn {
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+}
+
+/* ── Commerce Channels section: better mobile layout ── */
+@media (max-width: 640px) {
+  .cc-layout {
+    gap: 24px !important;
+  }
+
+  /* Channel tab buttons — compact on mobile */
+  .cc-left-col {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+}
+
+/* ── AI Engine carousel: swipe hint on mobile ── */
+@media (max-width: 768px) {
+  .jcp-ai-carousel-track {
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .jcp-ai-carousel-card {
+    scroll-snap-align: start !important;
+  }
+}
+
+/* ── Scroll-to-section anchor hint ── */
+.jcp-section-scroll-hint {
+  display: none;
+}
+@media (max-width: 768px) {
+  .jcp-section-scroll-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 24px;
+  }
+}
+
+/* ── Prevent horizontal overflow on all sections ── */
+@media (max-width: 768px) {
+  section {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  /* Ensure inline-style paddings are overridden for mobile sections */
+  .jcp-section-inner {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* ── Floating CTA bar on mobile (sticky bottom) ── */
+@media (max-width: 640px) {
+  .jcp-sticky-mobile-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(0,87,255,0.12);
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+    display: flex;
+    gap: 8px;
+  }
+  .jcp-sticky-mobile-cta > * {
+    flex: 1;
+    justify-content: center;
+  }
+}

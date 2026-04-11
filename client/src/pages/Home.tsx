@@ -1345,7 +1345,7 @@ function EnterpriseReadyShopify() {
       }} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ position: 'relative', zIndex: 1 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(40px, 5vw, 80px)', alignItems: 'center' }}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(32px, 5vw, 80px)', alignItems: 'center' }}
           className="max-lg:!grid-cols-1"
         >
           {/* ── LEFT COLUMN: Bold headline + stats ── */}
@@ -1368,9 +1368,9 @@ function EnterpriseReadyShopify() {
 
             {/* Bold headline */}
             <h2 style={{
-              fontFamily: JIO, fontSize: 'clamp(2.2rem, 4vw, 3.2rem)',
-              fontWeight: 500, lineHeight: 1.1, letterSpacing: '-0.03em',
-              color: '#FFFFFF', marginBottom: 32,
+              fontFamily: JIO, fontSize: 'clamp(1.75rem, 6vw, 3.2rem)',
+              fontWeight: 500, lineHeight: 1.12, letterSpacing: '-0.03em',
+              color: '#FFFFFF', marginBottom: 28,
             }}>
               India's highest-converting{' '}
               <span style={{
@@ -1381,7 +1381,7 @@ function EnterpriseReadyShopify() {
             </h2>
 
             {/* Stats row */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, marginBottom: 40 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'clamp(12px, 3vw, 24px)', marginBottom: 36 }}>
               {STATS.map((stat, i) => (
                 <div key={stat.label} style={{
                   opacity: visible ? 1 : 0,
@@ -1413,7 +1413,7 @@ function EnterpriseReadyShopify() {
             </p>
 
             {/* CTA buttons */}
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' as const }}>
+            <div className="jcp-hero-ctas" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' as const }}>
               <Link href="/contact-us">
                 <button style={{
                   fontFamily: JIO, fontSize: 14, fontWeight: 600,

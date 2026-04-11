@@ -2099,3 +2099,27 @@
 
 ## Remove Italic from Hero Headline
 - [x] Change italic "that runs end-to-end." hero text to normal font style
+
+## Match jiocommerce.io Browser Tab Title and Description
+- [ ] Check jiocommerce.io page title and meta description
+- [ ] Update index.html to match exactly
+
+## Mobile Optimization
+- [ ] Audit mobile layout across key sections
+- [ ] Fix mobile navigation - hamburger menu, sticky nav, touch targets (min 44px)
+- [ ] Fix hero section typography and layout for mobile
+- [ ] Fix channel cards section for mobile (single column, proper sizing)
+- [ ] Fix Solutions Hub isometric graphic for mobile
+- [ ] Fix footer layout for mobile
+- [ ] Fix all CTAs and buttons for mobile touch targets
+- [ ] Fix typography scaling for mobile (headings too large)
+- [ ] Add mobile-friendly spacing and padding throughout
+
+## Mobile Optimization
+- [x] Add comprehensive mobile CSS media queries to index.css (hero, sections, headings, CTAs)
+- [x] Improve Navigation mobile menu: 44×44px hamburger tap target, larger nav item touch areas (minHeight 44px), visual active states, left-border sub-menu indicator, section navigation label hint
+- [x] Fix RequestDemoModal form: single-column grid on mobile (sm:grid-cols-2), larger close button, responsive padding
+- [x] Improve Footer mobile layout: brand block full-width on mobile, 40×40px social icon tap targets, 36px minimum link height, cleaner column spacing
+- [x] Add mobile-specific CSS classes: jcp-hamburger-btn, jcp-mobile-nav-item, jcp-mobile-nav-subitem, jcp-nav-cta-slot, jcp-demo-form-grid, jcp-footer-grid, jcp-footer-brand, jcp-footer-link, jcp-footer-social-btn
+- [x] Prevent horizontal overflow on mobile sections (max-width: 100vw, overflow-x: hidden)
+- [x] Responsive section padding and heading font sizes for phones (≤640px)

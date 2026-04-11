@@ -77,17 +77,18 @@ export default function RequestDemoModal({ open, onClose }: RequestDemoModalProp
 
           {/* Modal card */}
           <motion.div
-            className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden"
+            className="jcp-demo-modal-card relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden"
             initial={{ scale: 0.92, opacity: 0, y: 24 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.92, opacity: 0, y: 24 }}
             transition={{ type: "spring", stiffness: 300, damping: 28 }}
           >
             {/* Gradient header */}
-            <div className="relative px-8 pt-8 pb-6" style={{ background: "linear-gradient(135deg, #0057FF 0%, #6B6BFF 100%)" }}>
+            <div className="relative px-6 sm:px-8 pt-6 sm:pt-8 pb-5 sm:pb-6" style={{ background: "linear-gradient(135deg, #0057FF 0%, #6B6BFF 100%)" }}>
               <button
                 onClick={onClose}
-                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
+                aria-label="Close"
               >
                 <X className="w-4 h-4 text-white" />
               </button>
@@ -102,7 +103,7 @@ export default function RequestDemoModal({ open, onClose }: RequestDemoModalProp
             </div>
 
             {/* Body */}
-            <div className="px-8 py-6">
+            <div className="px-6 sm:px-8 py-5 sm:py-6">
               <AnimatePresence mode="wait">
                 {submitted ? (
                   <motion.div
@@ -136,7 +137,7 @@ export default function RequestDemoModal({ open, onClose }: RequestDemoModalProp
                     onSubmit={handleSubmit}
                     className="flex flex-col gap-4"
                   >
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="jcp-demo-form-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-xs font-semibold text-gray-600 mb-1">Full name *</label>
                         <input
@@ -160,7 +161,7 @@ export default function RequestDemoModal({ open, onClose }: RequestDemoModalProp
                         />
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="jcp-demo-form-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-xs font-semibold text-gray-600 mb-1">Company *</label>
                         <input
