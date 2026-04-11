@@ -1882,4 +1882,14 @@
 - [x] Convert rocket to 3D isometric form (launch pad + depth fins + animated flame)
 - [x] Convert database cylinder to 3D isometric disk stack (3 layers + glow)
 - [x] Convert dashboard screen to 3D isometric monitor with stand and base
+- [x] Checkpoint saved
+
+## Platform Modules: Shopify-Style Redesign
+- [x] Generate 3 real-life Indian character images (warehouse catalog, storefront design, UPI payments)
+- [x] Redesign section: "It's easy to start selling" headline, left image stack, right numbered steps
+- [x] Make steps interactive: clicking a step swaps the left image with AnimatePresence
+- [x] Active step shows blue accent, "Learn more" CTA expands below
+- [x] Auto-advance every 5s, pauses 10s on user interaction
+- [x] Background card shows previous step at 50% opacity for depth
+- [x] Images uploaded to CDN (compressed webp)
 - [ ] Checkpoint saved

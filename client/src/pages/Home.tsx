@@ -3198,10 +3198,218 @@ function CommerceChannelsSection() {
     </section>
   );
 }
+/* ── Shopify-Style Interactive Platform Steps ──────────────────── */
+const PLATFORM_STEPS = [
+  {
+    num: "01",
+    title: "Build your catalog",
+    href: "/catalog-management",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step1-catalog-b2zqBngDRqSPEgaSUXTiLR.webp",
+  },
+  {
+    num: "02",
+    title: "Launch your storefront",
+    href: "/ecommerce-solutions",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step2-storefront-7ibLNnXL9wghLEcQmqpGVg.webp",
+  },
+  {
+    num: "03",
+    title: "Accept payments",
+    href: "/cart-checkout",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step3-payments-hiWF5TN7eRSQnRFkZHiqFU.webp",
+  },
+];
 
-/* ── Enterprise Capabilities: Premium dark section ────────────── */
-function EnterpriseCapabilitiesSection() {
-  const ref = useRef<HTMLElement>(null);
+function ShopifyPlatformSteps() {
+  const [active, setActive] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setVisible(true); obs.unobserve(el); }
+    }, { threshold: 0.15 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  /* auto-advance every 5s */
+  const pauseRef = useRef(false);
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (!pauseRef.current) setActive(p => (p + 1) % PLATFORM_STEPS.length);
+    }, 5000);
+    return () => clearInterval(id);
+  }, []);
+
+  const handleClick = (i: number) => {
+    setActive(i);
+    pauseRef.current = true;
+    setTimeout(() => { pauseRef.current = false; }, 10000);
+  };
+
+  return (
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden"
+      style={{ background: "linear-gradient(180deg, #0a0a0f 0%, #111118 100%)" }}
+    >
+      <div className="max-w-7xl mx-auto px-6 py-28 lg:py-36">
+        {/* Headline */}
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          animate={visible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="text-center font-light tracking-tight mb-20"
+          style={{
+            fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
+            fontSize: "clamp(2rem, 4.5vw, 3.5rem)",
+            color: "#e5e5e5",
+          }}
+        >
+          It's easy to start selling
+        </motion.h2>
+
+        {/* Two-column layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* LEFT — Image stack */}
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            animate={visible ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
+            className="relative flex gap-4 justify-center items-end"
+            style={{ minHeight: 420 }}
+          >
+            {/* Background card (prev) */}
+            <AnimatePresence mode="popLayout">
+              <motion.div
+                key={`bg-${(active + 2) % PLATFORM_STEPS.length}`}
+                initial={{ opacity: 0, scale: 0.85, x: -20 }}
+                animate={{ opacity: 0.5, scale: 0.88, x: 0 }}
+                exit={{ opacity: 0, scale: 0.8, x: -30 }}
+                transition={{ duration: 0.5, ease: EASE }}
+                className="absolute left-0 bottom-4 w-[45%] rounded-2xl overflow-hidden shadow-2xl"
+                style={{ zIndex: 1 }}
+              >
+                <img
+                  src={PLATFORM_STEPS[(active + 2) % PLATFORM_STEPS.length].image}
+                  alt=""
+                  className="w-full h-auto object-cover"
+                  style={{ aspectRatio: "3/4", filter: "brightness(0.6)" }}
+                />
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Main card (active) */}
+            <AnimatePresence mode="popLayout">
+              <motion.div
+                key={`main-${active}`}
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: -20 }}
+                transition={{ duration: 0.5, ease: EASE }}
+                className="relative w-[60%] rounded-2xl overflow-hidden shadow-2xl cursor-pointer"
+                style={{ zIndex: 2 }}
+                onClick={() => handleClick((active + 1) % PLATFORM_STEPS.length)}
+              >
+                <img
+                  src={PLATFORM_STEPS[active].image}
+                  alt={PLATFORM_STEPS[active].title}
+                  className="w-full h-auto object-cover"
+                  style={{ aspectRatio: "3/4" }}
+                />
+                {/* Gradient overlay at bottom */}
+                <div
+                  className="absolute inset-x-0 bottom-0 h-1/3"
+                  style={{ background: "linear-gradient(transparent, rgba(0,0,0,0.6))" }}
+                />
+              </motion.div>
+            </AnimatePresence>
+          </motion.div>
+
+          {/* RIGHT — Numbered steps */}
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            animate={visible ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
+            className="flex flex-col gap-1"
+          >
+            {PLATFORM_STEPS.map((step, i) => (
+              <button
+                key={step.num}
+                onClick={() => handleClick(i)}
+                className="group text-left w-full py-6 border-b transition-all duration-500 cursor-pointer"
+                style={{
+                  borderColor: i === active ? "rgba(59,130,246,0.5)" : "rgba(255,255,255,0.08)",
+                }}
+              >
+                <div className="flex items-baseline gap-5">
+                  <span
+                    className="font-mono text-sm tracking-widest transition-colors duration-500"
+                    style={{ color: i === active ? "#3b82f6" : "rgba(255,255,255,0.25)" }}
+                  >
+                    {step.num}
+                  </span>
+                  <span
+                    className="transition-all duration-500"
+                    style={{
+                      fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
+                      fontSize: "clamp(1.5rem, 3vw, 2.5rem)",
+                      fontWeight: 300,
+                      color: i === active ? "#ffffff" : "rgba(255,255,255,0.2)",
+                      letterSpacing: "-0.02em",
+                    }}
+                  >
+                    {step.title}
+                  </span>
+                </div>
+                {/* Expand on active: show CTA */}
+                <AnimatePresence>
+                  {i === active && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.4, ease: EASE }}
+                      className="overflow-hidden"
+                    >
+                      <Link href={step.href}>
+                        <span
+                          className="inline-flex items-center gap-2 mt-4 ml-10 text-sm font-medium transition-colors hover:text-white"
+                          style={{ color: "#3b82f6" }}
+                        >
+                          Learn more <ArrowRight className="w-4 h-4" />
+                        </span>
+                      </Link>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </button>
+            ))}
+
+            {/* CTA button */}
+            <div className="mt-8">
+              <Link href="/contact-us">
+                <Button
+                  variant="outline"
+                  className="rounded-full px-8 py-3 text-white border-white/20 hover:bg-white hover:text-black transition-all duration-300"
+                  style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)' }}
+                >
+                  Start your journey
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Enterprise Capabilities: Premium dark section ──────────────── */
+function EnterpriseCapabilitiesSection() {  const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const el = ref.current;
@@ -4550,53 +4758,9 @@ export default function Home() {
       </ScrollReveal>
 
       {/* ══════════════════════════════════════════════════════════════════════
-          PRODUCT CARDS — Without selector tab
+          SHOPIFY-STYLE — Interactive Platform Steps
          ══════════════════════════════════════════════════════════════════════ */}
-      <ProductCards
-        label="Platform Modules"
-        title="Everything you need to win in commerce"
-        subtext="A complete suite of commerce capabilities built for enterprise scale — deeply integrated, endlessly extensible."
-        showSelectorTab={false}
-        grid="3-grid"
-        cards={[
-          {
-            title: "Omnichannel Commerce",
-            body: "Unified online, in-store, and mobile selling from a single platform. Sync inventory, orders, and customers in real time.",
-            pointers: [{ text: "Headless & composable" }, { text: "One-click checkout" }, { text: "AI-powered search" }],
-            cta: { label: "Learn more", href: "/ecommerce-solutions" },
-          },
-          {
-            title: "AI-Powered Intelligence",
-            body: "Machine learning that personalises every touchpoint — product recommendations, dynamic pricing, demand forecasting.",
-            pointers: [{ text: "Demand forecasting" }, { text: "Dynamic pricing" }, { text: "Personalised recommendations" }],
-            cta: { label: "Learn more", href: "/ai-commerce-engine" },
-          },
-          {
-            title: "Smart Order Management",
-            body: "Intelligent routing, multi-warehouse fulfilment, and SLA compliance monitoring built for enterprise scale.",
-            pointers: [{ text: "Intelligent routing" }, { text: "Multi-warehouse" }, { text: "SLA monitoring" }],
-            cta: { label: "Learn more", href: "/order-management-system" },
-          },
-          {
-            title: "Catalog at Scale",
-            body: "Manage millions of SKUs with AI-assisted enrichment, variant management, and real-time sync across all channels.",
-            pointers: [{ text: "AI enrichment" }, { text: "Bulk editing" }, { text: "Multi-channel sync" }],
-            cta: { label: "Learn more", href: "/catalog-management" },
-          },
-          {
-            title: "Global Commerce",
-            body: "Multi-currency, multi-language storefronts with localised checkout, tax compliance, and cross-border logistics.",
-            pointers: [{ text: "Multi-currency" }, { text: "Localised checkout" }, { text: "Cross-border logistics" }],
-            cta: { label: "Learn more", href: "/global-commerce" },
-          },
-          {
-            title: "Warehouse & Fulfilment",
-            body: "End-to-end warehouse management with pick-pack-ship workflows, real-time inventory, and carrier integrations.",
-            pointers: [{ text: "Pick-pack-ship" }, { text: "Real-time inventory" }, { text: "Carrier integrations" }],
-            cta: { label: "Learn more", href: "/warehouse-management" },
-          },
-        ]}
-      />
+      <ShopifyPlatformSteps />
 
       {/* ══════════════════════════════════════════════════════════════════════
           PREMIUM DARK — Platform capabilities (Why JCP)
