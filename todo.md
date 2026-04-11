@@ -1919,4 +1919,9 @@
 
 ## Solutions Section: Fix Remaining Top Whitespace
 - [x] Crop SVG viewBox to start at y=120 (where content begins) instead of y=0
+- [x] Checkpoint saved
+
+## Enterprise Ready: Apply JCP Brand Colours
+- [x] Replace teal/green accents with JCP blue (#0057FF) and brand palette
+- [x] Update background gradient to JCP navy dark
 - [ ] Checkpoint saved

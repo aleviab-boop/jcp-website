@@ -1316,7 +1316,7 @@ function EnterpriseReadyShopify() {
     <section
       ref={sectionRef as React.Ref<HTMLElement>}
       style={{
-        background: 'linear-gradient(145deg, #0a0f1a 0%, #0d1b2a 40%, #0a1628 100%)',
+        background: 'linear-gradient(145deg, #020818 0%, #040d24 40%, #020d1e 100%)',
         padding: 'clamp(64px, 8vw, 120px) 0',
         position: 'relative',
         overflow: 'hidden',
@@ -1333,12 +1333,12 @@ function EnterpriseReadyShopify() {
       {/* Ambient glow orbs */}
       <div style={{
         position: 'absolute', top: '10%', left: '5%', width: 400, height: 400,
-        borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%)',
+        borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,87,255,0.12) 0%, transparent 70%)',
         filter: 'blur(80px)', pointerEvents: 'none',
       }} />
       <div style={{
         position: 'absolute', bottom: '10%', right: '10%', width: 350, height: 350,
-        borderRadius: '50%', background: 'radial-gradient(circle, rgba(52,211,153,0.06) 0%, transparent 70%)',
+        borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,198,255,0.06) 0%, transparent 70%)',
         filter: 'blur(80px)', pointerEvents: 'none',
       }} />
 
@@ -1358,8 +1358,8 @@ function EnterpriseReadyShopify() {
               padding: '5px 14px', borderRadius: 999,
               fontSize: 11, fontWeight: 600, letterSpacing: '0.1em',
               textTransform: 'uppercase' as const,
-              color: '#34D399', background: 'rgba(52,211,153,0.1)',
-              border: '1px solid rgba(52,211,153,0.2)',
+              color: '#60A5FA', background: 'rgba(0,87,255,0.1)',
+              border: '1px solid rgba(0,87,255,0.2)',
             }}>
               Enterprise Ready
             </span>
@@ -1372,7 +1372,7 @@ function EnterpriseReadyShopify() {
             }}>
               India's highest-converting{' '}
               <span style={{
-                background: 'linear-gradient(135deg, #34D399, #60A5FA)',
+                background: 'linear-gradient(135deg, #60A5FA, #0057FF)',
                 WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
               }}>commerce platform</span>
@@ -1387,10 +1387,10 @@ function EnterpriseReadyShopify() {
                   transition: `opacity 0.6s ease ${0.3 + i * 0.15}s, transform 0.6s ease ${0.3 + i * 0.15}s`,
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-                    <span style={{ color: '#34D399' }}>{stat.icon}</span>
+                    <span style={{ color: '#60A5FA' }}>{stat.icon}</span>
                     <span style={{
                       fontSize: 10, fontWeight: 700, letterSpacing: '0.12em',
-                      textTransform: 'uppercase' as const, color: '#34D399',
+                      textTransform: 'uppercase' as const, color: '#60A5FA',
                     }}>{stat.label}</span>
                   </div>
                   <div style={{
@@ -1416,7 +1416,7 @@ function EnterpriseReadyShopify() {
                 <button style={{
                   fontFamily: JIO, fontSize: 14, fontWeight: 600,
                   padding: '12px 28px', borderRadius: 10,
-                  background: '#34D399', color: '#0a0f1a', border: 'none',
+                  background: '#0057FF', color: '#FFFFFF', border: 'none',
                   cursor: 'pointer', transition: 'all 0.2s ease',
                 }}>
                   Request a Demo
@@ -1477,8 +1477,8 @@ function EnterpriseReadyShopify() {
                     padding: '7px 18px', borderRadius: 8, border: 'none',
                     cursor: 'pointer', transition: 'all 0.25s ease',
                     textTransform: 'capitalize' as const,
-                    background: activeTab === tab ? 'rgba(52,211,153,0.15)' : 'transparent',
-                    color: activeTab === tab ? '#34D399' : 'rgba(255,255,255,0.4)',
+                    background: activeTab === tab ? 'rgba(0,87,255,0.2)' : 'transparent',
+                    color: activeTab === tab ? '#60A5FA' : 'rgba(255,255,255,0.4)',
                   }}
                 >
                   {tab}
@@ -1516,8 +1516,8 @@ function EnterpriseReadyShopify() {
                         {['UPI', 'Cards', 'COD'].map(method => (
                           <span key={method} style={{
                             fontSize: 10, fontWeight: 600, padding: '5px 10px',
-                            borderRadius: 6, background: 'rgba(52,211,153,0.1)',
-                            color: '#34D399', border: '1px solid rgba(52,211,153,0.2)',
+                            borderRadius: 6, background: 'rgba(0,87,255,0.1)',
+                            color: '#60A5FA', border: '1px solid rgba(0,87,255,0.2)',
                           }}>{method}</span>
                         ))}
                       </div>
@@ -1562,7 +1562,7 @@ function EnterpriseReadyShopify() {
                           marginBottom: 8, fontSize: 12,
                         }}>
                           <span style={{ color: 'rgba(255,255,255,0.5)' }}>{row.label}</span>
-                          <span style={{ color: row.highlight ? '#34D399' : 'rgba(255,255,255,0.7)', fontWeight: 600 }}>{row.value}</span>
+                          <span style={{ color: row.highlight ? '#60A5FA' : 'rgba(255,255,255,0.7)', fontWeight: 600 }}>{row.value}</span>
                         </div>
                       ))}
                       <div style={{
@@ -1579,10 +1579,10 @@ function EnterpriseReadyShopify() {
                     <button style={{
                       width: '100%', marginTop: 20, padding: '14px 0',
                       borderRadius: 12, border: 'none',
-                      background: 'linear-gradient(135deg, #34D399, #059669)',
+                      background: 'linear-gradient(135deg, #0057FF, #3B82F6)',
                       color: '#FFFFFF', fontSize: 15, fontWeight: 700,
                       cursor: 'pointer', fontFamily: JIO,
-                      boxShadow: '0 4px 20px rgba(52,211,153,0.3)',
+                      boxShadow: '0 4px 20px rgba(0,87,255,0.35)',
                     }}>
                       Pay with JCP Pay
                     </button>
@@ -1604,10 +1604,10 @@ function EnterpriseReadyShopify() {
                       </div>
                       <div style={{
                         display: 'flex', alignItems: 'center', gap: 6,
-                        background: 'rgba(52,211,153,0.1)', borderRadius: 99, padding: '4px 12px',
+                        background: 'rgba(0,87,255,0.12)', borderRadius: 99, padding: '4px 12px',
                       }}>
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#34D399', display: 'inline-block' }} />
-                        <span style={{ fontSize: 10, fontWeight: 700, color: '#34D399' }}>LIVE</span>
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#60A5FA', display: 'inline-block' }} />
+                        <span style={{ fontSize: 10, fontWeight: 700, color: '#60A5FA' }}>LIVE</span>
                       </div>
                     </div>
 
@@ -1624,7 +1624,7 @@ function EnterpriseReadyShopify() {
                         }}>
                           <div style={{ fontSize: 10, fontWeight: 600, color: 'rgba(255,255,255,0.4)', marginBottom: 6 }}>{m.label}</div>
                           <div style={{ fontSize: 18, fontWeight: 700, color: '#FFFFFF', marginBottom: 4 }}>{m.value}</div>
-                          <div style={{ fontSize: 11, fontWeight: 600, color: m.up ? '#34D399' : '#F87171' }}>{m.change}</div>
+                          <div style={{ fontSize: 11, fontWeight: 600, color: m.up ? '#60A5FA' : '#F87171' }}>{m.change}</div>
                         </div>
                       ))}
                     </div>
@@ -1647,7 +1647,7 @@ function EnterpriseReadyShopify() {
                             transition={{ duration: 0.6, delay: 0.5 + i * 0.05, ease: EASE as any }}
                             style={{
                               flex: 1, borderRadius: 4,
-                              background: i === 6 ? 'linear-gradient(180deg, #34D399, #059669)' : 'rgba(52,211,153,0.15)',
+                              background: i === 6 ? 'linear-gradient(180deg, #3B82F6, #0057FF)' : 'rgba(0,87,255,0.15)',
                               minHeight: 4,
                             }}
                           />
@@ -1692,9 +1692,9 @@ function EnterpriseReadyShopify() {
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
               style={{
                 position: 'absolute', bottom: -16, left: 30, zIndex: 10,
-                background: 'linear-gradient(135deg, #34D399, #059669)',
+                background: 'linear-gradient(135deg, #0057FF, #3B82F6)',
                 borderRadius: 14, padding: '10px 20px',
-                boxShadow: '0 8px 32px rgba(52,211,153,0.3)',
+                boxShadow: '0 8px 32px rgba(0,87,255,0.35)',
                 display: 'flex', alignItems: 'center', gap: 8,
               }}
             >
