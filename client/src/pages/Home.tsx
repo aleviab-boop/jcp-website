@@ -3200,8 +3200,28 @@ function CommerceChannelsSection() {
           position: relative;
           border-radius: 18px;
         }
-        .cc-layout { flex-direction: column !important; }
-        .cc-left-col { flex-direction: row !important; gap: 12px !important; justify-content: center !important; flex-wrap: wrap !important; }
+        /* 3D scene depth */
+        .cc-scene {
+          perspective: 1200px;
+          perspective-origin: 50% 40%;
+        }
+        .cc-scene-inner {
+          transform-style: preserve-3d;
+        }
+        /* Left/right two-column layout */
+        .cc-layout {
+          display: grid !important;
+          grid-template-columns: 280px 1fr !important;
+          gap: 48px !important;
+          align-items: start !important;
+        }
+        /* Left column: header + vertical tabs */
+        .cc-left-col {
+          flex-direction: column !important;
+          gap: 10px !important;
+          justify-content: flex-start !important;
+          flex-wrap: nowrap !important;
+        }
         .cc-content-row { display: flex; align-items: flex-start; gap: 28px; width: 100%; justify-content: center; }
         .cc-3d-card { transform-style: preserve-3d; will-change: transform; transition: transform 0.1s ease-out, box-shadow 0.3s ease; }
         .cc-3d-card .cc-card-shine {
@@ -3219,51 +3239,85 @@ function CommerceChannelsSection() {
           background: rgba(0,150,255,0.12) !important;
           transform: translateX(4px);
         }
+        /* 3D floor grid */
+        .cc-floor-grid {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: 220px;
+          background-image:
+            linear-gradient(rgba(0,87,255,0.12) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0,87,255,0.12) 1px, transparent 1px);
+          background-size: 60px 60px;
+          transform: perspective(600px) rotateX(55deg);
+          transform-origin: bottom center;
+          pointer-events: none;
+          mask-image: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%);
+          -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%);
+        }
+        /* Floating depth layers */
+        .cc-depth-layer {
+          transform: translateZ(20px);
+        }
         @media (max-width: 900px) {
+          .cc-layout { grid-template-columns: 1fr !important; }
           .cc-right-panel { display: none !important; }
           .cc-content-row { flex-direction: column !important; }
+          .cc-left-col { flex-direction: row !important; flex-wrap: wrap !important; justify-content: flex-start !important; }
         }
       `}</style>
 
-      <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1 }}>
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          style={{ marginBottom: 48 }}
-        >
-          <div style={{
-            fontSize: 12,
-            fontWeight: 700,
-            letterSpacing: "0.1em",
-            textTransform: "uppercase",
-            color: "#00C6FF",
-            marginBottom: 12,
-          }}>Commerce Channels</div>
-          <h2 style={{
-            fontSize: "clamp(2rem, 5vw, 3.5rem)",
-            fontWeight: 800,
-            lineHeight: 1.08,
-            letterSpacing: "-0.03em",
-            color: "#ffffff",
-            margin: 0,
-          }}>Every channel, one platform</h2>
-        </motion.div>
+      {/* 3D floor grid */}
+      <div className="cc-floor-grid" aria-hidden />
 
-        {/* Main layout */}
+      <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1 }}>
+        {/* Main 2-column layout: left = header+tabs, right = content */}
         <div
           className="cc-layout"
-          style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: 28 }}
+          style={{ display: "grid" }}
         >
-          {/* TOP: horizontal channel selector with progress indicators */}
-          <motion.div
-            className="cc-left-col"
-            initial={{ opacity: 0, y: -20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-            style={{ display: "flex", flexDirection: "row", gap: 12, justifyContent: "center", flexWrap: "wrap" }}
-          >
+          {/* LEFT COLUMN: header + vertical tab buttons */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+            {/* Header */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              animate={inView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              style={{ marginBottom: 36 }}
+            >
+              <div style={{
+                fontSize: 12,
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                color: "#00C6FF",
+                marginBottom: 12,
+              }}>Commerce Channels</div>
+              <h2 style={{
+                fontSize: "clamp(1.6rem, 3vw, 2.6rem)",
+                fontWeight: 800,
+                lineHeight: 1.08,
+                letterSpacing: "-0.03em",
+                color: "#ffffff",
+                margin: 0,
+              }}>Every channel,<br />one platform</h2>
+              <p style={{
+                marginTop: 16,
+                fontSize: 14,
+                color: "rgba(255,255,255,0.45)",
+                lineHeight: 1.6,
+              }}>From e-commerce to in-store, order management to catalog — JCP unifies every channel.</p>
+            </motion.div>
+
+            {/* Vertical tab buttons */}
+            <motion.div
+              className="cc-left-col"
+              initial={{ opacity: 0, x: -20 }}
+              animate={inView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
+              style={{ display: "flex", flexDirection: "column", gap: 10 }}
+            >
             {CHANNEL_DATA.map((c, i) => {
               const Icon = c.icon;
               const isActive = i === active;
@@ -3272,61 +3326,91 @@ function CommerceChannelsSection() {
                   key={c.id}
                   onClick={() => handleSelect(i)}
                   style={{
-                    minWidth: 140,
-                    height: 56,
+                    width: "100%",
+                    height: "auto",
                     borderRadius: 14,
                     border: isActive
                       ? "1.5px solid rgba(0,87,255,0.7)"
-                      : "1.5px solid rgba(0,87,255,0.2)",
+                      : "1.5px solid rgba(0,87,255,0.12)",
                     background: isActive
-                      ? "rgba(0,87,255,0.2)"
-                      : "rgba(255,255,255,0.04)",
+                      ? "linear-gradient(135deg, rgba(0,87,255,0.25) 0%, rgba(0,60,200,0.15) 100%)"
+                      : "rgba(255,255,255,0.03)",
+                    boxShadow: isActive
+                      ? "0 0 20px rgba(0,87,255,0.3), inset 0 1px 0 rgba(255,255,255,0.08)"
+                      : "none",
                     animation: isActive ? "ccTabGlow 2s ease-in-out infinite" : "none",
                     display: "flex",
                     flexDirection: "column",
-                    alignItems: "center",
+                    alignItems: "stretch",
                     justifyContent: "center",
-                    gap: 2,
+                    gap: 0,
                     cursor: "pointer",
                     transition: "all 0.25s cubic-bezier(0.4,0,0.2,1)",
-                    transform: isActive ? "translateY(-3px) scale(1.04)" : "scale(1)",
-                    padding: "6px 16px 4px",
+                    transform: isActive ? "translateX(4px)" : "translateX(0)",
+                    padding: "14px 18px 10px",
                     position: "relative",
                     overflow: "hidden",
+                    textAlign: "left",
                   }}
                   onMouseEnter={e => {
                     if (!isActive) {
-                      (e.currentTarget as HTMLButtonElement).style.transform = "translateY(-3px) scale(1.02)";
-                      (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 8px 24px rgba(0,87,255,0.3)";
-                      (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(0,87,255,0.4)";
+                      (e.currentTarget as HTMLButtonElement).style.transform = "translateX(4px)";
+                      (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 8px 24px rgba(0,87,255,0.2)";
+                      (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(0,87,255,0.35)";
+                      (e.currentTarget as HTMLButtonElement).style.background = "rgba(0,87,255,0.08)";
                     }
                   }}
                   onMouseLeave={e => {
                     if (!isActive) {
-                      (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
+                      (e.currentTarget as HTMLButtonElement).style.transform = "translateX(0)";
                       (e.currentTarget as HTMLButtonElement).style.boxShadow = "none";
-                      (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(0,87,255,0.2)";
+                      (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(0,87,255,0.12)";
+                      (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.03)";
                     }
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <Icon size={16} color={isActive ? "#60a5fa" : "rgba(255,255,255,0.45)"} />
+                  {/* Active left accent bar */}
+                  {isActive && (
+                    <div style={{
+                      position: "absolute",
+                      left: 0,
+                      top: 8,
+                      bottom: 8,
+                      width: 3,
+                      borderRadius: 2,
+                      background: "linear-gradient(180deg, #0057FF, #00C6FF)",
+                    }} />
+                  )}
+                  <div style={{ display: "flex", alignItems: "center", gap: 10, paddingLeft: isActive ? 8 : 0 }}>
+                    <div style={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: 8,
+                      background: isActive ? "rgba(0,87,255,0.3)" : "rgba(255,255,255,0.06)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                      transition: "background 0.25s",
+                    }}>
+                      <Icon size={15} color={isActive ? "#60a5fa" : "rgba(255,255,255,0.4)"} />
+                    </div>
                     <span style={{
-                      fontSize: 13,
+                      fontSize: 14,
                       fontWeight: 600,
-                      color: isActive ? "#93c5fd" : "rgba(255,255,255,0.45)",
+                      color: isActive ? "#e2e8f0" : "rgba(255,255,255,0.45)",
                       whiteSpace: "nowrap",
                       letterSpacing: "0.01em",
                     }}>{c.label}</span>
                   </div>
-                  {/* Progress bar under active tab */}
+                  {/* Progress bar at bottom of active tab */}
                   {isActive && (
                     <div style={{
-                      width: "80%",
+                      width: "100%",
                       height: 2,
                       borderRadius: 1,
-                      background: "rgba(255,255,255,0.1)",
-                      marginTop: 4,
+                      background: "rgba(255,255,255,0.08)",
+                      marginTop: 10,
                       overflow: "hidden",
                     }}>
                       <div style={{
@@ -3342,8 +3426,11 @@ function CommerceChannelsSection() {
               );
             })}
           </motion.div>
+          </div>{/* end left column */}
 
-          {/* BOTTOM ROW: 3D card + 3D panel side by side */}
+          {/* RIGHT COLUMN: 3D card + panel */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+          {/* content row: 3D card + 3D panel side by side */}
           <div className="cc-content-row">
 
           {/* CENTER: 3D floating product card */}
@@ -3621,23 +3708,8 @@ function CommerceChannelsSection() {
             </div>
           </motion.div>
           </div>{/* end cc-content-row */}
-        </div>
-
-        {/* Bottom: channel description */}
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          style={{
-            marginTop: 40,
-            fontSize: 15,
-            color: "rgba(255,255,255,0.5)",
-            maxWidth: 560,
-            lineHeight: 1.65,
-          }}
-        >
-          From e-commerce to in-store, order management to catalog — JCP unifies every channel in a single platform.
-        </motion.p>
+          </div>{/* end right column */}
+        </div>{/* end cc-layout grid */}
       </div>
     </section>
   );

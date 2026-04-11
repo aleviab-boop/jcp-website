@@ -1943,4 +1943,10 @@
 - [x] Update Bento section background (#F8F9FF → #EEF0FB)
 - [x] Update Hero section background (var(--jio-color-white) → #EEF0FB)
 - [x] Update CaseStudyDetailPage section backgrounds (bg-white/F8F9FF → #EEF0FB)
+- [x] Checkpoint saved
+
+## Commerce Channels Section: Left-align Tabs + 3D Effect
+- [x] Find the Commerce Channels section component
+- [x] Move tab buttons (E-Commerce, In-Store, Order Management, Catalog) to the left side (vertical stack with icon boxes + left accent bar)
+- [x] Add 3D perspective/depth styling: floor grid, perspective scene, enhanced card depth, left-slide hover animation
 - [ ] Checkpoint saved
