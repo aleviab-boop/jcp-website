@@ -1998,3 +1998,12 @@
 - [x] Fix case study / testimonial stats section where numeric values are not rendering (only suffixes like %, ×, +, mo visible)
 - [x] Root cause: gradient text (WebkitTextFillColor: transparent + backgroundClip: text) doesn't propagate through overflow:hidden RollingDigit spans
 - [x] Fix: replaced gradient text with solid color (#F5A920) on the metric value span
+
+## Powering Commerce across Reliance Retail Section
+- [x] Discovered section uses Lottie animation (not static image) from jiocommerce.io
+- [x] Downloaded Lottie JSON from CDN and uploaded to project CDN
+- [x] Installed lottie-react package
+- [x] Built PoweringCommerceRelianceRetail component with lazy-loaded Lottie animation
+- [x] Placed between PlatformOverviewChannels and ExtensionEcosystem sections
+- [x] White background, bold heading, max-w-7xl animated wheel diagram with brand logos
+- [x] Verified rendering — animation plays with all segments and brand logos visible

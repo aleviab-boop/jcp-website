@@ -1,4 +1,5 @@
 import React, { useRef, useState, useCallback, useEffect, useMemo } from "react";
+import Lottie from "lottie-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { JioButton } from "@/sections/Foundation";
@@ -2199,6 +2200,72 @@ function PlatformOverviewChannels() {
               View All Features
             </Button>
           </Link>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   POWERING COMMERCE ACROSS RELIANCE RETAIL — Lottie animation from jiocommerce.io
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const LOTTIE_CDN_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/powering-commerce-lottie_6d0fa66e.json";
+
+function PoweringCommerceRelianceRetail() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useFMInView(sectionRef, { once: true, amount: 0.15 });
+  const [lottieData, setLottieData] = useState<any>(null);
+
+  useEffect(() => {
+    fetch(LOTTIE_CDN_URL)
+      .then(r => r.json())
+      .then(data => setLottieData(data))
+      .catch(() => {});
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="shopify-section"
+      style={{ background: "#FFFFFF" }}
+      aria-label="Powering Commerce across Reliance Retail"
+    >
+      <div className="container py-16 md:py-24">
+        {/* Heading */}
+        <motion.div
+          className="text-center mb-8 md:mb-12"
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, ease: EASE }}
+        >
+          <h2
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-tight"
+            style={{ color: "#141414", fontFamily: "'Inter', sans-serif" }}
+          >
+            Powering Commerce across Reliance Retail
+          </h2>
+        </motion.div>
+
+        {/* Lottie Animation */}
+        <motion.div
+          className="w-full max-w-7xl mx-auto"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={inView ? { opacity: 1, scale: 1 } : {}}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
+        >
+          {lottieData ? (
+            <Lottie
+              animationData={lottieData}
+              loop
+              autoPlay
+              style={{ width: "100%", height: "auto" }}
+            />
+          ) : (
+            <div className="w-full aspect-[1440/800] bg-gray-50 rounded-2xl animate-pulse flex items-center justify-center">
+              <RefreshCw className="h-8 w-8 text-gray-300 animate-spin" />
+            </div>
+          )}
         </motion.div>
       </div>
     </section>
@@ -5530,6 +5597,11 @@ export default function Home() {
           PLATFORM OVERVIEW — Shopify-inspired channel cards grid
          ══════════════════════════════════════════════════════════════════════ */}
       <PlatformOverviewChannels />
+
+      {/* ══════════════════════════════════════════════════════════════════════
+          POWERING COMMERCE ACROSS RELIANCE RETAIL — Lottie wheel diagram
+         ══════════════════════════════════════════════════════════════════════ */}
+      <PoweringCommerceRelianceRetail />
 
       {/* ══════════════════════════════════════════════════════════════════════
           EXTENSION ECOSYSTEM — Shopify-style scrolling marquee grid
