@@ -2047,3 +2047,8 @@
 ## Platform Overview Bento Grid Fix
 - [x] Move Quick Commerce card to fill the blank spot in the bento grid layout
 - [x] Swapped Quick Commerce (row 2, col 3) before Warehouse (row 3, 2-col wide) to eliminate the gap
+
+## AI Engine Carousel Cards — Glossy Turquoise Border
+- [x] Add glossy turquoise border (matching JCP logo gradient) to the AI Engine carousel image cards
+- [x] Applied gradient border (#1ECAAE → #7AE9D7 → #0DA88E) to all 3 panels (left ghost, centre main, right ghost)
+- [x] Added turquoise glow shadow (rgba(30,202,174,0.25-0.35)) for glossy effect

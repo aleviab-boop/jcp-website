@@ -2876,12 +2876,14 @@ function AICommerceDarkCard() {
                 height: 210,
                 borderRadius: 18,
                 overflow: "hidden",
-                border: "1px solid rgba(255,255,255,0.08)",
-                background: "rgba(255,255,255,0.04)",
+                border: "2px solid transparent",
+                backgroundImage: "linear-gradient(rgba(255,255,255,0.04), rgba(255,255,255,0.04)), linear-gradient(135deg, #1ECAAE 0%, #7AE9D7 40%, #1ECAAE 70%, #0DA88E 100%)",
+                backgroundOrigin: "border-box",
+                backgroundClip: "padding-box, border-box",
                 flexShrink: 0,
                 transform: "rotateY(18deg) translateX(12px) scale(0.9)",
                 transformOrigin: "right center",
-                boxShadow: "8px 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05)",
+                boxShadow: "8px 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05), 0 0 20px rgba(30,202,174,0.25)",
                 cursor: "pointer",
                 position: "relative",
               }}
@@ -2948,11 +2950,14 @@ function AICommerceDarkCard() {
                     height: 270,
                     borderRadius: 22,
                     overflow: "hidden",
-                    border: "1px solid rgba(255,255,255,0.14)",
+                    border: "2px solid transparent",
+                    backgroundImage: "linear-gradient(#0a1628, #0a1628), linear-gradient(135deg, #1ECAAE 0%, #7AE9D7 30%, #1ECAAE 60%, #0DA88E 100%)",
+                    backgroundOrigin: "border-box",
+                    backgroundClip: "padding-box, border-box",
                     boxShadow: [
                       "0 2px 0 rgba(255,255,255,0.08) inset",   /* top edge highlight */
                       "0 40px 80px rgba(0,0,0,0.7)",             /* deep drop shadow */
-                      "0 0 0 1px rgba(99,100,255,0.2)",          /* indigo ring */
+                      "0 0 24px rgba(30,202,174,0.35)",          /* turquoise glow */
                       "20px 20px 60px rgba(0,0,0,0.5)",          /* right-bottom depth */
                     ].join(", "),
                     transformStyle: "preserve-3d",
@@ -3011,12 +3016,14 @@ function AICommerceDarkCard() {
                 height: 210,
                 borderRadius: 18,
                 overflow: "hidden",
-                border: "1px solid rgba(255,255,255,0.08)",
-                background: "rgba(255,255,255,0.04)",
+                border: "2px solid transparent",
+                backgroundImage: "linear-gradient(rgba(255,255,255,0.04), rgba(255,255,255,0.04)), linear-gradient(135deg, #1ECAAE 0%, #7AE9D7 40%, #1ECAAE 70%, #0DA88E 100%)",
+                backgroundOrigin: "border-box",
+                backgroundClip: "padding-box, border-box",
                 flexShrink: 0,
                 transform: "rotateY(-18deg) translateX(-12px) scale(0.9)",
                 transformOrigin: "left center",
-                boxShadow: "-8px 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05)",
+                boxShadow: "-8px 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05), 0 0 20px rgba(30,202,174,0.25)",
                 cursor: "pointer",
                 position: "relative",
               }}
