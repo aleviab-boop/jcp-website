@@ -2070,16 +2070,25 @@ const AI_FEATURES = [
 
 function AICommerceDarkCard() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useFMInView(ref, { once: true, amount: 0.2 });
 
-  // Auto-cycle through features
+  // Auto-cycle — pauses when user interacts
   useEffect(() => {
+    if (paused) return;
     const timer = setInterval(() => {
       setActive(prev => (prev + 1) % AI_FEATURES.length);
     }, 3500);
     return () => clearInterval(timer);
-  }, []);
+  }, [paused]);
+
+  const handleSelect = (i: number) => {
+    setActive(i);
+    setPaused(true);
+    // Resume auto-advance after 8s of inactivity
+    setTimeout(() => setPaused(false), 8000);
+  };
 
   const feat = AI_FEATURES[active];
 
@@ -2147,9 +2156,11 @@ function AICommerceDarkCard() {
           {/* Three-panel row */}
           <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 20, height: "100%" }}>
 
-            {/* Left ghost panel — rotated inward for 3D depth */}
+            {/* Left ghost panel — clickable, rotated inward for 3D depth */}
             <motion.div
+              whileHover={{ opacity: 0.65, scale: 0.92 }}
               animate={{ opacity: 0.38, scale: 0.88 }}
+              onClick={() => handleSelect((active + 2) % AI_FEATURES.length)}
               style={{
                 width: 220,
                 height: 210,
@@ -2161,16 +2172,34 @@ function AICommerceDarkCard() {
                 transform: "rotateY(18deg) translateX(12px) scale(0.9)",
                 transformOrigin: "right center",
                 boxShadow: "8px 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05)",
+                cursor: "pointer",
+                position: "relative",
               }}
               className="hidden md:block"
             >
               <img
                 src={AI_FEATURES[(active + 2) % AI_FEATURES.length].image}
-                alt=""
+                alt={AI_FEATURES[(active + 2) % AI_FEATURES.length].title}
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
               {/* Dark tint overlay */}
-              <div style={{ position: "absolute", inset: 0, background: "rgba(10,18,40,0.45)" }} />
+              <div style={{ position: "absolute", inset: 0, background: "rgba(10,18,40,0.45)", transition: "background 0.25s" }} />
+              {/* Click hint arrow */}
+              <div style={{
+                position: "absolute",
+                bottom: 12,
+                right: 12,
+                width: 28,
+                height: 28,
+                borderRadius: "50%",
+                background: "rgba(99,100,255,0.7)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                backdropFilter: "blur(8px)",
+              }}>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6M7 4l2 2-2 2" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </div>
             </motion.div>
 
             {/* Centre main panel — 3D depth card */}
@@ -2262,9 +2291,11 @@ function AICommerceDarkCard() {
               </AnimatePresence>
             </div>
 
-            {/* Right ghost panel — rotated inward for 3D depth */}
+            {/* Right ghost panel — clickable, rotated inward for 3D depth */}
             <motion.div
+              whileHover={{ opacity: 0.65, scale: 0.92 }}
               animate={{ opacity: 0.38, scale: 0.88 }}
+              onClick={() => handleSelect((active + 1) % AI_FEATURES.length)}
               style={{
                 width: 220,
                 height: 210,
@@ -2276,16 +2307,34 @@ function AICommerceDarkCard() {
                 transform: "rotateY(-18deg) translateX(-12px) scale(0.9)",
                 transformOrigin: "left center",
                 boxShadow: "-8px 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05)",
+                cursor: "pointer",
+                position: "relative",
               }}
               className="hidden md:block"
             >
               <img
                 src={AI_FEATURES[(active + 1) % AI_FEATURES.length].image}
-                alt=""
+                alt={AI_FEATURES[(active + 1) % AI_FEATURES.length].title}
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
               {/* Dark tint overlay */}
-              <div style={{ position: "absolute", inset: 0, background: "rgba(10,18,40,0.45)" }} />
+              <div style={{ position: "absolute", inset: 0, background: "rgba(10,18,40,0.45)", transition: "background 0.25s" }} />
+              {/* Click hint arrow */}
+              <div style={{
+                position: "absolute",
+                bottom: 12,
+                left: 12,
+                width: 28,
+                height: 28,
+                borderRadius: "50%",
+                background: "rgba(99,100,255,0.7)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                backdropFilter: "blur(8px)",
+              }}>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M9 6H3M5 4L3 6l2 2" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </div>
             </motion.div>
           </div>
         </motion.div>
@@ -2371,7 +2420,7 @@ function AICommerceDarkCard() {
             {AI_FEATURES.map((f, i) => (
               <button
                 key={i}
-                onClick={() => setActive(i)}
+                onClick={() => handleSelect(i)}
                 style={{
                   textAlign: "left",
                   background: active === i ? "rgba(99,100,255,0.12)" : "transparent",

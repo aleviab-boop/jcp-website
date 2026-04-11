@@ -1852,3 +1852,13 @@
 - [x] All icons fully visible with 72px/80px consistent sizing
 - [x] Pause on hover for interactivity
 - [ ] Checkpoint saved
+
+## AI Commerce Cards: Clickable Interactive Carousel
+- [x] Find AI Commerce card carousel component in Home.tsx
+- [x] Add click handler to bring side cards to center focus
+- [x] Smooth 3D perspective transitions on card switch (rotateY + scale)
+- [x] Active card shows expanded content and CTA button (already present)
+- [x] Auto-advance pauses 8s after user interaction, then resumes
+- [x] Side panels show indigo arrow hint badge on hover
+- [x] whileHover brightens side panels from 0.38 to 0.65 opacity
+- [ ] Checkpoint saved
