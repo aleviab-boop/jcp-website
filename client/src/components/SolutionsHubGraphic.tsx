@@ -280,14 +280,11 @@ function StorefrontStation({ highlighted }: { highlighted: boolean }) {
         topColor={P.tealLt} leftColor={P.tealDk} rightColor={P.teal} strokeW={1} />
 
       {/* Station label — pushed well below platform with generous gap */}
-      <rect x={sx - 95} y={sy + 90} width={190} height={48} rx={8}
+      <rect x={sx - 95} y={sy + 95} width={190} height={30} rx={8}
         fill={P.warmBg} opacity={0.9} />
-      <text x={sx} y={sy + 108} textAnchor="middle" fill={P.dark1}
+      <text x={sx} y={sy + 114} textAnchor="middle" fill={P.dark1}
         fontSize={13} fontWeight={700} fontFamily="JioTypeW05, sans-serif">D2C Storefront</text>
-      <text x={sx} y={sy + 123} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily="JioTypeW05, sans-serif" opacity={0.7}>Launch branded online stores</text>
-      <text x={sx} y={sy + 134} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily="JioTypeW05, sans-serif" opacity={0.7}>with native checkout</text>
+
     </g>
   );
 }
@@ -449,14 +446,11 @@ function AnalyticsStation({ highlighted }: { highlighted: boolean }) {
         topColor={P.purpleLt} leftColor={P.purpleDk} rightColor={P.purple} strokeW={1} />
 
       {/* Station label — pushed well below platform with generous gap */}
-      <rect x={ax - 95} y={ay + 90} width={190} height={48} rx={8}
+      <rect x={ax - 95} y={ay + 95} width={190} height={30} rx={8}
         fill={P.warmBg} opacity={0.9} />
-      <text x={ax} y={ay + 108} textAnchor="middle" fill={P.dark1}
+      <text x={ax} y={ay + 114} textAnchor="middle" fill={P.dark1}
         fontSize={13} fontWeight={700} fontFamily="JioTypeW05, sans-serif">Analytics Dashboard</text>
-      <text x={ax} y={ay + 123} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily="JioTypeW05, sans-serif" opacity={0.7}>Real-time insights &amp; AI</text>
-      <text x={ax} y={ay + 134} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily="JioTypeW05, sans-serif" opacity={0.7}>forecasting for growth</text>
+
     </g>
   );
 }
@@ -539,14 +533,11 @@ function MarketplaceStation({ highlighted }: { highlighted: boolean }) {
       })}
 
       {/* Station label — pushed well below the building with generous gap */}
-      <rect x={mx - 105} y={my + 88} width={210} height={48} rx={8}
+      <rect x={mx - 105} y={my + 93} width={210} height={30} rx={8}
         fill={P.warmBg} opacity={0.9} />
-      <text x={mx} y={my + 106} textAnchor="middle" fill={P.dark1}
+      <text x={mx} y={my + 112} textAnchor="middle" fill={P.dark1}
         fontSize={13} fontWeight={700} fontFamily="JioTypeW05, sans-serif">Marketplace Network</text>
-      <text x={mx} y={my + 121} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily="JioTypeW05, sans-serif" opacity={0.7}>Multi-vendor B2B &amp; B2C</text>
-      <text x={mx} y={my + 132} textAnchor="middle" fill={P.dark3}
-        fontSize={10.5} fontFamily="JioTypeW05, sans-serif" opacity={0.7}>marketplace at scale</text>
+
     </g>
   );
 }

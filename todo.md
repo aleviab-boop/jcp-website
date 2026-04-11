@@ -2073,3 +2073,6 @@
 
 ## Change D2C Storefront Screen to Lavender
 - [x] Change the D2C Storefront monitor screen face color to lavender
+
+## Remove Subtitle Lines from Station Labels
+- [x] Remove description one-liners under D2C Storefront, Analytics Dashboard, and Marketplace Network labels
