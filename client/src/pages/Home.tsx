@@ -28,7 +28,6 @@ import { IsometricHeroScene } from "@/components/IsometricHeroScene";
 import { PlatformIsometricGraphic } from "@/components/PlatformIsometricGraphic";
 import SolutionsHubGraphic from "@/components/SolutionsHubGraphic";
 import { ExtensionEcosystem } from "@/components/ExtensionEcosystem";
-import IsometricCubesGraphic from "@/components/IsometricCubesGraphic";
 import { trpc } from "@/lib/trpc";
 import {
   motion, useScroll, useTransform, useInView as useFMInView,
@@ -108,196 +107,200 @@ function PoweringCommerceSection() {
    PLATFORM OVERVIEW — Shopify-inspired dark section with commerce network hub
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* CommerceNetworkHub replaced by IsometricCubesGraphic component */
+const COMMERCE_CHANNELS = [
+  { label: "B2C", icon: ShoppingCart, angle: 0, color: "#1ECAAE" },
+  { label: "B2B", icon: Package, angle: 45, color: "#F5A920" },
+  { label: "Marketplace", icon: Store, angle: 90, color: "#0057FF" },
+  { label: "POS", icon: MapPin, angle: 135, color: "#7AE9D7" },
+  { label: "Quick Commerce", icon: Zap, angle: 180, color: "#FF6B6B" },
+  { label: "D2C", icon: Globe, angle: 225, color: "#A78BFA" },
+  { label: "Social", icon: Target, angle: 270, color: "#F472B6" },
+  { label: "Warehouse", icon: Server, angle: 315, color: "#34D399" },
+];
+
+function CommerceNetworkHub() {
+  return (
+    <div className="relative" style={{ width: 520, height: 520 }}>
+      {/* Outer orbit ring */}
+      <div className="absolute inset-0 rounded-full" style={{ border: "1px solid rgba(30,202,174,0.15)" }} />
+      <div className="absolute rounded-full" style={{ inset: 40, border: "1px solid rgba(30,202,174,0.1)" }} />
+      <div className="absolute rounded-full" style={{ inset: 80, border: "1px dashed rgba(30,202,174,0.08)" }} />
+
+      {/* Rotating glow ring */}
+      <div className="absolute inset-0 rounded-full animate-spin" style={{ animationDuration: "20s", background: "conic-gradient(from 0deg, transparent, rgba(30,202,174,0.2), transparent, rgba(245,169,32,0.15), transparent)" }} />
+
+      {/* Centre hub */}
+      <div className="absolute flex flex-col items-center justify-center text-center" style={{ inset: 140, borderRadius: "50%", background: "radial-gradient(circle, rgba(30,202,174,0.15) 0%, rgba(10,10,26,0.95) 70%)", border: "2px solid rgba(30,202,174,0.4)", boxShadow: "0 0 60px rgba(30,202,174,0.2), inset 0 0 40px rgba(30,202,174,0.1)" }}>
+        <Layers className="w-8 h-8 mb-2" style={{ color: "#1ECAAE" }} />
+        <span style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.875rem", fontWeight: 700, color: "#fff", letterSpacing: "0.05em" }}>JCP</span>
+        <span style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.65rem", color: "rgba(255,255,255,0.5)", letterSpacing: "0.08em", textTransform: "uppercase" }}>Core Platform</span>
+      </div>
+
+      {/* Channel nodes */}
+      {COMMERCE_CHANNELS.map((ch, i) => {
+        const rad = (ch.angle * Math.PI) / 180;
+        const r = 220;
+        const x = 260 + r * Math.cos(rad) - 36;
+        const y = 260 + r * Math.sin(rad) - 36;
+        const Icon = ch.icon;
+        return (
+          <div key={ch.label} className="absolute flex flex-col items-center justify-center" style={{
+            left: x, top: y, width: 72, height: 72,
+            borderRadius: "50%",
+            background: `radial-gradient(circle, ${ch.color}22 0%, rgba(10,10,26,0.9) 70%)`,
+            border: `1.5px solid ${ch.color}55`,
+            boxShadow: `0 0 20px ${ch.color}22`,
+            animation: `platformNodeFloat ${3 + i * 0.4}s ease-in-out infinite alternate`,
+          }}>
+            <Icon className="w-5 h-5 mb-0.5" style={{ color: ch.color }} />
+            <span style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.55rem", color: "rgba(255,255,255,0.8)", fontWeight: 600, textAlign: "center", lineHeight: 1.1 }}>{ch.label}</span>
+          </div>
+        );
+      })}
+
+      {/* Connection lines from centre to each node */}
+      <svg className="absolute inset-0" width="520" height="520" style={{ pointerEvents: "none" }}>
+        {COMMERCE_CHANNELS.map((ch) => {
+          const rad = (ch.angle * Math.PI) / 180;
+          const x2 = 260 + 220 * Math.cos(rad);
+          const y2 = 260 + 220 * Math.sin(rad);
+          return (
+            <line key={ch.label} x1="260" y1="260" x2={x2} y2={y2}
+              stroke={ch.color} strokeWidth="1" strokeOpacity="0.2" strokeDasharray="4 4">
+              <animate attributeName="stroke-dashoffset" from="0" to="-16" dur="2s" repeatCount="indefinite" />
+            </line>
+          );
+        })}
+      </svg>
+
+      {/* Floating particles */}
+      {Array.from({ length: 20 }).map((_, i) => (
+        <div key={i} className="absolute rounded-full" style={{
+          width: 2 + Math.random() * 3,
+          height: 2 + Math.random() * 3,
+          left: `${10 + Math.random() * 80}%`,
+          top: `${10 + Math.random() * 80}%`,
+          background: i % 3 === 0 ? "rgba(30,202,174,0.6)" : i % 3 === 1 ? "rgba(245,169,32,0.5)" : "rgba(255,255,255,0.3)",
+          animation: `platformParticle ${4 + Math.random() * 6}s ease-in-out infinite alternate`,
+          animationDelay: `${Math.random() * 3}s`,
+        }} />
+      ))}
+    </div>
+  );
+}
 
 function PlatformOverviewSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useFMInView(sectionRef, { once: true, margin: "-100px" });
 
+  const STATS = [
+    { value: "1B+", label: "ORDERS PROCESSED", accent: "#1ECAAE" },
+    { value: "100+", label: "ENTERPRISE BRANDS", accent: "#F5A920" },
+    { value: "99.9%", label: "UPTIME SLA", accent: "#0057FF" },
+  ];
+
   return (
-    <>
-      {/* ── LIGHT TOP: Headline + subtitle ── */}
-      <section
-        ref={sectionRef}
-        className="shopify-section relative overflow-hidden"
-        style={{ background: "#FFFFFF", padding: "80px 0 40px" }}
-      >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            style={{
-              fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
-              fontSize: "clamp(2.2rem, 5vw, 3.8rem)",
-              fontWeight: 700,
-              color: "#0a0a1a",
-              lineHeight: 1.1,
-              letterSpacing: "-0.03em",
-              marginBottom: 8,
-            }}
-          >
-            One platform.
-          </motion.h2>
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            style={{
-              fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
-              fontSize: "clamp(2.2rem, 5vw, 3.8rem)",
-              fontWeight: 700,
-              lineHeight: 1.1,
-              letterSpacing: "-0.03em",
-              marginBottom: 24,
-              background: "linear-gradient(135deg, #1ECAAE, #7AE9D7)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Every commerce channel.
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.35 }}
-            style={{
-              fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
-              fontSize: "clamp(1rem, 1.8vw, 1.2rem)",
-              color: "#4B4F56",
-              lineHeight: 1.7,
-              maxWidth: 680,
-              margin: "0 auto",
-              fontWeight: 500,
-            }}
-          >
-            JCP unifies e-commerce, in-store, order management, catalog,
-            and warehouse into a single composable platform — built for
-            enterprise scale.
-          </motion.p>
-        </div>
-      </section>
+    <section ref={sectionRef} className="shopify-section-dark relative overflow-hidden" style={{ background: "linear-gradient(135deg, #060612 0%, #0a0a1a 40%, #0d1117 100%)", padding: "80px 0 60px" }}>
+      {/* Background grid */}
+      <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(30,202,174,0.04) 1px, transparent 0)", backgroundSize: "60px 60px" }} />
+      {/* Ambient glow */}
+      <div className="absolute pointer-events-none" style={{ width: 600, height: 600, left: "10%", top: "-20%", background: "radial-gradient(circle, rgba(30,202,174,0.08) 0%, transparent 70%)", filter: "blur(80px)" }} />
+      <div className="absolute pointer-events-none" style={{ width: 400, height: 400, right: "5%", bottom: "-10%", background: "radial-gradient(circle, rgba(245,169,32,0.06) 0%, transparent 70%)", filter: "blur(60px)" }} />
 
-      {/* ── DARK BOTTOM: Isometric 3D cubes graphic ── */}
-      <section
-        className="shopify-section-dark relative overflow-hidden"
-        style={{
-          background: "linear-gradient(180deg, #0a0a1a 0%, #060612 100%)",
-          padding: "60px 0 80px",
-        }}
-      >
-        {/* Subtle dot grid */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(30,202,174,0.04) 1px, transparent 0)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-        {/* Ambient teal glow */}
-        <div
-          className="absolute pointer-events-none"
-          style={{
-            width: 500,
-            height: 500,
-            left: "50%",
-            top: "40%",
-            transform: "translate(-50%, -50%)",
-            background:
-              "radial-gradient(circle, rgba(30,202,174,0.1) 0%, transparent 70%)",
-            filter: "blur(80px)",
-          }}
-        />
-
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* 3D Cubes graphic */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Left — animated commerce network hub */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            className="flex justify-center"
           >
-            <IsometricCubesGraphic />
+            <CommerceNetworkHub />
           </motion.div>
 
-          {/* Bottom stats row */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="flex flex-wrap items-center justify-center gap-10 mt-12"
-          >
-            {[
-              { value: "1B+", label: "Orders processed", accent: "#1ECAAE" },
-              { value: "100+", label: "Enterprise brands", accent: "#F5A920" },
-              { value: "99.9%", label: "Uptime SLA", accent: "#0057FF" },
-            ].map((s) => (
-              <div key={s.label} className="text-center">
-                <div
-                  style={{
-                    fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
-                    fontSize: "1.75rem",
-                    fontWeight: 800,
-                    color: s.accent,
-                    letterSpacing: "-0.02em",
-                  }}
-                >
-                  {s.value}
-                </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
-                    fontSize: "0.7rem",
-                    fontWeight: 600,
-                    color: "rgba(255,255,255,0.45)",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    marginTop: 4,
-                  }}
-                >
-                  {s.label}
-                </div>
-              </div>
-            ))}
+          {/* Right — text content */}
+          <div>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#1ECAAE", display: "block", marginBottom: 16 }}
+            >
+              Platform Overview
+            </motion.span>
 
-            {/* Callout chip */}
-            <div
+            <motion.h2
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "clamp(2rem, 4vw, 3.2rem)", fontWeight: 700, color: "#fff", lineHeight: 1.1, marginBottom: 24, letterSpacing: "-0.02em" }}
+            >
+              One platform.<br />
+              <span style={{ background: "linear-gradient(135deg, #1ECAAE, #7AE9D7)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Every commerce channel.</span>
+            </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.35 }}
+              style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "1.1rem", color: "rgba(255,255,255,0.6)", lineHeight: 1.7, marginBottom: 40, maxWidth: 480 }}
+            >
+              JCP unifies e-commerce, in-store, order management, catalog, and warehouse into a single composable platform — built for enterprise scale.
+            </motion.p>
+
+            {/* Stats row */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="flex gap-8 mb-10"
+            >
+              {STATS.map(s => (
+                <div key={s.label}>
+                  <div style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "1.75rem", fontWeight: 800, color: s.accent, letterSpacing: "-0.02em" }}>{s.value}</div>
+                  <div style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.6rem", fontWeight: 600, color: "rgba(255,255,255,0.4)", letterSpacing: "0.1em", textTransform: "uppercase", marginTop: 4 }}>{s.label}</div>
+                </div>
+              ))}
+            </motion.div>
+
+            {/* Stat callout card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.65 }}
               className="inline-flex items-center gap-3 px-5 py-3 rounded-xl"
-              style={{
-                background: "rgba(30,202,174,0.08)",
-                border: "1px solid rgba(30,202,174,0.2)",
-              }}
+              style={{ background: "rgba(30,202,174,0.08)", border: "1px solid rgba(30,202,174,0.2)" }}
             >
               <Sparkles className="w-5 h-5" style={{ color: "#1ECAAE" }} />
               <div>
-                <div
-                  style={{
-                    fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
-                    fontSize: "0.65rem",
-                    fontWeight: 600,
-                    color: "rgba(255,255,255,0.5)",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  EVERY 3 SECONDS
-                </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)',
-                    fontSize: "0.75rem",
-                    fontWeight: 600,
-                    color: "#1ECAAE",
-                  }}
-                >
-                  AN ORDER IS PROCESSED ON JCP
-                </div>
+                <div style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.7rem", fontWeight: 600, color: "rgba(255,255,255,0.5)", letterSpacing: "0.08em", textTransform: "uppercase" }}>EVERY 3 SECONDS</div>
+                <div style={{ fontFamily: 'var(--jio-font,"JioType","Inter",sans-serif)', fontSize: "0.8rem", fontWeight: 600, color: "#1ECAAE" }}>AN ORDER IS PROCESSED ON JCP</div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.8 }}
+              className="flex gap-4 mt-10"
+            >
+              <Link href="/contact-us">
+                <Button className="rounded-full px-8 py-3 text-sm font-semibold" style={{ background: "linear-gradient(135deg, #1ECAAE, #0fa88e)", color: "#fff", border: "none" }}>
+                  Request a Demo <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
+              <Link href="/products">
+                <Button variant="outline" className="rounded-full px-8 py-3 text-sm font-semibold" style={{ borderColor: "rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.8)" }}>
+                  View all features
+                </Button>
+              </Link>
+            </motion.div>
+          </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
 

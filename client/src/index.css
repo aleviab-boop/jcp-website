@@ -2672,9 +2672,3 @@
   0% { opacity: 0.2; transform: translate(0, 0) scale(0.8); }
   100% { opacity: 0.7; transform: translate(6px, -10px) scale(1.2); }
 }
-
-/* ═══ Isometric Cubes Float Animation ═══ */
-@keyframes cubeFloat {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-8px); }
-}

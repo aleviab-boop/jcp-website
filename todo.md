@@ -1983,18 +1983,5 @@
 - [x] Checkpoint saved
 
 ## Enterprise Ready: Light Checkout & Dashboard Mockup
-- [x] Convert checkout and dashboard mockup from dark to light colour scheme
-- [x] Shiny turquoise JCP border on mockup card
-- [x] Glossy yellow on case study stat numbers and quote marks
-- [x] Lavender-white background + Shopify-style rounded section cards
-- [x] Glossy turquoise gradient on ShopifyPlatformSteps titles
-- [x] 3D border effects on all section cards
-- [x] Expanded 3D border glow lines to near full-width
-- [x] Powering Commerce across Reliance Retail Lottie animation section
-- [x] Redesign Platform Overview hub as isometric 3D graphic with meaningful elements only
-- [x] Checkpoint saved
-
-## Platform Overview: Shopify-style split layout redesign
-- [ ] Redesign with light top (headline + subtitle) + dark bottom (3D isometric cubes graphic)
-- [ ] Colourful cubes for each commerce channel around central JCP hub
+- [ ] Convert checkout and dashboard mockup from dark to light colour scheme
 - [ ] Checkpoint saved
