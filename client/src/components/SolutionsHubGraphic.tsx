@@ -230,12 +230,6 @@ function StorefrontStation({ highlighted }: { highlighted: boolean }) {
       {(() => {
         const screenCx = sx - 5;
         const screenCy = sy - 45;
-        // Left face inset area for white/light background
-        const bgTL = iso(screenCx, screenCy, -75 / 2 + 4, 3, 46);
-        const bgTR = iso(screenCx, screenCy, 75 / 2 - 4, 3, 46);
-        const bgBR = iso(screenCx, screenCy, 75 / 2 - 4, 3, 5);
-        const bgBL = iso(screenCx, screenCy, -75 / 2 + 4, 3, 5);
-
         // Clip area matching the screen face
         const clipTL = iso(screenCx, screenCy, -75 / 2 + 5, 3, 45);
         const clipTR = iso(screenCx, screenCy, 75 / 2 - 5, 3, 45);
@@ -252,11 +246,7 @@ function StorefrontStation({ highlighted }: { highlighted: boolean }) {
 
         return (
           <g>
-            {/* Light background on screen face */}
-            <polygon
-              points={`${bgTL} ${bgTR} ${bgBR} ${bgBL}`}
-              fill="#f0f4f8" opacity={0.95}
-            />
+
             {/* Clip path matching the screen face */}
             <defs>
               <clipPath id={clipId}>

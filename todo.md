@@ -2064,3 +2064,6 @@
 ## Add Graph to Analytics Dashboard Monitor Screen
 - [x] Add isometric bar/line chart graph inside the Analytics Dashboard monitor screen
 - [x] Ensure proper alignment with isometric screen perspective
+
+## Remove White Background Behind JCP Logo
+- [x] Remove the light gray (#f0f4f8) background polygon behind the JCP logo on D2C Storefront screen
