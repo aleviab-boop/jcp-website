@@ -1827,3 +1827,10 @@
 - [x] Verify Marketplace Network label has clear space below its building
 - [x] Increased canvas height from 920 to 1000 for extra room
 - [ ] Checkpoint saved
+
+## Why JCP Section: Shopify-Style Redesign
+- [x] Redesign feature cards with big bold hero text (SOC 2, 1B+, API-First, 24/7, 150+, India-First)
+- [x] Replace full descriptions with concise pill-shaped terminology tags
+- [x] Use Shopify-inspired layout (large stat/keyword + label + tags)
+- [x] Verify visual impact and readability on both rows
+- [ ] Checkpoint saved

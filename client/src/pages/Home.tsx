@@ -3166,52 +3166,58 @@ function EnterpriseCapabilitiesSection() {
 
   const CAPS = [
     {
-      icon: <Shield size={20} />,
+      icon: <Shield size={22} />,
       color: '#818CF8',
       bg: 'rgba(99,102,241,0.12)',
       border: 'rgba(99,102,241,0.25)',
+      heroText: 'SOC 2',
       label: 'Enterprise Security',
-      body: 'SOC 2 Type II, PCI DSS Level 1, GDPR compliant. End-to-end encryption with regular penetration testing.',
+      tags: ['PCI DSS Level 1', 'GDPR', 'End-to-End Encryption', 'Penetration Tested'],
     },
     {
-      icon: <Zap size={20} />,
+      icon: <Zap size={22} />,
       color: '#60A5FA',
       bg: 'rgba(96,165,250,0.12)',
       border: 'rgba(96,165,250,0.25)',
-      label: 'Instant Scalability',
-      body: 'Microservices architecture handling 1B+ orders. Horizontally scalable to meet any traffic surge.',
+      heroText: '1B+',
+      label: 'Orders Processed',
+      tags: ['Microservices', 'Horizontal Scaling', 'Auto-Scaling', 'Zero Downtime'],
     },
     {
-      icon: <Layers size={20} />,
+      icon: <Layers size={22} />,
       color: '#A78BFA',
       bg: 'rgba(167,139,250,0.12)',
       border: 'rgba(167,139,250,0.25)',
+      heroText: 'API-First',
       label: 'Composable Architecture',
-      body: 'Modular, API-first design. Integrate with your existing stack or build entirely on JCP.',
+      tags: ['Modular', 'Headless', 'Plug & Play', 'Custom Integrations'],
     },
     {
-      icon: <Headphones size={20} />,
+      icon: <Headphones size={22} />,
       color: '#F472B6',
       bg: 'rgba(244,114,182,0.12)',
       border: 'rgba(244,114,182,0.25)',
-      label: '24/7 Expert Support',
-      body: 'Dedicated success managers, priority SLA response, and proactive monitoring for enterprise accounts.',
+      heroText: '24/7',
+      label: 'Expert Support',
+      tags: ['Dedicated CSM', 'Priority SLA', 'Proactive Monitoring', 'Enterprise Tier'],
     },
     {
-      icon: <TrendingUp size={20} />,
+      icon: <TrendingUp size={22} />,
       color: '#34D399',
       bg: 'rgba(52,211,153,0.12)',
       border: 'rgba(52,211,153,0.25)',
-      label: 'Continuous Innovation',
-      body: '150+ new features shipped in 2025. Quarterly releases with zero-downtime deployments.',
+      heroText: '150+',
+      label: 'Features Shipped in 2025',
+      tags: ['Quarterly Releases', 'Zero-Downtime Deploy', 'Continuous Delivery'],
     },
     {
-      icon: <Globe size={20} />,
+      icon: <Globe size={22} />,
       color: '#FBBF24',
       bg: 'rgba(251,191,36,0.12)',
       border: 'rgba(251,191,36,0.25)',
-      label: 'India-First Platform',
-      body: "Built for India's unique commerce landscape — UPI, COD, regional languages, and hyperlocal delivery.",
+      heroText: 'India-First',
+      label: 'Built for Bharat',
+      tags: ['UPI', 'COD', 'Regional Languages', 'Hyperlocal Delivery'],
     },
   ];
 
@@ -3319,14 +3325,15 @@ function EnterpriseCapabilitiesSection() {
           <IsometricHeroScene />
         </div>
 
-        {/* Feature cards */}
+        {/* Feature cards — Shopify-style big text */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: 16,
-            marginTop: 48,
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: 20,
+            marginTop: 56,
           }}
+          className="max-md:!grid-cols-2 max-sm:!grid-cols-1"
         >
           {CAPS.map((cap, i) => (
             <div
@@ -3334,20 +3341,22 @@ function EnterpriseCapabilitiesSection() {
               style={{
                 background: 'rgba(255,255,255,0.03)',
                 border: '1px solid rgba(255,255,255,0.07)',
-                borderRadius: 16,
-                padding: '24px 24px',
+                borderRadius: 20,
+                padding: '32px 28px 28px',
                 display: 'flex',
                 flexDirection: 'column' as const,
-                gap: 12,
+                gap: 0,
                 opacity: visible ? 1 : 0,
                 transform: visible ? 'translateY(0)' : 'translateY(24px)',
                 transition: `opacity 0.6s ease ${0.2 + i * 0.07}s, transform 0.6s ease ${0.2 + i * 0.07}s`,
                 cursor: 'default',
+                position: 'relative' as const,
+                overflow: 'hidden',
               }}
               onMouseEnter={e => {
                 (e.currentTarget as HTMLDivElement).style.background = cap.bg;
                 (e.currentTarget as HTMLDivElement).style.borderColor = cap.border;
-                (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-3px)';
+                (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-4px)';
               }}
               onMouseLeave={e => {
                 (e.currentTarget as HTMLDivElement).style.background = 'rgba(255,255,255,0.03)';
@@ -3355,11 +3364,12 @@ function EnterpriseCapabilitiesSection() {
                 (e.currentTarget as HTMLDivElement).style.transform = 'translateY(0)';
               }}
             >
+              {/* Icon */}
               <div
                 style={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: 10,
+                  width: 44,
+                  height: 44,
+                  borderRadius: 12,
                   background: cap.bg,
                   border: `1px solid ${cap.border}`,
                   display: 'flex',
@@ -3367,33 +3377,61 @@ function EnterpriseCapabilitiesSection() {
                   justifyContent: 'center',
                   color: cap.color,
                   flexShrink: 0,
+                  marginBottom: 20,
                 }}
               >
                 {cap.icon}
               </div>
-              <div>
-                <div
-                  style={{
-                    fontFamily: JIO,
-                    fontSize: '0.9375rem',
-                    fontWeight: 600,
-                    color: '#FFFFFF',
-                    letterSpacing: '-0.01em',
-                    marginBottom: 6,
-                  }}
-                >
-                  {cap.label}
-                </div>
-                <div
-                  style={{
-                    fontFamily: JIO,
-                    fontSize: '0.8125rem',
-                    lineHeight: 1.6,
-                    color: 'rgba(255,255,255,0.45)',
-                  }}
-                >
-                  {cap.body}
-                </div>
+
+              {/* Big hero text */}
+              <div
+                style={{
+                  fontFamily: JIO,
+                  fontSize: 'clamp(2.25rem, 4vw, 3rem)',
+                  fontWeight: 700,
+                  color: cap.color,
+                  letterSpacing: '-0.03em',
+                  lineHeight: 1,
+                  marginBottom: 6,
+                }}
+              >
+                {cap.heroText}
+              </div>
+
+              {/* Label */}
+              <div
+                style={{
+                  fontFamily: JIO,
+                  fontSize: '1rem',
+                  fontWeight: 600,
+                  color: '#FFFFFF',
+                  letterSpacing: '-0.01em',
+                  marginBottom: 16,
+                }}
+              >
+                {cap.label}
+              </div>
+
+              {/* Terminology tags */}
+              <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 6 }}>
+                {cap.tags.map(tag => (
+                  <span
+                    key={tag}
+                    style={{
+                      fontFamily: JIO,
+                      fontSize: '0.75rem',
+                      fontWeight: 500,
+                      color: 'rgba(255,255,255,0.6)',
+                      background: 'rgba(255,255,255,0.06)',
+                      border: '1px solid rgba(255,255,255,0.08)',
+                      borderRadius: 999,
+                      padding: '4px 12px',
+                      whiteSpace: 'nowrap' as const,
+                    }}
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
             </div>
           ))}
