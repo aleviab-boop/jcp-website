@@ -1265,6 +1265,450 @@ function AICommerceGraphic() {
 }
 
 /**
+ * EnterpriseReadyShopify — Shopify-style dark section with bold stats on left,
+ * interactive checkout/dashboard mockup on right, floating product cards & Indian avatars.
+ */
+function EnterpriseReadyShopify() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [activeTab, setActiveTab] = useState<'checkout' | 'dashboard'>('checkout');
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setVisible(true); obs.unobserve(el); }
+    }, { threshold: 0.1 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  // Auto-switch tabs
+  useEffect(() => {
+    if (!visible) return;
+    const timer = setInterval(() => {
+      setActiveTab(prev => prev === 'checkout' ? 'dashboard' : 'checkout');
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [visible]);
+
+  const JIO = 'var(--jio-font, "JioType", "Inter", sans-serif)';
+
+  const AVATARS = [
+    'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/avatar-indian-woman1-X7k8X2dEhoGepp2y3Ubcd7.webp',
+    'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/avatar-indian-man1-7mFAb28f5WzqNtAJAkzFn7.webp',
+    'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/avatar-indian-woman2-MLjDEf9ts7LrQTFdSbcVCh.webp',
+  ];
+
+  const PRODUCTS = [
+    { name: 'Silk Saree', variant: 'Magenta / Gold', price: '₹ 12,499', img: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/product-saree-XqFchhY8rVjJX89Zk8Hwnc.webp' },
+    { name: 'Sport Sneakers', variant: 'White / Blue', price: '₹ 4,299', img: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/product-sneakers-4FtckSTGed9cfpHEWEn9Wq.webp' },
+    { name: 'Classic Watch', variant: 'Silver / Dark', price: '₹ 8,999', img: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/product-watch-JADS5nR2CZsRXNSzZok2ic.webp' },
+  ];
+
+  const STATS = [
+    { label: 'HIGHER CONVERSIONS', value: '15%', icon: <TrendingUp size={16} /> },
+    { label: 'ORDERS PROCESSED', value: '1B+', icon: <ShoppingCart size={16} /> },
+    { label: 'ENTERPRISE BRANDS', value: '300+', icon: <Store size={16} /> },
+  ];
+
+  return (
+    <section
+      ref={sectionRef as React.Ref<HTMLElement>}
+      style={{
+        background: 'linear-gradient(145deg, #0a0f1a 0%, #0d1b2a 40%, #0a1628 100%)',
+        padding: 'clamp(64px, 8vw, 120px) 0',
+        position: 'relative',
+        overflow: 'hidden',
+        fontFamily: JIO,
+      }}
+    >
+      {/* Subtle grid background */}
+      <div style={{
+        position: 'absolute', inset: 0, opacity: 0.03,
+        backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
+        backgroundSize: '60px 60px',
+      }} />
+
+      {/* Ambient glow orbs */}
+      <div style={{
+        position: 'absolute', top: '10%', left: '5%', width: 400, height: 400,
+        borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%)',
+        filter: 'blur(80px)', pointerEvents: 'none',
+      }} />
+      <div style={{
+        position: 'absolute', bottom: '10%', right: '10%', width: 350, height: 350,
+        borderRadius: '50%', background: 'radial-gradient(circle, rgba(52,211,153,0.06) 0%, transparent 70%)',
+        filter: 'blur(80px)', pointerEvents: 'none',
+      }} />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ position: 'relative', zIndex: 1 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(40px, 5vw, 80px)', alignItems: 'center' }}
+          className="max-lg:!grid-cols-1"
+        >
+          {/* ── LEFT COLUMN: Bold headline + stats ── */}
+          <div style={{
+            opacity: visible ? 1 : 0,
+            transform: visible ? 'translateY(0)' : 'translateY(40px)',
+            transition: 'opacity 0.8s ease, transform 0.8s ease',
+          }}>
+            {/* Label pill */}
+            <span style={{
+              display: 'inline-block', marginBottom: 20,
+              padding: '5px 14px', borderRadius: 999,
+              fontSize: 11, fontWeight: 600, letterSpacing: '0.1em',
+              textTransform: 'uppercase' as const,
+              color: '#34D399', background: 'rgba(52,211,153,0.1)',
+              border: '1px solid rgba(52,211,153,0.2)',
+            }}>
+              Enterprise Ready
+            </span>
+
+            {/* Bold headline */}
+            <h2 style={{
+              fontFamily: JIO, fontSize: 'clamp(2.2rem, 4vw, 3.2rem)',
+              fontWeight: 500, lineHeight: 1.1, letterSpacing: '-0.03em',
+              color: '#FFFFFF', marginBottom: 32,
+            }}>
+              India's highest-converting{' '}
+              <span style={{
+                background: 'linear-gradient(135deg, #34D399, #60A5FA)',
+                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}>commerce platform</span>
+            </h2>
+
+            {/* Stats row */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, marginBottom: 40 }}>
+              {STATS.map((stat, i) => (
+                <div key={stat.label} style={{
+                  opacity: visible ? 1 : 0,
+                  transform: visible ? 'translateY(0)' : 'translateY(20px)',
+                  transition: `opacity 0.6s ease ${0.3 + i * 0.15}s, transform 0.6s ease ${0.3 + i * 0.15}s`,
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
+                    <span style={{ color: '#34D399' }}>{stat.icon}</span>
+                    <span style={{
+                      fontSize: 10, fontWeight: 700, letterSpacing: '0.12em',
+                      textTransform: 'uppercase' as const, color: '#34D399',
+                    }}>{stat.label}</span>
+                  </div>
+                  <div style={{
+                    fontFamily: JIO, fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+                    fontWeight: 700, lineHeight: 1, letterSpacing: '-0.04em',
+                    color: '#FFFFFF',
+                  }}>{stat.value}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* Supporting text */}
+            <p style={{
+              fontSize: '1rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.5)',
+              maxWidth: 480, marginBottom: 32,
+            }}>
+              JCP Checkout converts 15% higher on average than other commerce platforms and powers 300+ enterprise brands across India.
+            </p>
+
+            {/* CTA buttons */}
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' as const }}>
+              <Link href="/contact-us">
+                <button style={{
+                  fontFamily: JIO, fontSize: 14, fontWeight: 600,
+                  padding: '12px 28px', borderRadius: 10,
+                  background: '#34D399', color: '#0a0f1a', border: 'none',
+                  cursor: 'pointer', transition: 'all 0.2s ease',
+                }}>
+                  Request a Demo
+                </button>
+              </Link>
+              <Link href="/case-studies">
+                <button style={{
+                  fontFamily: JIO, fontSize: 14, fontWeight: 600,
+                  padding: '12px 28px', borderRadius: 10,
+                  background: 'transparent', color: 'rgba(255,255,255,0.7)',
+                  border: '1px solid rgba(255,255,255,0.15)',
+                  cursor: 'pointer', transition: 'all 0.2s ease',
+                }}>
+                  View Case Studies
+                </button>
+              </Link>
+            </div>
+          </div>
+
+          {/* ── RIGHT COLUMN: Interactive checkout/dashboard mockup ── */}
+          <div style={{
+            position: 'relative',
+            opacity: visible ? 1 : 0,
+            transform: visible ? 'translateY(0)' : 'translateY(40px)',
+            transition: 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s',
+          }}>
+            {/* Floating avatars */}
+            {AVATARS.map((av, i) => (
+              <motion.div
+                key={i}
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 3 + i * 0.5, repeat: Infinity, ease: 'easeInOut', delay: i * 0.8 }}
+                style={{
+                  position: 'absolute', zIndex: 10,
+                  width: 48 + i * 4, height: 48 + i * 4,
+                  borderRadius: '50%', overflow: 'hidden',
+                  border: '3px solid rgba(255,255,255,0.15)',
+                  boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
+                  ...(i === 0 ? { top: -10, right: 40 } : i === 1 ? { top: '45%', left: -20 } : { bottom: 20, right: -10 }),
+                }}
+              >
+                <img src={av} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              </motion.div>
+            ))}
+
+            {/* Tab switcher */}
+            <div style={{
+              display: 'flex', gap: 2, marginBottom: 16,
+              background: 'rgba(255,255,255,0.05)', borderRadius: 10, padding: 3,
+              width: 'fit-content',
+            }}>
+              {(['checkout', 'dashboard'] as const).map(tab => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  style={{
+                    fontFamily: JIO, fontSize: 12, fontWeight: 600,
+                    padding: '7px 18px', borderRadius: 8, border: 'none',
+                    cursor: 'pointer', transition: 'all 0.25s ease',
+                    textTransform: 'capitalize' as const,
+                    background: activeTab === tab ? 'rgba(52,211,153,0.15)' : 'transparent',
+                    color: activeTab === tab ? '#34D399' : 'rgba(255,255,255,0.4)',
+                  }}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+
+            {/* Mockup card */}
+            <div style={{
+              background: 'linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)',
+              border: '1px solid rgba(255,255,255,0.08)',
+              borderRadius: 20, padding: 0, overflow: 'hidden',
+              backdropFilter: 'blur(20px)',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05) inset',
+            }}>
+              <AnimatePresence mode="wait">
+                {activeTab === 'checkout' ? (
+                  <motion.div
+                    key="checkout"
+                    initial={{ opacity: 0, x: 30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -30 }}
+                    transition={{ duration: 0.4, ease: EASE as any }}
+                    style={{ padding: 'clamp(20px, 3vw, 32px)' }}
+                  >
+                    {/* Checkout header */}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+                      <div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>Express Checkout</div>
+                        <div style={{ fontSize: 18, fontWeight: 600, color: '#FFFFFF', marginTop: 4 }}>JCP Pay</div>
+                      </div>
+                      <div style={{
+                        display: 'flex', gap: 6,
+                      }}>
+                        {['UPI', 'Cards', 'COD'].map(method => (
+                          <span key={method} style={{
+                            fontSize: 10, fontWeight: 600, padding: '5px 10px',
+                            borderRadius: 6, background: 'rgba(52,211,153,0.1)',
+                            color: '#34D399', border: '1px solid rgba(52,211,153,0.2)',
+                          }}>{method}</span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Product items in cart */}
+                    <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 12, marginBottom: 20 }}>
+                      {PRODUCTS.map((prod, i) => (
+                        <div key={prod.name} style={{
+                          display: 'flex', alignItems: 'center', gap: 12,
+                          background: 'rgba(255,255,255,0.04)', borderRadius: 12,
+                          padding: '10px 14px',
+                          border: '1px solid rgba(255,255,255,0.06)',
+                        }}>
+                          <div style={{
+                            width: 48, height: 48, borderRadius: 10, overflow: 'hidden',
+                            background: 'rgba(255,255,255,0.08)', flexShrink: 0,
+                          }}>
+                            <img src={prod.img} alt={prod.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                          </div>
+                          <div style={{ flex: 1, minWidth: 0 }}>
+                            <div style={{ fontSize: 13, fontWeight: 600, color: '#FFFFFF' }}>{prod.name}</div>
+                            <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>{prod.variant}</div>
+                          </div>
+                          <div style={{ fontSize: 13, fontWeight: 700, color: '#FFFFFF', whiteSpace: 'nowrap' as const }}>{prod.price}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Totals */}
+                    <div style={{
+                      borderTop: '1px solid rgba(255,255,255,0.08)',
+                      paddingTop: 16,
+                    }}>
+                      {[
+                        { label: 'Subtotal', value: '₹ 25,797' },
+                        { label: 'Shipping', value: 'FREE', highlight: true },
+                        { label: 'GST (18%)', value: '₹ 4,643' },
+                      ].map(row => (
+                        <div key={row.label} style={{
+                          display: 'flex', justifyContent: 'space-between',
+                          marginBottom: 8, fontSize: 12,
+                        }}>
+                          <span style={{ color: 'rgba(255,255,255,0.5)' }}>{row.label}</span>
+                          <span style={{ color: row.highlight ? '#34D399' : 'rgba(255,255,255,0.7)', fontWeight: 600 }}>{row.value}</span>
+                        </div>
+                      ))}
+                      <div style={{
+                        display: 'flex', justifyContent: 'space-between',
+                        marginTop: 12, paddingTop: 12,
+                        borderTop: '1px solid rgba(255,255,255,0.08)',
+                      }}>
+                        <span style={{ fontSize: 14, fontWeight: 700, color: '#FFFFFF' }}>Total</span>
+                        <span style={{ fontSize: 18, fontWeight: 800, color: '#FFFFFF' }}>₹ 30,440</span>
+                      </div>
+                    </div>
+
+                    {/* Pay button */}
+                    <button style={{
+                      width: '100%', marginTop: 20, padding: '14px 0',
+                      borderRadius: 12, border: 'none',
+                      background: 'linear-gradient(135deg, #34D399, #059669)',
+                      color: '#FFFFFF', fontSize: 15, fontWeight: 700,
+                      cursor: 'pointer', fontFamily: JIO,
+                      boxShadow: '0 4px 20px rgba(52,211,153,0.3)',
+                    }}>
+                      Pay with JCP Pay
+                    </button>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="dashboard"
+                    initial={{ opacity: 0, x: 30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -30 }}
+                    transition={{ duration: 0.4, ease: EASE as any }}
+                    style={{ padding: 'clamp(20px, 3vw, 32px)' }}
+                  >
+                    {/* Dashboard header */}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+                      <div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>Live Dashboard</div>
+                        <div style={{ fontSize: 18, fontWeight: 600, color: '#FFFFFF', marginTop: 4 }}>Today's Performance</div>
+                      </div>
+                      <div style={{
+                        display: 'flex', alignItems: 'center', gap: 6,
+                        background: 'rgba(52,211,153,0.1)', borderRadius: 99, padding: '4px 12px',
+                      }}>
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#34D399', display: 'inline-block' }} />
+                        <span style={{ fontSize: 10, fontWeight: 700, color: '#34D399' }}>LIVE</span>
+                      </div>
+                    </div>
+
+                    {/* Metric cards */}
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginBottom: 24 }}>
+                      {[
+                        { label: 'Revenue', value: '₹ 4.2L', change: '+12.3%', up: true },
+                        { label: 'Orders', value: '1,847', change: '+8.7%', up: true },
+                        { label: 'AOV', value: '₹ 2,274', change: '+3.1%', up: true },
+                      ].map(m => (
+                        <div key={m.label} style={{
+                          background: 'rgba(255,255,255,0.04)', borderRadius: 12,
+                          padding: '14px 12px', border: '1px solid rgba(255,255,255,0.06)',
+                        }}>
+                          <div style={{ fontSize: 10, fontWeight: 600, color: 'rgba(255,255,255,0.4)', marginBottom: 6 }}>{m.label}</div>
+                          <div style={{ fontSize: 18, fontWeight: 700, color: '#FFFFFF', marginBottom: 4 }}>{m.value}</div>
+                          <div style={{ fontSize: 11, fontWeight: 600, color: m.up ? '#34D399' : '#F87171' }}>{m.change}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Mini bar chart */}
+                    <div style={{
+                      background: 'rgba(255,255,255,0.03)', borderRadius: 14,
+                      padding: '16px 14px', border: '1px solid rgba(255,255,255,0.06)',
+                    }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+                        <span style={{ fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,0.6)' }}>Hourly Orders</span>
+                        <span style={{ fontSize: 10, fontWeight: 600, color: 'rgba(255,255,255,0.3)' }}>Last 12h</span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 80 }}>
+                        {[35, 52, 78, 45, 90, 68, 95, 82, 60, 88, 72, 55].map((h, i) => (
+                          <motion.div
+                            key={i}
+                            initial={{ height: 0 }}
+                            animate={visible ? { height: `${h}%` } : {}}
+                            transition={{ duration: 0.6, delay: 0.5 + i * 0.05, ease: EASE as any }}
+                            style={{
+                              flex: 1, borderRadius: 4,
+                              background: i === 6 ? 'linear-gradient(180deg, #34D399, #059669)' : 'rgba(52,211,153,0.15)',
+                              minHeight: 4,
+                            }}
+                          />
+                        ))}
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
+                        <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.25)' }}>6 AM</span>
+                        <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.25)' }}>12 PM</span>
+                        <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.25)' }}>6 PM</span>
+                      </div>
+                    </div>
+
+                    {/* Top products */}
+                    <div style={{ marginTop: 16 }}>
+                      <div style={{ fontSize: 11, fontWeight: 600, color: 'rgba(255,255,255,0.4)', marginBottom: 10, letterSpacing: '0.05em' }}>TOP SELLING</div>
+                      <div style={{ display: 'flex', gap: 8 }}>
+                        {PRODUCTS.map((p, i) => (
+                          <div key={p.name} style={{
+                            flex: 1, display: 'flex', alignItems: 'center', gap: 8,
+                            background: 'rgba(255,255,255,0.04)', borderRadius: 10,
+                            padding: '8px 10px', border: '1px solid rgba(255,255,255,0.06)',
+                          }}>
+                            <div style={{ width: 32, height: 32, borderRadius: 8, overflow: 'hidden', flexShrink: 0 }}>
+                              <img src={p.img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            </div>
+                            <div style={{ minWidth: 0 }}>
+                              <div style={{ fontSize: 11, fontWeight: 600, color: '#FFFFFF', whiteSpace: 'nowrap' as const, overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</div>
+                              <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)' }}>{p.price}</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Floating JCP Pay badge */}
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              style={{
+                position: 'absolute', bottom: -16, left: 30, zIndex: 10,
+                background: 'linear-gradient(135deg, #34D399, #059669)',
+                borderRadius: 14, padding: '10px 20px',
+                boxShadow: '0 8px 32px rgba(52,211,153,0.3)',
+                display: 'flex', alignItems: 'center', gap: 8,
+              }}
+            >
+              <Lock size={14} color="#FFFFFF" />
+              <span style={{ fontSize: 13, fontWeight: 700, color: '#FFFFFF', fontFamily: JIO }}>JCP Pay</span>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
  * EnterpriseReadyGraphic — light-toned animated infrastructure diagram.
  */
 function EnterpriseReadyGraphic() {
@@ -4781,36 +5225,9 @@ export default function Home() {
 
 
       {/* ══════════════════════════════════════════════════════════════════════
-          50:50 — Enterprise trust (image left)
+          SHOPIFY-STYLE — Enterprise Ready (dark bg, bold stats + checkout mockup)
          ══════════════════════════════════════════════════════════════════════ */}
-      <FiftyFifty
-        label="Enterprise Ready"
-        title="The platform built for India's most demanding brands"
-        subtext="From 500-store retail networks to hyperlocal delivery at scale — JCP is engineered for the complexity of enterprise commerce."
-        imagePosition="left"
-        imageNode={<EnterpriseReadyGraphic />}
-        primaryCta={{ label: "Request a Demo", href: "/contact-us" }}
-        secondaryCta={{ label: "View case studies", href: "/case-studies" }}
-        pointers={[
-          { title: "99.9% uptime SLA", subtext: "Enterprise-grade infrastructure with multi-region redundancy." },
-          { title: "Dedicated success team", subtext: "Named account managers and 24/7 priority support." },
-          { title: "Go live in weeks, not months", subtext: "Structured onboarding with pre-built integrations." },
-        ]}
-        showPointer={true}
-        overlays={<>
-          {/* Precision corner brackets — engineering grade, light blue */}
-          <CornerBrackets color="#93C5FD" size={18} />
-          {/* Faint data stream lines — live order feed feel */}
-          <DataStream color="#60A5FA" columns={5} />
-          {/* Slow horizontal scan — dashboard data refreshing */}
-          <ScanLine color="#BAE6FD" opacity={0.05} speed={7} />
-          {/* Ripple on uptime badge area — 99.9% SLA pulse */}
-          <RippleCircle color="#34D399" speed={3.5} x="20%" y="75%" maxSize={120} />
-          {/* Subtle pulse beacons */}
-          <PulseDot color="#6EE7B7" size={8} x="18%" y="20%" delay={0} />
-          <PulseDot color="#93C5FD" size={6} x="82%" y="68%" delay={1.2} />
-        </>}
-      />
+      <EnterpriseReadyShopify />
 
       {/* ══════════════════════════════════════════════════════════════════════
           FULL WIDTH MEDIA — Platform demo video
