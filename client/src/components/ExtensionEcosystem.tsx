@@ -155,9 +155,11 @@ export function ExtensionEcosystem() {
   return (
     <section
       ref={ref}
-      className="relative w-full overflow-hidden py-20 md:py-28 shopify-section-dark"
+      className="relative w-full overflow-hidden py-20 md:py-28"
       style={{
         background: "linear-gradient(180deg, #020617 0%, #0a0f1e 40%, #0a0f1e 60%, #020617 100%)",
+        margin: 0,
+        borderRadius: 0,
       }}
     >
       {/* Text content */}

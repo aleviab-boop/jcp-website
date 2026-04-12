@@ -2123,3 +2123,6 @@
 - [x] Add mobile-specific CSS classes: jcp-hamburger-btn, jcp-mobile-nav-item, jcp-mobile-nav-subitem, jcp-nav-cta-slot, jcp-demo-form-grid, jcp-footer-grid, jcp-footer-brand, jcp-footer-link, jcp-footer-social-btn
 - [x] Prevent horizontal overflow on mobile sections (max-width: 100vw, overflow-x: hidden)
 - [x] Responsive section padding and heading font sizes for phones (≤640px)
+
+## Extension Ecosystem Layout
+- [x] Remove rounded corners from Extension Ecosystem section — make it full-width edge-to-edge (no shopify-section card wrapping)
