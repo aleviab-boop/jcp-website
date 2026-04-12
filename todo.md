@@ -2166,3 +2166,8 @@
 ## Swadesh Hero Video in JCP Hero Carousel
 - [x] Scrape Swadesh hero video from swadeshonline.com
 - [x] Add Swadesh video as new carousel slide in JCP hero banner
+
+## Tira & Jio Hero Videos from jiocommerce.io
+- [x] Scrape Tira hero video from jiocommerce.io hero banner
+- [x] Scrape Jio hero video from jiocommerce.io hero banner
+- [x] Add Tira and Jio videos as new carousel slides in JCP hero banner

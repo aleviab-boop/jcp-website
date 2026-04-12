@@ -5320,6 +5320,14 @@ export default function Home() {
       desktop: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/swadesh-hero-video_9cf8112d.mp4",
       mobile: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/swadesh-hero-video_9cf8112d.mp4",
     },
+    {
+      desktop: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-hero_dee8a620.mp4",
+      mobile: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-hero-mobile_9571f013.mp4",
+    },
+    {
+      desktop: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jio-hero_4d9d69e9.mp4",
+      mobile: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jio-hero-mobile_5f963791.mp4",
+    },
   ], []);
   const [heroVideoIdx, setHeroVideoIdx] = useState(0);
   const [heroFading, setHeroFading] = useState(false);
