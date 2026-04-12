@@ -2162,3 +2162,7 @@
 
 ## Brand Logos in Customer Success Carousel
 - [ ] Find, download, and upload official logos for all brands in the Customer Success carousel (JioMart, Netmeds, Reliance Retail, etc.) and replace text badges with logo images
+
+## Swadesh Hero Video in JCP Hero Carousel
+- [x] Scrape Swadesh hero video from swadeshonline.com
+- [x] Add Swadesh video as new carousel slide in JCP hero banner

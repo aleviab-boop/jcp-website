@@ -5310,6 +5310,51 @@ export default function Home() {
   const [blogIndex, setBlogIndex] = useState(0);
   /* loaderDone state removed — hero animates immediately */
 
+  /* ── Hero video carousel ──────────────────────────────────────────────── */
+  const HERO_VIDEOS = useMemo(() => [
+    {
+      desktop: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-desktop_49c6ea13.mp4",
+      mobile: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-mobile_4870fe61.mp4",
+    },
+    {
+      desktop: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/swadesh-hero-video_9cf8112d.mp4",
+      mobile: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/swadesh-hero-video_9cf8112d.mp4",
+    },
+  ], []);
+  const [heroVideoIdx, setHeroVideoIdx] = useState(0);
+  const [heroFading, setHeroFading] = useState(false);
+  const heroTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Auto-advance hero video every 10s with crossfade
+  useEffect(() => {
+    const advance = () => {
+      setHeroFading(true);
+      setTimeout(() => {
+        setHeroVideoIdx(prev => (prev + 1) % HERO_VIDEOS.length);
+        setHeroFading(false);
+      }, 600);
+    };
+    heroTimerRef.current = setInterval(advance, 10000);
+    return () => { if (heroTimerRef.current) clearInterval(heroTimerRef.current); };
+  }, [HERO_VIDEOS.length]);
+
+  const goToHeroVideo = useCallback((idx: number) => {
+    if (idx === heroVideoIdx) return;
+    if (heroTimerRef.current) clearInterval(heroTimerRef.current);
+    setHeroFading(true);
+    setTimeout(() => {
+      setHeroVideoIdx(idx);
+      setHeroFading(false);
+    }, 600);
+    heroTimerRef.current = setInterval(() => {
+      setHeroFading(true);
+      setTimeout(() => {
+        setHeroVideoIdx(prev => (prev + 1) % HERO_VIDEOS.length);
+        setHeroFading(false);
+      }, 600);
+    }, 10000);
+  }, [heroVideoIdx, HERO_VIDEOS.length]);
+
   const { data: brands = [] } = trpc.trustedBrands.list.useQuery();
   const { data: blogData } = trpc.content.getBlogPosts.useQuery({ page: 1, limit: 9 });
   const blogPosts = blogData?.posts ?? [];
@@ -5358,22 +5403,39 @@ export default function Home() {
           HERO — Full-bleed video background (jiocommerce.io style)
          ══════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden min-h-screen flex flex-col justify-center" style={{ background: '#0a0f28' }}>
-        {/* Background video — desktop */}
+        {/* Background video carousel — desktop */}
         <video
-          className="absolute inset-0 w-full h-full object-cover hidden md:block"
-          src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-desktop_49c6ea13.mp4"
+          key={`desktop-${heroVideoIdx}`}
+          className="absolute inset-0 w-full h-full object-cover hidden md:block transition-opacity duration-600"
+          src={HERO_VIDEOS[heroVideoIdx].desktop}
           autoPlay muted loop playsInline
-          style={{ opacity: 0.85 }}
+          style={{ opacity: heroFading ? 0 : 0.85, transition: 'opacity 0.6s ease-in-out' }}
           aria-hidden="true"
         />
-        {/* Background video — mobile */}
+        {/* Background video carousel — mobile */}
         <video
-          className="absolute inset-0 w-full h-full object-cover md:hidden"
-          src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-diesel-mobile_4870fe61.mp4"
+          key={`mobile-${heroVideoIdx}`}
+          className="absolute inset-0 w-full h-full object-cover md:hidden transition-opacity duration-600"
+          src={HERO_VIDEOS[heroVideoIdx].mobile}
           autoPlay muted loop playsInline
-          style={{ opacity: 0.85 }}
+          style={{ opacity: heroFading ? 0 : 0.85, transition: 'opacity 0.6s ease-in-out' }}
           aria-hidden="true"
         />
+        {/* Hero video carousel dots */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+          {HERO_VIDEOS.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => goToHeroVideo(i)}
+              className="w-2.5 h-2.5 rounded-full transition-all duration-300 border border-white/40"
+              style={{
+                background: i === heroVideoIdx ? '#FFFFFF' : 'rgba(255,255,255,0.3)',
+                transform: i === heroVideoIdx ? 'scale(1.3)' : 'scale(1)',
+              }}
+              aria-label={`Go to hero video ${i + 1}`}
+            />
+          ))}
+        </div>
         {/* Dark gradient overlay for text readability + depth */}
         <div
           className="absolute inset-0"
