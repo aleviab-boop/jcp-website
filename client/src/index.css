@@ -2876,3 +2876,77 @@
     justify-content: center;
   }
 }
+
+/* ============================================================
+   SUBTLE GLOSSY SHINE — Homepage visual polish
+   Only GPU-composited properties (opacity, transform) in transitions
+   ============================================================ */
+
+/* 1. Grain / noise overlay on the full page — adds tactile depth at 2.5% */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  background-repeat: repeat;
+}
+
+/* 2. Inset top-edge shine on dark rounded sections — glass/gloss effect */
+.shopify-section-dark {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* 3. Soft ambient teal glow at top of dark sections */
+.shopify-section-dark {
+  position: relative;
+  overflow: hidden;
+}
+.shopify-section-dark::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(30, 202, 174, 0.045) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 4. Top-edge shimmer line on light sections */
+.shopify-section {
+  position: relative;
+}
+.shopify-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(30, 202, 174, 0.15) 30%,
+    rgba(0, 87, 255, 0.10) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 5. Glossy inset highlight on the checkout/stats shiny card */
+.jcp-shiny-border {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 8px 32px rgba(0, 0, 0, 0.35) !important;
+}

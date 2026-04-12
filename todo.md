@@ -2147,3 +2147,6 @@
 
 ## Browser Tab Title Update
 - [x] Change browser tab title to match jiocommerce.io: "Jio Commerce: Simplify Your E-commerce Journey with Next-generation Solutions"
+
+## Glossy Shine
+- [x] Apply subtle glossy shine to homepage: grain texture, inset card highlights, section ambient glows
