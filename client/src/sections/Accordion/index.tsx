@@ -55,31 +55,25 @@ export function Accordion({ device='desktop', imagePosition='none', showHeader=t
   const hasImage = imagePosition!=='none'&&image;
   const { ref: sectionRef, visible } = useReveal();
 
-  /* DRAMATIC: Header with scale-blur reveal */
+  /* Smooth: Header fade-up reveal */
   const reveal = (delay: number): React.CSSProperties => ({
     opacity: visible ? 1 : 0,
-    transform: visible ? 'translateY(0) scale(1)' : 'translateY(30px) scale(0.9)',
-    filter: visible ? 'blur(0px)' : 'blur(6px)',
-    transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, filter 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
+    transform: visible ? 'translateY(0)' : 'translateY(24px)',
+    transition: `opacity 0.6s cubic-bezier(0.22,1,0.36,1) ${delay}s, transform 0.6s cubic-bezier(0.22,1,0.36,1) ${delay}s`,
   });
 
-  /* DRAMATIC: Items cascade from alternating sides */
-  const itemReveal = (i: number): React.CSSProperties => {
-    const fromLeft = i % 2 === 0;
-    return {
-      opacity: visible ? 1 : 0,
-      transform: visible
-        ? 'translateX(0) rotate(0deg)'
-        : `translateX(${fromLeft ? -50 : 50}px) rotate(${fromLeft ? -1.5 : 1.5}deg)`,
-      transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${0.2 + i * 0.08}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${0.2 + i * 0.08}s`,
-    };
-  };
+  /* Smooth: Items fade-up with stagger */
+  const itemReveal = (i: number): React.CSSProperties => ({
+    opacity: visible ? 1 : 0,
+    transform: visible ? 'translateY(0)' : 'translateY(20px)',
+    transition: `opacity 0.5s cubic-bezier(0.22,1,0.36,1) ${0.15 + i * 0.06}s, transform 0.5s cubic-bezier(0.22,1,0.36,1) ${0.15 + i * 0.06}s`,
+  });
 
-  /* DRAMATIC: Image with perspective tilt reveal */
+  /* Smooth: Image fade-up reveal */
   const imageRevealStyle: React.CSSProperties = {
     opacity: visible ? 1 : 0,
-    transform: visible ? 'perspective(800px) rotateY(0deg) scale(1)' : 'perspective(800px) rotateY(-12deg) scale(0.88)',
-    transition: 'opacity 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s',
+    transform: visible ? 'translateY(0)' : 'translateY(28px)',
+    transition: 'opacity 0.7s cubic-bezier(0.22,1,0.36,1) 0.15s, transform 0.7s cubic-bezier(0.22,1,0.36,1) 0.15s',
   };
 
   return (

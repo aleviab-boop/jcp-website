@@ -54,26 +54,24 @@ const fadeUp = { hidden: { opacity: 0, y: 40 }, show: { opacity: 1, y: 0, transi
 const fadeRight = { hidden: { opacity: 0, x: -50 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE as any } } };
 const fadeLeft = { hidden: { opacity: 0, x: 50 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE as any } } };
 const scaleIn = { hidden: { opacity: 0, scale: 0.88 }, show: { opacity: 1, scale: 1, transition: { duration: 0.6, ease: EASE as any } } };
-/* Spiral/fan card: each card flies in from a different angle */
+/* Fan card: each card fades up from a slight offset */
 const spiralCard = (i: number) => ({
   hidden: {
     opacity: 0,
-    scale: 0.6,
-    rotate: (i % 2 === 0 ? -1 : 1) * (15 + i * 8),
-    x: (i % 3 === 0 ? -80 : i % 3 === 1 ? 0 : 80),
-    y: 60 + i * 10,
+    y: 40,
+    x: (i % 3 === 0 ? -20 : i % 3 === 1 ? 0 : 20),
   },
   show: {
-    opacity: 1, scale: 1, rotate: 0, x: 0, y: 0,
-    transition: { duration: 0.7, delay: i * 0.12, ease: EASE as any },
+    opacity: 1, y: 0, x: 0,
+    transition: { duration: 0.55, delay: i * 0.1, ease: EASE as any },
   },
 });
-/* Cascade: cards drop in from top with stagger */
+/* Cascade: cards fade up with stagger */
 const cascadeCard = (i: number) => ({
-  hidden: { opacity: 0, y: -60, scale: 0.85, rotateX: 40 },
+  hidden: { opacity: 0, y: 32 },
   show: {
-    opacity: 1, y: 0, scale: 1, rotateX: 0,
-    transition: { duration: 0.65, delay: i * 0.09, ease: EASE as any },
+    opacity: 1, y: 0,
+    transition: { duration: 0.55, delay: i * 0.09, ease: EASE as any },
   },
 });
 
@@ -139,23 +137,14 @@ function StaggerReveal({ children, className = "", ...rest }: { children: React.
   );
 }
 
-/* 3D tilt card */
+/* Hover lift card — no 3D perspective to avoid repaint */
 function TiltCard({ children, className = "", intensity = 8, ...rest }: { children: React.ReactNode; className?: string; intensity?: number; [k: string]: any }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const rotateX = useMotionValue(0);
-  const rotateY = useMotionValue(0);
-  const springX = useSpring(rotateX, { stiffness: 200, damping: 20 });
-  const springY = useSpring(rotateY, { stiffness: 200, damping: 20 });
-  const handleMouse = useCallback((e: React.MouseEvent) => {
-    const el = ref.current; if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    rotateY.set(x * intensity); rotateX.set(-y * intensity);
-  }, [intensity, rotateX, rotateY]);
-  const handleLeave = useCallback(() => { rotateX.set(0); rotateY.set(0); }, [rotateX, rotateY]);
   return (
-    <motion.div ref={ref} className={className} style={{ perspective: 900, rotateX: springX, rotateY: springY, transformStyle: "preserve-3d" }} onMouseMove={handleMouse} onMouseLeave={handleLeave} {...rest}>
+    <motion.div
+      className={className}
+      whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
+      {...rest}
+    >
       {children}
     </motion.div>
   );
@@ -2888,7 +2877,7 @@ function AICommerceDarkCard() {
                 backgroundOrigin: "border-box",
                 backgroundClip: "padding-box, border-box",
                 flexShrink: 0,
-                transform: "rotateY(18deg) translateX(12px) scale(0.9)",
+                transform: "translateX(12px) scale(0.92)",
                 transformOrigin: "right center",
                 boxShadow: "8px 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05), 0 0 20px rgba(30,202,174,0.25)",
                 cursor: "pointer",
@@ -2947,10 +2936,10 @@ function AICommerceDarkCard() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active}
-                  initial={{ opacity: 0, scale: 0.93, rotateY: -8, y: 16 }}
-                  animate={{ opacity: 1, scale: 1, rotateY: 0, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.93, rotateY: 8, y: -16 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   style={{
                     position: "relative",
                     width: "min(520px, 82vw)",
@@ -3028,7 +3017,7 @@ function AICommerceDarkCard() {
                 backgroundOrigin: "border-box",
                 backgroundClip: "padding-box, border-box",
                 flexShrink: 0,
-                transform: "rotateY(-18deg) translateX(-12px) scale(0.9)",
+                transform: "translateX(-12px) scale(0.92)",
                 transformOrigin: "left center",
                 boxShadow: "-8px 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05), 0 0 20px rgba(30,202,174,0.25)",
                 cursor: "pointer",
@@ -3296,35 +3285,22 @@ const CHANNEL_DATA = [
   },
 ];
 
-/* ── 3D Tilt Hook ─────────────────────────────────────────────── */
-function use3DTilt(maxTilt = 12) {
+/* ── Hover Lift Hook (replaces 3D tilt to prevent repaint jank) ── */
+function use3DTilt(_maxTilt = 12) {
   const ref = useRef<HTMLDivElement>(null);
   const [style, setStyle] = useState<React.CSSProperties>({});
   const raf = useRef(0);
 
-  const handleMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el) return;
+  const handleMove = useCallback(() => {
     cancelAnimationFrame(raf.current);
     raf.current = requestAnimationFrame(() => {
-      const rect = el.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
-      const tiltX = (0.5 - y) * maxTilt;
-      const tiltY = (x - 0.5) * maxTilt;
-      setStyle({
-        transform: `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.02,1.02,1.02)`,
-        transition: "transform 0.1s ease-out",
-      });
+      setStyle({ transform: 'translateY(-4px)', transition: 'transform 0.15s ease-out' });
     });
-  }, [maxTilt]);
+  }, []);
 
   const handleLeave = useCallback(() => {
     cancelAnimationFrame(raf.current);
-    setStyle({
-      transform: "perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)",
-      transition: "transform 0.5s ease-out",
-    });
+    setStyle({ transform: 'translateY(0)', transition: 'transform 0.35s ease-out' });
   }, []);
 
   return { ref, style, handleMove, handleLeave };
@@ -3520,7 +3496,7 @@ function CommerceChannelsSection() {
           background: rgba(0,150,255,0.12) !important;
           transform: translateX(4px);
         }
-        /* 3D floor grid */
+        /* 3D floor grid — static, GPU-isolated */
         .cc-floor-grid {
           position: absolute;
           bottom: 0;
@@ -3531,9 +3507,11 @@ function CommerceChannelsSection() {
             linear-gradient(rgba(0,87,255,0.12) 1px, transparent 1px),
             linear-gradient(90deg, rgba(0,87,255,0.12) 1px, transparent 1px);
           background-size: 60px 60px;
-          transform: perspective(600px) rotateX(55deg);
+          transform: perspective(600px) rotateX(55deg) translateZ(0);
           transform-origin: bottom center;
           pointer-events: none;
+          will-change: transform;
+          contain: strict;
           mask-image: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%);
           -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%);
         }
@@ -3854,10 +3832,10 @@ function CommerceChannelsSection() {
                   <AnimatePresence mode="wait">
                     <motion.h3
                       key={`title-${active}`}
-                      initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
-                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                      exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
-                      transition={{ duration: 0.35, ease: "easeOut" }}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.25, ease: "easeOut" }}
                       style={{
                         fontSize: 18,
                         fontWeight: 700,
@@ -3933,10 +3911,10 @@ function CommerceChannelsSection() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`panel-${active}`}
-                  initial={{ opacity: 0, y: 16, rotateX: -5 }}
-                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                  exit={{ opacity: 0, y: -16, rotateX: 5 }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
                   style={{
                     background: "linear-gradient(145deg, rgba(12,20,40,0.98) 0%, rgba(8,14,30,0.99) 100%)",
                     borderRadius: 18,
@@ -4653,9 +4631,9 @@ function StatGrid() {
           key={s.label}
           className="stat-cell-hover py-8 md:py-10 px-4 md:px-6 text-center border-r even:border-r-0 md:even:border-r md:last:border-r-0"
           style={{ borderColor: 'rgba(255,255,255,0.4)' }}
-          initial={{ opacity: 0, rotateX: 40, y: 30, scale: 0.85 }}
-          animate={inView ? { opacity: 1, rotateX: 0, y: 0, scale: 1 } : {}}
-          transition={{ duration: 0.7, delay: 0.15 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 28 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.55, delay: 0.1 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="stat-val text-4xl md:text-5xl font-extrabold mb-1 tabular-nums" style={{ color: '#0057FF' }}>
             <AnimatedCounter value={`${s.value}${s.suffix}`} duration={2200} delay={150 + i * 120} />

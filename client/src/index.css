@@ -1573,23 +1573,20 @@
     will-change: transform;
   }
 
-  /* Blur slide transition — for carousels */
+  /* Slide transition — for carousels (no blur to avoid repaint) */
   .blur-slide-enter {
     opacity: 0;
-    filter: blur(8px);
-    transform: translateX(30px);
+    transform: translateX(24px);
   }
   .blur-slide-active {
     opacity: 1;
-    filter: blur(0);
     transform: translateX(0);
-    transition: opacity 0.6s ease, filter 0.6s ease, transform 0.6s ease;
+    transition: opacity 0.5s ease, transform 0.5s ease;
   }
   .blur-slide-exit {
     opacity: 0;
-    filter: blur(8px);
-    transform: translateX(-30px);
-    transition: opacity 0.4s ease, filter 0.4s ease, transform 0.4s ease;
+    transform: translateX(-24px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
   }
 
   /* Gradient BG animation — for CTA sections */
@@ -1741,12 +1738,12 @@
     to   { opacity: 1; transform: translateX(0) rotate(0deg); }
   }
   @keyframes scaleBlurIn {
-    from { opacity: 0; transform: scale(0.8); filter: blur(12px); }
-    to   { opacity: 1; transform: scale(1); filter: blur(0); }
+    from { opacity: 0; transform: scale(0.92) translateY(16px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
   }
   @keyframes flipInX {
-    from { opacity: 0; transform: perspective(600px) rotateX(40deg) translateY(40px); }
-    to   { opacity: 1; transform: perspective(600px) rotateX(0deg) translateY(0); }
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
   @keyframes popElastic {
     0%   { opacity: 0; transform: scale(0.5) translateY(30px); }
@@ -1763,8 +1760,8 @@
     to   { clip-path: inset(0 0 0 0); }
   }
   @keyframes dramaticSlideUp {
-    from { opacity: 0; transform: translateY(60px) scale(0.92) rotate(1deg); }
-    to   { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
   @keyframes slideDownBounce {
     0%   { opacity: 0; transform: translateY(-50px); }
@@ -1777,21 +1774,20 @@
     to   { transform: scaleX(1); }
   }
   @keyframes rotateIn {
-    from { opacity: 0; transform: rotate(-8deg) scale(0.9); }
-    to   { opacity: 1; transform: rotate(0deg) scale(1); }
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
   @keyframes textShimmer {
     0% { background-position: -200% center; }
     100% { background-position: 200% center; }
   }
   @keyframes counterSpin {
-    from { opacity: 0; transform: rotate(12deg) scale(0.85); }
-    to   { opacity: 1; transform: rotate(0deg) scale(1); }
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
   @keyframes swoopIn {
-    0%   { opacity: 0; transform: translateX(-40px) translateY(30px) rotate(-5deg); }
-    70%  { opacity: 1; transform: translateX(5px) translateY(-3px) rotate(0.5deg); }
-    100% { transform: translateX(0) translateY(0) rotate(0deg); }
+    from { opacity: 0; transform: translateX(-24px) translateY(16px); }
+    to   { opacity: 1; transform: translateX(0) translateY(0); }
   }
   @keyframes morphBlobBg {
     0%   { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }

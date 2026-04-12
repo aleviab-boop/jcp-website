@@ -2129,3 +2129,6 @@
 
 ## Animation Smoothing
 - [x] Fix jerky/violent card animations in Customer Success carousel and other animated sections causing page twitching
+
+## Full Animation Audit
+- [x] Audit and fix all jank-causing animations across every homepage section (perspective, rotateX/Y, blur in keyframes, scale+filter combos)

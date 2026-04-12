@@ -54,12 +54,11 @@ export function Banner(props: BannerProps) {
 
   const { ref: sectionRef, visible } = useReveal();
 
-  /* DRAMATIC: Panel scales up from small with rotation + blur clear */
+  /* Smooth: Panel fade-up reveal */
   const panelStyle: React.CSSProperties = {
     opacity: visible ? 1 : 0,
-    transform: visible ? 'translateY(0) scale(1) rotate(0deg)' : 'translateY(60px) scale(0.88) rotate(-1deg)',
-    filter: visible ? 'blur(0px)' : 'blur(6px)',
-    transition: 'opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1), filter 0.9s cubic-bezier(0.16,1,0.3,1)',
+    transform: visible ? 'translateY(0)' : 'translateY(32px)',
+    transition: 'opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1)',
   };
 
   /* DRAMATIC: Text elements slide up with elastic bounce */
@@ -69,11 +68,11 @@ export function Banner(props: BannerProps) {
     transition: `opacity 0.7s cubic-bezier(0.34,1.56,0.64,1) ${delay}s, transform 0.7s cubic-bezier(0.34,1.56,0.64,1) ${delay}s`,
   });
 
-  /* DRAMATIC: Image slides in from right with 3D perspective */
+  /* Smooth: Image slides in from right */
   const imgReveal: React.CSSProperties = {
     opacity: visible ? 1 : 0,
-    transform: visible ? 'perspective(800px) rotateY(0deg) translateX(0) scale(1)' : 'perspective(800px) rotateY(8deg) translateX(50px) scale(0.92)',
-    transition: 'opacity 0.9s cubic-bezier(0.16,1,0.3,1) 0.25s, transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.25s',
+    transform: visible ? 'translateX(0)' : 'translateX(40px)',
+    transition: 'opacity 0.7s cubic-bezier(0.22,1,0.36,1) 0.2s, transform 0.7s cubic-bezier(0.22,1,0.36,1) 0.2s',
   };
 
   return (
