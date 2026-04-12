@@ -2150,3 +2150,6 @@
 
 ## Glossy Shine
 - [x] Apply subtle glossy shine to homepage: grain texture, inset card highlights, section ambient glows
+
+## Bento Card Inset Shine
+- [x] Apply inset shine box-shadow to bento channel cards to match dark section gloss treatment

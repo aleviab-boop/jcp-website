@@ -2123,7 +2123,7 @@ function PlatformOverviewChannels() {
               className={`group relative rounded-2xl overflow-hidden cursor-pointer w-full`}
               style={{
                 height: ch.tall ? 420 : 320,
-                boxShadow: "0 2px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04)",
+                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.55), inset 1px 0 0 rgba(255,255,255,0.25), inset -1px 0 0 rgba(255,255,255,0.12), 0 2px 12px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.05)",
               }}
               initial={{ opacity: 0, y: 50, scale: 0.95 }}
               animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
