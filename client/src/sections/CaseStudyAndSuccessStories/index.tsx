@@ -154,23 +154,28 @@ export function CaseStudyAndSuccessStories({ device='desktop', cardType='case-st
   /* DRAMATIC: Header with staggered slide-from-left */
   const reveal = (delay: number): React.CSSProperties => ({
     opacity: visible ? 1 : 0,
-    transform: visible ? 'translateX(0) rotate(0deg)' : 'translateX(-60px) rotate(-2deg)',
-    transition: `opacity 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
+    transform: visible ? 'translateX(0)' : 'translateX(-32px)',
+    transition: `opacity 0.6s cubic-bezier(0.22,1,0.36,1) ${delay}s, transform 0.6s cubic-bezier(0.22,1,0.36,1) ${delay}s`,
   });
 
-  /* DRAMATIC: Card panel with scale + blur entrance */
+  /* Gentle: Card panel entrance — no blur, no scale jank */
   const panelReveal: React.CSSProperties = {
     opacity: visible ? 1 : 0,
-    transform: visible ? 'scale(1) translateY(0)' : 'scale(0.85) translateY(50px)',
-    filter: visible ? 'blur(0px)' : 'blur(8px)',
-    transition: 'opacity 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s, filter 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s',
+    transform: visible ? 'translateY(0)' : 'translateY(32px)',
+    transition: 'opacity 0.7s cubic-bezier(0.22,1,0.36,1) 0.15s, transform 0.7s cubic-bezier(0.22,1,0.36,1) 0.15s',
   };
 
-  /* 3D flip rotation based on direction */
-  const getFlipTransform = (): string => {
-    if (!isFlipping) return 'rotateY(0deg)';
-    const angle = direction === 'next' ? -180 : 180;
-    return showFront ? 'rotateY(0deg)' : `rotateY(${angle}deg)`;
+  /* Smooth fade direction — no 3D flip, no page repaint */
+  const getSlideTransform = (): string => {
+    if (!isFlipping) return 'translateX(0)';
+    if (!showFront) {
+      return direction === 'next' ? 'translateX(-24px)' : 'translateX(24px)';
+    }
+    return 'translateX(0)';
+  };
+  const getSlideOpacity = (): number => {
+    if (!isFlipping) return 1;
+    return showFront ? 1 : 0;
   };
 
   return (
@@ -217,38 +222,26 @@ export function CaseStudyAndSuccessStories({ device='desktop', cardType='case-st
           </div>
         </div>}
 
-        {/* ── 3D Flip Card Container ── */}
-        <div className="flip-slider-perspective" style={panelReveal}>
+        {/* ── Smooth Fade+Slide Card Container ── */}
+        <div style={{ ...panelReveal, position: 'relative' }}>
           <div
             className="flip-slider-card"
             style={{
-              transform: getFlipTransform(),
+              transform: getSlideTransform(),
+              opacity: getSlideOpacity(),
               transition: isFlipping
-                ? 'transform 0.7s cubic-bezier(0.4, 0.0, 0.2, 1)'
-                : 'transform 0.3s ease',
+                ? 'transform 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.25s ease'
+                : 'none',
+              willChange: 'transform, opacity',
             }}
             role="group"
             aria-roledescription="slide"
             aria-label={`Slide ${activeIdx + 1} of ${cards.length}: ${displayCard?.label || ''}`}
           >
-            {/* Front face */}
-            <div className="flip-slider-face flip-slider-face-front">
-              {displayCard && <FlipCardContent card={displayCard} device={device} activeIdx={activeIdx} F={F} />}
-            </div>
-            {/* Back face (mirror for flip illusion) */}
-            <div className="flip-slider-face flip-slider-face-back">
+            <div className="flip-slider-face">
               {displayCard && <FlipCardContent card={displayCard} device={device} activeIdx={activeIdx} F={F} />}
             </div>
           </div>
-
-          {/* Shadow overlay during flip */}
-          <div
-            className="flip-slider-shadow"
-            style={{
-              opacity: isFlipping ? 1 : 0,
-              transition: 'opacity 0.35s ease',
-            }}
-          />
         </div>
 
         {/* ── Dot pagination with progress indicator ── */}
@@ -286,59 +279,21 @@ export function CaseStudyAndSuccessStories({ device='desktop', cardType='case-st
 
       <style>{`
         /* ── Flip Slider Styles ── */
-        .flip-slider-perspective {
-          perspective: 1200px;
-          perspective-origin: center center;
-          position: relative;
-        }
-
         .flip-slider-card {
           position: relative;
-          transform-style: preserve-3d;
-          will-change: transform;
           border-radius: 24px;
+          contain: layout style;
         }
 
         .flip-slider-face {
           border-radius: 24px;
           background: rgba(255,255,255,0.08);
-          backdrop-filter: blur(16px) saturate(1.3);
-          -webkit-backdrop-filter: blur(16px) saturate(1.3);
           border: 1px solid rgba(255,255,255,0.15);
           box-shadow: 0 8px 32px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.1);
           padding: 2rem 2rem;
         }
         @media (min-width: 640px) {
           .flip-slider-face { padding: 3rem; }
-        }
-
-        .flip-slider-face-front {
-          backface-visibility: hidden;
-          -webkit-backface-visibility: hidden;
-        }
-
-        .flip-slider-face-back {
-          position: absolute;
-          inset: 0;
-          backface-visibility: hidden;
-          -webkit-backface-visibility: hidden;
-          transform: rotateY(180deg);
-        }
-
-        .flip-slider-shadow {
-          position: absolute;
-          inset: 0;
-          border-radius: 24px;
-          background: linear-gradient(
-            90deg,
-            rgba(0,0,0,0.15) 0%,
-            rgba(0,0,0,0.05) 30%,
-            transparent 50%,
-            rgba(0,0,0,0.05) 70%,
-            rgba(0,0,0,0.15) 100%
-          );
-          pointer-events: none;
-          z-index: 10;
         }
 
         /* Navigation arrows */
@@ -406,24 +361,22 @@ export function CaseStudyAndSuccessStories({ device='desktop', cardType='case-st
           transition: transform 0.1s linear;
         }
 
-        /* ── Flip card content animations ── */
+        /* ── Card content animations — GPU-only (transform + opacity) ── */
         @keyframes flipCardQuoteDrop {
-          0% { opacity: 0; transform: perspective(400px) rotateX(-60deg) translateY(-30px) scale(0.7); }
-          60% { opacity: 1; transform: perspective(400px) rotateX(5deg) translateY(3px) scale(1.05); }
-          100% { transform: perspective(400px) rotateX(0deg) translateY(0) scale(1); }
+          from { opacity: 0; transform: translateY(-16px) scale(0.9); }
+          to   { opacity: 1; transform: translateY(0) scale(1); }
         }
         @keyframes flipCardQuoteSlide {
-          from { opacity: 0; transform: translateY(30px) translateX(-20px); filter: blur(8px); }
-          to { opacity: 1; transform: translateY(0) translateX(0); filter: blur(0); }
+          from { opacity: 0; transform: translateY(20px); }
+          to   { opacity: 1; transform: translateY(0); }
         }
         @keyframes flipCardSwoopAuth {
-          0% { opacity: 0; transform: translateX(-30px) translateY(10px); }
-          70% { opacity: 1; transform: translateX(3px) translateY(-2px); }
-          100% { transform: translateX(0) translateY(0); }
+          from { opacity: 0; transform: translateX(-16px); }
+          to   { opacity: 1; transform: translateX(0); }
         }
         @keyframes flipCardMetricIn {
-          from { opacity: 0; transform: perspective(600px) rotateX(35deg) translateY(20px); }
-          to { opacity: 1; transform: perspective(600px) rotateX(0deg) translateY(0); }
+          from { opacity: 0; transform: translateY(16px); }
+          to   { opacity: 1; transform: translateY(0); }
         }
 
         /* Reduced motion */

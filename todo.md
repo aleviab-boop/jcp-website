@@ -2126,3 +2126,6 @@
 
 ## Extension Ecosystem Layout
 - [x] Remove rounded corners from Extension Ecosystem section — make it full-width edge-to-edge (no shopify-section card wrapping)
+
+## Animation Smoothing
+- [x] Fix jerky/violent card animations in Customer Success carousel and other animated sections causing page twitching
