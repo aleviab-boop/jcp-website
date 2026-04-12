@@ -2153,3 +2153,6 @@
 
 ## Bento Card Inset Shine
 - [x] Apply inset shine box-shadow to bento channel cards to match dark section gloss treatment
+
+## Mobile Side Padding Fix
+- [x] Fix Commerce Channels and AI Commerce Engine sections touching screen edges on mobile — add horizontal padding

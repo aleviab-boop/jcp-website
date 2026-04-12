@@ -2835,7 +2835,7 @@ function AICommerceDarkCard() {
         padding: "0 16px",
       }}
     >
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 0" }}>
+      <div className="ai-mobile-container" style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 0" }}>
 
         {/* Feature tag pill */}
         <div style={{ display: "flex", justifyContent: "center", marginBottom: 24 }}>
@@ -3239,6 +3239,9 @@ function AICommerceDarkCard() {
             gap: 32px !important;
           }
         }
+        @media (max-width: 640px) {
+          .ai-mobile-container { padding-left: 16px !important; padding-right: 16px !important; }
+        }
       `}</style>
     </section>
   );
@@ -3568,12 +3571,15 @@ function CommerceChannelsSection() {
           .cc-content-row { flex-direction: column !important; }
           .cc-left-col { flex-direction: row !important; flex-wrap: wrap !important; justify-content: flex-start !important; }
         }
+        @media (max-width: 640px) {
+          .cc-mobile-container { padding-left: 16px !important; padding-right: 16px !important; }
+        }
       `}</style>
 
       {/* 3D floor grid */}
       <div className="cc-floor-grid" aria-hidden />
 
-      <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1 }}>
+      <div className="cc-mobile-container" style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1 }}>
         {/* Main 2-column layout: left = header+tabs, right = content */}
         <div
           className="cc-layout"
