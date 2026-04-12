@@ -5450,8 +5450,8 @@ export default function Home() {
         />
         {/* Bottom gradient — smooth section transition to lavender-blue logo strip */}
         <div
-          className="absolute bottom-0 inset-x-0 h-64"
-          style={{ background: 'linear-gradient(to bottom, transparent 0%, rgba(10,15,40,0.55) 35%, rgba(20,24,60,0.82) 65%, #EEF0FB 100%)' }}
+          className="absolute bottom-0 inset-x-0 h-24"
+          style={{ background: 'linear-gradient(to bottom, transparent 0%, rgba(10,15,40,0.65) 40%, #EEF0FB 100%)' }}
           aria-hidden="true"
         />
         {/* Noise grain overlay for premium film texture */}
