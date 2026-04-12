@@ -6,7 +6,7 @@ interface SEOOptions {
   keywords: string;       // comma-separated keyword phrases
 }
 
-const DEFAULT_TITLE = "Jio Commerce Platform";
+const DEFAULT_TITLE = "Jio Commerce: Simplify Your E-commerce Journey with Next-generation Solutions";
 
 /**
  * Sets document.title, meta[name=description], and meta[name=keywords]

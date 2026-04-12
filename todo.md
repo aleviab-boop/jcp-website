@@ -2138,3 +2138,12 @@
 
 ## Bento Card Hover CTA
 - [x] Add hover overlay with "Explore →" CTA to commerce channel bento grid cards so users know they are clickable
+
+## Browser Tab Title
+- [ ] Add description/tagline after favicon title to match jiocommerce.io tab format
+
+## Nav Dropdown Descriptions
+- [ ] Add short description text below each nav dropdown item label to match jiocommerce.io mega-menu style
+
+## Browser Tab Title Update
+- [x] Change browser tab title to match jiocommerce.io: "Jio Commerce: Simplify Your E-commerce Journey with Next-generation Solutions"

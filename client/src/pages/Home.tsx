@@ -5311,7 +5311,7 @@ export default function Home() {
   // ── SEO: title, description, keywords ──────────────────────────────────────
   useEffect(() => {
     // Title: 52 chars — within the 30–60 char target
-    document.title = "Jio Commerce Platform — AI-Native Commerce OS";
+    document.title = "Jio Commerce: Simplify Your E-commerce Journey with Next-generation Solutions";
 
     const setMeta = (name: string, content: string) => {
       let el = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
@@ -5336,7 +5336,7 @@ export default function Home() {
     );
 
     return () => {
-      document.title = "Jio Commerce Platform";
+      document.title = "Jio Commerce: Simplify Your E-commerce Journey with Next-generation Solutions";
     };
   }, []);
 
