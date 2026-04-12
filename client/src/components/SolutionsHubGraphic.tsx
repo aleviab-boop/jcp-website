@@ -281,7 +281,7 @@ function StorefrontStation({ highlighted }: { highlighted: boolean }) {
 
       {/* Station label — pushed well below platform with generous gap */}
       <rect x={sx - 95} y={sy + 95} width={190} height={30} rx={8}
-        fill={P.warmBg} opacity={0.9} />
+        fill={P.warmBg} opacity={0.9} stroke="rgba(0,0,0,0.1)" strokeWidth={1} />
       <text x={sx} y={sy + 114} textAnchor="middle" fill={P.dark1}
         fontSize={13} fontWeight={700} fontFamily="JioTypeW05, sans-serif">D2C Storefront</text>
 
@@ -447,7 +447,7 @@ function AnalyticsStation({ highlighted }: { highlighted: boolean }) {
 
       {/* Station label — pushed well below platform with generous gap */}
       <rect x={ax - 95} y={ay + 95} width={190} height={30} rx={8}
-        fill={P.warmBg} opacity={0.9} />
+        fill={P.warmBg} opacity={0.9} stroke="rgba(0,0,0,0.1)" strokeWidth={1} />
       <text x={ax} y={ay + 114} textAnchor="middle" fill={P.dark1}
         fontSize={13} fontWeight={700} fontFamily="JioTypeW05, sans-serif">Analytics Dashboard</text>
 
@@ -533,8 +533,8 @@ function MarketplaceStation({ highlighted }: { highlighted: boolean }) {
       })}
 
       {/* Station label — pushed well below the building with generous gap */}
-      <rect x={mx - 105} y={my + 93} width={210} height={30} rx={8}
-        fill={P.warmBg} opacity={0.9} />
+      <rect x={mx - 95} y={my + 155} width={190} height={30} rx={8}
+        fill={P.warmBg} opacity={0.9} stroke="rgba(0,0,0,0.1)" strokeWidth={1} />
       <text x={mx} y={my + 112} textAnchor="middle" fill={P.dark1}
         fontSize={13} fontWeight={700} fontFamily="JioTypeW05, sans-serif">Marketplace Network</text>
 
