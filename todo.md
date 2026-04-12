@@ -2147,3 +2147,6 @@
 
 ## Browser Tab Title Update
 - [x] Change browser tab title to match jiocommerce.io: "Jio Commerce: Simplify Your E-commerce Journey with Next-generation Solutions"
+
+## Shopify-Style Visual Richness
+- [x] Apply Shopify-style ambient glows, gradient meshes, surface shines, and noise textures to JCP homepage for a rich, vibrant feel

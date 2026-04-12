@@ -2068,7 +2068,7 @@ function PlatformOverviewChannels() {
   return (
     <section
       ref={sectionRef}
-      className="shopify-section"
+      className="shopify-section jcp-light-section"
       style={{ background: "#F1F3FE", padding: "80px 0 60px" }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2120,10 +2120,9 @@ function PlatformOverviewChannels() {
           {OVERVIEW_CHANNELS.map((ch, i) => (
             <Link key={ch.label} href={ch.href} className={`block ${ch.span}`}>
             <motion.div
-              className={`group relative rounded-2xl overflow-hidden cursor-pointer w-full`}
+              className={`group relative rounded-2xl overflow-hidden cursor-pointer w-full jcp-bento-card`}
               style={{
                 height: ch.tall ? 420 : 320,
-                boxShadow: "0 2px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04)",
               }}
               initial={{ opacity: 0, y: 50, scale: 0.95 }}
               animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
@@ -4368,7 +4367,7 @@ function EnterpriseCapabilitiesSection() {  const ref = useRef<HTMLElement>(null
   return (
     <section
       ref={ref as React.Ref<HTMLElement>}
-      className="why-jcp-section shopify-section-dark"
+      className="why-jcp-section shopify-section-dark jcp-dark-section"
       style={{
         padding: '96px 0',
         fontFamily: JIO,
@@ -4481,7 +4480,7 @@ function EnterpriseCapabilitiesSection() {  const ref = useRef<HTMLElement>(null
           {CAPS.map((cap, i) => (
             <div
               key={cap.label}
-              className="premium-card-3d"
+              className="premium-card-3d jcp-dark-card"
               style={{
                 padding: '20px 18px 18px',
                 display: 'flex',
@@ -5351,7 +5350,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           HERO — Full-bleed video background (jiocommerce.io style)
          ══════════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden min-h-screen flex flex-col justify-center" style={{ background: '#0a0f28' }}>
+      <section className="relative overflow-hidden min-h-screen flex flex-col justify-center jcp-hero-section" style={{ background: '#0a0f28' }}>
         {/* Background video — desktop */}
         <video
           className="absolute inset-0 w-full h-full object-cover hidden md:block"
@@ -5584,7 +5583,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           SOLUTIONS HUB — Isometric graphic with JCP at center (LIGHT)
          ══════════════════════════════════════════════════════════════════════ */}
-      <ScrollReveal id="solutions" className="py-8 md:py-14 shopify-section" style={{ background: "#F1F3FE" }}>
+      <ScrollReveal id="solutions" className="py-8 md:py-14 shopify-section jcp-light-section" style={{ background: "#F1F3FE" }}>
         <div className="container">
           <div className="text-center mb-6">
             <span className="liquis-chapter-label block mb-3">Solutions</span>
@@ -5613,7 +5612,7 @@ export default function Home() {
           PLATFORM OVERVIEW — Shopify-inspired channel cards grid (LIGHT)
          ══════════════════════════════════════════════════════════════════════ */}
       <PlatformOverviewChannels />
-
+      <hr className="jcp-section-glow-divider" />
       {/* ══════════════════════════════════════════════════════════════════════
           SHOPIFY-STYLE — Enterprise Ready (dark bg, bold stats + checkout mockup) (DARK)
          ══════════════════════════════════════════════════════════════════════ */}
@@ -5623,7 +5622,7 @@ export default function Home() {
           EXTENSION ECOSYSTEM — Shopify-style scrolling marquee grid (DARK)
          ══════════════════════════════════════════════════════════════════════ */}
       <ExtensionEcosystem />
-
+      <hr className="jcp-section-glow-divider" />
       {/* ══════════════════════════════════════════════════════════════════════
           CASE STUDY & CUSTOMER STORIES — Combined dark section
          ══════════════════════════════════════════════════════════════════════ */}
