@@ -30,7 +30,7 @@ const P = {
 
 /* ─── Canvas ─── */
 const VW = 1100;
-const VH = 830; // tightened to reduce whitespace above and below the graphic
+const VH = 870; // expanded to fit Marketplace Network label below building
 const VY = 120; // viewBox top offset — crops empty space above the content
 const CX = VW / 2; // 550 — exact center
 
