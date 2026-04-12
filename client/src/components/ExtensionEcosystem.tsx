@@ -158,7 +158,8 @@ export function ExtensionEcosystem() {
       className="relative w-full overflow-hidden py-20 md:py-28"
       style={{
         background: "linear-gradient(180deg, #020617 0%, #0a0f1e 40%, #0a0f1e 60%, #020617 100%)",
-        margin: 0,
+        marginTop: 12,
+        marginBottom: 12,
         borderRadius: 0,
       }}
     >
