@@ -535,7 +535,7 @@ function MarketplaceStation({ highlighted }: { highlighted: boolean }) {
       {/* Station label — pushed well below the building with generous gap */}
       <rect x={mx - 95} y={my + 155} width={190} height={30} rx={8}
         fill={P.warmBg} opacity={0.9} stroke="rgba(0,0,0,0.1)" strokeWidth={1} />
-      <text x={mx} y={my + 112} textAnchor="middle" fill={P.dark1}
+      <text x={mx} y={my + 174} textAnchor="middle" fill={P.dark1}
         fontSize={13} fontWeight={700} fontFamily="JioTypeW05, sans-serif">Marketplace Network</text>
 
     </g>
