@@ -2132,3 +2132,6 @@
 
 ## Full Animation Audit
 - [x] Audit and fix all jank-causing animations across every homepage section (perspective, rotateX/Y, blur in keyframes, scale+filter combos)
+
+## Interaction Hints
+- [x] Add hover/click/swipe hints to all interactive tooltip and animated sections on the homepage

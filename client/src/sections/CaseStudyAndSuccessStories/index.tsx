@@ -274,6 +274,21 @@ export function CaseStudyAndSuccessStories({ device='desktop', cardType='case-st
           <span className="ml-3 text-xs font-medium tabular-nums" style={{ color: 'rgba(255,255,255,0.4)' }}>
             {String(activeIdx + 1).padStart(2, '0')} / {String(cards.length).padStart(2, '0')}
           </span>
+          {/* Interaction hint */}
+          <span style={{
+            marginLeft: 12,
+            fontSize: 11,
+            color: 'rgba(255,255,255,0.28)',
+            fontFamily: F,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 4,
+            userSelect: 'none',
+            pointerEvents: 'none',
+          }}>
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M2 5.5h7M6 3l2 2.5-2 2.5" stroke="rgba(255,255,255,0.28)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            Use arrows or dots to navigate
+          </span>
         </div>}
       </div>
 

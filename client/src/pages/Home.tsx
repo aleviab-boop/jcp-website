@@ -3130,6 +3130,21 @@ function AICommerceDarkCard() {
             transition={{ duration: 0.7, delay: 0.35 }}
             style={{ display: "flex", flexDirection: "column", gap: 12 }}
           >
+            {/* Interaction hint */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+              marginBottom: 4,
+              fontSize: 12,
+              color: 'rgba(255,255,255,0.35)',
+              fontFamily: "'JioTypeW05', sans-serif",
+              userSelect: 'none',
+              pointerEvents: 'none',
+            }}>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M4.5 2C4.5 1.17 5.17 0.5 6 0.5S7.5 1.17 7.5 2v3.75l1.25 1.25a1.25 1.25 0 0 1 0 1.77l-.75.75A1.25 1.25 0 0 1 7 9.5H5.5A2.5 2.5 0 0 1 3 7V4.5A1.5 1.5 0 0 1 4.5 3" stroke="rgba(255,255,255,0.35)" strokeWidth="1.1" strokeLinecap="round"/></svg>
+              Click a feature to explore
+            </div>
             {AI_FEATURES.map((f, i) => (
               <button
                 key={i}
@@ -3567,6 +3582,21 @@ function CommerceChannelsSection() {
                 color: "rgba(255,255,255,0.45)",
                 lineHeight: 1.6,
               }}>From e-commerce to in-store, order management to catalog — JCP unifies every channel.</p>
+              {/* Interaction hint */}
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 6,
+                marginTop: 14,
+                fontSize: 12,
+                color: 'rgba(0,198,255,0.55)',
+                fontFamily: "'JioTypeW05', sans-serif",
+                userSelect: 'none',
+                pointerEvents: 'none',
+              }}>
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><rect x="1" y="1" width="11" height="11" rx="2" stroke="rgba(0,198,255,0.55)" strokeWidth="1.1"/><path d="M4 6.5h5M7 4.5l2 2-2 2" stroke="rgba(0,198,255,0.55)" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                Click a channel to see details
+              </div>
             </motion.div>
 
             {/* Vertical tab buttons */}
@@ -4139,6 +4169,21 @@ function ShopifyPlatformSteps() {
             transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
             className="flex flex-col gap-1"
           >
+            {/* Interaction hint */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+              marginBottom: 8,
+              fontSize: 12,
+              color: 'rgba(30,202,174,0.5)',
+              fontFamily: "'JioTypeW05', sans-serif",
+              userSelect: 'none',
+              pointerEvents: 'none',
+            }}>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M4.5 2C4.5 1.17 5.17 0.5 6 0.5S7.5 1.17 7.5 2v3.75l1.25 1.25a1.25 1.25 0 0 1 0 1.77l-.75.75A1.25 1.25 0 0 1 7 9.5H5.5A2.5 2.5 0 0 1 3 7V4.5A1.5 1.5 0 0 1 4.5 3" stroke="rgba(30,202,174,0.5)" strokeWidth="1.1" strokeLinecap="round"/></svg>
+              Click a step to explore
+            </div>
             {PLATFORM_STEPS.map((step, i) => (
               <button
                 key={step.num}

@@ -691,6 +691,23 @@ export default function SolutionsHubGraphic() {
   const tooltipW = Math.min(280, containerWidth * 0.7);
 
   return (
+    <div style={{ position: 'relative', width: '100%', maxWidth: 1100, margin: '0 auto' }}>
+      {/* Interaction hint */}
+      <div style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 6,
+        marginBottom: 6,
+        fontSize: 12,
+        color: 'rgba(100,80,60,0.5)',
+        fontFamily: "'JioTypeW05', sans-serif",
+        userSelect: 'none',
+        pointerEvents: 'none',
+      }}>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M4.5 2C4.5 1.17 5.17 0.5 6 0.5S7.5 1.17 7.5 2v3.75l1.25 1.25a1.25 1.25 0 0 1 0 1.77l-.75.75A1.25 1.25 0 0 1 7 9.5H5.5A2.5 2.5 0 0 1 3 7V4.5A1.5 1.5 0 0 1 4.5 3" stroke="rgba(100,80,60,0.5)" strokeWidth="1.1" strokeLinecap="round"/></svg>
+        Hover or tap each station to learn more
+      </div>
     <div
       ref={containerRef}
       onClick={() => { setActiveStation(null); setClickLocked(false); }}
@@ -817,6 +834,7 @@ export default function SolutionsHubGraphic() {
           </div>
         );
       })}
+    </div>
     </div>
   );
 }

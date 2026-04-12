@@ -454,6 +454,25 @@ export function PlatformIsometricGraphic() {
           JCP UNIFIED PLATFORM
         </text>
       </svg>
+      {/* Interaction hint */}
+      <div style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 6,
+        paddingBottom: 10,
+        fontFamily: "'JioTypeW05', sans-serif",
+        fontSize: 12,
+        color: '#6B63D8',
+        opacity: 0.7,
+        pointerEvents: 'none',
+        userSelect: 'none',
+      }}>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M5 2.5C5 1.67 5.67 1 6.5 1S8 1.67 8 2.5v4.25l1.5 1.5a1.5 1.5 0 0 1 0 2.12l-.88.88A1.5 1.5 0 0 1 7.5 11.25H5.75A2.75 2.75 0 0 1 3 8.5V5.5A1.5 1.5 0 0 1 4.5 4" stroke="#6B63D8" strokeWidth="1.2" strokeLinecap="round"/>
+        </svg>
+        Hover the blocks to explore platform capabilities
+      </div>
     </div>
   );
 }
