@@ -2159,3 +2159,6 @@
 
 ## Tooltip Mobile Overflow Fix
 - [x] Fix IsometricHeroScene tooltip card overflowing off right edge of mobile screen
+
+## Brand Logos in Customer Success Carousel
+- [ ] Find, download, and upload official logos for all brands in the Customer Success carousel (JioMart, Netmeds, Reliance Retail, etc.) and replace text badges with logo images

@@ -412,7 +412,23 @@ function FlipCardContent({ card, device, activeIdx, F }: { card: any; device: st
 
   return (
     <>
-      {card.label&&<span className="inline-block mb-6 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{background:'rgba(0,87,255,0.25)',color:'#A5A4FF'}}>{card.label}</span>}
+      {card.logo ? (
+        <div className="mb-6" style={{ display: 'flex', alignItems: 'center' }}>
+          <img
+            src={card.logo}
+            alt={card.label || 'Brand logo'}
+            style={{
+              height: card.logoHeight ? `${card.logoHeight}px` : '32px',
+              width: 'auto',
+              maxWidth: '200px',
+              objectFit: 'contain',
+              opacity: 0.95,
+            }}
+          />
+        </div>
+      ) : card.label ? (
+        <span className="inline-block mb-6 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{background:'rgba(0,87,255,0.25)',color:'#A5A4FF'}}>{card.label}</span>
+      ) : null}
 
       {/* Large quote mark with 3D flip drop */}
       <div key={`qm-${contentKey}`} style={{

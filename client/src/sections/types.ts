@@ -414,6 +414,9 @@ export interface NavigationProps {
 // ─── Section 18 — CaseStudyAndSuccessStories ─────────────────────────────────
 export interface CaseStudyCardItem {
   label?: string;
+  logo?: string;        // CDN URL for brand logo (white/transparent version for dark bg)
+  logoColor?: string;   // CDN URL for brand logo (color version for light bg)
+  logoHeight?: number;  // height in px for the logo image
   company?: string;
   industry?: string;
   quote: string;

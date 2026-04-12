@@ -5641,6 +5641,8 @@ export default function Home() {
         cards={[
           {
             label: "JioMart",
+            logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo-white_8c1be2da.png",
+            logoHeight: 30,
             quote: "JCP scaled our operations to 200+ cities with unified commerce and AI-powered demand forecasting. The results were transformational for our supply chain.",
             metrics: [
               { value: "200+", label: "Cities covered" },
@@ -5651,6 +5653,8 @@ export default function Home() {
           },
           {
             label: "Tira Beauty",
+            logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo-white_dbc01e2f.png",
+            logoHeight: 40,
             quote: "We launched omnichannel beauty retail with personalised recommendations that drove a 40% repeat purchase rate. JCP made it possible in record time.",
             metrics: [
               { value: "40%", label: "Repeat purchase rate", type: "profit" },
@@ -5661,6 +5665,8 @@ export default function Home() {
           },
           {
             label: "Ajio",
+            logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo-white_9d577ede.png",
+            logoHeight: 30,
             quote: "Intelligent order routing and automated seller management transformed our marketplace operations. We now handle 10K+ sellers with the same team size.",
             metrics: [
               { value: "10K+", label: "Active sellers" },
@@ -5671,6 +5677,8 @@ export default function Home() {
           },
           {
             label: "Netmeds",
+            logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo-white_415fa4b2.png",
+            logoHeight: 36,
             quote: "Real-time inventory sync across 1,000+ partner stores enabled hyperlocal pharmacy delivery in 30 minutes. JCP is the backbone of our quick commerce operation.",
             metrics: [
               { value: "1,000+", label: "Partner stores" },
