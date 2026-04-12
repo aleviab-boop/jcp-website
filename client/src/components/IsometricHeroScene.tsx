@@ -180,18 +180,27 @@ function FeatureTooltip({
   const pixelX = offsetX + feature.tipSvgX * scaleX;
   const pixelY = offsetY + feature.tipSvgY * scaleY;
 
+  // On mobile (container < 480px wide), clamp tooltip to stay within bounds
+  const isMobile = containerRect.width < 480;
+  const tooltipWidth = isMobile ? Math.min(containerRect.width - 24, 240) : 260;
+
   const base: React.CSSProperties = {
     position: 'absolute',
     zIndex: 40,
     pointerEvents: 'none',
     opacity: visible ? 1 : 0,
     transition: 'opacity 0.2s ease, transform 0.2s ease',
-    maxWidth: 260,
-    minWidth: 200,
+    maxWidth: tooltipWidth,
+    minWidth: isMobile ? 160 : 200,
     top: pixelY,
   };
 
-  if (feature.tipAnchor === 'right') {
+  if (isMobile) {
+    // On mobile, always anchor to left edge with a safe margin
+    const safeLeft = Math.max(8, Math.min(pixelX, containerRect.width - tooltipWidth - 8));
+    base.left = safeLeft;
+    base.transform = visible ? 'translateY(-50%)' : 'translateY(-50%) translateX(-8px)';
+  } else if (feature.tipAnchor === 'right') {
     base.left = pixelX;
     base.transform = visible ? 'translateY(-50%)' : 'translateY(-50%) translateX(-8px)';
   } else {

@@ -2156,3 +2156,6 @@
 
 ## Mobile Side Padding Fix
 - [x] Fix Commerce Channels and AI Commerce Engine sections touching screen edges on mobile — add horizontal padding
+
+## Tooltip Mobile Overflow Fix
+- [x] Fix IsometricHeroScene tooltip card overflowing off right edge of mobile screen
