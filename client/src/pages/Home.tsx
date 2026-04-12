@@ -2158,6 +2158,34 @@ function PlatformOverviewChannels() {
                   {ch.label}
                 </div>
               </div>
+              {/* Hover overlay — Explore CTA */}
+              <div
+                className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                style={{ background: "rgba(0,0,0,0.28)" }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    background: 'rgba(255,255,255,0.95)',
+                    color: '#131313',
+                    borderRadius: 999,
+                    padding: '10px 22px',
+                    fontSize: 13,
+                    fontWeight: 700,
+                    fontFamily: "'JioTypeW05', sans-serif",
+                    letterSpacing: '0.02em',
+                    boxShadow: '0 4px 16px rgba(0,0,0,0.18)',
+                    transform: 'translateY(4px)',
+                    transition: 'transform 0.3s ease',
+                  }}
+                  className="group-hover:translate-y-0"
+                >
+                  Explore
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="#1ECAAE" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                </div>
+              </div>
               {/* Bottom text */}
               <div className="absolute bottom-0 left-0 right-0 p-5">
                 <p

@@ -2135,3 +2135,6 @@
 
 ## Interaction Hints
 - [x] Add hover/click/swipe hints to all interactive tooltip and animated sections on the homepage
+
+## Bento Card Hover CTA
+- [x] Add hover overlay with "Explore →" CTA to commerce channel bento grid cards so users know they are clickable
