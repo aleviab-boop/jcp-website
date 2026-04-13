@@ -135,7 +135,7 @@ export default function JcpNavigation() {
     <>
       <Navigation
         logo={<JcpLogo />}
-        darkLogo={<JcpLogoDark />}
+        darkLogo={<JcpLogo />}
         items={NAV_ITEMS}
         sticky
         transparentHero={isHomepage}

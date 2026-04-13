@@ -2196,3 +2196,4 @@
 - [x] Fix navbar not hiding when scrolling back up to hero section on homepage
 - [x] Fix visible gap/line between transparent navbar and hero video on hover
 - [x] Fix white rectangle/bar under logo in transparent navbar on hover
+- [x] Replace white/monochrome logo in transparent navbar with actual coloured logo
