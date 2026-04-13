@@ -25,11 +25,18 @@ export function Navigation({
   const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
-    const h = () => setScrolled(window.scrollY > 60);
+    const h = () => {
+      const isNowScrolled = window.scrollY > 60;
+      setScrolled(isNowScrolled);
+      // When scrolling back into the hero zone, reset hover so navbar hides again
+      if (!isNowScrolled && transparentHero) {
+        setHovered(false);
+      }
+    };
     window.addEventListener('scroll', h, { passive: true });
     h(); // check initial state
     return () => window.removeEventListener('scroll', h);
-  }, []);
+  }, [transparentHero]);
 
   // Transparent hero mode: transparent bg + white text when at top, solid white bg + dark text when scrolled
   const isTransparent = transparentHero && !scrolled && !openLabel;
