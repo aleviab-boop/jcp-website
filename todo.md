@@ -2188,3 +2188,6 @@
 
 ## Transparent Navbar on Hero
 - [x] Make navbar transparent when on hero banner, solidify on scroll
+
+## Navbar Hide/Reveal on Hero
+- [x] Hide navbar on hero by default, reveal on hover over top area or scroll

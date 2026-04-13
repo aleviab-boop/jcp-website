@@ -22,6 +22,7 @@ export function Navigation({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileOpenLabel, setMobileOpenLabel] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 60);
@@ -32,6 +33,8 @@ export function Navigation({
 
   // Transparent hero mode: transparent bg + white text when at top, solid white bg + dark text when scrolled
   const isTransparent = transparentHero && !scrolled && !openLabel;
+  // Hide navbar on hero until user hovers top area or scrolls
+  const isHidden = transparentHero && !scrolled && !hovered && !openLabel;
 
   useEffect(() => { setOpenLabel(null); setMobileOpen(false); setMobileOpenLabel(null); }, [location]);
 
@@ -93,19 +96,36 @@ export function Navigation({
   const navActiveBg = isTransparent ? 'rgba(255,255,255,0.15)' : 'var(--jio-color-primary-pale)';
 
   return (
-    <header data-transparent={isTransparent ? 'true' : undefined} style={{
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      right: 0,
-      zIndex: 50,
-      width: '100%',
-      fontFamily: F,
-      background: isTransparent ? 'transparent' : '#ffffff',
-      borderBottom: isTransparent ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(229,231,235,0.8)',
-      boxShadow: isTransparent ? 'none' : (scrolled ? '0 1px 12px rgba(0,87,255,0.06)' : '0 1px 4px rgba(0,0,0,0.04)'),
-      transition: 'background 0.4s ease, box-shadow 0.4s ease, border-bottom 0.4s ease',
-    }}>
+    <>
+    {/* Invisible hover trigger zone at top of page */}
+    {transparentHero && !scrolled && (
+      <div
+        style={{ position: 'fixed', top: 0, left: 0, right: 0, height: 80, zIndex: 49 }}
+        onMouseEnter={() => setHovered(true)}
+      />
+    )}
+    <header
+      data-transparent={isTransparent ? 'true' : undefined}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => { if (!openLabel) setHovered(false); }}
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 50,
+        width: '100%',
+        fontFamily: F,
+        background: isHidden ? 'transparent' : (isTransparent ? 'rgba(0,0,0,0.35)' : '#ffffff'),
+        backdropFilter: isHidden ? 'none' : (isTransparent ? 'blur(12px) saturate(1.4)' : 'none'),
+        WebkitBackdropFilter: isHidden ? 'none' : (isTransparent ? 'blur(12px) saturate(1.4)' : 'none'),
+        borderBottom: isHidden ? 'none' : (isTransparent ? '1px solid rgba(255,255,255,0.15)' : '1px solid rgba(229,231,235,0.8)'),
+        boxShadow: isHidden ? 'none' : (isTransparent ? 'none' : (scrolled ? '0 1px 12px rgba(0,87,255,0.06)' : '0 1px 4px rgba(0,0,0,0.04)')),
+        opacity: isHidden ? 0 : 1,
+        transform: isHidden ? 'translateY(-100%)' : 'translateY(0)',
+        transition: 'opacity 0.4s ease, transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease, border-bottom 0.4s ease, backdrop-filter 0.4s ease',
+        pointerEvents: isHidden ? 'none' : 'auto',
+      }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Logo */}
         <div className="flex-shrink-0">{logoEl}</div>
@@ -263,5 +283,6 @@ export function Navigation({
 
 
     </header>
+    </>
   );
 }
