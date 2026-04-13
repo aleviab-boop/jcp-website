@@ -2185,3 +2185,6 @@
 
 ## Header Cleanup
 - [x] Remove hamburger menu button from header navigation
+
+## Transparent Navbar on Hero
+- [x] Make navbar transparent when on hero banner, solidify on scroll

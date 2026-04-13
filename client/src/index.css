@@ -1199,6 +1199,14 @@
   header[data-transparent='true'] .jcp-nav-logo-accent {
     color: #fff;
   }
+  header[data-transparent='true'] img {
+    filter: brightness(0) invert(1);
+    transition: filter 0.4s ease;
+  }
+  header:not([data-transparent='true']) img {
+    filter: none;
+    transition: filter 0.4s ease;
+  }
 
   /* Admin button */
   .jcp-nav-admin-btn {
