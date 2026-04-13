@@ -126,7 +126,7 @@ export function Navigation({
         background: isHidden ? 'transparent' : (isTransparent ? 'rgba(0,0,0,0.35)' : '#ffffff'),
         backdropFilter: isHidden ? 'none' : (isTransparent ? 'blur(12px) saturate(1.4)' : 'none'),
         WebkitBackdropFilter: isHidden ? 'none' : (isTransparent ? 'blur(12px) saturate(1.4)' : 'none'),
-        borderBottom: isHidden ? 'none' : (isTransparent ? '1px solid rgba(255,255,255,0.15)' : '1px solid rgba(229,231,235,0.8)'),
+        borderBottom: isHidden ? 'none' : (isTransparent ? 'none' : '1px solid rgba(229,231,235,0.8)'),
         boxShadow: isHidden ? 'none' : (isTransparent ? 'none' : (scrolled ? '0 1px 12px rgba(0,87,255,0.06)' : '0 1px 4px rgba(0,0,0,0.04)')),
         opacity: isHidden ? 0 : 1,
         transform: isHidden ? 'translateY(-100%)' : 'translateY(0)',
