@@ -154,21 +154,7 @@ export function Navigation({
           ))}
         </div>
 
-        {/* Mobile hamburger — 44×44 tap target */}
-        <button
-          type="button"
-          className="lg:hidden jcp-hamburger-btn"
-          onClick={() => setMobileOpen(o => !o)}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 44, minHeight: 44, borderRadius: 10, transition: 'background 0.2s ease' }}
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d={mobileOpen ? 'M5 5l14 14M5 19L19 5' : 'M4 6h16M4 12h16M4 18h16'}
-              stroke={hamburgerStroke} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"
-              style={{ transition: 'stroke 0.35s ease' }} />
-          </svg>
-        </button>
+
       </div>
 
       {/* ── Mega-menu panel ── */}
@@ -273,92 +259,7 @@ export function Navigation({
         </div>
       )}
 
-      {/* ── Mobile menu ── */}
-      {mobileOpen && (
-        <div
-          className="lg:hidden border-t"
-          style={{ borderColor: 'rgba(229,231,235,0.8)', background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(20px) saturate(1.5)', WebkitBackdropFilter: 'blur(20px) saturate(1.5)', maxHeight: '80vh', overflowY: 'auto', boxShadow: '0 8px 24px rgba(0,87,255,0.08)' }}
-        >
-          {/* Section navigation hint */}
-          <div style={{ padding: '8px 16px 0', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--jio-color-muted)', fontFamily: F }}
-            aria-hidden="true"
-          >
-            Navigation
-          </div>
 
-          <div className="px-3 py-3 flex flex-col gap-0.5">
-            {allItems.map(item => (
-              <div key={item.label}>
-                {item.href && !item.children?.length
-                  ? <a
-                      href={item.href}
-                      className="jcp-mobile-nav-item"
-                      style={{ display: 'flex', alignItems: 'center', padding: '12px 14px', fontFamily: F, fontSize: '1rem', fontWeight: 600, color: isActive(item) ? 'var(--jio-color-primary)' : 'var(--jio-color-heading)', textDecoration: 'none', borderRadius: 10, minHeight: 44, background: isActive(item) ? 'var(--jio-color-primary-pale)' : 'transparent', transition: 'background 0.15s' }}
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      {item.label}
-                    </a>
-                  : <>
-                      <button
-                        type="button"
-                        className="jcp-mobile-nav-item"
-                        onClick={() => setMobileOpenLabel(mobileOpenLabel === item.label ? null : item.label)}
-                        style={{ display: 'flex', width: '100%', alignItems: 'center', justifyContent: 'space-between', padding: '12px 14px', fontFamily: F, fontSize: '1rem', fontWeight: 600, color: mobileOpenLabel === item.label ? 'var(--jio-color-primary)' : 'var(--jio-color-heading)', background: mobileOpenLabel === item.label ? 'var(--jio-color-primary-pale)' : 'transparent', border: 'none', cursor: 'pointer', borderRadius: 10, minHeight: 44, transition: 'background 0.15s' }}
-                      >
-                        {item.label}
-                        <svg width="16" height="16" viewBox="0 0 12 12" fill="none"
-                          style={{ transform: mobileOpenLabel === item.label ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', flexShrink: 0 }}>
-                          <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </button>
-                      {mobileOpenLabel === item.label && (
-                        <div
-                          className="flex flex-col gap-0.5 pb-2 pl-2"
-                          style={{ borderLeft: '2px solid var(--jio-color-primary-pale)', marginLeft: 14 }}
-                        >
-                          {item.children?.map((child, i) => (
-                            <a
-                              key={i}
-                              href={child.href ?? '#'}
-                              className="jcp-mobile-nav-subitem"
-                              style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px 10px 16px', fontFamily: F, fontSize: '0.9375rem', fontWeight: 500, color: 'var(--jio-color-body)', textDecoration: 'none', borderRadius: 8, minHeight: 40, transition: 'background 0.15s' }}
-                              onClick={() => setMobileOpen(false)}
-                              onTouchStart={e => (e.currentTarget.style.background = 'var(--jio-color-primary-pale)')}
-                              onTouchEnd={e => (e.currentTarget.style.background = 'transparent')}
-                            >
-                              {(child as any).icon && (
-                                <span style={{ color: 'var(--jio-color-primary)', flexShrink: 0, display: 'flex' }}>{(child as any).icon}</span>
-                              )}
-                              <span style={{ flex: 1 }}>{child.label}</span>
-                              {(child as any).description && (
-                                <span style={{ fontSize: '0.75rem', color: 'var(--jio-color-muted)', display: 'block', marginTop: 1 }}>{(child as any).description}</span>
-                              )}
-                            </a>
-                          ))}
-                        </div>
-                      )}
-                    </>
-                }
-              </div>
-            ))}
-
-            {/* CTA area */}
-            <div className="pt-3 border-t mt-2" style={{ borderColor: 'var(--jio-color-border)' }}>
-              {ctaSlot
-                ? <div className="jcp-nav-cta-slot" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>{ctaSlot}</div>
-                : cta && (
-                  <a
-                    href={cta.href}
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '13px 16px', background: 'var(--jio-color-primary)', color: '#fff', borderRadius: 24, fontFamily: F, fontSize: '0.9375rem', fontWeight: 600, textDecoration: 'none', minHeight: 48 }}
-                  >
-                    {cta.label}
-                  </a>
-                )
-              }
-            </div>
-          </div>
-        </div>
-      )}
     </header>
   );
 }
