@@ -50,24 +50,24 @@ export default function Blog() {
       {/* Hero */}
       <section className="relative bg-[#F1F3FE] py-16 md:py-20">
         <div className="container text-center">
-          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/20 mb-6">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#0057FF]/10 border border-[#0057FF]/20 text-[#0057FF] mb-6">
             Blog & Insights
           </span>
-          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
+          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4" style={{ color: '#141414' }}>
             Commerce Insights & Thought Leadership
           </h1>
-          <p className="text-lg text-white/70 max-w-2xl mx-auto mb-8">
+          <p className="text-lg max-w-2xl mx-auto mb-8" style={{ color: '#555' }}>
             Stay ahead with the latest trends, strategies, and innovations in unified commerce, AI, and retail technology.
           </p>
           <div className="max-w-md mx-auto flex gap-2">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
               <Input
                 placeholder="Search articles..."
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-white/50 h-11"
+                className="pl-10 bg-white border-gray-200 text-gray-900 placeholder:text-gray-400 h-11"
               />
             </div>
             <Button onClick={handleSearch} className="bg-[#0057FF] hover:bg-[#0041CC] text-white h-11">

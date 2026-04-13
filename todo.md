@@ -2176,3 +2176,6 @@
 - [x] Combine 4 hero videos into single 10s looping video (order: Tira, Swadesh, Jio, Diesel)
 - [x] Create desktop and mobile versions with crossfade transitions
 - [x] Replace carousel logic with single looping video in Home.tsx
+
+## Blog Section Text Visibility Fix
+- [x] Fix blog section text colors — white text invisible on light background
