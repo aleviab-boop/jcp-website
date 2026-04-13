@@ -2179,3 +2179,6 @@
 
 ## Blog Section Text Visibility Fix
 - [x] Fix blog section text colors — white text invisible on light background
+
+## Footer Cleanup
+- [x] Remove social media icons (Twitter, LinkedIn, YouTube, GitHub) from footer

@@ -1,4 +1,3 @@
-import { Twitter, Linkedin, Youtube, Github } from "lucide-react";
 import { Footer } from "@/sections";
 import type { FooterLinkGroup } from "@/sections/types";
 
@@ -73,12 +72,6 @@ export default function JcpFooter() {
       logo={<JcpIconLogo />}
       tagline="The enterprise commerce platform powering India's fastest-growing retail brands. AI-driven, omnichannel, and built for scale."
       linkGroups={LINK_GROUPS}
-      socialLinks={[
-        { icon: <Twitter className="w-4 h-4" />, href: "https://twitter.com/jiocommerce", label: "Twitter" },
-        { icon: <Linkedin className="w-4 h-4" />, href: "https://linkedin.com", label: "LinkedIn" },
-        { icon: <Youtube className="w-4 h-4" />, href: "https://youtube.com", label: "YouTube" },
-        { icon: <Github className="w-4 h-4" />, href: "https://github.com", label: "GitHub" },
-      ]}
       legalLinks={[
         { label: "Privacy Policy", href: "#" },
         { label: "Terms & Conditions", href: "#" },
