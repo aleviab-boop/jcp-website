@@ -2191,3 +2191,4 @@
 
 ## Navbar Hide/Reveal on Hero
 - [x] Hide navbar on hero by default, reveal on hover over top area or scroll
+- [x] Remove white bar visible at top of hero section when navbar is hidden
