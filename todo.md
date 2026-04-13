@@ -2182,3 +2182,6 @@
 
 ## Footer Cleanup
 - [x] Remove social media icons (Twitter, LinkedIn, YouTube, GitHub) from footer
+
+## Header Cleanup
+- [x] Remove hamburger menu button from header navigation

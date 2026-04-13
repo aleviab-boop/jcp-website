@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, Menu, X, ArrowRight, ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain, Globe, Layers, Cpu, RefreshCw, ShoppingBag, Infinity, Grid3X3, Code2, Puzzle, Radio, BookOpen, Calendar, Newspaper, Settings, Users, Briefcase, Activity, LayoutDashboard, LogIn, MapPin, Zap, Sparkles } from "lucide-react";
+import { ChevronDown, ArrowRight, ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain, Globe, Layers, Cpu, RefreshCw, ShoppingBag, Infinity, Grid3X3, Code2, Puzzle, Radio, BookOpen, Calendar, Newspaper, Settings, Users, Briefcase, Activity, LayoutDashboard, LogIn, MapPin, Zap, Sparkles } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
 import RequestDemoModal from "@/components/RequestDemoModal";
@@ -125,7 +125,7 @@ function NavDropdown({ label, items, isOpen, onToggle, onClose }: DropdownProps)
 
 export default function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
+
   const [demoOpen, setDemoOpen] = useState(false);
   const { user } = useAuth();
   const [, setLocation] = useLocation();
@@ -222,69 +222,8 @@ export default function SiteHeader() {
             <RequestDemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
           </div>
 
-          {/* Mobile toggle */}
-          <button
-            className="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-700"
-            onClick={() => setMobileOpen(!mobileOpen)}
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
       </div>
-
-      {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-gray-100 bg-[#F1F3FE] backdrop-blur-xl max-h-[80vh] overflow-y-auto">
-          <div className="container py-4 space-y-1">
-            {Object.entries(NAV_ITEMS).map(([label, { items }]) => (
-              <div key={label}>
-                <button
-                  onClick={() => toggle(label)}
-                  className="flex items-center justify-between w-full px-3 py-2.5 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-50"
-                >
-                  {label}
-                  <ChevronDown className={`w-4 h-4 transition-transform ${openMenu === label ? "rotate-180" : ""}`} />
-                </button>
-                {openMenu === label && (
-                  <div className="pl-4 space-y-1 mt-1">
-                    {items.map((item) => {
-                      const Icon = item.icon;
-                      return (
-                        <Link key={item.href} href={item.href} onClick={() => { setMobileOpen(false); close(); }}>
-                            <div className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-500 hover:text-[#0057FF] rounded-lg hover:bg-gray-50 cursor-pointer">
-                            <Icon className="w-4 h-4 text-[#0057FF] shrink-0" />
-                            {item.label}
-                          </div>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            ))}
-
-              <div className="pt-3 border-t border-gray-100 space-y-2">
-              {user?.role === "admin" && (
-                <Link href="/admin" onClick={() => setMobileOpen(false)}>
-                  <Button variant="outline" className="w-full gap-2 border-[#0057FF]/40 text-[#0057FF]">
-                    <LayoutDashboard className="w-4 h-4" /> Admin Dashboard
-                  </Button>
-                </Link>
-              )}
-              {!user && (
-                <a href={getLoginUrl()} className="block">
-                  <Button variant="outline" className="w-full gap-2">
-                    <LogIn className="w-4 h-4" /> Sign In
-                  </Button>
-                </a>
-              )}
-              <Link href="/contact-us" onClick={() => setMobileOpen(false)}>
-                <Button className="w-full bg-[#0057FF] hover:bg-[#0041CC] text-white">Request a Demo</Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
     </header>
   );
 }
