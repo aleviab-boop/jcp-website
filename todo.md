@@ -2195,3 +2195,4 @@
 - [x] Fix BlogDetail page hero section white text on light background (text invisible)
 - [x] Fix navbar not hiding when scrolling back up to hero section on homepage
 - [x] Fix visible gap/line between transparent navbar and hero video on hover
+- [x] Fix white rectangle/bar under logo in transparent navbar on hover

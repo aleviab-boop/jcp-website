@@ -395,6 +395,7 @@ export interface NavigationProps {
   activeModule?: 'platform' | 'solutions' | 'resources' | 'developers' | 'edition' | null;
   activeDomain?: string | null;
   logo?: { src: string; alt: string } | ReactNode;
+  darkLogo?: ReactNode;
   navItems?: NavItem[];
   items?: NavItem[];
   sticky?: boolean;

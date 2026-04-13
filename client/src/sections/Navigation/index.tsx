@@ -7,6 +7,7 @@ const F = 'JioTypeW05, sans-serif';
 export function Navigation({
   device = 'desktop',
   logo,
+  darkLogo,
   navItems,
   items,
   sticky = true,
@@ -47,11 +48,14 @@ export function Navigation({
 
   const allItems: NavItem[] = items ?? navItems ?? [];
 
-  const logoEl = isValidElement(logo)
+  const lightLogoEl = isValidElement(logo)
     ? logo
     : logo && typeof logo === 'object' && 'src' in (logo as object)
       ? <img src={(logo as { src: string; alt: string }).src} alt={(logo as { src: string; alt: string }).alt} style={{ height: 28, width: 'auto' }} />
       : null;
+
+  // Use dark logo when navbar is in transparent mode (over hero), otherwise light logo
+  const logoEl = (isTransparent && darkLogo) ? darkLogo : lightLogoEl;
 
   const isActive = (item: NavItem): boolean => {
     if (item.href && location === item.href) return true;
@@ -135,7 +139,7 @@ export function Navigation({
       }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Logo */}
-        <div className="flex-shrink-0">{logoEl}</div>
+        <div className="flex-shrink-0" style={{ transition: 'opacity 0.3s ease' }}>{logoEl}</div>
 
         {/* Desktop nav */}
         <nav className="hidden lg:flex items-center gap-1 flex-1 justify-center">

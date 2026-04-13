@@ -26,6 +26,18 @@ function JcpLogo() {
   );
 }
 
+function JcpLogoDark() {
+  return (
+    <Link href="/" className="flex items-center shrink-0">
+      <img
+        src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo-full-dark_7247525e.webp"
+        alt="Jio Commerce Platform"
+        className="h-9 w-auto"
+      />
+    </Link>
+  );
+}
+
 // ─── Nav items with domain grouping for mega-menu category sidebar ────────────
 const NAV_ITEMS: NavItem[] = [
   {
@@ -123,6 +135,7 @@ export default function JcpNavigation() {
     <>
       <Navigation
         logo={<JcpLogo />}
+        darkLogo={<JcpLogoDark />}
         items={NAV_ITEMS}
         sticky
         transparentHero={isHomepage}
