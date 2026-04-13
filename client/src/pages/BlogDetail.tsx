@@ -91,50 +91,50 @@ export default function BlogDetail() {
       {/* Hero */}
       <section className="relative bg-[#F1F3FE] py-12 md:py-16">
         <div className="container">
-          <Link href="/blog" className="inline-flex items-center text-sm text-white/60 hover:text-white mb-6 gap-1">
+          <Link href="/blog" className="inline-flex items-center text-sm text-[#555] hover:text-[#0057FF] mb-6 gap-1">
             <ArrowLeft className="w-4 h-4" /> Back to Blog
           </Link>
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-4 flex-wrap">
               {post.category && (
-                <span className="text-xs font-medium text-[#0057FF] bg-white/90 px-3 py-1 rounded-full">
+                <span className="text-xs font-medium text-[#0057FF] bg-white/90 px-3 py-1 rounded-full border border-[#0057FF]/20">
                   {post.category}
                 </span>
               )}
               {post.publishedAt && (
-                <span className="text-xs text-white/60 flex items-center gap-1">
+                <span className="text-xs text-[#666] flex items-center gap-1">
                   <Calendar className="w-3 h-3" />
                   {new Date(post.publishedAt).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
                 </span>
               )}
               {post.readTimeMinutes && (
-                <span className="text-xs text-white/60 flex items-center gap-1">
+                <span className="text-xs text-[#666] flex items-center gap-1">
                   <Clock className="w-3 h-3" /> {post.readTimeMinutes} min read
                 </span>
               )}
             </div>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#141414] leading-tight mb-4">
               {post.title}
             </h1>
             {post.excerpt && (
-              <p className="text-lg text-white/70 leading-relaxed">{post.excerpt}</p>
+              <p className="text-lg text-[#555] leading-relaxed">{post.excerpt}</p>
             )}
             <div className="flex items-center gap-4 mt-6">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
-                  <User className="w-4 h-4 text-white" />
+                <div className="w-8 h-8 rounded-full bg-[#0057FF]/10 flex items-center justify-center">
+                  <User className="w-4 h-4 text-[#0057FF]" />
                 </div>
-                <span className="text-sm text-white/80">{post.author || "JioCommerce Team"}</span>
+                <span className="text-sm text-[#333]">{post.author || "JioCommerce Team"}</span>
               </div>
               {post.seoScore && (
                 <div className="flex items-center gap-2">
-                  <div className="h-2 w-16 bg-white/20 rounded-full overflow-hidden">
+                  <div className="h-2 w-16 bg-gray-200 rounded-full overflow-hidden">
                     <div
-                      className={`h-full rounded-full ${post.seoScore >= 70 ? "bg-green-400" : post.seoScore >= 40 ? "bg-yellow-400" : "bg-red-400"}`}
+                      className={`h-full rounded-full ${post.seoScore >= 70 ? "bg-green-500" : post.seoScore >= 40 ? "bg-yellow-500" : "bg-red-500"}`}
                       style={{ width: `${post.seoScore}%` }}
                     />
                   </div>
-                  <span className="text-xs text-white/60">SEO {post.seoScore}/100</span>
+                  <span className="text-xs text-[#666]">SEO {post.seoScore}/100</span>
                 </div>
               )}
             </div>
@@ -208,10 +208,10 @@ export default function BlogDetail() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 md:py-20 text-white">
+      <section className="py-16 md:py-20 bg-[#0057FF]">
         <div className="container text-center">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Want More Insights?</h2>
-          <p className="text-base leading-relaxed text-white/70 mb-8 max-w-2xl mx-auto">
+          <p className="text-base leading-relaxed text-white/80 mb-8 max-w-2xl mx-auto">
             Explore our full library of commerce insights, technology deep-dives, and industry analysis.
           </p>
           <Link href="/blog">
