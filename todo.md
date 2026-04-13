@@ -2199,3 +2199,4 @@
 - [x] Replace white/monochrome logo in transparent navbar with actual coloured logo
 - [x] Fix transparent navbar still showing white/monochrome logo instead of coloured
 - [x] Fix 404 errors for Accept payments, Ship your orders, Grow with analytics links on homepage
+- [x] Fix large empty gap between text and image in mobile view on homepage dark section

@@ -4107,7 +4107,7 @@ function ShopifyPlatformSteps() {
       className="relative overflow-hidden shopify-section-dark"
       style={{ background: "linear-gradient(180deg, #0a0a0f 0%, #111118 100%)" }}
     >
-      <div className="max-w-7xl mx-auto px-6 py-28 lg:py-36">
+      <div className="max-w-7xl mx-auto px-6 py-16 lg:py-36">
         {/* Headline */}
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
@@ -4128,7 +4128,7 @@ function ShopifyPlatformSteps() {
           initial={{ opacity: 0, y: 20 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
-          className="text-center mb-16 max-w-2xl mx-auto"
+          className="text-center mb-8 lg:mb-16 max-w-2xl mx-auto"
           style={{
             fontFamily: 'JioTypeW05, sans-serif',
             fontSize: "clamp(1rem, 1.8vw, 1.125rem)",
@@ -4147,7 +4147,7 @@ function ShopifyPlatformSteps() {
             animate={visible ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
             className="relative flex gap-4 justify-center items-end"
-            style={{ minHeight: 420 }}
+            style={{ minHeight: 'auto' }}
           >
             {/* Background card (prev) */}
             <AnimatePresence mode="popLayout">
