@@ -6,17 +6,64 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Mail, Phone, MapPin, MessageSquare, ArrowRight, CheckCircle2 } from "lucide-react";
+import { MapPin, MessageSquare, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { trpc } from "@/lib/trpc";
+
+const INTEREST_OPTIONS: Record<string, string> = {
+  ecommerce: "eCommerce Platform",
+  instore: "In-Store Commerce",
+  oms: "Order Management",
+  pos: "Omni POS",
+  ai: "AI for Commerce",
+  inventory: "Inventory Management",
+  global: "Global Commerce",
+  other: "Other",
+};
 
 export default function ContactUs() {
   const [submitted, setSubmitted] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [form, setForm] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    company: "",
+    interest: "",
+    message: "",
+  });
+  const [error, setError] = useState<string | null>(null);
+
+  const submitMutation = trpc.demoRequest.submit.useMutation({
+    onSuccess: () => {
+      setSubmitted(true);
+      toast.success("Thank you! We'll be in touch within 24 hours.");
+    },
+    onError: (e) => {
+      setError(e.message);
+      toast.error("Something went wrong. Please try again.");
+    },
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    toast.success("Thank you! We'll be in touch within 24 hours.");
+    setError(null);
+
+    // Build message with area of interest included
+    const interestLabel = form.interest ? INTEREST_OPTIONS[form.interest] || form.interest : "";
+    const messageParts: string[] = [];
+    if (interestLabel) messageParts.push(`Area of Interest: ${interestLabel}`);
+    if (form.message) messageParts.push(form.message);
+
+    submitMutation.mutate({
+      name: `${form.firstName} ${form.lastName}`.trim(),
+      email: form.email,
+      company: form.company,
+      phone: form.phone || undefined,
+      message: messageParts.join("\n\n") || undefined,
+      source: "contact-page",
+    });
   };
 
   return (
@@ -55,28 +102,7 @@ export default function ContactUs() {
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Contact Information</h2>
                 <p className="text-muted-foreground text-sm">Reach out to us through any of these channels. Our team typically responds within 24 hours.</p>
               </div>
-              <Card className="border-border/50">
-                <CardContent className="p-5 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-[#0057FF]/10 flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-[#0057FF]" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium text-foreground text-sm">Email</h3>
-                    <p className="text-sm text-muted-foreground">contact@jiocommerce.io</p>
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="border-border/50">
-                <CardContent className="p-5 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-[#6464FF]/10 flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5 text-[#6464FF]" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium text-foreground text-sm">Phone</h3>
-                    <p className="text-sm text-muted-foreground">+91 22 6200 0000</p>
-                  </div>
-                </CardContent>
-              </Card>
+
               <Card className="border-border/50">
                 <CardContent className="p-5 flex items-start gap-4">
                   <div className="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center shrink-0">
@@ -112,7 +138,7 @@ export default function ContactUs() {
                       </div>
                       <h3 className="text-xl font-semibold text-foreground mb-2">Thank You!</h3>
                       <p className="text-muted-foreground mb-6">We've received your message and will get back to you within 24 hours.</p>
-                      <Button onClick={() => setSubmitted(false)} variant="outline">
+                      <Button onClick={() => { setSubmitted(false); setForm({ firstName: "", lastName: "", email: "", phone: "", company: "", interest: "", message: "" }); setAgreedToTerms(false); }} variant="outline">
                         Send Another Message
                       </Button>
                     </div>
@@ -123,31 +149,31 @@ export default function ContactUs() {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <Label htmlFor="firstName">First Name *</Label>
-                          <Input id="firstName" placeholder="John" required />
+                          <Input id="firstName" placeholder="John" required value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))} />
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="lastName">Last Name *</Label>
-                          <Input id="lastName" placeholder="Doe" required />
+                          <Input id="lastName" placeholder="Doe" required value={form.lastName} onChange={e => setForm(f => ({ ...f, lastName: e.target.value }))} />
                         </div>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <Label htmlFor="email">Work Email *</Label>
-                          <Input id="email" type="email" placeholder="john@company.com" required />
+                          <Input id="email" type="email" placeholder="john@company.com" required value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} />
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="phone">Phone Number</Label>
-                          <Input id="phone" type="tel" placeholder="+91 98765 43210" />
+                          <Input id="phone" type="tel" placeholder="+91 98765 43210" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} />
                         </div>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <Label htmlFor="company">Company Name *</Label>
-                          <Input id="company" placeholder="Your Company" required />
+                          <Input id="company" placeholder="Your Company" required value={form.company} onChange={e => setForm(f => ({ ...f, company: e.target.value }))} />
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="interest">Area of Interest</Label>
-                          <Select>
+                          <Select value={form.interest} onValueChange={v => setForm(f => ({ ...f, interest: v }))}>
                             <SelectTrigger>
                               <SelectValue placeholder="Select an area" />
                             </SelectTrigger>
@@ -166,11 +192,16 @@ export default function ContactUs() {
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="message">Message</Label>
-                        <Textarea id="message" placeholder="Tell us about your requirements..." rows={4} />
+                        <Textarea id="message" placeholder="Tell us about your requirements..." rows={4} value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))} />
                       </div>
                       <div className="rounded-lg border border-[#0057FF]/20 bg-[#EEF0FF] px-4 py-3 text-sm text-[#0057FF] font-medium">
                         For pricing information tailored to your business, please submit this form and a member of our team will be in touch.
                       </div>
+
+                      {error && (
+                        <p className="text-xs text-red-500 bg-red-50 px-3 py-2 rounded-lg">{error}</p>
+                      )}
+
                       {/* T&C checkbox — required per spec */}
                       <label className="flex items-start gap-3 cursor-pointer select-none">
                         <input
@@ -187,8 +218,12 @@ export default function ContactUs() {
                           <a href="/privacy" className="text-[#0057FF] underline hover:no-underline">Privacy Policy</a>
                         </span>
                       </label>
-                      <Button type="submit" disabled={!agreedToTerms} className="w-full bg-[#0057FF] hover:bg-[#0041CC] text-white gap-2 h-11 disabled:opacity-50 disabled:cursor-not-allowed">
-                        Submit Request <ArrowRight className="w-4 h-4" />
+                      <Button type="submit" disabled={!agreedToTerms || submitMutation.isPending} className="w-full bg-[#0057FF] hover:bg-[#0041CC] text-white gap-2 h-11 disabled:opacity-50 disabled:cursor-not-allowed">
+                        {submitMutation.isPending ? (
+                          <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
+                        ) : (
+                          <>Submit Request <ArrowRight className="w-4 h-4" /></>
+                        )}
                       </Button>
                     </form>
                   )}

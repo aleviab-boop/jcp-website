@@ -2201,3 +2201,7 @@
 - [x] Fix 404 errors for Accept payments, Ship your orders, Grow with analytics links on homepage
 - [x] Fix large empty gap between text and image in mobile view on homepage dark section
 - [x] Remove Admin button from navbar (keep /admin route accessible via direct URL)
+
+## Contact Page & Email
+- [x] Remove Email and Phone contact info cards from contact page
+- [x] Set up contact form to email submissions to jcp@gofynd.com
