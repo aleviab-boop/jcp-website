@@ -2208,3 +2208,6 @@
 
 ## Update Log Cleanup
 - [x] Remove 'Auto-synced from Slack #general' tag from Update Log page
+
+## Contact Page Banner
+- [x] Remove Global Offices overlay card from contact page banner
