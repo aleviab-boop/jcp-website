@@ -99,13 +99,7 @@ function AuthCtaSlot({ onDemoOpen }: { onDemoOpen: () => void }) {
   const { user } = useAuth();
   return (
     <div className="flex items-center gap-2 jcp-nav-cta-slot">
-      {user?.role === "admin" ? (
-        <Link href="/admin">
-          <Button variant="outline" size="sm" className="gap-1.5 jcp-nav-admin-btn">
-            <LayoutDashboard className="w-3.5 h-3.5" /> Admin
-          </Button>
-        </Link>
-      ) : !user ? (
+      {!user ? (
         <a href={getLoginUrl()}>
           <Button variant="ghost" size="sm" className="gap-1.5 jcp-nav-signin-btn">
             <LogIn className="w-3.5 h-3.5" /> Sign In
