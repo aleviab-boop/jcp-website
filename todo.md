@@ -2215,3 +2215,4 @@
 
 ## Blog Content
 - [x] Remove broken links from blog post content that redirect to 404
+- [x] Fix BlogDetail crash - Streamdown parser error when rendering HTML content

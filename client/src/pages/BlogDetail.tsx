@@ -4,7 +4,6 @@ import SiteLayout from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
-import { Streamdown } from "streamdown";
 import {
   ArrowLeft,
   Calendar,
@@ -161,9 +160,13 @@ export default function BlogDetail() {
       <section className="py-12 bg-background">
         <div className="container">
           <div className="max-w-3xl mx-auto">
-            <article className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-foreground prose-a:no-underline prose-a:pointer-events-none prose-strong:text-foreground prose-li:text-muted-foreground">
-              <Streamdown>{(post.htmlContent || post.content || "").replace(/<a\s[^>]*>(.*?)<\/a>/gi, "$1")}</Streamdown>
-            </article>
+            <article
+              className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-strong:text-foreground prose-li:text-muted-foreground"
+              dangerouslySetInnerHTML={{
+                __html: (post.htmlContent || post.content || "")
+                  .replace(/<a\s[^>]*>(.*?)<\/a>/gi, "$1")
+              }}
+            />
 
             {/* Tags */}
             {tags.length > 0 && (
