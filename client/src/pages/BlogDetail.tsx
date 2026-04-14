@@ -161,8 +161,8 @@ export default function BlogDetail() {
       <section className="py-12 bg-background">
         <div className="container">
           <div className="max-w-3xl mx-auto">
-            <article className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-[#0057FF] prose-strong:text-foreground prose-li:text-muted-foreground">
-              <Streamdown>{post.htmlContent || post.content || ""}</Streamdown>
+            <article className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-foreground prose-a:no-underline prose-a:pointer-events-none prose-strong:text-foreground prose-li:text-muted-foreground">
+              <Streamdown>{(post.htmlContent || post.content || "").replace(/<a\s[^>]*>(.*?)<\/a>/gi, "$1")}</Streamdown>
             </article>
 
             {/* Tags */}
