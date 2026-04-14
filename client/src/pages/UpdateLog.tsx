@@ -207,25 +207,7 @@ function EntryCard({
         </div>
       </div>
 
-      {/* Footer */}
-      <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
-        <span className="text-xs text-white/35 flex items-center gap-1">
-          <Slack className="w-3 h-3" />
-          Synced from Slack
-        </span>
-        {entry.slackPermalink && (
-          <a
-            href={entry.slackPermalink}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="text-xs text-white/30 hover:text-purple-400 flex items-center gap-1 transition-colors"
-          >
-            <Slack className="w-3 h-3" />
-            Slack
-          </a>
-        )}
-      </div>
+
     </div>
   );
 }
@@ -324,23 +306,7 @@ function EntryModal({
             </div>
           )}
 
-          <div className="flex items-center justify-between pt-2 border-t border-white/5">
-            <span className="text-xs text-white/35 flex items-center gap-1">
-              <Slack className="w-3 h-3" />
-              Synced from Slack #general
-            </span>
-            {entry.slackPermalink && (
-              <a
-                href={entry.slackPermalink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-purple-400 hover:text-purple-300 flex items-center gap-1 transition-colors"
-              >
-                <Slack className="w-3.5 h-3.5" />
-                View in Slack
-              </a>
-            )}
-          </div>
+
         </div>
       </DialogContent>
     </Dialog>
@@ -391,18 +357,13 @@ export default function UpdateLog() {
       {/* Hero */}
       <section className="bg-gradient-to-br from-[#0d1321] via-[#0f1a2e] to-[#0d1321] pt-24 pb-16 border-b border-white/5">
         <div className="max-w-5xl mx-auto px-6 text-center">
-          <div className="inline-flex items-center gap-2 bg-[#4a154b]/20 border border-[#4a154b]/30 rounded-full px-4 py-1.5 mb-6">
-            <Slack className="w-4 h-4 text-[#e01e5a]" />
-            <span className="text-sm text-white/70">
-              Auto-synced from Slack #general
-            </span>
-          </div>
+
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Product Update Log
           </h1>
           <p className="text-white/55 text-lg max-w-2xl mx-auto mb-8">
-            Every release note, feature launch, and platform improvement —
-            sourced directly from our engineering team's Slack announcements.
+            Every release note, feature launch, and platform improvement
+            from our engineering team.
           </p>
 
           {/* Stats */}
@@ -421,7 +382,7 @@ export default function UpdateLog() {
             <div className="w-px h-8 bg-white/10" />
             <div className="text-center">
               <div className="text-2xl font-bold text-[#0ea5e9]">Live</div>
-              <div className="text-white/40">Auto-synced</div>
+              <div className="text-white/40">Updated</div>
             </div>
           </div>
         </div>
@@ -486,16 +447,12 @@ export default function UpdateLog() {
             </div>
           ) : entries.length === 0 ? (
             <div className="text-center py-24">
-              <Slack className="w-12 h-12 text-white/20 mx-auto mb-4" />
+              <Package className="w-12 h-12 text-white/20 mx-auto mb-4" />
               <h3 className="text-white/60 text-lg font-medium mb-2">
                 No release notes yet
               </h3>
               <p className="text-white/35 text-sm mb-4">
-                Sync from Slack to pull the latest release notes from #general.
-              </p>
-              <p className="text-white/25 text-xs">
-                Admins can trigger a sync from Admin Dashboard → Automation →
-                "Sync Slack Release Notes".
+                Check back soon for the latest product updates and release notes.
               </p>
             </div>
           ) : (

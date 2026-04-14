@@ -2205,3 +2205,6 @@
 ## Contact Page & Email
 - [x] Remove Email and Phone contact info cards from contact page
 - [x] Set up contact form to email submissions to jcp@gofynd.com
+
+## Update Log Cleanup
+- [x] Remove 'Auto-synced from Slack #general' tag from Update Log page
