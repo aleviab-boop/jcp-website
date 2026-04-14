@@ -2216,3 +2216,6 @@
 ## Blog Content
 - [x] Remove broken links from blog post content that redirect to 404
 - [x] Fix BlogDetail crash - Streamdown parser error when rendering HTML content
+
+## Scroll Position Restoration
+- [x] Implement scroll position restoration so back navigation returns to the same section on homepage

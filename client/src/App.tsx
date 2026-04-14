@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Route, Switch, useLocation } from "wouter";
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect, useRef, lazy, Suspense } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
@@ -108,12 +108,99 @@ function PageLoader() {
   );
 }
 
-/** Scrolls to the top of the page on every route change. */
+// Module-level flag — survives component unmount/remount and React re-renders
+let __isPopNavigation = false;
+let __popListenerAttached = false;
+
+if (typeof window !== "undefined" && !__popListenerAttached) {
+  window.addEventListener("popstate", () => {
+    __isPopNavigation = true;
+  });
+  __popListenerAttached = true;
+}
+
+/**
+ * Smart scroll management:
+ * - Saves scroll position per route on every scroll (debounced)
+ * - Restores scroll position on back/forward navigation (popstate)
+ * - Scrolls to top on fresh forward navigations (pushState link clicks)
+ */
 function ScrollToTop() {
   const [location] = useLocation();
+  const prevLocation = useRef(location);
+  const restoringScroll = useRef(false);
+
+  // Continuously save scroll position for the current route (debounced)
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    let ticking = false;
+    const saveScroll = () => {
+      if (!restoringScroll.current) {
+        try {
+          sessionStorage.setItem(`scrollPos:${location}`, String(window.scrollY));
+        } catch (_) {}
+      }
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(saveScroll);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [location]);
+
+  // Disable browser's automatic scroll restoration
+  useEffect(() => {
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+  }, []);
+
+  // Handle route changes
+  useEffect(() => {
+    if (prevLocation.current === location) return;
+    prevLocation.current = location;
+
+    const isPop = __isPopNavigation;
+    // Reset the flag for next navigation
+    __isPopNavigation = false;
+    if (isPop) {
+      // Back/forward navigation — restore saved scroll position
+      const saved = sessionStorage.getItem(`scrollPos:${location}`);
+      if (saved) {
+        const y = parseInt(saved, 10);
+        restoringScroll.current = true;
+
+        // Temporarily disable smooth scrolling for instant restoration
+        const html = document.documentElement;
+        const origBehavior = html.style.scrollBehavior;
+        html.style.scrollBehavior = "auto";
+
+        // Aggressively restore scroll position over ~2.5 seconds
+        // The homepage has framer-motion animations that expand DOM height gradually
+        let attempts = 0;
+        const maxAttempts = 30;
+        const interval = setInterval(() => {
+          window.scrollTo(0, y);
+          attempts++;
+          if (attempts >= maxAttempts || Math.abs(window.scrollY - y) < 5) {
+            clearInterval(interval);
+            html.style.scrollBehavior = origBehavior;
+            restoringScroll.current = false;
+          }
+        }, 80);
+
+        // Also do an immediate scroll
+        window.scrollTo(0, y);
+      }
+    } else {
+      // Fresh forward navigation — scroll to top
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [location]);
+
   return null;
 }
 
