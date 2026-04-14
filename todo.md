@@ -2211,3 +2211,4 @@
 
 ## Contact Page Banner
 - [x] Remove Global Offices overlay card from contact page banner
+- [x] Lighten the dark gradient overlay on contact page banner

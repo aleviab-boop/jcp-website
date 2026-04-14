@@ -77,7 +77,7 @@ export default function ContactUs() {
       />
       <div
         className="absolute inset-0"
-        style={{ background: "linear-gradient(to right, rgba(10,15,40,0.97) 0%, rgba(10,15,40,0.88) 38%, rgba(10,15,40,0.55) 60%, rgba(10,15,40,0.15) 100%)" }}
+        style={{ background: "linear-gradient(to right, rgba(10,15,40,0.85) 0%, rgba(10,15,40,0.6) 38%, rgba(10,15,40,0.3) 60%, rgba(10,15,40,0.05) 100%)" }}
         aria-hidden="true"
       />
         <div className="container text-center">
