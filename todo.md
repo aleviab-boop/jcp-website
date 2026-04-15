@@ -2219,3 +2219,7 @@
 
 ## Scroll Position Restoration
 - [x] Implement scroll position restoration so back navigation returns to the same section on homepage
+
+## Case Studies Page Scrolling Bug
+- [x] Fix case studies page layout issue - content cut off with large empty gaps while scrolling
+- [x] Implement deck-of-cards stacking scroll effect for case studies where cards stack on each other while scrolling
