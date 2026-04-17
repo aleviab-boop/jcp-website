@@ -2342,3 +2342,6 @@
 - [x] Upload new images to CDN and update blog posts in database
 - [x] Remove objectPosition hack since new images will fill properly
 - [x] Verify images display correctly on homepage and /blog page
+## Blog Card Rounded Corners (Apr 17)
+- [x] Add rounded top corners to blog card image containers on homepage
+- [x] Add rounded top corners to blog card image containers on /blog page

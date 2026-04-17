@@ -31,6 +31,14 @@ describe('Blog tile aspect ratio improvements', () => {
     // The old pattern should be removed
     expect(blogSrc).not.toContain("objectFit: \"contain\"");
   });
+
+  it('Homepage blog cards should have rounded top corners', () => {
+    expect(homeSrc).toContain('rounded-t-xl');
+  });
+
+  it('Blog page grid cards should have rounded top corners', () => {
+    expect(blogSrc).toContain('rounded-t-xl');
+  });
 });
 
 describe('Keyboard navigation for navbar dropdowns', () => {
