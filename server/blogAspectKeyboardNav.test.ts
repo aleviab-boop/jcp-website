@@ -32,12 +32,12 @@ describe('Blog tile aspect ratio improvements', () => {
     expect(blogSrc).not.toContain("objectFit: \"contain\"");
   });
 
-  it('Homepage blog cards should have rounded top corners', () => {
-    expect(homeSrc).toContain('rounded-t-xl');
+  it('Homepage blog cards should have fully rounded corners', () => {
+    expect(homeSrc).toContain('rounded-xl');
   });
 
-  it('Blog page grid cards should have rounded top corners', () => {
-    expect(blogSrc).toContain('rounded-t-xl');
+  it('Blog page grid cards should have fully rounded corners', () => {
+    expect(blogSrc).toContain('rounded-xl');
   });
 });
 

@@ -191,7 +191,7 @@ export default function Blog() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {gridPosts.map((post: any) => (
                   <Link key={post.id} href={`/blog/${post.slug}`}>
-                    <Card className="group hover:shadow-lg transition-all duration-300 !border-0 rounded-t-xl !rounded-b-none overflow-hidden cursor-pointer h-full !p-0 !gap-0" style={{ boxShadow: 'none' }}>
+                    <Card className="group hover:shadow-lg transition-all duration-300 !border-0 rounded-xl overflow-hidden cursor-pointer h-full !p-0 !gap-0" style={{ boxShadow: 'none' }}>
                       <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 overflow-hidden relative rounded-t-xl" style={{ height: '220px' }}>
                         {post.featuredImageUrl ? (
                           <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300"  />

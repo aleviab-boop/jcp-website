@@ -2345,3 +2345,4 @@
 ## Blog Card Rounded Corners (Apr 17)
 - [x] Add rounded top corners to blog card image containers on homepage
 - [x] Add rounded top corners to blog card image containers on /blog page
+- [x] Add rounded bottom corners to blog cards (full rounded-xl on entire card) on homepage and /blog page
