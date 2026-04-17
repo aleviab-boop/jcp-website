@@ -5407,7 +5407,7 @@ export default function Home() {
           {/* Main hero content */}
           <div className="max-w-2xl flex-1 flex flex-col justify-center">
             {/* Eyebrow badge */}
-            <a href="https://jiocommerce-v2.webflow.io/editions/edition-2026" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.jiocommerce.io/editions/2026" target="_blank" rel="noopener noreferrer">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -5467,7 +5467,7 @@ export default function Home() {
                 </motion.div>
               </MagneticButton>
               <MagneticButton strength={0.3}>
-                <a href="https://jiocommerce-v2.webflow.io/editions/2025" target="_blank" rel="noopener noreferrer"
+                <a href="https://www.jiocommerce.io/editions/2025" target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full border text-sm font-semibold transition-colors hover:bg-white/10"
                   style={{ borderColor: 'rgba(255,255,255,0.4)', color: '#FFFFFF' }}
                 >
