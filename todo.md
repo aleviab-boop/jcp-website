@@ -2232,3 +2232,7 @@
 ## Navigation Editions Links Fix
 - [x] Fix Editions 2024 and 2025 links in header navigation dropdown - showing error when clicked
 - [x] Convert all external jiocommerce.io/editions links to internal routes across all components (SiteHeader, SiteFooter, JcpFooter, JcpNavigation, Editions, Home)
+
+## Remove Webflow/V2 URLs
+- [x] Remove all remaining Webflow/V2 external URLs from codebase
+- [x] Ensure all Editions links use internal routes without webflow or V2 references

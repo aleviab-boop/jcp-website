@@ -5407,7 +5407,7 @@ export default function Home() {
           {/* Main hero content */}
           <div className="max-w-2xl flex-1 flex flex-col justify-center">
             {/* Eyebrow badge */}
-            <a href="https://jiocommerce-v2.webflow.io/editions/playground" target="_blank" rel="noopener noreferrer">
+            <Link href="/editions">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -5420,7 +5420,7 @@ export default function Home() {
                 </motion.div>
                 <span className="text-sm font-semibold">Introducing JCP 2026 Edition</span>
               </motion.div>
-            </a>
+            </Link>
 
             {/* Hero headline — white text for video bg */}
             <motion.h1
