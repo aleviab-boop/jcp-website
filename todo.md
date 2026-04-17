@@ -2239,3 +2239,9 @@
 
 ## Editions Links to Webflow Pages
 - [x] Update all Editions links to open original Webflow pages as external links (2026, 2025, 2024)
+
+## Editions Server-Side Redirects
+- [x] Add server-side 302 redirects: /editions/2024 → Webflow, /editions/2025 → Webflow, /editions/2026 → Webflow
+- [x] Remove internal Editions 2024/2025 React routes from App.tsx
+- [x] Update all Editions links across the site to use https://www.jiocommerce.io/editions/YEAR URLs
+- [x] Test redirects work correctly

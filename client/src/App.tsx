@@ -56,8 +56,7 @@ const EndlessAisle = lazy(() => import("./pages/EndlessAisle"));
 const CoPilot = lazy(() => import("./pages/CoPilot"));
 
 // Resources
-const Editions2025 = lazy(() => import("./pages/Editions2025"));
-const Editions2024 = lazy(() => import("./pages/Editions2024"));
+// Editions2025 and Editions2024 removed — server-side redirects to Webflow pages
 const ProfessionalServices = lazy(() => import("./pages/ProfessionalServices"));
 
 // AI Engine
@@ -258,10 +257,7 @@ function Router() {
           <Route path="/co-pilot" component={CoPilot} />
 
           {/* Resources */}
-          <Route path="/editions-2025" component={Editions2025} />
-          <Route path="/editions/2025" component={Editions2025} />
-          <Route path="/editions-2024" component={Editions2024} />
-          <Route path="/editions/2024" component={Editions2024} />
+          {/* Editions 2024/2025/2026 handled by server-side redirects to Webflow */}
           <Route path="/professional-services" component={ProfessionalServices} />
 
           {/* AI Engine */}

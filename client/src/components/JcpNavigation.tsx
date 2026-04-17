@@ -87,9 +87,9 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: "Editions",
     children: [
-      { label: "Editions 2026", href: "https://jiocommerce-v2.webflow.io/editions/edition-2026", description: "Explore the 2026 edition playground", icon: <Calendar className="w-4 h-4" />, external: true },
-      { label: "Editions 2025", href: "https://jiocommerce-v2.webflow.io/editions/2025", description: "Latest product updates & launches", icon: <Calendar className="w-4 h-4" />, external: true },
-      { label: "Editions 2024", href: "https://jiocommerce-v2.webflow.io/editions/2024", description: "Previous year highlights", icon: <Calendar className="w-4 h-4" />, external: true },
+      { label: "Editions 2026", href: "https://www.jiocommerce.io/editions/2026", description: "Explore the 2026 edition playground", icon: <Calendar className="w-4 h-4" />, external: true },
+      { label: "Editions 2025", href: "https://www.jiocommerce.io/editions/2025", description: "Latest product updates & launches", icon: <Calendar className="w-4 h-4" />, external: true },
+      { label: "Editions 2024", href: "https://www.jiocommerce.io/editions/2024", description: "Previous year highlights", icon: <Calendar className="w-4 h-4" />, external: true },
     ],
   },
 ];

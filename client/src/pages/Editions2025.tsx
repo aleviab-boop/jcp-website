@@ -273,7 +273,7 @@ export default function Editions2025() {
                   Request a Demo <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
-              <a href="https://jiocommerce-v2.webflow.io/editions/2024" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.jiocommerce.io/editions/2024" target="_blank" rel="noopener noreferrer">
                 <Button variant="outline" className="border-white/30 text-white hover:bg-white/10 bg-transparent h-12 px-6">
                   View Editions 2024
                 </Button>
@@ -445,7 +445,7 @@ export default function Editions2025() {
                 Request a Demo <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
-            <a href="https://jiocommerce-v2.webflow.io/editions/2024" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.jiocommerce.io/editions/2024" target="_blank" rel="noopener noreferrer">
               <Button variant="outline" className="border-white/30 text-white hover:bg-white/10 bg-transparent h-12 px-6">
                 View Editions 2024
               </Button>
