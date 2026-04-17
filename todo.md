@@ -2273,3 +2273,6 @@
 - [x] Improve blog tile image aspect ratio on homepage — changed to 16/9 with object-cover
 - [x] Improve blog tile image aspect ratio on blog page — featured post and grid cards now use 16/9 with absolute-positioned object-cover images
 - [x] Add keyboard navigation to navbar dropdowns — ArrowLeft/Right to move between items, ArrowDown/Enter/Space to open, Escape to close, ArrowUp/Down inside mega-menu to cycle items, ARIA roles added
+
+## Blog Tile White Space Fix (Apr 17)
+- [x] Fix white space above blog images in homepage blog tiles — added !p-0 !gap-0 to Card and fixed border-radius
