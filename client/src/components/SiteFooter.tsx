@@ -26,8 +26,8 @@ const FOOTER_LINKS = {
     { label: "Case Studies", href: "/case-studies" },
     { label: "Architecture", href: "/architecture" },
     { label: "Professional Services", href: "/professional-services" },
-    { label: "Editions 2025", href: "https://www.jiocommerce.io/editions/2025", external: true },
-    { label: "Editions 2024", href: "https://www.jiocommerce.io/editions/2024", external: true },
+    { label: "Editions 2025", href: "/editions/2025" },
+    { label: "Editions 2024", href: "/editions/2024" },
     { label: "Status", href: "/status" },
   ],
   Company: [

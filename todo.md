@@ -2228,3 +2228,7 @@
 - [x] Fix 404 error on /editions/2024 route
 - [x] Fix 404 error on /editions/2025 route
 - [x] Provide smoke testing checklist for the new website
+
+## Navigation Editions Links Fix
+- [x] Fix Editions 2024 and 2025 links in header navigation dropdown - showing error when clicked
+- [x] Convert all external jiocommerce.io/editions links to internal routes across all components (SiteHeader, SiteFooter, JcpFooter, JcpNavigation, Editions, Home)

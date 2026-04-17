@@ -58,8 +58,8 @@ const NAV_ITEMS = {
     icon: Calendar,
     items: [
       { label: "Editions 2026", href: "https://jiocommerce-v2.webflow.io/editions/playground", icon: Calendar, desc: "Explore the 2026 edition playground", external: true },
-      { label: "Editions 2025", href: "https://www.jiocommerce.io/editions/2025", icon: Calendar, desc: "Latest product updates & launches", external: true },
-      { label: "Editions 2024", href: "https://www.jiocommerce.io/editions/2024", icon: Calendar, desc: "Previous year highlights", external: true },
+      { label: "Editions 2025", href: "/editions/2025", icon: Calendar, desc: "Latest product updates & launches" },
+      { label: "Editions 2024", href: "/editions/2024", icon: Calendar, desc: "Previous year highlights" },
     ],
   },
 };
