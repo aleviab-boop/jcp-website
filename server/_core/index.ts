@@ -49,18 +49,6 @@ async function startServer() {
       createContext,
     })
   );
-  // Editions redirects to Webflow pages (302 temporary)
-  // MUST be registered before Vite/static middleware to take priority
-  app.get("/editions/2024", (_req, res) => {
-    res.redirect(302, "https://jiocommerce-v2.webflow.io/editions/2024");
-  });
-  app.get("/editions/2025", (_req, res) => {
-    res.redirect(302, "https://jiocommerce-v2.webflow.io/editions/2025");
-  });
-  app.get("/editions/2026", (_req, res) => {
-    res.redirect(302, "https://jiocommerce-v2.webflow.io/editions/edition-2026");
-  });
-
   // development mode uses Vite, production mode uses static files
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);
