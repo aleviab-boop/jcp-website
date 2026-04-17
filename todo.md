@@ -2323,3 +2323,8 @@
 
 ## Blog Card Image Overflow Fix (Apr 17)
 - [x] Fix blog card images overflowing their containers - removed card border (!border-0) so images are flush with card edges, replaced with subtle box-shadow
+
+## Blog Card Image Border Removal (Apr 17)
+- [x] Remove rounded corners from blog card image containers on homepage
+- [x] Remove rounded corners from blog card image containers on /blog page
+- [x] Ensure images display fully edge-to-edge with no visible frame/border

@@ -5776,8 +5776,8 @@ export default function Home() {
               >
                 <Link href={post.slug ? `/blog/${post.slug}` : "/blog"}>
                   <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
-                    <Card className="group liquis-card overflow-hidden cursor-pointer h-full !p-0 !gap-0 !border-0" style={{ background: "#FFFFFF", boxShadow: "0 2px 12px rgba(0,87,255,0.06), 0 1px 3px rgba(0,0,0,0.06)", borderRadius: "1rem", transition: "box-shadow 0.3s ease, transform 0.3s ease" }}>
-                      <div className="overflow-hidden relative" style={{ background: "#0a0a1a", aspectRatio: "16/9", borderRadius: "1rem 1rem 0 0" }}>
+                    <Card className="group liquis-card overflow-hidden cursor-pointer h-full !p-0 !gap-0 !border-0 !rounded-none" style={{ background: "#FFFFFF", boxShadow: "none", transition: "box-shadow 0.3s ease, transform 0.3s ease" }}>
+                      <div className="overflow-hidden relative" style={{ background: "#0a0a1a", aspectRatio: "16/9" }}>
                         {post.featuredImageUrl ? (
                           <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover block transition-transform duration-700 ease-out group-hover:scale-105" style={{ position: 'absolute', inset: 0 }} />
                         ) : (

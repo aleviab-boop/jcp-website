@@ -139,9 +139,9 @@ export default function Blog() {
               {/* Featured Post */}
               {featured && (
                 <Link href={`/blog/${featured.slug}`}>
-                  <Card className="mb-8 overflow-hidden !border-0 hover:shadow-lg transition-all group cursor-pointer !p-0 !gap-0" style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06)' }}>
+                  <Card className="mb-8 overflow-hidden !border-0 !rounded-none hover:shadow-lg transition-all group cursor-pointer !p-0 !gap-0" style={{ boxShadow: 'none' }}>
                     <div className="grid md:grid-cols-2">
-                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 overflow-hidden relative" style={{ aspectRatio: '16/9', borderRadius: '0.75rem 0.75rem 0 0' }}>
+                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 overflow-hidden relative" style={{ aspectRatio: '16/9' }}>
                         {featured.featuredImageUrl ? (
                           <img src={featured.featuredImageUrl} alt={featured.title} className="absolute inset-0 w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300" />
                         ) : (
@@ -191,8 +191,8 @@ export default function Blog() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {gridPosts.map((post: any) => (
                   <Link key={post.id} href={`/blog/${post.slug}`}>
-                    <Card className="group hover:shadow-lg transition-all duration-300 !border-0 overflow-hidden cursor-pointer h-full !p-0 !gap-0" style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06)' }}>
-                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 overflow-hidden relative" style={{ aspectRatio: '16/9', borderRadius: '0.75rem 0.75rem 0 0' }}>
+                    <Card className="group hover:shadow-lg transition-all duration-300 !border-0 !rounded-none overflow-hidden cursor-pointer h-full !p-0 !gap-0" style={{ boxShadow: 'none' }}>
+                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 overflow-hidden relative" style={{ aspectRatio: '16/9' }}>
                         {post.featuredImageUrl ? (
                           <img src={post.featuredImageUrl} alt={post.title} className="absolute inset-0 w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300" />
                         ) : (
