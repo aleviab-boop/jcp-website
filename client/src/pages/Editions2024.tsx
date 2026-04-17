@@ -233,7 +233,7 @@ export default function Editions2024() {
               Unlock the full potential of your business. Step into the future and transform your retail journey with Jio Commerce Platform's remarkable expansion.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="https://www.jiocommerce.io/editions/2025" target="_blank" rel="noopener noreferrer">
+              <a href="https://jiocommerce-v2.webflow.io/editions/2025" target="_blank" rel="noopener noreferrer">
                 <Button className="bg-yellow-500 hover:bg-yellow-500/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
                   See Editions 2025 <ArrowRight className="w-4 h-4" />
                 </Button>
@@ -396,7 +396,7 @@ export default function Editions2024() {
             See what we've built in 2025 — even more AI, global expansion, and commerce innovation.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="https://www.jiocommerce.io/editions/2025" target="_blank" rel="noopener noreferrer">
+            <a href="https://jiocommerce-v2.webflow.io/editions/2025" target="_blank" rel="noopener noreferrer">
               <Button className="bg-yellow-500 hover:bg-yellow-500/90 text-black gap-2 shadow-lg h-12 px-6 font-semibold">
                 Editions 2025 <ArrowRight className="w-4 h-4" />
               </Button>
