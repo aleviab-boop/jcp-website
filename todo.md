@@ -2337,3 +2337,8 @@
 - [x] Increased homepage card image height from 220px to 240px for better coverage
 - [x] Applied objectPosition fix to Blog.tsx featured post and grid cards
 - [x] Updated vitest tests (104 passing)
+## Blog Images Regeneration - Two-Shade Fix (Apr 17)
+- [x] Regenerate all blog post images in 16:9 landscape format (no two-tone dark bands)
+- [x] Upload new images to CDN and update blog posts in database
+- [x] Remove objectPosition hack since new images will fill properly
+- [x] Verify images display correctly on homepage and /blog page
