@@ -1,4 +1,4 @@
-import React, { useState, useEffect, isValidElement } from 'react';
+import React, { useState, useEffect, useRef, useCallback, isValidElement } from 'react';
 import { useLocation } from 'wouter';
 import type { NavigationProps, NavItem } from '../types';
 
@@ -24,6 +24,30 @@ export function Navigation({
   const [mobileOpenLabel, setMobileOpenLabel] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [hovered, setHovered] = useState(false);
+
+  // Hover-to-open: debounced close timer to prevent flickering
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelCloseTimer = useCallback(() => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const startCloseTimer = useCallback(() => {
+    cancelCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      setOpenLabel(null);
+      setActiveDomain(null);
+      closeTimerRef.current = null;
+    }, 180);
+  }, [cancelCloseTimer]);
+
+  // Cleanup timer on unmount
+  useEffect(() => {
+    return () => { cancelCloseTimer(); };
+  }, [cancelCloseTimer]);
 
   useEffect(() => {
     const h = () => {
@@ -172,14 +196,26 @@ export function Navigation({
               <button
                 key={item.label}
                 type="button"
+                onMouseEnter={() => {
+                  if (!hasDrop) return;
+                  cancelCloseTimer();
+                  if (openLabel !== item.label) {
+                    setActiveDomain(null);
+                    setOpenLabel(item.label);
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (!hasDrop) return;
+                  startCloseTimer();
+                }}
                 onClick={() => {
                   if (!hasDrop) return;
                   if (isOpen) {
-                    // Clicking the same item again — close it
+                    cancelCloseTimer();
                     setOpenLabel(null);
                     setActiveDomain(null);
                   } else {
-                    // Switching to a different item — reset activeDomain so effectiveActiveDomain picks the new first category
+                    cancelCloseTimer();
                     setActiveDomain(null);
                     setOpenLabel(item.label);
                   }
@@ -241,7 +277,8 @@ export function Navigation({
         <div
           className="hidden lg:block border-t"
           style={{ borderColor: 'rgba(255,255,255,0.4)', background: 'rgba(255,255,255,0.6)', backdropFilter: 'blur(24px) saturate(1.5)', WebkitBackdropFilter: 'blur(24px) saturate(1.5)', boxShadow: '0 16px 48px rgba(0,87,255,0.08), inset 0 1px 0 rgba(255,255,255,0.7)' }}
-          onMouseLeave={() => { setOpenLabel(null); setActiveDomain(null); }}
+          onMouseEnter={() => { cancelCloseTimer(); }}
+          onMouseLeave={() => { startCloseTimer(); }}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex" style={{ minHeight: 280 }}>
 

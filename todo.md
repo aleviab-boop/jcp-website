@@ -2262,3 +2262,9 @@
 
 ## Navbar Dropdown Switch Fix (Apr 17)
 - [x] Fix clicking from one navbar dropdown to another requires double-click — reset activeDomain to null when switching items so effectiveActiveDomain picks the new first category
+
+## Navbar Hover-to-Open (Apr 17)
+- [x] Implement hover-to-open for desktop navbar dropdowns (replace click-only)
+- [x] Add debounced close delay (180ms) to prevent flickering when moving between items
+- [x] Keep click behavior as fallback for accessibility
+- [x] Ensure mobile menu still uses tap/click only
