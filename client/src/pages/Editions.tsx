@@ -11,12 +11,29 @@ const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
 const EDITIONS = [
   {
+    year: "2026",
+    tag: "New",
+    tagColor: "#0057FF",
+    tagBg: "#EEF0FF",
+    href: "/editions/2026",
+    headline: "The Playground — AI-Native Commerce Reimagined.",
+    summary: "JCP 2026 introduces an immersive interactive experience across six pillars: Storefront, Payments, Intelligence, Security, Build, and Engagement. Explore the future of AI-native commerce.",
+    date: "Coming 2026",
+    highlights: [
+      { icon: Brain, label: "Intelligence", desc: "AI-native commerce intelligence powering every decision from demand forecasting to personalised journeys." },
+      { icon: ShoppingCart, label: "Storefront", desc: "Next-gen storefront experiences with immersive 3D product visualisation and spatial commerce." },
+      { icon: Sparkles, label: "Engagement", desc: "Hyper-personalised customer engagement powered by real-time behavioural AI and predictive analytics." },
+      { icon: Layers, label: "Build", desc: "Composable commerce architecture with visual builders, low-code extensions, and instant deployments." },
+    ],
+    gradient: "from-[#0057FF] to-[#3635F1]",
+    bgPattern: "radial-gradient(ellipse at 80% 20%, rgba(54,53,241,0.15) 0%, transparent 60%)",
+  },
+  {
     year: "2025",
     tag: "Latest",
     tagColor: "#0057FF",
     tagBg: "#EEF0FF",
-    href: "https://jiocommerce-v2.webflow.io/editions/2025",
-    external: true,
+    href: "/editions/2025",
     headline: "Sell Everywhere. Fulfil Intelligently. Grow with AI.",
     summary: "The most ambitious JCP release yet — 150+ new capabilities spanning Gen AI catalog enrichment, multi-region global commerce, real-time inventory intelligence, and the new AI Commerce Engine.",
     date: "Released January 2025",
@@ -34,8 +51,7 @@ const EDITIONS = [
     tag: "Previous",
     tagColor: "#6B7280",
     tagBg: "#F3F4F6",
-    href: "https://jiocommerce-v2.webflow.io/editions/2024",
-    external: true,
+    href: "/editions/2024",
     headline: "The Unified Commerce Foundation.",
     summary: "JCP 2024 established the core unified commerce platform — bringing together omnichannel retail, order management, catalog, warehouse, and in-store operations under one architecture.",
     date: "Released January 2024",
@@ -114,19 +130,7 @@ export default function Editions() {
                     JCP {ed.year}
                   </h2>
                 </div>
-{(ed as { external?: boolean }).external ? (
-                  <a href={ed.href} target="_blank" rel="noopener noreferrer">
-                    <motion.button
-                      whileHover={{ scale: 1.04 }}
-                      whileTap={{ scale: 0.97 }}
-                      className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all"
-                      style={{ background: `linear-gradient(135deg, ${ed.gradient.replace("from-[", "").replace("] to-[", ", ").replace("]", "")})` }}
-                    >
-                      Explore Edition <ArrowRight />
-                    </motion.button>
-                  </a>
-                ) : (
-                  <Link href={ed.href}>
+<Link href={ed.href}>
                     <motion.button
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.97 }}
@@ -136,7 +140,6 @@ export default function Editions() {
                       Explore Edition <ArrowRight />
                     </motion.button>
                   </Link>
-                )}
               </div>
               <p className="text-gray-600 text-base leading-relaxed max-w-2xl">{ed.summary}</p>
             </div>
@@ -157,17 +160,11 @@ export default function Editions() {
             {/* Footer CTA */}
             <div className="px-8 py-5 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
               <span className="text-sm text-gray-500">Full release notes, demos, and changelogs inside</span>
-{(ed as { external?: boolean }).external ? (
-                <a href={ed.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold flex items-center gap-1.5 hover:gap-2.5 transition-all" style={{ color: ed.tagColor }}>
-                  View full edition <ArrowRight />
-                </a>
-              ) : (
-                <Link href={ed.href}>
+<Link href={ed.href}>
                   <button className="text-sm font-semibold flex items-center gap-1.5 hover:gap-2.5 transition-all" style={{ color: ed.tagColor }}>
                     View full edition <ArrowRight />
                   </button>
                 </Link>
-              )}
             </div>
           </motion.div>
         ))}

@@ -2279,3 +2279,11 @@
 
 ## Address Update (Apr 17)
 - [x] Update address on Contact Us page to: Fynd, WeWork Vijay Diamond, Cross Rd B, M.I.D.C, Ajit Nagar, Kondivita, Andheri East, Mumbai, Maharashtra 400093
+
+## Editions Internal Routing (Apr 17)
+- [x] Replace external Webflow Editions links with internal /editions/:year routes
+- [x] Create Editions 2026 page at /editions/2026 (iframe embedding Webflow playground)
+- [x] Update all Editions links across navbar, footer, homepage, and cross-edition pages
+- [x] Add 2026 entry to Editions index page
+- [x] Remove external: true flags and target="_blank" from all Editions links
+- [x] Vitest tests passing (103 tests across 12 files)

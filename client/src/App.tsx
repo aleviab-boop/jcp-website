@@ -56,6 +56,7 @@ const EndlessAisle = lazy(() => import("./pages/EndlessAisle"));
 const CoPilot = lazy(() => import("./pages/CoPilot"));
 
 // Resources
+const Editions2026 = lazy(() => import("./pages/Editions2026"));
 const Editions2025 = lazy(() => import("./pages/Editions2025"));
 const Editions2024 = lazy(() => import("./pages/Editions2024"));
 const ProfessionalServices = lazy(() => import("./pages/ProfessionalServices"));
@@ -258,6 +259,8 @@ function Router() {
           <Route path="/co-pilot" component={CoPilot} />
 
           {/* Resources */}
+          <Route path="/editions/2026" component={Editions2026} />
+          <Route path="/editions-2026" component={Editions2026} />
           <Route path="/editions-2025" component={Editions2025} />
           <Route path="/editions/2025" component={Editions2025} />
           <Route path="/editions-2024" component={Editions2024} />
