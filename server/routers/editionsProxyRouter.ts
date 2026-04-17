@@ -141,7 +141,8 @@ export function registerEditionsProxyRoutes(app: Router) {
     try {
       const html = await fetchWebflowPage(webflowPath);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=300"); // 5 min browser cache
+      // Cache for 5 min in browser, allow CDN to serve stale while revalidating
+      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
       // Remove X-Frame-Options to allow same-origin iframe embedding
       res.removeHeader("X-Frame-Options");
       res.send(html);

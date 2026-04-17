@@ -2300,3 +2300,15 @@
 - [x] Kept html { display: block !important } to override Webflow IX2 initial state
 - [x] All 3 Editions pages rendering correctly: 2024 (dark theme), 2025 (bento grid), 2026 (3D playground)
 - [x] Vitest tests passing (104 tests across 12 files)
+
+## Editions "refused to connect" on Production (Apr 17)
+- [x] Fix iframe still pointing to Webflow URL directly instead of proxy endpoint on production (was browser cache of old deployment)
+- [x] Verify all 3 Editions pages load correctly on jiocommerce.io
+
+## Caching Investigation (Apr 17)
+- [x] Audit server-side caching: editions proxy in-memory cache, API response headers, static asset headers
+- [x] Audit client-side caching: service workers, SPA routing cache, browser cache headers
+- [x] Audit Cloudflare/CDN caching behavior for HTML pages vs API routes
+- [x] Fix: Added chunk load error auto-recovery in ErrorBoundary (auto-reload on stale deployment chunks)
+- [x] Fix: Added stale-while-revalidate to editions proxy Cache-Control header
+- [x] Verified: No service workers, HTML pages have no-cache headers, hashed assets have long cache (correct)
