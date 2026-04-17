@@ -2320,3 +2320,6 @@
 
 ## Homepage JCP 2026 Edition Button Fix (Apr 17)
 - [x] Fix "Introducing JCP 2026 Edition" button to link to /editions/2026 (was pointing to webflow.io)
+
+## Blog Card Image Overflow Fix (Apr 17)
+- [x] Fix blog card images overflowing their containers - removed card border (!border-0) so images are flush with card edges, replaced with subtle box-shadow
