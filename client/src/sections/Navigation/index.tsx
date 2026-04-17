@@ -172,7 +172,18 @@ export function Navigation({
               <button
                 key={item.label}
                 type="button"
-                onClick={() => hasDrop ? setOpenLabel(isOpen ? null : item.label) : undefined}
+                onClick={() => {
+                  if (!hasDrop) return;
+                  if (isOpen) {
+                    // Clicking the same item again — close it
+                    setOpenLabel(null);
+                    setActiveDomain(null);
+                  } else {
+                    // Switching to a different item — reset activeDomain so effectiveActiveDomain picks the new first category
+                    setActiveDomain(null);
+                    setOpenLabel(item.label);
+                  }
+                }}
                 className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium"
                 style={{
                   background: active || isOpen ? navActiveBg : 'transparent',
