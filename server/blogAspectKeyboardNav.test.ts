@@ -7,21 +7,24 @@ const blogSrc = readFileSync(resolve(__dirname, '../client/src/pages/Blog.tsx'),
 const navSrc = readFileSync(resolve(__dirname, '../client/src/sections/Navigation/index.tsx'), 'utf-8');
 
 describe('Blog tile aspect ratio improvements', () => {
-  it('Homepage blog tiles should use 16/9 aspect ratio', () => {
-    // The blog card image container should have aspectRatio: '16/9'
-    expect(homeSrc).toContain("aspectRatio: \"16/9\"");
+  it('Homepage blog tiles should use fixed height for full container fill', () => {
+    // The blog card image container should use a fixed height with object-cover
+    expect(homeSrc).toContain('object-cover');
+    expect(homeSrc).toContain('height: "220px"');
   });
 
   it('Homepage blog tile images should use object-cover', () => {
     expect(homeSrc).toContain('object-cover');
   });
 
-  it('Blog page featured post should use 16/9 aspect ratio', () => {
-    expect(blogSrc).toContain("aspectRatio: '16/9'");
+  it('Blog page featured post should use fixed height for full container fill', () => {
+    expect(blogSrc).toContain('object-cover');
+    expect(blogSrc).toContain("minHeight: '280px'");
   });
 
-  it('Blog page grid card images should use object-cover with absolute positioning', () => {
-    expect(blogSrc).toContain('absolute inset-0 w-full h-full object-cover');
+  it('Blog page grid card images should use object-cover with fixed height', () => {
+    expect(blogSrc).toContain('object-cover');
+    expect(blogSrc).toContain("height: '220px'");
   });
 
   it('Blog page grid cards should not use h-auto with object-fit contain', () => {

@@ -141,9 +141,9 @@ export default function Blog() {
                 <Link href={`/blog/${featured.slug}`}>
                   <Card className="mb-8 overflow-hidden !border-0 !rounded-none hover:shadow-lg transition-all group cursor-pointer !p-0 !gap-0" style={{ boxShadow: 'none' }}>
                     <div className="grid md:grid-cols-2">
-                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 overflow-hidden relative" style={{ aspectRatio: '16/9' }}>
+                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 overflow-hidden relative" style={{ minHeight: '280px' }}>
                         {featured.featuredImageUrl ? (
-                          <img src={featured.featuredImageUrl} alt={featured.title} className="absolute inset-0 w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300" />
+                          <img src={featured.featuredImageUrl} alt={featured.title} className="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300" style={{ minHeight: '280px' }} />
                         ) : (
                           <div className="absolute inset-0 flex items-center justify-center"><BarChart3 className="w-16 h-16 text-[#0057FF]/30" /></div>
                         )}
@@ -192,9 +192,9 @@ export default function Blog() {
                 {gridPosts.map((post: any) => (
                   <Link key={post.id} href={`/blog/${post.slug}`}>
                     <Card className="group hover:shadow-lg transition-all duration-300 !border-0 !rounded-none overflow-hidden cursor-pointer h-full !p-0 !gap-0" style={{ boxShadow: 'none' }}>
-                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 overflow-hidden relative" style={{ aspectRatio: '16/9' }}>
+                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 overflow-hidden relative" style={{ height: '220px' }}>
                         {post.featuredImageUrl ? (
-                          <img src={post.featuredImageUrl} alt={post.title} className="absolute inset-0 w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300" />
+                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300" />
                         ) : (
                           <div className="absolute inset-0 flex items-center justify-center"><BarChart3 className="w-10 h-10 text-[#0057FF]/20" /></div>
                         )}

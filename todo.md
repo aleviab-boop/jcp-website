@@ -2328,3 +2328,7 @@
 - [x] Remove rounded corners from blog card image containers on homepage
 - [x] Remove rounded corners from blog card image containers on /blog page
 - [x] Ensure images display fully edge-to-edge with no visible frame/border
+
+## Blog Card Image Full Container Fill (Apr 17)
+- [x] Fix blog card images to fill entire container without dark bars at top/bottom — used fixed heights (220px grid, 280px featured) with object-cover
+- [x] Updated vitest tests to match new fixed-height approach (104 tests passing)
