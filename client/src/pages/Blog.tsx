@@ -17,6 +17,15 @@ import {
   Loader2,
 } from "lucide-react";
 
+/** Convert hyphenated-lowercase category to Title Case (e.g. "ai-commerce" → "AI Commerce") */
+function toTitleCase(str: string): string {
+  const acronyms = new Set(['ai', 'api', 'pos', 'crm', 'erp', 'ui', 'ux', 'seo', 'd2c', 'b2b', 'b2c']);
+  return str
+    .split('-')
+    .map(word => acronyms.has(word.toLowerCase()) ? word.toUpperCase() : word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
 export default function Blog() {
   const [page, setPage] = useState(1);
   const [category, setCategory] = useState<string | undefined>(undefined);
@@ -97,7 +106,7 @@ export default function Blog() {
                   category === cat.category ? "bg-[#0057FF] text-white" : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                 }`}
               >
-                {cat.category} ({cat.count})
+                {toTitleCase(cat.category)} ({cat.count})
               </button>
             ))}
           </div>
@@ -142,7 +151,7 @@ export default function Blog() {
                       <CardContent className="p-6 md:p-8 flex flex-col justify-center">
                         <div className="flex items-center gap-2 mb-3 flex-wrap">
                           <span className="text-xs font-medium text-[#0057FF] bg-[#0057FF]/10 px-2 py-0.5 rounded-full">
-                            {featured.category || "Insights"}
+                            {toTitleCase(featured.category || 'Insights')}
                           </span>
                           {featured.publishedAt && (
                             <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -193,7 +202,7 @@ export default function Blog() {
                       <CardContent className="p-5">
                         <div className="flex items-center gap-2 mb-3 flex-wrap">
                           <span className="text-xs font-medium text-[#0057FF] bg-[#0057FF]/10 px-2 py-0.5 rounded-full">
-                            {post.category || "Insights"}
+                            {toTitleCase(post.category || 'Insights')}
                           </span>
                           {post.publishedAt && (
                             <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -270,7 +279,7 @@ export default function Blog() {
       </section>
 
       {/* Newsletter CTA */}
-      <section className="py-16 md:py-20 text-white">
+      <section className="py-16 md:py-20 text-white" style={{ background: 'linear-gradient(135deg, #0057FF 0%, #3B82F6 50%, #6464FF 100%)' }}>
         <div className="container text-center">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Never Miss an Update</h2>
           <p className="text-base leading-relaxed text-white/70 mb-8 max-w-2xl mx-auto">

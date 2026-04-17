@@ -2249,3 +2249,7 @@
 - [x] Close mobile menu on route change
 - [x] Handle external links (Editions) with target="_blank"
 - [x] Vitest tests passing (13 tests)
+
+## Blog Page Fixes
+- [x] Fix footer not visible on blog page — added blue gradient background to newsletter CTA section
+- [x] Fix category buttons to use Title Case — added toTitleCase() helper with acronym support (AI, API, POS, etc.)
