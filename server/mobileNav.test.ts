@@ -78,10 +78,10 @@ describe('Mobile Navigation - JcpNavigation wrapper', () => {
     expect(source).toContain('ctaSlot=');
   });
 
-  it('includes AuthCtaSlot with Request a Demo and Sign In', () => {
+  it('includes AuthCtaSlot with Request a Demo (Sign In removed)', () => {
     expect(source).toContain('AuthCtaSlot');
     expect(source).toContain('Request a Demo');
-    expect(source).toContain('Sign In');
+    expect(source).not.toContain('Sign In');
   });
 
   it('imports Navigation from sections', () => {

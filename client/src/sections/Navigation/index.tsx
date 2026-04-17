@@ -92,24 +92,35 @@ export function Navigation({
   const categories = hasMegaMenuData ? menuCategories! : derivedCategories;
   const showCategorySidebar = categories.length > 1;
 
-  useEffect(() => {
+  // Synchronously derive activeDomain: when a menu is open and no domain is selected yet,
+  // default to the first category's domain. This avoids the blank-on-first-click bug
+  // that occurred when the async useEffect hadn't fired yet during the initial render.
+  const effectiveActiveDomain = (() => {
     if (openLabel && categories.length > 0) {
-      setActiveDomain(d => d ?? categories[0].domain);
-    } else if (!openLabel) {
+      return activeDomain ?? categories[0].domain;
+    }
+    return activeDomain;
+  })();
+
+  // Keep activeDomain state in sync for subsequent interactions
+  useEffect(() => {
+    if (openLabel && categories.length > 0 && activeDomain === null) {
+      setActiveDomain(categories[0].domain);
+    } else if (!openLabel && activeDomain !== null) {
       setActiveDomain(null);
     }
-  }, [openLabel]);
+  }, [openLabel, categories, activeDomain]);
 
   // L3 items for right panel
   const visibleL3Items = hasMegaMenuData
-    ? menuItems!.filter(m => !activeDomain || m.domain === activeDomain)
+    ? menuItems!.filter(m => !effectiveActiveDomain || m.domain === effectiveActiveDomain)
     : (openItem?.children ?? []).map(child => ({
         icon: (child as any).icon,
         title: child.label,
         subtitle: (child as any).description ?? '',
         href: child.href ?? '#',
         domain: (child as any).domain ?? 'all',
-      })).filter(item => !activeDomain || categories.length <= 1 || item.domain === activeDomain);
+      })).filter(item => !effectiveActiveDomain || categories.length <= 1 || item.domain === effectiveActiveDomain);
 
   // Dynamic colors based on transparent state
   const navTextColor = isTransparent ? 'rgba(255,255,255,0.9)' : '#374151';
@@ -231,7 +242,7 @@ export function Navigation({
                 </p>
                 <div className="flex flex-col gap-1">
                   {categories.map(cat => {
-                    const isCatActive = activeDomain === cat.domain;
+                    const isCatActive = effectiveActiveDomain === cat.domain;
                     return (
                       <button
                         key={cat.domain}
@@ -271,9 +282,9 @@ export function Navigation({
 
             {/* Right panel — Foundation/L3 menu items */}
             <div className="flex-1 py-6" style={{ paddingLeft: showCategorySidebar ? 24 : 0 }}>
-              {showCategorySidebar && activeDomain && (
+              {showCategorySidebar && effectiveActiveDomain && (
                 <p style={{ fontFamily: F, fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--jio-color-muted)', margin: '0 0 12px' }}>
-                  {categories.find(c => c.domain === activeDomain)?.label ?? activeDomain}
+                  {categories.find(c => c.domain === effectiveActiveDomain)?.label ?? effectiveActiveDomain}
                 </p>
               )}
               <div className="grid gap-1" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>

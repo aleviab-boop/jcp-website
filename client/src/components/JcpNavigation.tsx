@@ -3,13 +3,12 @@ import { Link, useLocation } from "wouter";
 import {
   ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain, Globe, Layers, Cpu,
   RefreshCw, ShoppingBag, Infinity, Grid3X3, Code2, Puzzle, Radio, Calendar,
-  Newspaper, Settings, Users, Briefcase, Activity, LayoutDashboard, LogIn,
-  Zap, ArrowRight, TrendingUp, Warehouse, MapPin, Search,
+  Newspaper, Settings, Users, Briefcase, Activity,
+  Zap, ArrowRight, Warehouse,
 } from "lucide-react";
 import { Navigation } from "@/sections";
 import type { NavItem } from "@/sections/types";
-import { useAuth } from "@/_core/hooks/useAuth";
-import { getLoginUrl } from "@/const";
+
 import { Button } from "@/components/ui/button";
 import RequestDemoModal from "@/components/RequestDemoModal";
 
@@ -96,16 +95,8 @@ const NAV_ITEMS: NavItem[] = [
 
 // ─── Auth-aware CTA slot ──────────────────────────────────────────────────────
 function AuthCtaSlot({ onDemoOpen }: { onDemoOpen: () => void }) {
-  const { user } = useAuth();
   return (
     <div className="flex items-center gap-2 jcp-nav-cta-slot">
-      {!user ? (
-        <a href={getLoginUrl()}>
-          <Button variant="ghost" size="sm" className="gap-1.5 jcp-nav-signin-btn">
-            <LogIn className="w-3.5 h-3.5" /> Sign In
-          </Button>
-        </a>
-      ) : null}
       <Button
         size="sm"
         onClick={onDemoOpen}

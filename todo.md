@@ -2253,3 +2253,9 @@
 ## Blog Page Fixes
 - [x] Fix footer not visible on blog page — added blue gradient background to newsletter CTA section
 - [x] Fix category buttons to use Title Case — added toTitleCase() helper with acronym support (AI, API, POS, etc.)
+
+## Navbar & UI Fixes (Apr 17)
+- [x] Fix navbar dropdown showing blank on first click — used synchronous effectiveActiveDomain derivation
+- [x] Remove white tag/badge from Update Log page — removed ProductBadge from EntryCard and EntryModal
+- [x] Remove Sign In button from homepage navbar — removed from AuthCtaSlot in JcpNavigation
+- [ ] Remove "Made with Manus" tag — platform-injected preview bar, not in website code; disappears on publish
