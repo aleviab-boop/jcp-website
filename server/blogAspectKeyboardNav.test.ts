@@ -10,7 +10,8 @@ describe('Blog tile aspect ratio improvements', () => {
   it('Homepage blog tiles should use fixed height for full container fill', () => {
     // The blog card image container should use a fixed height with object-cover
     expect(homeSrc).toContain('object-cover');
-    expect(homeSrc).toContain('height: "220px"');
+    expect(homeSrc).toContain('height: "240px"');
+    expect(homeSrc).toContain('objectPosition: "center 40%"');
   });
 
   it('Homepage blog tile images should use object-cover', () => {
@@ -20,11 +21,13 @@ describe('Blog tile aspect ratio improvements', () => {
   it('Blog page featured post should use fixed height for full container fill', () => {
     expect(blogSrc).toContain('object-cover');
     expect(blogSrc).toContain("minHeight: '280px'");
+    expect(blogSrc).toContain("objectPosition: 'center 40%'");
   });
 
   it('Blog page grid card images should use object-cover with fixed height', () => {
     expect(blogSrc).toContain('object-cover');
     expect(blogSrc).toContain("height: '220px'");
+    expect(blogSrc).toContain("objectPosition: 'center 40%'");
   });
 
   it('Blog page grid cards should not use h-auto with object-fit contain', () => {

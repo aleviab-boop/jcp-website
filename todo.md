@@ -2332,3 +2332,8 @@
 ## Blog Card Image Full Container Fill (Apr 17)
 - [x] Fix blog card images to fill entire container without dark bars at top/bottom — used fixed heights (220px grid, 280px featured) with object-cover
 - [x] Updated vitest tests to match new fixed-height approach (104 tests passing)
+## Blog Card Image Still Not Filling Container (Apr 17)
+- [x] Fix blog card images showing dark empty area at top — added objectPosition: center 40% to crop toward content band
+- [x] Increased homepage card image height from 220px to 240px for better coverage
+- [x] Applied objectPosition fix to Blog.tsx featured post and grid cards
+- [x] Updated vitest tests (104 passing)

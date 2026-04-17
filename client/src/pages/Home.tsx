@@ -5777,9 +5777,9 @@ export default function Home() {
                 <Link href={post.slug ? `/blog/${post.slug}` : "/blog"}>
                   <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
                     <Card className="group liquis-card overflow-hidden cursor-pointer h-full !p-0 !gap-0 !border-0 !rounded-none" style={{ background: "#FFFFFF", boxShadow: "none", transition: "box-shadow 0.3s ease, transform 0.3s ease" }}>
-                      <div className="overflow-hidden relative w-full" style={{ height: "220px" }}>
+                      <div className="overflow-hidden relative w-full" style={{ height: "240px" }}>
                         {post.featuredImageUrl ? (
-                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover block transition-transform duration-700 ease-out group-hover:scale-105" />
+                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-full object-cover block transition-transform duration-700 ease-out group-hover:scale-105" style={{ objectPosition: "center 40%" }} />
                         ) : (
                           <div className="flex flex-col items-center justify-center gap-2 h-full" style={{ background: "linear-gradient(135deg, rgba(0,87,255,0.12), rgba(139,92,246,0.08))" }}>
                             <BarChart3 className="w-10 h-10" style={{ color: "#0057FF" }} />
