@@ -46,6 +46,16 @@ export function Navigation({
 
   useEffect(() => { setOpenLabel(null); setMobileOpen(false); setMobileOpenLabel(null); }, [location]);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileOpen]);
+
   const allItems: NavItem[] = items ?? navItems ?? [];
 
   const lightLogoEl = isValidElement(logo)
@@ -188,6 +198,20 @@ export function Navigation({
         </div>
 
 
+        {/* Mobile hamburger button */}
+        <button
+          type="button"
+          className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg transition-colors"
+          style={{ color: isTransparent ? '#fff' : '#374151', background: 'transparent', border: 'none', cursor: 'pointer' }}
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          onClick={() => setMobileOpen(v => !v)}
+        >
+          {mobileOpen ? (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          ) : (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          )}
+        </button>
       </div>
 
       {/* ── Mega-menu panel ── */}
@@ -294,6 +318,79 @@ export function Navigation({
 
 
     </header>
+
+    {/* ── Mobile menu overlay ── */}
+    {mobileOpen && (
+      <div className="fixed inset-0 lg:hidden" style={{ zIndex: 49, top: 64 }}>
+        {/* Backdrop */}
+        <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.2)', backdropFilter: 'blur(4px)' }} onClick={() => { setMobileOpen(false); setMobileOpenLabel(null); }} />
+        {/* Panel */}
+        <div className="absolute top-0 left-0 right-0 bottom-0 overflow-y-auto" style={{ background: '#ffffff' }}>
+          <div style={{ padding: '16px 20px' }}>
+            {allItems.map(item => {
+              const hasDrop = (item.children?.length ?? 0) > 0;
+              const isItemOpen = mobileOpenLabel === item.label;
+              return (
+                <div key={item.label} style={{ borderBottom: '1px solid rgba(229,231,235,0.6)' }}>
+                  <button
+                    type="button"
+                    onClick={() => hasDrop ? setMobileOpenLabel(isItemOpen ? null : item.label) : undefined}
+                    style={{
+                      display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%',
+                      padding: '14px 4px', fontFamily: F, fontSize: '15px', fontWeight: 600, color: '#1f2937',
+                      background: 'none', border: 'none', cursor: hasDrop ? 'pointer' : 'default', textAlign: 'left',
+                    }}
+                  >
+                    {item.label}
+                    {hasDrop && (
+                      <svg width="16" height="16" viewBox="0 0 12 12" fill="none" style={{ color: '#9ca3af', transform: isItemOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}>
+                        <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    )}
+                  </button>
+                  {isItemOpen && item.children && (
+                    <div style={{ paddingBottom: 12 }}>
+                      {item.children.map((child, ci) => {
+                        const childIcon = (child as any).icon;
+                        const childDesc = (child as any).description ?? '';
+                        const isExternal = (child as any).external;
+                        const linkContent = (
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 12, transition: 'background 0.15s' }} className="hover:bg-blue-50/60">
+                            {childIcon && (
+                              <div style={{ width: 28, height: 28, borderRadius: 8, background: 'rgba(0,87,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: 'var(--jio-color-primary)' }}>
+                                {childIcon}
+                              </div>
+                            )}
+                            <div style={{ minWidth: 0 }}>
+                              <div style={{ fontFamily: F, fontSize: '14px', fontWeight: 500, color: '#374151', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{child.label}</div>
+                              {childDesc && <div style={{ fontFamily: F, fontSize: '11px', color: '#9ca3af', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{childDesc}</div>}
+                            </div>
+                          </div>
+                        );
+                        return isExternal ? (
+                          <a key={ci} href={child.href ?? '#'} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', display: 'block' }} onClick={() => { setMobileOpen(false); setMobileOpenLabel(null); }}>
+                            {linkContent}
+                          </a>
+                        ) : (
+                          <a key={ci} href={child.href ?? '#'} style={{ textDecoration: 'none', display: 'block' }} onClick={() => { setMobileOpen(false); setMobileOpenLabel(null); }}>
+                            {linkContent}
+                          </a>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {/* Mobile CTA */}
+            <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 12, paddingBottom: 32 }}>
+              {ctaSlot}
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
     </>
   );
 }

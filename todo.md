@@ -2239,3 +2239,13 @@
 
 ## Editions Links to Webflow Pages
 - [x] Update all Editions links to open original Webflow pages as external links (2026, 2025, 2024)
+
+## Mobile Navbar Fix
+- [x] Fix navbar not visible on mobile phone view
+- [x] Add hamburger menu button (lg:hidden) to Navigation component
+- [x] Add full-screen mobile menu overlay with accordion nav sections
+- [x] Add body scroll lock when mobile menu is open
+- [x] Add mobile CTA slot (Request a Demo + Sign In)
+- [x] Close mobile menu on route change
+- [x] Handle external links (Editions) with target="_blank"
+- [x] Vitest tests passing (13 tests)

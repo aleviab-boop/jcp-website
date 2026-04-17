@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, ArrowRight, ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain, Globe, Layers, Cpu, RefreshCw, ShoppingBag, Infinity, Grid3X3, Code2, Puzzle, Radio, BookOpen, Calendar, Newspaper, Settings, Users, Briefcase, Activity, LayoutDashboard, LogIn, MapPin, Zap, Sparkles } from "lucide-react";
+import { ChevronDown, ArrowRight, ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain, Globe, Layers, Cpu, RefreshCw, ShoppingBag, Infinity, Grid3X3, Code2, Puzzle, Radio, BookOpen, Calendar, Newspaper, Settings, Users, Briefcase, Activity, LayoutDashboard, LogIn, MapPin, Zap, Sparkles, Menu, X } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
 import RequestDemoModal from "@/components/RequestDemoModal";
@@ -123,17 +123,91 @@ function NavDropdown({ label, items, isOpen, onToggle, onClose }: DropdownProps)
   );
 }
 
+/* ─── Mobile accordion section ─── */
+interface MobileAccordionProps {
+  label: string;
+  items: { label: string; href: string; icon: React.ElementType; desc: string; external?: boolean }[];
+  isOpen: boolean;
+  onToggle: () => void;
+  onNavigate: () => void;
+}
+
+function MobileAccordion({ label, items, isOpen, onToggle, onNavigate }: MobileAccordionProps) {
+  return (
+    <div className="border-b border-gray-200/60">
+      <button
+        onClick={onToggle}
+        className="flex items-center justify-between w-full py-3.5 px-1 text-[15px] font-semibold text-gray-800"
+      >
+        {label}
+        <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+      </button>
+      {isOpen && (
+        <div className="pb-3 space-y-0.5">
+          {items.map((item) => {
+            const Icon = item.icon;
+            const inner = (
+              <div className="flex items-center gap-3 py-2.5 px-3 rounded-xl hover:bg-[#0057FF]/5 transition-colors">
+                <div className="w-7 h-7 rounded-lg bg-[#0057FF]/10 flex items-center justify-center shrink-0">
+                  <Icon className="w-3.5 h-3.5 text-[#0057FF]" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-gray-700 truncate">{item.label}</p>
+                  <p className="text-[11px] text-gray-400 truncate">{item.desc}</p>
+                </div>
+              </div>
+            );
+            return item.external ? (
+              <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" onClick={onNavigate}>
+                {inner}
+              </a>
+            ) : (
+              <Link key={item.href} href={item.href} onClick={onNavigate}>
+                {inner}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
 
   const [demoOpen, setDemoOpen] = useState(false);
   const { user } = useAuth();
-  const [, setLocation] = useLocation();
+  const [location] = useLocation();
 
   const toggle = (label: string) => setOpenMenu(prev => prev === label ? null : label);
   const close = () => setOpenMenu(null);
 
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMobileOpen(false);
+    setMobileAccordion(null);
+  }, [location]);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileOpen]);
+
+  const closeMobile = () => {
+    setMobileOpen(false);
+    setMobileAccordion(null);
+  };
+
   return (
+    <>
     <header className="sticky top-0 z-50 bg-[#F1F3FE]/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
       <div className="container">
         <div className="flex items-center justify-between h-16">
@@ -196,7 +270,7 @@ export default function SiteHeader() {
             ))}
           </nav>
 
-          {/* CTA */}
+          {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3">
             {user?.role === "admin" ? (
               <Link href="/admin">
@@ -219,11 +293,72 @@ export default function SiteHeader() {
               onMouseLeave={e => (e.currentTarget.style.background = "#0057FF")}>
               Request a Demo <ArrowRight className="w-3.5 h-3.5" />
             </Button>
-            <RequestDemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
           </div>
 
+          {/* Mobile Hamburger Button */}
+          <button
+            onClick={() => setMobileOpen(prev => !prev)}
+            className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg text-gray-700 hover:bg-gray-200/60 transition-colors"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
     </header>
+
+    {/* Mobile Menu Overlay */}
+    {mobileOpen && (
+      <div className="fixed inset-0 z-40 lg:hidden" style={{ top: '64px' }}>
+        {/* Backdrop */}
+        <div className="absolute inset-0 bg-black/20 backdrop-blur-sm" onClick={closeMobile} />
+
+        {/* Panel */}
+        <div className="absolute top-0 left-0 right-0 bottom-0 bg-[#F1F3FE] overflow-y-auto">
+          <div className="px-5 py-4">
+            {/* Nav Sections */}
+            {Object.entries(NAV_ITEMS).map(([label, { items }]) => (
+              <MobileAccordion
+                key={label}
+                label={label}
+                items={items}
+                isOpen={mobileAccordion === label}
+                onToggle={() => setMobileAccordion(prev => prev === label ? null : label)}
+                onNavigate={closeMobile}
+              />
+            ))}
+
+            {/* CTA Section */}
+            <div className="mt-6 space-y-3 pb-8">
+              <Button
+                onClick={() => { closeMobile(); setDemoOpen(true); }}
+                className="w-full text-white gap-1.5 shadow-sm rounded-lg cursor-pointer h-12 text-[15px]"
+                style={{ background: "#0057FF" }}
+              >
+                Request a Demo <ArrowRight className="w-4 h-4" />
+              </Button>
+
+              {user?.role === "admin" ? (
+                <Link href="/admin" onClick={closeMobile}>
+                  <Button variant="outline" className="w-full gap-1.5 border-[#0057FF]/30 text-[#0057FF] hover:bg-[#0057FF]/5 h-12 text-[15px]">
+                    <LayoutDashboard className="w-4 h-4" /> Admin Dashboard
+                  </Button>
+                </Link>
+              ) : !user ? (
+                <a href={getLoginUrl()}>
+                  <Button variant="outline" className="w-full gap-1.5 border-gray-300 text-gray-700 hover:bg-gray-100 h-12 text-[15px]">
+                    <LogIn className="w-4 h-4" /> Sign In
+                  </Button>
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {/* Request Demo Modal (shared between desktop & mobile) */}
+    <RequestDemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
+    </>
   );
 }
