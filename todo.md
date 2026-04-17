@@ -2287,3 +2287,16 @@
 - [x] Add 2026 entry to Editions index page
 - [x] Remove external: true flags and target="_blank" from all Editions links
 - [x] Vitest tests passing (103 tests across 12 files)
+
+## Editions Pages - Replace with Webflow Iframe Embeds (Apr 17)
+- [x] Replace Editions2025.tsx custom page with full-screen iframe of Webflow 2025 page
+- [x] Replace Editions2024.tsx custom page with full-screen iframe of Webflow 2024 page
+- [x] Verify Editions2026.tsx iframe embed is working correctly
+- [x] Ensure clean URLs: /editions/2024, /editions/2025, /editions/2026
+
+## Editions Proxy Fix - Display None Bug (Apr 17)
+- [x] Fixed [data-wf-domain] CSS selector accidentally hiding entire html element (matched html tag's data-wf-domain attribute)
+- [x] Removed data-wf-domain attribute from proxied html tag to prevent Webflow domain detection
+- [x] Kept html { display: block !important } to override Webflow IX2 initial state
+- [x] All 3 Editions pages rendering correctly: 2024 (dark theme), 2025 (bento grid), 2026 (3D playground)
+- [x] Vitest tests passing (104 tests across 12 files)

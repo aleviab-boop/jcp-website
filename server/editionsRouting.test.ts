@@ -9,15 +9,13 @@ function readFile(relPath: string): string {
 }
 
 describe("Editions Internal Routing", () => {
-  describe("No external Webflow links remain (except Editions2026 iframe)", () => {
+  describe("No external Webflow links remain in navigation/footer components", () => {
     const filesToCheck = [
       "components/JcpNavigation.tsx",
       "components/JcpFooter.tsx",
       "components/SiteFooter.tsx",
       "components/SiteHeader.tsx",
       "pages/Editions.tsx",
-      "pages/Editions2024.tsx",
-      "pages/Editions2025.tsx",
     ];
 
     filesToCheck.forEach((file) => {
@@ -42,29 +40,46 @@ describe("Editions Internal Routing", () => {
       expect(content).toContain('href: "/editions/2024"');
       expect(content).toContain('href: "/editions/2026"');
     });
+  });
 
-    it("Editions2024 links to /editions/2025 internally", () => {
-      const content = readFile("pages/Editions2024.tsx");
-      expect(content).toContain('href="/editions/2025"');
-      expect(content).not.toContain("target=\"_blank\"");
-    });
+  describe("Edition pages use EditionsProxy component", () => {
+    const editionPages = [
+      { file: "pages/Editions2024.tsx", year: "2024" },
+      { file: "pages/Editions2025.tsx", year: "2025" },
+      { file: "pages/Editions2026.tsx", year: "2026" },
+    ];
 
-    it("Editions2025 links to /editions/2024 internally", () => {
-      const content = readFile("pages/Editions2025.tsx");
-      expect(content).toContain('href="/editions/2024"');
+    editionPages.forEach(({ file, year }) => {
+      it(`${file} uses EditionsProxy with year="${year}"`, () => {
+        const content = readFile(file);
+        expect(content).toContain("EditionsProxy");
+        expect(content).toContain(`year="${year}"`);
+      });
     });
   });
 
-  describe("Editions2026 page exists", () => {
-    it("Editions2026.tsx file exists", () => {
-      const filePath = path.join(CLIENT_SRC, "pages/Editions2026.tsx");
-      expect(fs.existsSync(filePath)).toBe(true);
-    });
-
-    it("Editions2026 embeds the Webflow playground via iframe", () => {
-      const content = readFile("pages/Editions2026.tsx");
+  describe("EditionsProxy component uses iframe src approach", () => {
+    it("EditionsProxy renders an iframe with src to proxy endpoint", () => {
+      const content = readFile("components/EditionsProxy.tsx");
       expect(content).toContain("iframe");
-      expect(content).toContain("jiocommerce-v2.webflow.io/editions/edition-2026");
+      expect(content).toContain("/api/editions-proxy/");
+      // Should NOT use srcdoc approach
+      expect(content).not.toContain("srcDoc");
+      expect(content).not.toContain("sandbox=");
+    });
+  });
+
+  describe("Server proxy router maps Webflow URLs", () => {
+    it("editionsProxyRouter.ts maps all three years to Webflow paths", () => {
+      const serverSrc = path.resolve(__dirname, ".");
+      const content = fs.readFileSync(
+        path.join(serverSrc, "routers/editionsProxyRouter.ts"),
+        "utf-8"
+      );
+      expect(content).toContain("jiocommerce-v2.webflow.io");
+      expect(content).toContain('"/editions/2024"');
+      expect(content).toContain('"/editions/2025"');
+      expect(content).toContain('"/editions/edition-2026"');
     });
   });
 
@@ -73,6 +88,16 @@ describe("Editions Internal Routing", () => {
       const content = readFile("App.tsx");
       expect(content).toContain("/editions/2026");
       expect(content).toContain("Editions2026");
+    });
+
+    it("App.tsx has /editions/2025 route", () => {
+      const content = readFile("App.tsx");
+      expect(content).toContain("/editions/2025");
+    });
+
+    it("App.tsx has /editions/2024 route", () => {
+      const content = readFile("App.tsx");
+      expect(content).toContain("/editions/2024");
     });
   });
 

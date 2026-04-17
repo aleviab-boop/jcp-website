@@ -9,6 +9,7 @@ import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { registerUploadRoutes } from "../routers/uploadRouter";
 import { registerNewsletterTrackingRoute } from "../routers/newsletterTrackingRouter";
+import { registerEditionsProxyRoutes } from "../routers/editionsProxyRouter";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -41,6 +42,8 @@ async function startServer() {
   registerUploadRoutes(app);
   // Newsletter open-tracking pixel
   registerNewsletterTrackingRoute(app);
+  // Editions proxy (serves Webflow pages under our domain)
+  registerEditionsProxyRoutes(app);
   // tRPC API
   app.use(
     "/api/trpc",
