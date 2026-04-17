@@ -2317,3 +2317,6 @@
 - [x] Fix links inside Editions 2025 iframe navigating to Webflow URLs directly (refused to connect)
 - [x] Proxy subpage routes AND rewrite internal links to absolute proxy URLs (bypasses base tag)
 - [x] Test all Editions subpage navigation works correctly (Market Smarter, Create Without Limits, Gen AI verified)
+
+## Homepage JCP 2026 Edition Button Fix (Apr 17)
+- [x] Fix "Introducing JCP 2026 Edition" button to link to /editions/2026 (was pointing to webflow.io)

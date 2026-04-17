@@ -5407,7 +5407,7 @@ export default function Home() {
           {/* Main hero content */}
           <div className="max-w-2xl flex-1 flex flex-col justify-center">
             {/* Eyebrow badge */}
-            <a href="https://jiocommerce-v2.webflow.io/editions/edition-2026" target="_blank" rel="noopener noreferrer">
+            <a href="/editions/2026">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
