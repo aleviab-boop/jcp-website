@@ -25,6 +25,12 @@ export function Navigation({
   const [scrolled, setScrolled] = useState(false);
   const [hovered, setHovered] = useState(false);
 
+  // Refs for keyboard navigation
+  const navButtonsRef = useRef<(HTMLButtonElement | null)[]>([]);
+  const megaMenuRef = useRef<HTMLDivElement | null>(null);
+
+  const allItems: NavItem[] = items ?? navItems ?? [];
+
   // Hover-to-open: debounced close timer to prevent flickering
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -48,6 +54,92 @@ export function Navigation({
   useEffect(() => {
     return () => { cancelCloseTimer(); };
   }, [cancelCloseTimer]);
+
+  // Keyboard navigation handler for top-level nav buttons
+  const handleNavKeyDown = useCallback((e: React.KeyboardEvent, index: number, item: NavItem) => {
+    const hasDrop = (item.children?.length ?? 0) > 0;
+    const dropdownItems = allItems.filter(i => (i.children?.length ?? 0) > 0);
+
+    switch (e.key) {
+      case 'ArrowRight': {
+        e.preventDefault();
+        const nextIndex = (index + 1) % allItems.length;
+        navButtonsRef.current[nextIndex]?.focus();
+        break;
+      }
+      case 'ArrowLeft': {
+        e.preventDefault();
+        const prevIndex = (index - 1 + allItems.length) % allItems.length;
+        navButtonsRef.current[prevIndex]?.focus();
+        break;
+      }
+      case 'ArrowDown':
+      case 'Enter':
+      case ' ': {
+        if (hasDrop) {
+          e.preventDefault();
+          cancelCloseTimer();
+          setActiveDomain(null);
+          setOpenLabel(item.label);
+          // Focus first item in the mega-menu after it renders
+          requestAnimationFrame(() => {
+            const firstLink = megaMenuRef.current?.querySelector('a, button:not([disabled])') as HTMLElement;
+            firstLink?.focus();
+          });
+        }
+        break;
+      }
+      case 'Escape': {
+        e.preventDefault();
+        setOpenLabel(null);
+        setActiveDomain(null);
+        navButtonsRef.current[index]?.focus();
+        break;
+      }
+    }
+  }, [allItems, cancelCloseTimer]);
+
+  // Keyboard navigation handler for mega-menu panel
+  const handleMegaMenuKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      const currentIndex = allItems.findIndex(i => i.label === openLabel);
+      setOpenLabel(null);
+      setActiveDomain(null);
+      if (currentIndex >= 0) navButtonsRef.current[currentIndex]?.focus();
+      return;
+    }
+
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const focusable = megaMenuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+      if (!focusable || focusable.length === 0) return;
+      const items = Array.from(focusable);
+      const currentFocusIndex = items.indexOf(document.activeElement as HTMLElement);
+      let nextFocusIndex: number;
+      if (e.key === 'ArrowDown') {
+        nextFocusIndex = currentFocusIndex < items.length - 1 ? currentFocusIndex + 1 : 0;
+      } else {
+        nextFocusIndex = currentFocusIndex > 0 ? currentFocusIndex - 1 : items.length - 1;
+      }
+      items[nextFocusIndex]?.focus();
+    }
+
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const currentIndex = allItems.findIndex(i => i.label === openLabel);
+      const direction = e.key === 'ArrowRight' ? 1 : -1;
+      // Find next item with dropdown
+      let nextIndex = currentIndex;
+      for (let step = 0; step < allItems.length; step++) {
+        nextIndex = (nextIndex + direction + allItems.length) % allItems.length;
+        if ((allItems[nextIndex].children?.length ?? 0) > 0) break;
+      }
+      setActiveDomain(null);
+      setOpenLabel(allItems[nextIndex].label);
+      navButtonsRef.current[nextIndex]?.focus();
+    }
+  }, [allItems, openLabel]);
 
   useEffect(() => {
     const h = () => {
@@ -79,8 +171,6 @@ export function Navigation({
     }
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
-
-  const allItems: NavItem[] = items ?? navItems ?? [];
 
   const lightLogoEl = isValidElement(logo)
     ? logo
@@ -187,15 +277,20 @@ export function Navigation({
         <div className="flex-shrink-0" style={{ transition: 'opacity 0.3s ease' }}>{logoEl}</div>
 
         {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-1 flex-1 justify-center">
-          {allItems.map(item => {
+        <nav className="hidden lg:flex items-center gap-1 flex-1 justify-center" role="menubar">
+          {allItems.map((item, index) => {
             const active = isActive(item);
             const isOpen = openLabel === item.label;
             const hasDrop = (item.children?.length ?? 0) > 0;
             return (
               <button
                 key={item.label}
+                ref={el => { navButtonsRef.current[index] = el; }}
                 type="button"
+                role="menuitem"
+                aria-haspopup={hasDrop ? 'true' : undefined}
+                aria-expanded={hasDrop ? isOpen : undefined}
+                onKeyDown={(e) => handleNavKeyDown(e, index, item)}
                 onMouseEnter={() => {
                   if (!hasDrop) return;
                   cancelCloseTimer();
@@ -275,10 +370,14 @@ export function Navigation({
       {/* ── Mega-menu panel ── */}
       {openLabel && openItem && (
         <div
+          ref={megaMenuRef}
           className="hidden lg:block border-t"
+          role="menu"
+          aria-label={`${openLabel} submenu`}
           style={{ borderColor: 'rgba(255,255,255,0.4)', background: 'rgba(255,255,255,0.6)', backdropFilter: 'blur(24px) saturate(1.5)', WebkitBackdropFilter: 'blur(24px) saturate(1.5)', boxShadow: '0 16px 48px rgba(0,87,255,0.08), inset 0 1px 0 rgba(255,255,255,0.7)' }}
           onMouseEnter={() => { cancelCloseTimer(); }}
           onMouseLeave={() => { startCloseTimer(); }}
+          onKeyDown={handleMegaMenuKeyDown}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex" style={{ minHeight: 280 }}>
 

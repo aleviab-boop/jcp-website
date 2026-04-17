@@ -2268,3 +2268,8 @@
 - [x] Add debounced close delay (180ms) to prevent flickering when moving between items
 - [x] Keep click behavior as fallback for accessibility
 - [x] Ensure mobile menu still uses tap/click only
+
+## Blog Tile Aspect Ratio & Keyboard Nav (Apr 17)
+- [x] Improve blog tile image aspect ratio on homepage — changed to 16/9 with object-cover
+- [x] Improve blog tile image aspect ratio on blog page — featured post and grid cards now use 16/9 with absolute-positioned object-cover images
+- [x] Add keyboard navigation to navbar dropdowns — ArrowLeft/Right to move between items, ArrowDown/Enter/Space to open, Escape to close, ArrowUp/Down inside mega-menu to cycle items, ARIA roles added

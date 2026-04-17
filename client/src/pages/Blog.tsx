@@ -141,11 +141,11 @@ export default function Blog() {
                 <Link href={`/blog/${featured.slug}`}>
                   <Card className="mb-8 overflow-hidden border-border/50 hover:shadow-lg transition-all group cursor-pointer">
                     <div className="grid md:grid-cols-2">
-                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 flex items-center justify-center overflow-hidden">
+                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 overflow-hidden relative" style={{ aspectRatio: '16/9' }}>
                         {featured.featuredImageUrl ? (
-                          <img src={featured.featuredImageUrl} alt={featured.title} className="w-full h-auto block group-hover:scale-105 transition-transform duration-300" style={{ minHeight: "160px", objectFit: "contain" }} />
+                          <img src={featured.featuredImageUrl} alt={featured.title} className="absolute inset-0 w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300" />
                         ) : (
-                          <BarChart3 className="w-16 h-16 text-[#0057FF]/30" />
+                          <div className="absolute inset-0 flex items-center justify-center"><BarChart3 className="w-16 h-16 text-[#0057FF]/30" /></div>
                         )}
                       </div>
                       <CardContent className="p-6 md:p-8 flex flex-col justify-center">
@@ -192,11 +192,11 @@ export default function Blog() {
                 {gridPosts.map((post: any) => (
                   <Link key={post.id} href={`/blog/${post.slug}`}>
                     <Card className="group hover:shadow-lg transition-all duration-300 border-border/50 overflow-hidden cursor-pointer h-full">
-                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 flex items-center justify-center overflow-hidden">
+                      <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#6464FF]/10 overflow-hidden relative" style={{ aspectRatio: '16/9' }}>
                         {post.featuredImageUrl ? (
-                          <img src={post.featuredImageUrl} alt={post.title} className="w-full h-auto block group-hover:scale-105 transition-transform duration-300" style={{ objectFit: "contain" }} />
+                          <img src={post.featuredImageUrl} alt={post.title} className="absolute inset-0 w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300" />
                         ) : (
-                          <BarChart3 className="w-10 h-10 text-[#0057FF]/20" />
+                          <div className="absolute inset-0 flex items-center justify-center"><BarChart3 className="w-10 h-10 text-[#0057FF]/20" /></div>
                         )}
                       </div>
                       <CardContent className="p-5">
