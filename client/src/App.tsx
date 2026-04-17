@@ -259,7 +259,9 @@ function Router() {
 
           {/* Resources */}
           <Route path="/editions-2025" component={Editions2025} />
+          <Route path="/editions/2025" component={Editions2025} />
           <Route path="/editions-2024" component={Editions2024} />
+          <Route path="/editions/2024" component={Editions2024} />
           <Route path="/professional-services" component={ProfessionalServices} />
 
           {/* AI Engine */}

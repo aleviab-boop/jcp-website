@@ -2223,3 +2223,8 @@
 ## Case Studies Page Scrolling Bug
 - [x] Fix case studies page layout issue - content cut off with large empty gaps while scrolling
 - [x] Implement deck-of-cards stacking scroll effect for case studies where cards stack on each other while scrolling
+
+## Editions 404 Fix & Smoke Testing
+- [x] Fix 404 error on /editions/2024 route
+- [x] Fix 404 error on /editions/2025 route
+- [x] Provide smoke testing checklist for the new website
