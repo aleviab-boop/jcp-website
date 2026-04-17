@@ -357,7 +357,7 @@ export interface MetricsProps {
 }
 
 // ─── Section 16 — Footer ─────────────────────────────────────────────────────
-export type FooterLinkGroup = { heading?: string; title?: string; links: { label: string; href: string }[] };
+export type FooterLinkGroup = { heading?: string; title?: string; links: { label: string; href: string; external?: boolean }[] };
 
 export interface FooterProps {
   device?: 'desktop' | 'mobile';

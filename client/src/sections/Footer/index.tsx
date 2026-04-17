@@ -74,6 +74,7 @@ export function Footer({
                   <li key={j}>
                     <a
                       href={link.href}
+                      {...((link as { external?: boolean }).external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       className="jcp-footer-link hover:text-white transition-colors"
                       style={{ fontFamily: F, fontSize: '0.875rem', color: 'rgba(255,255,255,0.72)', textDecoration: 'none', lineHeight: 1.5, display: 'flex', alignItems: 'center', minHeight: 36, paddingTop: 4, paddingBottom: 4 }}
                     >

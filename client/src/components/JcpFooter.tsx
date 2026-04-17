@@ -50,7 +50,7 @@ const LINK_GROUPS: FooterLinkGroup[] = [
       { label: "Update Log", href: "/update-log" },
       { label: "Architecture", href: "/architecture" },
       { label: "Professional Services", href: "/professional-services" },
-      { label: "Editions 2025", href: "/editions/2025" },
+      { label: "Editions 2025", href: "https://jiocommerce-v2.webflow.io/editions/2025", external: true },
       { label: "Status", href: "/status" },
     ],
   },

@@ -2236,3 +2236,6 @@
 ## Remove Webflow/V2 URLs
 - [x] Remove all remaining Webflow/V2 external URLs from codebase
 - [x] Ensure all Editions links use internal routes without webflow or V2 references
+
+## Editions Links to Webflow Pages
+- [x] Update all Editions links to open original Webflow pages as external links (2026, 2025, 2024)

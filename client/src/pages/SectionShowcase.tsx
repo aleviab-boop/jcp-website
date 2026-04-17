@@ -41,7 +41,7 @@ export default function SectionShowcase() {
         image={{ src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-dashboard-mock-JJZdmzqKJvBqbNpSqHHVqR.png', alt: 'JCP Dashboard' }}
         imagePosition="left"
         primaryCta={{ label: 'Request a Demo', href: '/contact-us' }}
-        secondaryCta={{ label: 'Explore Editions', href: '/editions/2025' }}
+        secondaryCta={{ label: 'Explore Editions', href: 'https://jiocommerce-v2.webflow.io/editions/2025' }}
       />
 
       {/* 2. Metrics */}
