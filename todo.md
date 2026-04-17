@@ -2276,3 +2276,6 @@
 
 ## Blog Tile White Space Fix (Apr 17)
 - [x] Fix white space above blog images in homepage blog tiles — added !p-0 !gap-0 to Card and fixed border-radius
+
+## Address Update (Apr 17)
+- [x] Update address on Contact Us page to: Fynd, WeWork Vijay Diamond, Cross Rd B, M.I.D.C, Ajit Nagar, Kondivita, Andheri East, Mumbai, Maharashtra 400093

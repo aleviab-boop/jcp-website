@@ -110,7 +110,7 @@ export default function ContactUs() {
                   </div>
                   <div>
                     <h3 className="font-medium text-foreground text-sm">Office</h3>
-                    <p className="text-sm text-muted-foreground">Shopsense Retail Technologies<br />Mumbai, Maharashtra, India</p>
+                    <p className="text-sm text-muted-foreground">Fynd, WeWork Vijay Diamond,<br />Cross Rd B, M.I.D.C, Ajit Nagar,<br />Kondivita, Andheri East,<br />Mumbai, Maharashtra 400093</p>
                   </div>
                 </CardContent>
               </Card>
