@@ -5,11 +5,23 @@ import { Router, Request, Response } from "express";
  * Fetches the HTML from Webflow and serves it directly,
  * so the URL stays as /editions/2024, /editions/2025, /editions/2026
  * without exposing the webflow.io domain to users.
+ *
+ * Also handles subpages like /editions/2025/market-smarter by proxying
+ * the corresponding Webflow subpage and rewriting internal links.
+ *
+ * KEY DESIGN DECISION:
+ * The <base href="...webflow.io/"> tag is needed so that relative asset URLs
+ * (CSS, JS, images, fonts) resolve to Webflow's CDN. However, this also causes
+ * relative href links to resolve to Webflow. To fix this, we rewrite all
+ * internal /editions/ links to ABSOLUTE proxy URLs (e.g.,
+ * https://jiocommerce.io/api/editions-proxy/2025/market-smarter) so the
+ * <base> tag doesn't affect them. We also inject a click interceptor as
+ * a safety net for any links we might have missed.
  */
 
 const WEBFLOW_BASE = "https://jiocommerce-v2.webflow.io";
 
-// Map our clean slugs to Webflow slugs
+// Map our clean year slugs to Webflow base paths
 const EDITION_MAP: Record<string, string> = {
   "2024": "/editions/2024",
   "2025": "/editions/2025",
@@ -20,11 +32,57 @@ const EDITION_MAP: Record<string, string> = {
 const cache: Record<string, { html: string; timestamp: number }> = {};
 const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
 
-async function fetchWebflowPage(webflowPath: string): Promise<string> {
+/**
+ * Rewrite internal Webflow links to ABSOLUTE proxy URLs.
+ * Using absolute URLs (with origin) ensures the <base> tag doesn't
+ * interfere with link resolution.
+ *
+ * @param html - The HTML content to rewrite
+ * @param origin - The request origin (e.g., https://jiocommerce.io)
+ */
+function rewriteInternalLinks(html: string, origin: string): string {
+  // Rewrite relative /editions/YEAR/SUBPAGE links to absolute proxy URLs
+  // e.g., href="/editions/2025/market-smarter" → href="https://jiocommerce.io/api/editions-proxy/2025/market-smarter"
+  html = html.replace(
+    /href="\/editions\/(\d{4})\/([^"]+)"/gi,
+    `href="${origin}/api/editions-proxy/$1/$2"`
+  );
+
+  // Rewrite relative /editions/YEAR links (without subpage)
+  html = html.replace(
+    /href="\/editions\/(\d{4})"/gi,
+    `href="${origin}/api/editions-proxy/$1"`
+  );
+
+  // Rewrite absolute Webflow URLs for editions
+  html = html.replace(
+    /href="https?:\/\/jiocommerce-v2\.webflow\.io\/editions\/(\d{4})\/([^"]+)"/gi,
+    `href="${origin}/api/editions-proxy/$1/$2"`
+  );
+  html = html.replace(
+    /href="https?:\/\/jiocommerce-v2\.webflow\.io\/editions\/(\d{4})"/gi,
+    `href="${origin}/api/editions-proxy/$1"`
+  );
+
+  // Rewrite jiocommerce.io/editions/ links
+  html = html.replace(
+    /href="https?:\/\/(?:www\.)?jiocommerce\.io\/editions\/(\d{4})\/([^"]+)"/gi,
+    `href="${origin}/api/editions-proxy/$1/$2"`
+  );
+  html = html.replace(
+    /href="https?:\/\/(?:www\.)?jiocommerce\.io\/editions\/(\d{4})"/gi,
+    `href="${origin}/api/editions-proxy/$1"`
+  );
+
+  return html;
+}
+
+async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Promise<string> {
   const url = `${WEBFLOW_BASE}${webflowPath}`;
 
-  // Check cache
-  const cached = cache[url];
+  // Check cache (keyed by URL + origin since origin affects link rewriting)
+  const cacheKey = `${url}|${requestOrigin}`;
+  const cached = cache[cacheKey];
   if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
     return cached.html;
   }
@@ -52,30 +110,40 @@ async function fetchWebflowPage(webflowPath: string): Promise<string> {
   );
 
   // Remove the data-wf-domain attribute from the <html> tag
-  // to prevent it from being used for Webflow domain detection
   html = html.replace(
     /(<html[^>]*)\s+data-wf-domain="[^"]*"/i,
     "$1"
   );
 
-  // Add base tag to ensure relative assets load from Webflow
-  // Insert right after <head> tag
+  // Rewrite internal links to absolute proxy URLs BEFORE adding the base tag
+  html = rewriteInternalLinks(html, requestOrigin);
+
+  // Fix canonical links — they should point to the public jiocommerce.io URL
+  // After rewriting, canonical might be: href="https://jiocommerce.io/api/editions-proxy/2025"
+  // We want: href="https://www.jiocommerce.io/editions/2025"
+  // Use string-based regex to avoid quote escaping issues
+  html = html.replace(
+    new RegExp('(<link[^>]*href=")[^"]*\\/api\\/editions-proxy\\/(\\d{4})(?:\\/[^"]*)?(")([^>]*rel="canonical")', 'gi'),
+    '$1https://www.jiocommerce.io/editions/$2$3$4'
+  );
+  html = html.replace(
+    new RegExp('(<link[^>]*rel="canonical"[^>]*href=")[^"]*\\/api\\/editions-proxy\\/(\\d{4})(?:\\/[^"]*)?(")','gi'),
+    '$1https://www.jiocommerce.io/editions/$2$3'
+  );
+
+  // Add base tag to ensure relative ASSETS (CSS, JS, images) load from Webflow
   html = html.replace(
     /<head([^>]*)>/i,
     `<head$1><base href="${WEBFLOW_BASE}/" />`
   );
 
   // Convert any root-relative script/link src to absolute Webflow URLs
-  // This ensures scripts like /0oarx4usxq70... resolve to Webflow, not our server
   html = html.replace(
     /(<(?:script|link)[^>]*(?:src|href)=")\/([^/"][^"]*")/gi,
     `$1${WEBFLOW_BASE}/$2`
   );
 
-  // Inject styles to:
-  // 1. Force html to be visible (Webflow IX2 may set display:none as initial state)
-  // 2. Hide the loading screen overlay (15-second preloader animation)
-  // 3. Hide Webflow branding elements
+  // Inject styles
   const injectedStyles = `
     <style>
       /* Force html to be visible - Webflow IX2 sets display:none as initial state */
@@ -102,36 +170,82 @@ async function fetchWebflowPage(webflowPath: string): Promise<string> {
   `;
   html = html.replace("</head>", `${injectedStyles}</head>`);
 
-  // Inject a script that runs early to:
-  // 1. Set localStorage flag so Webflow's loader script skips the animation
-  // 2. Hide the loader element on DOMContentLoaded
+  // Inject a script that:
+  // 1. Sets localStorage flag so Webflow's loader script skips the animation
+  // 2. Hides the loader element on DOMContentLoaded
+  // 3. Safety-net click interceptor for any links we might have missed
   const injectedScript = `
     <script>
       // Pre-set the loaderShown flag so Webflow's own loader script skips
       try { localStorage.setItem("loaderShown", "true"); } catch(e) {}
+
       // Immediately hide loader if it exists
       document.addEventListener("DOMContentLoaded", function() {
         var loader = document.querySelector(".loading-screen") || document.getElementById("loader");
         if (loader) { loader.style.display = "none"; }
       });
+
+      // Safety-net click interceptor for any edition links we might have missed
+      // in server-side rewriting. Catches clicks in capture phase.
+      document.addEventListener("click", function(e) {
+        var target = e.target;
+        while (target && target.tagName !== "A") {
+          target = target.parentElement;
+        }
+        if (!target || !target.href) return;
+
+        var fullHref = target.href;
+
+        // Catch any links that still point to webflow editions
+        var webflowMatch = fullHref.match(/jiocommerce-v2\\.webflow\\.io\\/editions\\/(\\d{4})(\\/.*)?$/);
+        if (webflowMatch) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.location.href = "/api/editions-proxy/" + webflowMatch[1] + (webflowMatch[2] || "");
+          return;
+        }
+      }, true);
     </script>
   `;
-  // Insert the script right after the opening <body> tag
   html = html.replace(
     /(<body[^>]*>)/i,
     `$1${injectedScript}`
   );
 
   // Cache the result
-  cache[url] = { html, timestamp: Date.now() };
+  cache[cacheKey] = { html, timestamp: Date.now() };
 
   return html;
 }
 
+/**
+ * Resolve a proxy request path to the actual Webflow path.
+ */
+function resolveWebflowPath(year: string, subpage?: string): string | null {
+  const basePath = EDITION_MAP[year];
+  if (!basePath) return null;
+
+  if (subpage) {
+    return `${basePath}/${subpage}`;
+  }
+
+  return basePath;
+}
+
+/**
+ * Determine the request origin for link rewriting.
+ */
+function getRequestOrigin(req: Request): string {
+  const proto = req.headers["x-forwarded-proto"] || req.protocol || "https";
+  const host = req.headers["x-forwarded-host"] || req.headers.host || "jiocommerce.io";
+  return `${proto}://${host}`;
+}
+
 export function registerEditionsProxyRoutes(app: Router) {
+  // Handle main edition pages: /api/editions-proxy/2024, /api/editions-proxy/2025, etc.
   app.get("/api/editions-proxy/:year", async (req: Request, res: Response) => {
     const { year } = req.params;
-    const webflowPath = EDITION_MAP[year];
+    const webflowPath = resolveWebflowPath(year);
 
     if (!webflowPath) {
       res.status(404).json({ error: "Edition not found" });
@@ -139,16 +253,38 @@ export function registerEditionsProxyRoutes(app: Router) {
     }
 
     try {
-      const html = await fetchWebflowPage(webflowPath);
+      const origin = getRequestOrigin(req);
+      const html = await fetchWebflowPage(webflowPath, origin);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      // Cache for 5 min in browser, allow CDN to serve stale while revalidating
       res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
-      // Remove X-Frame-Options to allow same-origin iframe embedding
       res.removeHeader("X-Frame-Options");
       res.send(html);
     } catch (error: any) {
       console.error(`[EditionsProxy] Error fetching ${year}:`, error.message);
       res.status(502).json({ error: "Failed to load edition page" });
+    }
+  });
+
+  // Handle edition subpages: /api/editions-proxy/2025/market-smarter, etc.
+  app.get("/api/editions-proxy/:year/:subpage(*)", async (req: Request, res: Response) => {
+    const { year, subpage } = req.params;
+    const webflowPath = resolveWebflowPath(year, subpage as string);
+
+    if (!webflowPath) {
+      res.status(404).json({ error: "Edition not found" });
+      return;
+    }
+
+    try {
+      const origin = getRequestOrigin(req);
+      const html = await fetchWebflowPage(webflowPath, origin);
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
+      res.removeHeader("X-Frame-Options");
+      res.send(html);
+    } catch (error: any) {
+      console.error(`[EditionsProxy] Error fetching ${year}/${subpage}:`, error.message);
+      res.status(502).json({ error: "Failed to load edition subpage" });
     }
   });
 }

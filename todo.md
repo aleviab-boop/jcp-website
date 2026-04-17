@@ -2312,3 +2312,8 @@
 - [x] Fix: Added chunk load error auto-recovery in ErrorBoundary (auto-reload on stale deployment chunks)
 - [x] Fix: Added stale-while-revalidate to editions proxy Cache-Control header
 - [x] Verified: No service workers, HTML pages have no-cache headers, hashed assets have long cache (correct)
+
+## Editions Subpage Links Fix (Apr 17)
+- [x] Fix links inside Editions 2025 iframe navigating to Webflow URLs directly (refused to connect)
+- [x] Proxy subpage routes AND rewrite internal links to absolute proxy URLs (bypasses base tag)
+- [x] Test all Editions subpage navigation works correctly (Market Smarter, Create Without Limits, Gen AI verified)
