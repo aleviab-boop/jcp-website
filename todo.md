@@ -2381,3 +2381,12 @@
 - [x] Fix: Removed React-level loading state, show iframe immediately (opacity:1) so Webflow's native loader is visible from the start
 - [x] Verified: Loader now shows scrambling text animation + video background, then transitions to 3D mall scene
 - [x] All 106 vitest tests passing
+
+## Editions 2026 Intelligence Section Image Fix (Apr 18)
+- [x] Investigated: Images are Lottie animations (1077x633 canvas) overlaid on a yellow PNG background
+- [x] Root cause: `.tabs-content_wrapper.is-dif` uses column layout with `height: max-content`, making images shrink to content size
+- [x] Fix: Forced row layout for `.is-dif` variant, text panel 30% / image panel 70%
+- [x] Added `transform: scale(1.25)` on Lottie animations to make dashboard cards appear larger
+- [x] Changed `object-fit: contain` to `object-fit: cover` for background images to fill space
+- [x] Added mobile responsive overrides for stacked layout
+- [x] All 106 vitest tests passing

@@ -229,16 +229,49 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         height: 100% !important;
         overflow: hidden !important;
       }
-      /* Image wrapper fills its half and contains the image */
+      /* Override the .is-dif variant which uses height:max-content and column layout.
+         On desktop this makes images tiny because the wrapper shrinks to content size.
+         Force row layout so text takes 30% and image takes 70% of the slide. */
+      .tabs-content_wrapper.is-dif {
+        flex-flow: row !important;
+        height: 100% !important;
+      }
+      /* Image wrapper fills its portion and contains the image */
       .tab_img-wrapper {
+        flex: 1 1 0% !important;
+        width: 70% !important;
         height: 100% !important;
         max-height: 100% !important;
         overflow: hidden !important;
+        position: relative !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
       }
-      .tab_img-wrapper .img {
-        object-fit: contain !important;
+      /* Make images and Lottie overlays fill the wrapper.
+         Use object-fit:cover so the content scales up to fill the area
+         (cropping edges if needed) rather than leaving empty space. */
+      .tab_img-wrapper .img,
+      .tab_img-wrapper .picture,
+      .tab_img-wrapper .picture-3 {
+        object-fit: cover !important;
         width: 100% !important;
         height: 100% !important;
+      }
+      /* Scale up the Lottie animation content so dashboard cards appear larger.
+         The Lottie canvas is 1077x633 with cards positioned small within it.
+         Scaling up 1.2x makes the cards fill more of the visible area. */
+      .tab_img-wrapper .lottie-animation-9 {
+        width: 100% !important;
+        height: 100% !important;
+        transform: scale(1.25) !important;
+        transform-origin: center center !important;
+      }
+      /* Text panel takes fixed width on the left */
+      .tab_text-wrap {
+        width: 30% !important;
+        min-width: 280px !important;
+        flex-shrink: 0 !important;
       }
       /* Sound wrapper at the very bottom - fixed height */
       .sound-wrapper {
@@ -249,12 +282,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
       /* Mobile: adjust for stacked layout */
       @media screen and (max-width: 767px) {
-        .tabs-content_wrapper {
+        .tabs-content_wrapper,
+        .tabs-content_wrapper.is-dif {
           flex-direction: column !important;
+          flex-flow: column !important;
         }
         .tab_img-wrapper {
+          width: 100% !important;
           height: 50% !important;
           max-height: 50% !important;
+        }
+        .tab_text-wrap {
+          width: 100% !important;
+          min-width: unset !important;
         }
       }
 
