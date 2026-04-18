@@ -2401,3 +2401,8 @@
 - [x] Reduced center graphic from 55% to 32% width (max 380px) to avoid overlapping with Lottie dashboard elements
 - [x] Graphic remains centered at 50%/50% with translate(-50%,-50%) — equidistant from both sides
 - [x] All 106 vitest tests passing
+
+## Editions 2026 Intelligence Center Graphic — White Background (Apr 18)
+- [x] Regenerated center graphic with clean white background, same dashboard layout (Revenue Growth 87%, Conversion Rate, Channel Split, AOV, Repeat Rate)
+- [x] Updated proxy injection URL to use the new white-background compressed webp
+- [x] All 106 vitest tests passing
