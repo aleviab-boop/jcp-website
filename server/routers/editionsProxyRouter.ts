@@ -424,7 +424,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 // right group left edge at ~72% of wrapper. True midpoint = 51% ≈ 50%.
                 // Using left:50% with translate(-50%) for true center positioning.
                 // Width 22% keeps it small enough to have equal gaps on both sides.
-                img.style.cssText = 'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22%;max-width:280px;height:auto;z-index:10;pointer-events:none;opacity:0.95;border-radius:8px;';
+                img.style.cssText = 'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:28%;max-width:360px;height:auto;z-index:10;pointer-events:none;opacity:0.95;border-radius:8px;';
                 wrapper.appendChild(img);
               });
             }

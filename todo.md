@@ -2425,3 +2425,7 @@
 - [x] Simplified to left:50% with translate(-50%,-50%) for true center positioning
 - [x] Reduced width to 22%/280px max to ensure equal gaps on both sides
 - [x] All 106 vitest tests passing
+
+## Editions 2026 Intelligence Center Graphic — Size Increase (Apr 18)
+- [x] Increased center graphic from 22%/280px to 28%/360px to close the gap toward right-side cards
+- [x] All 106 vitest tests passing
