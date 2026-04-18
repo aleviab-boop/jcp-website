@@ -2367,3 +2367,10 @@
 - [x] Add will-change CSS hints for canvas, video, Lottie, Swiper, and drawer elements
 - [x] Promote animated layers to GPU compositing to reduce main-thread paint work
 - [x] Added CSS containment (contain: layout style paint) to isolate repaints in heavy sections
+## Editions Loader Screen (Apr 18)
+- [x] Removed CSS that was hiding .loading-screen and #loader elements in proxy
+- [x] Replaced localStorage.setItem("loaderShown","true") with localStorage.removeItem("loaderShown") so Webflow's native loader always shows
+- [x] Kept html { display: block !important } to prevent blank page
+- [x] Added comprehensive iframe allow attribute: autoplay, fullscreen, encrypted-media, accelerometer, gyroscope, picture-in-picture, web-share, clipboard-write
+- [x] Restarted dev server to clear proxy cache and apply all changes
+- [x] All 106 vitest tests passing

@@ -69,6 +69,7 @@ export default function EditionsProxy({ year, title, description }: EditionsProx
           setLoading(false);
           setError(true);
         }}
+        allow="autoplay; fullscreen; encrypted-media; accelerometer; gyroscope; picture-in-picture; web-share; clipboard-write"
         allowFullScreen
       />
     </div>

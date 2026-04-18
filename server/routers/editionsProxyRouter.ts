@@ -150,8 +150,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       html {
         display: block !important;
       }
-      /* Hide loading screen and Webflow branding */
-      .loading-screen, #loader, .w-webflow-badge {
+      /* Hide Webflow branding badge only — loader screen is kept visible */
+      .w-webflow-badge {
         display: none !important;
         opacity: 0 !important;
         visibility: hidden !important;
@@ -330,14 +330,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   // 3. Safety-net click interceptor for any links we might have missed
   const injectedScript = `
     <script>
-      // Pre-set the loaderShown flag so Webflow's own loader script skips
-      try { localStorage.setItem("loaderShown", "true"); } catch(e) {}
-
-      // Immediately hide loader if it exists
-      document.addEventListener("DOMContentLoaded", function() {
-        var loader = document.querySelector(".loading-screen") || document.getElementById("loader");
-        if (loader) { loader.style.display = "none"; }
-      });
+      // Allow Webflow's native loader to run — it shows a video/image
+      // with scrambling text while the 3D mall scene loads, then fades out
+      // automatically once the canvas video is ready (via jscanvas.js bootstrap).
+      // We only clear the loaderShown flag so the loader always shows on our proxy.
+      try { localStorage.removeItem("loaderShown"); } catch(e) {}
 
       // Override Swiper slidesPerView from 1.2 to 1 to hide next-slide peek
       (function overrideSwiperPeek() {
