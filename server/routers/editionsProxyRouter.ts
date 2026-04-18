@@ -402,6 +402,48 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         observer.observe(document.body, { childList: true, subtree: true });
       })();
 
+      // Inject a center graphic into the JCP Intelligence section's yellow area.
+      // The Lottie animation renders dashboard cards (Weekly Sales, Sales Today, Visitors Today)
+      // at the edges, leaving a large blank yellow space in the center.
+      (function injectIntelligenceCenterGraphic() {
+        var GRAPHIC_URL = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-intelligence-center-graphic-CJZYGnuQQDFyTjV5w5VNfM.webp';
+
+        function inject() {
+          // Find the Intelligence slide by data-heading
+          var slides = document.querySelectorAll('.swiper-slide');
+          slides.forEach(function(slide) {
+            var heading = slide.getAttribute('data-heading');
+            if (heading && heading.indexOf('Intelligence') !== -1) {
+              var imgWrappers = slide.querySelectorAll('.tab_img-wrapper');
+              imgWrappers.forEach(function(wrapper) {
+                // Skip if already injected
+                if (wrapper.querySelector('.jcp-center-graphic')) return;
+                var img = document.createElement('img');
+                img.className = 'jcp-center-graphic';
+                img.src = GRAPHIC_URL;
+                img.alt = 'JCP Intelligence Analytics Dashboard';
+                img.style.cssText = 'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:55%;height:auto;z-index:10;pointer-events:none;opacity:0.92;';
+                wrapper.appendChild(img);
+              });
+            }
+          });
+        }
+
+        // Inject after DOM is ready and drawers may have initialized
+        setTimeout(inject, 1500);
+        setTimeout(inject, 3000);
+        setTimeout(inject, 6000);
+        // Also inject when drawers open (new DOM nodes added)
+        var gObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(m) {
+            if (m.addedNodes.length > 0) {
+              setTimeout(inject, 300);
+            }
+          });
+        });
+        gObserver.observe(document.body, { childList: true, subtree: true });
+      })();
+
       // Safety-net click interceptor for any edition links we might have missed
       // in server-side rewriting. Catches clicks in capture phase.
       document.addEventListener("click", function(e) {
