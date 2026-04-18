@@ -257,6 +257,69 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           max-height: 50% !important;
         }
       }
+
+      /* ── will-change hints: promote animated elements to GPU compositing layers ── */
+      /* Canvas element (3D mall scene) — continuously redrawn via requestAnimationFrame */
+      canvas {
+        will-change: contents;
+      }
+      /* Video elements — hardware-decoded, benefit from their own compositing layer */
+      video {
+        will-change: transform, opacity;
+      }
+      /* Drawer panels — animated open/close via GSAP transforms */
+      .model-drawer-wrap {
+        will-change: transform, opacity;
+        contain: layout style;
+      }
+      .modal-wrapper {
+        will-change: transform;
+        contain: layout style;
+      }
+      /* Swiper slides — translated horizontally during transitions */
+      .swiper-wrapper {
+        will-change: transform;
+      }
+      .swiper-slide {
+        will-change: transform, opacity;
+      }
+      /* Lottie animation containers — frequently repainted */
+      [data-w-id] canvas,
+      .lottie-animation,
+      .w-json + div {
+        will-change: contents;
+        contain: layout style paint;
+      }
+      /* Tab content panes — animated during tab switches */
+      .w-tab-pane {
+        will-change: opacity, transform;
+      }
+      /* Autoplay tab progress bars */
+      .tabs-menu-10 .tab-link {
+        will-change: background-size;
+      }
+      /* Navigation points on the 3D scene */
+      .point-label,
+      .point-dot {
+        will-change: transform, opacity;
+      }
+      /* Ruler/header bar with slide title */
+      .ruler {
+        will-change: transform;
+        contain: layout style;
+      }
+      /* Use CSS containment on heavy sections to isolate repaints */
+      .side-wrap {
+        contain: layout style;
+      }
+      .main-content-wrap {
+        contain: layout style;
+      }
+      /* Reduce paint area for images inside slides */
+      .tab_img-wrapper .img {
+        will-change: transform;
+        contain: layout style paint;
+      }
     </style>
   `;
   html = html.replace("</head>", `${injectedStyles}</head>`);

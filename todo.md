@@ -2358,3 +2358,12 @@
 ## Editions 2026 Slide Image Cutoff Fix (Apr 18)
 - [x] Fix slide images being cut off in AI Platform & Ecosystem section — used flex: 1 1 0% chain with height: 0 and min-height: 0 to force shrink-to-fit
 - [x] Inject CSS override in proxy to make slide content area responsive — confirmed working by user
+## Editions 2026 Performance Investigation (Apr 18)
+- [ ] Investigate proxy response time and page payload size
+- [ ] Analyze JavaScript/3D rendering overhead
+- [ ] Check asset loading (images, scripts, fonts, 3D models)
+- [ ] Report findings with actionable recommendations
+## Editions 2026 Performance: will-change CSS Hints (Apr 18)
+- [x] Add will-change CSS hints for canvas, video, Lottie, Swiper, and drawer elements
+- [x] Promote animated layers to GPU compositing to reduce main-thread paint work
+- [x] Added CSS containment (contain: layout style paint) to isolate repaints in heavy sections
