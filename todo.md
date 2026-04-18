@@ -2440,3 +2440,11 @@
 - [x] Checks parent drawer visibility to only control the active/open swiper instance
 - [x] Script injected into proxy HTML, verified present in output
 - [x] All 106 vitest tests passing
+
+## Editions 2026 Bottom Tabs Arrow Key Navigation (Apr 18)
+- [x] Added ArrowUp/ArrowDown support to cycle through bottom tabs within the active swiper slide
+- [x] Finds the .w-tab-menu inside the .swiper-slide-active element and clicks the next/previous .w-tab-link
+- [x] ArrowDown moves to next tab, ArrowUp moves to previous tab, wraps around at boundaries
+- [x] Triggers Webflow's native tab switching + autoplay bar animation via click()
+- [x] Combined with existing ArrowLeft/ArrowRight for slide navigation in a single keydown listener
+- [x] All 106 vitest tests passing

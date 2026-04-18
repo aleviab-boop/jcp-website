@@ -448,39 +448,77 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       // Listens for left/right arrow keys and triggers slideNext/slidePrev
       // on the currently visible (active) model-swiper instance.
       (function enableArrowKeyNavigation() {
-        document.addEventListener('keydown', function(e) {
-          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-          // Don't hijack if user is typing in an input/textarea
-          var tag = (e.target || e.srcElement).tagName;
-          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-
-          // Find the currently visible/open model-swiper.
-          // Drawers use display:flex when open, display:none when closed.
-          var activeSwiperEl = null;
+        // Helper: find the currently visible model-swiper
+        function findActiveSwiper() {
           var swiperEls = document.querySelectorAll('.model-swiper');
           for (var i = 0; i < swiperEls.length; i++) {
             var el = swiperEls[i];
-            // Check if this swiper's parent drawer is visible
             var drawer = el.closest('.model-drawer-wrap') || el.closest('.model-drawer') || el.closest('[class*="drawer"]');
             if (drawer) {
               var style = window.getComputedStyle(drawer);
               if (style.display === 'none' || style.visibility === 'hidden') continue;
             }
-            // Also check the swiper element itself is visible
-            if (el.offsetParent !== null && el.swiper) {
-              activeSwiperEl = el;
-              break;
-            }
+            if (el.offsetParent !== null && el.swiper) return el;
           }
+          return null;
+        }
 
+        // Helper: find the active tab menu inside the current swiper slide
+        function findActiveTabMenu(swiperEl) {
+          var activeSlide = swiperEl.querySelector('.swiper-slide-active');
+          if (!activeSlide) return null;
+          return activeSlide.querySelector('.w-tab-menu');
+        }
+
+        document.addEventListener('keydown', function(e) {
+          var validKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+          if (validKeys.indexOf(e.key) === -1) return;
+          // Don't hijack if user is typing in an input/textarea
+          var tag = (e.target || e.srcElement).tagName;
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+          var activeSwiperEl = findActiveSwiper();
           if (!activeSwiperEl || !activeSwiperEl.swiper) return;
 
-          e.preventDefault();
-          var swiper = activeSwiperEl.swiper;
-          if (e.key === 'ArrowRight') {
-            swiper.slideNext();
-          } else if (e.key === 'ArrowLeft') {
-            swiper.slidePrev();
+          // Left/Right: navigate between swiper slides
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            var swiper = activeSwiperEl.swiper;
+            if (e.key === 'ArrowRight') {
+              swiper.slideNext();
+            } else {
+              swiper.slidePrev();
+            }
+            return;
+          }
+
+          // Up/Down: navigate between bottom tabs within the active slide
+          if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+            var tabMenu = findActiveTabMenu(activeSwiperEl);
+            if (!tabMenu) return;
+            var tabLinks = Array.prototype.slice.call(tabMenu.querySelectorAll('.w-tab-link'));
+            if (tabLinks.length < 2) return;
+
+            e.preventDefault();
+            // Find the currently active tab
+            var currentIdx = -1;
+            for (var j = 0; j < tabLinks.length; j++) {
+              if (tabLinks[j].classList.contains('w--current')) {
+                currentIdx = j;
+                break;
+              }
+            }
+            if (currentIdx === -1) currentIdx = 0;
+
+            var nextIdx;
+            if (e.key === 'ArrowDown') {
+              nextIdx = (currentIdx + 1) % tabLinks.length;
+            } else {
+              nextIdx = (currentIdx - 1 + tabLinks.length) % tabLinks.length;
+            }
+
+            // Click the target tab to trigger Webflow's tab switching + autoplay
+            tabLinks[nextIdx].click();
           }
         });
       })();
