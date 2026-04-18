@@ -2346,3 +2346,9 @@
 - [x] Add rounded top corners to blog card image containers on homepage
 - [x] Add rounded top corners to blog card image containers on /blog page
 - [x] Add rounded bottom corners to blog cards (full rounded-xl on entire card) on homepage and /blog page
+## Favicon & Meta Description Fix (Apr 18)
+- [x] Update page title to be more concise and professional for JCP
+- [x] Update meta description to be JCP-specific instead of generic e-commerce text
+- [x] Update OG tags (og:title, og:description, og:image) for proper link previews with 16:9 OG image
+- [x] Added twitter card meta tags for Twitter/X link previews
+- [x] Favicon confirmed as JCP branded (32x32 colorful JCP logo mark)
