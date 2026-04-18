@@ -185,6 +185,32 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         if (loader) { loader.style.display = "none"; }
       });
 
+      // Override Swiper slidesPerView from 1.2 to 1 to hide next-slide peek
+      (function overrideSwiperPeek() {
+        function patchSwipers() {
+          var swipers = document.querySelectorAll('.swiper.model-swiper');
+          swipers.forEach(function(el) {
+            if (el.swiper) {
+              el.swiper.params.slidesPerView = 1;
+              el.swiper.update();
+            }
+          });
+        }
+        // Patch after Webflow initializes Swiper (may take a moment)
+        setTimeout(patchSwipers, 1000);
+        setTimeout(patchSwipers, 2500);
+        setTimeout(patchSwipers, 5000);
+        // Also patch whenever a drawer opens (new swipers may initialize)
+        var observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(m) {
+            if (m.addedNodes.length > 0) {
+              setTimeout(patchSwipers, 500);
+            }
+          });
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+      })();
+
       // Safety-net click interceptor for any edition links we might have missed
       // in server-side rewriting. Catches clicks in capture phase.
       document.addEventListener("click", function(e) {

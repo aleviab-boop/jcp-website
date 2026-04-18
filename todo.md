@@ -2352,3 +2352,6 @@
 - [x] Update OG tags (og:title, og:description, og:image) for proper link previews with 16:9 OG image
 - [x] Added twitter card meta tags for Twitter/X link previews
 - [x] Favicon confirmed as JCP branded (32x32 colorful JCP logo mark)
+## Editions 2026 Carousel Peek Fix (Apr 18)
+- [x] Inject Swiper slidesPerView override (1.2 → 1) in editions proxy to hide next slide peek
+- [x] Verify fix on Intelligence sub-page — confirmed working, slide fills full width
