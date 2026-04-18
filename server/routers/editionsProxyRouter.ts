@@ -422,7 +422,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.className = 'jcp-center-graphic';
                 img.src = GRAPHIC_URL;
                 img.alt = 'JCP Intelligence Analytics Dashboard';
-                img.style.cssText = 'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:55%;height:auto;z-index:10;pointer-events:none;opacity:0.92;';
+                img.style.cssText = 'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:32%;max-width:380px;height:auto;z-index:10;pointer-events:none;opacity:0.95;';
                 wrapper.appendChild(img);
               });
             }

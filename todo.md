@@ -2396,3 +2396,8 @@
 - [x] Uploaded to CDN and injected via JavaScript in proxy — positioned absolutely at center (55% width, z-index:10)
 - [x] Verified: graphic fills the blank yellow center space between Weekly Sales chart and Sales Today/Visitors Today cards
 - [x] All 106 vitest tests passing
+
+## Editions 2026 Intelligence Center Graphic — Size Fix (Apr 18)
+- [x] Reduced center graphic from 55% to 32% width (max 380px) to avoid overlapping with Lottie dashboard elements
+- [x] Graphic remains centered at 50%/50% with translate(-50%,-50%) — equidistant from both sides
+- [x] All 106 vitest tests passing
