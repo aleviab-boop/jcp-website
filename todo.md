@@ -2429,3 +2429,7 @@
 ## Editions 2026 Intelligence Center Graphic — Size Increase (Apr 18)
 - [x] Increased center graphic from 22%/280px to 28%/360px to close the gap toward right-side cards
 - [x] All 106 vitest tests passing
+
+## Editions 2026 Intelligence Center Graphic — Size Increase v2 (Apr 18)
+- [x] Increased center graphic from 28%/360px to 35%/450px per user request
+- [x] All 106 vitest tests passing
