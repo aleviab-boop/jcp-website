@@ -2433,3 +2433,10 @@
 ## Editions 2026 Intelligence Center Graphic — Size Increase v2 (Apr 18)
 - [x] Increased center graphic from 28%/360px to 35%/450px per user request
 - [x] All 106 vitest tests passing
+
+## Editions 2026 Arrow Key Navigation (Apr 18)
+- [x] Added keydown listener for ArrowLeft/ArrowRight that finds the currently visible model-swiper and calls slidePrev()/slideNext()
+- [x] Skips input/textarea/select elements to avoid hijacking text input
+- [x] Checks parent drawer visibility to only control the active/open swiper instance
+- [x] Script injected into proxy HTML, verified present in output
+- [x] All 106 vitest tests passing
