@@ -2406,3 +2406,8 @@
 - [x] Regenerated center graphic with clean white background, same dashboard layout (Revenue Growth 87%, Conversion Rate, Channel Split, AOV, Repeat Rate)
 - [x] Updated proxy injection URL to use the new white-background compressed webp
 - [x] All 106 vitest tests passing
+
+## Editions 2026 Intelligence Center Graphic — Smaller Donut (Apr 18)
+- [x] Regenerated graphic with smaller Revenue Growth 87% donut chart, well-spaced 2x3 grid layout with generous whitespace between all elements
+- [x] Updated proxy injection URL to v3 compressed webp
+- [x] All 106 vitest tests passing
