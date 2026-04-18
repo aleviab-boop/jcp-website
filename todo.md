@@ -2374,3 +2374,10 @@
 - [x] Added comprehensive iframe allow attribute: autoplay, fullscreen, encrypted-media, accelerometer, gyroscope, picture-in-picture, web-share, clipboard-write
 - [x] Restarted dev server to clear proxy cache and apply all changes
 - [x] All 106 vitest tests passing
+## Editions Loader Screen Fix (Apr 18) — User reports loader not appearing
+- [x] Investigate proxy HTML output to find loader elements (#siteLoader, #loaderVideo, #siteLoaderStatus)
+- [x] Check live Webflow site to see how the loader works natively
+- [x] Identified root cause: React loading spinner (opacity:0 iframe) was hiding the Webflow loader — by the time iframe onLoad fired, the Webflow loader had already completed and been removed from DOM
+- [x] Fix: Removed React-level loading state, show iframe immediately (opacity:1) so Webflow's native loader is visible from the start
+- [x] Verified: Loader now shows scrambling text animation + video background, then transitions to 3D mall scene
+- [x] All 106 vitest tests passing
