@@ -166,6 +166,97 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       html.lenis-stopped {
         overflow: auto !important;
       }
+
+      /* Fix slide image cutoff in drawer panels */
+      /* The Webflow slides are designed for fullscreen 1080p+ viewports. */
+      /* At smaller window sizes, images get clipped. Fix by making the */
+      /* image wrapper use object-fit:cover with smart positioning, and */
+      /* ensure the flex chain gives definite heights throughout. */
+
+      /* Make modal use all available height and allow flex shrink */
+      .modal-wrapper {
+        justify-content: stretch !important;
+        overflow: hidden !important;
+      }
+      .main-content-wrap {
+        height: 0 !important;
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+      }
+      .container-in {
+        height: 100% !important;
+        overflow: hidden !important;
+      }
+      /* Ruler/header takes fixed space, swiper fills the rest */
+      .ruler {
+        flex-shrink: 0 !important;
+      }
+      .swiper.model-swiper {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        height: 0 !important;
+        overflow: hidden !important;
+      }
+      .swiper.model-swiper .swiper-wrapper {
+        height: 100% !important;
+      }
+      .swiper-slide {
+        height: 100% !important;
+        overflow: hidden !important;
+      }
+      /* Tabs layout: content fills, menu stays at bottom */
+      .autoplay-tabs {
+        height: 100% !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .autoplay-tabs > .w-tab-content {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        height: 0 !important;
+        overflow: hidden !important;
+      }
+      .autoplay-tabs > .tabs-menu-10 {
+        flex-shrink: 0 !important;
+      }
+      /* Tab panes fill available space */
+      .w-tab-content > .w-tab-pane {
+        height: 100% !important;
+      }
+      .tabs-content_wrapper {
+        height: 100% !important;
+        overflow: hidden !important;
+      }
+      /* Image wrapper fills its half and contains the image */
+      .tab_img-wrapper {
+        height: 100% !important;
+        max-height: 100% !important;
+        overflow: hidden !important;
+      }
+      .tab_img-wrapper .img {
+        object-fit: contain !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      /* Sound wrapper at the very bottom - fixed height */
+      .sound-wrapper {
+        flex-shrink: 0 !important;
+        max-height: 60px !important;
+        overflow: hidden !important;
+      }
+
+      /* Mobile: adjust for stacked layout */
+      @media screen and (max-width: 767px) {
+        .tabs-content_wrapper {
+          flex-direction: column !important;
+        }
+        .tab_img-wrapper {
+          height: 50% !important;
+          max-height: 50% !important;
+        }
+      }
     </style>
   `;
   html = html.replace("</head>", `${injectedStyles}</head>`);

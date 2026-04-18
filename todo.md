@@ -2355,3 +2355,6 @@
 ## Editions 2026 Carousel Peek Fix (Apr 18)
 - [x] Inject Swiper slidesPerView override (1.2 → 1) in editions proxy to hide next slide peek
 - [x] Verify fix on Intelligence sub-page — confirmed working, slide fills full width
+## Editions 2026 Slide Image Cutoff Fix (Apr 18)
+- [x] Fix slide images being cut off in AI Platform & Ecosystem section — used flex: 1 1 0% chain with height: 0 and min-height: 0 to force shrink-to-fit
+- [x] Inject CSS override in proxy to make slide content area responsive — confirmed working by user
