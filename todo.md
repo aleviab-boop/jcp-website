@@ -2411,3 +2411,10 @@
 - [x] Regenerated graphic with smaller Revenue Growth 87% donut chart, well-spaced 2x3 grid layout with generous whitespace between all elements
 - [x] Updated proxy injection URL to v3 compressed webp
 - [x] All 106 vitest tests passing
+
+## Editions 2026 Intelligence Center Graphic — Equidistant Positioning (Apr 18)
+- [x] Analyzed Lottie animation layer positions: left cards at x≈123, right cards at x≈777 on 1077px canvas
+- [x] Calculated correct center accounting for scale(1.25): gap center at ~45.5% (not 50%)
+- [x] Added dynamic repositioning: after Lottie renders, measures actual SVG group bounding boxes to find the true gap center between left and right card groups
+- [x] Reduced graphic size to 25%/300px max to ensure no overlap
+- [x] All 106 vitest tests passing

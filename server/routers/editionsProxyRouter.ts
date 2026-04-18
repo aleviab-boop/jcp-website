@@ -409,31 +409,77 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         var GRAPHIC_URL = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-intelligence-v3-W3KN96erfEQdV5FvmdAxkq.webp';
 
         function inject() {
-          // Find the Intelligence slide by data-heading
           var slides = document.querySelectorAll('.swiper-slide');
           slides.forEach(function(slide) {
             var heading = slide.getAttribute('data-heading');
             if (heading && heading.indexOf('Intelligence') !== -1) {
               var imgWrappers = slide.querySelectorAll('.tab_img-wrapper');
               imgWrappers.forEach(function(wrapper) {
-                // Skip if already injected
                 if (wrapper.querySelector('.jcp-center-graphic')) return;
                 var img = document.createElement('img');
                 img.className = 'jcp-center-graphic';
                 img.src = GRAPHIC_URL;
                 img.alt = 'JCP Intelligence Analytics Dashboard';
-                img.style.cssText = 'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:32%;max-width:380px;height:auto;z-index:10;pointer-events:none;opacity:0.95;';
+                // Position dynamically between the Lottie card groups.
+                // The Lottie canvas (1077x633) has left cards centered at x≈123 and
+                // right cards centered at x≈777. With scale(1.25) applied, the visible
+                // edges shift. We calculate the midpoint of the gap between groups.
+                // Left group right edge ≈ 350/1077 = 32.5% of canvas
+                // Right group left edge ≈ 650/1077 = 60.3% of canvas
+                // With scale(1.25) from center, visible range is 10%-90% of canvas:
+                //   Left edge in view: (32.5-10)/80 = 28.1%
+                //   Right edge in view: (60.3-10)/80 = 62.9%
+                //   Gap center: (28.1+62.9)/2 = 45.5%
+                img.style.cssText = 'position:absolute;top:50%;left:45.5%;transform:translate(-50%,-50%);width:25%;max-width:300px;height:auto;z-index:10;pointer-events:none;opacity:0.95;border-radius:8px;';
                 wrapper.appendChild(img);
+
+                // After the Lottie animation renders, dynamically reposition
+                // by measuring the actual gap between left and right card groups.
+                setTimeout(function() {
+                  try {
+                    var lottie = wrapper.querySelector('.lottie-animation-9:not(.is-mobile)');
+                    if (!lottie) return;
+                    var svg = lottie.querySelector('svg');
+                    if (!svg) return;
+                    var wrapperRect = wrapper.getBoundingClientRect();
+                    if (wrapperRect.width === 0) return;
+                    // Find all visible sub-elements (g groups with transforms)
+                    // that represent the card groups
+                    var groups = svg.querySelectorAll('g[clip-path] > g');
+                    var leftMax = 0;
+                    var rightMin = wrapperRect.width;
+                    groups.forEach(function(g) {
+                      var r = g.getBoundingClientRect();
+                      if (r.width < 20 || r.height < 20) return; // skip tiny elements
+                      var relLeft = r.left - wrapperRect.left;
+                      var relRight = r.right - wrapperRect.left;
+                      var center = (relLeft + relRight) / 2;
+                      // Classify as left or right group based on position
+                      if (center < wrapperRect.width * 0.45) {
+                        leftMax = Math.max(leftMax, relRight);
+                      } else if (center > wrapperRect.width * 0.55) {
+                        rightMin = Math.min(rightMin, relLeft);
+                      }
+                    });
+                    if (leftMax > 0 && rightMin < wrapperRect.width && rightMin > leftMax) {
+                      var gapCenter = (leftMax + rightMin) / 2;
+                      var gapCenterPct = (gapCenter / wrapperRect.width) * 100;
+                      var gapWidth = rightMin - leftMax;
+                      var imgWidth = Math.min(gapWidth * 0.75, 300);
+                      img.style.left = gapCenterPct + '%';
+                      img.style.width = imgWidth + 'px';
+                      img.style.maxWidth = imgWidth + 'px';
+                    }
+                  } catch(e) { /* ignore measurement errors */ }
+                }, 2000);
               });
             }
           });
         }
 
-        // Inject after DOM is ready and drawers may have initialized
         setTimeout(inject, 1500);
         setTimeout(inject, 3000);
         setTimeout(inject, 6000);
-        // Also inject when drawers open (new DOM nodes added)
         var gObserver = new MutationObserver(function(mutations) {
           mutations.forEach(function(m) {
             if (m.addedNodes.length > 0) {
