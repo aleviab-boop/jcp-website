@@ -420,58 +420,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.className = 'jcp-center-graphic';
                 img.src = GRAPHIC_URL;
                 img.alt = 'JCP Intelligence Analytics Dashboard';
-                // Position dynamically between the Lottie card groups.
-                // The Lottie canvas (1077x633) has left cards centered at x≈123 and
-                // right cards centered at x≈777. With scale(1.25) applied, the visible
-                // edges shift. We calculate the midpoint of the gap between groups.
-                // Left group right edge ≈ 350/1077 = 32.5% of canvas
-                // Right group left edge ≈ 650/1077 = 60.3% of canvas
-                // With scale(1.25) from center, visible range is 10%-90% of canvas:
-                //   Left edge in view: (32.5-10)/80 = 28.1%
-                //   Right edge in view: (60.3-10)/80 = 62.9%
-                //   Gap center: (28.1+62.9)/2 = 45.5%
-                img.style.cssText = 'position:absolute;top:50%;left:45.5%;transform:translate(-50%,-50%);width:25%;max-width:300px;height:auto;z-index:10;pointer-events:none;opacity:0.95;border-radius:8px;';
+                // From screenshot analysis: left group right edge at ~30% of wrapper,
+                // right group left edge at ~72% of wrapper. True midpoint = 51% ≈ 50%.
+                // Using left:50% with translate(-50%) for true center positioning.
+                // Width 22% keeps it small enough to have equal gaps on both sides.
+                img.style.cssText = 'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22%;max-width:280px;height:auto;z-index:10;pointer-events:none;opacity:0.95;border-radius:8px;';
                 wrapper.appendChild(img);
-
-                // After the Lottie animation renders, dynamically reposition
-                // by measuring the actual gap between left and right card groups.
-                setTimeout(function() {
-                  try {
-                    var lottie = wrapper.querySelector('.lottie-animation-9:not(.is-mobile)');
-                    if (!lottie) return;
-                    var svg = lottie.querySelector('svg');
-                    if (!svg) return;
-                    var wrapperRect = wrapper.getBoundingClientRect();
-                    if (wrapperRect.width === 0) return;
-                    // Find all visible sub-elements (g groups with transforms)
-                    // that represent the card groups
-                    var groups = svg.querySelectorAll('g[clip-path] > g');
-                    var leftMax = 0;
-                    var rightMin = wrapperRect.width;
-                    groups.forEach(function(g) {
-                      var r = g.getBoundingClientRect();
-                      if (r.width < 20 || r.height < 20) return; // skip tiny elements
-                      var relLeft = r.left - wrapperRect.left;
-                      var relRight = r.right - wrapperRect.left;
-                      var center = (relLeft + relRight) / 2;
-                      // Classify as left or right group based on position
-                      if (center < wrapperRect.width * 0.45) {
-                        leftMax = Math.max(leftMax, relRight);
-                      } else if (center > wrapperRect.width * 0.55) {
-                        rightMin = Math.min(rightMin, relLeft);
-                      }
-                    });
-                    if (leftMax > 0 && rightMin < wrapperRect.width && rightMin > leftMax) {
-                      var gapCenter = (leftMax + rightMin) / 2;
-                      var gapCenterPct = (gapCenter / wrapperRect.width) * 100;
-                      var gapWidth = rightMin - leftMax;
-                      var imgWidth = Math.min(gapWidth * 0.75, 300);
-                      img.style.left = gapCenterPct + '%';
-                      img.style.width = imgWidth + 'px';
-                      img.style.maxWidth = imgWidth + 'px';
-                    }
-                  } catch(e) { /* ignore measurement errors */ }
-                }, 2000);
               });
             }
           });

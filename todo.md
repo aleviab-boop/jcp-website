@@ -2418,3 +2418,10 @@
 - [x] Added dynamic repositioning: after Lottie renders, measures actual SVG group bounding boxes to find the true gap center between left and right card groups
 - [x] Reduced graphic size to 25%/300px max to ensure no overlap
 - [x] All 106 vitest tests passing
+
+## Editions 2026 Intelligence Center Graphic — Equidistant Fix v2 (Apr 18)
+- [x] Removed complex dynamic SVG measurement code that was causing incorrect positioning
+- [x] Analyzed screenshot: left group right edge at ~30%, right group left edge at ~72%, true midpoint = 50%
+- [x] Simplified to left:50% with translate(-50%,-50%) for true center positioning
+- [x] Reduced width to 22%/280px max to ensure equal gaps on both sides
+- [x] All 106 vitest tests passing
