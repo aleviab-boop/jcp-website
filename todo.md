@@ -2525,3 +2525,14 @@
 - [x] Updated proxy to replace all original close-up video URLs with optimized versions
 - [x] Combined with Mall_Loop optimization: total video payload 32.4 MB → 4.4 MB (86% reduction)
 - [x] All 122 tests passing (13 test files, 3 new tests for close-up optimization)
+
+## Editions 2026 — Remove All Audio (Apr 19)
+- [x] Identified 6x <audio data-ta-audio> elements + background MP3 (saavane-electropose-chillhop-beat) + .ta-player audio system
+- [x] CSS: hide .sound-wrapper, .mute_btn, .ta-player, [data-ta-audio]
+- [x] HTML stripping: removed data-audio-src MP3 URLs and <audio> elements from HTML before serving
+- [x] JS: killAllAudio() — removes <audio> elements, mutes all videos, disables ta-player system
+- [x] JS: Override AudioContext/webkitAudioContext to route all Web Audio through zero-gain node
+- [x] JS: Override Audio constructor to return muted/no-op instances
+- [x] JS: Intercept fetch() to block .mp3/.ogg/.wav requests
+- [x] JS: MutationObserver to catch dynamically added audio elements
+- [x] All 122 tests passing

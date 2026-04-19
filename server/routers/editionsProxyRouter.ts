@@ -456,6 +456,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         text-transform: uppercase;
         letter-spacing: 3px;
       }
+      /* ── Remove all audio UI elements ── */
+      .sound-wrapper,
+      .mute_btn,
+      .ta-player,
+      .ta-btn[data-ta-toggle],
+      [data-ta-audio] {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
     </style>
   `;
   html = html.replace("</head>", `${injectedStyles}</head>`);
@@ -659,6 +669,123 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
           return origGetContext.call(this, type, attrs);
         };
+      })();
+
+      // ── Remove ALL audio from Editions 2026 ──
+      (function killAllAudio() {
+        // 1. Remove all <audio> elements immediately and on mutation
+        function removeAudioElements() {
+          document.querySelectorAll('audio, [data-ta-audio]').forEach(function(el) {
+            el.pause && el.pause();
+            el.src = '';
+            el.remove();
+          });
+        }
+
+        // 2. Mute all video elements
+        function muteAllVideos() {
+          document.querySelectorAll('video').forEach(function(v) {
+            v.muted = true;
+            v.volume = 0;
+          });
+        }
+
+        // 3. Disable the ta-player audio system (used by Webflow drawers)
+        function disableTaPlayers() {
+          document.querySelectorAll('.ta-player').forEach(function(p) {
+            p.removeAttribute('data-audio-src');
+            p.style.display = 'none';
+          });
+          document.querySelectorAll('.sound-wrapper').forEach(function(w) {
+            w.style.display = 'none';
+          });
+          document.querySelectorAll('.mute_btn').forEach(function(b) {
+            b.style.display = 'none';
+          });
+        }
+
+        // 4. Override AudioContext to prevent any Web Audio API sound
+        var OrigAudioContext = window.AudioContext || window.webkitAudioContext;
+        if (OrigAudioContext) {
+          var SilentAudioContext = function() {
+            var ctx = new OrigAudioContext();
+            // Create a gain node set to 0 and connect to destination
+            var gain = ctx.createGain();
+            gain.gain.value = 0;
+            gain.connect(ctx.destination);
+            // Override destination to route through silent gain
+            var origCreateMediaElementSource = ctx.createMediaElementSource.bind(ctx);
+            ctx.createMediaElementSource = function(el) {
+              var src = origCreateMediaElementSource(el);
+              src.connect(gain);
+              return src;
+            };
+            return ctx;
+          };
+          window.AudioContext = SilentAudioContext;
+          if (window.webkitAudioContext) window.webkitAudioContext = SilentAudioContext;
+        }
+
+        // 5. Override Audio constructor to return muted audio
+        var OrigAudio = window.Audio;
+        window.Audio = function(src) {
+          var a = new OrigAudio(src);
+          a.muted = true;
+          a.volume = 0;
+          var origPlay = a.play.bind(a);
+          a.play = function() { return Promise.resolve(); };
+          return a;
+        };
+        window.Audio.prototype = OrigAudio.prototype;
+
+        // 6. Block the MP3 file from loading via fetch/XHR interception
+        var origFetch = window.fetch;
+        window.fetch = function(url, opts) {
+          if (typeof url === 'string' && (url.endsWith('.mp3') || url.endsWith('.ogg') || url.endsWith('.wav'))) {
+            return Promise.resolve(new Response('', { status: 200 }));
+          }
+          return origFetch.apply(this, arguments);
+        };
+
+        // Run immediately
+        removeAudioElements();
+        muteAllVideos();
+
+        // Run on DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', function() {
+          removeAudioElements();
+          muteAllVideos();
+          disableTaPlayers();
+        });
+
+        // Watch for dynamically added audio elements
+        var audioObserver = new MutationObserver(function(mutations) {
+          var needsClean = false;
+          mutations.forEach(function(m) {
+            m.addedNodes.forEach(function(n) {
+              if (n.nodeType === 1) {
+                if (n.tagName === 'AUDIO' || n.querySelector && n.querySelector('audio')) {
+                  needsClean = true;
+                }
+                if (n.tagName === 'VIDEO') {
+                  n.muted = true;
+                  n.volume = 0;
+                }
+              }
+            });
+          });
+          if (needsClean) {
+            removeAudioElements();
+            disableTaPlayers();
+          }
+        });
+        if (document.body) {
+          audioObserver.observe(document.body, { childList: true, subtree: true });
+        } else {
+          document.addEventListener('DOMContentLoaded', function() {
+            audioObserver.observe(document.body, { childList: true, subtree: true });
+          });
+        }
       })();
 
       // Override Swiper slidesPerView from 1.2 to 1 to hide next-slide peek
@@ -989,6 +1116,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   html = html.replace(
     /(<body[^>]*>)/i,
     `$1${injectedScript}`
+  );
+
+  // ── Strip all audio from HTML ──
+  // Remove the background music MP3 URL from data-audio-src attributes
+  // This prevents the browser from even requesting the 3+ MB MP3 file
+  html = html.replace(
+    /data-audio-src="[^"]*\.mp3[^"]*"/gi,
+    'data-audio-src=""'
+  );
+  // Remove <audio> elements entirely
+  html = html.replace(
+    /<audio[^>]*data-ta-audio[^>]*><\/audio>/gi,
+    ''
   );
 
   // ── Replace loader video with optimized version ──
