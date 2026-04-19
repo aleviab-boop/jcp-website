@@ -549,6 +549,15 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     '$1 defer'
   );
 
+  // ── PERFORMANCE: Defer Lottie JSON fetching ──
+  // Rename data-src to data-deferred-src on ALL Lottie elements so Webflow's
+  // IX2 system doesn't fetch all 102 JSON files on page load.
+  // Our injected JS will restore data-src via IntersectionObserver when visible.
+  html = html.replace(
+    /data-animation-type="lottie"([^>]*)data-src="([^"]+)"/g,
+    'data-animation-type="lottie"$1data-deferred-src="$2"'
+  );
+
   // Inject a script that:
   // 1. Sets localStorage flag so Webflow's loader script skips the animation
   // 2. Hides the loader element on DOMContentLoaded
@@ -930,136 +939,131 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
       })();
 
-      // ── PERFORMANCE: Lottie lazy loading with IntersectionObserver ──
-      // Prevents 102 Lottie animations from all starting at once.
-      // Only initializes Lotties when they enter the viewport.
-      // Destroys them when they leave to free memory.
-      (function lazyLotties() {
-        // Wait for Webflow's Lottie library to load
-        function waitForLottie(cb) {
+      // ── PERFORMANCE: Deferred Lottie loading with IntersectionObserver ──
+      // HTML-level: data-src renamed to data-deferred-src so Webflow doesn't fetch
+      // all 102 JSON files on page load. This JS restores data-src and initializes
+      // Lotties only when they enter the viewport (with 400px preload margin).
+      (function deferredLotties() {
+        function waitForLottie(cb, attempts) {
+          attempts = attempts || 0;
+          if (attempts > 40) return; // Give up after 20s
+          if (window.lottie) { cb(); return; }
           if (window.Webflow && window.Webflow.require) {
             try {
-              var lottieModule = window.Webflow.require('lottie');
-              if (lottieModule) { cb(lottieModule); return; }
+              var m = window.Webflow.require('lottie');
+              if (m) { cb(); return; }
             } catch(e) {}
           }
-          // Also check for standalone lottie-web
-          if (window.lottie) { cb(window.lottie); return; }
-          setTimeout(function() { waitForLottie(cb); }, 500);
+          setTimeout(function() { waitForLottie(cb, attempts + 1); }, 500);
         }
 
-        function init() {
-          var lotties = document.querySelectorAll('[data-animation-type="lottie"]');
+        document.addEventListener('DOMContentLoaded', function() {
+          var lotties = document.querySelectorAll('[data-animation-type="lottie"][data-deferred-src]');
           if (!lotties.length) return;
 
-          // Store original data and prevent autoplay
-          var lottieData = new Map();
-          lotties.forEach(function(el) {
-            var src = el.getAttribute('data-src');
-            if (!src) return;
-            lottieData.set(el, {
-              src: src,
-              loop: el.getAttribute('data-loop') === '1',
-              direction: parseInt(el.getAttribute('data-direction') || '1'),
-              renderer: el.getAttribute('data-renderer') || 'svg',
-              autoplay: el.getAttribute('data-autoplay') === '1',
-              duration: parseFloat(el.getAttribute('data-duration') || '0'),
-              initialized: false,
-              instance: null
-            });
-            // Remove autoplay to prevent Webflow from auto-initializing
-            el.setAttribute('data-autoplay', '0');
+          var lottieReady = false;
+          var pendingQueue = []; // Elements waiting for lottie-web to be ready
+
+          // Wait for lottie-web library, then process any queued elements
+          waitForLottie(function() {
+            lottieReady = true;
+            pendingQueue.forEach(function(el) { initLottie(el); });
+            pendingQueue = [];
           });
 
-          // IntersectionObserver with generous rootMargin for preloading
+          function initLottie(el) {
+            if (el._jcpLottieInit) return; // Already initialized
+            var src = el.getAttribute('data-deferred-src');
+            if (!src) return;
+
+            // Restore data-src so Webflow recognizes it if needed
+            el.setAttribute('data-src', src);
+            el._jcpLottieInit = true;
+
+            if (!window.lottie) {
+              pendingQueue.push(el);
+              return;
+            }
+
+            try {
+              var instance = window.lottie.loadAnimation({
+                container: el,
+                renderer: el.getAttribute('data-renderer') || 'svg',
+                loop: el.getAttribute('data-loop') !== '0',
+                autoplay: true,
+                path: src
+              });
+              el._lottie = instance;
+              el._jcpLottieInstance = instance;
+            } catch(e) {
+              // Fallback: restore data-src and let Webflow handle it
+              el.setAttribute('data-autoplay', '1');
+            }
+          }
+
+          // IntersectionObserver: initialize Lotties when near viewport
           var observer = new IntersectionObserver(function(entries) {
             entries.forEach(function(entry) {
-              var data = lottieData.get(entry.target);
-              if (!data) return;
-
+              var el = entry.target;
               if (entry.isIntersecting) {
-                // Initialize and play when visible
-                if (!data.initialized && window.lottie) {
-                  data.initialized = true;
-                  try {
-                    data.instance = window.lottie.loadAnimation({
-                      container: entry.target,
-                      renderer: data.renderer,
-                      loop: data.loop,
-                      autoplay: true,
-                      path: data.src
-                    });
-                  } catch(e) {
-                    // Fallback: let Webflow handle it
-                    entry.target.setAttribute('data-autoplay', '1');
+                // Initialize if not yet done
+                if (!el._jcpLottieInit) {
+                  if (lottieReady) {
+                    initLottie(el);
+                  } else {
+                    pendingQueue.push(el);
                   }
-                } else if (data.instance && data.instance.isPaused) {
-                  data.instance.play();
+                } else if (el._jcpLottieInstance && el._jcpLottieInstance.isPaused) {
+                  el._jcpLottieInstance.play();
                 }
               } else {
-                // Pause when not visible to save CPU
-                if (data.instance && !data.instance.isPaused) {
-                  data.instance.pause();
+                // Pause when off-screen to save CPU
+                if (el._jcpLottieInstance && !el._jcpLottieInstance.isPaused) {
+                  el._jcpLottieInstance.pause();
                 }
               }
             });
           }, {
-            rootMargin: '200px 0px', // Start loading 200px before visible
+            rootMargin: '400px 0px', // Generous preload margin to prevent blanking
             threshold: 0
           });
 
           lotties.forEach(function(el) {
-            if (lottieData.has(el)) {
-              observer.observe(el);
-            }
+            observer.observe(el);
           });
-        }
 
-        // Don't interfere with Webflow's own Lottie system — just optimize timing
-        // Instead of preventing Webflow init, we'll pause non-visible Lotties after init
-        document.addEventListener('DOMContentLoaded', function() {
-          // Give Webflow time to initialize its Lottie system
-          setTimeout(function() {
-            // Pause all Lotties that aren't in viewport
-            var lotties = document.querySelectorAll('[data-animation-type="lottie"]');
-            var viewH = window.innerHeight;
-            lotties.forEach(function(el) {
-              var rect = el.getBoundingClientRect();
-              var inView = rect.top < viewH + 200 && rect.bottom > -200;
-              if (!inView && el._lottie) {
-                el._lottie.pause();
+          // Also watch for drawer/tab activation — when a drawer opens,
+          // immediately initialize any Lotties inside it
+          var drawerObserver = new MutationObserver(function(mutations) {
+            mutations.forEach(function(m) {
+              if (m.type === 'attributes' && m.attributeName === 'class') {
+                var el = m.target;
+                var isActive = el.classList.contains('w--tab-active') ||
+                               el.classList.contains('is-active') ||
+                               el.classList.contains('is-open');
+                if (isActive) {
+                  var innerLotties = el.querySelectorAll('[data-animation-type="lottie"][data-deferred-src]');
+                  innerLotties.forEach(function(l) {
+                    if (!l._jcpLottieInit) {
+                      if (lottieReady) {
+                        initLottie(l);
+                      } else {
+                        pendingQueue.push(l);
+                      }
+                    } else if (l._jcpLottieInstance && l._jcpLottieInstance.isPaused) {
+                      l._jcpLottieInstance.play();
+                    }
+                  });
+                }
               }
             });
+          });
 
-            // Set up IntersectionObserver to manage play/pause
-            var lottieObserver = new IntersectionObserver(function(entries) {
-              entries.forEach(function(entry) {
-                var el = entry.target;
-                if (el._lottie) {
-                  if (entry.isIntersecting) {
-                    el._lottie.play();
-                  } else {
-                    el._lottie.pause();
-                  }
-                }
-                // Also handle Webflow's internal lottie reference
-                if (el.__wf_lottie) {
-                  if (entry.isIntersecting) {
-                    el.__wf_lottie.play();
-                  } else {
-                    el.__wf_lottie.pause();
-                  }
-                }
-              });
-            }, {
-              rootMargin: '300px 0px',
-              threshold: 0
-            });
-
-            lotties.forEach(function(el) {
-              lottieObserver.observe(el);
-            });
-          }, 3000); // Wait 3s for Webflow to finish initializing
+          // Observe drawer/tab containers for class changes
+          var containers = document.querySelectorAll('.w-tab-pane, .model-drawer-wrap, [class*="drawer"]');
+          containers.forEach(function(c) {
+            drawerObserver.observe(c, { attributes: true, attributeFilter: ['class'] });
+          });
         });
       })();
 

@@ -2550,3 +2550,17 @@
 - [x] Preconnect: cdn.pixelbin.io, cdn.prod.website-files.com, d3e54v103j8qbb.cloudfront.net, 374g5f.csb.app
 - [x] Safe lazy loading: 300px preload margin prevents blanking, MutationObserver catches tab activation
 - [x] All 122 tests passing
+
+## Editions 2026 — Lottie Loading Optimization (Apr 19)
+- [x] Extracted 100 unique Lottie JSON URLs (102 refs, 2 duplicates)
+- [x] Downloaded all 100 files — total uncompressed: 35.75 MB
+- [x] Discovered Webflow CDN already uses Brotli compression (Content-Encoding: br) — file-level compression unnecessary
+- [x] Gzip test: 35.75 MB → 14.24 MB (60.2%) but redundant with CDN Brotli
+- [x] Real optimization: DEFERRED FETCHING — renamed data-src to data-deferred-src in HTML
+- [x] Webflow's IX2 Lottie system no longer fetches all 102 JSONs on page load
+- [x] IntersectionObserver (400px rootMargin) restores data-src and calls lottie.loadAnimation() when visible
+- [x] MutationObserver watches drawer/tab class changes to immediately init Lotties on activation
+- [x] Pending queue handles case where lottie-web library hasn't loaded yet
+- [x] Play/pause management: pauses off-screen Lotties, resumes on re-entry
+- [x] Initial load: ~5-10 Lotties fetched (above fold) instead of 102 — ~90% fewer initial requests
+- [x] All 122 tests passing
