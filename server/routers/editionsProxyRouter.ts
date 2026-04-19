@@ -1067,13 +1067,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
       })();
 
-      // ── PERFORMANCE: Deferred Lottie loading with full background pre-init ──
+      // ── PERFORMANCE: Deferred Lottie loading with background prefetch ──
       // All 102 Lotties are inside drawers (none above-fold). Strategy:
       // 1. HTML-level: data-src → data-deferred-src prevents Webflow IX2 from
       //    fetching all JSONs during initial page load (blocks loader/canvas).
-      // 2. After page loader hides, pre-initialize ALL Lotties in background:
-      //    fetch JSON + parse + build SVG DOM, then immediately pause.
-      // 3. When drawer opens, Lotties are already fully rendered → just unpause.
+      // 2. After page load completes, silently prefetch ALL Lottie JSON files
+      //    in the background using fetch() to warm the browser HTTP cache.
+      // 3. When a drawer opens, lottie.loadAnimation() pulls from cache → instant.
       (function deferredLotties() {
         function waitForLottie(cb, attempts) {
           attempts = attempts || 0;
@@ -1091,37 +1091,74 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
           var lottieReady = false;
           var pendingQueue = [];
-          var bgInitDone = false;
 
           waitForLottie(function() {
             lottieReady = true;
-            pendingQueue.forEach(function(el) { initLottie(el, false); });
+            pendingQueue.forEach(function(el) { initLottie(el); });
             pendingQueue = [];
           });
 
-          // Detect device type to only init the correct variant
-          var isMobile = window.innerWidth < 992;
-
-          // Check if a Lottie is the correct variant for current device
-          // Desktop Lotties are typically inside elements visible on desktop,
-          // mobile Lotties inside elements visible on mobile.
-          function isCorrectVariant(el) {
-            // Check if any ancestor has display:none (wrong device variant)
-            var node = el;
-            while (node && node !== document.body) {
-              var style = window.getComputedStyle(node);
-              if (style.display === 'none') return false;
-              node = node.parentElement;
+          // ── Background prefetch: warm browser cache for ALL Lottie JSONs ──
+          // After the page loader finishes (or after 8s), silently fetch every
+          // unique Lottie URL so it’s in the HTTP cache when the drawer opens.
+          function prefetchAllLottieJsons() {
+            var urls = {};
+            lotties.forEach(function(el) {
+              var src = el.getAttribute('data-deferred-src');
+              if (src && !urls[src]) urls[src] = true;
+            });
+            var urlList = Object.keys(urls);
+            var idx = 0;
+            // Fetch in small batches to avoid flooding the network
+            function fetchBatch() {
+              var batch = urlList.slice(idx, idx + 6);
+              if (!batch.length) return;
+              batch.forEach(function(url) {
+                fetch(url, { priority: 'low' }).catch(function() {});
+              });
+              idx += 6;
+              // Stagger batches by 200ms to stay gentle on bandwidth
+              setTimeout(fetchBatch, 200);
             }
-            return true;
+            fetchBatch();
           }
 
-          // Initialize a Lottie: fetch JSON, parse, render SVG
-          // If paused=true, immediately pause after data_ready (background pre-init)
-          function initLottie(el, paused) {
+          // Start prefetch after loader is gone or after 8s (whichever comes first)
+          var prefetchStarted = false;
+          function startPrefetch() {
+            if (prefetchStarted) return;
+            prefetchStarted = true;
+            prefetchAllLottieJsons();
+          }
+          // Watch for loader removal
+          var loaderCheck = setInterval(function() {
+            var loader = document.getElementById('siteLoader');
+            if (!loader || loader.classList.contains('hidden') ||
+                getComputedStyle(loader).display === 'none') {
+              clearInterval(loaderCheck);
+              // Small delay to let canvas settle, then start prefetching
+              setTimeout(startPrefetch, 1000);
+            }
+          }, 500);
+          // Fallback: start after 8s regardless
+          setTimeout(startPrefetch, 8000);
+
+          function isVisible(el) {
+            if (!el) return false;
+            var style = window.getComputedStyle(el);
+            return style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0';
+          }
+
+          function initLottie(el) {
             if (el._jcpLottieInit) return;
             var src = el.getAttribute('data-deferred-src');
             if (!src) return;
+
+            // Skip if element is hidden (desktop Lottie on mobile or vice versa)
+            if (!isVisible(el)) {
+              el._jcpLottieSkipped = true;
+              return;
+            }
 
             el.setAttribute('data-src', src);
             el._jcpLottieInit = true;
@@ -1137,98 +1174,29 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 container: el,
                 renderer: el.getAttribute('data-renderer') || 'svg',
                 loop: el.getAttribute('data-loop') !== '0',
-                autoplay: !paused,
+                autoplay: true,
                 path: src
               });
               el._lottie = instance;
               el._jcpLottieInstance = instance;
-
-              // If background pre-init, pause immediately after first frame renders
-              if (paused) {
-                instance.addEventListener('data_ready', function() {
-                  instance.goToAndStop(0, true);
-                });
-              }
             } catch(e) {
               el.setAttribute('data-autoplay', '1');
             }
           }
 
-          // ── Background pre-initialization ──
-          // After loader hides, init ALL Lotties for the current device variant
-          // in batches. They render their first frame (SVG DOM built), then pause.
-          // When the drawer opens, we just call play() → instant display.
-          function bgInitAllLotties() {
-            if (bgInitDone) return;
-            bgInitDone = true;
-
-            var toInit = [];
-            lotties.forEach(function(el) {
-              if (!el._jcpLottieInit && isCorrectVariant(el)) {
-                toInit.push(el);
-              }
-            });
-
-            var idx = 0;
-            // Init in batches of 4 with 100ms gaps to avoid jank
-            function initBatch() {
-              var batch = toInit.slice(idx, idx + 4);
-              if (!batch.length) return;
-              batch.forEach(function(el) {
-                if (!el._jcpLottieInit) {
-                  if (lottieReady) initLottie(el, true);
-                  else pendingQueue.push(el);
-                }
-              });
-              idx += 4;
-              setTimeout(initBatch, 100);
-            }
-            initBatch();
-          }
-
-          // Start background init after loader is gone or after 8s
-          var bgInitStarted = false;
-          function startBgInit() {
-            if (bgInitStarted) return;
-            bgInitStarted = true;
-            // Wait for lottie library to be ready, then start
-            if (lottieReady) {
-              bgInitAllLotties();
-            } else {
-              waitForLottie(function() {
-                lottieReady = true;
-                bgInitAllLotties();
-              });
-            }
-          }
-          var loaderCheck = setInterval(function() {
-            var loader = document.getElementById('siteLoader');
-            if (!loader || loader.classList.contains('hidden') ||
-                getComputedStyle(loader).display === 'none') {
-              clearInterval(loaderCheck);
-              setTimeout(startBgInit, 500);
-            }
-          }, 500);
-          setTimeout(startBgInit, 8000);
-
-          // ── Drawer/tab activation: just play already-initialized Lotties ──
-          function activateDrawerLotties(drawerEl) {
+          // ── Eager drawer init: when drawer opens, init ALL Lotties immediately ──
+          // Since JSONs are already in browser cache from prefetch, this is instant.
+          function preloadDrawerLotties(drawerEl) {
             var allLotties = drawerEl.querySelectorAll('[data-animation-type="lottie"][data-deferred-src]');
             allLotties.forEach(function(l) {
-              if (l._jcpLottieInstance) {
-                // Already initialized — just play
-                if (l._jcpLottieInstance.isPaused) {
-                  l._jcpLottieInstance.goToAndPlay(0, true);
-                }
-              } else if (!l._jcpLottieInit) {
-                // Not yet initialized (edge case: bg init hasn't reached it yet)
-                if (lottieReady) initLottie(l, false);
+              if (!l._jcpLottieInit) {
+                if (lottieReady) initLottie(l);
                 else pendingQueue.push(l);
               }
             });
           }
 
-          // Swiper slide preloading
+          // ── Swiper slide preloading ──
           function preloadSwiperSlide(swiperEl, direction) {
             if (!swiperEl || !swiperEl.swiper) return;
             var swiper = swiperEl.swiper;
@@ -1236,7 +1204,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             if (targetIdx < 0 || targetIdx >= swiper.slides.length) return;
             var slide = swiper.slides[targetIdx];
             if (!slide) return;
-            activateDrawerLotties(slide);
+            var slideLotties = slide.querySelectorAll('[data-animation-type="lottie"][data-deferred-src]');
+            slideLotties.forEach(function(l) {
+              if (!l._jcpLottieInit) {
+                if (lottieReady) initLottie(l);
+                else pendingQueue.push(l);
+              }
+            });
           }
 
           // IntersectionObserver: play/pause Lotties based on visibility
@@ -1245,7 +1219,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               var el = entry.target;
               if (entry.isIntersecting) {
                 if (!el._jcpLottieInit) {
-                  if (lottieReady) initLottie(el, false);
+                  if (lottieReady) initLottie(el);
                   else pendingQueue.push(el);
                 } else if (el._jcpLottieInstance && el._jcpLottieInstance.isPaused) {
                   el._jcpLottieInstance.play();
@@ -1270,7 +1244,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                                el.classList.contains('is-open');
                 if (isActive) {
                   var drawer = el.closest('.model-drawer-wrap') || el.closest('.w-tabs') || el;
-                  activateDrawerLotties(drawer);
+                  preloadDrawerLotties(drawer);
+
+                  var activeLotties = el.querySelectorAll('[data-animation-type="lottie"]');
+                  activeLotties.forEach(function(l) {
+                    if (l._jcpLottieInstance && l._jcpLottieInstance.isPaused) {
+                      l._jcpLottieInstance.play();
+                    }
+                  });
                 }
               }
             });
@@ -1281,7 +1262,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             drawerObserver.observe(c, { attributes: true, attributeFilter: ['class'] });
           });
 
-          // Swiper navigation hooks
+          // ── Swiper navigation preloading ──
           function hookSwiperNav() {
             document.querySelectorAll('.swiper-button-next, .model-swiper-next, [class*="swiper"][class*="next"]').forEach(function(btn) {
               if (btn._jcpHooked) return;
@@ -1304,14 +1285,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           setTimeout(hookSwiperNav, 3000);
           setTimeout(hookSwiperNav, 6000);
 
-          // Viewport resize: retry for device variant changes
+          // Viewport resize: retry skipped Lotties
           var resizeTimer;
           window.addEventListener('resize', function() {
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(function() {
               lotties.forEach(function(el) {
-                if (!el._jcpLottieInit && isCorrectVariant(el)) {
-                  if (lottieReady) initLottie(el, true);
+                if (el._jcpLottieSkipped && !el._jcpLottieInit) {
+                  if (lottieReady) initLottie(el);
                   else pendingQueue.push(el);
                 }
               });
@@ -1320,15 +1301,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         });
       })();
 
-      // ── PERFORMANCE: Video lazy loading with background preloading ──
-      // 86 drawer videos: initially defer src removal to save bandwidth,
-      // then after loader hides, restore all video srcs with preload='metadata'
-      // so they're ready when the drawer opens.
+      // ── PERFORMANCE: Video lazy loading with eager drawer preloading ──
+      // 86 drawer videos have data-src but Webflow loads them eagerly.
+      // When a drawer opens, ALL videos in the drawer (all tabs) are loaded
+      // to prevent blank content when switching tabs.
       (function lazyDrawerVideos() {
         document.addEventListener('DOMContentLoaded', function() {
           // Find all drawer videos (not the loader or canvas videos)
           var drawerVideos = document.querySelectorAll('.model-drawer-wrap video, .w-tab-pane video');
-          var deferredVideos = [];
           drawerVideos.forEach(function(v) {
             v.preload = 'none';
             var parent = v.closest('.w-tab-pane, .model-drawer-wrap');
@@ -1336,31 +1316,18 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               if (v.src && v.src !== window.location.href) {
                 v.setAttribute('data-lazy-src', v.src);
                 v.removeAttribute('src');
-                deferredVideos.push(v);
               }
             }
           });
 
-          // Restore video src and set preload to metadata (not auto, to save bandwidth)
-          function preloadVideoMetadata(v) {
-            if (!v.hasAttribute('data-lazy-src')) return;
-            v.src = v.getAttribute('data-lazy-src');
-            v.removeAttribute('data-lazy-src');
-            v.preload = 'metadata';
-            v.load();
-          }
-
-          // Load all lazy videos in a given container and play active ones
+          // Load all lazy videos in a given container
           function loadVideosIn(container) {
             var videos = container.querySelectorAll('video[data-lazy-src]');
             videos.forEach(function(v) {
               v.src = v.getAttribute('data-lazy-src');
               v.removeAttribute('data-lazy-src');
-              v.preload = 'auto';
               v.load();
-            });
-            // Play videos in active tabs
-            container.querySelectorAll('video').forEach(function(v) {
+              // Only autoplay videos in the active tab
               var tabPane = v.closest('.w-tab-pane');
               if (!tabPane || tabPane.classList.contains('w--tab-active')) {
                 if (v.hasAttribute('autoplay') || v.autoplay) {
@@ -1369,41 +1336,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               }
             });
           }
-
-          // ── Background video preloading ──
-          // After loader hides, restore all deferred video srcs with metadata preload
-          // so the browser fetches enough data to start playback instantly.
-          function bgPreloadAllVideos() {
-            var idx = 0;
-            function preloadBatch() {
-              var batch = deferredVideos.slice(idx, idx + 4);
-              if (!batch.length) return;
-              batch.forEach(function(v) {
-                preloadVideoMetadata(v);
-              });
-              idx += 4;
-              setTimeout(preloadBatch, 300);
-            }
-            preloadBatch();
-          }
-
-          // Start video preload after loader hides (or 10s fallback)
-          var videoPreloadStarted = false;
-          function startVideoPreload() {
-            if (videoPreloadStarted) return;
-            videoPreloadStarted = true;
-            bgPreloadAllVideos();
-          }
-          var vLoaderCheck = setInterval(function() {
-            var loader = document.getElementById('siteLoader');
-            if (!loader || loader.classList.contains('hidden') ||
-                getComputedStyle(loader).display === 'none') {
-              clearInterval(vLoaderCheck);
-              // Start video preload 3s after loader hides (after Lottie bg init starts)
-              setTimeout(startVideoPreload, 3000);
-            }
-          }, 500);
-          setTimeout(startVideoPreload, 10000);
 
           // Watch for tab/drawer activation
           var videoObserver = new MutationObserver(function(mutations) {
@@ -1419,7 +1351,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   if (drawer) {
                     loadVideosIn(drawer);
                   } else {
+                    // Tab activated — load videos in this tab
                     loadVideosIn(el);
+                    // Also try to load videos in sibling tabs for prefetching
                     var tabsContainer = el.closest('.w-tabs');
                     if (tabsContainer) loadVideosIn(tabsContainer);
                   }
