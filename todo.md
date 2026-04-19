@@ -2593,3 +2593,14 @@
 - [x] Remove shimmer JS injection (addShimmer, removeShimmer, data_ready listener, safety timeout)
 - [x] Keep eager drawer preloading and Swiper prefetching intact
 - [x] All 122 tests passing
+
+## Editions 2026 — Eliminate Blank Slide Delay (Apr 19)
+- [x] Analyze how original Webflow page loads Lotties (no deferred loading = no blank)
+- [x] Identified: ALL 102 Lotties are inside drawers, zero above-fold — safe to prefetch all
+- [x] Root cause: deferred loading delays JSON fetch until drawer opens → visible blank period
+- [x] Solution: background prefetch ALL 100 unique Lottie JSON URLs after loader finishes
+- [x] Prefetch uses fetch() with priority:'low' in batches of 6, staggered 200ms apart
+- [x] Starts 1s after site loader hides (or 8s fallback) to avoid competing with canvas
+- [x] When drawer opens, lottie.loadAnimation() pulls JSON from browser HTTP cache → instant
+- [x] Eager drawer init + Swiper prefetch still active as secondary safety net
+- [x] All 122 tests passing

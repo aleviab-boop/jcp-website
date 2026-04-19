@@ -1067,11 +1067,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
       })();
 
-      // ── PERFORMANCE: Deferred Lottie loading with eager drawer preloading ──
-      // HTML-level: data-src renamed to data-deferred-src so Webflow doesn't fetch
-      // all 102 JSON files on page load. When a drawer opens, ALL Lotties in that
-      // drawer (including adjacent tabs) are initialized immediately. Shimmer
-      // skeletons provide visual feedback during the brief load time.
+      // ── PERFORMANCE: Deferred Lottie loading with background prefetch ──
+      // All 102 Lotties are inside drawers (none above-fold). Strategy:
+      // 1. HTML-level: data-src → data-deferred-src prevents Webflow IX2 from
+      //    fetching all JSONs during initial page load (blocks loader/canvas).
+      // 2. After page load completes, silently prefetch ALL Lottie JSON files
+      //    in the background using fetch() to warm the browser HTTP cache.
+      // 3. When a drawer opens, lottie.loadAnimation() pulls from cache → instant.
       (function deferredLotties() {
         function waitForLottie(cb, attempts) {
           attempts = attempts || 0;
@@ -1095,6 +1097,51 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             pendingQueue.forEach(function(el) { initLottie(el); });
             pendingQueue = [];
           });
+
+          // ── Background prefetch: warm browser cache for ALL Lottie JSONs ──
+          // After the page loader finishes (or after 8s), silently fetch every
+          // unique Lottie URL so it’s in the HTTP cache when the drawer opens.
+          function prefetchAllLottieJsons() {
+            var urls = {};
+            lotties.forEach(function(el) {
+              var src = el.getAttribute('data-deferred-src');
+              if (src && !urls[src]) urls[src] = true;
+            });
+            var urlList = Object.keys(urls);
+            var idx = 0;
+            // Fetch in small batches to avoid flooding the network
+            function fetchBatch() {
+              var batch = urlList.slice(idx, idx + 6);
+              if (!batch.length) return;
+              batch.forEach(function(url) {
+                fetch(url, { priority: 'low' }).catch(function() {});
+              });
+              idx += 6;
+              // Stagger batches by 200ms to stay gentle on bandwidth
+              setTimeout(fetchBatch, 200);
+            }
+            fetchBatch();
+          }
+
+          // Start prefetch after loader is gone or after 8s (whichever comes first)
+          var prefetchStarted = false;
+          function startPrefetch() {
+            if (prefetchStarted) return;
+            prefetchStarted = true;
+            prefetchAllLottieJsons();
+          }
+          // Watch for loader removal
+          var loaderCheck = setInterval(function() {
+            var loader = document.getElementById('siteLoader');
+            if (!loader || loader.classList.contains('hidden') ||
+                getComputedStyle(loader).display === 'none') {
+              clearInterval(loaderCheck);
+              // Small delay to let canvas settle, then start prefetching
+              setTimeout(startPrefetch, 1000);
+            }
+          }, 500);
+          // Fallback: start after 8s regardless
+          setTimeout(startPrefetch, 8000);
 
           function isVisible(el) {
             if (!el) return false;
@@ -1132,30 +1179,24 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               });
               el._lottie = instance;
               el._jcpLottieInstance = instance;
-
             } catch(e) {
               el.setAttribute('data-autoplay', '1');
             }
           }
 
-          // ── Eager drawer preloading ──
-          // When a drawer opens, init ALL Lotties in the ENTIRE drawer
-          // (all tabs, not just the active one) to eliminate blank slides
+          // ── Eager drawer init: when drawer opens, init ALL Lotties immediately ──
+          // Since JSONs are already in browser cache from prefetch, this is instant.
           function preloadDrawerLotties(drawerEl) {
             var allLotties = drawerEl.querySelectorAll('[data-animation-type="lottie"][data-deferred-src]');
             allLotties.forEach(function(l) {
               if (!l._jcpLottieInit) {
-                if (lottieReady) {
-                  initLottie(l);
-                } else {
-                  pendingQueue.push(l);
-                }
+                if (lottieReady) initLottie(l);
+                else pendingQueue.push(l);
               }
             });
           }
 
           // ── Swiper slide preloading ──
-          // When Swiper navigates, preload the next/prev slide's Lotties
           function preloadSwiperSlide(swiperEl, direction) {
             if (!swiperEl || !swiperEl.swiper) return;
             var swiper = swiperEl.swiper;
@@ -1172,7 +1213,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             });
           }
 
-          // IntersectionObserver: initialize Lotties when near viewport
+          // IntersectionObserver: play/pause Lotties based on visibility
           var observer = new IntersectionObserver(function(entries) {
             entries.forEach(function(entry) {
               var el = entry.target;
@@ -1202,11 +1243,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                                el.classList.contains('is-active') ||
                                el.classList.contains('is-open');
                 if (isActive) {
-                  // Find the parent drawer and preload ALL its Lotties
                   var drawer = el.closest('.model-drawer-wrap') || el.closest('.w-tabs') || el;
                   preloadDrawerLotties(drawer);
 
-                  // Also resume paused Lotties in the active tab
                   var activeLotties = el.querySelectorAll('[data-animation-type="lottie"]');
                   activeLotties.forEach(function(l) {
                     if (l._jcpLottieInstance && l._jcpLottieInstance.isPaused) {
@@ -1224,7 +1263,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           });
 
           // ── Swiper navigation preloading ──
-          // Hook into Swiper next/prev clicks to preload the target slide
           function hookSwiperNav() {
             document.querySelectorAll('.swiper-button-next, .model-swiper-next, [class*="swiper"][class*="next"]').forEach(function(btn) {
               if (btn._jcpHooked) return;
@@ -1243,7 +1281,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               }, true);
             });
           }
-          // Hook after Swiper initializes
           setTimeout(hookSwiperNav, 1500);
           setTimeout(hookSwiperNav, 3000);
           setTimeout(hookSwiperNav, 6000);
