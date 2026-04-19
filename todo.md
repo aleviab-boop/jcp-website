@@ -2655,3 +2655,13 @@
 - [x] Background prefetch: slide 0-1 Lottie JSONs fetched 2s after DOM ready (batches of 4)
 - [x] Play/pause IntersectionObserver still active for CPU savings
 - [x] All 127 tests passing (13 test files, 6 new Lottie tests added)
+
+## Editions 2026 — Fix Close-Up Video Malfunction (Apr 20)
+- [x] Root cause: jscanvas.js loaded externally from 374g5f.csb.app (not inline HTML)
+- [x] Our HTML string.replace() for video URLs had NO effect on jscanvas CONFIG
+- [x] Close-up videos loaded from original CDN (1-2.5 MB each) instead of optimized versions
+- [x] Fix: HTMLMediaElement.prototype.src interceptor overrides video.src assignments
+- [x] Maps 8 original CDN URLs to optimized /manus-storage/ versions (74% smaller)
+- [x] Background preloading: 7 close-up videos preloaded via hidden video elements (staggered 300ms)
+- [x] Interceptor runs before jscanvas.js loads (injected at top of <body>)
+- [x] All 127 tests passing
