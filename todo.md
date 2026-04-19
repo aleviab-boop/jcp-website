@@ -2564,3 +2564,15 @@
 - [x] Play/pause management: pauses off-screen Lotties, resumes on re-entry
 - [x] Initial load: ~5-10 Lotties fetched (above fold) instead of 102 — ~90% fewer initial requests
 - [x] All 122 tests passing
+
+## Editions 2026 — Mobile View Issues (Apr 19)
+- [x] Root cause: 51 mobile Lotties (.is-mobile) + 51 desktop Lotties — each tab_img-wrapper has both variants
+- [x] Fix: initLottie() now checks isVisible() before loading — skips display:none elements
+- [x] Fix: viewport resize handler retries skipped Lotties on orientation change
+- [x] Fix: Mobile CSS rewritten — overflow:clip instead of hidden, position:absolute+inset:0 for mobile Lotties
+- [x] Fix: Mobile Lottie SVG gets width/height:100% + object-fit:cover
+- [x] Fix: outcome_wrapper.is-mobile shown, desktop variant hidden on ≤991px
+- [x] Fix: Drawer containment removed on mobile (was breaking fixed positioning)
+- [x] Fix: content-visibility:auto removed on mobile (was causing blank sections)
+- [x] Fix: 3 breakpoints — 991px (tablet), 767px (phone), 479px (small phone)
+- [x] All 122 tests passing

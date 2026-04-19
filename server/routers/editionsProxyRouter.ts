@@ -328,21 +328,148 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         overflow: hidden !important;
       }
 
-      /* Mobile: adjust for stacked layout */
-      @media screen and (max-width: 767px) {
+      /* ── Mobile/Tablet: comprehensive layout fixes ── */
+      @media screen and (max-width: 991px) {
+        /* Reset forced row layout — Webflow uses column on mobile */
         .tabs-content_wrapper,
         .tabs-content_wrapper.is-dif {
           flex-direction: column !important;
           flex-flow: column !important;
+          height: auto !important;
         }
+        /* Image wrapper: let Webflow's native 60dvh rule apply.
+           Use overflow:clip (not hidden) to avoid scroll trapping.
+           Remove forced dimensions so Webflow's responsive rules work. */
         .tab_img-wrapper {
           width: 100% !important;
-          height: 50% !important;
-          max-height: 50% !important;
+          height: 60dvh !important;
+          max-height: none !important;
+          overflow: clip !important;
+          flex: none !important;
+          position: relative !important;
         }
         .tab_text-wrap {
           width: 100% !important;
           min-width: unset !important;
+          flex: none !important;
+          padding: 1.5rem 1rem !important;
+        }
+        /* CRITICAL: Remove desktop Lottie scale on mobile — causes overflow */
+        .tab_img-wrapper .lottie-animation-9 {
+          transform: none !important;
+          transform-origin: center center !important;
+        }
+        /* Let Webflow's mobile/desktop toggle work naturally */
+        .lottie-animation-9.is-desktop,
+        .desktop-bg-video-code.is-desktop {
+          display: none !important;
+        }
+        /* Mobile Lotties: use Webflow's native sizing (100vw, 100%).
+           The parent tab_img-wrapper clips overflow. */
+        .lottie-animation-9.is-mobile,
+        .mobile-bg-video-code.is-mobile {
+          display: block !important;
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: cover !important;
+          position: absolute !important;
+          inset: 0 !important;
+        }
+        /* Mobile Lottie SVG: ensure it fills and scales to cover */
+        .lottie-animation-9.is-mobile svg {
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: cover !important;
+        }
+        /* Fix drawer layout on mobile — remove containment that breaks fixed positioning */
+        .model-drawer-wrap {
+          contain: none !important;
+          overflow-y: auto !important;
+          overflow-x: hidden !important;
+          -webkit-overflow-scrolling: touch;
+        }
+        .w-tab-pane {
+          contain: none !important;
+        }
+        /* Remove content-visibility on mobile — causes blank sections */
+        .model-drawer-wrap:not(.is-active),
+        .w-tab-pane:not(.w--tab-active) {
+          content-visibility: visible !important;
+          contain-intrinsic-size: auto !important;
+        }
+        /* Ensure images scale properly on mobile */
+        .tab_img-wrapper .img,
+        .tab_img-wrapper .picture,
+        .tab_img-wrapper .picture-3 {
+          object-fit: contain !important;
+          width: 100% !important;
+          height: auto !important;
+          max-height: 100% !important;
+        }
+        /* Outcome wrapper mobile: show mobile variant, use single column */
+        .outcome_wrapper {
+          grid-template-columns: 1fr !important;
+          padding: 0.75rem !important;
+          border-radius: 1rem !important;
+        }
+        .outcome_wrapper.is-mobile {
+          display: grid !important;
+        }
+        .outcome_wrapper:not(.is-mobile) {
+          display: none !important;
+        }
+        /* Fix percentage loader position on mobile */
+        .jcp-pct-loader {
+          bottom: 16px !important;
+          right: 16px !important;
+          gap: 8px !important;
+        }
+        .jcp-pct-number {
+          font-size: 20px !important;
+        }
+        .jcp-pct-bar-wrap {
+          width: 80px !important;
+        }
+        /* Ensure tab content grid adapts to mobile */
+        .tab_content-wrap {
+          grid-template-columns: 1fr !important;
+        }
+        .tab_content-wrap.is-2,
+        .tab_content-wrap.is-4,
+        .tab_content-wrap.is-6 {
+          grid-template-columns: 1fr !important;
+        }
+        /* Drawer slide content: ensure proper scrolling */
+        .drawer-slide-content,
+        .model-drawer-content {
+          overflow-y: auto !important;
+          -webkit-overflow-scrolling: touch;
+        }
+      }
+
+      @media screen and (max-width: 767px) {
+        /* Phone-specific: tighter image wrapper */
+        .tab_img-wrapper {
+          height: 50dvh !important;
+        }
+        /* Ensure mobile Lottie fills properly */
+        .lottie-animation-9.is-mobile {
+          width: 100% !important;
+          height: 100% !important;
+        }
+      }
+
+      @media screen and (max-width: 479px) {
+        .tab_img-wrapper {
+          height: 45dvh !important;
+        }
+        /* Smaller text on phone */
+        .tab_text-wrap {
+          padding: 1rem 0.75rem !important;
+        }
+        .tab_text-wrap h2,
+        .tab_text-wrap .heading-style-h2 {
+          font-size: 1.5rem !important;
         }
       }
 
@@ -971,14 +1098,34 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             pendingQueue = [];
           });
 
+          // Check if an element is actually visible (not display:none)
+          function isVisible(el) {
+            if (!el) return false;
+            var style = window.getComputedStyle(el);
+            return style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0';
+          }
+
+          // Check if we're on mobile viewport
+          function isMobile() {
+            return window.innerWidth <= 767;
+          }
+
           function initLottie(el) {
             if (el._jcpLottieInit) return; // Already initialized
             var src = el.getAttribute('data-deferred-src');
             if (!src) return;
 
+            // Skip if element is hidden (e.g., desktop Lottie on mobile viewport or vice versa)
+            if (!isVisible(el)) {
+              // Mark as skipped but not initialized — will retry when viewport changes
+              el._jcpLottieSkipped = true;
+              return;
+            }
+
             // Restore data-src so Webflow recognizes it if needed
             el.setAttribute('data-src', src);
             el._jcpLottieInit = true;
+            el._jcpLottieSkipped = false;
 
             if (!window.lottie) {
               pendingQueue.push(el);
@@ -1063,6 +1210,24 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           var containers = document.querySelectorAll('.w-tab-pane, .model-drawer-wrap, [class*="drawer"]');
           containers.forEach(function(c) {
             drawerObserver.observe(c, { attributes: true, attributeFilter: ['class'] });
+          });
+
+          // Handle viewport resize (e.g., orientation change, desktop<->mobile)
+          // Retry skipped Lotties that may now be visible
+          var resizeTimer;
+          window.addEventListener('resize', function() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function() {
+              lotties.forEach(function(el) {
+                if (el._jcpLottieSkipped && !el._jcpLottieInit) {
+                  if (lottieReady) {
+                    initLottie(el);
+                  } else {
+                    pendingQueue.push(el);
+                  }
+                }
+              });
+            }, 300);
           });
         });
       })();
