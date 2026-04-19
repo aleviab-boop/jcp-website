@@ -1017,6 +1017,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     optimizedMp4Url
   );
 
+  // ── Replace Mall_Loop.mp4 (main 3D scene video) with optimized version ──
+  // Original: 22.6 MB, 1920x1080, 60fps, 15.6 Mbps H.264 + audio
+  // Optimized MP4: 2.0 MB, 1280x720, 30fps, 1.3 Mbps H.264, no audio (91% smaller)
+  // The video is drawn to a <canvas> element via drawImage(), so the reduced
+  // resolution and frame rate are imperceptible. The audio track was unused
+  // (fullVideo.muted = true in jscanvas.js).
+  const originalMallLoopUrl = 'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Mall_Loop.mp4';
+  const optimizedMallLoopMp4 = '/manus-storage/mall_loop_optimized_082bf458.mp4';
+  html = html.replace(
+    originalMallLoopUrl,
+    optimizedMallLoopMp4
+  );
+
   // Cache the result
   cache[cacheKey] = { html, timestamp: Date.now() };
 

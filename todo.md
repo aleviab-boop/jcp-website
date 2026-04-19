@@ -2507,3 +2507,12 @@
 - [x] Fix: Added user interaction listener (touchstart/click/scroll) to unlock Safari media playback
 - [x] Fix: Reduced fallback timeout from 30s to 20s, added 12s force-hide for all browsers
 - [x] All 115 tests passing
+
+## Editions 2026 — Mall_Loop.mp4 Video Optimization (Apr 19)
+- [x] Download and analyze Mall_Loop.mp4 (22.6 MB, 1920x1080, 60fps, H.264 15.6 Mbps, 12s, with audio)
+- [x] Transcode to optimized MP4 (2.0 MB, 1280x720, 30fps, H.264 CRF 27, 1.3 Mbps, no audio, faststart — 91% smaller)
+- [x] Create WebM/VP9 alternative (2.9 MB, 1280x720, 30fps, CRF 35, no audio)
+- [x] Upload optimized videos to CDN via manus-upload-file --webdev
+- [x] Update proxy to replace original Mall_Loop.mp4 URL with optimized MP4 in jscanvas.js CONFIG
+- [x] Close-up videos checked: 0.3 MB, 2.6 MB, 1.1 MB — small enough, no optimization needed
+- [x] All 119 tests passing (13 test files, 4 new tests for Mall_Loop optimization)
