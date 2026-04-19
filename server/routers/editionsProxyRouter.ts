@@ -370,6 +370,54 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         will-change: transform;
         contain: layout style paint;
       }
+
+      /* ── Percentage loader in bottom-right corner ── */
+      .jcp-pct-loader {
+        position: fixed;
+        bottom: 32px;
+        right: 40px;
+        z-index: 999999;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: 'Space Mono', 'Courier New', monospace;
+        pointer-events: none;
+        transition: opacity 0.6s ease;
+      }
+      .jcp-pct-loader.jcp-pct-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .jcp-pct-number {
+        font-size: 28px;
+        font-weight: 700;
+        color: #00e676;
+        letter-spacing: 2px;
+        text-shadow: 0 0 12px rgba(0, 230, 118, 0.5), 0 0 24px rgba(0, 230, 118, 0.2);
+        min-width: 80px;
+        text-align: right;
+      }
+      .jcp-pct-bar-wrap {
+        width: 120px;
+        height: 3px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .jcp-pct-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #00e676, #00c853);
+        border-radius: 2px;
+        transition: width 0.3s ease;
+        box-shadow: 0 0 8px rgba(0, 230, 118, 0.4);
+      }
+      .jcp-pct-label {
+        font-size: 10px;
+        color: rgba(255,255,255,0.4);
+        text-transform: uppercase;
+        letter-spacing: 3px;
+      }
     </style>
   `;
   html = html.replace("</head>", `${injectedStyles}</head>`);
@@ -546,6 +594,116 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (!e.data || e.data.type !== 'jcp-arrow-key') return;
           handleArrowKey(e.data.key);
         });
+      })();
+
+      // ── Percentage loader: tracks resource loading progress ──
+      (function initPercentageLoader() {
+        // Create the loader element
+        var loader = document.createElement('div');
+        loader.className = 'jcp-pct-loader';
+        loader.innerHTML = '<div class="jcp-pct-bar-wrap"><div class="jcp-pct-bar-fill"></div></div>' +
+          '<div class="jcp-pct-number">0%</div>' +
+          '<div class="jcp-pct-label">loading</div>';
+        document.body.appendChild(loader);
+
+        var pctNumber = loader.querySelector('.jcp-pct-number');
+        var pctBar = loader.querySelector('.jcp-pct-bar-fill');
+        var currentPct = 0;
+        var targetPct = 0;
+        var done = false;
+
+        // Smooth animation: lerp currentPct toward targetPct
+        function animate() {
+          if (done) return;
+          if (currentPct < targetPct) {
+            currentPct += Math.max(0.5, (targetPct - currentPct) * 0.08);
+            if (currentPct > targetPct) currentPct = targetPct;
+          }
+          var display = Math.floor(currentPct);
+          pctNumber.textContent = display + '%';
+          pctBar.style.width = display + '%';
+          if (display >= 100) {
+            pctNumber.textContent = '100%';
+            pctBar.style.width = '100%';
+            setTimeout(function() {
+              loader.classList.add('jcp-pct-hidden');
+              done = true;
+            }, 400);
+            return;
+          }
+          requestAnimationFrame(animate);
+        }
+
+        // Phase 1 (0-30%): DOM + stylesheets loaded
+        // Phase 2 (30-60%): Scripts loaded
+        // Phase 3 (60-85%): Images in viewport loaded
+        // Phase 4 (85-95%): Canvas/3D scene detected
+        // Phase 5 (95-100%): Site loader removed (3D ready)
+
+        // Phase 1: DOMContentLoaded
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() { targetPct = 30; });
+        } else {
+          targetPct = 30;
+        }
+
+        // Phase 2: window.onload (all scripts/stylesheets)
+        window.addEventListener('load', function() {
+          targetPct = Math.max(targetPct, 60);
+        });
+
+        // Phase 3: Track key resource loading with PerformanceObserver
+        var resourceCount = 0;
+        var resourceTarget = 20; // estimate
+        try {
+          var perfObs = new PerformanceObserver(function(list) {
+            var entries = list.getEntries();
+            resourceCount += entries.length;
+            var resourcePct = Math.min(resourceCount / resourceTarget, 1);
+            var phase3Pct = 60 + (resourcePct * 25); // 60-85%
+            targetPct = Math.max(targetPct, phase3Pct);
+          });
+          perfObs.observe({ type: 'resource', buffered: true });
+        } catch(e) {}
+
+        // Phase 4: Detect canvas element (3D scene initializing)
+        function checkCanvas() {
+          var canvas = document.querySelector('canvas');
+          if (canvas) {
+            targetPct = Math.max(targetPct, 90);
+            return true;
+          }
+          return false;
+        }
+
+        // Phase 5: Detect site-loader removal (3D scene fully ready)
+        function checkLoaderGone() {
+          var siteLoader = document.querySelector('.site-loader');
+          if (!siteLoader || siteLoader.style.display === 'none' || siteLoader.style.opacity === '0') {
+            targetPct = 100;
+            return true;
+          }
+          return false;
+        }
+
+        // Poll for canvas and loader removal
+        var pollInterval = setInterval(function() {
+          checkCanvas();
+          if (checkLoaderGone()) {
+            clearInterval(pollInterval);
+          }
+        }, 500);
+
+        // Fallback: if after 30s still not done, complete anyway
+        setTimeout(function() {
+          if (!done) {
+            targetPct = 100;
+            clearInterval(pollInterval);
+          }
+        }, 30000);
+
+        // Start animation loop
+        requestAnimationFrame(animate);
       })();
 
       // Safety-net click interceptor for any edition links we might have missed

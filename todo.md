@@ -2464,3 +2464,6 @@
 - [x] Analyze current iframe-based EditionsProxy for overhead sources — double rendering pipeline, memory duplication, compositing overhead
 - [x] Implement alternative embedding approach — direct /editions/:year routes serve Webflow HTML without iframe
 - [x] Test and compare — 108/108 tests passing, all 3 editions serve directly, links use clean /editions/ paths
+
+## Editions 2026 — Percentage Loader
+- [x] Add percentage loader in bottom-right of Editions 2026 loading screen
