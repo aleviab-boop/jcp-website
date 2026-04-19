@@ -218,13 +218,17 @@ describe("Close-up video optimization", () => {
     expect(proxyCode).toContain("Loop_6_(1).mp4");
   });
 
-  it("should use closeUpReplacements array for batch replacement", async () => {
+  it("should use VIDEO URL INTERCEPTOR instead of HTML replacement for close-up videos", async () => {
     const fs = await import("fs/promises");
     const proxyCode = await fs.readFile(
       "server/routers/editionsProxyRouter.ts",
       "utf-8"
     );
-    expect(proxyCode).toContain("closeUpReplacements");
-    expect(proxyCode).toContain("for (const [original, optimized] of closeUpReplacements)");
+    // Close-up videos are handled by the runtime interceptor, not HTML replacement
+    expect(proxyCode).toContain("VIDEO URL INTERCEPTOR");
+    expect(proxyCode).toContain("interceptVideoUrls");
+    expect(proxyCode).toContain("HTMLMediaElement.prototype");
+    // The HTML-level close-up replacement was removed to prevent breaking the interceptor
+    expect(proxyCode).not.toContain("closeUpReplacements");
   });
 });

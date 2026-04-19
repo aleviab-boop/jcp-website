@@ -734,24 +734,20 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
       // to redirect them to our optimized /manus-storage/ versions.
       // This MUST run before jscanvas.js loads.
       (function interceptVideoUrls() {
-        var urlMap = {
-          'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Mall_Loop.mp4':
-            '/manus-storage/mall_loop_optimized_082bf458.mp4',
-          'https://cdn.pixelbin.io/v2/falling-surf-7c8bb8/original/webflow-team/jcp-editions/2026/Payment_loop_1_(1)_(1).mp4':
-            '/manus-storage/closeup_payment_loop_1_opt_0f0de02d.mp4',
-          'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_1.mp4':
-            '/manus-storage/closeup_loop_1_security_opt_15c6d183.mp4',
-          'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_2.mp4':
-            '/manus-storage/closeup_loop_2_payment_opt_3fd7023f.mp4',
-          'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_3_(1).mp4':
-            '/manus-storage/closeup_loop_3_engagement_opt_e6941743.mp4',
-          'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_4_(1).mp4':
-            '/manus-storage/closeup_loop_4_intelligence_opt_c4dabcae.mp4',
-          'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_5_(1).mp4':
-            '/manus-storage/closeup_loop_5_build_opt_ef4b54a2.mp4',
-          'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_6_(1).mp4':
-            '/manus-storage/closeup_loop_6_storefront_opt_e241f98e.mp4'
-        };
+        // Build URL map at runtime to prevent server-side html.replace() from
+        // replacing the original CDN URLs inside this script block.
+        var P = 'https://cdn.pixelbin.io/v2/';
+        var N = 'nameless-waterfall-bf6e98/original/JCP_Editions/';
+        var F = 'falling-surf-7c8bb8/original/webflow-team/jcp-editions/2026/';
+        var urlMap = {};
+        urlMap[P+N+'Mall_Loop.mp4'] = '/manus-storage/mall_loop_optimized_082bf458.mp4';
+        urlMap[P+F+'Payment_loop_1_(1)_(1).mp4'] = '/manus-storage/closeup_payment_loop_1_opt_0f0de02d.mp4';
+        urlMap[P+N+'Loop_1.mp4'] = '/manus-storage/closeup_loop_1_security_opt_15c6d183.mp4';
+        urlMap[P+N+'Loop_2.mp4'] = '/manus-storage/closeup_loop_2_payment_opt_3fd7023f.mp4';
+        urlMap[P+N+'Loop_3_(1).mp4'] = '/manus-storage/closeup_loop_3_engagement_opt_e6941743.mp4';
+        urlMap[P+N+'Loop_4_(1).mp4'] = '/manus-storage/closeup_loop_4_intelligence_opt_c4dabcae.mp4';
+        urlMap[P+N+'Loop_5_(1).mp4'] = '/manus-storage/closeup_loop_5_build_opt_ef4b54a2.mp4';
+        urlMap[P+N+'Loop_6_(1).mp4'] = '/manus-storage/closeup_loop_6_storefront_opt_e241f98e.mp4';
 
         // Override the src property setter on HTMLMediaElement prototype
         var descriptor = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
@@ -1606,36 +1602,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
     optimizedMallLoopMp4
   );
 
-  // ── Replace close-up videos with optimized versions ──
-  // These are already lazy-loaded by jscanvas.js (preload="none", src set on click),
-  // but the files themselves are uncompressed 1080p/24fps. Optimized to 720p/30fps.
-  // Total savings: 9.4 MB → 2.4 MB (74% smaller when they do load).
-  const closeUpReplacements: [string, string][] = [
-    // defaultCloseUpUrl — Payment_loop_1_(1)_(1).mp4 (0.3 MB, already small)
-    ['https://cdn.pixelbin.io/v2/falling-surf-7c8bb8/original/webflow-team/jcp-editions/2026/Payment_loop_1_(1)_(1).mp4',
-     '/manus-storage/closeup_payment_loop_1_opt_0f0de02d.mp4'],
-    // Loop_1.mp4 — security (2.5 MB → 0.4 MB)
-    ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_1.mp4',
-     '/manus-storage/closeup_loop_1_security_opt_15c6d183.mp4'],
-    // Loop_2.mp4 — payment (2.5 MB → 0.4 MB)
-    ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_2.mp4',
-     '/manus-storage/closeup_loop_2_payment_opt_3fd7023f.mp4'],
-    // Loop_3_(1).mp4 — engagement (1.1 MB → 0.3 MB)
-    ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_3_(1).mp4',
-     '/manus-storage/closeup_loop_3_engagement_opt_e6941743.mp4'],
-    // Loop_4_(1).mp4 — intelligence (1.0 MB → 0.4 MB)
-    ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_4_(1).mp4',
-     '/manus-storage/closeup_loop_4_intelligence_opt_c4dabcae.mp4'],
-    // Loop_5_(1).mp4 — build (1.0 MB → 0.4 MB)
-    ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_5_(1).mp4',
-     '/manus-storage/closeup_loop_5_build_opt_ef4b54a2.mp4'],
-    // Loop_6_(1).mp4 — storefront (1.1 MB → 0.3 MB)
-    ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_6_(1).mp4',
-     '/manus-storage/closeup_loop_6_storefront_opt_e241f98e.mp4'],
-  ];
-  for (const [original, optimized] of closeUpReplacements) {
-    html = html.replace(original, optimized);
-  }
+  // ── Close-up video replacements ──
+  // Close-up videos are loaded by jscanvas.js (external script) via dynamic video.src.
+  // The VIDEO URL INTERCEPTOR (injected above) handles the redirection at runtime.
+  // We do NOT replace close-up URLs in the HTML because:
+  // 1. jscanvas.js is external — HTML replacement has no effect on its CONFIG
+  // 2. Replacing URLs in HTML would also replace the interceptor's urlMap keys,
+  //    breaking the runtime interception (the keys would map to themselves)
 
   // Cache the result
   cache[cacheKey] = { html, timestamp: Date.now() };

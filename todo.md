@@ -2664,4 +2664,7 @@
 - [x] Maps 8 original CDN URLs to optimized /manus-storage/ versions (74% smaller)
 - [x] Background preloading: 7 close-up videos preloaded via hidden video elements (staggered 300ms)
 - [x] Interceptor runs before jscanvas.js loads (injected at top of <body>)
+- [x] Bug fix: URL keys in interceptor were being replaced by html.replace() → mapped to themselves
+- [x] Fix: Build URL map at runtime via string concatenation (P+N+'Mall_Loop.mp4') to survive html.replace()
+- [x] Removed redundant HTML-level closeUpReplacements (interceptor handles all at runtime)
 - [x] All 127 tests passing
