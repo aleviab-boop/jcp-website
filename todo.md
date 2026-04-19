@@ -2456,3 +2456,9 @@
 - [x] Auto-focus iframe on load and mouseenter for native keydown fallback
 - [x] Added tabIndex={0} to iframe for keyboard accessibility
 - [x] All 106 vitest tests passing
+
+## Editions 2026 — Critical & High Severity Fixes (Apr 19)
+- [x] Fix Critical: Lottie animations not rendering on proxy (35+ animations across all drawers)
+- [x] Fix Critical: Videos not loading — data-src lazy loading not triggering (39/44 videos)
+- [x] Fix High: 7 broken images across Payments, Intelligence, Build, Engagement drawers
+- [x] Fix High: Duplicate "Taxation" heading in Payments drawer (Slide 1 should be renamed)

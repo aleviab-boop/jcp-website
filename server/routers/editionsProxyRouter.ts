@@ -538,6 +538,222 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         });
       })();
 
+      // ═══════════════════════════════════════════════════════════════════
+      // FIX CRITICAL #1: Lazy-initialize Lottie animations
+      // Webflow IX2 only initializes Lotties that are visible at page load.
+      // Lotties in hidden drawers/tabs/slides never get initialized.
+      // We use Webflow.require('lottie').lottie (the underlying lottie-web)
+      // to manually loadAnimation on elements that are empty when they
+      // become visible (drawer open, tab switch, slide change).
+      // ═══════════════════════════════════════════════════════════════════
+      (function lazyInitLottiesAndVideos() {
+        var lastVisibleDrawerIdx = -1;
+        var initedDrawers = {};
+
+        function getLottiePlayer() {
+          try {
+            var mod = window.Webflow && window.Webflow.require('lottie');
+            return mod && mod.lottie;
+          } catch(e) { return null; }
+        }
+
+        function initAllLottiesIn(container) {
+          var player = getLottiePlayer();
+          if (!player || !container) return;
+          var lotties = container.querySelectorAll('[data-animation-type="lottie"]');
+          lotties.forEach(function(el) {
+            // Skip if already has rendered content
+            if (el.querySelector('svg') || el.querySelector('canvas')) return;
+            var dataSrc = el.getAttribute('data-src');
+            if (!dataSrc) return;
+            try {
+              player.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: true, path: dataSrc });
+            } catch(e) { /* silent */ }
+          });
+        }
+
+        function activateVideosIn(container) {
+          if (!container) return;
+          var videos = container.querySelectorAll('video[data-src]');
+          videos.forEach(function(video) {
+            if (video.getAttribute('src')) return;
+            var dataSrc = video.getAttribute('data-src');
+            if (!dataSrc) return;
+            video.setAttribute('src', dataSrc);
+            video.load();
+          });
+        }
+
+        // Init all Lotties + videos in a drawer
+        function initDrawerContent(modal, drawerIdx) {
+          if (!modal) return;
+          initAllLottiesIn(modal);
+          activateVideosIn(modal);
+          // Check if all content was initialized
+          var emptyLotties = modal.querySelectorAll('[data-animation-type="lottie"]');
+          var allRendered = true;
+          emptyLotties.forEach(function(el) {
+            if (!el.querySelector('svg') && !el.querySelector('canvas')) allRendered = false;
+          });
+          var emptyVideos = modal.querySelectorAll('video[data-src]:not([src])');
+          if (allRendered && emptyVideos.length === 0 && typeof drawerIdx === 'number') {
+            initedDrawers[drawerIdx] = true;
+          }
+        }
+
+        // Find which drawer is currently visible
+        function findVisibleDrawer() {
+          var modals = document.querySelectorAll('.modal-wrapper');
+          for (var i = 0; i < modals.length; i++) {
+            var cs = window.getComputedStyle(modals[i]);
+            if (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0) {
+              return { modal: modals[i], idx: i };
+            }
+          }
+          return null;
+        }
+
+        // Poll for drawer visibility changes
+        function pollDrawerVisibility() {
+          var visible = findVisibleDrawer();
+          if (visible) {
+            // Always try to init if not fully done yet
+            if (visible.idx !== lastVisibleDrawerIdx || !initedDrawers[visible.idx]) {
+              lastVisibleDrawerIdx = visible.idx;
+              initDrawerContent(visible.modal, visible.idx);
+            }
+          } else {
+            lastVisibleDrawerIdx = -1;
+          }
+        }
+
+        // Intercept clicks on hotspot buttons and nav links
+        document.addEventListener('click', function(e) {
+          var target = e.target;
+          var isHotspot = target.closest && (target.closest('.point-label') || target.closest('.point-dot') || target.closest('[class*="point"]'));
+          var isNavLink = target.closest && target.closest('.side-wrap a');
+          if (isHotspot || isNavLink) {
+            // Drawer will open shortly — poll aggressively
+            var checks = [300, 600, 1000, 2000, 3000];
+            checks.forEach(function(delay) {
+              setTimeout(function() {
+                var v = findVisibleDrawer();
+                if (v) initDrawerContent(v.modal, v.idx);
+              }, delay);
+            });
+          }
+        }, true);
+
+        // Watch for tab switches and slide changes within drawers
+        var tabObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(m) {
+            if (m.type === 'attributes' && (m.attributeName === 'class' || m.attributeName === 'style')) {
+              var el = m.target;
+              if (el.classList && (el.classList.contains('w-tab-pane') || el.classList.contains('swiper-slide'))) {
+                if (el.classList.contains('w--tab-active') || el.classList.contains('swiper-slide-active')) {
+                  setTimeout(function() { initAllLottiesIn(el); activateVideosIn(el); }, 300);
+                }
+              }
+              // Also detect modal-wrapper style changes (GSAP animations)
+              if (el.classList && el.classList.contains('modal-wrapper')) {
+                var cs = window.getComputedStyle(el);
+                if (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0) {
+                  setTimeout(function() { initDrawerContent(el); }, 500);
+                }
+              }
+            }
+          });
+        });
+
+        function start() {
+          var drawerWrap = document.querySelector('.model-drawer-wrap');
+          if (!drawerWrap) {
+            if (!start._retries) start._retries = 0;
+            start._retries++;
+            if (start._retries < 30) { setTimeout(start, 500); }
+            return;
+          }
+          // Start polling every 400ms for drawer visibility
+          setInterval(pollDrawerVisibility, 400);
+          // Observe attribute changes on drawer wrap and all descendants
+          tabObserver.observe(drawerWrap, { attributes: true, subtree: true, attributeFilter: ['class', 'style'] });
+        }
+
+        // Start after Webflow scripts have had time to run
+        if (document.readyState === 'complete') {
+          setTimeout(start, 1000);
+        } else {
+          window.addEventListener('load', function() { setTimeout(start, 1000); });
+        }
+      })();
+
+      // ═══════════════════════════════════════════════════════════════════
+      // FIX HIGH #3: Retry broken images
+      // Some .avif images fail to load on first attempt. Add error handler
+      // to retry once with a cache-busting parameter.
+      // ═══════════════════════════════════════════════════════════════════
+      (function retryBrokenImages() {
+        function addRetryHandlers(container) {
+          var imgs = (container || document).querySelectorAll('.model-drawer-wrap img');
+          imgs.forEach(function(img) {
+            if (img.getAttribute('data-jcp-retry')) return;
+            img.setAttribute('data-jcp-retry', '1');
+            img.addEventListener('error', function() {
+              if (img.getAttribute('data-jcp-retried')) return;
+              img.setAttribute('data-jcp-retried', '1');
+              var src = img.getAttribute('src');
+              if (src) {
+                var sep = src.indexOf('?') === -1 ? '?' : '&';
+                img.src = src + sep + '_r=' + Date.now();
+              }
+            });
+          });
+        }
+
+        setTimeout(function() { addRetryHandlers(); }, 2000);
+        setTimeout(function() { addRetryHandlers(); }, 5000);
+
+        var imgObserver = new MutationObserver(function() {
+          setTimeout(function() { addRetryHandlers(); }, 500);
+        });
+        imgObserver.observe(document.body, { childList: true, subtree: true });
+      })();
+
+      // ═══════════════════════════════════════════════════════════════════
+      // FIX HIGH #4: Fix duplicate "Taxation" heading in Payments drawer
+      // Payments Slide 1 has data-heading="Taxation" but contains
+      // "Payment Management" and "Cross-Platform Wallet" tabs.
+      // Rename it to "Payment Processing" for clarity.
+      // ═══════════════════════════════════════════════════════════════════
+      (function fixDuplicateHeadings() {
+        function fix() {
+          var modals = document.querySelectorAll('.modal-wrapper');
+          modals.forEach(function(modal) {
+            var closeBtn = modal.querySelector('.model-drawer-close');
+            if (!closeBtn || closeBtn.textContent.trim() !== 'Payments') return;
+            var slides = modal.querySelectorAll('.swiper-slide');
+            var taxationCount = 0;
+            slides.forEach(function(slide) {
+              if (slide.getAttribute('data-heading') === 'Taxation') {
+                taxationCount++;
+                if (taxationCount === 1) {
+                  // First "Taxation" slide — check if it has Payment Management tabs
+                  var tabs = slide.querySelectorAll('.w-tab-link');
+                  var tabTexts = Array.prototype.map.call(tabs, function(t) { return t.textContent.trim(); });
+                  var hasPaymentMgmt = tabTexts.some(function(t) { return t.indexOf('Payment') !== -1 || t.indexOf('Wallet') !== -1; });
+                  if (hasPaymentMgmt) {
+                    slide.setAttribute('data-heading', 'Payment Processing');
+                  }
+                }
+              }
+            });
+          });
+        }
+
+        setTimeout(fix, 2000);
+        setTimeout(fix, 5000);
+      })();
+
       // Safety-net click interceptor for any edition links we might have missed
       // in server-side rewriting. Catches clicks in capture phase.
       document.addEventListener("click", function(e) {
