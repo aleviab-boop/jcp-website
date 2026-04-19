@@ -7,6 +7,69 @@ import { describe, it, expect } from "vitest";
  * Mall_Loop.mp4 and close-up videos are still optimized.
  */
 
+describe("Device-aware Lottie stripping", () => {
+  it("should have isMobileUA function for device detection", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain("function isMobileUA");
+    expect(proxyCode).toContain("Android|webOS|iPhone|iPad|iPod");
+  });
+
+  it("should strip desktop Lottie data-src on mobile", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain('data-src-stripped="desktop"');
+  });
+
+  it("should strip mobile Lottie data-src on desktop", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain('data-src-stripped="mobile"');
+  });
+
+  it("should pass User-Agent to fetchWebflowPage in all route handlers", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    // All three route handlers should pass ua
+    const uaPassCount = (proxyCode.match(/fetchWebflowPage\(webflowPath, origin, ua\)/g) || []).length;
+    expect(uaPassCount).toBeGreaterThanOrEqual(3);
+  });
+
+  it("should cache separately for mobile and desktop", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain("deviceKey");
+    expect(proxyCode).toContain("mobile");
+    expect(proxyCode).toContain("desktop");
+  });
+
+  it("should include background prefetch for slide-0 Lottie JSONs", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain("lottiePauseAndPrefetch");
+    expect(proxyCode).toContain("prefetchBatch");
+    expect(proxyCode).toContain("priority: 'low'");
+  });
+});
+
 describe("Loader removal and video constants", () => {
   const ORIGINAL_URL =
     "https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Homepage_Mall_Loader_(2).mp4";

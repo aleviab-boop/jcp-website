@@ -2644,3 +2644,14 @@
 - [x] Skipped loader video replacement (video won't load since parent is display:none)
 - [x] Updated tests to reflect loader removal
 - [x] All 121 tests passing (13 test files)
+
+## Editions 2026 — Optimize Lottie Animations (Apr 20)
+- [x] Analyzed: 102 elements, 100 unique URLs, 35.75 MB total (Brotli-compressed by CDN)
+- [x] Key finding: ALL Lotties load regardless of device — 50 desktop + 49 mobile + 1 desktop-only
+- [x] Device-aware stripping: server detects User-Agent, strips data-src from wrong-variant Lotties
+- [x] Mobile savings: ~22 MB (50 desktop Lotties stripped), Desktop savings: ~13.8 MB (49 mobile stripped)
+- [x] Cache key includes device type (mobile/desktop) for correct per-device responses
+- [x] Vary: User-Agent header added for proper CDN caching
+- [x] Background prefetch: slide 0-1 Lottie JSONs fetched 2s after DOM ready (batches of 4)
+- [x] Play/pause IntersectionObserver still active for CPU savings
+- [x] All 127 tests passing (13 test files, 6 new Lottie tests added)

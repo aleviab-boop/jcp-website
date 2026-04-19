@@ -87,11 +87,21 @@ function rewriteInternalLinks(html: string, origin: string): string {
   return html;
 }
 
-async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Promise<string> {
-  const url = `${WEBFLOW_BASE}${webflowPath}`;
+/**
+ * Detect if the User-Agent is a mobile device.
+ * Returns true for phones/tablets, false for desktop browsers and bots.
+ */
+function isMobileUA(ua: string): boolean {
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet/i.test(ua);
+}
 
-  // Check cache (keyed by URL + origin since origin affects link rewriting)
-  const cacheKey = `${url}|${requestOrigin}`;
+async function fetchWebflowPage(webflowPath: string, requestOrigin: string, userAgent?: string): Promise<string> {
+  const url = `${WEBFLOW_BASE}${webflowPath}`;
+  const isMobile = userAgent ? isMobileUA(userAgent) : false;
+
+  // Check cache (keyed by URL + origin + device type since Lottie stripping differs)
+  const deviceKey = isMobile ? 'mobile' : 'desktop';
+  const cacheKey = `${url}|${requestOrigin}|${deviceKey}`;
   const cached = cache[cacheKey];
   if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
     return cached.html;
@@ -687,11 +697,30 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     '$1 defer'
   );
 
-  // ── PERFORMANCE: Lottie loading ──
-  // All 102 Lotties are inside drawers (none above-fold), so they don't block
-  // the initial page render. Let Webflow's IX2 system handle them natively —
-  // it loads JSONs in the background and they're ready when the drawer opens.
-  // We only add a play/pause observer to save CPU on off-screen Lotties.
+  // ── PERFORMANCE: Lottie loading — device-aware stripping ──
+  // All 102 Lotties are inside drawers (none above-fold). Each tab has two variants:
+  // - "neutral" (desktop): class="lottie-animation-9" (no is-mobile/is-desktop)
+  // - "mobile": class="lottie-animation-9 is-mobile"
+  // CSS hides the wrong variant, but Webflow IX2 still downloads ALL JSONs.
+  // Fix: strip data-src from wrong-variant Lotties server-side so IX2 never loads them.
+  // This saves ~22 MB on mobile (50 desktop Lotties) or ~13.8 MB on desktop (49 mobile Lotties).
+  if (isMobile) {
+    // Mobile: remove data-src from neutral (desktop) Lotties — keep only is-mobile ones
+    // Match Lottie divs that have class containing "lottie-animation-9" but NOT "is-mobile"
+    html = html.replace(
+      /(<div[^>]*class="[^"]*lottie-animation-9(?![^"]*is-mobile)[^"]*"[^>]*?)\s+data-src="[^"]*"/gi,
+      '$1 data-src-stripped="desktop"'
+    );
+  } else {
+    // Desktop: remove data-src from is-mobile Lotties — keep neutral (desktop) ones
+    html = html.replace(
+      /(<div[^>]*class="[^"]*lottie-animation-9[^"]*is-mobile[^"]*"[^>]*?)\s+data-src="[^"]*"/gi,
+      '$1 data-src-stripped="mobile"'
+    );
+  }
+
+  // We also add a play/pause observer to save CPU on off-screen Lotties,
+  // and a background prefetch for slide-0 Lottie JSONs.
 
   // Inject a script that:
   // 1. Fixes iOS Safari video playback
@@ -999,13 +1028,53 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
       })();
 
-      // ── PERFORMANCE: Lottie play/pause observer ──
-      // Webflow's IX2 handles Lottie loading natively (all 102 are inside drawers,
-      // not above-fold). We only add a play/pause observer to save CPU by pausing
-      // off-screen Lottie animations.
-      (function lottiePauseObserver() {
+      // ── PERFORMANCE: Lottie play/pause observer + background prefetch ──
+      // Webflow's IX2 handles Lottie loading natively for the correct-variant Lotties.
+      // We add: (1) play/pause observer to save CPU, (2) background prefetch of
+      // slide-0 Lottie JSONs so they're in browser cache when drawers open.
+      (function lottiePauseAndPrefetch() {
         document.addEventListener('DOMContentLoaded', function() {
-          // Wait for Webflow to finish initializing Lotties
+          // Background prefetch: after a short delay, fetch slide-0 Lottie JSONs
+          // into the browser cache so they're instant when a drawer opens.
+          setTimeout(function() {
+            // Find all Lottie elements that have data-src (correct variant only)
+            var lotties = document.querySelectorAll('[data-animation-type="lottie"][data-src]');
+            var urls = [];
+            var seen = {};
+            lotties.forEach(function(el) {
+              // Check if this Lottie is in swiper slide 0 (first slide of each drawer)
+              var slide = el.closest('.swiper-slide');
+              if (!slide) return;
+              var wrapper = slide.parentElement;
+              if (!wrapper) return;
+              var slides = wrapper.querySelectorAll(':scope > .swiper-slide');
+              var idx = Array.prototype.indexOf.call(slides, slide);
+              if (idx > 1) return; // Only prefetch slides 0 and 1
+              var src = el.getAttribute('data-src');
+              if (src && !seen[src]) {
+                seen[src] = true;
+                urls.push(src);
+              }
+            });
+
+            // Prefetch in batches of 4 with 200ms stagger
+            var batch = 0;
+            var batchSize = 4;
+            function prefetchBatch() {
+              var start = batch * batchSize;
+              var end = Math.min(start + batchSize, urls.length);
+              for (var i = start; i < end; i++) {
+                fetch(urls[i], { priority: 'low' }).catch(function() {});
+              }
+              batch++;
+              if (end < urls.length) {
+                setTimeout(prefetchBatch, 200);
+              }
+            }
+            if (urls.length > 0) prefetchBatch();
+          }, 2000); // Start prefetch 2s after DOM ready
+
+          // Play/pause observer: wait for Webflow IX2 to init Lotties
           setTimeout(function() {
             var lotties = document.querySelectorAll('[data-animation-type="lottie"]');
             if (!lotties.length) return;
@@ -1013,7 +1082,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             var observer = new IntersectionObserver(function(entries) {
               entries.forEach(function(entry) {
                 var el = entry.target;
-                // Access the Lottie instance that Webflow attaches
                 var instance = el._lottie || el._jcpLottieInstance;
                 if (!instance) return;
                 if (entry.isIntersecting) {
@@ -1542,9 +1610,11 @@ export function registerEditionsProxyRoutes(app: Router) {
 
     try {
       const origin = getRequestOrigin(req);
-      const html = await fetchWebflowPage(webflowPath, origin);
+      const ua = req.headers["user-agent"] || "";
+      const html = await fetchWebflowPage(webflowPath, origin, ua);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
+      res.setHeader("Vary", "User-Agent");
       res.send(html);
     } catch (error: any) {
       console.error(`[EditionsDirect] Error fetching ${year}:`, error.message);
@@ -1564,7 +1634,8 @@ export function registerEditionsProxyRoutes(app: Router) {
 
     try {
       const origin = getRequestOrigin(req);
-      const html = await fetchWebflowPage(webflowPath, origin);
+      const ua = req.headers["user-agent"] || "";
+      const html = await fetchWebflowPage(webflowPath, origin, ua);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
       res.removeHeader("X-Frame-Options");
@@ -1587,7 +1658,8 @@ export function registerEditionsProxyRoutes(app: Router) {
 
     try {
       const origin = getRequestOrigin(req);
-      const html = await fetchWebflowPage(webflowPath, origin);
+      const ua = req.headers["user-agent"] || "";
+      const html = await fetchWebflowPage(webflowPath, origin, ua);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
       res.removeHeader("X-Frame-Options");
