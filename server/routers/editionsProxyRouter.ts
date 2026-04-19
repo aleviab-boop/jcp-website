@@ -536,6 +536,43 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         contain: layout style paint;
       }
 
+      /* ── Loading shimmer for blank slide content ── */
+      @keyframes jcp-shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+      }
+      .jcp-slide-loading {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0,0,0,0.03);
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+      .jcp-slide-loading.jcp-loaded {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .jcp-slide-loading .jcp-shimmer-block {
+        width: 60%;
+        max-width: 500px;
+        height: 60%;
+        border-radius: 12px;
+        background: linear-gradient(90deg, rgba(128,128,128,0.06) 25%, rgba(128,128,128,0.15) 50%, rgba(128,128,128,0.06) 75%);
+        background-size: 200% 100%;
+        animation: jcp-shimmer 1.5s ease-in-out infinite;
+      }
+      /* On dark backgrounds, use lighter shimmer */
+      .model-drawer-wrap .jcp-slide-loading .jcp-shimmer-block,
+      [style*="background"] .jcp-slide-loading .jcp-shimmer-block {
+        background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.04) 75%);
+        background-size: 200% 100%;
+        animation: jcp-shimmer 1.5s ease-in-out infinite;
+      }
+
       /* ── Percentage loader in bottom-right corner ── */
       .jcp-pct-loader {
         position: fixed;
@@ -1066,20 +1103,18 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
       })();
 
-      // ── PERFORMANCE: Deferred Lottie loading with IntersectionObserver ──
+      // ── PERFORMANCE: Deferred Lottie loading with eager drawer preloading ──
       // HTML-level: data-src renamed to data-deferred-src so Webflow doesn't fetch
-      // all 102 JSON files on page load. This JS restores data-src and initializes
-      // Lotties only when they enter the viewport (with 400px preload margin).
+      // all 102 JSON files on page load. When a drawer opens, ALL Lotties in that
+      // drawer (including adjacent tabs) are initialized immediately. Shimmer
+      // skeletons provide visual feedback during the brief load time.
       (function deferredLotties() {
         function waitForLottie(cb, attempts) {
           attempts = attempts || 0;
-          if (attempts > 40) return; // Give up after 20s
+          if (attempts > 40) return;
           if (window.lottie) { cb(); return; }
           if (window.Webflow && window.Webflow.require) {
-            try {
-              var m = window.Webflow.require('lottie');
-              if (m) { cb(); return; }
-            } catch(e) {}
+            try { var m = window.Webflow.require('lottie'); if (m) { cb(); return; } } catch(e) {}
           }
           setTimeout(function() { waitForLottie(cb, attempts + 1); }, 500);
         }
@@ -1089,40 +1124,53 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (!lotties.length) return;
 
           var lottieReady = false;
-          var pendingQueue = []; // Elements waiting for lottie-web to be ready
+          var pendingQueue = [];
 
-          // Wait for lottie-web library, then process any queued elements
           waitForLottie(function() {
             lottieReady = true;
             pendingQueue.forEach(function(el) { initLottie(el); });
             pendingQueue = [];
           });
 
-          // Check if an element is actually visible (not display:none)
+          // ── Shimmer skeleton injection ──
+          // Add shimmer placeholders to all tab_img-wrapper containers
+          function addShimmer(wrapper) {
+            if (wrapper.querySelector('.jcp-slide-loading')) return;
+            var shimmer = document.createElement('div');
+            shimmer.className = 'jcp-slide-loading';
+            shimmer.innerHTML = '<div class="jcp-shimmer-block"></div>';
+            wrapper.style.position = 'relative';
+            wrapper.appendChild(shimmer);
+          }
+
+          function removeShimmer(wrapper) {
+            var shimmer = wrapper.querySelector('.jcp-slide-loading');
+            if (shimmer) {
+              shimmer.classList.add('jcp-loaded');
+              setTimeout(function() { shimmer.remove(); }, 500);
+            }
+          }
+
+          // Add shimmers to all tab_img-wrapper containers
+          document.querySelectorAll('.tab_img-wrapper').forEach(addShimmer);
+
           function isVisible(el) {
             if (!el) return false;
             var style = window.getComputedStyle(el);
             return style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0';
           }
 
-          // Check if we're on mobile viewport
-          function isMobile() {
-            return window.innerWidth <= 767;
-          }
-
           function initLottie(el) {
-            if (el._jcpLottieInit) return; // Already initialized
+            if (el._jcpLottieInit) return;
             var src = el.getAttribute('data-deferred-src');
             if (!src) return;
 
-            // Skip if element is hidden (e.g., desktop Lottie on mobile viewport or vice versa)
+            // Skip if element is hidden (desktop Lottie on mobile or vice versa)
             if (!isVisible(el)) {
-              // Mark as skipped but not initialized — will retry when viewport changes
               el._jcpLottieSkipped = true;
               return;
             }
 
-            // Restore data-src so Webflow recognizes it if needed
             el.setAttribute('data-src', src);
             el._jcpLottieInit = true;
             el._jcpLottieSkipped = false;
@@ -1142,10 +1190,56 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               });
               el._lottie = instance;
               el._jcpLottieInstance = instance;
+
+              // Remove shimmer from parent wrapper when animation is loaded
+              instance.addEventListener('data_ready', function() {
+                var wrapper = el.closest('.tab_img-wrapper');
+                if (wrapper) removeShimmer(wrapper);
+              });
+              // Safety: remove shimmer after 3s even if data_ready doesn't fire
+              setTimeout(function() {
+                var wrapper = el.closest('.tab_img-wrapper');
+                if (wrapper) removeShimmer(wrapper);
+              }, 3000);
             } catch(e) {
-              // Fallback: restore data-src and let Webflow handle it
               el.setAttribute('data-autoplay', '1');
+              var wrapper = el.closest('.tab_img-wrapper');
+              if (wrapper) removeShimmer(wrapper);
             }
+          }
+
+          // ── Eager drawer preloading ──
+          // When a drawer opens, init ALL Lotties in the ENTIRE drawer
+          // (all tabs, not just the active one) to eliminate blank slides
+          function preloadDrawerLotties(drawerEl) {
+            var allLotties = drawerEl.querySelectorAll('[data-animation-type="lottie"][data-deferred-src]');
+            allLotties.forEach(function(l) {
+              if (!l._jcpLottieInit) {
+                if (lottieReady) {
+                  initLottie(l);
+                } else {
+                  pendingQueue.push(l);
+                }
+              }
+            });
+          }
+
+          // ── Swiper slide preloading ──
+          // When Swiper navigates, preload the next/prev slide's Lotties
+          function preloadSwiperSlide(swiperEl, direction) {
+            if (!swiperEl || !swiperEl.swiper) return;
+            var swiper = swiperEl.swiper;
+            var targetIdx = direction === 'next' ? swiper.activeIndex + 1 : swiper.activeIndex - 1;
+            if (targetIdx < 0 || targetIdx >= swiper.slides.length) return;
+            var slide = swiper.slides[targetIdx];
+            if (!slide) return;
+            var slideLotties = slide.querySelectorAll('[data-animation-type="lottie"][data-deferred-src]');
+            slideLotties.forEach(function(l) {
+              if (!l._jcpLottieInit) {
+                if (lottieReady) initLottie(l);
+                else pendingQueue.push(l);
+              }
+            });
           }
 
           // IntersectionObserver: initialize Lotties when near viewport
@@ -1153,34 +1247,23 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             entries.forEach(function(entry) {
               var el = entry.target;
               if (entry.isIntersecting) {
-                // Initialize if not yet done
                 if (!el._jcpLottieInit) {
-                  if (lottieReady) {
-                    initLottie(el);
-                  } else {
-                    pendingQueue.push(el);
-                  }
+                  if (lottieReady) initLottie(el);
+                  else pendingQueue.push(el);
                 } else if (el._jcpLottieInstance && el._jcpLottieInstance.isPaused) {
                   el._jcpLottieInstance.play();
                 }
               } else {
-                // Pause when off-screen to save CPU
                 if (el._jcpLottieInstance && !el._jcpLottieInstance.isPaused) {
                   el._jcpLottieInstance.pause();
                 }
               }
             });
-          }, {
-            rootMargin: '400px 0px', // Generous preload margin to prevent blanking
-            threshold: 0
-          });
+          }, { rootMargin: '400px 0px', threshold: 0 });
 
-          lotties.forEach(function(el) {
-            observer.observe(el);
-          });
+          lotties.forEach(function(el) { observer.observe(el); });
 
-          // Also watch for drawer/tab activation — when a drawer opens,
-          // immediately initialize any Lotties inside it
+          // Watch for drawer/tab activation
           var drawerObserver = new MutationObserver(function(mutations) {
             mutations.forEach(function(m) {
               if (m.type === 'attributes' && m.attributeName === 'class') {
@@ -1189,15 +1272,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                                el.classList.contains('is-active') ||
                                el.classList.contains('is-open');
                 if (isActive) {
-                  var innerLotties = el.querySelectorAll('[data-animation-type="lottie"][data-deferred-src]');
-                  innerLotties.forEach(function(l) {
-                    if (!l._jcpLottieInit) {
-                      if (lottieReady) {
-                        initLottie(l);
-                      } else {
-                        pendingQueue.push(l);
-                      }
-                    } else if (l._jcpLottieInstance && l._jcpLottieInstance.isPaused) {
+                  // Find the parent drawer and preload ALL its Lotties
+                  var drawer = el.closest('.model-drawer-wrap') || el.closest('.w-tabs') || el;
+                  preloadDrawerLotties(drawer);
+
+                  // Also resume paused Lotties in the active tab
+                  var activeLotties = el.querySelectorAll('[data-animation-type="lottie"]');
+                  activeLotties.forEach(function(l) {
+                    if (l._jcpLottieInstance && l._jcpLottieInstance.isPaused) {
                       l._jcpLottieInstance.play();
                     }
                   });
@@ -1206,25 +1288,45 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             });
           });
 
-          // Observe drawer/tab containers for class changes
           var containers = document.querySelectorAll('.w-tab-pane, .model-drawer-wrap, [class*="drawer"]');
           containers.forEach(function(c) {
             drawerObserver.observe(c, { attributes: true, attributeFilter: ['class'] });
           });
 
-          // Handle viewport resize (e.g., orientation change, desktop<->mobile)
-          // Retry skipped Lotties that may now be visible
+          // ── Swiper navigation preloading ──
+          // Hook into Swiper next/prev clicks to preload the target slide
+          function hookSwiperNav() {
+            document.querySelectorAll('.swiper-button-next, .model-swiper-next, [class*="swiper"][class*="next"]').forEach(function(btn) {
+              if (btn._jcpHooked) return;
+              btn._jcpHooked = true;
+              btn.addEventListener('click', function() {
+                var swiperEl = btn.closest('.swiper, .model-swiper');
+                preloadSwiperSlide(swiperEl, 'next');
+              }, true);
+            });
+            document.querySelectorAll('.swiper-button-prev, .model-swiper-prev, [class*="swiper"][class*="prev"]').forEach(function(btn) {
+              if (btn._jcpHooked) return;
+              btn._jcpHooked = true;
+              btn.addEventListener('click', function() {
+                var swiperEl = btn.closest('.swiper, .model-swiper');
+                preloadSwiperSlide(swiperEl, 'prev');
+              }, true);
+            });
+          }
+          // Hook after Swiper initializes
+          setTimeout(hookSwiperNav, 1500);
+          setTimeout(hookSwiperNav, 3000);
+          setTimeout(hookSwiperNav, 6000);
+
+          // Viewport resize: retry skipped Lotties
           var resizeTimer;
           window.addEventListener('resize', function() {
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(function() {
               lotties.forEach(function(el) {
                 if (el._jcpLottieSkipped && !el._jcpLottieInit) {
-                  if (lottieReady) {
-                    initLottie(el);
-                  } else {
-                    pendingQueue.push(el);
-                  }
+                  if (lottieReady) initLottie(el);
+                  else pendingQueue.push(el);
                 }
               });
             }, 300);
@@ -1232,17 +1334,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         });
       })();
 
-      // ── PERFORMANCE: Video lazy loading for drawer content ──
+      // ── PERFORMANCE: Video lazy loading with eager drawer preloading ──
       // 86 drawer videos have data-src but Webflow loads them eagerly.
-      // This ensures videos only load when their drawer/tab is activated.
+      // When a drawer opens, ALL videos in the drawer (all tabs) are loaded
+      // to prevent blank content when switching tabs.
       (function lazyDrawerVideos() {
         document.addEventListener('DOMContentLoaded', function() {
           // Find all drawer videos (not the loader or canvas videos)
           var drawerVideos = document.querySelectorAll('.model-drawer-wrap video, .w-tab-pane video');
           drawerVideos.forEach(function(v) {
-            // Set preload to none to prevent eager loading
             v.preload = 'none';
-            // If video has src but is in a hidden tab/drawer, remove src and store it
             var parent = v.closest('.w-tab-pane, .model-drawer-wrap');
             if (parent && !parent.classList.contains('w--tab-active')) {
               if (v.src && v.src !== window.location.href) {
@@ -1252,19 +1353,48 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             }
           });
 
-          // Watch for tab/drawer activation to load videos
+          // Load all lazy videos in a given container
+          function loadVideosIn(container) {
+            var videos = container.querySelectorAll('video[data-lazy-src]');
+            videos.forEach(function(v) {
+              v.src = v.getAttribute('data-lazy-src');
+              v.removeAttribute('data-lazy-src');
+              v.load();
+              // Only autoplay videos in the active tab
+              var tabPane = v.closest('.w-tab-pane');
+              if (!tabPane || tabPane.classList.contains('w--tab-active')) {
+                if (v.hasAttribute('autoplay') || v.autoplay) {
+                  v.play().catch(function() {});
+                }
+              }
+            });
+          }
+
+          // Watch for tab/drawer activation
           var videoObserver = new MutationObserver(function(mutations) {
             mutations.forEach(function(m) {
               if (m.type === 'attributes' && m.attributeName === 'class') {
                 var el = m.target;
-                if (el.classList.contains('w--tab-active') || 
-                    el.style.display !== 'none') {
-                  // Tab became active — load its videos
-                  var videos = el.querySelectorAll('video[data-lazy-src]');
-                  videos.forEach(function(v) {
-                    v.src = v.getAttribute('data-lazy-src');
-                    v.removeAttribute('data-lazy-src');
-                    v.load();
+                var isActive = el.classList.contains('w--tab-active') ||
+                               el.classList.contains('is-active') ||
+                               el.classList.contains('is-open');
+                if (isActive) {
+                  // If a drawer opened, load ALL videos in the entire drawer (all tabs)
+                  var drawer = el.closest('.model-drawer-wrap');
+                  if (drawer) {
+                    loadVideosIn(drawer);
+                  } else {
+                    // Tab activated — load videos in this tab
+                    loadVideosIn(el);
+                    // Also try to load videos in sibling tabs for prefetching
+                    var tabsContainer = el.closest('.w-tabs');
+                    if (tabsContainer) loadVideosIn(tabsContainer);
+                  }
+
+                  // Play videos in the newly active tab
+                  var activeVideos = el.querySelectorAll('video');
+                  activeVideos.forEach(function(v) {
+                    if (!v.paused) return;
                     if (v.hasAttribute('autoplay') || v.autoplay) {
                       v.play().catch(function() {});
                     }
@@ -1274,7 +1404,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             });
           });
 
-          // Observe tab panes and drawer panels
           document.querySelectorAll('.w-tab-pane, .model-drawer-wrap').forEach(function(el) {
             videoObserver.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
           });

@@ -2576,3 +2576,14 @@
 - [x] Fix: content-visibility:auto removed on mobile (was causing blank sections)
 - [x] Fix: 3 breakpoints — 991px (tablet), 767px (phone), 479px (small phone)
 - [x] All 122 tests passing
+
+## Editions 2026 — Blank Internal Slides (Apr 19)
+- [x] Investigate why internal drawer slides appear blank when switching tabs
+- [x] Identify root cause: deferred Lottie fetch delay + lazy video load — content not ready when tab switches
+- [x] Add loading skeletons/shimmer to tab content areas (shimmer CSS + addShimmer/removeShimmer injection)
+- [x] Preload adjacent tabs and eager-init all Lotties when drawer opens (preloadDrawerLotties)
+- [x] Eager video preloading: load ALL videos in drawer when it opens (not just active tab)
+- [x] Swiper navigation preloading: hook next/prev buttons to prefetch target slide Lotties
+- [x] Shimmer auto-removal on Lottie data_ready event + 3s safety timeout
+- [x] Reduce perceived blank time on both desktop and mobile
+- [x] All 122 tests passing
