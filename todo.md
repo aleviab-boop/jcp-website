@@ -2614,3 +2614,13 @@
 - [x] Webflow now handles all Lottie loading natively — same as original page (zero blank)
 - [x] Video lazy loading with eager drawer preloading still active
 - [x] All 119 tests passing
+
+## Editions 2026 — Selective Lottie Deferral for Slides 3+ (Apr 20)
+- [x] Analyzed: 6 Swipers, 25 slides, 102 Lotties total (38 in slides 1-2, 64 in slides 3+)
+- [x] Server-side selective deferral: data-src → data-deferred-src only on Lotties in slides 3+
+- [x] JS restoration: Swiper slideChange event + next/prev button hooks restore deferred Lotties
+- [x] Drawer/tab activation observer also restores any remaining deferred Lotties
+- [x] Slides 1-2 Lotties remain native (Webflow IX2) for instant display on drawer open
+- [x] Play/pause IntersectionObserver saves CPU on all off-screen Lotties
+- [x] 63% reduction in initial Lottie load (64 of 102 deferred)
+- [x] All 122 tests passing
