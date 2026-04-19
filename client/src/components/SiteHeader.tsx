@@ -191,14 +191,33 @@ export default function SiteHeader() {
     setMobileAccordion(null);
   }, [location]);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll when mobile menu is open (iOS Safari compatible)
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = "hidden";
+      document.body.style.position = "fixed";
+      document.body.style.width = "100%";
+      document.body.style.top = `-${window.scrollY}px`;
     } else {
+      const scrollY = document.body.style.top;
       document.body.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.width = "";
+      document.body.style.top = "";
+      if (scrollY) {
+        window.scrollTo(0, parseInt(scrollY || '0', 10) * -1);
+      }
     }
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      const scrollY = document.body.style.top;
+      document.body.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.width = "";
+      document.body.style.top = "";
+      if (scrollY) {
+        window.scrollTo(0, parseInt(scrollY || '0', 10) * -1);
+      }
+    };
   }, [mobileOpen]);
 
   const closeMobile = () => {
@@ -314,7 +333,7 @@ export default function SiteHeader() {
         <div className="absolute inset-0 bg-black/20 backdrop-blur-sm" onClick={closeMobile} />
 
         {/* Panel */}
-        <div className="absolute top-0 left-0 right-0 bottom-0 bg-[#F1F3FE] overflow-y-auto">
+        <div className="absolute top-0 left-0 right-0 bottom-0 bg-[#F1F3FE] overflow-y-auto" style={{ WebkitOverflowScrolling: 'touch', overscrollBehavior: 'contain' }}>
           <div className="px-5 py-4">
             {/* Nav Sections */}
             {Object.entries(NAV_ITEMS).map(([label, { items }]) => (

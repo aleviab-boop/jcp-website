@@ -162,14 +162,33 @@ export function Navigation({
 
   useEffect(() => { setOpenLabel(null); setMobileOpen(false); setMobileOpenLabel(null); }, [location]);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll when mobile menu is open (iOS Safari compatible)
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.width = '100%';
+      document.body.style.top = `-${window.scrollY}px`;
     } else {
+      const scrollY = document.body.style.top;
       document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
+      document.body.style.top = '';
+      if (scrollY) {
+        window.scrollTo(0, parseInt(scrollY || '0', 10) * -1);
+      }
     }
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      const scrollY = document.body.style.top;
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
+      document.body.style.top = '';
+      if (scrollY) {
+        window.scrollTo(0, parseInt(scrollY || '0', 10) * -1);
+      }
+    };
   }, [mobileOpen]);
 
   const lightLogoEl = isValidElement(logo)
@@ -269,7 +288,7 @@ export function Navigation({
         boxShadow: isHidden ? 'none' : (isTransparent ? 'none' : (scrolled ? '0 1px 12px rgba(0,87,255,0.06)' : '0 1px 4px rgba(0,0,0,0.04)')),
         opacity: isHidden ? 0 : 1,
         transform: isHidden ? 'translateY(-100%)' : 'translateY(0)',
-        transition: 'opacity 0.4s ease, transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease, border-bottom 0.4s ease, backdrop-filter 0.4s ease',
+        transition: 'opacity 0.4s ease, transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease, border-bottom 0.4s ease, backdrop-filter 0.4s ease, -webkit-backdrop-filter 0.4s ease',
         pointerEvents: isHidden ? 'none' : 'auto',
       }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
@@ -344,7 +363,7 @@ export function Navigation({
         <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
           {ctaSlot ?? (cta && (
             <a href={cta.href} className="px-4 py-2 rounded-full text-sm font-semibold text-white"
-              style={{ background: isTransparent ? 'rgba(255,255,255,0.15)' : 'var(--jio-color-primary)', backdropFilter: isTransparent ? 'blur(8px)' : 'none', border: isTransparent ? '1px solid rgba(255,255,255,0.3)' : 'none', textDecoration: 'none', transition: 'background 0.4s ease' }}>
+              style={{ background: isTransparent ? 'rgba(255,255,255,0.15)' : 'var(--jio-color-primary)', backdropFilter: isTransparent ? 'blur(8px)' : 'none', WebkitBackdropFilter: isTransparent ? 'blur(8px)' : 'none', border: isTransparent ? '1px solid rgba(255,255,255,0.3)' : 'none', textDecoration: 'none', transition: 'background 0.4s ease' }}>
               {cta.label}
             </a>
           ))}
@@ -481,9 +500,9 @@ export function Navigation({
     {mobileOpen && (
       <div className="fixed inset-0 lg:hidden" style={{ zIndex: 49, top: 64 }}>
         {/* Backdrop */}
-        <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.2)', backdropFilter: 'blur(4px)' }} onClick={() => { setMobileOpen(false); setMobileOpenLabel(null); }} />
+        <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.2)', backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)' }} onClick={() => { setMobileOpen(false); setMobileOpenLabel(null); }} />
         {/* Panel */}
-        <div className="absolute top-0 left-0 right-0 bottom-0 overflow-y-auto" style={{ background: '#ffffff' }}>
+        <div className="absolute top-0 left-0 right-0 bottom-0 overflow-y-auto" style={{ background: '#ffffff', WebkitOverflowScrolling: 'touch', overscrollBehavior: 'contain' }}>
           <div style={{ padding: '16px 20px' }}>
             {allItems.map(item => {
               const hasDrop = (item.children?.length ?? 0) > 0;

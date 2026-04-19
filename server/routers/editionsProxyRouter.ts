@@ -177,6 +177,37 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         overflow: auto !important;
       }
 
+      /* ── iOS Safari fixes ── */
+      /* Smooth momentum scrolling for drawer content */
+      .model-drawer-wrap,
+      .modal-wrapper,
+      .main-content-wrap {
+        -webkit-overflow-scrolling: touch;
+      }
+      /* Prevent rubber-banding on drawer overlays */
+      .model-drawer-wrap {
+        overscroll-behavior: contain;
+      }
+      /* Touch action: allow vertical pan in scrollable drawers */
+      .model-drawer-wrap,
+      .main-content-wrap {
+        touch-action: pan-y;
+      }
+      /* iOS safe area padding for bottom-positioned elements */
+      .jcp-pct-loader {
+        bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+      }
+      /* Prevent iOS text size adjustment */
+      body {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      /* Hardware acceleration for canvas on iOS */
+      canvas {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+      }
+
       /* Fix slide image cutoff in drawer panels */
       /* The Webflow slides are designed for fullscreen 1080p+ viewports. */
       /* At smaller window sizes, images get clipped. Fix by making the */
@@ -433,6 +464,58 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       // automatically once the canvas video is ready (via jscanvas.js bootstrap).
       // We only clear the loaderShown flag so the loader always shows on our proxy.
       try { localStorage.removeItem("loaderShown"); } catch(e) {}
+
+      // ── iOS Safari: add playsinline to all video elements ──
+      // Without playsinline, iOS Safari opens videos in fullscreen mode.
+      (function fixIOSVideos() {
+        function addPlaysinline() {
+          var videos = document.querySelectorAll('video');
+          videos.forEach(function(v) {
+            if (!v.hasAttribute('playsinline')) v.setAttribute('playsinline', '');
+            if (!v.hasAttribute('webkit-playsinline')) v.setAttribute('webkit-playsinline', '');
+          });
+        }
+        // Run immediately and after DOM loads
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', addPlaysinline);
+        } else {
+          addPlaysinline();
+        }
+        // Also observe for dynamically added videos
+        var vidObs = new MutationObserver(function(mutations) {
+          mutations.forEach(function(m) {
+            m.addedNodes.forEach(function(node) {
+              if (node.nodeType === 1) {
+                if (node.tagName === 'VIDEO') {
+                  node.setAttribute('playsinline', '');
+                  node.setAttribute('webkit-playsinline', '');
+                }
+                var nested = node.querySelectorAll ? node.querySelectorAll('video') : [];
+                nested.forEach(function(v) {
+                  v.setAttribute('playsinline', '');
+                  v.setAttribute('webkit-playsinline', '');
+                });
+              }
+            });
+          });
+        });
+        vidObs.observe(document.documentElement, { childList: true, subtree: true });
+      })();
+
+      // ── iOS Safari: WebGL high-performance GPU hint ──
+      // Monkey-patch getContext to request high-performance GPU on iOS
+      (function patchWebGLContext() {
+        var origGetContext = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function(type, attrs) {
+          if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') {
+            attrs = attrs || {};
+            if (!attrs.powerPreference) {
+              attrs.powerPreference = 'high-performance';
+            }
+          }
+          return origGetContext.call(this, type, attrs);
+        };
+      })();
 
       // Override Swiper slidesPerView from 1.2 to 1 to hide next-slide peek
       (function overrideSwiperPeek() {

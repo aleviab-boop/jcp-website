@@ -2467,3 +2467,18 @@
 
 ## Editions 2026 — Percentage Loader
 - [x] Add percentage loader in bottom-right of Editions 2026 loading screen
+
+## iOS Safari Optimization (COO Feedback)
+- [x] Audit and fix iOS Safari rendering issues on main website
+- [x] Audit and fix iOS Safari rendering issues on Editions 2026
+- [x] Fix video autoplay — injected playsinline + webkit-playsinline on all video elements via MutationObserver
+- [x] Fix -webkit-backdrop-filter — added prefix to 5 CSS instances in index.css + Navigation CTA inline style + mobile menu backdrop
+- [x] Fix 100vh viewport height — changed PageLoader to 100dvh in App.tsx
+- [x] Fix touch event handling and scroll behavior — iOS-compatible body scroll lock (position:fixed technique) in SiteHeader + Navigation, -webkit-overflow-scrolling:touch on mobile menus
+- [x] Fix viewport meta — added viewport-fit=cover, apple-mobile-web-app-capable, theme-color, changed maximum-scale from 1 to 5
+- [x] Fix WebGL/3D scene rendering on iOS Safari — monkey-patched getContext to add powerPreference:'high-performance', added translateZ(0) hardware acceleration for canvas
+- [x] Add -webkit- prefixes for missing CSS properties — backdrop-filter (5 in CSS, 2 inline), transition string
+- [x] Add iOS safe area insets — env(safe-area-inset-*) for sticky headers, bottom CTAs, and Editions loader
+- [x] Add overscroll-behavior:contain on fixed overlays and drawer panels
+- [x] Add touch-action:pan-y on Editions drawer content for proper iOS touch handling
+- [x] Test and verify all fixes

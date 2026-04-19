@@ -777,6 +777,7 @@
     z-index: 40;
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(16px) saturate(1.5);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
     border-bottom: 1px solid #E5E7EB;
   }
   .liquis-chapter-nav-item {
@@ -841,6 +842,7 @@
   .liquis-section-soft {
     background: rgba(247, 248, 250, 0.6);
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   /* ═══════════════════════════════════════════════════════
@@ -1239,6 +1241,7 @@
   header[data-transparent='true'] .jcp-nav-demo-btn {
     background: rgba(255,255,255,0.15) !important;
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255,255,255,0.3) !important;
   }
   header[data-transparent='true'] .jcp-nav-demo-btn:hover {
@@ -2089,6 +2092,7 @@
   .depth-badge {
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(0, 87, 255, 0.12);
     box-shadow:
       0 2px 8px rgba(0, 0, 0, 0.08),
@@ -2100,6 +2104,7 @@
   .depth-badge-dark {
     background: rgba(10, 10, 26, 0.85);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(0, 87, 255, 0.25);
     box-shadow:
       0 2px 8px rgba(0, 0, 0, 0.30),
@@ -2957,4 +2962,43 @@ body::after {
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     inset 1px 0 0 rgba(255, 255, 255, 0.05),
     0 8px 32px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   iOS SAFE AREA INSETS
+   Support for iPhone notch, Dynamic Island, and home indicator bar.
+   Requires viewport-fit=cover in <meta name="viewport">.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Sticky header: respect top safe area (notch / Dynamic Island) */
+header.sticky,
+header[class*="sticky"] {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Fixed bottom elements: respect bottom safe area (home indicator) */
+.jcp-sticky-mobile-cta {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Full-screen overlays: respect all safe areas */
+.fixed.inset-0,
+[class*="fixed"][class*="inset-0"] {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* iOS touch behavior: prevent 300ms tap delay and improve scrolling */
+@supports (-webkit-touch-callout: none) {
+  /* Smooth momentum scrolling for all scrollable containers */
+  .overflow-y-auto,
+  .overflow-auto,
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent rubber-banding on fixed overlays */
+  .fixed {
+    overscroll-behavior: contain;
+  }
 }
