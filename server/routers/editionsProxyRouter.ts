@@ -536,42 +536,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         contain: layout style paint;
       }
 
-      /* ── Loading shimmer for blank slide content ── */
-      @keyframes jcp-shimmer {
-        0% { background-position: -200% 0; }
-        100% { background-position: 200% 0; }
-      }
-      .jcp-slide-loading {
-        position: absolute;
-        inset: 0;
-        z-index: 5;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(0,0,0,0.03);
-        pointer-events: none;
-        transition: opacity 0.4s ease;
-      }
-      .jcp-slide-loading.jcp-loaded {
-        opacity: 0;
-        pointer-events: none;
-      }
-      .jcp-slide-loading .jcp-shimmer-block {
-        width: 60%;
-        max-width: 500px;
-        height: 60%;
-        border-radius: 12px;
-        background: linear-gradient(90deg, rgba(128,128,128,0.06) 25%, rgba(128,128,128,0.15) 50%, rgba(128,128,128,0.06) 75%);
-        background-size: 200% 100%;
-        animation: jcp-shimmer 1.5s ease-in-out infinite;
-      }
-      /* On dark backgrounds, use lighter shimmer */
-      .model-drawer-wrap .jcp-slide-loading .jcp-shimmer-block,
-      [style*="background"] .jcp-slide-loading .jcp-shimmer-block {
-        background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.04) 75%);
-        background-size: 200% 100%;
-        animation: jcp-shimmer 1.5s ease-in-out infinite;
-      }
 
       /* ── Percentage loader in bottom-right corner ── */
       .jcp-pct-loader {
@@ -1132,28 +1096,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             pendingQueue = [];
           });
 
-          // ── Shimmer skeleton injection ──
-          // Add shimmer placeholders to all tab_img-wrapper containers
-          function addShimmer(wrapper) {
-            if (wrapper.querySelector('.jcp-slide-loading')) return;
-            var shimmer = document.createElement('div');
-            shimmer.className = 'jcp-slide-loading';
-            shimmer.innerHTML = '<div class="jcp-shimmer-block"></div>';
-            wrapper.style.position = 'relative';
-            wrapper.appendChild(shimmer);
-          }
-
-          function removeShimmer(wrapper) {
-            var shimmer = wrapper.querySelector('.jcp-slide-loading');
-            if (shimmer) {
-              shimmer.classList.add('jcp-loaded');
-              setTimeout(function() { shimmer.remove(); }, 500);
-            }
-          }
-
-          // Add shimmers to all tab_img-wrapper containers
-          document.querySelectorAll('.tab_img-wrapper').forEach(addShimmer);
-
           function isVisible(el) {
             if (!el) return false;
             var style = window.getComputedStyle(el);
@@ -1191,20 +1133,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               el._lottie = instance;
               el._jcpLottieInstance = instance;
 
-              // Remove shimmer from parent wrapper when animation is loaded
-              instance.addEventListener('data_ready', function() {
-                var wrapper = el.closest('.tab_img-wrapper');
-                if (wrapper) removeShimmer(wrapper);
-              });
-              // Safety: remove shimmer after 3s even if data_ready doesn't fire
-              setTimeout(function() {
-                var wrapper = el.closest('.tab_img-wrapper');
-                if (wrapper) removeShimmer(wrapper);
-              }, 3000);
             } catch(e) {
               el.setAttribute('data-autoplay', '1');
-              var wrapper = el.closest('.tab_img-wrapper');
-              if (wrapper) removeShimmer(wrapper);
             }
           }
 

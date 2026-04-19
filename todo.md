@@ -2587,3 +2587,9 @@
 - [x] Shimmer auto-removal on Lottie data_ready event + 3s safety timeout
 - [x] Reduce perceived blank time on both desktop and mobile
 - [x] All 122 tests passing
+
+## Editions 2026 — Remove Shimmer from Internal Tabs (Apr 19)
+- [x] Remove shimmer CSS (@keyframes jcp-shimmer, .jcp-slide-loading, .jcp-shimmer-block)
+- [x] Remove shimmer JS injection (addShimmer, removeShimmer, data_ready listener, safety timeout)
+- [x] Keep eager drawer preloading and Swiper prefetching intact
+- [x] All 122 tests passing
