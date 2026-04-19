@@ -2680,3 +2680,8 @@
 - [x] Iframe fades in smoothly on load event; 20s safety timeout prevents infinite loading
 - [x] Cached requests now respond in ~0.1s (vs 14s uncached)
 - [x] All 127 tests passing (13 test files)
+
+## Editions 2026 — Rollback Performance Rewrite (Apr 20)
+- [x] Rolled back to checkpoint 163de2c6 (pre-performance rewrite) — the aggressive rewrite broke functionality
+- [x] Verified desktop: 3D mall renders, drawers open, navigation works, slides display correctly
+- [x] Verified cached response serves in ~3s (first load after cache warm)
