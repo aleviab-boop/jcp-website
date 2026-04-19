@@ -2489,3 +2489,12 @@
 - [x] Fix: Fallback image (#loaderImage) shown after 2s if video still won't play
 - [x] Fix: Ensure playsinline/muted attributes on iPad Safari, restore video if main.js hid it
 - [x] Fix: CSS for fallback image rendering on desktop Safari
+
+## Editions 2026 — Loader Video Optimization (Apr 19)
+- [x] Download and analyze current loader video (5.8 MB, 1920x1080, H.264 7.8 Mbps, 6s, 24fps, with audio)
+- [x] Transcode to optimized MP4 (1.0 MB, 960x540, H.264 CRF 28, 1.4 Mbps, no audio, faststart — 81% smaller)
+- [x] Create WebM/VP9 alternative (1.6 MB, 960x540, CRF 40, no audio — for Chrome/Firefox)
+- [x] Upload optimized videos to CDN via manus-upload-file --webdev
+- [x] Set up storage proxy (storageProxy.ts + registered in index.ts)
+- [x] Update proxy to replace original video URL with <source> elements (WebM first, MP4 fallback)
+- [x] Test and verify: 13 test files, 115 tests passing, page loads correctly

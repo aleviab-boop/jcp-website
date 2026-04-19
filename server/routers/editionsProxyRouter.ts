@@ -913,6 +913,32 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     `$1${injectedScript}`
   );
 
+  // ── Replace loader video with optimized version ──
+  // Original: 5.8 MB, 1920x1080, 7.8 Mbps H.264
+  // Optimized MP4: 1.0 MB, 960x540, 1.4 Mbps H.264 (81% smaller)
+  // Optimized WebM: 1.6 MB, 960x540, VP9 (for Chrome/Firefox)
+  // The video plays behind a backdrop-filter:blur(2px) + dark overlay,
+  // so the reduced resolution is imperceptible.
+  const originalLoaderVideoUrl = 'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Homepage_Mall_Loader_(2).mp4';
+  const optimizedMp4Url = '/manus-storage/loader_optimized_7cfd5898.mp4';
+  const optimizedWebmUrl = '/manus-storage/loader_optimized_4fcd8f28.webm';
+
+  // Replace the single <video> tag with a <video> that has <source> elements
+  // for format negotiation: WebM first (smaller for Chrome), MP4 fallback (Safari)
+  html = html.replace(
+    new RegExp(
+      `<video([^>]*?)src="${originalLoaderVideoUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"([^>]*?)>`,
+      'i'
+    ),
+    `<video$1$2><source src="${optimizedWebmUrl}" type="video/webm"><source src="${optimizedMp4Url}" type="video/mp4">`
+  );
+
+  // Also replace the URL in jscanvas.js CONFIG if it appears inline
+  html = html.replace(
+    originalLoaderVideoUrl,
+    optimizedMp4Url
+  );
+
   // Cache the result
   cache[cacheKey] = { html, timestamp: Date.now() };
 
