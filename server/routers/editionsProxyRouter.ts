@@ -131,10 +131,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     '$1https://www.jiocommerce.io/editions/$2$3'
   );
 
-  // Add base tag to ensure relative ASSETS (CSS, JS, images) load from Webflow
+  // Add base tag + resource hints to ensure fast loading
+  // Preconnect to critical CDN domains so DNS/TLS handshakes happen early
+  // Preload jscanvas.js since it's the critical path for the loading animation
+  const resourceHints = `
+    <base href="${WEBFLOW_BASE}/" />
+    <link rel="preconnect" href="https://374g5f.csb.app" crossorigin />
+    <link rel="preconnect" href="https://cdn.pixelbin.io" crossorigin />
+    <link rel="preconnect" href="https://assets-global.website-files.com" crossorigin />
+    <link rel="dns-prefetch" href="https://374g5f.csb.app" />
+    <link rel="dns-prefetch" href="https://cdn.pixelbin.io" />
+    <link rel="dns-prefetch" href="https://assets-global.website-files.com" />
+    <link rel="preload" href="https://374g5f.csb.app/jscanvas.js" as="script" crossorigin />
+  `;
   html = html.replace(
     /<head([^>]*)>/i,
-    `<head$1><base href="${WEBFLOW_BASE}/" />`
+    `<head$1>${resourceHints}`
   );
 
   // Convert any root-relative script/link src to absolute Webflow URLs
@@ -146,6 +158,49 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   // Inject styles
   const injectedStyles = `
     <style>
+      /* ── LIGHTWEIGHT PRE-LOADER ──────────────────────────── */
+      /* Shows instantly while jscanvas.js loads and creates the real loader. */
+      /* Uses pure CSS animation — no JS dependency. */
+      .jcp-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #0a0a0a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.6s ease;
+      }
+      .jcp-preloader.fade-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .jcp-preloader-spinner {
+        width: 48px;
+        height: 48px;
+        border: 2px solid rgba(0, 255, 65, 0.15);
+        border-top-color: #00ff41;
+        border-radius: 50%;
+        animation: jcp-spin 0.8s linear infinite;
+      }
+      .jcp-preloader-text {
+        margin-top: 20px;
+        font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+        font-size: 13px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(0, 255, 65, 0.7);
+        animation: jcp-pulse 1.5s ease-in-out infinite;
+      }
+      @keyframes jcp-spin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes jcp-pulse {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+      }
+
       /* Force html to be visible - Webflow IX2 sets display:none as initial state */
       html {
         display: block !important;
@@ -368,8 +423,57 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   // 1. Sets localStorage flag so Webflow's loader script skips the animation
   // 2. Hides the loader element on DOMContentLoaded
   // 3. Safety-net click interceptor for any links we might have missed
+  // Inject the pre-loader HTML element right after <body>
+  // This shows instantly (pure CSS) while jscanvas.js loads
+  const preloaderHTML = `
+    <div class="jcp-preloader" id="jcpPreloader">
+      <div class="jcp-preloader-spinner"></div>
+      <div class="jcp-preloader-text">Loading Experience</div>
+    </div>
+  `;
+
   const injectedScript = `
     <script>
+      // ═══════════════════════════════════════════════════════════════════
+      // PRE-LOADER: Fade out our lightweight pre-loader once the Webflow
+      // site-loader appears (created by jscanvas.js) or after a timeout.
+      // This bridges the gap between HTML load and jscanvas.js execution.
+      // ═══════════════════════════════════════════════════════════════════
+      (function managePreloader() {
+        function fadeOutPreloader() {
+          var pl = document.getElementById('jcpPreloader');
+          if (pl && !pl.classList.contains('fade-out')) {
+            pl.classList.add('fade-out');
+            setTimeout(function() { if (pl.parentNode) pl.parentNode.removeChild(pl); }, 700);
+          }
+        }
+        // Watch for the site-loader to appear (created by jscanvas.js)
+        var preloaderObserver = new MutationObserver(function(mutations) {
+          var siteLoader = document.querySelector('.site-loader');
+          if (siteLoader) {
+            fadeOutPreloader();
+            preloaderObserver.disconnect();
+          }
+        });
+        if (document.body) {
+          preloaderObserver.observe(document.body, { childList: true, subtree: true });
+        } else {
+          document.addEventListener('DOMContentLoaded', function() {
+            preloaderObserver.observe(document.body, { childList: true, subtree: true });
+          });
+        }
+        // Safety timeout: fade out after 8s even if site-loader never appears
+        setTimeout(fadeOutPreloader, 8000);
+        // Also fade out when the 3D canvas starts rendering
+        var canvasCheck = setInterval(function() {
+          var canvas = document.getElementById('mainCanvas');
+          if (canvas && canvas.width > 0 && canvas.height > 0) {
+            fadeOutPreloader();
+            clearInterval(canvasCheck);
+          }
+        }, 500);
+      })();
+
       // Allow Webflow's native loader to run — it shows a video/image
       // with scrambling text while the 3D mall scene loads, then fades out
       // automatically once the canvas video is ready (via jscanvas.js bootstrap).
@@ -778,7 +882,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   `;
   html = html.replace(
     /(<body[^>]*>)/i,
-    `$1${injectedScript}`
+    `$1${preloaderHTML}${injectedScript}`
+  );
+
+  // Defer non-critical Webflow analytics/tracking scripts
+  // These don't affect the loading animation or 3D scene
+  html = html.replace(
+    /(<script[^>]*src="[^"]*(?:google-analytics|gtag|segment|hotjar|intercom|hubspot|mixpanel|amplitude)[^"]*")>/gi,
+    '$1 defer>'
   );
 
   // Cache the result

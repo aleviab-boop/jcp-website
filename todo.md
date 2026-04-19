@@ -2462,3 +2462,11 @@
 - [x] Fix Critical: Videos not loading — data-src lazy loading not triggering (39/44 videos)
 - [x] Fix High: 7 broken images across Payments, Intelligence, Build, Engagement drawers
 - [x] Fix High: Duplicate "Taxation" heading in Payments drawer (Slide 1 should be renamed)
+
+## Editions 2026 — Loading Optimization
+- [x] Add resource preconnect/dns-prefetch hints for CDN domains (374g5f.csb.app, cdn.pixelbin.io, assets-global.website-files.com)
+- [x] Add preload hint for critical jscanvas.js script
+- [x] Add lightweight CSS-only pre-loader (green spinner + "Loading Experience" text) that shows instantly
+- [x] Pre-loader auto-fades when Webflow site-loader appears or 3D canvas starts rendering
+- [x] Defer non-critical analytics/tracking scripts
+- [x] All 106 tests passing, server running, HTML output verified
