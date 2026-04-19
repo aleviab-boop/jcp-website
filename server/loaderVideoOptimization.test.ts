@@ -127,3 +127,52 @@ describe("Mall_Loop.mp4 (main 3D scene) optimization", () => {
     expect(proxyCode).toContain("unlockOnInteraction");
   });
 });
+
+describe("Close-up video optimization", () => {
+  it("should replace all 7 close-up video URLs with optimized versions", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    // All 7 optimized close-up video URLs should be present
+    const optimizedUrls = [
+      "closeup_payment_loop_1_opt_0f0de02d.mp4",
+      "closeup_loop_1_security_opt_15c6d183.mp4",
+      "closeup_loop_2_payment_opt_3fd7023f.mp4",
+      "closeup_loop_3_engagement_opt_e6941743.mp4",
+      "closeup_loop_4_intelligence_opt_c4dabcae.mp4",
+      "closeup_loop_5_build_opt_ef4b54a2.mp4",
+      "closeup_loop_6_storefront_opt_e241f98e.mp4",
+    ];
+    for (const url of optimizedUrls) {
+      expect(proxyCode).toContain(url);
+    }
+  });
+
+  it("should reference original close-up video URLs for replacement", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    // Original URLs should be present as replacement sources
+    expect(proxyCode).toContain("Payment_loop_1_(1)_(1).mp4");
+    expect(proxyCode).toContain("Loop_1.mp4");
+    expect(proxyCode).toContain("Loop_2.mp4");
+    expect(proxyCode).toContain("Loop_3_(1).mp4");
+    expect(proxyCode).toContain("Loop_4_(1).mp4");
+    expect(proxyCode).toContain("Loop_5_(1).mp4");
+    expect(proxyCode).toContain("Loop_6_(1).mp4");
+  });
+
+  it("should use closeUpReplacements array for batch replacement", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain("closeUpReplacements");
+    expect(proxyCode).toContain("for (const [original, optimized] of closeUpReplacements)");
+  });
+});

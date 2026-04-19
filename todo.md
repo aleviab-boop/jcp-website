@@ -2516,3 +2516,12 @@
 - [x] Update proxy to replace original Mall_Loop.mp4 URL with optimized MP4 in jscanvas.js CONFIG
 - [x] Close-up videos checked: 0.3 MB, 2.6 MB, 1.1 MB — small enough, no optimization needed
 - [x] All 119 tests passing (13 test files, 4 new tests for Mall_Loop optimization)
+
+## Editions 2026 — Close-Up Video Optimization (Apr 19)
+- [x] Analyze jscanvas.js — close-up videos already lazy-loaded (preload="none", src set on hotspot click)
+- [x] Downloaded and compressed all 7 close-up videos (1080p/24fps → 720p/30fps, CRF 28)
+- [x] Total close-up video savings: 9.4 MB → 2.4 MB (74% smaller when loaded on demand)
+- [x] Uploaded all 7 optimized videos to CDN via manus-upload-file --webdev
+- [x] Updated proxy to replace all original close-up video URLs with optimized versions
+- [x] Combined with Mall_Loop optimization: total video payload 32.4 MB → 4.4 MB (86% reduction)
+- [x] All 122 tests passing (13 test files, 3 new tests for close-up optimization)
