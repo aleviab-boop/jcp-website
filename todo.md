@@ -2498,3 +2498,12 @@
 - [x] Set up storage proxy (storageProxy.ts + registered in index.ts)
 - [x] Update proxy to replace original video URL with <source> elements (WebM first, MP4 fallback)
 - [x] Test and verify: 13 test files, 115 tests passing, page loads correctly
+
+## Editions 2026 — Loader Stuck on Safari (Apr 19)
+- [x] Investigate why the loader gets stuck — jscanvas.js bootstrap() waits for Mall_Loop.mp4 readyState>=2 via Promise.all; Safari can block play() or throttle loading, causing the promise to never resolve
+- [x] Analyze percentage loader phases — Phase 5 checks .site-loader removal but didn't detect .hidden class or computed opacity
+- [x] Fix: checkLoaderGone() now checks classList.contains('hidden') + getComputedStyle opacity/display
+- [x] Fix: Added safariBootstrapGuard() — force-hides siteLoader after 10s if still visible on Safari, dispatches resize to kick-start canvas
+- [x] Fix: Added user interaction listener (touchstart/click/scroll) to unlock Safari media playback
+- [x] Fix: Reduced fallback timeout from 30s to 20s, added 12s force-hide for all browsers
+- [x] All 115 tests passing

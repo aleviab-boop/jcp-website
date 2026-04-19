@@ -590,6 +590,62 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         setTimeout(fix, 500);
       })();
 
+      // ── Safari: Ensure main 3D video (Mall_Loop.mp4) can load and play ──
+      // jscanvas.js creates fullVideo via document.createElement('video') and calls
+      // fullVideo.play(). On Safari, this can fail because:
+      // 1. Safari may refuse to play programmatically created videos without user gesture
+      // 2. The large video may never reach readyState >= 2 due to throttling
+      // 3. The play() Promise may reject, leaving the bootstrap() stuck
+      // This fix monitors the bootstrap and force-completes it if stuck.
+      (function safariBootstrapGuard() {
+        var isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent) ||
+          (/AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent));
+        if (!isSafari) return;
+
+        // After 10s, check if the site loader is still visible
+        // (jscanvas.js should have hidden it within 8s max via its safety timeout)
+        setTimeout(function() {
+          var siteLoader = document.getElementById('siteLoader');
+          if (!siteLoader || siteLoader.classList.contains('hidden')) return;
+
+          // The loader is stuck. Force-hide it.
+          console.warn('[JCP Safari Guard] Loader stuck after 10s, force-hiding');
+          siteLoader.classList.add('hidden');
+          if (window._loaderCycle) window._loaderCycle.stop();
+          setTimeout(function() {
+            if (siteLoader.parentNode) siteLoader.parentNode.removeChild(siteLoader);
+          }, 500);
+
+          // Also try to kick-start the fullVideo if it exists in jscanvas scope
+          // by finding the canvas and triggering a resize event
+          var canvas = document.getElementById('mainCanvas');
+          if (canvas) {
+            window.dispatchEvent(new Event('resize'));
+          }
+        }, 10000);
+
+        // Also add a one-time user interaction listener that retries video play
+        // Safari sometimes requires a user gesture to unlock media playback
+        var unlocked = false;
+        function unlockOnInteraction() {
+          if (unlocked) return;
+          unlocked = true;
+          // Find all video elements and try to play them
+          var videos = document.querySelectorAll('video');
+          videos.forEach(function(v) {
+            if (v.paused && v.muted) {
+              v.play().catch(function() {});
+            }
+          });
+          document.removeEventListener('touchstart', unlockOnInteraction);
+          document.removeEventListener('click', unlockOnInteraction);
+          document.removeEventListener('scroll', unlockOnInteraction);
+        }
+        document.addEventListener('touchstart', unlockOnInteraction, { once: true, passive: true });
+        document.addEventListener('click', unlockOnInteraction, { once: true });
+        document.addEventListener('scroll', unlockOnInteraction, { once: true, passive: true });
+      })();
+
       // ── iOS Safari: WebGL high-performance GPU hint ──
       // Monkey-patch getContext to request high-performance GPU on iOS
       (function patchWebGLContext() {
@@ -850,7 +906,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         // Phase 5: Detect site-loader removal (3D scene fully ready)
         function checkLoaderGone() {
           var siteLoader = document.querySelector('.site-loader');
-          if (!siteLoader || siteLoader.style.display === 'none' || siteLoader.style.opacity === '0') {
+          if (!siteLoader || siteLoader.classList.contains('hidden') ||
+              siteLoader.style.display === 'none' || siteLoader.style.opacity === '0' ||
+              getComputedStyle(siteLoader).opacity === '0' ||
+              getComputedStyle(siteLoader).display === 'none') {
             targetPct = 100;
             return true;
           }
@@ -865,13 +924,32 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
         }, 500);
 
-        // Fallback: if after 30s still not done, complete anyway
+        // Safari-specific: force-hide the site loader after 12s if it's still visible.
+        // On Safari, fullVideo.play() can fail silently, causing jscanvas.js bootstrap()
+        // to hang on waitForMediaReady(fullVideo). The 8s timeout in waitForMediaReady
+        // should fire, but if the Promise chain is broken, the loader stays forever.
+        // This forces the loader to hide and the percentage to complete.
+        setTimeout(function() {
+          var siteLoader = document.querySelector('.site-loader');
+          if (siteLoader && !siteLoader.classList.contains('hidden')) {
+            // Force-hide the Webflow site loader
+            siteLoader.classList.add('hidden');
+            setTimeout(function() {
+              if (siteLoader.parentNode) siteLoader.parentNode.removeChild(siteLoader);
+            }, 500);
+            // Stop the loader text cycle
+            if (window._loaderCycle) window._loaderCycle.stop();
+            targetPct = 100;
+          }
+        }, 12000);
+
+        // Fallback: if after 20s still not done, complete anyway
         setTimeout(function() {
           if (!done) {
             targetPct = 100;
             clearInterval(pollInterval);
           }
-        }, 30000);
+        }, 20000);
 
         // Start animation loop
         requestAnimationFrame(animate);
