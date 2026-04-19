@@ -131,22 +131,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     '$1https://www.jiocommerce.io/editions/$2$3'
   );
 
-  // Add base tag + resource hints to ensure fast loading
-  // Preconnect to critical CDN domains so DNS/TLS handshakes happen early
-  // Preload jscanvas.js since it's the critical path for the loading animation
-  const resourceHints = `
-    <base href="${WEBFLOW_BASE}/" />
-    <link rel="preconnect" href="https://374g5f.csb.app" crossorigin />
-    <link rel="preconnect" href="https://cdn.pixelbin.io" crossorigin />
-    <link rel="preconnect" href="https://assets-global.website-files.com" crossorigin />
-    <link rel="dns-prefetch" href="https://374g5f.csb.app" />
-    <link rel="dns-prefetch" href="https://cdn.pixelbin.io" />
-    <link rel="dns-prefetch" href="https://assets-global.website-files.com" />
-    <link rel="preload" href="https://374g5f.csb.app/jscanvas.js" as="script" crossorigin />
-  `;
+  // Add base tag to ensure relative ASSETS (CSS, JS, images) load from Webflow
   html = html.replace(
     /<head([^>]*)>/i,
-    `<head$1>${resourceHints}`
+    `<head$1><base href="${WEBFLOW_BASE}/" />`
   );
 
   // Convert any root-relative script/link src to absolute Webflow URLs
@@ -158,49 +146,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   // Inject styles
   const injectedStyles = `
     <style>
-      /* ── LIGHTWEIGHT PRE-LOADER ──────────────────────────── */
-      /* Shows instantly while jscanvas.js loads and creates the real loader. */
-      /* Uses pure CSS animation — no JS dependency. */
-      .jcp-preloader {
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        background: #0a0a0a;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        transition: opacity 0.6s ease;
-      }
-      .jcp-preloader.fade-out {
-        opacity: 0;
-        pointer-events: none;
-      }
-      .jcp-preloader-spinner {
-        width: 48px;
-        height: 48px;
-        border: 2px solid rgba(0, 255, 65, 0.15);
-        border-top-color: #00ff41;
-        border-radius: 50%;
-        animation: jcp-spin 0.8s linear infinite;
-      }
-      .jcp-preloader-text {
-        margin-top: 20px;
-        font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-        font-size: 13px;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: rgba(0, 255, 65, 0.7);
-        animation: jcp-pulse 1.5s ease-in-out infinite;
-      }
-      @keyframes jcp-spin {
-        to { transform: rotate(360deg); }
-      }
-      @keyframes jcp-pulse {
-        0%, 100% { opacity: 0.5; }
-        50% { opacity: 1; }
-      }
-
       /* Force html to be visible - Webflow IX2 sets display:none as initial state */
       html {
         display: block !important;
@@ -415,24 +360,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         will-change: transform;
         contain: layout style paint;
       }
-
-      /* ── PERFORMANCE: content-visibility for off-screen drawer content ── */
-      /* Browser skips rendering of hidden drawer modals entirely until they */
-      /* become visible, saving massive layout/paint/composite costs. */
-      .modal-wrapper {
-        content-visibility: auto;
-        contain-intrinsic-size: auto 100vh;
-      }
-      /* Lottie containers that haven't been initialized yet — hide to prevent */
-      /* layout thrashing from empty SVG placeholders */
-      [data-animation-type="lottie"]:empty {
-        visibility: hidden;
-      }
-      /* Hardware-accelerate the 3D canvas for smoother rendering */
-      #mainCanvas, canvas {
-        -webkit-transform: translateZ(0);
-        transform: translateZ(0);
-      }
     </style>
   `;
   html = html.replace("</head>", `${injectedStyles}</head>`);
@@ -441,57 +368,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   // 1. Sets localStorage flag so Webflow's loader script skips the animation
   // 2. Hides the loader element on DOMContentLoaded
   // 3. Safety-net click interceptor for any links we might have missed
-  // Inject the pre-loader HTML element right after <body>
-  // This shows instantly (pure CSS) while jscanvas.js loads
-  const preloaderHTML = `
-    <div class="jcp-preloader" id="jcpPreloader">
-      <div class="jcp-preloader-spinner"></div>
-      <div class="jcp-preloader-text">Loading Experience</div>
-    </div>
-  `;
-
   const injectedScript = `
     <script>
-      // ═══════════════════════════════════════════════════════════════════
-      // PRE-LOADER: Fade out our lightweight pre-loader once the Webflow
-      // site-loader appears (created by jscanvas.js) or after a timeout.
-      // This bridges the gap between HTML load and jscanvas.js execution.
-      // ═══════════════════════════════════════════════════════════════════
-      (function managePreloader() {
-        function fadeOutPreloader() {
-          var pl = document.getElementById('jcpPreloader');
-          if (pl && !pl.classList.contains('fade-out')) {
-            pl.classList.add('fade-out');
-            setTimeout(function() { if (pl.parentNode) pl.parentNode.removeChild(pl); }, 700);
-          }
-        }
-        // Watch for the site-loader to appear (created by jscanvas.js)
-        var preloaderObserver = new MutationObserver(function(mutations) {
-          var siteLoader = document.querySelector('.site-loader');
-          if (siteLoader) {
-            fadeOutPreloader();
-            preloaderObserver.disconnect();
-          }
-        });
-        if (document.body) {
-          preloaderObserver.observe(document.body, { childList: true, subtree: true });
-        } else {
-          document.addEventListener('DOMContentLoaded', function() {
-            preloaderObserver.observe(document.body, { childList: true, subtree: true });
-          });
-        }
-        // Safety timeout: fade out after 8s even if site-loader never appears
-        setTimeout(fadeOutPreloader, 8000);
-        // Also fade out when the 3D canvas starts rendering
-        var canvasCheck = setInterval(function() {
-          var canvas = document.getElementById('mainCanvas');
-          if (canvas && canvas.width > 0 && canvas.height > 0) {
-            fadeOutPreloader();
-            clearInterval(canvasCheck);
-          }
-        }, 500);
-      })();
-
       // Allow Webflow's native loader to run — it shows a video/image
       // with scrambling text while the 3D mall scene loads, then fades out
       // automatically once the canvas video is ready (via jscanvas.js bootstrap).
@@ -660,241 +538,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         });
       })();
 
-      // ═══════════════════════════════════════════════════════════════════
-      // FIX CRITICAL #1: Lazy-initialize Lottie animations
-      // Webflow IX2 only initializes Lotties that are visible at page load.
-      // Lotties in hidden drawers/tabs/slides never get initialized.
-      // We use Webflow.require('lottie').lottie (the underlying lottie-web)
-      // to manually loadAnimation on elements that are empty when they
-      // become visible (drawer open, tab switch, slide change).
-      // ═══════════════════════════════════════════════════════════════════
-      (function lazyInitLottiesAndVideos() {
-        var lastVisibleDrawerIdx = -1;
-        var initedDrawers = {};
-
-        function getLottiePlayer() {
-          try {
-            var mod = window.Webflow && window.Webflow.require('lottie');
-            return mod && mod.lottie;
-          } catch(e) { return null; }
-        }
-
-        function initAllLottiesIn(container) {
-          var player = getLottiePlayer();
-          if (!player || !container) return;
-          var lotties = container.querySelectorAll('[data-animation-type="lottie"]');
-          var queue = [];
-          lotties.forEach(function(el) {
-            // Skip if already has rendered content
-            if (el.querySelector('svg') || el.querySelector('canvas')) return;
-            // Restore data-lazy-src to data-src if needed (we renamed it to block eager loading)
-            var dataSrc = el.getAttribute('data-lazy-src') || el.getAttribute('data-src');
-            if (!dataSrc) return;
-            // Restore the real data-src for Webflow compatibility
-            if (el.getAttribute('data-lazy-src')) {
-              el.setAttribute('data-src', dataSrc);
-              el.removeAttribute('data-lazy-src');
-            }
-            queue.push({ el: el, src: dataSrc });
-          });
-          // Stagger Lottie loading to avoid flooding the network/GPU
-          // Load 3 at a time with 200ms delay between batches
-          var batchSize = 3;
-          for (var i = 0; i < queue.length; i += batchSize) {
-            (function(batch) {
-              setTimeout(function() {
-                batch.forEach(function(item) {
-                  try {
-                    player.loadAnimation({ container: item.el, renderer: 'svg', loop: true, autoplay: true, path: item.src });
-                  } catch(e) { /* silent */ }
-                });
-              }, (i / batchSize) * 200);
-            })(queue.slice(i, i + batchSize));
-          }
-        }
-
-        function activateVideosIn(container) {
-          if (!container) return;
-          var videos = container.querySelectorAll('video[data-src]');
-          videos.forEach(function(video) {
-            if (video.getAttribute('src')) return;
-            var dataSrc = video.getAttribute('data-src');
-            if (!dataSrc) return;
-            video.setAttribute('src', dataSrc);
-            video.load();
-          });
-        }
-
-        // Init all Lotties + videos in a drawer
-        function initDrawerContent(modal, drawerIdx) {
-          if (!modal) return;
-          initAllLottiesIn(modal);
-          activateVideosIn(modal);
-          // Check if all content was initialized
-          var emptyLotties = modal.querySelectorAll('[data-animation-type="lottie"]');
-          var allRendered = true;
-          emptyLotties.forEach(function(el) {
-            if (!el.querySelector('svg') && !el.querySelector('canvas')) allRendered = false;
-          });
-          var emptyVideos = modal.querySelectorAll('video[data-src]:not([src])');
-          if (allRendered && emptyVideos.length === 0 && typeof drawerIdx === 'number') {
-            initedDrawers[drawerIdx] = true;
-          }
-        }
-
-        // Find which drawer is currently visible
-        function findVisibleDrawer() {
-          var modals = document.querySelectorAll('.modal-wrapper');
-          for (var i = 0; i < modals.length; i++) {
-            var cs = window.getComputedStyle(modals[i]);
-            if (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0) {
-              return { modal: modals[i], idx: i };
-            }
-          }
-          return null;
-        }
-
-        // Poll for drawer visibility changes
-        function pollDrawerVisibility() {
-          var visible = findVisibleDrawer();
-          if (visible) {
-            // Always try to init if not fully done yet
-            if (visible.idx !== lastVisibleDrawerIdx || !initedDrawers[visible.idx]) {
-              lastVisibleDrawerIdx = visible.idx;
-              initDrawerContent(visible.modal, visible.idx);
-            }
-          } else {
-            lastVisibleDrawerIdx = -1;
-          }
-        }
-
-        // Intercept clicks on hotspot buttons and nav links
-        document.addEventListener('click', function(e) {
-          var target = e.target;
-          var isHotspot = target.closest && (target.closest('.point-label') || target.closest('.point-dot') || target.closest('[class*="point"]'));
-          var isNavLink = target.closest && target.closest('.side-wrap a');
-          if (isHotspot || isNavLink) {
-            // Drawer will open shortly — poll aggressively
-            var checks = [300, 600, 1000, 2000, 3000];
-            checks.forEach(function(delay) {
-              setTimeout(function() {
-                var v = findVisibleDrawer();
-                if (v) initDrawerContent(v.modal, v.idx);
-              }, delay);
-            });
-          }
-        }, true);
-
-        // Watch for tab switches and slide changes within drawers
-        var tabObserver = new MutationObserver(function(mutations) {
-          mutations.forEach(function(m) {
-            if (m.type === 'attributes' && (m.attributeName === 'class' || m.attributeName === 'style')) {
-              var el = m.target;
-              if (el.classList && (el.classList.contains('w-tab-pane') || el.classList.contains('swiper-slide'))) {
-                if (el.classList.contains('w--tab-active') || el.classList.contains('swiper-slide-active')) {
-                  setTimeout(function() { initAllLottiesIn(el); activateVideosIn(el); }, 300);
-                }
-              }
-              // Also detect modal-wrapper style changes (GSAP animations)
-              if (el.classList && el.classList.contains('modal-wrapper')) {
-                var cs = window.getComputedStyle(el);
-                if (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0) {
-                  setTimeout(function() { initDrawerContent(el); }, 500);
-                }
-              }
-            }
-          });
-        });
-
-        function start() {
-          var drawerWrap = document.querySelector('.model-drawer-wrap');
-          if (!drawerWrap) {
-            if (!start._retries) start._retries = 0;
-            start._retries++;
-            if (start._retries < 30) { setTimeout(start, 500); }
-            return;
-          }
-          // Start polling every 400ms for drawer visibility
-          setInterval(pollDrawerVisibility, 400);
-          // Observe attribute changes on drawer wrap and all descendants
-          tabObserver.observe(drawerWrap, { attributes: true, subtree: true, attributeFilter: ['class', 'style'] });
-        }
-
-        // Start after Webflow scripts have had time to run
-        if (document.readyState === 'complete') {
-          setTimeout(start, 1000);
-        } else {
-          window.addEventListener('load', function() { setTimeout(start, 1000); });
-        }
-      })();
-
-      // ═══════════════════════════════════════════════════════════════════
-      // FIX HIGH #3: Retry broken images
-      // Some .avif images fail to load on first attempt. Add error handler
-      // to retry once with a cache-busting parameter.
-      // ═══════════════════════════════════════════════════════════════════
-      (function retryBrokenImages() {
-        function addRetryHandlers(container) {
-          var imgs = (container || document).querySelectorAll('.model-drawer-wrap img');
-          imgs.forEach(function(img) {
-            if (img.getAttribute('data-jcp-retry')) return;
-            img.setAttribute('data-jcp-retry', '1');
-            img.addEventListener('error', function() {
-              if (img.getAttribute('data-jcp-retried')) return;
-              img.setAttribute('data-jcp-retried', '1');
-              var src = img.getAttribute('src');
-              if (src) {
-                var sep = src.indexOf('?') === -1 ? '?' : '&';
-                img.src = src + sep + '_r=' + Date.now();
-              }
-            });
-          });
-        }
-
-        setTimeout(function() { addRetryHandlers(); }, 2000);
-        setTimeout(function() { addRetryHandlers(); }, 5000);
-
-        var imgObserver = new MutationObserver(function() {
-          setTimeout(function() { addRetryHandlers(); }, 500);
-        });
-        imgObserver.observe(document.body, { childList: true, subtree: true });
-      })();
-
-      // ═══════════════════════════════════════════════════════════════════
-      // FIX HIGH #4: Fix duplicate "Taxation" heading in Payments drawer
-      // Payments Slide 1 has data-heading="Taxation" but contains
-      // "Payment Management" and "Cross-Platform Wallet" tabs.
-      // Rename it to "Payment Processing" for clarity.
-      // ═══════════════════════════════════════════════════════════════════
-      (function fixDuplicateHeadings() {
-        function fix() {
-          var modals = document.querySelectorAll('.modal-wrapper');
-          modals.forEach(function(modal) {
-            var closeBtn = modal.querySelector('.model-drawer-close');
-            if (!closeBtn || closeBtn.textContent.trim() !== 'Payments') return;
-            var slides = modal.querySelectorAll('.swiper-slide');
-            var taxationCount = 0;
-            slides.forEach(function(slide) {
-              if (slide.getAttribute('data-heading') === 'Taxation') {
-                taxationCount++;
-                if (taxationCount === 1) {
-                  // First "Taxation" slide — check if it has Payment Management tabs
-                  var tabs = slide.querySelectorAll('.w-tab-link');
-                  var tabTexts = Array.prototype.map.call(tabs, function(t) { return t.textContent.trim(); });
-                  var hasPaymentMgmt = tabTexts.some(function(t) { return t.indexOf('Payment') !== -1 || t.indexOf('Wallet') !== -1; });
-                  if (hasPaymentMgmt) {
-                    slide.setAttribute('data-heading', 'Payment Processing');
-                  }
-                }
-              }
-            });
-          });
-        }
-
-        setTimeout(fix, 2000);
-        setTimeout(fix, 5000);
-      })();
-
       // Safety-net click interceptor for any edition links we might have missed
       // in server-side rewriting. Catches clicks in capture phase.
       document.addEventListener("click", function(e) {
@@ -919,44 +562,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   `;
   html = html.replace(
     /(<body[^>]*>)/i,
-    `$1${preloaderHTML}${injectedScript}`
-  );
-
-  // ═══════════════════════════════════════════════════════════════════
-  // PERFORMANCE: Block eager Lottie JSON fetching
-  // Webflow IX2 eagerly fetches ALL 102 Lottie JSON files on page load
-  // (~30-40MB). Rename data-src to data-lazy-src so IX2 can't find them.
-  // Our lazyInitLottiesAndVideos script will restore data-src on demand.
-  // ═══════════════════════════════════════════════════════════════════
-  html = html.replace(
-    /(<[^>]*data-animation-type="lottie"[^>]*)data-src="([^"]*\.json[^"]*)"/gi,
-    '$1data-lazy-src="$2" data-src=""'
-  );
-
-  // ═══════════════════════════════════════════════════════════════════
-  // PERFORMANCE: Compress Pixelbin CDN images
-  // Add CDN transform parameters for quality reduction and WebP format.
-  // Pixelbin supports URL-based transforms: /t.resize(w:WIDTH)/
-  // ═══════════════════════════════════════════════════════════════════
-  html = html.replace(
-    /(https:\/\/cdn\.pixelbin\.io\/v2\/[^/]+)\/original\//gi,
-    '$1/t.compress(q:70)/'
-  );
-
-  // ═══════════════════════════════════════════════════════════════════
-  // PERFORMANCE: Add loading="lazy" to ALL images in drawer content
-  // ═══════════════════════════════════════════════════════════════════
-  html = html.replace(
-    /(<img(?![^>]*loading=)[^>]*)(>)/gi,
-    '$1 loading="lazy"$2'
-  );
-
-  // NOTE: We intentionally do NOT defer jQuery, GSAP, Lenis, or add
-  // preload="none" to videos — these break Webflow's initialization chain
-  // and the loading animation video. Only analytics scripts are safe to defer.
-  html = html.replace(
-    /(<script[^>]*src="[^"]*(?:google-analytics|gtag|segment|hotjar|intercom|hubspot|mixpanel|amplitude)[^"]*")>/gi,
-    '$1 defer>'
+    `$1${injectedScript}`
   );
 
   // Cache the result
