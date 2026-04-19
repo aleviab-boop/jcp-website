@@ -2631,3 +2631,16 @@
 - [x] Desktop CSS now hides .lottie-animation-9.is-mobile and only scales non-mobile Lotties
 - [x] Green blocks in second screenshot are normal — AI detection visualization on Intelligence canvas
 - [x] All 122 tests passing
+
+## Editions 2026 — Remove Loader (Apr 20)
+- [x] Analyzed loader: full-screen overlay with video + scrambling text, 4s minimum wait
+- [x] Loader blocks canvas view while 3D video loads, doesn't affect Lottie loading
+- [x] Removing loader saves ~1-5.8 MB bandwidth (loader video) + eliminates 4s forced wait
+- [x] CSS: .site-loader { display: none !important } + canvas fade-in animation
+- [x] JS: Force-remove loader DOM on DOMContentLoaded so jscanvas bootstrap skips wait
+- [x] Removed fixLoaderVideo Safari retry logic (no loader video to fix)
+- [x] Simplified safariBootstrapGuard (kept user interaction unlock for video playback)
+- [x] Simplified percentage loader (checkLoaderGone returns true immediately)
+- [x] Skipped loader video replacement (video won't load since parent is display:none)
+- [x] Updated tests to reflect loader removal
+- [x] All 121 tests passing (13 test files)

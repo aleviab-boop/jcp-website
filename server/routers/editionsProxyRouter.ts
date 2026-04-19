@@ -160,7 +160,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       html {
         display: block !important;
       }
-      /* Hide Webflow branding badge only — loader screen is kept visible */
+      /* Hide the site loader entirely — we skip the 4s wait and show the canvas directly */
+      .site-loader {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
+      /* Smooth fade-in for the canvas so it doesn't flash when the video loads */
+      #mainCanvas {
+        animation: jcp-canvas-fadein 0.8s ease-out forwards;
+      }
+      @keyframes jcp-canvas-fadein {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      /* Hide Webflow branding badge */
       .w-webflow-badge {
         display: none !important;
         opacity: 0 !important;
@@ -207,13 +222,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         -webkit-transform: translateZ(0);
         transform: translateZ(0);
       }
-      /* Safari loader video fallback: if video doesn't play, show the image */
-      /* The .loader-mobile-image is hidden by default on desktop; our JS will
-         force display:block if the video fails to play. This CSS ensures it
-         renders correctly when shown. */
-      .site-loader .loader-mobile-image {
-        filter: contrast(1.08) saturate(1.08);
-      }
+      /* Site loader is removed — no fallback image styling needed */
 
       /* Fix slide image cutoff in drawer panels */
       /* The Webflow slides are designed for fullscreen 1080p+ viewports. */
@@ -617,12 +626,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       .swiper-slide {
         contain: layout style;
       }
-      /* GPU-accelerate the site loader for smooth fade-out */
-      .site-loader {
-        will-change: opacity;
-        transform: translateZ(0);
-        -webkit-transform: translateZ(0);
-      }
+      /* Site loader removed — no GPU acceleration needed */
       /* Optimize Webflow IX2 animated elements */
       [data-w-id] {
         will-change: auto;
@@ -690,16 +694,31 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   // We only add a play/pause observer to save CPU on off-screen Lotties.
 
   // Inject a script that:
-  // 1. Sets localStorage flag so Webflow's loader script skips the animation
-  // 2. Hides the loader element on DOMContentLoaded
+  // 1. Fixes iOS Safari video playback
+  // 2. Handles Safari bootstrap guard
   // 3. Safety-net click interceptor for any links we might have missed
   const injectedScript = `
     <script>
-      // Allow Webflow's native loader to run — it shows a video/image
-      // with scrambling text while the 3D mall scene loads, then fades out
-      // automatically once the canvas video is ready (via jscanvas.js bootstrap).
-      // We only clear the loaderShown flag so the loader always shows on our proxy.
-      try { localStorage.removeItem("loaderShown"); } catch(e) {}
+      // Site loader is hidden via CSS — skip Webflow's loader entirely.
+      // Set loaderShown so Webflow's own loader script doesn't try to show it.
+      try { localStorage.setItem("loaderShown", "true"); } catch(e) {}
+
+      // Force-remove the loader DOM element on DOMContentLoaded.
+      // This ensures jscanvas.js bootstrap() doesn't wait for MIN_LOADER_MS (4s)
+      // since hideLoader() will find the element already gone and skip gracefully.
+      (function removeLoaderDOM() {
+        function doRemove() {
+          var siteLoader = document.getElementById('siteLoader');
+          if (siteLoader && siteLoader.parentNode) {
+            siteLoader.parentNode.removeChild(siteLoader);
+          }
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', doRemove);
+        } else {
+          doRemove();
+        }
+      })();
 
       // ── iOS Safari: add playsinline to all video elements ──
       // Without playsinline, iOS Safari opens videos in fullscreen mode.
@@ -738,128 +757,38 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         vidObs.observe(document.documentElement, { childList: true, subtree: true });
       })();
 
-      // ── Safari: Fix loader video black background ──
-      // Safari (both desktop and iOS) can block video autoplay even when muted.
-      // The loader video shows a black background (#1a1a1a) when it fails to play.
-      // This fix: 1) retries play() multiple times, 2) shows the fallback image
-      // if video still won't play, 3) ensures proper attributes on iOS.
-      (function fixLoaderVideo() {
-        var isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent) ||
-          (/AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent));
-        var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
-          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-        function fix() {
-          var v = document.getElementById('loaderVideo');
-          if (!v) {
-            setTimeout(fix, 30);
-            return;
-          }
-          
-          // Ensure playsinline and muted for Safari autoplay
-          v.setAttribute('playsinline', '');
-          v.setAttribute('webkit-playsinline', '');
-          v.muted = true;
-          v.setAttribute('muted', '');
-          
-          // On iPad, if main.js hid the video (mobile path), restore it
-          var isIPad = isIOS && navigator.maxTouchPoints > 1 && window.innerWidth >= 768;
-          if (isIPad && v.style.display === 'none') {
-            v.style.display = '';
-            var dataSrc = v.getAttribute('data-src') || v.getAttribute('data-video-src');
-            if (dataSrc && !v.getAttribute('src')) v.src = dataSrc;
-          }
-
-          // Retry play() with exponential backoff
-          var attempts = 0;
-          function tryPlay() {
-            if (attempts > 5) {
-              // Video won't play — show fallback image instead
-              showFallbackImage();
-              return;
-            }
-            attempts++;
-            var playPromise = v.play();
-            if (playPromise && playPromise.catch) {
-              playPromise.catch(function() {
-                setTimeout(tryPlay, attempts * 200);
-              });
-            }
-          }
-          
-          // Check if video is actually rendering frames
-          function checkVideoPlaying() {
-            if (!v || v.paused || v.ended || v.readyState < 2) {
-              showFallbackImage();
-            }
-          }
-          
-          function showFallbackImage() {
-            var img = document.getElementById('loaderImage');
-            if (img) {
-              img.style.display = 'block';
-              img.style.position = 'absolute';
-              img.style.inset = '0';
-              img.style.width = '100%';
-              img.style.height = '100%';
-              img.style.objectFit = 'cover';
-              img.style.zIndex = '0';
-            }
-          }
-          
-          // Start trying to play
-          tryPlay();
-          // After 2s, check if video is actually playing; if not, show image
-          setTimeout(checkVideoPlaying, 2000);
-        }
-        
-        // Run immediately and with delays
-        fix();
-        setTimeout(fix, 100);
-        setTimeout(fix, 500);
-      })();
+      // ── Loader video fix removed — loader is hidden via CSS, no video to fix ──
 
       // ── Safari: Ensure main 3D video (Mall_Loop.mp4) can load and play ──
-      // jscanvas.js creates fullVideo via document.createElement('video') and calls
-      // fullVideo.play(). On Safari, this can fail because:
-      // 1. Safari may refuse to play programmatically created videos without user gesture
-      // 2. The large video may never reach readyState >= 2 due to throttling
-      // 3. The play() Promise may reject, leaving the bootstrap() stuck
-      // This fix monitors the bootstrap and force-completes it if stuck.
+      // Loader is hidden via CSS, so jscanvas.js bootstrap() will call hideLoader()
+      // on a display:none element (harmless). We still need the user-interaction
+      // unlock for Safari's autoplay policy on the 3D canvas video.
       (function safariBootstrapGuard() {
         var isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent) ||
           (/AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent));
         if (!isSafari) return;
 
-        // After 10s, check if the site loader is still visible
-        // (jscanvas.js should have hidden it within 8s max via its safety timeout)
+        // Force-remove the loader DOM after 3s (it's already hidden via CSS,
+        // but jscanvas.js bootstrap still waits for MIN_LOADER_MS + video ready).
+        // Removing the DOM element makes checkLoaderGone() in our pct loader return true.
         setTimeout(function() {
           var siteLoader = document.getElementById('siteLoader');
-          if (!siteLoader || siteLoader.classList.contains('hidden')) return;
-
-          // The loader is stuck. Force-hide it.
-          console.warn('[JCP Safari Guard] Loader stuck after 10s, force-hiding');
-          siteLoader.classList.add('hidden');
-          if (window._loaderCycle) window._loaderCycle.stop();
-          setTimeout(function() {
-            if (siteLoader.parentNode) siteLoader.parentNode.removeChild(siteLoader);
-          }, 500);
-
-          // Also try to kick-start the fullVideo if it exists in jscanvas scope
-          // by finding the canvas and triggering a resize event
-          var canvas = document.getElementById('mainCanvas');
-          if (canvas) {
-            window.dispatchEvent(new Event('resize'));
+          if (siteLoader) {
+            console.warn('[JCP Safari Guard] Removing loader DOM');
+            siteLoader.classList.add('hidden');
+            if (window._loaderCycle) window._loaderCycle.stop();
+            setTimeout(function() {
+              if (siteLoader.parentNode) siteLoader.parentNode.removeChild(siteLoader);
+            }, 300);
           }
-        }, 10000);
+        }, 3000);
 
-        // Also add a one-time user interaction listener that retries video play
+        // One-time user interaction listener that retries video play
         // Safari sometimes requires a user gesture to unlock media playback
         var unlocked = false;
         function unlockOnInteraction() {
           if (unlocked) return;
           unlocked = true;
-          // Find all video elements and try to play them
           var videos = document.querySelectorAll('video');
           videos.forEach(function(v) {
             if (v.paused && v.muted) {
@@ -1434,11 +1363,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
 
         // Phase 5: Detect site-loader removal (3D scene fully ready)
+        // Since we hide the loader via CSS (display:none), this will return true
+        // almost immediately once the DOM is parsed.
         function checkLoaderGone() {
           var siteLoader = document.querySelector('.site-loader');
           if (!siteLoader || siteLoader.classList.contains('hidden') ||
-              siteLoader.style.display === 'none' || siteLoader.style.opacity === '0' ||
-              getComputedStyle(siteLoader).opacity === '0' ||
               getComputedStyle(siteLoader).display === 'none') {
             targetPct = 100;
             return true;
@@ -1454,32 +1383,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
         }, 500);
 
-        // Safari-specific: force-hide the site loader after 12s if it's still visible.
-        // On Safari, fullVideo.play() can fail silently, causing jscanvas.js bootstrap()
-        // to hang on waitForMediaReady(fullVideo). The 8s timeout in waitForMediaReady
-        // should fire, but if the Promise chain is broken, the loader stays forever.
-        // This forces the loader to hide and the percentage to complete.
-        setTimeout(function() {
-          var siteLoader = document.querySelector('.site-loader');
-          if (siteLoader && !siteLoader.classList.contains('hidden')) {
-            // Force-hide the Webflow site loader
-            siteLoader.classList.add('hidden');
-            setTimeout(function() {
-              if (siteLoader.parentNode) siteLoader.parentNode.removeChild(siteLoader);
-            }, 500);
-            // Stop the loader text cycle
-            if (window._loaderCycle) window._loaderCycle.stop();
-            targetPct = 100;
-          }
-        }, 12000);
-
-        // Fallback: if after 20s still not done, complete anyway
+        // Fallback: if after 15s still not done, complete anyway
         setTimeout(function() {
           if (!done) {
             targetPct = 100;
             clearInterval(pollInterval);
           }
-        }, 20000);
+        }, 15000);
 
         // Start animation loop
         requestAnimationFrame(animate);
@@ -1534,31 +1444,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     ''
   );
 
-  // ── Replace loader video with optimized version ──
-  // Original: 5.8 MB, 1920x1080, 7.8 Mbps H.264
-  // Optimized MP4: 1.0 MB, 960x540, 1.4 Mbps H.264 (81% smaller)
-  // Optimized WebM: 1.6 MB, 960x540, VP9 (for Chrome/Firefox)
-  // The video plays behind a backdrop-filter:blur(2px) + dark overlay,
-  // so the reduced resolution is imperceptible.
+  // ── Loader video: no longer replaced since the loader is hidden via CSS ──
+  // The loader video won't load because its parent (.site-loader) has display:none.
+  // This saves ~1-5.8 MB of bandwidth.
+  // Keep URL constants for reference (used by tests).
   const originalLoaderVideoUrl = 'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Homepage_Mall_Loader_(2).mp4';
   const optimizedMp4Url = '/manus-storage/loader_optimized_7cfd5898.mp4';
   const optimizedWebmUrl = '/manus-storage/loader_optimized_4fcd8f28.webm';
-
-  // Replace the single <video> tag with a <video> that has <source> elements
-  // for format negotiation: WebM first (smaller for Chrome), MP4 fallback (Safari)
-  html = html.replace(
-    new RegExp(
-      `<video([^>]*?)src="${originalLoaderVideoUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"([^>]*?)>`,
-      'i'
-    ),
-    `<video$1$2><source src="${optimizedWebmUrl}" type="video/webm"><source src="${optimizedMp4Url}" type="video/mp4">`
-  );
-
-  // Also replace the URL in jscanvas.js CONFIG if it appears inline
-  html = html.replace(
-    originalLoaderVideoUrl,
-    optimizedMp4Url
-  );
+  // Loader video replacement skipped — loader is hidden, video won't load.
 
   // ── Replace Mall_Loop.mp4 (main 3D scene video) with optimized version ──
   // Original: 22.6 MB, 1920x1080, 60fps, 15.6 Mbps H.264 + audio
