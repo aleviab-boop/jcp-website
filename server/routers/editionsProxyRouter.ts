@@ -359,21 +359,37 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           transform: none !important;
           transform-origin: center center !important;
         }
-        /* Let Webflow's mobile/desktop toggle work naturally */
-        .lottie-animation-9.is-desktop,
-        .desktop-bg-video-code.is-desktop {
+
+        /* ── CRITICAL FIX: Hide ALL desktop Lottie variants on mobile/tablet ──
+           Webflow uses 3 classes: unclassed (desktop), .is-desktop, .is-mobile.
+           The unclassed ones are desktop variants that have a corresponding .is-mobile sibling.
+           Webflow's own CSS only hides unclassed at max-width:479px, leaving a gap at 480-991px
+           where both desktop and mobile Lotties render simultaneously → overlapping graphics.
+           Fix: Hide unclassed Lotties (desktop variants) at our 991px breakpoint. */
+        .lottie-animation-9:not(.is-mobile):not(.is-diff) {
           display: none !important;
         }
+        /* Also hide unclassed desktop-bg-video-code elements (43 desktop variants).
+           Same pattern: unclassed = desktop, .is-desktop = desktop, .is-mobile = mobile.
+           Webflow only hides unclassed at 479px, leaving overlap at 480-991px. */
+        .desktop-bg-video-code:not(.is-mobile) {
+          display: none !important;
+        }
+
         /* Mobile Lotties: use Webflow's native sizing (100vw, 100%).
            The parent tab_img-wrapper clips overflow. */
-        .lottie-animation-9.is-mobile,
-        .mobile-bg-video-code.is-mobile {
+        .lottie-animation-9.is-mobile {
           display: block !important;
           width: 100% !important;
           height: 100% !important;
           object-fit: cover !important;
           position: absolute !important;
           inset: 0 !important;
+        }
+        .mobile-bg-video-code.is-mobile,
+        .mobile-bg-video-code:not(.is-desktop) {
+          display: block !important;
+          height: 100% !important;
         }
         /* Mobile Lottie SVG: ensure it fills and scales to cover */
         .lottie-animation-9.is-mobile svg {
@@ -445,6 +461,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           overflow-y: auto !important;
           -webkit-overflow-scrolling: touch;
         }
+        /* Hide the injected intelligence center graphic on mobile */
+        .jcp-center-graphic {
+          display: none !important;
+        }
       }
 
       @media screen and (max-width: 767px) {
@@ -455,6 +475,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         /* Ensure mobile Lottie fills properly */
         .lottie-animation-9.is-mobile {
           width: 100% !important;
+          height: 100% !important;
+        }
+        /* Unclassed mobile-bg-video-code should show on mobile (Webflow shows them at 767px) */
+        .mobile-bg-video-code {
+          display: block !important;
           height: 100% !important;
         }
       }

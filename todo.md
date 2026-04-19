@@ -2604,3 +2604,15 @@
 - [x] When drawer opens, lottie.loadAnimation() pulls JSON from browser HTTP cache → instant
 - [x] Eager drawer init + Swiper prefetch still active as secondary safety net
 - [x] All 122 tests passing
+
+## Editions 2026 — Fix Mobile Overlapping Graphics (Apr 20)
+- [x] Analyzed Webflow CSS breakpoints: unclassed .lottie-animation-9 only hidden at max-width:479px, gap at 480-991px
+- [x] Fix: Hide .lottie-animation-9:not(.is-mobile):not(.is-diff) at max-width:991px (hides 50 desktop Lotties)
+- [x] Fix: Hide .desktop-bg-video-code:not(.is-mobile) at max-width:991px (hides 43 desktop video embeds)
+- [x] Fix: Hide .jcp-center-graphic on mobile (injected intelligence center graphic)
+- [x] Ensure .lottie-animation-9.is-mobile shown with proper sizing (display:block, 100% width/height)
+- [x] Ensure .mobile-bg-video-code shown on mobile (display:block)
+- [x] Desktop rendering verified unaffected (1280px viewport, all drawers render correctly)
+- [x] Mobile CSS injection verified via curl (all rules present in HTML response)
+- [x] All 122 tests passing (13 files)
+- [x] Checkpoint saved
