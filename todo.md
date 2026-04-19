@@ -2604,3 +2604,13 @@
 - [x] When drawer opens, lottie.loadAnimation() pulls JSON from browser HTTP cache → instant
 - [x] Eager drawer init + Swiper prefetch still active as secondary safety net
 - [x] All 122 tests passing
+
+## Editions 2026 — Remove Lottie Deferral Entirely (Apr 19)
+- [x] Rolled back broken pre-initialization approach (overlapping graphics, worse blank)
+- [x] Root cause: deferring Lotties was the problem, not the solution — Webflow's native IX2 loads them in background
+- [x] Removed data-src → data-deferred-src HTML rename (line 684)
+- [x] Removed entire deferredLotties JS section (prefetch, initLottie, drawer observers, swiper hooks)
+- [x] Replaced with simple lottiePauseObserver: only pauses off-screen Lotties to save CPU
+- [x] Webflow now handles all Lottie loading natively — same as original page (zero blank)
+- [x] Video lazy loading with eager drawer preloading still active
+- [x] All 119 tests passing
