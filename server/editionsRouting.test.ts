@@ -58,14 +58,36 @@ describe("Editions Internal Routing", () => {
     });
   });
 
-  describe("EditionsProxy component uses iframe src approach", () => {
-    it("EditionsProxy renders an iframe with src to proxy endpoint", () => {
+  describe("EditionsProxy component exists as iframe fallback", () => {
+    it("EditionsProxy renders an iframe with src to proxy endpoint (fallback for SPA)", () => {
       const content = readFile("components/EditionsProxy.tsx");
       expect(content).toContain("iframe");
       expect(content).toContain("/api/editions-proxy/");
       // Should NOT use srcdoc approach
       expect(content).not.toContain("srcDoc");
       expect(content).not.toContain("sandbox=");
+    });
+  });
+
+  describe("Server serves editions directly (no iframe overhead)", () => {
+    it("editionsProxyRouter.ts has direct /editions/:year routes", () => {
+      const serverSrc = path.resolve(__dirname, ".");
+      const content = fs.readFileSync(
+        path.join(serverSrc, "routers/editionsProxyRouter.ts"),
+        "utf-8"
+      );
+      // Direct routes serve Webflow HTML without iframe
+      expect(content).toContain('/editions/:year');
+    });
+
+    it("Internal links use /editions/ paths not /api/editions-proxy/", () => {
+      const serverSrc = path.resolve(__dirname, ".");
+      const content = fs.readFileSync(
+        path.join(serverSrc, "routers/editionsProxyRouter.ts"),
+        "utf-8"
+      );
+      // Link rewriting should produce /editions/YEAR paths
+      expect(content).toContain('`href="${origin}/editions/');
     });
   });
 

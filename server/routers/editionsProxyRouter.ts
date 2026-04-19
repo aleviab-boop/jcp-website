@@ -41,37 +41,47 @@ const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
  * @param origin - The request origin (e.g., https://jiocommerce.io)
  */
 function rewriteInternalLinks(html: string, origin: string): string {
-  // Rewrite relative /editions/YEAR/SUBPAGE links to absolute proxy URLs
-  // e.g., href="/editions/2025/market-smarter" → href="https://jiocommerce.io/api/editions-proxy/2025/market-smarter"
-  html = html.replace(
-    /href="\/editions\/(\d{4})\/([^"]+)"/gi,
-    `href="${origin}/api/editions-proxy/$1/$2"`
-  );
+  // Rewrite relative /editions/YEAR links — keep them as /editions/YEAR
+  // since we now serve directly at /editions/:year (no proxy prefix needed).
+  // Only Webflow's internal paths (like /editions/edition-2026) need rewriting.
+  // Relative /editions/YEAR links are already correct, so no rewrite needed.
 
-  // Rewrite relative /editions/YEAR links (without subpage)
+  // Rewrite absolute Webflow URLs for editions → clean /editions/YEAR
   html = html.replace(
-    /href="\/editions\/(\d{4})"/gi,
-    `href="${origin}/api/editions-proxy/$1"`
+    /href="https?:\/\/jiocommerce-v2\.webflow\.io\/editions\/edition-(\d{4})\/([^"]+)"/gi,
+    `href="${origin}/editions/$1/$2"`
   );
-
-  // Rewrite absolute Webflow URLs for editions
+  html = html.replace(
+    /href="https?:\/\/jiocommerce-v2\.webflow\.io\/editions\/edition-(\d{4})"/gi,
+    `href="${origin}/editions/$1"`
+  );
   html = html.replace(
     /href="https?:\/\/jiocommerce-v2\.webflow\.io\/editions\/(\d{4})\/([^"]+)"/gi,
-    `href="${origin}/api/editions-proxy/$1/$2"`
+    `href="${origin}/editions/$1/$2"`
   );
   html = html.replace(
     /href="https?:\/\/jiocommerce-v2\.webflow\.io\/editions\/(\d{4})"/gi,
-    `href="${origin}/api/editions-proxy/$1"`
+    `href="${origin}/editions/$1"`
   );
 
-  // Rewrite jiocommerce.io/editions/ links
+  // Rewrite jiocommerce.io/editions/ links (ensure they use clean paths)
   html = html.replace(
     /href="https?:\/\/(?:www\.)?jiocommerce\.io\/editions\/(\d{4})\/([^"]+)"/gi,
-    `href="${origin}/api/editions-proxy/$1/$2"`
+    `href="${origin}/editions/$1/$2"`
   );
   html = html.replace(
     /href="https?:\/\/(?:www\.)?jiocommerce\.io\/editions\/(\d{4})"/gi,
-    `href="${origin}/api/editions-proxy/$1"`
+    `href="${origin}/editions/$1"`
+  );
+
+  // Rewrite any /api/editions-proxy/ links to clean /editions/ paths
+  html = html.replace(
+    /href="([^"]*)\/api\/editions-proxy\/(\d{4})\/([^"]+)"/gi,
+    `href="${origin}/editions/$2/$3"`
+  );
+  html = html.replace(
+    /href="([^"]*)\/api\/editions-proxy\/(\d{4})"/gi,
+    `href="${origin}/editions/$2"`
   );
 
   return html;
@@ -550,11 +560,20 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         var fullHref = target.href;
 
         // Catch any links that still point to webflow editions
-        var webflowMatch = fullHref.match(/jiocommerce-v2\\.webflow\\.io\\/editions\\/(\\d{4})(\\/.*)?$/);
+        var webflowMatch = fullHref.match(/jiocommerce-v2\\.webflow\\.io\\/editions\\/(?:edition-)?(\\d{4})(\\/.*)?$/);
         if (webflowMatch) {
           e.preventDefault();
           e.stopPropagation();
-          window.location.href = "/api/editions-proxy/" + webflowMatch[1] + (webflowMatch[2] || "");
+          window.location.href = "/editions/" + webflowMatch[1] + (webflowMatch[2] || "");
+          return;
+        }
+
+        // Catch any links that still use the /api/editions-proxy/ path
+        var proxyMatch = fullHref.match(/\\/api\\/editions-proxy\\/(\\d{4})(\\/.*)?$/);
+        if (proxyMatch) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.location.href = "/editions/" + proxyMatch[1] + (proxyMatch[2] || "");
           return;
         }
       }, true);
@@ -595,6 +614,31 @@ function getRequestOrigin(req: Request): string {
 }
 
 export function registerEditionsProxyRoutes(app: Router) {
+  // ─── Direct edition routes (no iframe, no React SPA overhead) ───────────
+  // These serve the Webflow proxy HTML directly as full pages.
+  // When users navigate to /editions/2026, they get the Webflow content
+  // without any React app wrapper or iframe — single rendering pipeline.
+  app.get("/editions/:year(\\d{4})", async (req: Request, res: Response) => {
+    const { year } = req.params;
+    const webflowPath = resolveWebflowPath(year);
+
+    if (!webflowPath) {
+      // Not a valid edition year — let the SPA handle it (404 page)
+      return (req as any).next?.() || res.status(404).send("Edition not found");
+    }
+
+    try {
+      const origin = getRequestOrigin(req);
+      const html = await fetchWebflowPage(webflowPath, origin);
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
+      res.send(html);
+    } catch (error: any) {
+      console.error(`[EditionsDirect] Error fetching ${year}:`, error.message);
+      res.status(502).json({ error: "Failed to load edition page" });
+    }
+  });
+
   // Handle main edition pages: /api/editions-proxy/2024, /api/editions-proxy/2025, etc.
   app.get("/api/editions-proxy/:year", async (req: Request, res: Response) => {
     const { year } = req.params;

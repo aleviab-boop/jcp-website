@@ -2456,3 +2456,11 @@
 - [x] Auto-focus iframe on load and mouseenter for native keydown fallback
 - [x] Added tabIndex={0} to iframe for keyboard accessibility
 - [x] All 106 vitest tests passing
+
+## Editions 2026 — Remove Lazy Loading
+- [x] Remove any lazy loading injections from proxy router and EditionsProxy component — rolled back to d0d70408
+
+## Editions 2026 — Iframe Overhead Investigation
+- [x] Analyze current iframe-based EditionsProxy for overhead sources — double rendering pipeline, memory duplication, compositing overhead
+- [x] Implement alternative embedding approach — direct /editions/:year routes serve Webflow HTML without iframe
+- [x] Test and compare — 108/108 tests passing, all 3 editions serve directly, links use clean /editions/ paths
