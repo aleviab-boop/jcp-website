@@ -2536,3 +2536,17 @@
 - [x] JS: Intercept fetch() to block .mp3/.ogg/.wav requests
 - [x] JS: MutationObserver to catch dynamically added audio elements
 - [x] All 122 tests passing
+
+## Editions 2026 — Rendering Performance & Safe Lazy Loading (Apr 19)
+- [x] Audit: 102 Lotties (all autoplay), 89 videos, 3x GSAP, canvas at 60fps unconditional
+- [x] Canvas: visibility API pause (4fps when hidden), rAF throttle via proxy
+- [x] Lottie lazy loading: IntersectionObserver play/pause with 300px rootMargin, 3s init delay
+- [x] Video lazy loading: preload=none on drawer videos, data-lazy-src swap on tab activation
+- [x] Image lazy loading: loading=lazy + decoding=async on below-fold images
+- [x] CSS containment: contain:layout style paint on drawers/tabs, content-visibility:auto on inactive
+- [x] GPU acceleration: will-change + translateZ(0) on canvas, Lottie SVGs, site-loader
+- [x] Script dedup: removed 2 duplicate GSAP loads (cdnjs 3.11.3 + jsdelivr 3.12.5)
+- [x] Script defer: Clarity analytics + Barba.js deferred
+- [x] Preconnect: cdn.pixelbin.io, cdn.prod.website-files.com, d3e54v103j8qbb.cloudfront.net, 374g5f.csb.app
+- [x] Safe lazy loading: 300px preload margin prevents blanking, MutationObserver catches tab activation
+- [x] All 122 tests passing

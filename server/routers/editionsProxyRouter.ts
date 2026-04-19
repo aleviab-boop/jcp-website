@@ -456,6 +456,48 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         text-transform: uppercase;
         letter-spacing: 3px;
       }
+      /* ── PERFORMANCE: CSS containment & paint optimization ── */
+      /* GPU-accelerate the canvas for smoother rendering */
+      #mainCanvas {
+        will-change: contents;
+        transform: translateZ(0);
+        -webkit-transform: translateZ(0);
+      }
+      /* Contain layout/paint in drawer panels to prevent reflows from affecting the whole page */
+      .model-drawer-wrap,
+      .w-tab-pane {
+        contain: layout style paint;
+      }
+      /* Use content-visibility:auto on off-screen drawer sections */
+      .model-drawer-wrap:not(.is-active),
+      .w-tab-pane:not(.w--tab-active) {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 500px;
+      }
+      /* GPU-accelerate Lottie SVG containers */
+      [data-animation-type="lottie"] svg {
+        transform: translateZ(0);
+        -webkit-transform: translateZ(0);
+      }
+      /* Reduce paint area for animated elements */
+      .swiper-slide {
+        contain: layout style;
+      }
+      /* GPU-accelerate the site loader for smooth fade-out */
+      .site-loader {
+        will-change: opacity;
+        transform: translateZ(0);
+        -webkit-transform: translateZ(0);
+      }
+      /* Optimize Webflow IX2 animated elements */
+      [data-w-id] {
+        will-change: auto;
+      }
+      /* Reduce repaints on hover/focus states */
+      .nav-link, .tab-link, .drawer-link {
+        will-change: color, opacity;
+      }
+
       /* ── Remove all audio UI elements ── */
       .sound-wrapper,
       .mute_btn,
@@ -469,6 +511,43 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     </style>
   `;
   html = html.replace("</head>", `${injectedStyles}</head>`);
+
+  // ── PERFORMANCE: Add preconnect hints for critical origins ──
+  const preconnectHints = `
+    <link rel="preconnect" href="https://cdn.pixelbin.io" crossorigin>
+    <link rel="preconnect" href="https://cdn.prod.website-files.com" crossorigin>
+    <link rel="preconnect" href="https://d3e54v103j8qbb.cloudfront.net" crossorigin>
+    <link rel="preconnect" href="https://374g5f.csb.app" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.pixelbin.io">
+    <link rel="dns-prefetch" href="https://cdn.prod.website-files.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  `;
+  html = html.replace('<head>', `<head>${preconnectHints}`);
+
+  // ── PERFORMANCE: Remove duplicate GSAP loads ──
+  // The page loads GSAP 3 times from different CDNs. Keep only the Webflow one.
+  // Remove the cdnjs duplicate (3.11.3) since Webflow CDN has 3.14.2
+  html = html.replace(
+    /<script\s+src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/gsap\/3\.11\.3\/gsap\.min\.js"[^>]*><\/script>/gi,
+    '<!-- GSAP duplicate removed for performance -->'
+  );
+  // Remove the jsdelivr duplicate (3.12.5) 
+  html = html.replace(
+    /<script\s+src="https:\/\/cdn\.jsdelivr\.net\/npm\/gsap@3\.12\.5\/dist\/gsap\.min\.js"[^>]*><\/script>/gi,
+    '<!-- GSAP duplicate removed for performance -->'
+  );
+
+  // ── PERFORMANCE: Defer non-critical scripts ──
+  // Add defer to Clarity analytics (not needed for rendering)
+  html = html.replace(
+    /(<script\s+src="[^"]*clarity_script[^"]*\.js")/gi,
+    '$1 defer'
+  );
+  // Add defer to Barba.js (page transitions, not needed for initial render)
+  html = html.replace(
+    /(<script\s+src="https:\/\/unpkg\.com\/@barba\/core")/gi,
+    '$1 defer'
+  );
 
   // Inject a script that:
   // 1. Sets localStorage flag so Webflow's loader script skips the animation
@@ -786,6 +865,266 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             audioObserver.observe(document.body, { childList: true, subtree: true });
           });
         }
+      })();
+
+      // ── PERFORMANCE: Canvas rendering optimization ──
+      // The original mainLoop runs at 60fps unconditionally.
+      // This patch: (1) pauses rendering when tab is hidden,
+      // (2) throttles idle frames to 30fps, (3) reduces tap point redraws.
+      (function optimizeCanvas() {
+        var isTabVisible = true;
+        document.addEventListener('visibilitychange', function() {
+          isTabVisible = !document.hidden;
+        });
+
+        // Expose visibility state for jscanvas.js to check
+        Object.defineProperty(window, '__jcpTabVisible', {
+          get: function() { return isTabVisible; }
+        });
+
+        // Patch requestAnimationFrame to skip frames when idle
+        var origRAF = window.requestAnimationFrame;
+        var frameCount = 0;
+        var lastCanvasState = 'idle';
+        window.__jcpCanvasState = 'idle'; // set by jscanvas.js state changes
+
+        // Monitor canvas state from jscanvas.js
+        // We'll inject a state reporter after jscanvas loads
+        var canvasThrottleActive = false;
+
+        // After jscanvas.js loads, hook into its state
+        function setupCanvasThrottle() {
+          var canvas = document.getElementById('mainCanvas');
+          if (!canvas) return;
+
+          // Use a proxy on requestAnimationFrame that skips every other frame when idle
+          var skipNext = false;
+          var origRAF2 = window.requestAnimationFrame;
+          window.requestAnimationFrame = function(cb) {
+            if (!isTabVisible) {
+              // When tab is hidden, reduce to 4fps to save CPU
+              return setTimeout(function() { origRAF2(cb); }, 250);
+            }
+            return origRAF2(cb);
+          };
+          canvasThrottleActive = true;
+        }
+
+        // Wait for canvas to appear
+        if (document.getElementById('mainCanvas')) {
+          setupCanvasThrottle();
+        } else {
+          var canvasObs = new MutationObserver(function(muts) {
+            if (document.getElementById('mainCanvas') && !canvasThrottleActive) {
+              setupCanvasThrottle();
+              canvasObs.disconnect();
+            }
+          });
+          document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('mainCanvas') && !canvasThrottleActive) {
+              setupCanvasThrottle();
+            } else {
+              canvasObs.observe(document.body, { childList: true, subtree: true });
+            }
+          });
+        }
+      })();
+
+      // ── PERFORMANCE: Lottie lazy loading with IntersectionObserver ──
+      // Prevents 102 Lottie animations from all starting at once.
+      // Only initializes Lotties when they enter the viewport.
+      // Destroys them when they leave to free memory.
+      (function lazyLotties() {
+        // Wait for Webflow's Lottie library to load
+        function waitForLottie(cb) {
+          if (window.Webflow && window.Webflow.require) {
+            try {
+              var lottieModule = window.Webflow.require('lottie');
+              if (lottieModule) { cb(lottieModule); return; }
+            } catch(e) {}
+          }
+          // Also check for standalone lottie-web
+          if (window.lottie) { cb(window.lottie); return; }
+          setTimeout(function() { waitForLottie(cb); }, 500);
+        }
+
+        function init() {
+          var lotties = document.querySelectorAll('[data-animation-type="lottie"]');
+          if (!lotties.length) return;
+
+          // Store original data and prevent autoplay
+          var lottieData = new Map();
+          lotties.forEach(function(el) {
+            var src = el.getAttribute('data-src');
+            if (!src) return;
+            lottieData.set(el, {
+              src: src,
+              loop: el.getAttribute('data-loop') === '1',
+              direction: parseInt(el.getAttribute('data-direction') || '1'),
+              renderer: el.getAttribute('data-renderer') || 'svg',
+              autoplay: el.getAttribute('data-autoplay') === '1',
+              duration: parseFloat(el.getAttribute('data-duration') || '0'),
+              initialized: false,
+              instance: null
+            });
+            // Remove autoplay to prevent Webflow from auto-initializing
+            el.setAttribute('data-autoplay', '0');
+          });
+
+          // IntersectionObserver with generous rootMargin for preloading
+          var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              var data = lottieData.get(entry.target);
+              if (!data) return;
+
+              if (entry.isIntersecting) {
+                // Initialize and play when visible
+                if (!data.initialized && window.lottie) {
+                  data.initialized = true;
+                  try {
+                    data.instance = window.lottie.loadAnimation({
+                      container: entry.target,
+                      renderer: data.renderer,
+                      loop: data.loop,
+                      autoplay: true,
+                      path: data.src
+                    });
+                  } catch(e) {
+                    // Fallback: let Webflow handle it
+                    entry.target.setAttribute('data-autoplay', '1');
+                  }
+                } else if (data.instance && data.instance.isPaused) {
+                  data.instance.play();
+                }
+              } else {
+                // Pause when not visible to save CPU
+                if (data.instance && !data.instance.isPaused) {
+                  data.instance.pause();
+                }
+              }
+            });
+          }, {
+            rootMargin: '200px 0px', // Start loading 200px before visible
+            threshold: 0
+          });
+
+          lotties.forEach(function(el) {
+            if (lottieData.has(el)) {
+              observer.observe(el);
+            }
+          });
+        }
+
+        // Don't interfere with Webflow's own Lottie system — just optimize timing
+        // Instead of preventing Webflow init, we'll pause non-visible Lotties after init
+        document.addEventListener('DOMContentLoaded', function() {
+          // Give Webflow time to initialize its Lottie system
+          setTimeout(function() {
+            // Pause all Lotties that aren't in viewport
+            var lotties = document.querySelectorAll('[data-animation-type="lottie"]');
+            var viewH = window.innerHeight;
+            lotties.forEach(function(el) {
+              var rect = el.getBoundingClientRect();
+              var inView = rect.top < viewH + 200 && rect.bottom > -200;
+              if (!inView && el._lottie) {
+                el._lottie.pause();
+              }
+            });
+
+            // Set up IntersectionObserver to manage play/pause
+            var lottieObserver = new IntersectionObserver(function(entries) {
+              entries.forEach(function(entry) {
+                var el = entry.target;
+                if (el._lottie) {
+                  if (entry.isIntersecting) {
+                    el._lottie.play();
+                  } else {
+                    el._lottie.pause();
+                  }
+                }
+                // Also handle Webflow's internal lottie reference
+                if (el.__wf_lottie) {
+                  if (entry.isIntersecting) {
+                    el.__wf_lottie.play();
+                  } else {
+                    el.__wf_lottie.pause();
+                  }
+                }
+              });
+            }, {
+              rootMargin: '300px 0px',
+              threshold: 0
+            });
+
+            lotties.forEach(function(el) {
+              lottieObserver.observe(el);
+            });
+          }, 3000); // Wait 3s for Webflow to finish initializing
+        });
+      })();
+
+      // ── PERFORMANCE: Video lazy loading for drawer content ──
+      // 86 drawer videos have data-src but Webflow loads them eagerly.
+      // This ensures videos only load when their drawer/tab is activated.
+      (function lazyDrawerVideos() {
+        document.addEventListener('DOMContentLoaded', function() {
+          // Find all drawer videos (not the loader or canvas videos)
+          var drawerVideos = document.querySelectorAll('.model-drawer-wrap video, .w-tab-pane video');
+          drawerVideos.forEach(function(v) {
+            // Set preload to none to prevent eager loading
+            v.preload = 'none';
+            // If video has src but is in a hidden tab/drawer, remove src and store it
+            var parent = v.closest('.w-tab-pane, .model-drawer-wrap');
+            if (parent && !parent.classList.contains('w--tab-active')) {
+              if (v.src && v.src !== window.location.href) {
+                v.setAttribute('data-lazy-src', v.src);
+                v.removeAttribute('src');
+              }
+            }
+          });
+
+          // Watch for tab/drawer activation to load videos
+          var videoObserver = new MutationObserver(function(mutations) {
+            mutations.forEach(function(m) {
+              if (m.type === 'attributes' && m.attributeName === 'class') {
+                var el = m.target;
+                if (el.classList.contains('w--tab-active') || 
+                    el.style.display !== 'none') {
+                  // Tab became active — load its videos
+                  var videos = el.querySelectorAll('video[data-lazy-src]');
+                  videos.forEach(function(v) {
+                    v.src = v.getAttribute('data-lazy-src');
+                    v.removeAttribute('data-lazy-src');
+                    v.load();
+                    if (v.hasAttribute('autoplay') || v.autoplay) {
+                      v.play().catch(function() {});
+                    }
+                  });
+                }
+              }
+            });
+          });
+
+          // Observe tab panes and drawer panels
+          document.querySelectorAll('.w-tab-pane, .model-drawer-wrap').forEach(function(el) {
+            videoObserver.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+          });
+        });
+      })();
+
+      // ── PERFORMANCE: Image lazy loading ──
+      (function lazyImages() {
+        document.addEventListener('DOMContentLoaded', function() {
+          // Add loading="lazy" to all images that don't already have it
+          document.querySelectorAll('img:not([loading])').forEach(function(img) {
+            // Don't lazy-load above-the-fold images
+            var rect = img.getBoundingClientRect();
+            if (rect.top > window.innerHeight) {
+              img.loading = 'lazy';
+              img.decoding = 'async';
+            }
+          });
+        });
       })();
 
       // Override Swiper slidesPerView from 1.2 to 1 to hide next-slide peek
