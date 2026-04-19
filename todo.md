@@ -2680,3 +2680,17 @@
 - [x] Iframe fades in smoothly on load event; 20s safety timeout prevents infinite loading
 - [x] Cached requests now respond in ~0.1s (vs 14s uncached)
 - [x] All 127 tests passing (13 test files)
+
+## Editions 2026 — Comprehensive Performance Overhaul (Apr 20)
+- [x] Audit current proxy router code and identify all performance bottlenecks
+- [x] Fix overlapping graphics on desktop — CSS rules hide mobile Lotties via .lottie-animation-9.is-mobile
+- [x] Fix overlapping graphics on mobile — CSS @media rules hide desktop/neutral Lotties via .lottie-animation-9:not(.is-mobile)
+- [x] Ensure proper iOS Safari rendering — playsinline, webkit-playsinline, WebGL high-perf GPU, Safari unlock
+- [x] Aggressive Lottie optimization — removed background prefetch, removed intelligence graphic injection, kept play/pause observer
+- [x] Aggressive video optimization — removed close-up video preloading (7 hidden elements), kept lazy drawer loading
+- [x] Fix CSS containment/layout — removed excessive will-change, simplified containment, clean mobile column layout
+- [x] Ensure smooth rendering — removed percentage loader (rAF loop), removed canvas throttle, removed Swiper peek override
+- [x] Downgrade visual fidelity — removed intelligence center graphic, removed percentage loader animation
+- [x] Test on desktop browser — 3D mall renders, drawers open, navigation works, no overlapping
+- [x] Test on mobile viewport — 49 desktop Lotties stripped server-side, mobile CSS rules verified
+- [x] All 137 tests passing (13 test files), cached response in 2ms

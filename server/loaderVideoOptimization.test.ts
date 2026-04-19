@@ -1,10 +1,9 @@
 import { describe, it, expect } from "vitest";
 
 /**
- * Tests for the Editions 2026 video optimization.
- * The site loader is now hidden via CSS (display:none), so the loader video
- * replacement is skipped. The URL constants are kept for reference.
- * Mall_Loop.mp4 and close-up videos are still optimized.
+ * Tests for the Editions 2026 performance-first proxy.
+ * Validates: device-aware Lottie stripping, video optimization,
+ * loader removal, Safari fixes, and minimal JS injection.
  */
 
 describe("Device-aware Lottie stripping", () => {
@@ -42,7 +41,6 @@ describe("Device-aware Lottie stripping", () => {
       "server/routers/editionsProxyRouter.ts",
       "utf-8"
     );
-    // All three route handlers should pass ua
     const uaPassCount = (proxyCode.match(/fetchWebflowPage\(webflowPath, origin, ua\)/g) || []).length;
     expect(uaPassCount).toBeGreaterThanOrEqual(3);
   });
@@ -58,15 +56,16 @@ describe("Device-aware Lottie stripping", () => {
     expect(proxyCode).toContain("desktop");
   });
 
-  it("should include background prefetch for slide-0 Lottie JSONs", async () => {
+  it("should include Lottie play/pause observer for CPU savings", async () => {
     const fs = await import("fs/promises");
     const proxyCode = await fs.readFile(
       "server/routers/editionsProxyRouter.ts",
       "utf-8"
     );
-    expect(proxyCode).toContain("lottiePauseAndPrefetch");
-    expect(proxyCode).toContain("prefetchBatch");
-    expect(proxyCode).toContain("priority: 'low'");
+    expect(proxyCode).toContain("lottiePause");
+    expect(proxyCode).toContain("IntersectionObserver");
+    expect(proxyCode).toContain("inst.play()");
+    expect(proxyCode).toContain("inst.pause()");
   });
 });
 
@@ -93,7 +92,6 @@ describe("Loader removal and video constants", () => {
       "server/routers/editionsProxyRouter.ts",
       "utf-8"
     );
-    // The loader is hidden via CSS display:none
     expect(proxyCode).toContain(".site-loader {");
     expect(proxyCode).toContain("display: none !important");
   });
@@ -105,7 +103,7 @@ describe("Loader removal and video constants", () => {
       "utf-8"
     );
     expect(proxyCode).toContain("removeLoaderDOM");
-    expect(proxyCode).toContain("siteLoader.parentNode.removeChild(siteLoader)");
+    expect(proxyCode).toContain("el.parentNode.removeChild(el)");
   });
 
   it("should have the storage proxy registered in server/_core/index.ts", async () => {
@@ -126,14 +124,14 @@ describe("Loader removal and video constants", () => {
     expect(proxyCode).toContain("res.redirect(307, url)");
   });
 
-  it("should include Safari bootstrap guard with user interaction unlock", async () => {
+  it("should include Safari unlock with user interaction handler", async () => {
     const fs = await import("fs/promises");
     const proxyCode = await fs.readFile(
       "server/routers/editionsProxyRouter.ts",
       "utf-8"
     );
-    expect(proxyCode).toContain("safariBootstrapGuard");
-    expect(proxyCode).toContain("unlockOnInteraction");
+    expect(proxyCode).toContain("safariUnlock");
+    expect(proxyCode).toContain("function unlock");
   });
 
   it("should add canvas fade-in animation", async () => {
@@ -142,7 +140,7 @@ describe("Loader removal and video constants", () => {
       "server/routers/editionsProxyRouter.ts",
       "utf-8"
     );
-    expect(proxyCode).toContain("jcp-canvas-fadein");
+    expect(proxyCode).toContain("jcp-fadein");
     expect(proxyCode).toContain("#mainCanvas");
   });
 });
@@ -224,11 +222,110 @@ describe("Close-up video optimization", () => {
       "server/routers/editionsProxyRouter.ts",
       "utf-8"
     );
-    // Close-up videos are handled by the runtime interceptor, not HTML replacement
     expect(proxyCode).toContain("VIDEO URL INTERCEPTOR");
     expect(proxyCode).toContain("interceptVideoUrls");
     expect(proxyCode).toContain("HTMLMediaElement.prototype");
-    // The HTML-level close-up replacement was removed to prevent breaking the interceptor
     expect(proxyCode).not.toContain("closeUpReplacements");
+  });
+});
+
+describe("Performance-first design", () => {
+  it("should have cache warming on server start", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain("warmCache");
+    expect(proxyCode).toContain("[CacheWarm]");
+  });
+
+  it("should have 30-minute cache TTL", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain("30 * 60 * 1000");
+  });
+
+  it("should remove duplicate GSAP loads", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain("GSAP duplicate removed for performance");
+  });
+
+  it("should defer non-critical scripts", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain("clarity_script");
+    expect(proxyCode).toContain("@barba");
+  });
+
+  it("should strip audio from HTML", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain('data-audio-src=""');
+    expect(proxyCode).toContain("killAudio");
+  });
+
+  it("should have iOS Safari video playsinline fix", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain("fixIOSVideos");
+    expect(proxyCode).toContain("playsinline");
+    expect(proxyCode).toContain("webkit-playsinline");
+  });
+
+  it("should have WebGL high-performance GPU hint for iOS", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain("patchWebGL");
+    expect(proxyCode).toContain("high-performance");
+  });
+
+  it("should have mobile CSS that hides non-mobile Lotties", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain(".lottie-animation-9:not(.is-mobile)");
+    expect(proxyCode).toContain("display: none !important");
+  });
+
+  it("should have lazy drawer video loading", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain("lazyDrawerVideos");
+    expect(proxyCode).toContain("data-lazy-src");
+  });
+
+  it("should have arrow key navigation", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain("arrowNav");
+    expect(proxyCode).toContain("jcp-arrow-key");
   });
 });
