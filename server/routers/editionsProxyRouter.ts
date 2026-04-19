@@ -30,7 +30,7 @@ const EDITION_MAP: Record<string, string> = {
 
 // Simple in-memory cache to avoid hitting Webflow on every request
 const cache: Record<string, { html: string; timestamp: number }> = {};
-const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
 
 /**
  * Rewrite internal Webflow links to ABSOLUTE proxy URLs.
@@ -1639,6 +1639,36 @@ function getRequestOrigin(req: Request): string {
   return `${proto}://${host}`;
 }
 
+// Pre-warm the cache for the most visited edition pages on server start
+function warmCache() {
+  const origins = ['https://jiocommerce.io', 'https://jiocommerce-v2.manus.space'];
+  const editions = ['2026', '2025', '2024'];
+  const devices = [
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile'
+  ];
+
+  // Stagger cache warming to avoid overwhelming Webflow
+  let delay = 2000; // Start 2s after server boot
+  for (const edition of editions) {
+    const webflowPath = EDITION_MAP[edition];
+    if (!webflowPath) continue;
+    for (const origin of origins) {
+      for (const ua of devices) {
+        setTimeout(() => {
+          fetchWebflowPage(webflowPath, origin, ua)
+            .then(() => console.log(`[CacheWarm] Cached ${edition} for ${origin} (${isMobileUA(ua) ? 'mobile' : 'desktop'})`))
+            .catch(err => console.warn(`[CacheWarm] Failed ${edition}: ${err.message}`));
+        }, delay);
+        delay += 3000; // 3s between each fetch
+      }
+    }
+  }
+}
+
+// Start warming after a short delay
+setTimeout(warmCache, 1000);
+
 export function registerEditionsProxyRoutes(app: Router) {
   // ─── Direct edition routes (no iframe, no React SPA overhead) ───────────
   // These serve the Webflow proxy HTML directly as full pages.
@@ -1658,8 +1688,7 @@ export function registerEditionsProxyRoutes(app: Router) {
       const ua = req.headers["user-agent"] || "";
       const html = await fetchWebflowPage(webflowPath, origin, ua);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
-      res.setHeader("Vary", "User-Agent");
+      res.setHeader("Cache-Control", "public, max-age=1800, stale-while-revalidate=300");
       res.send(html);
     } catch (error: any) {
       console.error(`[EditionsDirect] Error fetching ${year}:`, error.message);
@@ -1682,7 +1711,7 @@ export function registerEditionsProxyRoutes(app: Router) {
       const ua = req.headers["user-agent"] || "";
       const html = await fetchWebflowPage(webflowPath, origin, ua);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
+      res.setHeader("Cache-Control", "public, max-age=1800, stale-while-revalidate=300");
       res.removeHeader("X-Frame-Options");
       res.send(html);
     } catch (error: any) {
@@ -1706,7 +1735,7 @@ export function registerEditionsProxyRoutes(app: Router) {
       const ua = req.headers["user-agent"] || "";
       const html = await fetchWebflowPage(webflowPath, origin, ua);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
+      res.setHeader("Cache-Control", "public, max-age=1800, stale-while-revalidate=300");
       res.removeHeader("X-Frame-Options");
       res.send(html);
     } catch (error: any) {

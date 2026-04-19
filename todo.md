@@ -2668,3 +2668,15 @@
 - [x] Fix: Build URL map at runtime via string concatenation (P+N+'Mall_Loop.mp4') to survive html.replace()
 - [x] Removed redundant HTML-level closeUpReplacements (interceptor handles all at runtime)
 - [x] All 127 tests passing
+
+## Editions 2026 — Page Hanging Issue (Apr 20)
+- [x] Diagnosed: Webflow fetch takes ~14s from production server; in-memory cache doesn't persist between serverless invocations
+- [x] Cache TTL increased from 5 min → 30 min for longer cache persistence
+- [x] Removed Vary: User-Agent header (device type already in cache key)
+- [x] Cache-Control updated to max-age=1800, stale-while-revalidate=300
+- [x] Cache warming on server start: pre-fetches all 3 editions × 2 origins × 2 device types (12 total)
+- [x] Staggered 3s apart starting 1s after boot to avoid overwhelming Webflow
+- [x] Loading animation in EditionsProxy.tsx: spinner + "Loading Editions 2026" text + shimmer progress bar
+- [x] Iframe fades in smoothly on load event; 20s safety timeout prevents infinite loading
+- [x] Cached requests now respond in ~0.1s (vs 14s uncached)
+- [x] All 127 tests passing (13 test files)
