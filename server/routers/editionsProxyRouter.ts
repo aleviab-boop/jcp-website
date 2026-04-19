@@ -207,6 +207,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         -webkit-transform: translateZ(0);
         transform: translateZ(0);
       }
+      /* Safari loader video fallback: if video doesn't play, show the image */
+      /* The .loader-mobile-image is hidden by default on desktop; our JS will
+         force display:block if the video fails to play. This CSS ensures it
+         renders correctly when shown. */
+      .site-loader .loader-mobile-image {
+        filter: contrast(1.08) saturate(1.08);
+      }
 
       /* Fix slide image cutoff in drawer panels */
       /* The Webflow slides are designed for fullscreen 1080p+ viewports. */
@@ -500,6 +507,87 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           });
         });
         vidObs.observe(document.documentElement, { childList: true, subtree: true });
+      })();
+
+      // ── Safari: Fix loader video black background ──
+      // Safari (both desktop and iOS) can block video autoplay even when muted.
+      // The loader video shows a black background (#1a1a1a) when it fails to play.
+      // This fix: 1) retries play() multiple times, 2) shows the fallback image
+      // if video still won't play, 3) ensures proper attributes on iOS.
+      (function fixLoaderVideo() {
+        var isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent) ||
+          (/AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent));
+        var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+        function fix() {
+          var v = document.getElementById('loaderVideo');
+          if (!v) {
+            setTimeout(fix, 30);
+            return;
+          }
+          
+          // Ensure playsinline and muted for Safari autoplay
+          v.setAttribute('playsinline', '');
+          v.setAttribute('webkit-playsinline', '');
+          v.muted = true;
+          v.setAttribute('muted', '');
+          
+          // On iPad, if main.js hid the video (mobile path), restore it
+          var isIPad = isIOS && navigator.maxTouchPoints > 1 && window.innerWidth >= 768;
+          if (isIPad && v.style.display === 'none') {
+            v.style.display = '';
+            var dataSrc = v.getAttribute('data-src') || v.getAttribute('data-video-src');
+            if (dataSrc && !v.getAttribute('src')) v.src = dataSrc;
+          }
+
+          // Retry play() with exponential backoff
+          var attempts = 0;
+          function tryPlay() {
+            if (attempts > 5) {
+              // Video won't play — show fallback image instead
+              showFallbackImage();
+              return;
+            }
+            attempts++;
+            var playPromise = v.play();
+            if (playPromise && playPromise.catch) {
+              playPromise.catch(function() {
+                setTimeout(tryPlay, attempts * 200);
+              });
+            }
+          }
+          
+          // Check if video is actually rendering frames
+          function checkVideoPlaying() {
+            if (!v || v.paused || v.ended || v.readyState < 2) {
+              showFallbackImage();
+            }
+          }
+          
+          function showFallbackImage() {
+            var img = document.getElementById('loaderImage');
+            if (img) {
+              img.style.display = 'block';
+              img.style.position = 'absolute';
+              img.style.inset = '0';
+              img.style.width = '100%';
+              img.style.height = '100%';
+              img.style.objectFit = 'cover';
+              img.style.zIndex = '0';
+            }
+          }
+          
+          // Start trying to play
+          tryPlay();
+          // After 2s, check if video is actually playing; if not, show image
+          setTimeout(checkVideoPlaying, 2000);
+        }
+        
+        // Run immediately and with delays
+        fix();
+        setTimeout(fix, 100);
+        setTimeout(fix, 500);
       })();
 
       // ── iOS Safari: WebGL high-performance GPU hint ──

@@ -2482,3 +2482,10 @@
 - [x] Add overscroll-behavior:contain on fixed overlays and drawer panels
 - [x] Add touch-action:pan-y on Editions drawer content for proper iOS touch handling
 - [x] Test and verify all fixes
+
+## Editions 2026 — Loader Black Background on Safari (Apr 19)
+- [x] Investigate why the loader video behind scrambling text shows black background on Safari
+- [x] Fix: Safari autoplay retry with exponential backoff (up to 5 attempts)
+- [x] Fix: Fallback image (#loaderImage) shown after 2s if video still won't play
+- [x] Fix: Ensure playsinline/muted attributes on iPad Safari, restore video if main.js hid it
+- [x] Fix: CSS for fallback image rendering on desktop Safari
