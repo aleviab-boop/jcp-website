@@ -30,7 +30,7 @@ const EDITION_MAP: Record<string, string> = {
 
 // Simple in-memory cache to avoid hitting Webflow on every request
 const cache: Record<string, { html: string; timestamp: number }> = {};
-const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
+const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
 
 /**
  * Rewrite internal Webflow links to ABSOLUTE proxy URLs.
@@ -87,21 +87,11 @@ function rewriteInternalLinks(html: string, origin: string): string {
   return html;
 }
 
-/**
- * Detect if the User-Agent is a mobile device.
- * Returns true for phones/tablets, false for desktop browsers and bots.
- */
-function isMobileUA(ua: string): boolean {
-  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet/i.test(ua);
-}
-
-async function fetchWebflowPage(webflowPath: string, requestOrigin: string, userAgent?: string): Promise<string> {
+async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Promise<string> {
   const url = `${WEBFLOW_BASE}${webflowPath}`;
-  const isMobile = userAgent ? isMobileUA(userAgent) : false;
 
-  // Check cache (keyed by URL + origin + device type since Lottie stripping differs)
-  const deviceKey = isMobile ? 'mobile' : 'desktop';
-  const cacheKey = `${url}|${requestOrigin}|${deviceKey}`;
+  // Check cache (keyed by URL + origin since origin affects link rewriting)
+  const cacheKey = `${url}|${requestOrigin}`;
   const cached = cache[cacheKey];
   if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
     return cached.html;
@@ -170,22 +160,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
       html {
         display: block !important;
       }
-      /* Hide the site loader entirely — we skip the 4s wait and show the canvas directly */
-      .site-loader {
-        display: none !important;
-        opacity: 0 !important;
-        visibility: hidden !important;
-        pointer-events: none !important;
-      }
-      /* Smooth fade-in for the canvas so it doesn't flash when the video loads */
-      #mainCanvas {
-        animation: jcp-canvas-fadein 0.8s ease-out forwards;
-      }
-      @keyframes jcp-canvas-fadein {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-      /* Hide Webflow branding badge */
+      /* Hide Webflow branding badge only — loader screen is kept visible */
       .w-webflow-badge {
         display: none !important;
         opacity: 0 !important;
@@ -232,7 +207,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
         -webkit-transform: translateZ(0);
         transform: translateZ(0);
       }
-      /* Site loader is removed — no fallback image styling needed */
+      /* Safari loader video fallback: if video doesn't play, show the image */
+      /* The .loader-mobile-image is hidden by default on desktop; our JS will
+         force display:block if the video fails to play. This CSS ensures it
+         renders correctly when shown. */
+      .site-loader .loader-mobile-image {
+        filter: contrast(1.08) saturate(1.08);
+      }
 
       /* Fix slide image cutoff in drawer panels */
       /* The Webflow slides are designed for fullscreen 1080p+ viewports. */
@@ -325,14 +306,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
         width: 100% !important;
         height: 100% !important;
       }
-      /* On desktop: hide mobile Lotties, show only neutral (desktop) ones */
-      .lottie-animation-9.is-mobile {
-        display: none !important;
-      }
       /* Scale up the Lottie animation content so dashboard cards appear larger.
          The Lottie canvas is 1077x633 with cards positioned small within it.
          Scaling up 1.2x makes the cards fill more of the visible area. */
-      .tab_img-wrapper .lottie-animation-9:not(.is-mobile) {
+      .tab_img-wrapper .lottie-animation-9 {
         width: 100% !important;
         height: 100% !important;
         transform: scale(1.25) !important;
@@ -382,10 +359,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
           transform: none !important;
           transform-origin: center center !important;
         }
-        /* Hide ALL desktop Lotties on mobile — both is-desktop AND neutral (no variant class).
-           50 neutral Lotties are desktop variants without is-desktop class;
-           only 1 has is-desktop. Without this, both desktop and mobile Lotties overlap. */
-        .lottie-animation-9:not(.is-mobile),
+        /* Let Webflow's mobile/desktop toggle work naturally */
+        .lottie-animation-9.is-desktop,
         .desktop-bg-video-code.is-desktop {
           display: none !important;
         }
@@ -636,7 +611,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
       .swiper-slide {
         contain: layout style;
       }
-      /* Site loader removed — no GPU acceleration needed */
+      /* GPU-accelerate the site loader for smooth fade-out */
+      .site-loader {
+        will-change: opacity;
+        transform: translateZ(0);
+        -webkit-transform: translateZ(0);
+      }
       /* Optimize Webflow IX2 animated elements */
       [data-w-id] {
         will-change: auto;
@@ -697,125 +677,26 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
     '$1 defer'
   );
 
-  // ── PERFORMANCE: Lottie loading — device-aware stripping ──
-  // All 102 Lotties are inside drawers (none above-fold). Each tab has two variants:
-  // - "neutral" (desktop): class="lottie-animation-9" (no is-mobile/is-desktop)
-  // - "mobile": class="lottie-animation-9 is-mobile"
-  // CSS hides the wrong variant, but Webflow IX2 still downloads ALL JSONs.
-  // Fix: strip data-src from wrong-variant Lotties server-side so IX2 never loads them.
-  // This saves ~22 MB on mobile (50 desktop Lotties) or ~13.8 MB on desktop (49 mobile Lotties).
-  if (isMobile) {
-    // Mobile: remove data-src from neutral (desktop) Lotties — keep only is-mobile ones
-    // Match Lottie divs that have class containing "lottie-animation-9" but NOT "is-mobile"
-    html = html.replace(
-      /(<div[^>]*class="[^"]*lottie-animation-9(?![^"]*is-mobile)[^"]*"[^>]*?)\s+data-src="[^"]*"/gi,
-      '$1 data-src-stripped="desktop"'
-    );
-  } else {
-    // Desktop: remove data-src from is-mobile Lotties — keep neutral (desktop) ones
-    html = html.replace(
-      /(<div[^>]*class="[^"]*lottie-animation-9[^"]*is-mobile[^"]*"[^>]*?)\s+data-src="[^"]*"/gi,
-      '$1 data-src-stripped="mobile"'
-    );
-  }
-
-  // We also add a play/pause observer to save CPU on off-screen Lotties,
-  // and a background prefetch for slide-0 Lottie JSONs.
+  // ── PERFORMANCE: Defer Lottie JSON fetching ──
+  // Rename data-src to data-deferred-src on ALL Lottie elements so Webflow's
+  // IX2 system doesn't fetch all 102 JSON files on page load.
+  // Our injected JS will restore data-src via IntersectionObserver when visible.
+  html = html.replace(
+    /data-animation-type="lottie"([^>]*)data-src="([^"]+)"/g,
+    'data-animation-type="lottie"$1data-deferred-src="$2"'
+  );
 
   // Inject a script that:
-  // 1. Fixes iOS Safari video playback
-  // 2. Handles Safari bootstrap guard
+  // 1. Sets localStorage flag so Webflow's loader script skips the animation
+  // 2. Hides the loader element on DOMContentLoaded
   // 3. Safety-net click interceptor for any links we might have missed
   const injectedScript = `
     <script>
-      // ── VIDEO URL INTERCEPTOR ──
-      // jscanvas.js is loaded externally and has hardcoded original CDN URLs for
-      // Mall_Loop.mp4 and close-up videos. We intercept video.src assignments
-      // to redirect them to our optimized /manus-storage/ versions.
-      // This MUST run before jscanvas.js loads.
-      (function interceptVideoUrls() {
-        // Build URL map at runtime to prevent server-side html.replace() from
-        // replacing the original CDN URLs inside this script block.
-        var P = 'https://cdn.pixelbin.io/v2/';
-        var N = 'nameless-waterfall-bf6e98/original/JCP_Editions/';
-        var F = 'falling-surf-7c8bb8/original/webflow-team/jcp-editions/2026/';
-        var urlMap = {};
-        urlMap[P+N+'Mall_Loop.mp4'] = '/manus-storage/mall_loop_optimized_082bf458.mp4';
-        urlMap[P+F+'Payment_loop_1_(1)_(1).mp4'] = '/manus-storage/closeup_payment_loop_1_opt_0f0de02d.mp4';
-        urlMap[P+N+'Loop_1.mp4'] = '/manus-storage/closeup_loop_1_security_opt_15c6d183.mp4';
-        urlMap[P+N+'Loop_2.mp4'] = '/manus-storage/closeup_loop_2_payment_opt_3fd7023f.mp4';
-        urlMap[P+N+'Loop_3_(1).mp4'] = '/manus-storage/closeup_loop_3_engagement_opt_e6941743.mp4';
-        urlMap[P+N+'Loop_4_(1).mp4'] = '/manus-storage/closeup_loop_4_intelligence_opt_c4dabcae.mp4';
-        urlMap[P+N+'Loop_5_(1).mp4'] = '/manus-storage/closeup_loop_5_build_opt_ef4b54a2.mp4';
-        urlMap[P+N+'Loop_6_(1).mp4'] = '/manus-storage/closeup_loop_6_storefront_opt_e241f98e.mp4';
-
-        // Override the src property setter on HTMLMediaElement prototype
-        var descriptor = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
-        if (descriptor && descriptor.set) {
-          var originalSet = descriptor.set;
-          Object.defineProperty(HTMLMediaElement.prototype, 'src', {
-            get: descriptor.get,
-            set: function(val) {
-              var mapped = urlMap[val];
-              if (mapped) {
-                originalSet.call(this, mapped);
-              } else {
-                originalSet.call(this, val);
-              }
-            },
-            configurable: true,
-            enumerable: true
-          });
-        }
-
-        // Preload all close-up videos by creating hidden video elements that
-        // follow the 307 redirect and buffer the video data. This ensures
-        // the browser has the video ready when jscanvas.js needs it.
-        setTimeout(function() {
-          var closeUpUrls = [
-            '/manus-storage/closeup_payment_loop_1_opt_0f0de02d.mp4',
-            '/manus-storage/closeup_loop_1_security_opt_15c6d183.mp4',
-            '/manus-storage/closeup_loop_2_payment_opt_3fd7023f.mp4',
-            '/manus-storage/closeup_loop_3_engagement_opt_e6941743.mp4',
-            '/manus-storage/closeup_loop_4_intelligence_opt_c4dabcae.mp4',
-            '/manus-storage/closeup_loop_5_build_opt_ef4b54a2.mp4',
-            '/manus-storage/closeup_loop_6_storefront_opt_e241f98e.mp4'
-          ];
-          // Stagger preloads to avoid overwhelming the network
-          closeUpUrls.forEach(function(url, i) {
-            setTimeout(function() {
-              var v = document.createElement('video');
-              v.muted = true;
-              v.preload = 'auto';
-              v.playsInline = true;
-              v.style.display = 'none';
-              v.src = url; // This will be intercepted by our urlMap above
-              // Don't add to DOM — just let the browser buffer it
-            }, i * 300);
-          });
-        }, 2000);
-      })();
-
-      // Site loader is hidden via CSS — skip Webflow's loader entirely.
-      // Set loaderShown so Webflow's own loader script doesn't try to show it.
-      try { localStorage.setItem("loaderShown", "true"); } catch(e) {}
-
-      // Force-remove the loader DOM element on DOMContentLoaded.
-      // This ensures jscanvas.js bootstrap() doesn't wait for MIN_LOADER_MS (4s)
-      // since hideLoader() will find the element already gone and skip gracefully.
-      (function removeLoaderDOM() {
-        function doRemove() {
-          var siteLoader = document.getElementById('siteLoader');
-          if (siteLoader && siteLoader.parentNode) {
-            siteLoader.parentNode.removeChild(siteLoader);
-          }
-        }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', doRemove);
-        } else {
-          doRemove();
-        }
-      })();
+      // Allow Webflow's native loader to run — it shows a video/image
+      // with scrambling text while the 3D mall scene loads, then fades out
+      // automatically once the canvas video is ready (via jscanvas.js bootstrap).
+      // We only clear the loaderShown flag so the loader always shows on our proxy.
+      try { localStorage.removeItem("loaderShown"); } catch(e) {}
 
       // ── iOS Safari: add playsinline to all video elements ──
       // Without playsinline, iOS Safari opens videos in fullscreen mode.
@@ -854,38 +735,128 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
         vidObs.observe(document.documentElement, { childList: true, subtree: true });
       })();
 
-      // ── Loader video fix removed — loader is hidden via CSS, no video to fix ──
+      // ── Safari: Fix loader video black background ──
+      // Safari (both desktop and iOS) can block video autoplay even when muted.
+      // The loader video shows a black background (#1a1a1a) when it fails to play.
+      // This fix: 1) retries play() multiple times, 2) shows the fallback image
+      // if video still won't play, 3) ensures proper attributes on iOS.
+      (function fixLoaderVideo() {
+        var isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent) ||
+          (/AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent));
+        var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+        function fix() {
+          var v = document.getElementById('loaderVideo');
+          if (!v) {
+            setTimeout(fix, 30);
+            return;
+          }
+          
+          // Ensure playsinline and muted for Safari autoplay
+          v.setAttribute('playsinline', '');
+          v.setAttribute('webkit-playsinline', '');
+          v.muted = true;
+          v.setAttribute('muted', '');
+          
+          // On iPad, if main.js hid the video (mobile path), restore it
+          var isIPad = isIOS && navigator.maxTouchPoints > 1 && window.innerWidth >= 768;
+          if (isIPad && v.style.display === 'none') {
+            v.style.display = '';
+            var dataSrc = v.getAttribute('data-src') || v.getAttribute('data-video-src');
+            if (dataSrc && !v.getAttribute('src')) v.src = dataSrc;
+          }
+
+          // Retry play() with exponential backoff
+          var attempts = 0;
+          function tryPlay() {
+            if (attempts > 5) {
+              // Video won't play — show fallback image instead
+              showFallbackImage();
+              return;
+            }
+            attempts++;
+            var playPromise = v.play();
+            if (playPromise && playPromise.catch) {
+              playPromise.catch(function() {
+                setTimeout(tryPlay, attempts * 200);
+              });
+            }
+          }
+          
+          // Check if video is actually rendering frames
+          function checkVideoPlaying() {
+            if (!v || v.paused || v.ended || v.readyState < 2) {
+              showFallbackImage();
+            }
+          }
+          
+          function showFallbackImage() {
+            var img = document.getElementById('loaderImage');
+            if (img) {
+              img.style.display = 'block';
+              img.style.position = 'absolute';
+              img.style.inset = '0';
+              img.style.width = '100%';
+              img.style.height = '100%';
+              img.style.objectFit = 'cover';
+              img.style.zIndex = '0';
+            }
+          }
+          
+          // Start trying to play
+          tryPlay();
+          // After 2s, check if video is actually playing; if not, show image
+          setTimeout(checkVideoPlaying, 2000);
+        }
+        
+        // Run immediately and with delays
+        fix();
+        setTimeout(fix, 100);
+        setTimeout(fix, 500);
+      })();
 
       // ── Safari: Ensure main 3D video (Mall_Loop.mp4) can load and play ──
-      // Loader is hidden via CSS, so jscanvas.js bootstrap() will call hideLoader()
-      // on a display:none element (harmless). We still need the user-interaction
-      // unlock for Safari's autoplay policy on the 3D canvas video.
+      // jscanvas.js creates fullVideo via document.createElement('video') and calls
+      // fullVideo.play(). On Safari, this can fail because:
+      // 1. Safari may refuse to play programmatically created videos without user gesture
+      // 2. The large video may never reach readyState >= 2 due to throttling
+      // 3. The play() Promise may reject, leaving the bootstrap() stuck
+      // This fix monitors the bootstrap and force-completes it if stuck.
       (function safariBootstrapGuard() {
         var isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent) ||
           (/AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent));
         if (!isSafari) return;
 
-        // Force-remove the loader DOM after 3s (it's already hidden via CSS,
-        // but jscanvas.js bootstrap still waits for MIN_LOADER_MS + video ready).
-        // Removing the DOM element makes checkLoaderGone() in our pct loader return true.
+        // After 10s, check if the site loader is still visible
+        // (jscanvas.js should have hidden it within 8s max via its safety timeout)
         setTimeout(function() {
           var siteLoader = document.getElementById('siteLoader');
-          if (siteLoader) {
-            console.warn('[JCP Safari Guard] Removing loader DOM');
-            siteLoader.classList.add('hidden');
-            if (window._loaderCycle) window._loaderCycle.stop();
-            setTimeout(function() {
-              if (siteLoader.parentNode) siteLoader.parentNode.removeChild(siteLoader);
-            }, 300);
-          }
-        }, 3000);
+          if (!siteLoader || siteLoader.classList.contains('hidden')) return;
 
-        // One-time user interaction listener that retries video play
+          // The loader is stuck. Force-hide it.
+          console.warn('[JCP Safari Guard] Loader stuck after 10s, force-hiding');
+          siteLoader.classList.add('hidden');
+          if (window._loaderCycle) window._loaderCycle.stop();
+          setTimeout(function() {
+            if (siteLoader.parentNode) siteLoader.parentNode.removeChild(siteLoader);
+          }, 500);
+
+          // Also try to kick-start the fullVideo if it exists in jscanvas scope
+          // by finding the canvas and triggering a resize event
+          var canvas = document.getElementById('mainCanvas');
+          if (canvas) {
+            window.dispatchEvent(new Event('resize'));
+          }
+        }, 10000);
+
+        // Also add a one-time user interaction listener that retries video play
         // Safari sometimes requires a user gesture to unlock media playback
         var unlocked = false;
         function unlockOnInteraction() {
           if (unlocked) return;
           unlocked = true;
+          // Find all video elements and try to play them
           var videos = document.querySelectorAll('video');
           videos.forEach(function(v) {
             if (v.paused && v.muted) {
@@ -1096,72 +1067,237 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
         }
       })();
 
-      // ── PERFORMANCE: Lottie play/pause observer + background prefetch ──
-      // Webflow's IX2 handles Lottie loading natively for the correct-variant Lotties.
-      // We add: (1) play/pause observer to save CPU, (2) background prefetch of
-      // slide-0 Lottie JSONs so they're in browser cache when drawers open.
-      (function lottiePauseAndPrefetch() {
+      // ── PERFORMANCE: Deferred Lottie loading with background prefetch ──
+      // All 102 Lotties are inside drawers (none above-fold). Strategy:
+      // 1. HTML-level: data-src → data-deferred-src prevents Webflow IX2 from
+      //    fetching all JSONs during initial page load (blocks loader/canvas).
+      // 2. After page load completes, silently prefetch ALL Lottie JSON files
+      //    in the background using fetch() to warm the browser HTTP cache.
+      // 3. When a drawer opens, lottie.loadAnimation() pulls from cache → instant.
+      (function deferredLotties() {
+        function waitForLottie(cb, attempts) {
+          attempts = attempts || 0;
+          if (attempts > 40) return;
+          if (window.lottie) { cb(); return; }
+          if (window.Webflow && window.Webflow.require) {
+            try { var m = window.Webflow.require('lottie'); if (m) { cb(); return; } } catch(e) {}
+          }
+          setTimeout(function() { waitForLottie(cb, attempts + 1); }, 500);
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
-          // Background prefetch: after a short delay, fetch slide-0 Lottie JSONs
-          // into the browser cache so they're instant when a drawer opens.
-          setTimeout(function() {
-            // Find all Lottie elements that have data-src (correct variant only)
-            var lotties = document.querySelectorAll('[data-animation-type="lottie"][data-src]');
-            var urls = [];
-            var seen = {};
+          var lotties = document.querySelectorAll('[data-animation-type="lottie"][data-deferred-src]');
+          if (!lotties.length) return;
+
+          var lottieReady = false;
+          var pendingQueue = [];
+
+          waitForLottie(function() {
+            lottieReady = true;
+            pendingQueue.forEach(function(el) { initLottie(el); });
+            pendingQueue = [];
+          });
+
+          // ── Background prefetch: warm browser cache for ALL Lottie JSONs ──
+          // After the page loader finishes (or after 8s), silently fetch every
+          // unique Lottie URL so it’s in the HTTP cache when the drawer opens.
+          function prefetchAllLottieJsons() {
+            var urls = {};
             lotties.forEach(function(el) {
-              // Check if this Lottie is in swiper slide 0 (first slide of each drawer)
-              var slide = el.closest('.swiper-slide');
-              if (!slide) return;
-              var wrapper = slide.parentElement;
-              if (!wrapper) return;
-              var slides = wrapper.querySelectorAll(':scope > .swiper-slide');
-              var idx = Array.prototype.indexOf.call(slides, slide);
-              if (idx > 1) return; // Only prefetch slides 0 and 1
-              var src = el.getAttribute('data-src');
-              if (src && !seen[src]) {
-                seen[src] = true;
-                urls.push(src);
+              var src = el.getAttribute('data-deferred-src');
+              if (src && !urls[src]) urls[src] = true;
+            });
+            var urlList = Object.keys(urls);
+            var idx = 0;
+            // Fetch in small batches to avoid flooding the network
+            function fetchBatch() {
+              var batch = urlList.slice(idx, idx + 6);
+              if (!batch.length) return;
+              batch.forEach(function(url) {
+                fetch(url, { priority: 'low' }).catch(function() {});
+              });
+              idx += 6;
+              // Stagger batches by 200ms to stay gentle on bandwidth
+              setTimeout(fetchBatch, 200);
+            }
+            fetchBatch();
+          }
+
+          // Start prefetch after loader is gone or after 8s (whichever comes first)
+          var prefetchStarted = false;
+          function startPrefetch() {
+            if (prefetchStarted) return;
+            prefetchStarted = true;
+            prefetchAllLottieJsons();
+          }
+          // Watch for loader removal
+          var loaderCheck = setInterval(function() {
+            var loader = document.getElementById('siteLoader');
+            if (!loader || loader.classList.contains('hidden') ||
+                getComputedStyle(loader).display === 'none') {
+              clearInterval(loaderCheck);
+              // Small delay to let canvas settle, then start prefetching
+              setTimeout(startPrefetch, 1000);
+            }
+          }, 500);
+          // Fallback: start after 8s regardless
+          setTimeout(startPrefetch, 8000);
+
+          function isVisible(el) {
+            if (!el) return false;
+            var style = window.getComputedStyle(el);
+            return style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0';
+          }
+
+          function initLottie(el) {
+            if (el._jcpLottieInit) return;
+            var src = el.getAttribute('data-deferred-src');
+            if (!src) return;
+
+            // Skip if element is hidden (desktop Lottie on mobile or vice versa)
+            if (!isVisible(el)) {
+              el._jcpLottieSkipped = true;
+              return;
+            }
+
+            el.setAttribute('data-src', src);
+            el._jcpLottieInit = true;
+            el._jcpLottieSkipped = false;
+
+            if (!window.lottie) {
+              pendingQueue.push(el);
+              return;
+            }
+
+            try {
+              var instance = window.lottie.loadAnimation({
+                container: el,
+                renderer: el.getAttribute('data-renderer') || 'svg',
+                loop: el.getAttribute('data-loop') !== '0',
+                autoplay: true,
+                path: src
+              });
+              el._lottie = instance;
+              el._jcpLottieInstance = instance;
+            } catch(e) {
+              el.setAttribute('data-autoplay', '1');
+            }
+          }
+
+          // ── Eager drawer init: when drawer opens, init ALL Lotties immediately ──
+          // Since JSONs are already in browser cache from prefetch, this is instant.
+          function preloadDrawerLotties(drawerEl) {
+            var allLotties = drawerEl.querySelectorAll('[data-animation-type="lottie"][data-deferred-src]');
+            allLotties.forEach(function(l) {
+              if (!l._jcpLottieInit) {
+                if (lottieReady) initLottie(l);
+                else pendingQueue.push(l);
               }
             });
+          }
 
-            // Prefetch in batches of 4 with 200ms stagger
-            var batch = 0;
-            var batchSize = 4;
-            function prefetchBatch() {
-              var start = batch * batchSize;
-              var end = Math.min(start + batchSize, urls.length);
-              for (var i = start; i < end; i++) {
-                fetch(urls[i], { priority: 'low' }).catch(function() {});
+          // ── Swiper slide preloading ──
+          function preloadSwiperSlide(swiperEl, direction) {
+            if (!swiperEl || !swiperEl.swiper) return;
+            var swiper = swiperEl.swiper;
+            var targetIdx = direction === 'next' ? swiper.activeIndex + 1 : swiper.activeIndex - 1;
+            if (targetIdx < 0 || targetIdx >= swiper.slides.length) return;
+            var slide = swiper.slides[targetIdx];
+            if (!slide) return;
+            var slideLotties = slide.querySelectorAll('[data-animation-type="lottie"][data-deferred-src]');
+            slideLotties.forEach(function(l) {
+              if (!l._jcpLottieInit) {
+                if (lottieReady) initLottie(l);
+                else pendingQueue.push(l);
               }
-              batch++;
-              if (end < urls.length) {
-                setTimeout(prefetchBatch, 200);
+            });
+          }
+
+          // IntersectionObserver: play/pause Lotties based on visibility
+          var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              var el = entry.target;
+              if (entry.isIntersecting) {
+                if (!el._jcpLottieInit) {
+                  if (lottieReady) initLottie(el);
+                  else pendingQueue.push(el);
+                } else if (el._jcpLottieInstance && el._jcpLottieInstance.isPaused) {
+                  el._jcpLottieInstance.play();
+                }
+              } else {
+                if (el._jcpLottieInstance && !el._jcpLottieInstance.isPaused) {
+                  el._jcpLottieInstance.pause();
+                }
               }
-            }
-            if (urls.length > 0) prefetchBatch();
-          }, 2000); // Start prefetch 2s after DOM ready
+            });
+          }, { rootMargin: '400px 0px', threshold: 0 });
 
-          // Play/pause observer: wait for Webflow IX2 to init Lotties
-          setTimeout(function() {
-            var lotties = document.querySelectorAll('[data-animation-type="lottie"]');
-            if (!lotties.length) return;
+          lotties.forEach(function(el) { observer.observe(el); });
 
-            var observer = new IntersectionObserver(function(entries) {
-              entries.forEach(function(entry) {
-                var el = entry.target;
-                var instance = el._lottie || el._jcpLottieInstance;
-                if (!instance) return;
-                if (entry.isIntersecting) {
-                  if (instance.isPaused) instance.play();
-                } else {
-                  if (!instance.isPaused) instance.pause();
+          // Watch for drawer/tab activation
+          var drawerObserver = new MutationObserver(function(mutations) {
+            mutations.forEach(function(m) {
+              if (m.type === 'attributes' && m.attributeName === 'class') {
+                var el = m.target;
+                var isActive = el.classList.contains('w--tab-active') ||
+                               el.classList.contains('is-active') ||
+                               el.classList.contains('is-open');
+                if (isActive) {
+                  var drawer = el.closest('.model-drawer-wrap') || el.closest('.w-tabs') || el;
+                  preloadDrawerLotties(drawer);
+
+                  var activeLotties = el.querySelectorAll('[data-animation-type="lottie"]');
+                  activeLotties.forEach(function(l) {
+                    if (l._jcpLottieInstance && l._jcpLottieInstance.isPaused) {
+                      l._jcpLottieInstance.play();
+                    }
+                  });
+                }
+              }
+            });
+          });
+
+          var containers = document.querySelectorAll('.w-tab-pane, .model-drawer-wrap, [class*="drawer"]');
+          containers.forEach(function(c) {
+            drawerObserver.observe(c, { attributes: true, attributeFilter: ['class'] });
+          });
+
+          // ── Swiper navigation preloading ──
+          function hookSwiperNav() {
+            document.querySelectorAll('.swiper-button-next, .model-swiper-next, [class*="swiper"][class*="next"]').forEach(function(btn) {
+              if (btn._jcpHooked) return;
+              btn._jcpHooked = true;
+              btn.addEventListener('click', function() {
+                var swiperEl = btn.closest('.swiper, .model-swiper');
+                preloadSwiperSlide(swiperEl, 'next');
+              }, true);
+            });
+            document.querySelectorAll('.swiper-button-prev, .model-swiper-prev, [class*="swiper"][class*="prev"]').forEach(function(btn) {
+              if (btn._jcpHooked) return;
+              btn._jcpHooked = true;
+              btn.addEventListener('click', function() {
+                var swiperEl = btn.closest('.swiper, .model-swiper');
+                preloadSwiperSlide(swiperEl, 'prev');
+              }, true);
+            });
+          }
+          setTimeout(hookSwiperNav, 1500);
+          setTimeout(hookSwiperNav, 3000);
+          setTimeout(hookSwiperNav, 6000);
+
+          // Viewport resize: retry skipped Lotties
+          var resizeTimer;
+          window.addEventListener('resize', function() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function() {
+              lotties.forEach(function(el) {
+                if (el._jcpLottieSkipped && !el._jcpLottieInit) {
+                  if (lottieReady) initLottie(el);
+                  else pendingQueue.push(el);
                 }
               });
-            }, { rootMargin: '200px 0px', threshold: 0 });
-
-            lotties.forEach(function(el) { observer.observe(el); });
-          }, 3000); // Wait 3s for Webflow IX2 to init all Lotties
+            }, 300);
+          });
         });
       })();
 
@@ -1499,11 +1635,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
         }
 
         // Phase 5: Detect site-loader removal (3D scene fully ready)
-        // Since we hide the loader via CSS (display:none), this will return true
-        // almost immediately once the DOM is parsed.
         function checkLoaderGone() {
           var siteLoader = document.querySelector('.site-loader');
           if (!siteLoader || siteLoader.classList.contains('hidden') ||
+              siteLoader.style.display === 'none' || siteLoader.style.opacity === '0' ||
+              getComputedStyle(siteLoader).opacity === '0' ||
               getComputedStyle(siteLoader).display === 'none') {
             targetPct = 100;
             return true;
@@ -1519,13 +1655,32 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
           }
         }, 500);
 
-        // Fallback: if after 15s still not done, complete anyway
+        // Safari-specific: force-hide the site loader after 12s if it's still visible.
+        // On Safari, fullVideo.play() can fail silently, causing jscanvas.js bootstrap()
+        // to hang on waitForMediaReady(fullVideo). The 8s timeout in waitForMediaReady
+        // should fire, but if the Promise chain is broken, the loader stays forever.
+        // This forces the loader to hide and the percentage to complete.
+        setTimeout(function() {
+          var siteLoader = document.querySelector('.site-loader');
+          if (siteLoader && !siteLoader.classList.contains('hidden')) {
+            // Force-hide the Webflow site loader
+            siteLoader.classList.add('hidden');
+            setTimeout(function() {
+              if (siteLoader.parentNode) siteLoader.parentNode.removeChild(siteLoader);
+            }, 500);
+            // Stop the loader text cycle
+            if (window._loaderCycle) window._loaderCycle.stop();
+            targetPct = 100;
+          }
+        }, 12000);
+
+        // Fallback: if after 20s still not done, complete anyway
         setTimeout(function() {
           if (!done) {
             targetPct = 100;
             clearInterval(pollInterval);
           }
-        }, 15000);
+        }, 20000);
 
         // Start animation loop
         requestAnimationFrame(animate);
@@ -1580,14 +1735,31 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
     ''
   );
 
-  // ── Loader video: no longer replaced since the loader is hidden via CSS ──
-  // The loader video won't load because its parent (.site-loader) has display:none.
-  // This saves ~1-5.8 MB of bandwidth.
-  // Keep URL constants for reference (used by tests).
+  // ── Replace loader video with optimized version ──
+  // Original: 5.8 MB, 1920x1080, 7.8 Mbps H.264
+  // Optimized MP4: 1.0 MB, 960x540, 1.4 Mbps H.264 (81% smaller)
+  // Optimized WebM: 1.6 MB, 960x540, VP9 (for Chrome/Firefox)
+  // The video plays behind a backdrop-filter:blur(2px) + dark overlay,
+  // so the reduced resolution is imperceptible.
   const originalLoaderVideoUrl = 'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Homepage_Mall_Loader_(2).mp4';
   const optimizedMp4Url = '/manus-storage/loader_optimized_7cfd5898.mp4';
   const optimizedWebmUrl = '/manus-storage/loader_optimized_4fcd8f28.webm';
-  // Loader video replacement skipped — loader is hidden, video won't load.
+
+  // Replace the single <video> tag with a <video> that has <source> elements
+  // for format negotiation: WebM first (smaller for Chrome), MP4 fallback (Safari)
+  html = html.replace(
+    new RegExp(
+      `<video([^>]*?)src="${originalLoaderVideoUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"([^>]*?)>`,
+      'i'
+    ),
+    `<video$1$2><source src="${optimizedWebmUrl}" type="video/webm"><source src="${optimizedMp4Url}" type="video/mp4">`
+  );
+
+  // Also replace the URL in jscanvas.js CONFIG if it appears inline
+  html = html.replace(
+    originalLoaderVideoUrl,
+    optimizedMp4Url
+  );
 
   // ── Replace Mall_Loop.mp4 (main 3D scene video) with optimized version ──
   // Original: 22.6 MB, 1920x1080, 60fps, 15.6 Mbps H.264 + audio
@@ -1602,13 +1774,36 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, user
     optimizedMallLoopMp4
   );
 
-  // ── Close-up video replacements ──
-  // Close-up videos are loaded by jscanvas.js (external script) via dynamic video.src.
-  // The VIDEO URL INTERCEPTOR (injected above) handles the redirection at runtime.
-  // We do NOT replace close-up URLs in the HTML because:
-  // 1. jscanvas.js is external — HTML replacement has no effect on its CONFIG
-  // 2. Replacing URLs in HTML would also replace the interceptor's urlMap keys,
-  //    breaking the runtime interception (the keys would map to themselves)
+  // ── Replace close-up videos with optimized versions ──
+  // These are already lazy-loaded by jscanvas.js (preload="none", src set on click),
+  // but the files themselves are uncompressed 1080p/24fps. Optimized to 720p/30fps.
+  // Total savings: 9.4 MB → 2.4 MB (74% smaller when they do load).
+  const closeUpReplacements: [string, string][] = [
+    // defaultCloseUpUrl — Payment_loop_1_(1)_(1).mp4 (0.3 MB, already small)
+    ['https://cdn.pixelbin.io/v2/falling-surf-7c8bb8/original/webflow-team/jcp-editions/2026/Payment_loop_1_(1)_(1).mp4',
+     '/manus-storage/closeup_payment_loop_1_opt_0f0de02d.mp4'],
+    // Loop_1.mp4 — security (2.5 MB → 0.4 MB)
+    ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_1.mp4',
+     '/manus-storage/closeup_loop_1_security_opt_15c6d183.mp4'],
+    // Loop_2.mp4 — payment (2.5 MB → 0.4 MB)
+    ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_2.mp4',
+     '/manus-storage/closeup_loop_2_payment_opt_3fd7023f.mp4'],
+    // Loop_3_(1).mp4 — engagement (1.1 MB → 0.3 MB)
+    ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_3_(1).mp4',
+     '/manus-storage/closeup_loop_3_engagement_opt_e6941743.mp4'],
+    // Loop_4_(1).mp4 — intelligence (1.0 MB → 0.4 MB)
+    ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_4_(1).mp4',
+     '/manus-storage/closeup_loop_4_intelligence_opt_c4dabcae.mp4'],
+    // Loop_5_(1).mp4 — build (1.0 MB → 0.4 MB)
+    ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_5_(1).mp4',
+     '/manus-storage/closeup_loop_5_build_opt_ef4b54a2.mp4'],
+    // Loop_6_(1).mp4 — storefront (1.1 MB → 0.3 MB)
+    ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_6_(1).mp4',
+     '/manus-storage/closeup_loop_6_storefront_opt_e241f98e.mp4'],
+  ];
+  for (const [original, optimized] of closeUpReplacements) {
+    html = html.replace(original, optimized);
+  }
 
   // Cache the result
   cache[cacheKey] = { html, timestamp: Date.now() };
@@ -1639,36 +1834,6 @@ function getRequestOrigin(req: Request): string {
   return `${proto}://${host}`;
 }
 
-// Pre-warm the cache for the most visited edition pages on server start
-function warmCache() {
-  const origins = ['https://jiocommerce.io', 'https://jiocommerce-v2.manus.space'];
-  const editions = ['2026', '2025', '2024'];
-  const devices = [
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-    'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile'
-  ];
-
-  // Stagger cache warming to avoid overwhelming Webflow
-  let delay = 2000; // Start 2s after server boot
-  for (const edition of editions) {
-    const webflowPath = EDITION_MAP[edition];
-    if (!webflowPath) continue;
-    for (const origin of origins) {
-      for (const ua of devices) {
-        setTimeout(() => {
-          fetchWebflowPage(webflowPath, origin, ua)
-            .then(() => console.log(`[CacheWarm] Cached ${edition} for ${origin} (${isMobileUA(ua) ? 'mobile' : 'desktop'})`))
-            .catch(err => console.warn(`[CacheWarm] Failed ${edition}: ${err.message}`));
-        }, delay);
-        delay += 3000; // 3s between each fetch
-      }
-    }
-  }
-}
-
-// Start warming after a short delay
-setTimeout(warmCache, 1000);
-
 export function registerEditionsProxyRoutes(app: Router) {
   // ─── Direct edition routes (no iframe, no React SPA overhead) ───────────
   // These serve the Webflow proxy HTML directly as full pages.
@@ -1685,10 +1850,9 @@ export function registerEditionsProxyRoutes(app: Router) {
 
     try {
       const origin = getRequestOrigin(req);
-      const ua = req.headers["user-agent"] || "";
-      const html = await fetchWebflowPage(webflowPath, origin, ua);
+      const html = await fetchWebflowPage(webflowPath, origin);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=1800, stale-while-revalidate=300");
+      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
       res.send(html);
     } catch (error: any) {
       console.error(`[EditionsDirect] Error fetching ${year}:`, error.message);
@@ -1708,10 +1872,9 @@ export function registerEditionsProxyRoutes(app: Router) {
 
     try {
       const origin = getRequestOrigin(req);
-      const ua = req.headers["user-agent"] || "";
-      const html = await fetchWebflowPage(webflowPath, origin, ua);
+      const html = await fetchWebflowPage(webflowPath, origin);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=1800, stale-while-revalidate=300");
+      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
       res.removeHeader("X-Frame-Options");
       res.send(html);
     } catch (error: any) {
@@ -1732,10 +1895,9 @@ export function registerEditionsProxyRoutes(app: Router) {
 
     try {
       const origin = getRequestOrigin(req);
-      const ua = req.headers["user-agent"] || "";
-      const html = await fetchWebflowPage(webflowPath, origin, ua);
+      const html = await fetchWebflowPage(webflowPath, origin);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=1800, stale-while-revalidate=300");
+      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
       res.removeHeader("X-Frame-Options");
       res.send(html);
     } catch (error: any) {
