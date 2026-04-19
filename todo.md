@@ -2479,3 +2479,9 @@
 - [x] Add content-visibility:auto for drawer modals, videos, and images
 - [x] Reduce initial page weight by deferring 5 non-critical scripts (jQuery, Lenis, GSAP Flip, refokus, analytics)
 - [x] Test and verify: all 106 tests passing, all optimizations confirmed in HTML output
+
+## Editions 2026 — Fix Broken Optimizations
+- [x] Revert rAF throttling that stops 3D animation
+- [x] Revert video preload="none" that breaks loader video (was already in original Webflow HTML)
+- [x] Revert script deferring that breaks Webflow initialization (jQuery, GSAP, Lenis)
+- [x] Keep safe optimizations: Lottie lazy-load (49), image compression (98), content-visibility on modals, lazy images (23)

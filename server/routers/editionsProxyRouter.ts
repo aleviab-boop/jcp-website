@@ -428,22 +428,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       [data-animation-type="lottie"]:empty {
         visibility: hidden;
       }
-      /* Optimize video rendering — don't decode until visible */
-      video {
-        content-visibility: auto;
-        contain-intrinsic-size: auto 400px;
-      }
-      /* Reduce paint complexity for images */
-      .model-drawer-wrap img {
-        content-visibility: auto;
-        contain-intrinsic-size: auto 300px;
-      }
       /* Hardware-accelerate the 3D canvas for smoother rendering */
       #mainCanvas, canvas {
-        image-rendering: auto;
         -webkit-transform: translateZ(0);
         transform: translateZ(0);
-        backface-visibility: hidden;
       }
     </style>
   `;
@@ -907,65 +895,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         setTimeout(fix, 5000);
       })();
 
-      // ═══════════════════════════════════════════════════════════════════
-      // PERFORMANCE: Throttle 3D canvas when drawer is open
-      // The 3D mall scene runs requestAnimationFrame at 60fps continuously.
-      // When a drawer is open, the 3D scene is hidden behind it, so we can
-      // throttle the canvas to save GPU/CPU cycles for the drawer content.
-      // Also pause all Lottie animations that are not in the visible drawer.
-      // ═══════════════════════════════════════════════════════════════════
-      (function throttle3DWhenDrawerOpen() {
-        var origRAF = window.requestAnimationFrame;
-        var throttleActive = false;
-        var frameCount = 0;
-
-        // Override rAF to skip frames when throttled
-        window.requestAnimationFrame = function(cb) {
-          if (throttleActive) {
-            frameCount++;
-            // Only render every 4th frame (15fps instead of 60fps)
-            if (frameCount % 4 !== 0) {
-              return origRAF.call(window, function() {
-                // Skip this frame but schedule next
-                origRAF.call(window, cb);
-              });
-            }
-          }
-          return origRAF.call(window, cb);
-        };
-
-        // Monitor drawer visibility
-        setInterval(function() {
-          var modals = document.querySelectorAll('.modal-wrapper');
-          var anyVisible = false;
-          for (var i = 0; i < modals.length; i++) {
-            var cs = window.getComputedStyle(modals[i]);
-            if (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.5) {
-              anyVisible = true;
-              break;
-            }
-          }
-          throttleActive = anyVisible;
-        }, 500);
-
-        // Pause Lottie animations in non-visible drawers to save CPU
-        setInterval(function() {
-          var modals = document.querySelectorAll('.modal-wrapper');
-          modals.forEach(function(modal) {
-            var cs = window.getComputedStyle(modal);
-            var isVisible = cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.5;
-            var svgs = modal.querySelectorAll('[data-animation-type="lottie"] svg');
-            svgs.forEach(function(svg) {
-              if (isVisible) {
-                svg.style.animationPlayState = '';
-              } else {
-                svg.style.animationPlayState = 'paused';
-              }
-            });
-          });
-        }, 2000);
-      })();
-
       // Safety-net click interceptor for any edition links we might have missed
       // in server-side rewriting. Catches clicks in capture phase.
       document.addEventListener("click", function(e) {
@@ -1022,28 +951,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     '$1 loading="lazy"$2'
   );
 
-  // ═══════════════════════════════════════════════════════════════════
-  // PERFORMANCE: Add fetchpriority="low" to non-critical video elements
-  // ═══════════════════════════════════════════════════════════════════
-  html = html.replace(
-    /(<video(?![^>]*fetchpriority)[^>]*)(>)/gi,
-    '$1 fetchpriority="low" preload="none"$2'
-  );
-
-  // Defer non-critical Webflow analytics/tracking scripts
-  // These don't affect the loading animation or 3D scene
+  // NOTE: We intentionally do NOT defer jQuery, GSAP, Lenis, or add
+  // preload="none" to videos — these break Webflow's initialization chain
+  // and the loading animation video. Only analytics scripts are safe to defer.
   html = html.replace(
     /(<script[^>]*src="[^"]*(?:google-analytics|gtag|segment|hotjar|intercom|hubspot|mixpanel|amplitude)[^"]*")>/gi,
-    '$1 defer>'
-  );
-
-  // ═══════════════════════════════════════════════════════════════════
-  // PERFORMANCE: Defer non-critical library scripts
-  // jQuery, GSAP Flip, Lenis smooth scroll, and refokus tabs are not
-  // needed for the initial 3D scene loading. Defer them.
-  // ═══════════════════════════════════════════════════════════════════
-  html = html.replace(
-    /(<script[^>]*src="[^"]*(?:jquery|lenis|Flip\.min|automatic-tabs)[^"]*")(?!\s*defer)>/gi,
     '$1 defer>'
   );
 
