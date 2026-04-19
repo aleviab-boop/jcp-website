@@ -2470,3 +2470,12 @@
 - [x] Pre-loader auto-fades when Webflow site-loader appears or 3D canvas starts rendering
 - [x] Defer non-critical analytics/tracking scripts
 - [x] All 106 tests passing, server running, HTML output verified
+
+## Editions 2026 — Aggressive Performance Optimization
+- [x] Deep audit all heavy assets (3D scene JS, videos, Lotties, images) with sizes
+- [x] Compress images via Pixelbin CDN transforms (resize, quality, format) — 98 URLs compressed
+- [x] Lazy-load ALL drawer content (videos, Lotties, images) — 49 Lotties blocked, 173 videos deferred, 23 images lazy
+- [x] Optimize 3D scene: reduce WebGL overhead, add GPU hints, throttle rAF 60→15fps when drawer open
+- [x] Add content-visibility:auto for drawer modals, videos, and images
+- [x] Reduce initial page weight by deferring 5 non-critical scripts (jQuery, Lenis, GSAP Flip, refokus, analytics)
+- [x] Test and verify: all 106 tests passing, all optimizations confirmed in HTML output
