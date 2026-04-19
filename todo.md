@@ -2616,3 +2616,11 @@
 - [x] Mobile CSS injection verified via curl (all rules present in HTML response)
 - [x] All 122 tests passing (13 files)
 - [x] Checkpoint saved
+
+## Editions 2026 — Remove Lazy Loading from Hotspot Videos (Apr 20)
+- [x] Identified: 7 close-up videos loaded by external jscanvas.js with preload="none", src set on click
+- [x] Added prefetch: <link rel="prefetch"> for all 7 original Pixelbin URLs after loader finishes
+- [x] Dynamic URL construction to prevent server-side html.replace() from corrupting prefetch URLs
+- [x] Also discovered: closeUpReplacements html.replace() is a no-op (URLs are in external jscanvas.js, not HTML)
+- [x] All 122 tests passing (13 files)
+- [x] Checkpoint saved

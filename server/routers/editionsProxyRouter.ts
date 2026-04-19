@@ -1417,6 +1417,55 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         });
       })();
 
+      // ── PERFORMANCE: Preload hotspot close-up videos ──
+      // jscanvas.js creates close-up videos with preload="none" and only
+      // sets src when a hotspot is clicked. This causes a visible delay
+      // while the video downloads. Fix: after the page loader finishes,
+      // eagerly preload all 7 close-up video URLs so they're in the
+      // browser HTTP cache when the user clicks a hotspot.
+      (function preloadCloseUpVideos() {
+        // jscanvas.js is an external script that hardcodes close-up video URLs.
+        // We build the URLs dynamically here to prevent the server-side
+        // html.replace() from corrupting them.
+        var base1 = 'https://cdn.pixelbin.io/v2/falling-surf-7c8bb8/original/webflow-team/jcp-editions/2026/';
+        var base2 = 'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/';
+        var closeUpUrls = [
+          base1 + 'Payment_loop_1_(1)_(1).mp4',
+          base2 + 'Loop_1.mp4',
+          base2 + 'Loop_2.mp4',
+          base2 + 'Loop_3_(1).mp4',
+          base2 + 'Loop_4_(1).mp4',
+          base2 + 'Loop_5_(1).mp4',
+          base2 + 'Loop_6_(1).mp4'
+        ];
+        function doPreload() {
+          closeUpUrls.forEach(function(url) {
+            var link = document.createElement('link');
+            link.rel = 'prefetch';
+            link.as = 'video';
+            link.href = url;
+            link.crossOrigin = 'anonymous';
+            document.head.appendChild(link);
+          });
+        }
+        // Start after loader is gone (same pattern as Lottie prefetch)
+        var started = false;
+        function start() {
+          if (started) return;
+          started = true;
+          doPreload();
+        }
+        var check = setInterval(function() {
+          var loader = document.getElementById('siteLoader');
+          if (!loader || loader.classList.contains('hidden') ||
+              getComputedStyle(loader).display === 'none') {
+            clearInterval(check);
+            setTimeout(start, 500);
+          }
+        }, 500);
+        setTimeout(start, 8000);
+      })();
+
       // Override Swiper slidesPerView from 1.2 to 1 to hide next-slide peek
       (function overrideSwiperPeek() {
         function patchSwipers() {
