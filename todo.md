@@ -2456,8 +2456,3 @@
 - [x] Auto-focus iframe on load and mouseenter for native keydown fallback
 - [x] Added tabIndex={0} to iframe for keyboard accessibility
 - [x] All 106 vitest tests passing
-
-## Fix Stuck Publishing/Deployment (Apr 19)
-- [x] Identify large files in project directory causing deployment timeout — no large media files found, project is 5MB source code only
-- [x] Remove/relocate large files and update references to CDN URLs — no action needed, all assets already on CDN
-- [x] Verify tests still pass and save checkpoint — 106/106 tests passing, server restarted
