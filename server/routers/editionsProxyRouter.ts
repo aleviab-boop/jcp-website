@@ -444,9 +444,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         gObserver.observe(document.body, { childList: true, subtree: true });
       })();
 
-      // Arrow key navigation for Swiper slides.
-      // Listens for left/right arrow keys and triggers slideNext/slidePrev
-      // on the currently visible (active) model-swiper instance.
+      // Arrow key navigation for Swiper slides and bottom tabs.
+      // Handles both native keydown events (when iframe has focus) AND
+      // postMessage events from the parent React page (EditionsProxy.tsx).
+      // This dual approach ensures arrow keys work regardless of focus state.
       (function enableArrowKeyNavigation() {
         // Helper: find the currently visible model-swiper
         function findActiveSwiper() {
@@ -470,21 +471,18 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           return activeSlide.querySelector('.w-tab-menu');
         }
 
-        document.addEventListener('keydown', function(e) {
+        // Shared handler for arrow key actions — called by both keydown and postMessage
+        function handleArrowKey(key) {
           var validKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
-          if (validKeys.indexOf(e.key) === -1) return;
-          // Don't hijack if user is typing in an input/textarea
-          var tag = (e.target || e.srcElement).tagName;
-          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+          if (validKeys.indexOf(key) === -1) return;
 
           var activeSwiperEl = findActiveSwiper();
           if (!activeSwiperEl || !activeSwiperEl.swiper) return;
 
           // Left/Right: navigate between swiper slides
-          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-            e.preventDefault();
+          if (key === 'ArrowLeft' || key === 'ArrowRight') {
             var swiper = activeSwiperEl.swiper;
-            if (e.key === 'ArrowRight') {
+            if (key === 'ArrowRight') {
               swiper.slideNext();
             } else {
               swiper.slidePrev();
@@ -493,13 +491,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
 
           // Up/Down: navigate between bottom tabs within the active slide
-          if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+          if (key === 'ArrowUp' || key === 'ArrowDown') {
             var tabMenu = findActiveTabMenu(activeSwiperEl);
             if (!tabMenu) return;
             var tabLinks = Array.prototype.slice.call(tabMenu.querySelectorAll('.w-tab-link'));
             if (tabLinks.length < 2) return;
 
-            e.preventDefault();
             // Find the currently active tab
             var currentIdx = -1;
             for (var j = 0; j < tabLinks.length; j++) {
@@ -511,7 +508,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             if (currentIdx === -1) currentIdx = 0;
 
             var nextIdx;
-            if (e.key === 'ArrowDown') {
+            if (key === 'ArrowDown') {
               nextIdx = (currentIdx + 1) % tabLinks.length;
             } else {
               nextIdx = (currentIdx - 1 + tabLinks.length) % tabLinks.length;
@@ -520,6 +517,24 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             // Click the target tab to trigger Webflow's tab switching + autoplay
             tabLinks[nextIdx].click();
           }
+        }
+
+        // Native keydown listener (works when iframe has focus)
+        document.addEventListener('keydown', function(e) {
+          var validKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+          if (validKeys.indexOf(e.key) === -1) return;
+          var tag = (e.target || e.srcElement).tagName;
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+          e.preventDefault();
+          handleArrowKey(e.key);
+        });
+
+        // postMessage listener (works when parent page has focus)
+        // The parent EditionsProxy.tsx component forwards arrow key events
+        // via postMessage({ type: 'jcp-arrow-key', key: 'ArrowRight' })
+        window.addEventListener('message', function(e) {
+          if (!e.data || e.data.type !== 'jcp-arrow-key') return;
+          handleArrowKey(e.data.key);
         });
       })();
 

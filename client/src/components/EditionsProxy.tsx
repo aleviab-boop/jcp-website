@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 interface EditionsProxyProps {
   year: string;
@@ -14,11 +14,20 @@ interface EditionsProxyProps {
  *
  * The iframe is shown immediately (opacity 1) so that Webflow's native
  * animated loader (video + scrambling text) is visible while the 3D
- * scene and heavy assets load. Previously, a React-level loading spinner
- * hid the iframe (opacity 0) until onLoad fired, which caused the
- * Webflow loader to complete invisibly behind the spinner.
+ * scene and heavy assets load.
+ *
+ * Arrow key navigation:
+ * - ArrowLeft/ArrowRight: navigate between swiper slides
+ * - ArrowUp/ArrowDown: cycle through bottom tabs within the active slide
+ *
+ * The parent page listens for keydown events and forwards them to the
+ * iframe via postMessage, since keyboard focus may not always be on the
+ * iframe. The injected script inside the proxy also listens for both
+ * native keydown events AND postMessage events for maximum reliability.
  */
 export default function EditionsProxy({ year, title, description }: EditionsProxyProps) {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
   // Set document title and meta description
   useEffect(() => {
     document.title = title;
@@ -28,16 +37,64 @@ export default function EditionsProxy({ year, title, description }: EditionsProx
     }
   }, [title, description]);
 
+  // Auto-focus the iframe when it loads and on click
+  useEffect(() => {
+    const iframe = iframeRef.current;
+    if (!iframe) return;
+
+    const focusIframe = () => {
+      iframe.focus();
+    };
+
+    iframe.addEventListener("load", focusIframe);
+    // Also focus when user clicks on the container
+    iframe.addEventListener("mouseenter", focusIframe);
+
+    return () => {
+      iframe.removeEventListener("load", focusIframe);
+      iframe.removeEventListener("mouseenter", focusIframe);
+    };
+  }, []);
+
+  // Parent-level keydown listener that forwards arrow keys to the iframe
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const validKeys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
+      if (!validKeys.includes(e.key)) return;
+
+      // Don't hijack if user is typing in an input/textarea
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      // Prevent default scrolling behavior
+      e.preventDefault();
+
+      // Forward the key event to the iframe via postMessage
+      const iframe = iframeRef.current;
+      if (iframe?.contentWindow) {
+        iframe.contentWindow.postMessage(
+          { type: "jcp-arrow-key", key: e.key },
+          "*"
+        );
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   const proxyUrl = `/api/editions-proxy/${year}`;
 
   return (
     <div className="relative w-full h-screen bg-black">
       <iframe
+        ref={iframeRef}
         src={proxyUrl}
         title={title}
         className="w-full h-full border-0"
         allow="autoplay; fullscreen; encrypted-media; accelerometer; gyroscope; picture-in-picture; web-share; clipboard-write"
         allowFullScreen
+        tabIndex={0}
       />
     </div>
   );

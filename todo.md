@@ -2448,3 +2448,11 @@
 - [x] Triggers Webflow's native tab switching + autoplay bar animation via click()
 - [x] Combined with existing ArrowLeft/ArrowRight for slide navigation in a single keydown listener
 - [x] All 106 vitest tests passing
+
+## Editions 2026 Arrow Key Navigation Fix (Apr 19)
+- [x] Root cause: keydown listener was inside iframe document, but keyboard focus stayed on parent React page
+- [x] Fix: Added parent-level keydown listener in EditionsProxy.tsx that forwards arrow key events to iframe via postMessage
+- [x] Added postMessage listener inside proxy script alongside native keydown — dual approach ensures keys work regardless of focus
+- [x] Auto-focus iframe on load and mouseenter for native keydown fallback
+- [x] Added tabIndex={0} to iframe for keyboard accessibility
+- [x] All 106 vitest tests passing
