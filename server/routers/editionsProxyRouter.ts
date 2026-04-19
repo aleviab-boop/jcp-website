@@ -306,10 +306,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         width: 100% !important;
         height: 100% !important;
       }
+      /* On desktop: hide mobile Lotties, show only neutral (desktop) ones */
+      .lottie-animation-9.is-mobile {
+        display: none !important;
+      }
       /* Scale up the Lottie animation content so dashboard cards appear larger.
          The Lottie canvas is 1077x633 with cards positioned small within it.
          Scaling up 1.2x makes the cards fill more of the visible area. */
-      .tab_img-wrapper .lottie-animation-9 {
+      .tab_img-wrapper .lottie-animation-9:not(.is-mobile) {
         width: 100% !important;
         height: 100% !important;
         transform: scale(1.25) !important;
@@ -359,8 +363,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           transform: none !important;
           transform-origin: center center !important;
         }
-        /* Let Webflow's mobile/desktop toggle work naturally */
-        .lottie-animation-9.is-desktop,
+        /* Hide ALL desktop Lotties on mobile — both is-desktop AND neutral (no variant class).
+           50 neutral Lotties are desktop variants without is-desktop class;
+           only 1 has is-desktop. Without this, both desktop and mobile Lotties overlap. */
+        .lottie-animation-9:not(.is-mobile),
         .desktop-bg-video-code.is-desktop {
           display: none !important;
         }

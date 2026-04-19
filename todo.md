@@ -2624,3 +2624,10 @@
 - [x] Play/pause IntersectionObserver saves CPU on all off-screen Lotties
 - [x] 63% reduction in initial Lottie load (64 of 102 deferred)
 - [x] All 122 tests passing
+
+## Editions 2026 — Fix Mobile Lottie Rendering Issues (Apr 20)
+- [x] Root cause: 50 neutral desktop Lotties (no is-desktop class) were visible on mobile, overlapping with is-mobile Lotties
+- [x] Fix: mobile CSS now hides .lottie-animation-9:not(.is-mobile) instead of just .is-desktop
+- [x] Desktop CSS now hides .lottie-animation-9.is-mobile and only scales non-mobile Lotties
+- [x] Green blocks in second screenshot are normal — AI detection visualization on Intelligence canvas
+- [x] All 122 tests passing
