@@ -2624,3 +2624,19 @@
 - [x] Also discovered: closeUpReplacements html.replace() is a no-op (URLs are in external jscanvas.js, not HTML)
 - [x] All 122 tests passing (13 files)
 - [x] Checkpoint saved
+
+## Editions 2026 — Proxy-Side Performance Fixes (Apr 20)
+- [x] Remove Barba.js script tag (unpkg.com/@barba/core) — saves 15KB + network request
+- [x] Surgically remove Barba.init/hooks from shared script block (preserving resetWebflow, initializeHoverVideos, initializeLottieAnimations)
+- [x] Remove Clarity analytics (script + inline init) — eliminates duplicate tracking with GA
+- [x] Fixed catastrophic regex bug: Clarity regex was eating 218KB of HTML (10KB output vs 292KB correct)
+- [x] Add <link rel="preload"> for critical fonts (Space Mono 400/700)
+- [x] Add preconnect hints for Pixelbin, Webflow CDN, Cloudfront, CodeSandbox
+- [x] Kill Lenis smooth scroll on mobile (conflicts with iOS Safari native scroll)
+- [x] Add image CLS prevention JS (sets width/height from naturalWidth/naturalHeight)
+- [x] Increase cache TTL to 30 min (max-age=1800, stale-while-revalidate=300)
+- [x] Add cache warming on server start (12 combinations pre-fetched)
+- [x] Desktop rendering verified — 3D mall canvas, nav bar, detection boxes all correct
+- [x] All 122 tests passing (13 files)
+- [x] Prepared comprehensive Webflow developer task list (14 items across 4 priority levels)
+- [x] Checkpoint saved

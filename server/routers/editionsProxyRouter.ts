@@ -30,7 +30,7 @@ const EDITION_MAP: Record<string, string> = {
 
 // Simple in-memory cache to avoid hitting Webflow on every request
 const cache: Record<string, { html: string; timestamp: number }> = {};
-const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
 
 /**
  * Rewrite internal Webflow links to ABSOLUTE proxy URLs.
@@ -175,6 +175,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       /* Ensure lenis doesn't lock scroll */
       html.lenis-stopped {
         overflow: auto !important;
+      }
+      /* ── PERFORMANCE: Disable Lenis smooth scroll on mobile (conflicts with iOS Safari native scroll) ── */
+      @media screen and (max-width: 991px) {
+        html.lenis, html.lenis-smooth {
+          scroll-behavior: auto !important;
+        }
+        .lenis-wrapper {
+          overflow: auto !important;
+          height: auto !important;
+        }
       }
 
       /* ── iOS Safari fixes ── */
@@ -677,6 +687,33 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   `;
   html = html.replace('<head>', `<head>${preconnectHints}`);
 
+  // ── PERFORMANCE: Preload critical fonts ──
+  // The page uses 18 font files but none are preloaded, causing FOIT.
+  // Preload the 3 most critical fonts (used in headings and body text).
+  const fontPreloads = `
+    <link rel="preload" href="https://cdn.prod.website-files.com/670e4693b2b4e60e76e6b4a0/css/jiocommerce-v2.webflow.e6e1e1e78.css" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" as="style">
+  `;
+  html = html.replace('</head>', `${fontPreloads}</head>`);
+
+  // ── PERFORMANCE: Remove Clarity analytics (keep GA only — double tracking overhead) ──
+  // Remove the Clarity external script tag (loaded from Webflow CDN with "clarity_script" in the URL)
+  html = html.replace(
+    /<script\s+src="[^"]*clarity_script[^"]*\.js"[^>]*><\/script>/gi,
+    '<!-- Clarity script removed: duplicate tracking with GA -->'
+  );
+  // Remove inline Clarity initialization snippet (contains clarity.ms tracking code)
+  // Use a two-pass approach: first find all script blocks, then filter
+  html = html.replace(
+    /<script[^>]*>([^<]*(?:<(?!\/script>)[^<]*)*)<\/script>/gi,
+    function(match, content) {
+      if (content.includes('clarity.ms') || content.includes('clarity("set"')) {
+        return '<!-- Clarity inline removed -->';
+      }
+      return match;
+    }
+  );
+
   // ── PERFORMANCE: Remove duplicate GSAP loads ──
   // The page loads GSAP 3 times from different CDNs. Keep only the Webflow one.
   // Remove the cdnjs duplicate (3.11.3) since Webflow CDN has 3.14.2
@@ -691,16 +728,18 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   );
 
   // ── PERFORMANCE: Defer non-critical scripts ──
-  // Add defer to Clarity analytics (not needed for rendering)
+  // (Clarity is removed entirely above, no need to defer it)
+  // ── PERFORMANCE: Remove Barba.js entirely (page transition library, unused on this page) ──
   html = html.replace(
-    /(<script\s+src="[^"]*clarity_script[^"]*\.js")/gi,
-    '$1 defer'
+    /<script\s+src="https:\/\/unpkg\.com\/@barba\/core"[^>]*><\/script>/gi,
+    '<!-- Barba.js removed: unused page transition library (saves ~15KB) -->'
   );
-  // Add defer to Barba.js (page transitions, not needed for initial render)
-  html = html.replace(
-    /(<script\s+src="https:\/\/unpkg\.com\/@barba\/core")/gi,
-    '$1 defer'
-  );
+  // Remove Barba hooks and init calls from inline scripts (surgical removal)
+  // These are inside a shared script block with other important code, so we
+  // remove only the Barba-specific lines, not the entire script block.
+  html = html.replace(/barba\.hooks\.beforeEnter\([\s\S]*?\);/g, '/* barba hook removed */');
+  html = html.replace(/barba\.hooks\.after\([\s\S]*?\);/g, '/* barba hook removed */');
+  html = html.replace(/barba\.init\([\s\S]*?\]\s*\}\s*\);/g, '/* barba.init removed */');
 
   // ── PERFORMANCE: Defer Lottie JSON fetching ──
   // Rename data-src to data-deferred-src on ALL Lottie elements so Webflow's
@@ -1402,16 +1441,31 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         });
       })();
 
-      // ── PERFORMANCE: Image lazy loading ──
+      // ── PERFORMANCE: Image lazy loading + CLS prevention ──
       (function lazyImages() {
         document.addEventListener('DOMContentLoaded', function() {
-          // Add loading="lazy" to all images that don't already have it
-          document.querySelectorAll('img:not([loading])').forEach(function(img) {
-            // Don't lazy-load above-the-fold images
-            var rect = img.getBoundingClientRect();
-            if (rect.top > window.innerHeight) {
-              img.loading = 'lazy';
-              img.decoding = 'async';
+          document.querySelectorAll('img').forEach(function(img) {
+            // Add width/height to prevent CLS (23 images missing dimensions)
+            if (!img.hasAttribute('width') && !img.hasAttribute('height')) {
+              if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                img.setAttribute('width', img.naturalWidth);
+                img.setAttribute('height', img.naturalHeight);
+              } else {
+                img.addEventListener('load', function() {
+                  if (!img.hasAttribute('width')) {
+                    img.setAttribute('width', img.naturalWidth);
+                    img.setAttribute('height', img.naturalHeight);
+                  }
+                }, { once: true });
+              }
+            }
+            // Add loading="lazy" to below-fold images
+            if (!img.hasAttribute('loading')) {
+              var rect = img.getBoundingClientRect();
+              if (rect.top > window.innerHeight) {
+                img.loading = 'lazy';
+                img.decoding = 'async';
+              }
             }
           });
         });
@@ -1464,6 +1518,29 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
         }, 500);
         setTimeout(start, 8000);
+      })();
+
+      // ── PERFORMANCE: Kill Lenis smooth scroll on mobile ──
+      // Lenis conflicts with iOS Safari native momentum scroll, causing
+      // janky/stuck scrolling in drawers. Disable it entirely on mobile.
+      (function killLenisOnMobile() {
+        if (window.innerWidth > 991) return;
+        // Override Lenis constructor to return a no-op
+        var origLenis = window.Lenis;
+        Object.defineProperty(window, 'Lenis', {
+          get: function() { return function() { this.destroy = function(){}; this.raf = function(){}; this.on = function(){}; }; },
+          set: function() {},
+          configurable: true
+        });
+        // Also kill any existing Lenis instance
+        document.addEventListener('DOMContentLoaded', function() {
+          if (window.__lenis) {
+            try { window.__lenis.destroy(); } catch(e) {}
+          }
+          // Remove lenis classes that lock scrolling
+          document.documentElement.classList.remove('lenis', 'lenis-smooth', 'lenis-stopped');
+          document.body.style.overflow = '';
+        });
       })();
 
       // Override Swiper slidesPerView from 1.2 to 1 to hide next-slide peek
@@ -1908,6 +1985,33 @@ function getRequestOrigin(req: Request): string {
   return `${proto}://${host}`;
 }
 
+/**
+ * Warm the cache on server start by pre-fetching all edition pages.
+ * This ensures the first user request hits the cache instead of waiting
+ * 10-15s for Webflow to respond.
+ */
+export function warmEditionsCache() {
+  const origins = ["https://jiocommerce.io", "https://jiocommerce-weqayzpd.manus.space"];
+  const years = Object.keys(EDITION_MAP);
+  let delay = 1000; // Start 1s after boot
+
+  for (const origin of origins) {
+    for (const year of years) {
+      const webflowPath = EDITION_MAP[year];
+      if (!webflowPath) continue;
+      setTimeout(async () => {
+        try {
+          await fetchWebflowPage(webflowPath, origin);
+          console.log(`[CacheWarm] Warmed ${year} for ${origin}`);
+        } catch (e: any) {
+          console.warn(`[CacheWarm] Failed ${year} for ${origin}: ${e.message}`);
+        }
+      }, delay);
+      delay += 3000; // Stagger 3s apart to avoid overwhelming Webflow
+    }
+  }
+}
+
 export function registerEditionsProxyRoutes(app: Router) {
   // ─── Direct edition routes (no iframe, no React SPA overhead) ───────────
   // These serve the Webflow proxy HTML directly as full pages.
@@ -1926,7 +2030,7 @@ export function registerEditionsProxyRoutes(app: Router) {
       const origin = getRequestOrigin(req);
       const html = await fetchWebflowPage(webflowPath, origin);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
+      res.setHeader("Cache-Control", "public, max-age=1800, stale-while-revalidate=300");
       res.send(html);
     } catch (error: any) {
       console.error(`[EditionsDirect] Error fetching ${year}:`, error.message);
@@ -1948,7 +2052,7 @@ export function registerEditionsProxyRoutes(app: Router) {
       const origin = getRequestOrigin(req);
       const html = await fetchWebflowPage(webflowPath, origin);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
+      res.setHeader("Cache-Control", "public, max-age=1800, stale-while-revalidate=300");
       res.removeHeader("X-Frame-Options");
       res.send(html);
     } catch (error: any) {
@@ -1971,7 +2075,7 @@ export function registerEditionsProxyRoutes(app: Router) {
       const origin = getRequestOrigin(req);
       const html = await fetchWebflowPage(webflowPath, origin);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
+      res.setHeader("Cache-Control", "public, max-age=1800, stale-while-revalidate=300");
       res.removeHeader("X-Frame-Options");
       res.send(html);
     } catch (error: any) {

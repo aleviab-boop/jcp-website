@@ -9,7 +9,7 @@ import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { registerUploadRoutes } from "../routers/uploadRouter";
 import { registerNewsletterTrackingRoute } from "../routers/newsletterTrackingRouter";
-import { registerEditionsProxyRoutes } from "../routers/editionsProxyRouter";
+import { registerEditionsProxyRoutes, warmEditionsCache } from "../routers/editionsProxyRouter";
 import { registerStorageProxy } from "./storageProxy";
 
 function isPortAvailable(port: number): Promise<boolean> {
@@ -71,6 +71,8 @@ async function startServer() {
 
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
+    // Warm the editions cache after server starts
+    warmEditionsCache();
   });
 }
 
