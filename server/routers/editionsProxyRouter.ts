@@ -2502,6 +2502,50 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         observer.observe(drawerWrap, { attributes: true, attributeFilter: ['class'] });
       })();
 
+      // ── FIX: Reposition "DRAG TO EXPLORE" to top on mobile ──
+      // The drawDragHint function in jscanvas.js positions the pill at the bottom:
+      //   py = canvasH - pillH - 22 (mobile)
+      // We monkey-patch the canvas context to intercept the roundRect call and
+      // shift the Y position to the top on mobile devices.
+      (function fixDragHintPosition() {
+        if (window.innerWidth >= 992) return; // Desktop: leave at bottom
+        var canvas = document.getElementById('jscanvas');
+        if (!canvas) {
+          setTimeout(fixDragHintPosition, 500);
+          return;
+        }
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        // Override the drawDragHint by patching the rendering.
+        // We intercept fillText for "DRAG TO EXPLORE" and shift its Y.
+        var origFillText = ctx.fillText.bind(ctx);
+        var origRoundRect = ctx.roundRect.bind(ctx);
+        var origFill = ctx.fill.bind(ctx);
+        var origStroke = ctx.stroke.bind(ctx);
+        // Track if we're in the drag hint drawing phase
+        var inDragHint = false;
+        var yShift = 0;
+        ctx.roundRect = function(x, y, w, h, r) {
+          // Detect the drag hint pill: width 210, height 32 on mobile, near bottom
+          if (w >= 200 && w <= 220 && h >= 28 && h <= 36 && y > canvas.height * 0.5) {
+            inDragHint = true;
+            yShift = -(y - 60); // Move to y=60 (top area, below nav icons)
+            return origRoundRect(x, y + yShift, w, h, r);
+          }
+          inDragHint = false;
+          yShift = 0;
+          return origRoundRect(x, y, w, h, r);
+        };
+        var origFillTextFn = ctx.__proto__.fillText;
+        var patchedFillText = function(text, x, y) {
+          if (inDragHint && yShift !== 0) {
+            return origFillText(text, x, y + yShift);
+          }
+          return origFillText(text, x, y);
+        };
+        ctx.fillText = patchedFillText;
+      })();
+
       // Safety-net click interceptor for any edition links we might have missed
       // in server-side rewriting. Catches clicks in capture phase.
       document.addEventListener("click", function(e) {

@@ -2734,3 +2734,8 @@
 - [x] Removed redundant non-is-dif overrides (now handled by global rules)
 - [x] Desktop only — mobile unaffected
 - [ ] Checkpoint saved
+
+## Fix: Reposition "DRAG TO EXPLORE" to top of screen on mobile (Apr 20)
+- [x] Found: drawn on canvas via drawDragHint() in jscanvas.js, py = canvasH - pillH - 22 (bottom)
+- [x] Monkey-patched canvas roundRect + fillText to shift Y to top (y=60) on mobile only
+- [ ] Checkpoint saved
