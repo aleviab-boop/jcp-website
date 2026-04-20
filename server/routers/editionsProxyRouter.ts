@@ -2171,6 +2171,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
+              // Add tap-to-advance on mobile: clicking image advances to next sub-section
+              if (window.innerWidth <= 991) {
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function(e) {
+                  e.stopPropagation();
+                  // Find the parent .model-swiper (sub-sections container)
+                  var drawer = pane.closest('.modal-wrapper');
+                  if (drawer) {
+                    var parentSwiper = drawer.querySelector('.model-swiper');
+                    if (parentSwiper) {
+                      var nextArrow = parentSwiper.querySelector('.w-next');
+                      if (nextArrow) nextArrow.click();
+                    }
+                  }
+                });
+              }
               imgWrapper.appendChild(img);
             });
           });
@@ -2191,6 +2207,33 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           setTimeout(injectImages, 500);
         });
         sfObserver.observe(document.body, { childList: true, subtree: true });
+        
+        // Add tap-to-advance handler for already-injected images
+        function addTapHandlers() {
+          if (window.innerWidth > 991) return; // Desktop: skip
+          var images = document.querySelectorAll('.jcp-storefront-static-img');
+          images.forEach(function(img) {
+            if (img.hasListener) return; // Skip if already attached
+            img.hasListener = true;
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', function(e) {
+              e.stopPropagation();
+              var pane = img.closest('.w-tab-pane');
+              if (pane) {
+                var drawer = pane.closest('.modal-wrapper');
+                if (drawer) {
+                  var parentSwiper = drawer.querySelector('.model-swiper');
+                  if (parentSwiper) {
+                    var nextArrow = parentSwiper.querySelector('.w-next');
+                    if (nextArrow) nextArrow.click();
+                  }
+                }
+              }
+            });
+          });
+        }
+        setTimeout(addTapHandlers, 1500);
+        setTimeout(addTapHandlers, 3500);
       })();
 
       // ── PAYMENTS DRAWER: Mobile static image injection ──
@@ -2246,6 +2289,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
+              // Add tap-to-advance on mobile: clicking image advances to next sub-section
+              if (window.innerWidth <= 991) {
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function(e) {
+                  e.stopPropagation();
+                  // Find the parent .model-swiper (sub-sections container)
+                  var drawer = pane.closest('.modal-wrapper');
+                  if (drawer) {
+                    var parentSwiper = drawer.querySelector('.model-swiper');
+                    if (parentSwiper) {
+                      var nextArrow = parentSwiper.querySelector('.w-next');
+                      if (nextArrow) nextArrow.click();
+                    }
+                  }
+                });
+              }
               imgWrapper.appendChild(img);
             });
           });
@@ -2309,6 +2368,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
+              // Add tap-to-advance on mobile: clicking image advances to next sub-section
+              if (window.innerWidth <= 991) {
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function(e) {
+                  e.stopPropagation();
+                  // Find the parent .model-swiper (sub-sections container)
+                  var drawer = pane.closest('.modal-wrapper');
+                  if (drawer) {
+                    var parentSwiper = drawer.querySelector('.model-swiper');
+                    if (parentSwiper) {
+                      var nextArrow = parentSwiper.querySelector('.w-next');
+                      if (nextArrow) nextArrow.click();
+                    }
+                  }
+                });
+              }
               imgWrapper.appendChild(img);
             });
           });
@@ -2361,6 +2436,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
+              // Add tap-to-advance on mobile: clicking image advances to next sub-section
+              if (window.innerWidth <= 991) {
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function(e) {
+                  e.stopPropagation();
+                  // Find the parent .model-swiper (sub-sections container)
+                  var drawer = pane.closest('.modal-wrapper');
+                  if (drawer) {
+                    var parentSwiper = drawer.querySelector('.model-swiper');
+                    if (parentSwiper) {
+                      var nextArrow = parentSwiper.querySelector('.w-next');
+                      if (nextArrow) nextArrow.click();
+                    }
+                  }
+                });
+              }
               imgWrapper.appendChild(img);
             });
           });
@@ -2408,6 +2499,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
+              // Add tap-to-advance on mobile: clicking image advances to next sub-section
+              if (window.innerWidth <= 991) {
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function(e) {
+                  e.stopPropagation();
+                  // Find the parent .model-swiper (sub-sections container)
+                  var drawer = pane.closest('.modal-wrapper');
+                  if (drawer) {
+                    var parentSwiper = drawer.querySelector('.model-swiper');
+                    if (parentSwiper) {
+                      var nextArrow = parentSwiper.querySelector('.w-next');
+                      if (nextArrow) nextArrow.click();
+                    }
+                  }
+                });
+              }
               imgWrapper.appendChild(img);
             });
           });
@@ -2449,6 +2556,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
+              // Add tap-to-advance on mobile: clicking image advances to next sub-section
+              if (window.innerWidth <= 991) {
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function(e) {
+                  e.stopPropagation();
+                  // Find the parent .model-swiper (sub-sections container)
+                  var drawer = pane.closest('.modal-wrapper');
+                  if (drawer) {
+                    var parentSwiper = drawer.querySelector('.model-swiper');
+                    if (parentSwiper) {
+                      var nextArrow = parentSwiper.querySelector('.w-next');
+                      if (nextArrow) nextArrow.click();
+                    }
+                  }
+                });
+              }
               imgWrapper.appendChild(img);
             });
           });

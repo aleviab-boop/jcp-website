@@ -2749,7 +2749,8 @@
 - [ ] Checkpoint saved
 
 
-## Editions 2026 Auto-Advance Sub-Sections (Apr 21)
+### Editions 2026 Auto-Advance Sub-Sections (Apr 21)
 - [x] Fixed auto-advance logic to hook into drawer open event instead of page load
 - [x] This ensures the drawer content is available in the DOM before setting up observers
 - [x] Auto-advance now works for all 6 drawers (Storefront, Payments, Intelligence, Security, Build, Engagement)
+- [x] Add tap-to-advance on mobile: clicking image advances to next card (all 6 drawers)
