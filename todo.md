@@ -236,6 +236,10 @@
 - [ ] Test: parse real CSV → preview email shows correct metrics → send test email
 - [ ] TypeScript 0 errors, all tests pass, checkpoint saved
 
+## Left-Tap Navigation Bug in Editions 2026
+- [x] Fix left-tap navigation not working consistently across all 6 Editions 2026 drawers on mobile
+- [x] Fix API-First Tool and No-Code Tool reversed layout on mobile (image top, text bottom — should be text top, image bottom)
+
 ## Newsletter CSV Parser Fix (Real Format)
 - [x] Fetched real Tira_Standard_Dashboard-Prod.csv from user (47 rows, 12 cols)
 - [x] Inspected all sections: Order Summary (rows 2-5), Order Wise (6-11), Bag Wise (12-16), Source Wise (17-21), MTD (22-46)
@@ -2760,3 +2764,4 @@
 - [x] Added tap-to-advance on mobile images (all 6 drawers)
 - [x] Fixed image injection to run when drawer opens
 - [x] Reset drawer to first card when opening (prevent random/abrupt starts)
+- [x] Fix static images black gaps on left/right — make images fill edge-to-edge on mobile

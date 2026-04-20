@@ -509,7 +509,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: contain !important;
+          object-fit: cover !important;
           object-position: center !important;
           position: absolute !important;
           inset: 0 !important;
@@ -544,7 +544,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: contain !important;
+          object-fit: cover !important;
           object-position: center !important;
           position: absolute !important;
           inset: 0 !important;
@@ -574,7 +574,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: contain !important;
+          object-fit: cover !important;
           object-position: center !important;
           position: absolute !important;
           inset: 0 !important;
@@ -602,7 +602,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: contain !important;
+          object-fit: cover !important;
           object-position: center !important;
           position: absolute !important;
           inset: 0 !important;
@@ -630,7 +630,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: contain !important;
+          object-fit: cover !important;
           object-position: center !important;
           position: absolute !important;
           inset: 0 !important;
@@ -658,7 +658,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: contain !important;
+          object-fit: cover !important;
           object-position: center !important;
           position: absolute !important;
           inset: 0 !important;
@@ -726,6 +726,18 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       }
 
       @media screen and (max-width: 479px) {
+        /* CRITICAL: Override Webflow's phone-specific display:grid + column-reverse
+           which puts image on top and text below. Force flex column (text top, image below)
+           for ALL drawer panes. Webflow's shared CSS has:
+             .tabs-content_wrapper { display:grid; flex-flow:column-reverse wrap; }
+             .tabs-content_wrapper.is-dif { flex-flow:column-reverse wrap; display:flex; }
+           at @media (max-width:479px). Our override must win via higher specificity. */
+        #modelDrawerWrap .tabs-content_wrapper,
+        #modelDrawerWrap .tabs-content_wrapper.is-dif {
+          display: flex !important;
+          flex-direction: column !important;
+          flex-flow: column nowrap !important;
+        }
         .tab_img-wrapper {
           height: 45dvh !important;
         }
@@ -2113,6 +2125,47 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         requestAnimationFrame(animate);
       })();
 
+      // ── GLOBAL TAP HANDLER for mobile static images ──
+      // Uses the currently-active tab (w--current) at tap time instead of
+      // a closure-captured pane reference, making it robust against autoplay.
+      window._jcpHandleTap = function(img, tapX) {
+        var rect = img.getBoundingClientRect();
+        var relX = tapX - rect.left;
+        var isRight = relX > rect.width / 2;
+        var slide = img.closest('.swiper-slide');
+        if (!slide) return;
+        var tabLinks = Array.from(slide.querySelectorAll('.w-tab-link'));
+        // Find the currently active tab link
+        var currentIdx = -1;
+        tabLinks.forEach(function(link, i) {
+          if (link.classList.contains('w--current')) currentIdx = i;
+        });
+        if (currentIdx < 0) return; // No active tab found
+        if (isRight) {
+          if (currentIdx < tabLinks.length - 1) {
+            tabLinks[currentIdx + 1].click();
+          } else {
+            // Last tab → go to next sub-section
+            if (window._jcpTapDebounce) return;
+            window._jcpTapDebounce = true;
+            setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+            var d = img.closest('.modal-wrapper');
+            if (d) { var a = d.querySelector('.my-next'); if (a) a.click(); }
+          }
+        } else {
+          if (currentIdx > 0) {
+            tabLinks[currentIdx - 1].click();
+          } else {
+            // First tab → go to previous sub-section
+            if (window._jcpTapDebounce) return;
+            window._jcpTapDebounce = true;
+            setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+            var d2 = img.closest('.modal-wrapper');
+            if (d2) { var a2 = d2.querySelector('.my-prev'); if (a2) a2.click(); }
+          }
+        }
+      };
+
       // ── STOREFRONT DRAWER: Inject static images on mobile ──
       // On mobile (<=991px), replace Lottie/video content in the Storefront drawer
       // (first .modal-wrapper in #modelDrawerWrap) with user-provided static PNGs.
@@ -2171,48 +2224,17 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
-              // Add tap-to-advance on mobile: clicking image advances to next sub-section
+              // Add tap-to-advance on mobile
               if (window.innerWidth <= 991) {
-                // Left/right tap: use touchend for mobile, click for desktop fallback
                 img.style.cursor = 'pointer';
-                function handleTap(tapX) {
-                  var rect = img.getBoundingClientRect();
-                  var relX = tapX - rect.left;
-                  var isRight = relX > rect.width / 2;
-                  var slide = pane.closest('.swiper-slide');
-                  if (!slide) return;
-                  var allPanes = slide.querySelectorAll('.w-tab-pane');
-                  var tabLinks = slide.querySelectorAll('.w-tab-link');
-                  var myIdx = -1;
-                  allPanes.forEach(function(p, i) { if (p === pane) myIdx = i; });
-                  if (isRight) {
-                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) { tabLinks[myIdx + 1].click(); }
-                    else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var d = pane.closest('.modal-wrapper');
-                      if (d) { var a = d.querySelector('.my-next'); if (a) a.click(); }
-                    }
-                  } else {
-                    if (myIdx > 0) { tabLinks[myIdx - 1].click(); }
-                    else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var d2 = pane.closest('.modal-wrapper');
-                      if (d2) { var a2 = d2.querySelector('.my-prev'); if (a2) a2.click(); }
-                    }
-                  }
-                }
                 img.addEventListener('touchend', function(e) {
                   e.stopPropagation(); e.preventDefault();
                   var touch = e.changedTouches[0];
-                  if (touch) handleTap(touch.clientX);
+                  if (touch) window._jcpHandleTap(img, touch.clientX);
                 });
                 img.addEventListener('click', function(e) {
                   e.stopPropagation(); e.preventDefault();
-                  handleTap(e.clientX);
+                  window._jcpHandleTap(img, e.clientX);
                 });
               }
               imgWrapper.appendChild(img);
@@ -2269,44 +2291,15 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             if (img.hasListener) return;
             img.hasListener = true;
             img.style.cursor = 'pointer';
-            var pane = img.closest('.w-tab-pane');
-            if (!pane) return;
-            function handleTap(tapX) {
-              var rect = img.getBoundingClientRect();
-              var relX = tapX - rect.left;
-              var isRight = relX > rect.width / 2;
-              var slide = pane.closest('.swiper-slide');
-              if (!slide) return;
-              var allPanes = slide.querySelectorAll('.w-tab-pane');
-              var tabLinks = slide.querySelectorAll('.w-tab-link');
-              var myIdx = -1;
-              allPanes.forEach(function(p, i) { if (p === pane) myIdx = i; });
-              if (isRight) {
-                if (myIdx >= 0 && myIdx < tabLinks.length - 1) { tabLinks[myIdx + 1].click(); }
-                else {
-                  if (window._jcpTapDebounce) return;
-                  window._jcpTapDebounce = true;
-                  setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                  var d = pane.closest('.modal-wrapper');
-                  if (d) { var a = d.querySelector('.my-next'); if (a) a.click(); }
-                }
-              } else {
-                if (myIdx > 0) { tabLinks[myIdx - 1].click(); }
-                else {
-                  if (window._jcpTapDebounce) return;
-                  window._jcpTapDebounce = true;
-                  setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                  var d2 = pane.closest('.modal-wrapper');
-                  if (d2) { var a2 = d2.querySelector('.my-prev'); if (a2) a2.click(); }
-                }
-              }
-            }
             img.addEventListener('touchend', function(e) {
               e.stopPropagation(); e.preventDefault();
               var touch = e.changedTouches[0];
-              if (touch) handleTap(touch.clientX);
+              if (touch) window._jcpHandleTap(img, touch.clientX);
             });
-            img.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); handleTap(e.clientX); });
+            img.addEventListener('click', function(e) {
+              e.stopPropagation(); e.preventDefault();
+              window._jcpHandleTap(img, e.clientX);
+            });
           });
         }
         setTimeout(addTapHandlers, 1500);
@@ -2366,48 +2359,17 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
-              // Add tap-to-advance on mobile: clicking image advances to next sub-section
+              // Add tap-to-advance on mobile
               if (window.innerWidth <= 991) {
-                // Left/right tap: use touchend for mobile, click for desktop fallback
                 img.style.cursor = 'pointer';
-                function handleTap(tapX) {
-                  var rect = img.getBoundingClientRect();
-                  var relX = tapX - rect.left;
-                  var isRight = relX > rect.width / 2;
-                  var slide = pane.closest('.swiper-slide');
-                  if (!slide) return;
-                  var allPanes = slide.querySelectorAll('.w-tab-pane');
-                  var tabLinks = slide.querySelectorAll('.w-tab-link');
-                  var myIdx = -1;
-                  allPanes.forEach(function(p, i) { if (p === pane) myIdx = i; });
-                  if (isRight) {
-                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) { tabLinks[myIdx + 1].click(); }
-                    else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var d = pane.closest('.modal-wrapper');
-                      if (d) { var a = d.querySelector('.my-next'); if (a) a.click(); }
-                    }
-                  } else {
-                    if (myIdx > 0) { tabLinks[myIdx - 1].click(); }
-                    else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var d2 = pane.closest('.modal-wrapper');
-                      if (d2) { var a2 = d2.querySelector('.my-prev'); if (a2) a2.click(); }
-                    }
-                  }
-                }
                 img.addEventListener('touchend', function(e) {
                   e.stopPropagation(); e.preventDefault();
                   var touch = e.changedTouches[0];
-                  if (touch) handleTap(touch.clientX);
+                  if (touch) window._jcpHandleTap(img, touch.clientX);
                 });
                 img.addEventListener('click', function(e) {
                   e.stopPropagation(); e.preventDefault();
-                  handleTap(e.clientX);
+                  window._jcpHandleTap(img, e.clientX);
                 });
               }
               imgWrapper.appendChild(img);
@@ -2473,48 +2435,17 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
-              // Add tap-to-advance on mobile: clicking image advances to next sub-section
+              // Add tap-to-advance on mobile
               if (window.innerWidth <= 991) {
-                // Left/right tap: use touchend for mobile, click for desktop fallback
                 img.style.cursor = 'pointer';
-                function handleTap(tapX) {
-                  var rect = img.getBoundingClientRect();
-                  var relX = tapX - rect.left;
-                  var isRight = relX > rect.width / 2;
-                  var slide = pane.closest('.swiper-slide');
-                  if (!slide) return;
-                  var allPanes = slide.querySelectorAll('.w-tab-pane');
-                  var tabLinks = slide.querySelectorAll('.w-tab-link');
-                  var myIdx = -1;
-                  allPanes.forEach(function(p, i) { if (p === pane) myIdx = i; });
-                  if (isRight) {
-                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) { tabLinks[myIdx + 1].click(); }
-                    else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var d = pane.closest('.modal-wrapper');
-                      if (d) { var a = d.querySelector('.my-next'); if (a) a.click(); }
-                    }
-                  } else {
-                    if (myIdx > 0) { tabLinks[myIdx - 1].click(); }
-                    else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var d2 = pane.closest('.modal-wrapper');
-                      if (d2) { var a2 = d2.querySelector('.my-prev'); if (a2) a2.click(); }
-                    }
-                  }
-                }
                 img.addEventListener('touchend', function(e) {
                   e.stopPropagation(); e.preventDefault();
                   var touch = e.changedTouches[0];
-                  if (touch) handleTap(touch.clientX);
+                  if (touch) window._jcpHandleTap(img, touch.clientX);
                 });
                 img.addEventListener('click', function(e) {
                   e.stopPropagation(); e.preventDefault();
-                  handleTap(e.clientX);
+                  window._jcpHandleTap(img, e.clientX);
                 });
               }
               imgWrapper.appendChild(img);
@@ -2569,48 +2500,17 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
-              // Add tap-to-advance on mobile: clicking image advances to next sub-section
+              // Add tap-to-advance on mobile
               if (window.innerWidth <= 991) {
-                // Left/right tap: use touchend for mobile, click for desktop fallback
                 img.style.cursor = 'pointer';
-                function handleTap(tapX) {
-                  var rect = img.getBoundingClientRect();
-                  var relX = tapX - rect.left;
-                  var isRight = relX > rect.width / 2;
-                  var slide = pane.closest('.swiper-slide');
-                  if (!slide) return;
-                  var allPanes = slide.querySelectorAll('.w-tab-pane');
-                  var tabLinks = slide.querySelectorAll('.w-tab-link');
-                  var myIdx = -1;
-                  allPanes.forEach(function(p, i) { if (p === pane) myIdx = i; });
-                  if (isRight) {
-                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) { tabLinks[myIdx + 1].click(); }
-                    else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var d = pane.closest('.modal-wrapper');
-                      if (d) { var a = d.querySelector('.my-next'); if (a) a.click(); }
-                    }
-                  } else {
-                    if (myIdx > 0) { tabLinks[myIdx - 1].click(); }
-                    else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var d2 = pane.closest('.modal-wrapper');
-                      if (d2) { var a2 = d2.querySelector('.my-prev'); if (a2) a2.click(); }
-                    }
-                  }
-                }
                 img.addEventListener('touchend', function(e) {
                   e.stopPropagation(); e.preventDefault();
                   var touch = e.changedTouches[0];
-                  if (touch) handleTap(touch.clientX);
+                  if (touch) window._jcpHandleTap(img, touch.clientX);
                 });
                 img.addEventListener('click', function(e) {
                   e.stopPropagation(); e.preventDefault();
-                  handleTap(e.clientX);
+                  window._jcpHandleTap(img, e.clientX);
                 });
               }
               imgWrapper.appendChild(img);
@@ -2660,48 +2560,17 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
-              // Add tap-to-advance on mobile: clicking image advances to next sub-section
+              // Add tap-to-advance on mobile
               if (window.innerWidth <= 991) {
-                // Left/right tap: use touchend for mobile, click for desktop fallback
                 img.style.cursor = 'pointer';
-                function handleTap(tapX) {
-                  var rect = img.getBoundingClientRect();
-                  var relX = tapX - rect.left;
-                  var isRight = relX > rect.width / 2;
-                  var slide = pane.closest('.swiper-slide');
-                  if (!slide) return;
-                  var allPanes = slide.querySelectorAll('.w-tab-pane');
-                  var tabLinks = slide.querySelectorAll('.w-tab-link');
-                  var myIdx = -1;
-                  allPanes.forEach(function(p, i) { if (p === pane) myIdx = i; });
-                  if (isRight) {
-                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) { tabLinks[myIdx + 1].click(); }
-                    else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var d = pane.closest('.modal-wrapper');
-                      if (d) { var a = d.querySelector('.my-next'); if (a) a.click(); }
-                    }
-                  } else {
-                    if (myIdx > 0) { tabLinks[myIdx - 1].click(); }
-                    else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var d2 = pane.closest('.modal-wrapper');
-                      if (d2) { var a2 = d2.querySelector('.my-prev'); if (a2) a2.click(); }
-                    }
-                  }
-                }
                 img.addEventListener('touchend', function(e) {
                   e.stopPropagation(); e.preventDefault();
                   var touch = e.changedTouches[0];
-                  if (touch) handleTap(touch.clientX);
+                  if (touch) window._jcpHandleTap(img, touch.clientX);
                 });
                 img.addEventListener('click', function(e) {
                   e.stopPropagation(); e.preventDefault();
-                  handleTap(e.clientX);
+                  window._jcpHandleTap(img, e.clientX);
                 });
               }
               imgWrapper.appendChild(img);
@@ -2745,48 +2614,17 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
-              // Add tap-to-advance on mobile: clicking image advances to next sub-section
+              // Add tap-to-advance on mobile
               if (window.innerWidth <= 991) {
-                // Left/right tap: use touchend for mobile, click for desktop fallback
                 img.style.cursor = 'pointer';
-                function handleTap(tapX) {
-                  var rect = img.getBoundingClientRect();
-                  var relX = tapX - rect.left;
-                  var isRight = relX > rect.width / 2;
-                  var slide = pane.closest('.swiper-slide');
-                  if (!slide) return;
-                  var allPanes = slide.querySelectorAll('.w-tab-pane');
-                  var tabLinks = slide.querySelectorAll('.w-tab-link');
-                  var myIdx = -1;
-                  allPanes.forEach(function(p, i) { if (p === pane) myIdx = i; });
-                  if (isRight) {
-                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) { tabLinks[myIdx + 1].click(); }
-                    else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var d = pane.closest('.modal-wrapper');
-                      if (d) { var a = d.querySelector('.my-next'); if (a) a.click(); }
-                    }
-                  } else {
-                    if (myIdx > 0) { tabLinks[myIdx - 1].click(); }
-                    else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var d2 = pane.closest('.modal-wrapper');
-                      if (d2) { var a2 = d2.querySelector('.my-prev'); if (a2) a2.click(); }
-                    }
-                  }
-                }
                 img.addEventListener('touchend', function(e) {
                   e.stopPropagation(); e.preventDefault();
                   var touch = e.changedTouches[0];
-                  if (touch) handleTap(touch.clientX);
+                  if (touch) window._jcpHandleTap(img, touch.clientX);
                 });
                 img.addEventListener('click', function(e) {
                   e.stopPropagation(); e.preventDefault();
-                  handleTap(e.clientX);
+                  window._jcpHandleTap(img, e.clientX);
                 });
               }
               imgWrapper.appendChild(img);
