@@ -2819,80 +2819,133 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       // AUTO-ADVANCE SUB-SECTIONS: Move to next sub-section when last tab finishes
       (function setupAutoAdvanceSubsections() {
         function setupDrawerAutoAdvance(drawer) {
-          var parentSwiper = drawer.querySelector('.model-swiper');
-          if (!parentSwiper) return;
-          
-          var subSections = parentSwiper.querySelectorAll(':scope > .swiper-wrapper > .swiper-slide');
-          if (subSections.length === 0) return;
-          
-          subSections.forEach(function(subSection, subIdx) {
-            var childSwiper = subSection.querySelector('.swiper');
-            if (!childSwiper) return;
-            
-            var tabs = childSwiper.querySelectorAll(':scope > .swiper-wrapper > .swiper-slide');
-            if (tabs.length === 0) return;
-            
-            var lastTab = tabs[tabs.length - 1];
-            var hasTriggered = false;
-            
-            var observer = new MutationObserver(function(mutations) {
-              if (hasTriggered) return;
-              var isLastTabActive = lastTab.classList.contains('swiper-slide-active');
-              if (!isLastTabActive) { hasTriggered = false; return; }
-              
-              hasTriggered = true;
-              var video = lastTab.querySelector('video');
-              var lottie = lastTab.querySelector('[class*="lottie-animation"]');
-              
-              if (video && video.duration) {
-                var onVideoEnd = function() {
-                  video.removeEventListener('ended', onVideoEnd);
-                  var nextArrow = drawer.querySelector('.my-next');
-                  if (nextArrow) setTimeout(function() { nextArrow.click(); }, 300);
-                };
-                if (!video.paused || video.currentTime > 0) {
-                  video.addEventListener('ended', onVideoEnd);
-                } else {
-                  var onPlay = function() {
-                    video.removeEventListener('play', onPlay);
-                    video.addEventListener('ended', onVideoEnd);
-                  };
-                  video.addEventListener('play', onPlay);
-                }
-              } else if (lottie) {
-                setTimeout(function() {
-                  var nextArrow = drawer.querySelector('.my-next');
-                  if (nextArrow) nextArrow.click();
-                }, 4000);
+          // Find all swiper-slides (sub-sections) inside this drawer
+          var slides = drawer.querySelectorAll('.model-swiper .swiper-slide');
+          if (slides.length === 0) return;
+
+          slides.forEach(function(slide) {
+            // Each slide has a .w-tabs with .w-tab-link elements
+            var tabMenu = slide.querySelector('.w-tab-menu');
+            if (!tabMenu) return;
+            var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+            if (tabLinks.length === 0) return;
+
+            var lastTabLink = tabLinks[tabLinks.length - 1];
+            var _advanceTimer = null;
+            var _hasAdvanced = false;
+
+            // Watch the tab menu for class changes on tab links
+            var obs = new MutationObserver(function() {
+              // Check if the last tab link is now current
+              if (!lastTabLink.classList.contains('w--current')) {
+                // Not on last tab — reset
+                _hasAdvanced = false;
+                if (_advanceTimer) { clearTimeout(_advanceTimer); _advanceTimer = null; }
+                return;
               }
+              if (_hasAdvanced) return;
+
+              // Last tab is active. Watch its progress bar (.tab-bar) width.
+              // The Webflow autoplay fills the bar over ~5s. When it reaches 100%,
+              // the autoplay would normally loop back to tab 1. Instead, we advance.
+              var tabBar = lastTabLink.querySelector('.tab-bar');
+              if (!tabBar) {
+                // No progress bar — just wait a fixed duration then advance
+                _advanceTimer = setTimeout(function() {
+                  if (_hasAdvanced) return;
+                  _hasAdvanced = true;
+                  var nextBtn = drawer.querySelector('.my-next');
+                  if (nextBtn) nextBtn.click();
+                }, 5000);
+                return;
+              }
+
+              // Poll the tab-bar width to detect when progress completes
+              var pollCount = 0;
+              var maxPolls = 120; // 120 * 100ms = 12s max
+              var prevWidth = 0;
+              var stableCount = 0;
+
+              function pollProgress() {
+                if (_hasAdvanced) return;
+                pollCount++;
+                if (pollCount > maxPolls) return;
+
+                // If user navigated away from last tab, abort
+                if (!lastTabLink.classList.contains('w--current')) {
+                  _hasAdvanced = false;
+                  return;
+                }
+
+                var barRect = tabBar.getBoundingClientRect();
+                var wrapRect = tabBar.parentElement ? tabBar.parentElement.getBoundingClientRect() : null;
+                var pct = 0;
+                if (wrapRect && wrapRect.width > 0) {
+                  pct = (barRect.width / wrapRect.width) * 100;
+                }
+
+                // Check if bar is nearly full (>= 95%)
+                if (pct >= 95) {
+                  _hasAdvanced = true;
+                  // Small delay so the visual fills completely
+                  setTimeout(function() {
+                    var nextBtn = drawer.querySelector('.my-next');
+                    if (nextBtn) nextBtn.click();
+                  }, 500);
+                  return;
+                }
+
+                // Check if bar width stopped growing (animation ended or reset)
+                if (Math.abs(barRect.width - prevWidth) < 0.5) {
+                  stableCount++;
+                  // If stable for 1s and we're past 80%, consider it done
+                  if (stableCount > 10 && pct > 80) {
+                    _hasAdvanced = true;
+                    setTimeout(function() {
+                      var nextBtn = drawer.querySelector('.my-next');
+                      if (nextBtn) nextBtn.click();
+                    }, 500);
+                    return;
+                  }
+                } else {
+                  stableCount = 0;
+                }
+                prevWidth = barRect.width;
+
+                setTimeout(pollProgress, 100);
+              }
+
+              // Start polling after a short delay to let the bar animation begin
+              setTimeout(pollProgress, 300);
             });
-            
-            observer.observe(lastTab, { attributes: true, attributeFilter: ['class'] });
+
+            // Observe class changes on all tab links (subtree covers children)
+            obs.observe(tabMenu, { attributes: true, attributeFilter: ['class'], subtree: true });
           });
         }
-        
+
         // Watch for drawer open (is-open class added)
         var drawerWrap = document.getElementById('modelDrawerWrap');
         if (!drawerWrap) return;
-        
+
         var drawerObserver = new MutationObserver(function(mutations) {
           mutations.forEach(function(mutation) {
             if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
               var drawer = mutation.target;
               if (drawer.classList.contains('is-open')) {
                 // Drawer just opened, set up auto-advance
-                setTimeout(function() { setupDrawerAutoAdvance(drawer); }, 500);
+                setTimeout(function() { setupDrawerAutoAdvance(drawer); }, 1000);
               }
             }
           });
         });
-        
+
         var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
         drawers.forEach(function(drawer) {
           drawerObserver.observe(drawer, { attributes: true, attributeFilter: ['class'] });
           // Also set up for already-open drawers
           if (drawer.classList.contains('is-open')) {
-            setTimeout(function() { setupDrawerAutoAdvance(drawer); }, 500);
+            setTimeout(function() { setupDrawerAutoAdvance(drawer); }, 1000);
           }
         });
       })();

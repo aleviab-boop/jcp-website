@@ -2769,3 +2769,4 @@
 - [x] Fix section-skipping on tap navigation — added 400ms cooldown to prevent double-fire from touchend+click
 - [x] Closing drawer on desktop should stay on Editions 2026 close-up page, not redirect to homepage
 - [x] Make bounding box areas clickable to reopen drawers after closing
+- [x] Auto-advance to next sub-section when last tab/card in a sub-section finishes its autoplay cycle
