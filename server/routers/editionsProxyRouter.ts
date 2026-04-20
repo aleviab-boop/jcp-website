@@ -2176,11 +2176,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Find the parent .model-swiper (sub-sections container)
-                  var drawer = pane.closest('.modal-wrapper');
-                  if (drawer) {
-                    var parentSwiper = drawer.querySelector('.model-swiper');
-                    if (parentSwiper) {
+                  // Find the current tab's menu and click the next tab
+                  var slide = pane.closest('.swiper-slide');
+                  if (!slide) return;
+                  var tabMenu = slide.querySelector('.w-tab-menu');
+                  if (!tabMenu) return;
+                  var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+                  var currentIdx = -1;
+                  tabLinks.forEach(function(link, idx) {
+                    if (link.classList.contains('w--current')) currentIdx = idx;
+                  });
+                  if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
+                    tabLinks[currentIdx + 1].click();
+                  } else {
+                    // Last tab: move to next sub-section
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
                       var nextArrow = drawer.querySelector('.my-next');
                       if (nextArrow) nextArrow.click();
                     }
@@ -2244,14 +2255,23 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             img.addEventListener('click', function(e) {
               e.stopPropagation();
               var pane = img.closest('.w-tab-pane');
-              if (pane) {
+              if (!pane) return;
+              var slide = pane.closest('.swiper-slide');
+              if (!slide) return;
+              var tabMenu = slide.querySelector('.w-tab-menu');
+              if (!tabMenu) return;
+              var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+              var currentIdx = -1;
+              tabLinks.forEach(function(link, idx) {
+                if (link.classList.contains('w--current')) currentIdx = idx;
+              });
+              if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
+                tabLinks[currentIdx + 1].click();
+              } else {
                 var drawer = pane.closest('.modal-wrapper');
                 if (drawer) {
-                  var parentSwiper = drawer.querySelector('.model-swiper');
-                  if (parentSwiper) {
-                    var nextArrow = drawer.querySelector('.my-next');
-                    if (nextArrow) nextArrow.click();
-                  }
+                  var nextArrow = drawer.querySelector('.my-next');
+                  if (nextArrow) nextArrow.click();
                 }
               }
             });
@@ -2319,11 +2339,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Find the parent .model-swiper (sub-sections container)
-                  var drawer = pane.closest('.modal-wrapper');
-                  if (drawer) {
-                    var parentSwiper = drawer.querySelector('.model-swiper');
-                    if (parentSwiper) {
+                  // Find the current tab's menu and click the next tab
+                  var slide = pane.closest('.swiper-slide');
+                  if (!slide) return;
+                  var tabMenu = slide.querySelector('.w-tab-menu');
+                  if (!tabMenu) return;
+                  var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+                  var currentIdx = -1;
+                  tabLinks.forEach(function(link, idx) {
+                    if (link.classList.contains('w--current')) currentIdx = idx;
+                  });
+                  if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
+                    tabLinks[currentIdx + 1].click();
+                  } else {
+                    // Last tab: move to next sub-section
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
                       var nextArrow = drawer.querySelector('.my-next');
                       if (nextArrow) nextArrow.click();
                     }
@@ -2398,11 +2429,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Find the parent .model-swiper (sub-sections container)
-                  var drawer = pane.closest('.modal-wrapper');
-                  if (drawer) {
-                    var parentSwiper = drawer.querySelector('.model-swiper');
-                    if (parentSwiper) {
+                  // Find the current tab's menu and click the next tab
+                  var slide = pane.closest('.swiper-slide');
+                  if (!slide) return;
+                  var tabMenu = slide.querySelector('.w-tab-menu');
+                  if (!tabMenu) return;
+                  var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+                  var currentIdx = -1;
+                  tabLinks.forEach(function(link, idx) {
+                    if (link.classList.contains('w--current')) currentIdx = idx;
+                  });
+                  if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
+                    tabLinks[currentIdx + 1].click();
+                  } else {
+                    // Last tab: move to next sub-section
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
                       var nextArrow = drawer.querySelector('.my-next');
                       if (nextArrow) nextArrow.click();
                     }
@@ -2466,11 +2508,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Find the parent .model-swiper (sub-sections container)
-                  var drawer = pane.closest('.modal-wrapper');
-                  if (drawer) {
-                    var parentSwiper = drawer.querySelector('.model-swiper');
-                    if (parentSwiper) {
+                  // Find the current tab's menu and click the next tab
+                  var slide = pane.closest('.swiper-slide');
+                  if (!slide) return;
+                  var tabMenu = slide.querySelector('.w-tab-menu');
+                  if (!tabMenu) return;
+                  var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+                  var currentIdx = -1;
+                  tabLinks.forEach(function(link, idx) {
+                    if (link.classList.contains('w--current')) currentIdx = idx;
+                  });
+                  if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
+                    tabLinks[currentIdx + 1].click();
+                  } else {
+                    // Last tab: move to next sub-section
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
                       var nextArrow = drawer.querySelector('.my-next');
                       if (nextArrow) nextArrow.click();
                     }
@@ -2529,11 +2582,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Find the parent .model-swiper (sub-sections container)
-                  var drawer = pane.closest('.modal-wrapper');
-                  if (drawer) {
-                    var parentSwiper = drawer.querySelector('.model-swiper');
-                    if (parentSwiper) {
+                  // Find the current tab's menu and click the next tab
+                  var slide = pane.closest('.swiper-slide');
+                  if (!slide) return;
+                  var tabMenu = slide.querySelector('.w-tab-menu');
+                  if (!tabMenu) return;
+                  var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+                  var currentIdx = -1;
+                  tabLinks.forEach(function(link, idx) {
+                    if (link.classList.contains('w--current')) currentIdx = idx;
+                  });
+                  if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
+                    tabLinks[currentIdx + 1].click();
+                  } else {
+                    // Last tab: move to next sub-section
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
                       var nextArrow = drawer.querySelector('.my-next');
                       if (nextArrow) nextArrow.click();
                     }
@@ -2586,11 +2650,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Find the parent .model-swiper (sub-sections container)
-                  var drawer = pane.closest('.modal-wrapper');
-                  if (drawer) {
-                    var parentSwiper = drawer.querySelector('.model-swiper');
-                    if (parentSwiper) {
+                  // Find the current tab's menu and click the next tab
+                  var slide = pane.closest('.swiper-slide');
+                  if (!slide) return;
+                  var tabMenu = slide.querySelector('.w-tab-menu');
+                  if (!tabMenu) return;
+                  var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+                  var currentIdx = -1;
+                  tabLinks.forEach(function(link, idx) {
+                    if (link.classList.contains('w--current')) currentIdx = idx;
+                  });
+                  if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
+                    tabLinks[currentIdx + 1].click();
+                  } else {
+                    // Last tab: move to next sub-section
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
                       var nextArrow = drawer.querySelector('.my-next');
                       if (nextArrow) nextArrow.click();
                     }
