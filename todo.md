@@ -2640,3 +2640,12 @@
 - [x] All 122 tests passing (13 files)
 - [x] Prepared comprehensive Webflow developer task list (14 items across 4 priority levels)
 - [x] Checkpoint saved
+
+## Editions 2026 — Fix Building Blocks Slide Mobile Layout (Apr 20)
+- [x] Identified: Building Blocks is in .tabs-content_wrapper.is-dif with mobile Lottie 393x542 (portrait)
+- [x] Added CSS: .tabs-content_wrapper.is-dif .tab_img-wrapper with aspect-ratio:393/542, max-height:55dvh, overflow:hidden
+- [x] Lottie contained: position:absolute, inset:0, object-fit:contain within the wrapper
+- [x] Video contained: object-fit:cover within the wrapper
+- [x] CSS verified in proxied HTML output
+- [x] All 122 tests passing (13 files)
+- [x] Checkpoint saved

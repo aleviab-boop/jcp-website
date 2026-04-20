@@ -475,6 +475,37 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         .jcp-center-graphic {
           display: none !important;
         }
+
+        /* ── BUILDING BLOCKS SLIDE FIX ──
+           The .tabs-content_wrapper.is-dif slides (including Building Blocks) use
+           column layout on mobile. The Lottie (393x542, portrait) and video need
+           to be properly contained within tab_img-wrapper without overflow.
+           The Lottie is absolutely positioned over the video background. */
+        .tabs-content_wrapper.is-dif .tab_img-wrapper {
+          width: 100% !important;
+          height: auto !important;
+          aspect-ratio: 393 / 542 !important;
+          max-height: 55dvh !important;
+          overflow: hidden !important;
+          position: relative !important;
+        }
+        .tabs-content_wrapper.is-dif .lottie-animation-9.is-mobile {
+          width: 100% !important;
+          height: 100% !important;
+          position: absolute !important;
+          inset: 0 !important;
+          object-fit: contain !important;
+        }
+        .tabs-content_wrapper.is-dif .lottie-animation-9.is-mobile svg {
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: contain !important;
+        }
+        .tabs-content_wrapper.is-dif .mobile-bg-video-code.is-mobile video {
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: cover !important;
+        }
       }
 
       @media screen and (max-width: 767px) {
