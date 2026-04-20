@@ -2694,4 +2694,25 @@
 - [x] Analyze Intelligence drawer HTML structure: 3 sub-sections (Real-Time Storytelling, KPI Tracking, JioFrames+4 tabs)
 - [x] Add mobile-only CSS + JS for Intelligence drawer using data-model="intelligence" selector
 - [x] All 123 tests passing (13 test files)
+- [x] Checkpoint saved (version aba34b96)
+
+## Editions 2026 — Engagement Drawer: Mobile static images (Apr 20)
+- [x] Extract zip and upload 6 Engagement drawer images to CDN
+- [x] Analyze Engagement drawer HTML structure: 4 sub-sections, 6 tabs
+- [x] Add mobile-only CSS + JS for Engagement drawer using data-model="engagement" selector
+- [x] All 123 tests passing (13 test files)
+- [ ] Checkpoint saved
+
+## Editions 2026 — Build Drawer: Mobile static images (Apr 20)
+- [x] Extract zip and upload 9 Build drawer images to CDN
+- [x] Analyze Build drawer HTML structure: 6 sub-sections, 11 tabs (9 with images, 2 without)
+- [x] Add mobile-only CSS + JS for Build drawer using data-model="build" selector
+- [x] All 123 tests passing (13 test files)
+- [ ] Checkpoint saved
+
+## Editions 2026 — Security Drawer: Mobile static images (Apr 20)
+- [x] Extract zip and upload 4 Security drawer images to CDN
+- [x] Analyze Security drawer HTML structure: 1 sub-section, 4 tabs
+- [x] Add mobile-only CSS + JS for Security drawer using data-model="security" selector
+- [x] All 123 tests passing (13 test files)
 - [ ] Checkpoint saved

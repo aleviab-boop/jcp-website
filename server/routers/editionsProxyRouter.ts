@@ -576,6 +576,90 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           visibility: hidden !important;
         }
 
+        /* ── ENGAGEMENT DRAWER: Mobile static image replacement ── */
+        .modal-wrapper[data-model="engagement"] .tabs-content_wrapper {
+          display: flex !important;
+          flex-direction: column !important;
+          flex-flow: column nowrap !important;
+        }
+        .modal-wrapper[data-model="engagement"] .tab_img-wrapper .jcp-engagement-static-img {
+          display: block !important;
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: contain !important;
+          object-position: center !important;
+          position: absolute !important;
+          inset: 0 !important;
+          z-index: 15 !important;
+          background: #000 !important;
+        }
+        .modal-wrapper[data-model="engagement"] .tab_img-wrapper .desktop-bg-video-code,
+        .modal-wrapper[data-model="engagement"] .tab_img-wrapper .mobile-bg-video-code,
+        .modal-wrapper[data-model="engagement"] .tab_img-wrapper .lottie-animation-9,
+        .modal-wrapper[data-model="engagement"] .tab_img-wrapper .picture,
+        .modal-wrapper[data-model="engagement"] .tab_img-wrapper .picture-3,
+        .modal-wrapper[data-model="engagement"] .tab_img-wrapper video,
+        .modal-wrapper[data-model="engagement"] .tab_img-wrapper canvas {
+          display: none !important;
+          visibility: hidden !important;
+        }
+
+        /* ── BUILD DRAWER: Mobile static image replacement ── */
+        .modal-wrapper[data-model="build"] .tabs-content_wrapper {
+          display: flex !important;
+          flex-direction: column !important;
+          flex-flow: column nowrap !important;
+        }
+        .modal-wrapper[data-model="build"] .tab_img-wrapper .jcp-build-static-img {
+          display: block !important;
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: contain !important;
+          object-position: center !important;
+          position: absolute !important;
+          inset: 0 !important;
+          z-index: 15 !important;
+          background: #000 !important;
+        }
+        .modal-wrapper[data-model="build"] .tab_img-wrapper .desktop-bg-video-code,
+        .modal-wrapper[data-model="build"] .tab_img-wrapper .mobile-bg-video-code,
+        .modal-wrapper[data-model="build"] .tab_img-wrapper .lottie-animation-9,
+        .modal-wrapper[data-model="build"] .tab_img-wrapper .picture,
+        .modal-wrapper[data-model="build"] .tab_img-wrapper .picture-3,
+        .modal-wrapper[data-model="build"] .tab_img-wrapper video,
+        .modal-wrapper[data-model="build"] .tab_img-wrapper canvas {
+          display: none !important;
+          visibility: hidden !important;
+        }
+
+        /* ── SECURITY DRAWER: Mobile static image replacement ── */
+        .modal-wrapper[data-model="security"] .tabs-content_wrapper {
+          display: flex !important;
+          flex-direction: column !important;
+          flex-flow: column nowrap !important;
+        }
+        .modal-wrapper[data-model="security"] .tab_img-wrapper .jcp-security-static-img {
+          display: block !important;
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: contain !important;
+          object-position: center !important;
+          position: absolute !important;
+          inset: 0 !important;
+          z-index: 15 !important;
+          background: #000 !important;
+        }
+        .modal-wrapper[data-model="security"] .tab_img-wrapper .desktop-bg-video-code,
+        .modal-wrapper[data-model="security"] .tab_img-wrapper .mobile-bg-video-code,
+        .modal-wrapper[data-model="security"] .tab_img-wrapper .lottie-animation-9,
+        .modal-wrapper[data-model="security"] .tab_img-wrapper .picture,
+        .modal-wrapper[data-model="security"] .tab_img-wrapper .picture-3,
+        .modal-wrapper[data-model="security"] .tab_img-wrapper video,
+        .modal-wrapper[data-model="security"] .tab_img-wrapper canvas {
+          display: none !important;
+          visibility: hidden !important;
+        }
+
         /* ── BUILDING BLOCKS SLIDE FIX ──
            The .tabs-content_wrapper.is-dif slides (including Building Blocks) use
            column layout on mobile. The Lottie (393x542, portrait) and video need
@@ -2227,6 +2311,137 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           setTimeout(injectImages, 500);
         });
         intObserver.observe(document.body, { childList: true, subtree: true });
+      })();
+
+      // ── ENGAGEMENT DRAWER: Mobile static image injection ──
+      (function injectEngagementStaticImages() {
+        if (window.innerWidth > 991) return;
+        var imageMap = {
+          'Real-time Virtual Try-On': '/manus-storage/engagement-real-time-virtual-try-on_ea1554f6.png',
+          'AI skin analysis': '/manus-storage/engagement-ai-skin-analysis_b393f337.png',
+          'AI Image Generator': '/manus-storage/engagement-ai-image-generator_63692e65.png',
+          'Motion & Video Generation': '/manus-storage/engagement-motion-video-generation_d42deaeb.png',
+          'Press & Studio': '/manus-storage/engagement-press-studio_e486d24f.png',
+          'SaleAssist \u2014 Reels': '/manus-storage/engagement-saleassist-reels_c29befdf.png'
+        };
+        function injectImages() {
+          var drawer = document.querySelector('.modal-wrapper[data-model="engagement"]');
+          if (!drawer) return;
+          var swiperSlides = drawer.querySelectorAll('.swiper.model-swiper .swiper-slide');
+          swiperSlides.forEach(function(slide) {
+            var headings = slide.querySelectorAll('.tabs-heading-txt');
+            var panes = slide.querySelectorAll('.w-tab-content > .w-tab-pane');
+            headings.forEach(function(heading, idx) {
+              var headingText = heading.textContent.trim();
+              var cdnPath = imageMap[headingText];
+              if (!cdnPath) return;
+              var pane = panes[idx];
+              if (!pane) return;
+              var imgWrapper = pane.querySelector('.tab_img-wrapper');
+              if (!imgWrapper) return;
+              if (imgWrapper.querySelector('.jcp-engagement-static-img')) return;
+              var img = document.createElement('img');
+              img.className = 'jcp-engagement-static-img';
+              img.src = window.location.origin + cdnPath;
+              img.alt = headingText;
+              img.loading = 'lazy';
+              imgWrapper.appendChild(img);
+            });
+          });
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() { setTimeout(injectImages, 1000); setTimeout(injectImages, 3000); });
+        } else { setTimeout(injectImages, 1000); setTimeout(injectImages, 3000); }
+        var obs = new MutationObserver(function() { setTimeout(injectImages, 500); });
+        obs.observe(document.body, { childList: true, subtree: true });
+      })();
+
+      // ── BUILD DRAWER: Mobile static image injection ──
+      (function injectBuildStaticImages() {
+        if (window.innerWidth > 991) return;
+        var imageMap = {
+          'Tracking & Timeline': '/manus-storage/build-tracking-timeline_2bc9cb60.png',
+          'Hub & Version Control': '/manus-storage/build-hub-version-control_6ee09654.png',
+          'Visual canvas interface': '/manus-storage/build-visual-canvas-interface_83c0e728.png',
+          'Summarised run history': '/manus-storage/build-summarised-run-history_adda10ae.png',
+          'Boltic': '/manus-storage/build-boltic_ecce2ef1.png',
+          'GLAM AR': '/manus-storage/build-glam-ar_f82cdbe2.png',
+          'Glam AR': '/manus-storage/build-glam-ar_f82cdbe2.png',
+          'Self-serve integration': '/manus-storage/build-self-serve-integration_0b957a41.png',
+          'Partner onboarding': '/manus-storage/build-partner-onboarding_fdab52dc.png',
+          'Revenue sharing': '/manus-storage/build-revenue-sharing_1bd0a706.png'
+        };
+        function injectImages() {
+          var drawer = document.querySelector('.modal-wrapper[data-model="build"]');
+          if (!drawer) return;
+          var swiperSlides = drawer.querySelectorAll('.swiper.model-swiper .swiper-slide');
+          swiperSlides.forEach(function(slide) {
+            var headings = slide.querySelectorAll('.tabs-heading-txt');
+            var panes = slide.querySelectorAll('.w-tab-content > .w-tab-pane');
+            headings.forEach(function(heading, idx) {
+              var headingText = heading.textContent.trim();
+              var cdnPath = imageMap[headingText];
+              if (!cdnPath) return;
+              var pane = panes[idx];
+              if (!pane) return;
+              var imgWrapper = pane.querySelector('.tab_img-wrapper');
+              if (!imgWrapper) return;
+              if (imgWrapper.querySelector('.jcp-build-static-img')) return;
+              var img = document.createElement('img');
+              img.className = 'jcp-build-static-img';
+              img.src = window.location.origin + cdnPath;
+              img.alt = headingText;
+              img.loading = 'lazy';
+              imgWrapper.appendChild(img);
+            });
+          });
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() { setTimeout(injectImages, 1000); setTimeout(injectImages, 3000); });
+        } else { setTimeout(injectImages, 1000); setTimeout(injectImages, 3000); }
+        var obs = new MutationObserver(function() { setTimeout(injectImages, 500); });
+        obs.observe(document.body, { childList: true, subtree: true });
+      })();
+
+      // ── SECURITY DRAWER: Mobile static image injection ──
+      (function injectSecurityStaticImages() {
+        if (window.innerWidth > 991) return;
+        var imageMap = {
+          'Data Protection': '/manus-storage/security-data-protection_4047c702.png',
+          'Threat Prevention': '/manus-storage/security-threat-prevention_ead23e2f.png',
+          'Disaster Recovery': '/manus-storage/security-disaster-recovery_eef87784.png',
+          'Governance Framework': '/manus-storage/security-governance-framework_9dfaa113.png'
+        };
+        function injectImages() {
+          var drawer = document.querySelector('.modal-wrapper[data-model="security"]');
+          if (!drawer) return;
+          var swiperSlides = drawer.querySelectorAll('.swiper.model-swiper .swiper-slide');
+          swiperSlides.forEach(function(slide) {
+            var headings = slide.querySelectorAll('.tabs-heading-txt');
+            var panes = slide.querySelectorAll('.w-tab-content > .w-tab-pane');
+            headings.forEach(function(heading, idx) {
+              var headingText = heading.textContent.trim();
+              var cdnPath = imageMap[headingText];
+              if (!cdnPath) return;
+              var pane = panes[idx];
+              if (!pane) return;
+              var imgWrapper = pane.querySelector('.tab_img-wrapper');
+              if (!imgWrapper) return;
+              if (imgWrapper.querySelector('.jcp-security-static-img')) return;
+              var img = document.createElement('img');
+              img.className = 'jcp-security-static-img';
+              img.src = window.location.origin + cdnPath;
+              img.alt = headingText;
+              img.loading = 'lazy';
+              imgWrapper.appendChild(img);
+            });
+          });
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() { setTimeout(injectImages, 1000); setTimeout(injectImages, 3000); });
+        } else { setTimeout(injectImages, 1000); setTimeout(injectImages, 3000); }
+        var obs = new MutationObserver(function() { setTimeout(injectImages, 500); });
+        obs.observe(document.body, { childList: true, subtree: true });
       })();
 
       // ── FIX: Hotspot re-clickability after drawer close ──
