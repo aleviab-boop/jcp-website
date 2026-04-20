@@ -2657,3 +2657,16 @@
 - [x] Fix: Use window.location.origin for absolute URL to avoid <base href> resolving to Webflow
 - [x] All 123 tests passing (13 test files)
 - [x] Test and checkpoint
+
+## Editions 2026 — Mobile Layout & Graphics Update from Figma (Apr 20)
+- [x] Examine Figma design file for all 6 categories (A-F)
+- [x] Map Figma categories: A=Storefront, B=Payments, C=Intelligence, D=Security, E=Build, F=Engagement
+- [x] Understand current mobile implementation in proxy router (CSS media queries, drawer structure)
+- [x] Extract all 57 screen graphics from Figma (14 via API + 43 via browser node-URL cropping)
+- [x] Capture exact titles and descriptions from each Figma screen (via Figma REST API text extraction)
+- [x] Upload all 57 images to CDN (6 categories: A=14, B=17, C=7, D=4, E=9, F=6)
+- [x] Modify existing drawer CSS to match Figma mobile layout (hide .main-content-wrap, style .jcp-mobile-carousel)
+- [x] Inject mobile-only content: card carousel with static images, sub-section navigation arrows, pagination dots, exact Figma titles/descriptions
+- [x] Desktop version verified unaffected (window.innerWidth > 991 guard + @media query)
+- [x] All 123 tests passing (13 test files)
+- [ ] Test mobile version on actual device and checkpoint
