@@ -2737,20 +2737,20 @@
 - [x] Applied global fix: scale(1.25)→scale(1) on Lottie, object-fit:cover→contain on images/video
 - [x] Removed redundant non-is-dif overrides (now handled by global rules)
 - [x] Desktop only — mobile unaffected
-- [ ] Checkpoint saved
+- [x] Checkpoint saved
 
 ## Fix: Reposition "DRAG TO EXPLORE" to top of screen on mobile (Apr 20)
 - [x] Found: drawn on canvas via drawDragHint() in jscanvas.js, py = canvasH - pillH - 22 (bottom)
 - [x] Monkey-patched canvas roundRect + fillText to shift Y to top (y=60) on mobile only
-- [ ] Checkpoint saved
+- [x] Checkpoint saved
 
 ## Editions 2026 — Auto-advance sub-sections in drawers (Apr 21)
 - [x] Analyzed: .model-swiper (parent carousel) > .swiper-slide (sub-sections) > .swiper (child carousel) > .swiper-slide (tabs)
-- [x] Implemented: MutationObserver on last tab, detects when active, listens for video 'ended' or Lottie timeout (4s), clicks .w-next arrow
+- [x] Simplified: MutationObserver detects wrap-around (last tab → first tab transition) and clicks .my-next
 - [x] Auto-loops: Swiper naturally loops back to first sub-section after last one
 - [x] Applied to all 6 drawers via single forEach loop
 - [x] All 123 tests passing (13 test files)
-- [ ] Checkpoint saved
+- [x] Checkpoint saved
 
 
 ### Editions 2026 Auto-Advance Sub-Sections (Apr 21)
@@ -2770,3 +2770,12 @@
 - [x] Closing drawer on desktop should stay on Editions 2026 close-up page, not redirect to homepage
 - [x] Make bounding box areas clickable to reopen drawers after closing
 - [x] Auto-advance to next sub-section when last tab/card in a sub-section finishes its autoplay cycle
+
+## Editions 2026 — Simplified Auto-Advance Rewrite (Apr 21)
+- [x] Rewrote auto-advance from complex progress-bar polling to simple wrap-detection
+- [x] New approach: MutationObserver tracks when last tab was current, detects transition to first tab (wrap-around)
+- [x] On wrap-around, clicks .my-next to advance to next sub-section (200ms delay)
+- [x] ~50 lines of code vs ~100+ lines in previous version
+- [x] API-First Tool / No-Code Tool layout confirmed working (no longer reversed)
+- [x] TypeScript 0 errors
+- [x] Checkpoint saved
