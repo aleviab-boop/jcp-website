@@ -124,7 +124,7 @@ describe("Mall_Loop.mp4 (main 3D scene) — user-provided WebM replacement", () 
     );
     // The interceptor patches HTMLMediaElement.prototype.src to catch
     // jscanvas.js setting fullVideo.src = CONFIG.fullSceneUrl (Mall_Loop.mp4)
-    expect(proxyCode).toContain("interceptMallLoopVideo");
+    expect(proxyCode).toContain("interceptVideoUrls");
     expect(proxyCode).toContain("HTMLMediaElement.prototype");
     expect(proxyCode).toContain("Mall_Loop.mp4");
     expect(proxyCode).toContain(NEW_MALL_LOOP_WEBM);
@@ -142,24 +142,23 @@ describe("Mall_Loop.mp4 (main 3D scene) — user-provided WebM replacement", () 
   });
 });
 
-describe("Close-up video optimization", () => {
-  it("should replace all 7 close-up video URLs with optimized versions", async () => {
+describe("Close-up video — user-provided WebM replacements", () => {
+  it("should replace all 7 close-up video URLs with user-provided WebM versions", async () => {
     const fs = await import("fs/promises");
     const proxyCode = await fs.readFile(
       "server/routers/editionsProxyRouter.ts",
       "utf-8"
     );
-    // All 7 optimized close-up video URLs should be present
-    const optimizedUrls = [
-      "closeup_payment_loop_1_opt_0f0de02d.mp4",
-      "closeup_loop_1_security_opt_15c6d183.mp4",
-      "closeup_loop_2_payment_opt_3fd7023f.mp4",
-      "closeup_loop_3_engagement_opt_e6941743.mp4",
-      "closeup_loop_4_intelligence_opt_c4dabcae.mp4",
-      "closeup_loop_5_build_opt_ef4b54a2.mp4",
-      "closeup_loop_6_storefront_opt_e241f98e.mp4",
+    // All 6 user-provided WebM close-up video URLs should be present
+    const webmUrls = [
+      "GlobalCommerce,payments&fulfillments_d79f88f2.webm",
+      "SecureOperations&Monitoring_8b05de3d.webm",
+      "CollaborativeWorkspaces&TeamManagement_b0ada4b6.webm",
+      "AIPoweredVisualCommerce&generation_a474cbb3.webm",
+      "Operations,Automation,BuilderEcoSystem_54fa13e8.webm",
+      "RetailPresence&BrandExperience_349f4b03.webm",
     ];
-    for (const url of optimizedUrls) {
+    for (const url of webmUrls) {
       expect(proxyCode).toContain(url);
     }
   });
@@ -188,5 +187,29 @@ describe("Close-up video optimization", () => {
     );
     expect(proxyCode).toContain("closeUpReplacements");
     expect(proxyCode).toContain("for (const [original, optimized] of closeUpReplacements)");
+  });
+
+  it("should include runtime interceptor for close-up videos in jscanvas.js", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    // The interceptor should handle both Mall_Loop and close-up videos
+    expect(proxyCode).toContain("interceptVideoUrls");
+    expect(proxyCode).toContain("closeUpMap");
+    expect(proxyCode).toContain("Intercepted close-up video");
+  });
+
+  it("should preload new WebM close-up videos instead of old MP4s", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    expect(proxyCode).toContain("preloadCloseUpVideos");
+    // Should preload WebM files, not old MP4s
+    expect(proxyCode).toContain("GlobalCommerce,payments&fulfillments_d79f88f2.webm");
+    expect(proxyCode).toContain("SecureOperations&Monitoring_8b05de3d.webm");
   });
 });

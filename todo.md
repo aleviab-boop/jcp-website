@@ -2657,3 +2657,14 @@
 - [x] Fix: Use window.location.origin for absolute URL to avoid <base href> resolving to Webflow
 - [x] All 123 tests passing (13 test files)
 - [x] Test and checkpoint
+
+## Editions 2026 — Update Close-Up Scene Videos (Apr 20)
+- [x] Upload 6 WebM files to CDN (all 6 uploaded successfully)
+- [x] Identify current close-up video mapping in proxy router (7 slots: Payment default + Loop_1–Loop_6)
+- [x] Map new videos to correct close-up slots by content/category
+- [x] Update proxy router: HTML-level replacements + runtime interceptor for jscanvas.js
+- [x] Add runtime interceptor for close-up videos (extended Mall_Loop interceptor with closeUpMap)
+- [x] Updated preload URLs to new WebM files
+- [x] All 125 tests passing (13 test files)
+- [x] All 7 close-up video URLs verified intercepted correctly in browser
+- [x] Test and checkpoint
