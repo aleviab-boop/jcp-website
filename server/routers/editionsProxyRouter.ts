@@ -478,17 +478,18 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
         /* ── STOREFRONT DRAWER: Mobile static image replacement ──
            On mobile, replace all Lottie/video content in the Storefront drawer
-           (first .modal-wrapper) with user-provided static PNG images.
+           (first .modal-wrapper child of #modelDrawerWrap) with static PNGs.
            The .jcp-storefront-static-img is injected by JS below. */
-        /* Fix: Webflow uses display:grid + column-reverse on non-is-dif slides,
-           which puts the image above the text. Override to flex column so
-           text (heading + description) always appears on top, image below. */
-        .modal-wrapper:first-child .tabs-content_wrapper {
+        /* Fix layout: Webflow uses display:grid + column-reverse on non-is-dif
+           slides, putting image above text. Override to flex column so text
+           (heading + description) always appears on top, image below. */
+        #modelDrawerWrap > .modal-wrapper:first-child .tabs-content_wrapper {
           display: flex !important;
           flex-direction: column !important;
-          flex-flow: column !important;
+          flex-flow: column nowrap !important;
         }
-        .modal-wrapper:first-child .tab_img-wrapper .jcp-storefront-static-img {
+        /* Static image styling */
+        #modelDrawerWrap > .modal-wrapper:first-child .tab_img-wrapper .jcp-storefront-static-img {
           display: block !important;
           width: 100% !important;
           height: 100% !important;
@@ -499,13 +500,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           z-index: 15 !important;
           background: #000 !important;
         }
-        /* Hide all original Lottie/video/picture content behind the static image */
-        .modal-wrapper:first-child .tab_img-wrapper .desktop-bg-video-code,
-        .modal-wrapper:first-child .tab_img-wrapper .mobile-bg-video-code,
-        .modal-wrapper:first-child .tab_img-wrapper .lottie-animation-9,
-        .modal-wrapper:first-child .tab_img-wrapper .picture,
-        .modal-wrapper:first-child .tab_img-wrapper .picture-3 {
+        /* Hide ALL original Lottie/video/picture content in Storefront drawer.
+           Covers both classed (.is-desktop, .is-mobile) and unclassed variants.
+           The unclassed .lottie-animation-9 and .mobile-bg-video-code elements
+           in API-First Tool and No-Code Tool slides were not being hidden before. */
+        #modelDrawerWrap > .modal-wrapper:first-child .tab_img-wrapper .desktop-bg-video-code,
+        #modelDrawerWrap > .modal-wrapper:first-child .tab_img-wrapper .mobile-bg-video-code,
+        #modelDrawerWrap > .modal-wrapper:first-child .tab_img-wrapper .lottie-animation-9,
+        #modelDrawerWrap > .modal-wrapper:first-child .tab_img-wrapper .picture,
+        #modelDrawerWrap > .modal-wrapper:first-child .tab_img-wrapper .picture-3,
+        #modelDrawerWrap > .modal-wrapper:first-child .tab_img-wrapper video,
+        #modelDrawerWrap > .modal-wrapper:first-child .tab_img-wrapper canvas {
           display: none !important;
+          visibility: hidden !important;
         }
 
         /* ── BUILDING BLOCKS SLIDE FIX ──
