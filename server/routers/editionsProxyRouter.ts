@@ -515,6 +515,37 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           visibility: hidden !important;
         }
 
+        /* ── PAYMENTS DRAWER: Mobile static image replacement ──
+           On mobile, replace all Lottie/video content in the Payments drawer
+           (second .modal-wrapper, data-model="payments") with static PNGs.
+           The .jcp-payments-static-img is injected by JS below. */
+        .modal-wrapper[data-model="payments"] .tabs-content_wrapper {
+          display: flex !important;
+          flex-direction: column !important;
+          flex-flow: column nowrap !important;
+        }
+        .modal-wrapper[data-model="payments"] .tab_img-wrapper .jcp-payments-static-img {
+          display: block !important;
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: contain !important;
+          object-position: center !important;
+          position: absolute !important;
+          inset: 0 !important;
+          z-index: 15 !important;
+          background: #000 !important;
+        }
+        .modal-wrapper[data-model="payments"] .tab_img-wrapper .desktop-bg-video-code,
+        .modal-wrapper[data-model="payments"] .tab_img-wrapper .mobile-bg-video-code,
+        .modal-wrapper[data-model="payments"] .tab_img-wrapper .lottie-animation-9,
+        .modal-wrapper[data-model="payments"] .tab_img-wrapper .picture,
+        .modal-wrapper[data-model="payments"] .tab_img-wrapper .picture-3,
+        .modal-wrapper[data-model="payments"] .tab_img-wrapper video,
+        .modal-wrapper[data-model="payments"] .tab_img-wrapper canvas {
+          display: none !important;
+          visibility: hidden !important;
+        }
+
         /* ── BUILDING BLOCKS SLIDE FIX ──
            The .tabs-content_wrapper.is-dif slides (including Building Blocks) use
            column layout on mobile. The Lottie (393x542, portrait) and video need
@@ -2022,6 +2053,115 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           setTimeout(injectImages, 500);
         });
         sfObserver.observe(document.body, { childList: true, subtree: true });
+      })();
+
+      // ── PAYMENTS DRAWER: Mobile static image injection ──
+      // On mobile (<=991px), replace Lottie/video content in the Payments drawer
+      // (data-model="payments") with user-provided static PNGs.
+      (function injectPaymentsStaticImages() {
+        if (window.innerWidth > 991) return; // Desktop: do nothing
+
+        var imageMap = {
+          'Payment Management': '/manus-storage/payments-payment-management_d71e4199.png',
+          'Cross-Platform Wallet': '/manus-storage/payments-cross-platform-wallet_45e86b88.png',
+          'Enterprise Workflows': '/manus-storage/payments-enterprise-workflows_d3af2008.png',
+          'Indian Tax Dashboard': '/manus-storage/payments-indian-tax-dashboard_f6f9861a.png',
+          'Invoice generation': '/manus-storage/payments-invoice-generation_0dd9e7a1.png',
+          'Map settings': '/manus-storage/payments-map-settings_eda84c18.png',
+          'Flexible fulfillment': '/manus-storage/payments-flexible-fulfillment_a464b3bb.png',
+          'Real-time delivery': '/manus-storage/payments-real-time-delivery_908c84b3.png',
+          'Payment Routing': '/manus-storage/payments-payment-routing_d02a3ce3.png',
+          'Smart retry option': '/manus-storage/payments-smart-retry-option_f6c48747.png',
+          'Transaction status': '/manus-storage/payments-transaction-status_1fbdf102.png',
+          'Refunds': '/manus-storage/payments-refunds_088127a0.png',
+          'India': '/manus-storage/payments-india_1f771b1f.png',
+          'UAE': '/manus-storage/payments-uae_ffa0a6a7.png',
+          'US': '/manus-storage/payments-us_5385d7aa.png',
+          'Canada': '/manus-storage/payments-canada_8faa82e0.png',
+          'UK': '/manus-storage/payments-uk_12774c86.png'
+        };
+
+        function injectImages() {
+          var paymentsDrawer = document.querySelector('.modal-wrapper[data-model="payments"]');
+          if (!paymentsDrawer) return;
+
+          var swiperSlides = paymentsDrawer.querySelectorAll('.swiper.model-swiper .swiper-slide');
+          swiperSlides.forEach(function(slide) {
+            var headings = slide.querySelectorAll('.tabs-heading-txt');
+            var panes = slide.querySelectorAll('.w-tab-content > .w-tab-pane');
+
+            headings.forEach(function(heading, idx) {
+              var headingText = heading.textContent.trim();
+              var cdnPath = imageMap[headingText];
+              if (!cdnPath) return;
+
+              var pane = panes[idx];
+              if (!pane) return;
+
+              var imgWrapper = pane.querySelector('.tab_img-wrapper');
+              if (!imgWrapper) return;
+
+              if (imgWrapper.querySelector('.jcp-payments-static-img')) return;
+
+              var img = document.createElement('img');
+              img.className = 'jcp-payments-static-img';
+              img.src = window.location.origin + cdnPath;
+              img.alt = headingText;
+              img.loading = 'lazy';
+              imgWrapper.appendChild(img);
+            });
+          });
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(injectImages, 1000);
+            setTimeout(injectImages, 3000);
+          });
+        } else {
+          setTimeout(injectImages, 1000);
+          setTimeout(injectImages, 3000);
+        }
+        var pmObserver = new MutationObserver(function() {
+          setTimeout(injectImages, 500);
+        });
+        pmObserver.observe(document.body, { childList: true, subtree: true });
+      })();
+
+      // ── FIX: Hotspot re-clickability after drawer close ──
+      // jscanvas.js has a state machine: idle → zooming-in → zoomed → zooming-out → idle.
+      // Hotspot taps only work when state === "idle". When the progress bar fills,
+      // showDrawer() opens the Webflow drawer. But the drawer's close button
+      // (X / "Back to Overview") only calls hideDrawer() — it does NOT call zoomOut(),
+      // so jscanvas state stays "zoomed" and hotspots become permanently unclickable.
+      // Fix: watch for the drawer closing (is-open removal) and simulate a backBtn click
+      // to trigger zoomOut() and return state to "idle".
+      (function fixHotspotReclick() {
+        var drawerWrap = document.querySelector('.model-drawer-wrap') || document.getElementById('modelDrawerWrap');
+        if (!drawerWrap) {
+          // Retry after DOM is ready
+          setTimeout(fixHotspotReclick, 1000);
+          return;
+        }
+        var wasOpen = false;
+        var triggering = false; // prevent re-entrant loop
+        var observer = new MutationObserver(function() {
+          if (triggering) return;
+          var isOpen = drawerWrap.classList.contains('is-open');
+          if (wasOpen && !isOpen) {
+            // Drawer just closed — trigger zoomOut via backBtn
+            // zoomOut() calls hideDrawer() internally, so guard against re-entry
+            triggering = true;
+            var backBtn = document.getElementById('backBtn');
+            if (backBtn) {
+              backBtn.click();
+            }
+            // Reset flag after zoomOut animation completes (~2s)
+            setTimeout(function() { triggering = false; }, 3000);
+          }
+          wasOpen = isOpen;
+        });
+        observer.observe(drawerWrap, { attributes: true, attributeFilter: ['class'] });
       })();
 
       // Safety-net click interceptor for any edition links we might have missed

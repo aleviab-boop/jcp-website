@@ -2673,3 +2673,15 @@
 - [x] API-First Tool & No-Code Tool have text below image instead of above
 - [x] All Storefront slides should have text on top, image below on mobile
 - [x] Fix CSS flex order: override Webflow's display:grid + column-reverse to flex column for .modal-wrapper:first-child .tabs-content_wrapper
+
+## Editions 2026 — Hotspot re-clickability bug (Apr 20)
+- [x] After closing a drawer (Back to Overview), hotspot video sections become unclickable
+- [x] Investigate the JS flow: hotspot click → drawer open → close → re-enable click
+- [x] Fix: MutationObserver watches .model-drawer-wrap for is-open removal, triggers backBtn.click() → zoomOut() → state returns to idle
+
+## Editions 2026 — Payments Drawer: Mobile static images (Apr 20)
+- [x] Extract zip and upload 17 Payments drawer images to CDN
+- [x] Analyze Payments drawer HTML structure: 6 sub-sections, 17 tabs
+- [x] Add mobile-only CSS + JS for Payments drawer using data-model="payments" selector
+- [x] All 123 tests passing (13 test files)
+- [ ] Checkpoint saved
