@@ -476,6 +476,30 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: none !important;
         }
 
+        /* ── STOREFRONT DRAWER: Mobile static image replacement ──
+           On mobile, replace all Lottie/video content in the Storefront drawer
+           (first .modal-wrapper) with user-provided static PNG images.
+           The .jcp-storefront-static-img is injected by JS below. */
+        .modal-wrapper:first-child .tab_img-wrapper .jcp-storefront-static-img {
+          display: block !important;
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: contain !important;
+          object-position: center !important;
+          position: absolute !important;
+          inset: 0 !important;
+          z-index: 15 !important;
+          background: #000 !important;
+        }
+        /* Hide all original Lottie/video/picture content behind the static image */
+        .modal-wrapper:first-child .tab_img-wrapper .desktop-bg-video-code,
+        .modal-wrapper:first-child .tab_img-wrapper .mobile-bg-video-code,
+        .modal-wrapper:first-child .tab_img-wrapper .lottie-animation-9,
+        .modal-wrapper:first-child .tab_img-wrapper .picture,
+        .modal-wrapper:first-child .tab_img-wrapper .picture-3 {
+          display: none !important;
+        }
+
         /* ── BUILDING BLOCKS SLIDE FIX ──
            The .tabs-content_wrapper.is-dif slides (including Building Blocks) use
            column layout on mobile. The Lottie (393x542, portrait) and video need
@@ -1903,6 +1927,86 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
         // Start animation loop
         requestAnimationFrame(animate);
+      })();
+
+      // ── STOREFRONT DRAWER: Inject static images on mobile ──
+      // On mobile (<=991px), replace Lottie/video content in the Storefront drawer
+      // (first .modal-wrapper in #modelDrawerWrap) with user-provided static PNGs.
+      // Uses absolute URLs (window.location.origin + path) to avoid <base href> issue.
+      (function injectStorefrontStaticImages() {
+        if (window.innerWidth > 991) return; // Desktop: do nothing
+
+        var imageMap = {
+          'Building Blocks': '/manus-storage/Building_Blocks_7d354f86.png',
+          'API-First Tool': '/manus-storage/API-First_Tool_2a5e679b.png',
+          'No-Code Tool': '/manus-storage/No-Code_Tool_0cda568b.png',
+          'Extensions & Themes': '/manus-storage/Extensions_&_Themes_ba699490.png',
+          'Collection Management': '/manus-storage/Collection_Management_03f46c84.png',
+          'UI error handling': '/manus-storage/UI_error_handling_938dfefa.png',
+          'Launch Essentials': '/manus-storage/Launch_Essentials_35c1a293.png',
+          'First Sale Toolkit': '/manus-storage/First_Sale_Toolkit_bbec1090.png',
+          'Customer Support': '/manus-storage/Customer_Support_5de55e73.png',
+          'Public newsroom': '/manus-storage/Public_newsroom_a692bf8b.png',
+          'Launch site builder': '/manus-storage/Launch_site_builder_2791efd0.png',
+          '360\u00b0customer profile view': '/manus-storage/360customer_profile_view_e6f38924.png',
+          'Integrated wish-list': '/manus-storage/Integrated_wish-list_7ca4f85a.png',
+          'Purchase tracking': '/manus-storage/Purchase_tracking_0b0f7d52.png'
+        };
+
+        function injectImages() {
+          var drawerWrap = document.getElementById('modelDrawerWrap');
+          if (!drawerWrap) return;
+          var modals = drawerWrap.querySelectorAll('.modal-wrapper');
+          if (!modals.length) return;
+          var storefront = modals[0]; // First modal-wrapper = Storefront
+
+          // Find all swiper-slides inside the Storefront drawer
+          var swiperSlides = storefront.querySelectorAll('.swiper.model-swiper .swiper-slide');
+          swiperSlides.forEach(function(slide) {
+            // Each slide has an .autoplay-tabs with .tabs-heading-txt and .w-tab-pane
+            var headings = slide.querySelectorAll('.tabs-heading-txt');
+            var panes = slide.querySelectorAll('.w-tab-content > .w-tab-pane');
+
+            headings.forEach(function(heading, idx) {
+              var headingText = heading.textContent.trim();
+              var cdnPath = imageMap[headingText];
+              if (!cdnPath) return;
+
+              var pane = panes[idx];
+              if (!pane) return;
+
+              var imgWrapper = pane.querySelector('.tab_img-wrapper');
+              if (!imgWrapper) return;
+
+              // Skip if already injected
+              if (imgWrapper.querySelector('.jcp-storefront-static-img')) return;
+
+              var img = document.createElement('img');
+              img.className = 'jcp-storefront-static-img';
+              // CRITICAL: Use absolute URL to avoid <base href> resolving to Webflow
+              img.src = window.location.origin + cdnPath;
+              img.alt = headingText;
+              img.loading = 'lazy';
+              imgWrapper.appendChild(img);
+            });
+          });
+        }
+
+        // Run after DOM is ready and after Webflow IX2 initializes
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(injectImages, 1000);
+            setTimeout(injectImages, 3000);
+          });
+        } else {
+          setTimeout(injectImages, 1000);
+          setTimeout(injectImages, 3000);
+        }
+        // Also watch for dynamic content changes
+        var sfObserver = new MutationObserver(function() {
+          setTimeout(injectImages, 500);
+        });
+        sfObserver.observe(document.body, { childList: true, subtree: true });
       })();
 
       // Safety-net click interceptor for any edition links we might have missed

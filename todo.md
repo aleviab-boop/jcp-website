@@ -2657,3 +2657,14 @@
 - [x] Fix: Use window.location.origin for absolute URL to avoid <base href> resolving to Webflow
 - [x] All 123 tests passing (13 test files)
 - [x] Test and checkpoint
+
+## Editions 2026 — Storefront Drawer Mobile Static Images (Apr 20)
+- [x] Extract RetailPresence&BrandExperience.zip (14 images named by section)
+- [x] Upload all 14 images to CDN via manus-upload-file --webdev
+- [x] Analyze Storefront drawer HTML: 5 swiper-slides, 14 tab panes, each with .tabs-heading-txt
+- [x] Add mobile-only CSS: hide Lottie/video content in Storefront .tab_img-wrapper, show injected <img>
+- [x] Add mobile-only JS: match .tabs-heading-txt to CDN image, inject <img> into .tab_img-wrapper
+- [x] Use absolute URLs (window.location.origin + '/manus-storage/...') to avoid base href issue
+- [x] Desktop must remain completely unchanged (CSS in @media max-width:991px, JS guarded by window.innerWidth > 991)
+- [x] All 123 tests passing (13 test files)
+- [ ] Checkpoint saved
