@@ -2192,30 +2192,46 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           });
         }
 
-        // Hook into drawer open to inject images when drawer opens (with retry)
-        function setupStorefrontDrawerObserver() {
-          var drawerWrap = document.getElementById('modelDrawerWrap');
-          if (!drawerWrap) { setTimeout(setupStorefrontDrawerObserver, 500); return; }
-          var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
-          if (drawers.length === 0) { setTimeout(setupStorefrontDrawerObserver, 500); return; }
+        // Run after DOM is ready and after Webflow IX2 initializes
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(injectImages, 1000);
+            setTimeout(injectImages, 3000);
+          });
+        } else {
+          setTimeout(injectImages, 1000);
+          setTimeout(injectImages, 3000);
+        }
+        // Also watch for dynamic content changes
+        var sfObserver = new MutationObserver(function() {
+          setTimeout(injectImages, 500);
+        });
+        sfObserver.observe(document.body, { childList: true, subtree: true });
+        
+        // Hook into drawer open to inject images when drawer opens
+        var drawerWrap = document.getElementById('modelDrawerWrap');
+        if (drawerWrap) {
           var drawerObserver = new MutationObserver(function(mutations) {
             mutations.forEach(function(mutation) {
               if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
                 if (mutation.target.classList.contains('is-open')) {
-                  setTimeout(injectImages, 100);
-                  setTimeout(injectImages, 500);
-                  setTimeout(injectImages, 1500);
+                  setTimeout(injectImages, 300);
+                  // Reset swiper to first slide when drawer opens
+                  setTimeout(function() {
+                    var swiper = mutation.target.querySelector('.swiper.model-swiper');
+                    if (swiper && swiper.swiper) {
+                      swiper.swiper.slideTo(0, 0);
+                    }
+                  }, 100);
                 }
               }
             });
           });
+          var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
           drawers.forEach(function(drawer) {
             drawerObserver.observe(drawer, { attributes: true, attributeFilter: ['class'] });
           });
         }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', function() { setTimeout(setupStorefrontDrawerObserver, 500); });
-        } else { setTimeout(setupStorefrontDrawerObserver, 500); }
         
         // Add tap-to-advance handler for already-injected images
         function addTapHandlers() {
@@ -2328,30 +2344,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           setTimeout(injectImages, 1000);
           setTimeout(injectImages, 3000);
         }
-        // Hook into drawer open to inject images (with retry)
-        function setupPaymentsDrawerObserver() {
-          var drawerWrap = document.getElementById('modelDrawerWrap');
-          if (!drawerWrap) { setTimeout(setupPaymentsDrawerObserver, 500); return; }
-          var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
-          if (drawers.length === 0) { setTimeout(setupPaymentsDrawerObserver, 500); return; }
-          var drawerObserver = new MutationObserver(function(mutations) {
-            mutations.forEach(function(mutation) {
-              if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                if (mutation.target.classList.contains('is-open')) {
-                  setTimeout(injectImages, 100);
-                  setTimeout(injectImages, 500);
-                  setTimeout(injectImages, 1500);
-                }
-              }
-            });
-          });
-          drawers.forEach(function(drawer) {
-            drawerObserver.observe(drawer, { attributes: true, attributeFilter: ['class'] });
-          });
-        }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', function() { setTimeout(setupPaymentsDrawerObserver, 500); });
-        } else { setTimeout(setupPaymentsDrawerObserver, 500); }
+        var pmObserver = new MutationObserver(function() {
+          setTimeout(injectImages, 500);
+        });
+        pmObserver.observe(document.body, { childList: true, subtree: true });
       })();
 
       // ── INTELLIGENCE DRAWER: Mobile static image injection ──
@@ -2427,30 +2423,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           setTimeout(injectImages, 1000);
           setTimeout(injectImages, 3000);
         }
-        // Hook into drawer open to inject images (with retry)
-        function setupIntelligenceDrawerObserver() {
-          var drawerWrap = document.getElementById('modelDrawerWrap');
-          if (!drawerWrap) { setTimeout(setupIntelligenceDrawerObserver, 500); return; }
-          var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
-          if (drawers.length === 0) { setTimeout(setupIntelligenceDrawerObserver, 500); return; }
-          var drawerObserver = new MutationObserver(function(mutations) {
-            mutations.forEach(function(mutation) {
-              if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                if (mutation.target.classList.contains('is-open')) {
-                  setTimeout(injectImages, 100);
-                  setTimeout(injectImages, 500);
-                  setTimeout(injectImages, 1500);
-                }
-              }
-            });
-          });
-          drawers.forEach(function(drawer) {
-            drawerObserver.observe(drawer, { attributes: true, attributeFilter: ['class'] });
-          });
-        }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', function() { setTimeout(setupIntelligenceDrawerObserver, 500); });
-        } else { setTimeout(setupIntelligenceDrawerObserver, 500); }
+        var intObserver = new MutationObserver(function() {
+          setTimeout(injectImages, 500);
+        });
+        intObserver.observe(document.body, { childList: true, subtree: true });
       })();
 
       // ── ENGAGEMENT DRAWER: Mobile static image injection ──
@@ -2508,30 +2484,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         if (document.readyState === 'loading') {
           document.addEventListener('DOMContentLoaded', function() { setTimeout(injectImages, 1000); setTimeout(injectImages, 3000); });
         } else { setTimeout(injectImages, 1000); setTimeout(injectImages, 3000); }
-        // Hook into drawer open to inject images (with retry)
-        function setupEngagementDrawerObserver() {
-          var drawerWrap = document.getElementById('modelDrawerWrap');
-          if (!drawerWrap) { setTimeout(setupEngagementDrawerObserver, 500); return; }
-          var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
-          if (drawers.length === 0) { setTimeout(setupEngagementDrawerObserver, 500); return; }
-          var drawerObserver = new MutationObserver(function(mutations) {
-            mutations.forEach(function(mutation) {
-              if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                if (mutation.target.classList.contains('is-open')) {
-                  setTimeout(injectImages, 100);
-                  setTimeout(injectImages, 500);
-                  setTimeout(injectImages, 1500);
-                }
-              }
-            });
-          });
-          drawers.forEach(function(drawer) {
-            drawerObserver.observe(drawer, { attributes: true, attributeFilter: ['class'] });
-          });
-        }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', function() { setTimeout(setupEngagementDrawerObserver, 500); });
-        } else { setTimeout(setupEngagementDrawerObserver, 500); }
+        var obs = new MutationObserver(function() { setTimeout(injectImages, 500); });
+        obs.observe(document.body, { childList: true, subtree: true });
       })();
 
       // ── BUILD DRAWER: Mobile static image injection ──
@@ -2593,30 +2547,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         if (document.readyState === 'loading') {
           document.addEventListener('DOMContentLoaded', function() { setTimeout(injectImages, 1000); setTimeout(injectImages, 3000); });
         } else { setTimeout(injectImages, 1000); setTimeout(injectImages, 3000); }
-        // Hook into drawer open to inject images (with retry)
-        function setupBuildDrawerObserver() {
-          var drawerWrap = document.getElementById('modelDrawerWrap');
-          if (!drawerWrap) { setTimeout(setupBuildDrawerObserver, 500); return; }
-          var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
-          if (drawers.length === 0) { setTimeout(setupBuildDrawerObserver, 500); return; }
-          var drawerObserver = new MutationObserver(function(mutations) {
-            mutations.forEach(function(mutation) {
-              if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                if (mutation.target.classList.contains('is-open')) {
-                  setTimeout(injectImages, 100);
-                  setTimeout(injectImages, 500);
-                  setTimeout(injectImages, 1500);
-                }
-              }
-            });
-          });
-          drawers.forEach(function(drawer) {
-            drawerObserver.observe(drawer, { attributes: true, attributeFilter: ['class'] });
-          });
-        }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', function() { setTimeout(setupBuildDrawerObserver, 500); });
-        } else { setTimeout(setupBuildDrawerObserver, 500); }
+        var obs = new MutationObserver(function() { setTimeout(injectImages, 500); });
+        obs.observe(document.body, { childList: true, subtree: true });
       })();
 
       // ── SECURITY DRAWER: Mobile static image injection ──
@@ -2672,30 +2604,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         if (document.readyState === 'loading') {
           document.addEventListener('DOMContentLoaded', function() { setTimeout(injectImages, 1000); setTimeout(injectImages, 3000); });
         } else { setTimeout(injectImages, 1000); setTimeout(injectImages, 3000); }
-        // Hook into drawer open to inject images (with retry)
-        function setupSecurityDrawerObserver() {
-          var drawerWrap = document.getElementById('modelDrawerWrap');
-          if (!drawerWrap) { setTimeout(setupSecurityDrawerObserver, 500); return; }
-          var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
-          if (drawers.length === 0) { setTimeout(setupSecurityDrawerObserver, 500); return; }
-          var drawerObserver = new MutationObserver(function(mutations) {
-            mutations.forEach(function(mutation) {
-              if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                if (mutation.target.classList.contains('is-open')) {
-                  setTimeout(injectImages, 100);
-                  setTimeout(injectImages, 500);
-                  setTimeout(injectImages, 1500);
-                }
-              }
-            });
-          });
-          drawers.forEach(function(drawer) {
-            drawerObserver.observe(drawer, { attributes: true, attributeFilter: ['class'] });
-          });
-        }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', function() { setTimeout(setupSecurityDrawerObserver, 500); });
-        } else { setTimeout(setupSecurityDrawerObserver, 500); }
+        var obs = new MutationObserver(function() { setTimeout(injectImages, 500); });
+        obs.observe(document.body, { childList: true, subtree: true });
       })();
 
       // ── FIX: Hotspot re-clickability after drawer close ──
@@ -2839,69 +2749,30 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           });
         }
         
-        // Watch for drawer open (is-open class added) - with retry
-        function setupAutoAdvanceObserver() {
-          var drawerWrap = document.getElementById('modelDrawerWrap');
-          if (!drawerWrap) {
-            setTimeout(setupAutoAdvanceObserver, 500);
-            return;
-          }
-          var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
-          if (drawers.length === 0) {
-            setTimeout(setupAutoAdvanceObserver, 500);
-            return;
-          }
-          
-          var drawerObserver = new MutationObserver(function(mutations) {
-            mutations.forEach(function(mutation) {
-              if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                var drawer = mutation.target;
-                if (drawer.classList.contains('is-open')) {
-                  // Reset swiper to first slide when drawer opens
-                  setTimeout(function() {
-                    var swiper = drawer.querySelector('.swiper.model-swiper');
-                    if (swiper && swiper.swiper) {
-                      swiper.swiper.slideTo(0, 0);
-                    }
-                    // Also reset all child tab swipers to first tab
-                    var tabSwipers = drawer.querySelectorAll('.swiper:not(.model-swiper)');
-                    tabSwipers.forEach(function(ts) {
-                      if (ts.swiper) ts.swiper.slideTo(0, 0);
-                    });
-                    // Reset tab link active states
-                    var tabLinks = drawer.querySelectorAll('.w-tab-link');
-                    tabLinks.forEach(function(link, i) {
-                      if (i === 0) link.classList.add('w--current');
-                      else link.classList.remove('w--current');
-                    });
-                    var tabPanes = drawer.querySelectorAll('.w-tab-pane');
-                    tabPanes.forEach(function(pane, i) {
-                      if (i === 0) { pane.classList.add('w--tab-active'); pane.style.display = ''; }
-                      else { pane.classList.remove('w--tab-active'); pane.style.display = 'none'; }
-                    });
-                  }, 200);
-                  // Set up auto-advance
-                  setTimeout(function() { setupDrawerAutoAdvance(drawer); }, 500);
-                }
+        // Watch for drawer open (is-open class added)
+        var drawerWrap = document.getElementById('modelDrawerWrap');
+        if (!drawerWrap) return;
+        
+        var drawerObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+              var drawer = mutation.target;
+              if (drawer.classList.contains('is-open')) {
+                // Drawer just opened, set up auto-advance
+                setTimeout(function() { setupDrawerAutoAdvance(drawer); }, 500);
               }
-            });
-          });
-          
-          drawers.forEach(function(drawer) {
-            drawerObserver.observe(drawer, { attributes: true, attributeFilter: ['class'] });
-            if (drawer.classList.contains('is-open')) {
-              setTimeout(function() { setupDrawerAutoAdvance(drawer); }, 500);
             }
           });
-        }
+        });
         
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', function() {
-            setTimeout(setupAutoAdvanceObserver, 1000);
-          });
-        } else {
-          setTimeout(setupAutoAdvanceObserver, 1000);
-        }
+        var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
+        drawers.forEach(function(drawer) {
+          drawerObserver.observe(drawer, { attributes: true, attributeFilter: ['class'] });
+          // Also set up for already-open drawers
+          if (drawer.classList.contains('is-open')) {
+            setTimeout(function() { setupDrawerAutoAdvance(drawer); }, 500);
+          }
+        });
       })();
 
       // Safety-net click interceptor for any edition links we might have missed
