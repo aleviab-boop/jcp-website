@@ -2726,4 +2726,11 @@
 - [x] Analyzed: non-is-dif slides (API-First Tool, No-Code Tool) had scale(1.25) on Lottie + overflow:hidden cropping video
 - [x] Fixed: object-fit:contain on video, scale(1) on Lottie, overflow:visible on wrapper for non-is-dif slides
 - [x] Desktop only — mobile unaffected (mobile uses static images)
+- [x] Checkpoint saved (version ce447328)
+
+## Fix: Zoomed-in video/Lottie graphics across ALL drawers on desktop (Apr 20)
+- [x] Audited all 6 drawers: ALL slides use is-dif=True except API-First Tool & No-Code Tool
+- [x] Applied global fix: scale(1.25)→scale(1) on Lottie, object-fit:cover→contain on images/video
+- [x] Removed redundant non-is-dif overrides (now handled by global rules)
+- [x] Desktop only — mobile unaffected
 - [ ] Checkpoint saved

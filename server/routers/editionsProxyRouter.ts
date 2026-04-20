@@ -294,7 +294,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         flex-flow: row !important;
         height: 100% !important;
       }
-      /* Image wrapper fills its portion and contains the image */
+      /* Image wrapper fills its portion and contains the image.
+         Use object-fit:contain so the full composition is always visible
+         without cropping. */
       .tab_img-wrapper {
         flex: 1 1 0% !important;
         width: 70% !important;
@@ -306,51 +308,36 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         align-items: center !important;
         justify-content: center !important;
       }
-      /* Make images and Lottie overlays fill the wrapper.
-         Use object-fit:cover so the content scales up to fill the area
-         (cropping edges if needed) rather than leaving empty space. */
+      /* Images: use object-fit:contain to show the full graphic without cropping */
       .tab_img-wrapper .img,
       .tab_img-wrapper .picture,
       .tab_img-wrapper .picture-3 {
-        object-fit: cover !important;
+        object-fit: contain !important;
         width: 100% !important;
         height: 100% !important;
       }
-      /* Scale up the Lottie animation content so dashboard cards appear larger.
-         The Lottie canvas is 1077x633 with cards positioned small within it.
-         Scaling up 1.2x makes the cards fill more of the visible area. */
+      /* Lottie overlays: no scale — show at natural size to avoid cropping */
       .tab_img-wrapper .lottie-animation-9 {
         width: 100% !important;
         height: 100% !important;
-        transform: scale(1.25) !important;
+        transform: scale(1) !important;
         transform-origin: center center !important;
       }
-      /* Non-is-dif slides (API-First Tool, No-Code Tool) have a different layout.
-         The video background should use object-fit:contain to show the full composition
-         instead of being cropped. The Lottie overlay should not be scaled up. */
-      .tabs-content_wrapper:not(.is-dif) .tab_img-wrapper {
-        overflow: visible !important;
-      }
-      .tabs-content_wrapper:not(.is-dif) .tab_img-wrapper .desktop-bg-video-code {
+      /* Desktop video backgrounds: use object-fit:contain to show full composition */
+      .tab_img-wrapper .desktop-bg-video-code {
         width: 100% !important;
         height: 100% !important;
         position: absolute !important;
         inset: 0 !important;
       }
-      .tabs-content_wrapper:not(.is-dif) .tab_img-wrapper .desktop-bg-video-code video {
+      .tab_img-wrapper .desktop-bg-video-code video {
         width: 100% !important;
         height: 100% !important;
         object-fit: contain !important;
         object-position: center center !important;
       }
-      .tabs-content_wrapper:not(.is-dif) .tab_img-wrapper .lottie-animation-9:not(.is-mobile) {
-        transform: scale(1) !important;
-        width: 100% !important;
-        height: 100% !important;
-        position: absolute !important;
-        inset: 0 !important;
-      }
-      .tabs-content_wrapper:not(.is-dif) .tab_img-wrapper .lottie-animation-9:not(.is-mobile) svg {
+      /* Lottie SVG should fill its container */
+      .tab_img-wrapper .lottie-animation-9:not(.is-mobile) svg {
         width: 100% !important;
         height: 100% !important;
       }
