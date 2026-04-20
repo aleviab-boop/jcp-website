@@ -480,6 +480,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
            On mobile, replace all Lottie/video content in the Storefront drawer
            (first .modal-wrapper) with user-provided static PNG images.
            The .jcp-storefront-static-img is injected by JS below. */
+        /* Fix: Webflow uses display:grid + column-reverse on non-is-dif slides,
+           which puts the image above the text. Override to flex column so
+           text (heading + description) always appears on top, image below. */
+        .modal-wrapper:first-child .tabs-content_wrapper {
+          display: flex !important;
+          flex-direction: column !important;
+          flex-flow: column !important;
+        }
         .modal-wrapper:first-child .tab_img-wrapper .jcp-storefront-static-img {
           display: block !important;
           width: 100% !important;

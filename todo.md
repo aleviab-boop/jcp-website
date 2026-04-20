@@ -2667,4 +2667,9 @@
 - [x] Use absolute URLs (window.location.origin + '/manus-storage/...') to avoid base href issue
 - [x] Desktop must remain completely unchanged (CSS in @media max-width:991px, JS guarded by window.innerWidth > 991)
 - [x] All 123 tests passing (13 test files)
-- [ ] Checkpoint saved
+- [x] Checkpoint saved (version 4bcc0782)
+
+## Editions 2026 — Storefront Drawer: Fix text/image order on mobile (Apr 20)
+- [x] API-First Tool & No-Code Tool have text below image instead of above
+- [x] All Storefront slides should have text on top, image below on mobile
+- [x] Fix CSS flex order: override Webflow's display:grid + column-reverse to flex column for .modal-wrapper:first-child .tabs-content_wrapper
