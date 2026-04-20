@@ -2176,18 +2176,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Find the current tab's menu and click the next tab
+                  // Use pane's data-w-tab to find current index (not w--current which autoplay changes)
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
+                  var tabContent = slide.querySelector('.w-tab-content');
+                  if (!tabContent) return;
+                  var allPanes = tabContent.querySelectorAll('.w-tab-pane');
                   var tabMenu = slide.querySelector('.w-tab-menu');
                   if (!tabMenu) return;
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
-                  var currentIdx = -1;
-                  tabLinks.forEach(function(link, idx) {
-                    if (link.classList.contains('w--current')) currentIdx = idx;
-                  });
-                  if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
-                    tabLinks[currentIdx + 1].click();
+                  var myIdx = -1;
+                  allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
+                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                    tabLinks[myIdx + 1].click();
                   } else {
                     // Last tab: move to next sub-section
                     var drawer = pane.closest('.modal-wrapper');
@@ -2258,15 +2259,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               if (!pane) return;
               var slide = pane.closest('.swiper-slide');
               if (!slide) return;
+              var tabContent = slide.querySelector('.w-tab-content');
+              if (!tabContent) return;
+              var allPanes = tabContent.querySelectorAll('.w-tab-pane');
               var tabMenu = slide.querySelector('.w-tab-menu');
               if (!tabMenu) return;
               var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
-              var currentIdx = -1;
-              tabLinks.forEach(function(link, idx) {
-                if (link.classList.contains('w--current')) currentIdx = idx;
-              });
-              if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
-                tabLinks[currentIdx + 1].click();
+              var myIdx = -1;
+              allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
+              if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                tabLinks[myIdx + 1].click();
               } else {
                 var drawer = pane.closest('.modal-wrapper');
                 if (drawer) {
@@ -2339,18 +2341,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Find the current tab's menu and click the next tab
+                  // Use pane's data-w-tab to find current index (not w--current which autoplay changes)
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
+                  var tabContent = slide.querySelector('.w-tab-content');
+                  if (!tabContent) return;
+                  var allPanes = tabContent.querySelectorAll('.w-tab-pane');
                   var tabMenu = slide.querySelector('.w-tab-menu');
                   if (!tabMenu) return;
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
-                  var currentIdx = -1;
-                  tabLinks.forEach(function(link, idx) {
-                    if (link.classList.contains('w--current')) currentIdx = idx;
-                  });
-                  if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
-                    tabLinks[currentIdx + 1].click();
+                  var myIdx = -1;
+                  allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
+                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                    tabLinks[myIdx + 1].click();
                   } else {
                     // Last tab: move to next sub-section
                     var drawer = pane.closest('.modal-wrapper');
@@ -2429,18 +2432,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Find the current tab's menu and click the next tab
+                  // Use pane's data-w-tab to find current index (not w--current which autoplay changes)
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
+                  var tabContent = slide.querySelector('.w-tab-content');
+                  if (!tabContent) return;
+                  var allPanes = tabContent.querySelectorAll('.w-tab-pane');
                   var tabMenu = slide.querySelector('.w-tab-menu');
                   if (!tabMenu) return;
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
-                  var currentIdx = -1;
-                  tabLinks.forEach(function(link, idx) {
-                    if (link.classList.contains('w--current')) currentIdx = idx;
-                  });
-                  if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
-                    tabLinks[currentIdx + 1].click();
+                  var myIdx = -1;
+                  allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
+                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                    tabLinks[myIdx + 1].click();
                   } else {
                     // Last tab: move to next sub-section
                     var drawer = pane.closest('.modal-wrapper');
@@ -2508,18 +2512,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Find the current tab's menu and click the next tab
+                  // Use pane's data-w-tab to find current index (not w--current which autoplay changes)
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
+                  var tabContent = slide.querySelector('.w-tab-content');
+                  if (!tabContent) return;
+                  var allPanes = tabContent.querySelectorAll('.w-tab-pane');
                   var tabMenu = slide.querySelector('.w-tab-menu');
                   if (!tabMenu) return;
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
-                  var currentIdx = -1;
-                  tabLinks.forEach(function(link, idx) {
-                    if (link.classList.contains('w--current')) currentIdx = idx;
-                  });
-                  if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
-                    tabLinks[currentIdx + 1].click();
+                  var myIdx = -1;
+                  allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
+                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                    tabLinks[myIdx + 1].click();
                   } else {
                     // Last tab: move to next sub-section
                     var drawer = pane.closest('.modal-wrapper');
@@ -2582,18 +2587,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Find the current tab's menu and click the next tab
+                  // Use pane's data-w-tab to find current index (not w--current which autoplay changes)
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
+                  var tabContent = slide.querySelector('.w-tab-content');
+                  if (!tabContent) return;
+                  var allPanes = tabContent.querySelectorAll('.w-tab-pane');
                   var tabMenu = slide.querySelector('.w-tab-menu');
                   if (!tabMenu) return;
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
-                  var currentIdx = -1;
-                  tabLinks.forEach(function(link, idx) {
-                    if (link.classList.contains('w--current')) currentIdx = idx;
-                  });
-                  if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
-                    tabLinks[currentIdx + 1].click();
+                  var myIdx = -1;
+                  allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
+                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                    tabLinks[myIdx + 1].click();
                   } else {
                     // Last tab: move to next sub-section
                     var drawer = pane.closest('.modal-wrapper');
@@ -2650,18 +2656,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Find the current tab's menu and click the next tab
+                  // Use pane's data-w-tab to find current index (not w--current which autoplay changes)
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
+                  var tabContent = slide.querySelector('.w-tab-content');
+                  if (!tabContent) return;
+                  var allPanes = tabContent.querySelectorAll('.w-tab-pane');
                   var tabMenu = slide.querySelector('.w-tab-menu');
                   if (!tabMenu) return;
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
-                  var currentIdx = -1;
-                  tabLinks.forEach(function(link, idx) {
-                    if (link.classList.contains('w--current')) currentIdx = idx;
-                  });
-                  if (currentIdx >= 0 && currentIdx < tabLinks.length - 1) {
-                    tabLinks[currentIdx + 1].click();
+                  var myIdx = -1;
+                  allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
+                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                    tabLinks[myIdx + 1].click();
                   } else {
                     // Last tab: move to next sub-section
                     var drawer = pane.closest('.modal-wrapper');
