@@ -2548,11 +2548,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
       // AUTO-ADVANCE SUB-SECTIONS: Move to next sub-section when last tab finishes
       (function setupAutoAdvanceSubsections() {
-        var drawerWrap = document.getElementById('modelDrawerWrap');
-        if (!drawerWrap) return;
-        var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
-        
-        drawers.forEach(function(drawer) {
+        function setupDrawerAutoAdvance(drawer) {
           var parentSwiper = drawer.querySelector('.model-swiper');
           if (!parentSwiper) return;
           
@@ -2603,6 +2599,31 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             
             observer.observe(lastTab, { attributes: true, attributeFilter: ['class'] });
           });
+        }
+        
+        // Watch for drawer open (is-open class added)
+        var drawerWrap = document.getElementById('modelDrawerWrap');
+        if (!drawerWrap) return;
+        
+        var drawerObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+              var drawer = mutation.target;
+              if (drawer.classList.contains('is-open')) {
+                // Drawer just opened, set up auto-advance
+                setTimeout(function() { setupDrawerAutoAdvance(drawer); }, 500);
+              }
+            }
+          });
+        });
+        
+        var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
+        drawers.forEach(function(drawer) {
+          drawerObserver.observe(drawer, { attributes: true, attributeFilter: ['class'] });
+          // Also set up for already-open drawers
+          if (drawer.classList.contains('is-open')) {
+            setTimeout(function() { setupDrawerAutoAdvance(drawer); }, 500);
+          }
         });
       })();
 

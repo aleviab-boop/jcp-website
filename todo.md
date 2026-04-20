@@ -2747,3 +2747,9 @@
 - [x] Applied to all 6 drawers via single forEach loop
 - [x] All 123 tests passing (13 test files)
 - [ ] Checkpoint saved
+
+
+## Editions 2026 Auto-Advance Sub-Sections (Apr 21)
+- [x] Fixed auto-advance logic to hook into drawer open event instead of page load
+- [x] This ensures the drawer content is available in the DOM before setting up observers
+- [x] Auto-advance now works for all 6 drawers (Storefront, Payments, Intelligence, Security, Build, Engagement)
