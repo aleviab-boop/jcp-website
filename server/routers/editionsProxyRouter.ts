@@ -2176,7 +2176,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Use pane's data-w-tab to find current index (not w--current which autoplay changes)
+                  var rect = img.getBoundingClientRect();
+                  var tapX = e.clientX - rect.left;
+                  var isRightHalf = tapX > rect.width / 2;
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
                   var tabContent = slide.querySelector('.w-tab-content');
@@ -2187,17 +2189,33 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
                   var myIdx = -1;
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                    tabLinks[myIdx + 1].click();
-                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
-                    // Last tab or single tab: move to next sub-section with debounce
-                    if (window._jcpTapDebounce) return;
-                    window._jcpTapDebounce = true;
-                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                    var drawer = pane.closest('.modal-wrapper');
-                    if (drawer) {
-                      var nextArrow = drawer.querySelector('.my-next');
-                      if (nextArrow) nextArrow.click();
+                  if (isRightHalf) {
+                    // Right tap: next card
+                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                      tabLinks[myIdx + 1].click();
+                    } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                      if (window._jcpTapDebounce) return;
+                      window._jcpTapDebounce = true;
+                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                      var drawer = pane.closest('.modal-wrapper');
+                      if (drawer) {
+                        var nextArrow = drawer.querySelector('.my-next');
+                        if (nextArrow) nextArrow.click();
+                      }
+                    }
+                  } else {
+                    // Left tap: previous card
+                    if (myIdx > 0) {
+                      tabLinks[myIdx - 1].click();
+                    } else {
+                      if (window._jcpTapDebounce) return;
+                      window._jcpTapDebounce = true;
+                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                      var drawer2 = pane.closest('.modal-wrapper');
+                      if (drawer2) {
+                        var prevArrow = drawer2.querySelector('.my-prev');
+                        if (prevArrow) prevArrow.click();
+                      }
                     }
                   }
                 });
@@ -2260,6 +2278,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               e.stopPropagation();
               var pane = img.closest('.w-tab-pane');
               if (!pane) return;
+              var rect = img.getBoundingClientRect();
+              var tapX = e.clientX - rect.left;
+              var isRightHalf = tapX > rect.width / 2;
               var slide = pane.closest('.swiper-slide');
               if (!slide) return;
               var tabContent = slide.querySelector('.w-tab-content');
@@ -2270,16 +2291,31 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
               var myIdx = -1;
               allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-              if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                tabLinks[myIdx + 1].click();
-              } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
-                if (window._jcpTapDebounce) return;
-                window._jcpTapDebounce = true;
-                setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                var drawer = pane.closest('.modal-wrapper');
-                if (drawer) {
-                  var nextArrow = drawer.querySelector('.my-next');
-                  if (nextArrow) nextArrow.click();
+              if (isRightHalf) {
+                if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                  tabLinks[myIdx + 1].click();
+                } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                  if (window._jcpTapDebounce) return;
+                  window._jcpTapDebounce = true;
+                  setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                  var drawer = pane.closest('.modal-wrapper');
+                  if (drawer) {
+                    var nextArrow = drawer.querySelector('.my-next');
+                    if (nextArrow) nextArrow.click();
+                  }
+                }
+              } else {
+                if (myIdx > 0) {
+                  tabLinks[myIdx - 1].click();
+                } else {
+                  if (window._jcpTapDebounce) return;
+                  window._jcpTapDebounce = true;
+                  setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                  var drawer2 = pane.closest('.modal-wrapper');
+                  if (drawer2) {
+                    var prevArrow = drawer2.querySelector('.my-prev');
+                    if (prevArrow) prevArrow.click();
+                  }
                 }
               }
             });
@@ -2347,7 +2383,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Use pane's data-w-tab to find current index (not w--current which autoplay changes)
+                  var rect = img.getBoundingClientRect();
+                  var tapX = e.clientX - rect.left;
+                  var isRightHalf = tapX > rect.width / 2;
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
                   var tabContent = slide.querySelector('.w-tab-content');
@@ -2358,17 +2396,33 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
                   var myIdx = -1;
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                    tabLinks[myIdx + 1].click();
-                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
-                    // Last tab or single tab: move to next sub-section with debounce
-                    if (window._jcpTapDebounce) return;
-                    window._jcpTapDebounce = true;
-                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                    var drawer = pane.closest('.modal-wrapper');
-                    if (drawer) {
-                      var nextArrow = drawer.querySelector('.my-next');
-                      if (nextArrow) nextArrow.click();
+                  if (isRightHalf) {
+                    // Right tap: next card
+                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                      tabLinks[myIdx + 1].click();
+                    } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                      if (window._jcpTapDebounce) return;
+                      window._jcpTapDebounce = true;
+                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                      var drawer = pane.closest('.modal-wrapper');
+                      if (drawer) {
+                        var nextArrow = drawer.querySelector('.my-next');
+                        if (nextArrow) nextArrow.click();
+                      }
+                    }
+                  } else {
+                    // Left tap: previous card
+                    if (myIdx > 0) {
+                      tabLinks[myIdx - 1].click();
+                    } else {
+                      if (window._jcpTapDebounce) return;
+                      window._jcpTapDebounce = true;
+                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                      var drawer2 = pane.closest('.modal-wrapper');
+                      if (drawer2) {
+                        var prevArrow = drawer2.querySelector('.my-prev');
+                        if (prevArrow) prevArrow.click();
+                      }
                     }
                   }
                 });
@@ -2441,7 +2495,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Use pane's data-w-tab to find current index (not w--current which autoplay changes)
+                  var rect = img.getBoundingClientRect();
+                  var tapX = e.clientX - rect.left;
+                  var isRightHalf = tapX > rect.width / 2;
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
                   var tabContent = slide.querySelector('.w-tab-content');
@@ -2452,17 +2508,33 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
                   var myIdx = -1;
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                    tabLinks[myIdx + 1].click();
-                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
-                    // Last tab or single tab: move to next sub-section with debounce
-                    if (window._jcpTapDebounce) return;
-                    window._jcpTapDebounce = true;
-                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                    var drawer = pane.closest('.modal-wrapper');
-                    if (drawer) {
-                      var nextArrow = drawer.querySelector('.my-next');
-                      if (nextArrow) nextArrow.click();
+                  if (isRightHalf) {
+                    // Right tap: next card
+                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                      tabLinks[myIdx + 1].click();
+                    } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                      if (window._jcpTapDebounce) return;
+                      window._jcpTapDebounce = true;
+                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                      var drawer = pane.closest('.modal-wrapper');
+                      if (drawer) {
+                        var nextArrow = drawer.querySelector('.my-next');
+                        if (nextArrow) nextArrow.click();
+                      }
+                    }
+                  } else {
+                    // Left tap: previous card
+                    if (myIdx > 0) {
+                      tabLinks[myIdx - 1].click();
+                    } else {
+                      if (window._jcpTapDebounce) return;
+                      window._jcpTapDebounce = true;
+                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                      var drawer2 = pane.closest('.modal-wrapper');
+                      if (drawer2) {
+                        var prevArrow = drawer2.querySelector('.my-prev');
+                        if (prevArrow) prevArrow.click();
+                      }
                     }
                   }
                 });
@@ -2524,7 +2596,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Use pane's data-w-tab to find current index (not w--current which autoplay changes)
+                  var rect = img.getBoundingClientRect();
+                  var tapX = e.clientX - rect.left;
+                  var isRightHalf = tapX > rect.width / 2;
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
                   var tabContent = slide.querySelector('.w-tab-content');
@@ -2535,17 +2609,33 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
                   var myIdx = -1;
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                    tabLinks[myIdx + 1].click();
-                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
-                    // Last tab or single tab: move to next sub-section with debounce
-                    if (window._jcpTapDebounce) return;
-                    window._jcpTapDebounce = true;
-                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                    var drawer = pane.closest('.modal-wrapper');
-                    if (drawer) {
-                      var nextArrow = drawer.querySelector('.my-next');
-                      if (nextArrow) nextArrow.click();
+                  if (isRightHalf) {
+                    // Right tap: next card
+                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                      tabLinks[myIdx + 1].click();
+                    } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                      if (window._jcpTapDebounce) return;
+                      window._jcpTapDebounce = true;
+                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                      var drawer = pane.closest('.modal-wrapper');
+                      if (drawer) {
+                        var nextArrow = drawer.querySelector('.my-next');
+                        if (nextArrow) nextArrow.click();
+                      }
+                    }
+                  } else {
+                    // Left tap: previous card
+                    if (myIdx > 0) {
+                      tabLinks[myIdx - 1].click();
+                    } else {
+                      if (window._jcpTapDebounce) return;
+                      window._jcpTapDebounce = true;
+                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                      var drawer2 = pane.closest('.modal-wrapper');
+                      if (drawer2) {
+                        var prevArrow = drawer2.querySelector('.my-prev');
+                        if (prevArrow) prevArrow.click();
+                      }
                     }
                   }
                 });
@@ -2602,7 +2692,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Use pane's data-w-tab to find current index (not w--current which autoplay changes)
+                  var rect = img.getBoundingClientRect();
+                  var tapX = e.clientX - rect.left;
+                  var isRightHalf = tapX > rect.width / 2;
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
                   var tabContent = slide.querySelector('.w-tab-content');
@@ -2613,17 +2705,33 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
                   var myIdx = -1;
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                    tabLinks[myIdx + 1].click();
-                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
-                    // Last tab or single tab: move to next sub-section with debounce
-                    if (window._jcpTapDebounce) return;
-                    window._jcpTapDebounce = true;
-                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                    var drawer = pane.closest('.modal-wrapper');
-                    if (drawer) {
-                      var nextArrow = drawer.querySelector('.my-next');
-                      if (nextArrow) nextArrow.click();
+                  if (isRightHalf) {
+                    // Right tap: next card
+                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                      tabLinks[myIdx + 1].click();
+                    } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                      if (window._jcpTapDebounce) return;
+                      window._jcpTapDebounce = true;
+                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                      var drawer = pane.closest('.modal-wrapper');
+                      if (drawer) {
+                        var nextArrow = drawer.querySelector('.my-next');
+                        if (nextArrow) nextArrow.click();
+                      }
+                    }
+                  } else {
+                    // Left tap: previous card
+                    if (myIdx > 0) {
+                      tabLinks[myIdx - 1].click();
+                    } else {
+                      if (window._jcpTapDebounce) return;
+                      window._jcpTapDebounce = true;
+                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                      var drawer2 = pane.closest('.modal-wrapper');
+                      if (drawer2) {
+                        var prevArrow = drawer2.querySelector('.my-prev');
+                        if (prevArrow) prevArrow.click();
+                      }
                     }
                   }
                 });
@@ -2674,7 +2782,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 img.style.cursor = 'pointer';
                 img.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  // Use pane's data-w-tab to find current index (not w--current which autoplay changes)
+                  var rect = img.getBoundingClientRect();
+                  var tapX = e.clientX - rect.left;
+                  var isRightHalf = tapX > rect.width / 2;
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
                   var tabContent = slide.querySelector('.w-tab-content');
@@ -2685,17 +2795,33 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
                   var myIdx = -1;
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                    tabLinks[myIdx + 1].click();
-                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
-                    // Last tab or single tab: move to next sub-section with debounce
-                    if (window._jcpTapDebounce) return;
-                    window._jcpTapDebounce = true;
-                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                    var drawer = pane.closest('.modal-wrapper');
-                    if (drawer) {
-                      var nextArrow = drawer.querySelector('.my-next');
-                      if (nextArrow) nextArrow.click();
+                  if (isRightHalf) {
+                    // Right tap: next card
+                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                      tabLinks[myIdx + 1].click();
+                    } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                      if (window._jcpTapDebounce) return;
+                      window._jcpTapDebounce = true;
+                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                      var drawer = pane.closest('.modal-wrapper');
+                      if (drawer) {
+                        var nextArrow = drawer.querySelector('.my-next');
+                        if (nextArrow) nextArrow.click();
+                      }
+                    }
+                  } else {
+                    // Left tap: previous card
+                    if (myIdx > 0) {
+                      tabLinks[myIdx - 1].click();
+                    } else {
+                      if (window._jcpTapDebounce) return;
+                      window._jcpTapDebounce = true;
+                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                      var drawer2 = pane.closest('.modal-wrapper');
+                      if (drawer2) {
+                        var prevArrow = drawer2.querySelector('.my-prev');
+                        if (prevArrow) prevArrow.click();
+                      }
                     }
                   }
                 });
