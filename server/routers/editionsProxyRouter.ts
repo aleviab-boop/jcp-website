@@ -2181,7 +2181,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   if (drawer) {
                     var parentSwiper = drawer.querySelector('.model-swiper');
                     if (parentSwiper) {
-                      var nextArrow = parentSwiper.querySelector('.w-next');
+                      var nextArrow = drawer.querySelector('.my-next');
                       if (nextArrow) nextArrow.click();
                     }
                   }
@@ -2249,7 +2249,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 if (drawer) {
                   var parentSwiper = drawer.querySelector('.model-swiper');
                   if (parentSwiper) {
-                    var nextArrow = parentSwiper.querySelector('.w-next');
+                    var nextArrow = drawer.querySelector('.my-next');
                     if (nextArrow) nextArrow.click();
                   }
                 }
@@ -2324,7 +2324,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   if (drawer) {
                     var parentSwiper = drawer.querySelector('.model-swiper');
                     if (parentSwiper) {
-                      var nextArrow = parentSwiper.querySelector('.w-next');
+                      var nextArrow = drawer.querySelector('.my-next');
                       if (nextArrow) nextArrow.click();
                     }
                   }
@@ -2403,7 +2403,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   if (drawer) {
                     var parentSwiper = drawer.querySelector('.model-swiper');
                     if (parentSwiper) {
-                      var nextArrow = parentSwiper.querySelector('.w-next');
+                      var nextArrow = drawer.querySelector('.my-next');
                       if (nextArrow) nextArrow.click();
                     }
                   }
@@ -2471,7 +2471,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   if (drawer) {
                     var parentSwiper = drawer.querySelector('.model-swiper');
                     if (parentSwiper) {
-                      var nextArrow = parentSwiper.querySelector('.w-next');
+                      var nextArrow = drawer.querySelector('.my-next');
                       if (nextArrow) nextArrow.click();
                     }
                   }
@@ -2534,7 +2534,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   if (drawer) {
                     var parentSwiper = drawer.querySelector('.model-swiper');
                     if (parentSwiper) {
-                      var nextArrow = parentSwiper.querySelector('.w-next');
+                      var nextArrow = drawer.querySelector('.my-next');
                       if (nextArrow) nextArrow.click();
                     }
                   }
@@ -2591,7 +2591,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   if (drawer) {
                     var parentSwiper = drawer.querySelector('.model-swiper');
                     if (parentSwiper) {
-                      var nextArrow = parentSwiper.querySelector('.w-next');
+                      var nextArrow = drawer.querySelector('.my-next');
                       if (nextArrow) nextArrow.click();
                     }
                   }
@@ -2725,7 +2725,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               if (video && video.duration) {
                 var onVideoEnd = function() {
                   video.removeEventListener('ended', onVideoEnd);
-                  var nextArrow = parentSwiper.querySelector('.w-next');
+                  var nextArrow = drawer.querySelector('.my-next');
                   if (nextArrow) setTimeout(function() { nextArrow.click(); }, 300);
                 };
                 if (!video.paused || video.currentTime > 0) {
@@ -2739,7 +2739,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 }
               } else if (lottie) {
                 setTimeout(function() {
-                  var nextArrow = parentSwiper.querySelector('.w-next');
+                  var nextArrow = drawer.querySelector('.my-next');
                   if (nextArrow) nextArrow.click();
                 }, 4000);
               }
