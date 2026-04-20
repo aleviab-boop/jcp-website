@@ -2180,6 +2180,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         if (window.innerWidth > 991) return;
         var wrappers = document.querySelectorAll('#modelDrawerWrap .tabs-content_wrapper');
         wrappers.forEach(function(w) {
+          // Add is-dif class if missing — Webflow's non-is-dif variant uses
+          // display:grid + column-reverse at 479px which reverses the layout.
+          // Adding is-dif makes Webflow use display:flex + column-reverse instead,
+          // which our inline styles can then override.
+          if (!w.classList.contains('is-dif')) {
+            w.classList.add('is-dif');
+          }
           w.style.setProperty('display', 'flex', 'important');
           w.style.setProperty('flex-direction', 'column', 'important');
           w.style.setProperty('flex-flow', 'column nowrap', 'important');
