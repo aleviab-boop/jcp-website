@@ -2765,3 +2765,5 @@
 - [x] Fixed image injection to run when drawer opens
 - [x] Reset drawer to first card when opening (prevent random/abrupt starts)
 - [x] Fix static images black gaps on left/right — make images fill edge-to-edge on mobile
+- [x] Revert images from object-fit:cover to contain — images getting cropped at bottom
+- [x] Fix section-skipping on tap navigation — added 400ms cooldown to prevent double-fire from touchend+click

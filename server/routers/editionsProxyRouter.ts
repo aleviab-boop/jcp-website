@@ -509,12 +509,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: cover !important;
+          object-fit: contain !important;
           object-position: center !important;
           position: absolute !important;
           inset: 0 !important;
           z-index: 15 !important;
-          background: #000 !important;
+          background: transparent !important;
         }
         /* Hide ALL original Lottie/video/picture content in Storefront drawer.
            Covers both classed (.is-desktop, .is-mobile) and unclassed variants.
@@ -544,12 +544,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: cover !important;
+          object-fit: contain !important;
           object-position: center !important;
           position: absolute !important;
           inset: 0 !important;
           z-index: 15 !important;
-          background: #000 !important;
+          background: transparent !important;
         }
         .modal-wrapper[data-model="payments"] .tab_img-wrapper .desktop-bg-video-code,
         .modal-wrapper[data-model="payments"] .tab_img-wrapper .mobile-bg-video-code,
@@ -574,12 +574,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: cover !important;
+          object-fit: contain !important;
           object-position: center !important;
           position: absolute !important;
           inset: 0 !important;
           z-index: 15 !important;
-          background: #000 !important;
+          background: transparent !important;
         }
         .modal-wrapper[data-model="intelligence"] .tab_img-wrapper .desktop-bg-video-code,
         .modal-wrapper[data-model="intelligence"] .tab_img-wrapper .mobile-bg-video-code,
@@ -602,12 +602,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: cover !important;
+          object-fit: contain !important;
           object-position: center !important;
           position: absolute !important;
           inset: 0 !important;
           z-index: 15 !important;
-          background: #000 !important;
+          background: transparent !important;
         }
         .modal-wrapper[data-model="engagement"] .tab_img-wrapper .desktop-bg-video-code,
         .modal-wrapper[data-model="engagement"] .tab_img-wrapper .mobile-bg-video-code,
@@ -630,12 +630,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: cover !important;
+          object-fit: contain !important;
           object-position: center !important;
           position: absolute !important;
           inset: 0 !important;
           z-index: 15 !important;
-          background: #000 !important;
+          background: transparent !important;
         }
         .modal-wrapper[data-model="build"] .tab_img-wrapper .desktop-bg-video-code,
         .modal-wrapper[data-model="build"] .tab_img-wrapper .mobile-bg-video-code,
@@ -658,12 +658,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: cover !important;
+          object-fit: contain !important;
           object-position: center !important;
           position: absolute !important;
           inset: 0 !important;
           z-index: 15 !important;
-          background: #000 !important;
+          background: transparent !important;
         }
         .modal-wrapper[data-model="security"] .tab_img-wrapper .desktop-bg-video-code,
         .modal-wrapper[data-model="security"] .tab_img-wrapper .mobile-bg-video-code,
@@ -2128,7 +2128,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       // ── GLOBAL TAP HANDLER for mobile static images ──
       // Uses the currently-active tab (w--current) at tap time instead of
       // a closure-captured pane reference, making it robust against autoplay.
+      // Includes a 400ms cooldown to prevent double-firing from touchend+click.
+      window._jcpTapCooldown = 0;
       window._jcpHandleTap = function(img, tapX) {
+        // Cooldown: ignore taps within 400ms of last tap to prevent double-fire
+        var now = Date.now();
+        if (now - window._jcpTapCooldown < 400) return;
+        window._jcpTapCooldown = now;
+
         var rect = img.getBoundingClientRect();
         var relX = tapX - rect.left;
         var isRight = relX > rect.width / 2;
@@ -2165,6 +2172,34 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
         }
       };
+
+      // ── JS-based layout fix: force text-top, image-bottom on mobile ──
+      // Webflow's CSS at 479px uses display:grid + column-reverse which puts
+      // image on top. We override via inline styles (always wins over CSS).
+      window._jcpFixLayout = function() {
+        if (window.innerWidth > 991) return;
+        var wrappers = document.querySelectorAll('#modelDrawerWrap .tabs-content_wrapper');
+        wrappers.forEach(function(w) {
+          w.style.setProperty('display', 'flex', 'important');
+          w.style.setProperty('flex-direction', 'column', 'important');
+          w.style.setProperty('flex-flow', 'column nowrap', 'important');
+        });
+      };
+      // Run on load and periodically to catch dynamically rendered content
+      if (window.innerWidth <= 991) {
+        setTimeout(window._jcpFixLayout, 500);
+        setTimeout(window._jcpFixLayout, 1500);
+        setTimeout(window._jcpFixLayout, 3000);
+        // Also run whenever a drawer opens
+        var _layoutObsTarget = document.getElementById('modelDrawerWrap');
+        if (_layoutObsTarget) {
+          var _layoutObs = new MutationObserver(function() {
+            setTimeout(window._jcpFixLayout, 100);
+            setTimeout(window._jcpFixLayout, 500);
+          });
+          _layoutObs.observe(_layoutObsTarget, { childList: true, subtree: true, attributes: true });
+        }
+      }
 
       // ── STOREFRONT DRAWER: Inject static images on mobile ──
       // On mobile (<=991px), replace Lottie/video content in the Storefront drawer
