@@ -2681,7 +2681,7 @@ export function registerEditionsProxyRoutes(app: Router) {
       const origin = getRequestOrigin(req);
       const html = await fetchWebflowPage(webflowPath, origin);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=1800, stale-while-revalidate=300");
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.send(html);
     } catch (error: any) {
       console.error(`[EditionsDirect] Error fetching ${year}:`, error.message);
@@ -2703,7 +2703,7 @@ export function registerEditionsProxyRoutes(app: Router) {
       const origin = getRequestOrigin(req);
       const html = await fetchWebflowPage(webflowPath, origin);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=1800, stale-while-revalidate=300");
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.removeHeader("X-Frame-Options");
       res.send(html);
     } catch (error: any) {
@@ -2726,7 +2726,7 @@ export function registerEditionsProxyRoutes(app: Router) {
       const origin = getRequestOrigin(req);
       const html = await fetchWebflowPage(webflowPath, origin);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "public, max-age=1800, stale-while-revalidate=300");
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.removeHeader("X-Frame-Options");
       res.send(html);
     } catch (error: any) {

@@ -2701,18 +2701,23 @@
 - [x] Analyze Engagement drawer HTML structure: 4 sub-sections, 6 tabs
 - [x] Add mobile-only CSS + JS for Engagement drawer using data-model="engagement" selector
 - [x] All 123 tests passing (13 test files)
-- [ ] Checkpoint saved
+- [x] Checkpoint saved (version 5c823544)
 
 ## Editions 2026 — Build Drawer: Mobile static images (Apr 20)
 - [x] Extract zip and upload 9 Build drawer images to CDN
 - [x] Analyze Build drawer HTML structure: 6 sub-sections, 11 tabs (9 with images, 2 without)
 - [x] Add mobile-only CSS + JS for Build drawer using data-model="build" selector
 - [x] All 123 tests passing (13 test files)
-- [ ] Checkpoint saved
+- [x] Checkpoint saved (version 5c823544)
 
 ## Editions 2026 — Security Drawer: Mobile static images (Apr 20)
 - [x] Extract zip and upload 4 Security drawer images to CDN
 - [x] Analyze Security drawer HTML structure: 1 sub-section, 4 tabs
 - [x] Add mobile-only CSS + JS for Security drawer using data-model="security" selector
 - [x] All 123 tests passing (13 test files)
+- [x] Checkpoint saved (version 5c823544)
+
+## Fix: Browser caching prevents seeing updates without incognito (Apr 20)
+- [x] Investigated: Cache-Control was "public, max-age=1800, stale-while-revalidate=300" (30 min browser cache)
+- [x] Changed all 3 Editions routes to "no-cache, no-store, must-revalidate" — browsers always fetch fresh
 - [ ] Checkpoint saved
