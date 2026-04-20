@@ -546,6 +546,36 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           visibility: hidden !important;
         }
 
+        /* ── INTELLIGENCE DRAWER: Mobile static image replacement ──
+           On mobile, replace all Lottie/video content in the Intelligence drawer
+           (data-model="intelligence") with static PNGs. */
+        .modal-wrapper[data-model="intelligence"] .tabs-content_wrapper {
+          display: flex !important;
+          flex-direction: column !important;
+          flex-flow: column nowrap !important;
+        }
+        .modal-wrapper[data-model="intelligence"] .tab_img-wrapper .jcp-intelligence-static-img {
+          display: block !important;
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: contain !important;
+          object-position: center !important;
+          position: absolute !important;
+          inset: 0 !important;
+          z-index: 15 !important;
+          background: #000 !important;
+        }
+        .modal-wrapper[data-model="intelligence"] .tab_img-wrapper .desktop-bg-video-code,
+        .modal-wrapper[data-model="intelligence"] .tab_img-wrapper .mobile-bg-video-code,
+        .modal-wrapper[data-model="intelligence"] .tab_img-wrapper .lottie-animation-9,
+        .modal-wrapper[data-model="intelligence"] .tab_img-wrapper .picture,
+        .modal-wrapper[data-model="intelligence"] .tab_img-wrapper .picture-3,
+        .modal-wrapper[data-model="intelligence"] .tab_img-wrapper video,
+        .modal-wrapper[data-model="intelligence"] .tab_img-wrapper canvas {
+          display: none !important;
+          visibility: hidden !important;
+        }
+
         /* ── BUILDING BLOCKS SLIDE FIX ──
            The .tabs-content_wrapper.is-dif slides (including Building Blocks) use
            column layout on mobile. The Lottie (393x542, portrait) and video need
@@ -617,6 +647,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       /* Video elements — hardware-decoded, benefit from their own compositing layer */
       video {
         will-change: transform, opacity;
+      }
+      /* Hide the section nav bar (Storefront/Payments/...) when a drawer panel is open.
+         The body gets .jcp-drawer-open class via JS when model-drawer-wrap has is-open. */
+      body.jcp-drawer-open #hudNav,
+      body.jcp-drawer-open .hud-nav {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
       }
       /* Drawer panels — animated open/close via GSAP transforms */
       .model-drawer-wrap {
@@ -2128,6 +2166,69 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         pmObserver.observe(document.body, { childList: true, subtree: true });
       })();
 
+      // ── INTELLIGENCE DRAWER: Mobile static image injection ──
+      // On mobile (<=991px), replace Lottie/video content in the Intelligence drawer
+      // (data-model="intelligence") with user-provided static PNGs.
+      (function injectIntelligenceStaticImages() {
+        if (window.innerWidth > 991) return; // Desktop: do nothing
+
+        var imageMap = {
+          'Real-Time Storytelling': '/manus-storage/intelligence-real-time-storytelling_5fde7804.png',
+          'KPI Tracking': '/manus-storage/intelligence-kpi-tracking_6b18ccfa.png',
+          'JioFrames & JioStar': '/manus-storage/intelligence-jioframes-jiostar_07f39cf5.png',
+          'Open Telecom Platform': '/manus-storage/intelligence-open-telecom-platform_20eaf7d2.png',
+          'AI customer support': '/manus-storage/intelligence-ai-customer-support_ab5f18fe.png',
+          'AI alignment': '/manus-storage/intelligence-ai-alignment_30d912c8.png',
+          'AI + Green-Energy DCs': '/manus-storage/intelligence-ai-green-energy-dcs_4a94ab2d.png'
+        };
+
+        function injectImages() {
+          var intelDrawer = document.querySelector('.modal-wrapper[data-model="intelligence"]');
+          if (!intelDrawer) return;
+
+          var swiperSlides = intelDrawer.querySelectorAll('.swiper.model-swiper .swiper-slide');
+          swiperSlides.forEach(function(slide) {
+            var headings = slide.querySelectorAll('.tabs-heading-txt');
+            var panes = slide.querySelectorAll('.w-tab-content > .w-tab-pane');
+
+            headings.forEach(function(heading, idx) {
+              var headingText = heading.textContent.trim();
+              var cdnPath = imageMap[headingText];
+              if (!cdnPath) return;
+
+              var pane = panes[idx];
+              if (!pane) return;
+
+              var imgWrapper = pane.querySelector('.tab_img-wrapper');
+              if (!imgWrapper) return;
+
+              if (imgWrapper.querySelector('.jcp-intelligence-static-img')) return;
+
+              var img = document.createElement('img');
+              img.className = 'jcp-intelligence-static-img';
+              img.src = window.location.origin + cdnPath;
+              img.alt = headingText;
+              img.loading = 'lazy';
+              imgWrapper.appendChild(img);
+            });
+          });
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(injectImages, 1000);
+            setTimeout(injectImages, 3000);
+          });
+        } else {
+          setTimeout(injectImages, 1000);
+          setTimeout(injectImages, 3000);
+        }
+        var intObserver = new MutationObserver(function() {
+          setTimeout(injectImages, 500);
+        });
+        intObserver.observe(document.body, { childList: true, subtree: true });
+      })();
+
       // ── FIX: Hotspot re-clickability after drawer close ──
       // jscanvas.js has a state machine: idle → zooming-in → zoomed → zooming-out → idle.
       // Hotspot taps only work when state === "idle". When the progress bar fills,
@@ -2148,6 +2249,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         var observer = new MutationObserver(function() {
           if (triggering) return;
           var isOpen = drawerWrap.classList.contains('is-open');
+          // Toggle body class to hide/show hudNav via CSS
+          if (isOpen) {
+            document.body.classList.add('jcp-drawer-open');
+          } else {
+            document.body.classList.remove('jcp-drawer-open');
+          }
           if (wasOpen && !isOpen) {
             // Drawer just closed — trigger zoomOut via backBtn
             // zoomOut() calls hideDrawer() internally, so guard against re-entry

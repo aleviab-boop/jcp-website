@@ -2684,4 +2684,14 @@
 - [x] Analyze Payments drawer HTML structure: 6 sub-sections, 17 tabs
 - [x] Add mobile-only CSS + JS for Payments drawer using data-model="payments" selector
 - [x] All 123 tests passing (13 test files)
+- [x] Checkpoint saved (version 3bbebdb6)
+
+## Editions 2026 — Hide nav bar when drawer is open (Apr 20)
+- [x] Hide the hudNav bar when a drawer panel is open (body.jcp-drawer-open CSS + MutationObserver JS)
+
+## Editions 2026 — Intelligence Drawer: Mobile static images (Apr 20)
+- [x] Extract zip and upload 7 Intelligence drawer images to CDN
+- [x] Analyze Intelligence drawer HTML structure: 3 sub-sections (Real-Time Storytelling, KPI Tracking, JioFrames+4 tabs)
+- [x] Add mobile-only CSS + JS for Intelligence drawer using data-model="intelligence" selector
+- [x] All 123 tests passing (13 test files)
 - [ ] Checkpoint saved
