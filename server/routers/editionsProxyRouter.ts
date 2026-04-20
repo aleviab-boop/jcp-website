@@ -2173,12 +2173,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.loading = 'lazy';
               // Add tap-to-advance on mobile: clicking image advances to next sub-section
               if (window.innerWidth <= 991) {
-                img.style.cursor = 'pointer';
-                img.addEventListener('click', function(e) {
-                  e.stopPropagation();
-                  var rect = img.getBoundingClientRect();
-                  var tapX = e.clientX - rect.left;
-                  var isRightHalf = tapX > rect.width / 2;
+                // Create left/right tap overlay zones
+                imgWrapper.style.position = 'relative';
+                function createTapZone(side) {
+                  var zone = document.createElement('div');
+                  zone.style.position = 'absolute';
+                  zone.style.top = '0';
+                  zone.style[side] = '0';
+                  zone.style.width = '50%';
+                  zone.style.height = '100%';
+                  zone.style.zIndex = '10';
+                  zone.style.cursor = 'pointer';
+                  return zone;
+                }
+                var rightZone = createTapZone('right');
+                var leftZone = createTapZone('left');
+                function goNext() {
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
                   var tabContent = slide.querySelector('.w-tab-content');
@@ -2189,36 +2199,47 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
                   var myIdx = -1;
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-                  if (isRightHalf) {
-                    // Right tap: next card
-                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                      tabLinks[myIdx + 1].click();
-                    } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var drawer = pane.closest('.modal-wrapper');
-                      if (drawer) {
-                        var nextArrow = drawer.querySelector('.my-next');
-                        if (nextArrow) nextArrow.click();
-                      }
-                    }
-                  } else {
-                    // Left tap: previous card
-                    if (myIdx > 0) {
-                      tabLinks[myIdx - 1].click();
-                    } else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var drawer2 = pane.closest('.modal-wrapper');
-                      if (drawer2) {
-                        var prevArrow = drawer2.querySelector('.my-prev');
-                        if (prevArrow) prevArrow.click();
-                      }
+                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                    tabLinks[myIdx + 1].click();
+                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var nextArrow = drawer.querySelector('.my-next');
+                      if (nextArrow) nextArrow.click();
                     }
                   }
-                });
+                }
+                function goPrev() {
+                  var slide = pane.closest('.swiper-slide');
+                  if (!slide) return;
+                  var tabContent = slide.querySelector('.w-tab-content');
+                  if (!tabContent) return;
+                  var allPanes = tabContent.querySelectorAll('.w-tab-pane');
+                  var tabMenu = slide.querySelector('.w-tab-menu');
+                  if (!tabMenu) return;
+                  var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+                  var myIdx = -1;
+                  allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
+                  if (myIdx > 0) {
+                    tabLinks[myIdx - 1].click();
+                  } else {
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var prevArrow = drawer.querySelector('.my-prev');
+                      if (prevArrow) prevArrow.click();
+                    }
+                  }
+                }
+                rightZone.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); goNext(); });
+                leftZone.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); goPrev(); });
+                imgWrapper.appendChild(rightZone);
+                imgWrapper.appendChild(leftZone);
               }
               imgWrapper.appendChild(img);
             });
@@ -2266,59 +2287,56 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           });
         }
         
-        // Add tap-to-advance handler for already-injected images
+        // Add tap-to-advance overlay zones for already-injected images
         function addTapHandlers() {
-          if (window.innerWidth > 991) return; // Desktop: skip
+          if (window.innerWidth > 991) return;
           var images = document.querySelectorAll('.jcp-storefront-static-img');
           images.forEach(function(img) {
-            if (img.hasListener) return; // Skip if already attached
+            if (img.hasListener) return;
             img.hasListener = true;
-            img.style.cursor = 'pointer';
-            img.addEventListener('click', function(e) {
-              e.stopPropagation();
-              var pane = img.closest('.w-tab-pane');
-              if (!pane) return;
-              var rect = img.getBoundingClientRect();
-              var tapX = e.clientX - rect.left;
-              var isRightHalf = tapX > rect.width / 2;
+            var wrapper = img.closest('.image-wrapper-2') || img.parentElement;
+            if (!wrapper) return;
+            wrapper.style.position = 'relative';
+            var pane = img.closest('.w-tab-pane');
+            if (!pane) return;
+            function mkZone(side) {
+              var z = document.createElement('div');
+              z.style.cssText = 'position:absolute;top:0;' + side + ':0;width:50%;height:100%;z-index:10;cursor:pointer;';
+              return z;
+            }
+            var rz = mkZone('right');
+            var lz = mkZone('left');
+            function navTab(dir) {
               var slide = pane.closest('.swiper-slide');
               if (!slide) return;
-              var tabContent = slide.querySelector('.w-tab-content');
-              if (!tabContent) return;
-              var allPanes = tabContent.querySelectorAll('.w-tab-pane');
-              var tabMenu = slide.querySelector('.w-tab-menu');
-              if (!tabMenu) return;
-              var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+              var allPanes = slide.querySelectorAll('.w-tab-pane');
+              var tabLinks = slide.querySelectorAll('.w-tab-link');
               var myIdx = -1;
-              allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-              if (isRightHalf) {
-                if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                  tabLinks[myIdx + 1].click();
-                } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+              allPanes.forEach(function(p, i) { if (p === pane) myIdx = i; });
+              if (dir === 1) {
+                if (myIdx >= 0 && myIdx < tabLinks.length - 1) { tabLinks[myIdx + 1].click(); }
+                else {
                   if (window._jcpTapDebounce) return;
                   window._jcpTapDebounce = true;
                   setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                  var drawer = pane.closest('.modal-wrapper');
-                  if (drawer) {
-                    var nextArrow = drawer.querySelector('.my-next');
-                    if (nextArrow) nextArrow.click();
-                  }
+                  var d = pane.closest('.modal-wrapper');
+                  if (d) { var a = d.querySelector('.my-next'); if (a) a.click(); }
                 }
               } else {
-                if (myIdx > 0) {
-                  tabLinks[myIdx - 1].click();
-                } else {
+                if (myIdx > 0) { tabLinks[myIdx - 1].click(); }
+                else {
                   if (window._jcpTapDebounce) return;
                   window._jcpTapDebounce = true;
                   setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                  var drawer2 = pane.closest('.modal-wrapper');
-                  if (drawer2) {
-                    var prevArrow = drawer2.querySelector('.my-prev');
-                    if (prevArrow) prevArrow.click();
-                  }
+                  var d2 = pane.closest('.modal-wrapper');
+                  if (d2) { var a2 = d2.querySelector('.my-prev'); if (a2) a2.click(); }
                 }
               }
-            });
+            }
+            rz.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); navTab(1); });
+            lz.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); navTab(-1); });
+            wrapper.appendChild(rz);
+            wrapper.appendChild(lz);
           });
         }
         setTimeout(addTapHandlers, 1500);
@@ -2380,12 +2398,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.loading = 'lazy';
               // Add tap-to-advance on mobile: clicking image advances to next sub-section
               if (window.innerWidth <= 991) {
-                img.style.cursor = 'pointer';
-                img.addEventListener('click', function(e) {
-                  e.stopPropagation();
-                  var rect = img.getBoundingClientRect();
-                  var tapX = e.clientX - rect.left;
-                  var isRightHalf = tapX > rect.width / 2;
+                // Create left/right tap overlay zones
+                imgWrapper.style.position = 'relative';
+                function createTapZone(side) {
+                  var zone = document.createElement('div');
+                  zone.style.position = 'absolute';
+                  zone.style.top = '0';
+                  zone.style[side] = '0';
+                  zone.style.width = '50%';
+                  zone.style.height = '100%';
+                  zone.style.zIndex = '10';
+                  zone.style.cursor = 'pointer';
+                  return zone;
+                }
+                var rightZone = createTapZone('right');
+                var leftZone = createTapZone('left');
+                function goNext() {
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
                   var tabContent = slide.querySelector('.w-tab-content');
@@ -2396,36 +2424,47 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
                   var myIdx = -1;
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-                  if (isRightHalf) {
-                    // Right tap: next card
-                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                      tabLinks[myIdx + 1].click();
-                    } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var drawer = pane.closest('.modal-wrapper');
-                      if (drawer) {
-                        var nextArrow = drawer.querySelector('.my-next');
-                        if (nextArrow) nextArrow.click();
-                      }
-                    }
-                  } else {
-                    // Left tap: previous card
-                    if (myIdx > 0) {
-                      tabLinks[myIdx - 1].click();
-                    } else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var drawer2 = pane.closest('.modal-wrapper');
-                      if (drawer2) {
-                        var prevArrow = drawer2.querySelector('.my-prev');
-                        if (prevArrow) prevArrow.click();
-                      }
+                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                    tabLinks[myIdx + 1].click();
+                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var nextArrow = drawer.querySelector('.my-next');
+                      if (nextArrow) nextArrow.click();
                     }
                   }
-                });
+                }
+                function goPrev() {
+                  var slide = pane.closest('.swiper-slide');
+                  if (!slide) return;
+                  var tabContent = slide.querySelector('.w-tab-content');
+                  if (!tabContent) return;
+                  var allPanes = tabContent.querySelectorAll('.w-tab-pane');
+                  var tabMenu = slide.querySelector('.w-tab-menu');
+                  if (!tabMenu) return;
+                  var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+                  var myIdx = -1;
+                  allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
+                  if (myIdx > 0) {
+                    tabLinks[myIdx - 1].click();
+                  } else {
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var prevArrow = drawer.querySelector('.my-prev');
+                      if (prevArrow) prevArrow.click();
+                    }
+                  }
+                }
+                rightZone.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); goNext(); });
+                leftZone.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); goPrev(); });
+                imgWrapper.appendChild(rightZone);
+                imgWrapper.appendChild(leftZone);
               }
               imgWrapper.appendChild(img);
             });
@@ -2492,12 +2531,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.loading = 'lazy';
               // Add tap-to-advance on mobile: clicking image advances to next sub-section
               if (window.innerWidth <= 991) {
-                img.style.cursor = 'pointer';
-                img.addEventListener('click', function(e) {
-                  e.stopPropagation();
-                  var rect = img.getBoundingClientRect();
-                  var tapX = e.clientX - rect.left;
-                  var isRightHalf = tapX > rect.width / 2;
+                // Create left/right tap overlay zones
+                imgWrapper.style.position = 'relative';
+                function createTapZone(side) {
+                  var zone = document.createElement('div');
+                  zone.style.position = 'absolute';
+                  zone.style.top = '0';
+                  zone.style[side] = '0';
+                  zone.style.width = '50%';
+                  zone.style.height = '100%';
+                  zone.style.zIndex = '10';
+                  zone.style.cursor = 'pointer';
+                  return zone;
+                }
+                var rightZone = createTapZone('right');
+                var leftZone = createTapZone('left');
+                function goNext() {
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
                   var tabContent = slide.querySelector('.w-tab-content');
@@ -2508,36 +2557,47 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
                   var myIdx = -1;
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-                  if (isRightHalf) {
-                    // Right tap: next card
-                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                      tabLinks[myIdx + 1].click();
-                    } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var drawer = pane.closest('.modal-wrapper');
-                      if (drawer) {
-                        var nextArrow = drawer.querySelector('.my-next');
-                        if (nextArrow) nextArrow.click();
-                      }
-                    }
-                  } else {
-                    // Left tap: previous card
-                    if (myIdx > 0) {
-                      tabLinks[myIdx - 1].click();
-                    } else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var drawer2 = pane.closest('.modal-wrapper');
-                      if (drawer2) {
-                        var prevArrow = drawer2.querySelector('.my-prev');
-                        if (prevArrow) prevArrow.click();
-                      }
+                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                    tabLinks[myIdx + 1].click();
+                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var nextArrow = drawer.querySelector('.my-next');
+                      if (nextArrow) nextArrow.click();
                     }
                   }
-                });
+                }
+                function goPrev() {
+                  var slide = pane.closest('.swiper-slide');
+                  if (!slide) return;
+                  var tabContent = slide.querySelector('.w-tab-content');
+                  if (!tabContent) return;
+                  var allPanes = tabContent.querySelectorAll('.w-tab-pane');
+                  var tabMenu = slide.querySelector('.w-tab-menu');
+                  if (!tabMenu) return;
+                  var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+                  var myIdx = -1;
+                  allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
+                  if (myIdx > 0) {
+                    tabLinks[myIdx - 1].click();
+                  } else {
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var prevArrow = drawer.querySelector('.my-prev');
+                      if (prevArrow) prevArrow.click();
+                    }
+                  }
+                }
+                rightZone.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); goNext(); });
+                leftZone.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); goPrev(); });
+                imgWrapper.appendChild(rightZone);
+                imgWrapper.appendChild(leftZone);
               }
               imgWrapper.appendChild(img);
             });
@@ -2593,12 +2653,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.loading = 'lazy';
               // Add tap-to-advance on mobile: clicking image advances to next sub-section
               if (window.innerWidth <= 991) {
-                img.style.cursor = 'pointer';
-                img.addEventListener('click', function(e) {
-                  e.stopPropagation();
-                  var rect = img.getBoundingClientRect();
-                  var tapX = e.clientX - rect.left;
-                  var isRightHalf = tapX > rect.width / 2;
+                // Create left/right tap overlay zones
+                imgWrapper.style.position = 'relative';
+                function createTapZone(side) {
+                  var zone = document.createElement('div');
+                  zone.style.position = 'absolute';
+                  zone.style.top = '0';
+                  zone.style[side] = '0';
+                  zone.style.width = '50%';
+                  zone.style.height = '100%';
+                  zone.style.zIndex = '10';
+                  zone.style.cursor = 'pointer';
+                  return zone;
+                }
+                var rightZone = createTapZone('right');
+                var leftZone = createTapZone('left');
+                function goNext() {
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
                   var tabContent = slide.querySelector('.w-tab-content');
@@ -2609,36 +2679,47 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
                   var myIdx = -1;
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-                  if (isRightHalf) {
-                    // Right tap: next card
-                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                      tabLinks[myIdx + 1].click();
-                    } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var drawer = pane.closest('.modal-wrapper');
-                      if (drawer) {
-                        var nextArrow = drawer.querySelector('.my-next');
-                        if (nextArrow) nextArrow.click();
-                      }
-                    }
-                  } else {
-                    // Left tap: previous card
-                    if (myIdx > 0) {
-                      tabLinks[myIdx - 1].click();
-                    } else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var drawer2 = pane.closest('.modal-wrapper');
-                      if (drawer2) {
-                        var prevArrow = drawer2.querySelector('.my-prev');
-                        if (prevArrow) prevArrow.click();
-                      }
+                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                    tabLinks[myIdx + 1].click();
+                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var nextArrow = drawer.querySelector('.my-next');
+                      if (nextArrow) nextArrow.click();
                     }
                   }
-                });
+                }
+                function goPrev() {
+                  var slide = pane.closest('.swiper-slide');
+                  if (!slide) return;
+                  var tabContent = slide.querySelector('.w-tab-content');
+                  if (!tabContent) return;
+                  var allPanes = tabContent.querySelectorAll('.w-tab-pane');
+                  var tabMenu = slide.querySelector('.w-tab-menu');
+                  if (!tabMenu) return;
+                  var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+                  var myIdx = -1;
+                  allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
+                  if (myIdx > 0) {
+                    tabLinks[myIdx - 1].click();
+                  } else {
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var prevArrow = drawer.querySelector('.my-prev');
+                      if (prevArrow) prevArrow.click();
+                    }
+                  }
+                }
+                rightZone.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); goNext(); });
+                leftZone.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); goPrev(); });
+                imgWrapper.appendChild(rightZone);
+                imgWrapper.appendChild(leftZone);
               }
               imgWrapper.appendChild(img);
             });
@@ -2689,12 +2770,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.loading = 'lazy';
               // Add tap-to-advance on mobile: clicking image advances to next sub-section
               if (window.innerWidth <= 991) {
-                img.style.cursor = 'pointer';
-                img.addEventListener('click', function(e) {
-                  e.stopPropagation();
-                  var rect = img.getBoundingClientRect();
-                  var tapX = e.clientX - rect.left;
-                  var isRightHalf = tapX > rect.width / 2;
+                // Create left/right tap overlay zones
+                imgWrapper.style.position = 'relative';
+                function createTapZone(side) {
+                  var zone = document.createElement('div');
+                  zone.style.position = 'absolute';
+                  zone.style.top = '0';
+                  zone.style[side] = '0';
+                  zone.style.width = '50%';
+                  zone.style.height = '100%';
+                  zone.style.zIndex = '10';
+                  zone.style.cursor = 'pointer';
+                  return zone;
+                }
+                var rightZone = createTapZone('right');
+                var leftZone = createTapZone('left');
+                function goNext() {
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
                   var tabContent = slide.querySelector('.w-tab-content');
@@ -2705,36 +2796,47 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
                   var myIdx = -1;
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-                  if (isRightHalf) {
-                    // Right tap: next card
-                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                      tabLinks[myIdx + 1].click();
-                    } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var drawer = pane.closest('.modal-wrapper');
-                      if (drawer) {
-                        var nextArrow = drawer.querySelector('.my-next');
-                        if (nextArrow) nextArrow.click();
-                      }
-                    }
-                  } else {
-                    // Left tap: previous card
-                    if (myIdx > 0) {
-                      tabLinks[myIdx - 1].click();
-                    } else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var drawer2 = pane.closest('.modal-wrapper');
-                      if (drawer2) {
-                        var prevArrow = drawer2.querySelector('.my-prev');
-                        if (prevArrow) prevArrow.click();
-                      }
+                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                    tabLinks[myIdx + 1].click();
+                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var nextArrow = drawer.querySelector('.my-next');
+                      if (nextArrow) nextArrow.click();
                     }
                   }
-                });
+                }
+                function goPrev() {
+                  var slide = pane.closest('.swiper-slide');
+                  if (!slide) return;
+                  var tabContent = slide.querySelector('.w-tab-content');
+                  if (!tabContent) return;
+                  var allPanes = tabContent.querySelectorAll('.w-tab-pane');
+                  var tabMenu = slide.querySelector('.w-tab-menu');
+                  if (!tabMenu) return;
+                  var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+                  var myIdx = -1;
+                  allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
+                  if (myIdx > 0) {
+                    tabLinks[myIdx - 1].click();
+                  } else {
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var prevArrow = drawer.querySelector('.my-prev');
+                      if (prevArrow) prevArrow.click();
+                    }
+                  }
+                }
+                rightZone.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); goNext(); });
+                leftZone.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); goPrev(); });
+                imgWrapper.appendChild(rightZone);
+                imgWrapper.appendChild(leftZone);
               }
               imgWrapper.appendChild(img);
             });
@@ -2779,12 +2881,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.loading = 'lazy';
               // Add tap-to-advance on mobile: clicking image advances to next sub-section
               if (window.innerWidth <= 991) {
-                img.style.cursor = 'pointer';
-                img.addEventListener('click', function(e) {
-                  e.stopPropagation();
-                  var rect = img.getBoundingClientRect();
-                  var tapX = e.clientX - rect.left;
-                  var isRightHalf = tapX > rect.width / 2;
+                // Create left/right tap overlay zones
+                imgWrapper.style.position = 'relative';
+                function createTapZone(side) {
+                  var zone = document.createElement('div');
+                  zone.style.position = 'absolute';
+                  zone.style.top = '0';
+                  zone.style[side] = '0';
+                  zone.style.width = '50%';
+                  zone.style.height = '100%';
+                  zone.style.zIndex = '10';
+                  zone.style.cursor = 'pointer';
+                  return zone;
+                }
+                var rightZone = createTapZone('right');
+                var leftZone = createTapZone('left');
+                function goNext() {
                   var slide = pane.closest('.swiper-slide');
                   if (!slide) return;
                   var tabContent = slide.querySelector('.w-tab-content');
@@ -2795,36 +2907,47 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
                   var myIdx = -1;
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
-                  if (isRightHalf) {
-                    // Right tap: next card
-                    if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
-                      tabLinks[myIdx + 1].click();
-                    } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var drawer = pane.closest('.modal-wrapper');
-                      if (drawer) {
-                        var nextArrow = drawer.querySelector('.my-next');
-                        if (nextArrow) nextArrow.click();
-                      }
-                    }
-                  } else {
-                    // Left tap: previous card
-                    if (myIdx > 0) {
-                      tabLinks[myIdx - 1].click();
-                    } else {
-                      if (window._jcpTapDebounce) return;
-                      window._jcpTapDebounce = true;
-                      setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-                      var drawer2 = pane.closest('.modal-wrapper');
-                      if (drawer2) {
-                        var prevArrow = drawer2.querySelector('.my-prev');
-                        if (prevArrow) prevArrow.click();
-                      }
+                  if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
+                    tabLinks[myIdx + 1].click();
+                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var nextArrow = drawer.querySelector('.my-next');
+                      if (nextArrow) nextArrow.click();
                     }
                   }
-                });
+                }
+                function goPrev() {
+                  var slide = pane.closest('.swiper-slide');
+                  if (!slide) return;
+                  var tabContent = slide.querySelector('.w-tab-content');
+                  if (!tabContent) return;
+                  var allPanes = tabContent.querySelectorAll('.w-tab-pane');
+                  var tabMenu = slide.querySelector('.w-tab-menu');
+                  if (!tabMenu) return;
+                  var tabLinks = tabMenu.querySelectorAll('.w-tab-link');
+                  var myIdx = -1;
+                  allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
+                  if (myIdx > 0) {
+                    tabLinks[myIdx - 1].click();
+                  } else {
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var prevArrow = drawer.querySelector('.my-prev');
+                      if (prevArrow) prevArrow.click();
+                    }
+                  }
+                }
+                rightZone.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); goNext(); });
+                leftZone.addEventListener('click', function(e) { e.stopPropagation(); e.preventDefault(); goPrev(); });
+                imgWrapper.appendChild(rightZone);
+                imgWrapper.appendChild(leftZone);
               }
               imgWrapper.appendChild(img);
             });
