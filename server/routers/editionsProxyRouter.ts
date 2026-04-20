@@ -793,6 +793,43 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       // We only clear the loaderShown flag so the loader always shows on our proxy.
       try { localStorage.removeItem("loaderShown"); } catch(e) {}
 
+      // ── Runtime video src interceptor for Mall_Loop.mp4 ──
+      // jscanvas.js is an external script (374g5f.csb.app) that hardcodes
+      // CONFIG.fullSceneUrl = "...Mall_Loop.mp4" and sets fullVideo.src = CONFIG.fullSceneUrl.
+      // Since we can't modify the external script, we intercept the HTMLMediaElement.src
+      // setter to redirect the Mall_Loop.mp4 URL to our new WebM version.
+      (function interceptMallLoopVideo() {
+        // Build the original URL via concatenation to prevent server-side html.replace()
+        // from corrupting it (the proxy replaces this URL string in the HTML).
+        var origBase = 'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/';
+        var origPath = 'JCP_Editions/Mall_Loop.mp4';
+        var origUrl = origBase + origPath;
+        // Also match the server-side replaced URL (in case html.replace caught an inline ref)
+        var replacedUrl = '/manus-storage/mall_loop_optimized_082bf458.mp4';
+        // IMPORTANT: Use absolute URL with window.location.origin to avoid the <base href>
+        // tag resolving relative paths to Webflow instead of our server.
+        var newUrl = window.location.origin + '/manus-storage/MallLoop2_9c988735.webm';
+
+        var desc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
+        if (desc && desc.set) {
+          var originalSet = desc.set;
+          Object.defineProperty(HTMLMediaElement.prototype, 'src', {
+            set: function(val) {
+              if (typeof val === 'string') {
+                if (val === origUrl || val === replacedUrl || val.indexOf('Mall_Loop.mp4') !== -1) {
+                  console.log('[JCP] Intercepted Mall_Loop video, redirecting to new WebM');
+                  return originalSet.call(this, newUrl);
+                }
+              }
+              return originalSet.call(this, val);
+            },
+            get: desc.get,
+            enumerable: desc.enumerable,
+            configurable: true
+          });
+        }
+      })();
+
       // ── iOS Safari: add playsinline to all video elements ──
       // Without playsinline, iOS Safari opens videos in fullscreen mode.
       (function fixIOSVideos() {
@@ -1943,17 +1980,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     optimizedMp4Url
   );
 
-  // ── Replace Mall_Loop.mp4 (main 3D scene video) with optimized version ──
+  // ── Replace Mall_Loop.mp4 (main 3D scene video) with user-provided WebM ──
   // Original: 22.6 MB, 1920x1080, 60fps, 15.6 Mbps H.264 + audio
-  // Optimized MP4: 2.0 MB, 1280x720, 30fps, 1.3 Mbps H.264, no audio (91% smaller)
-  // The video is drawn to a <canvas> element via drawImage(), so the reduced
-  // resolution and frame rate are imperceptible. The audio track was unused
-  // (fullVideo.muted = true in jscanvas.js).
+  // New: MallLoop(2).webm — 11 MB WebM uploaded by user (Apr 20, 2026)
+  // The video is drawn to a <canvas> element via drawImage() in jscanvas.js.
+  // Note: The URL is hardcoded in jscanvas.js (external script on CodeSandbox),
+  // so html.replace() alone won't work. We also inject a runtime interceptor
+  // (see below) that catches video.src assignments from jscanvas.js.
   const originalMallLoopUrl = 'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Mall_Loop.mp4';
-  const optimizedMallLoopMp4 = '/manus-storage/mall_loop_optimized_082bf458.mp4';
+  const newMallLoopWebm = '/manus-storage/MallLoop2_9c988735.webm';
+  // HTML-level replacement (catches any inline references)
   html = html.replace(
     originalMallLoopUrl,
-    optimizedMallLoopMp4
+    newMallLoopWebm
   );
 
   // ── Replace close-up videos with optimized versions ──

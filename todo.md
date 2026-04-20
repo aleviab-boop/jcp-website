@@ -2649,3 +2649,11 @@
 - [x] CSS verified in proxied HTML output
 - [x] All 122 tests passing (13 files)
 - [x] Checkpoint saved
+
+## Editions 2026 — Update Mall Scene Background Video (Apr 20)
+- [x] Upload MallLoop(2).webm to CDN → /manus-storage/MallLoop2_9c988735.webm
+- [x] Identify current mall loop video URL in proxy router (Mall_Loop.mp4 in jscanvas.js CONFIG.fullSceneUrl)
+- [x] Update proxy: HTML-level URL replacement + runtime HTMLMediaElement.src interceptor for external jscanvas.js
+- [x] Fix: Use window.location.origin for absolute URL to avoid <base href> resolving to Webflow
+- [x] All 123 tests passing (13 test files)
+- [x] Test and checkpoint

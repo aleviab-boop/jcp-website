@@ -81,10 +81,10 @@ describe("Loader video optimization", () => {
   });
 });
 
-describe("Mall_Loop.mp4 (main 3D scene) optimization", () => {
+describe("Mall_Loop.mp4 (main 3D scene) — user-provided WebM replacement", () => {
   const ORIGINAL_MALL_LOOP =
     "https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Mall_Loop.mp4";
-  const OPTIMIZED_MALL_LOOP = "/manus-storage/mall_loop_optimized_082bf458.mp4";
+  const NEW_MALL_LOOP_WEBM = "/manus-storage/MallLoop2_9c988735.webm";
 
   it("should reference the original Mall_Loop.mp4 URL for replacement", async () => {
     const fs = await import("fs/promises");
@@ -95,16 +95,16 @@ describe("Mall_Loop.mp4 (main 3D scene) optimization", () => {
     expect(proxyCode).toContain(ORIGINAL_MALL_LOOP);
   });
 
-  it("should reference the optimized Mall_Loop MP4 URL", async () => {
+  it("should reference the new MallLoop2 WebM URL", async () => {
     const fs = await import("fs/promises");
     const proxyCode = await fs.readFile(
       "server/routers/editionsProxyRouter.ts",
       "utf-8"
     );
-    expect(proxyCode).toContain(OPTIMIZED_MALL_LOOP);
+    expect(proxyCode).toContain(NEW_MALL_LOOP_WEBM);
   });
 
-  it("should replace the original URL with the optimized one", async () => {
+  it("should replace the original URL with the new WebM in HTML", async () => {
     const fs = await import("fs/promises");
     const proxyCode = await fs.readFile(
       "server/routers/editionsProxyRouter.ts",
@@ -112,8 +112,22 @@ describe("Mall_Loop.mp4 (main 3D scene) optimization", () => {
     );
     // Verify the replacement logic exists
     expect(proxyCode).toContain("originalMallLoopUrl");
-    expect(proxyCode).toContain("optimizedMallLoopMp4");
+    expect(proxyCode).toContain("newMallLoopWebm");
     expect(proxyCode).toContain("html.replace");
+  });
+
+  it("should include a runtime video src interceptor for jscanvas.js", async () => {
+    const fs = await import("fs/promises");
+    const proxyCode = await fs.readFile(
+      "server/routers/editionsProxyRouter.ts",
+      "utf-8"
+    );
+    // The interceptor patches HTMLMediaElement.prototype.src to catch
+    // jscanvas.js setting fullVideo.src = CONFIG.fullSceneUrl (Mall_Loop.mp4)
+    expect(proxyCode).toContain("interceptMallLoopVideo");
+    expect(proxyCode).toContain("HTMLMediaElement.prototype");
+    expect(proxyCode).toContain("Mall_Loop.mp4");
+    expect(proxyCode).toContain(NEW_MALL_LOOP_WEBM);
   });
 
   it("should include Safari bootstrap guard for stuck loader", async () => {
