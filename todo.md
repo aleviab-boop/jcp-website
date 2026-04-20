@@ -2767,3 +2767,5 @@
 - [x] Fix static images black gaps on left/right — make images fill edge-to-edge on mobile
 - [x] Revert images from object-fit:cover to contain — images getting cropped at bottom
 - [x] Fix section-skipping on tap navigation — added 400ms cooldown to prevent double-fire from touchend+click
+- [ ] Closing drawer on desktop should stay on Editions 2026 close-up page, not redirect to homepage
+- [ ] Make bounding box areas clickable to reopen drawers after closing

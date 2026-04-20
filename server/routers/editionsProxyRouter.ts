@@ -2178,28 +2178,25 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       // image on top. We override via inline styles (always wins over CSS).
       window._jcpFixLayout = function() {
         if (window.innerWidth > 991) return;
-        var wrappers = document.querySelectorAll('#modelDrawerWrap .tabs-content_wrapper');
+        // For non-is-dif wrappers (API-First Tool, No-Code Tool):
+        // Webflow uses display:grid + column-reverse which puts image on top.
+        // CSS 'order' property works with BOTH grid and flex layouts.
+        // Set order:1 on text, order:2 on image to force text-first regardless
+        // of column-reverse or any other CSS ordering.
+        var wrappers = document.querySelectorAll('#modelDrawerWrap .tabs-content_wrapper:not(.is-dif)');
         wrappers.forEach(function(w) {
-          // For non-is-dif wrappers: Webflow's 479px CSS forces column-reverse
-          // which we can't override. So we swap the DOM order of children
-          // (put img-wrapper BEFORE text-wrap) so that column-reverse
-          // visually renders as text-top, image-bottom.
-          if (!w.classList.contains('is-dif') && !w._jcpSwapped) {
-            var textWrap = w.querySelector('.tab_text-wrap');
-            var imgWrap = w.querySelector('.tab_img-wrapper');
-            if (textWrap && imgWrap) {
-              // Move img-wrapper before text-wrap in DOM
-              // column-reverse will then show: text (top), image (bottom)
-              w.insertBefore(imgWrap, textWrap);
-              w._jcpSwapped = true;
-            }
-          }
+          var textWrap = w.querySelector('.tab_text-wrap');
+          var imgWrap = w.querySelector('.tab_img-wrapper');
+          if (textWrap) textWrap.setAttribute('style', 'order: -1 !important;');
+          if (imgWrap) imgWrap.setAttribute('style', 'order: 1 !important;');
         });
       };
       // Run on load and periodically to catch dynamically rendered content
       if (window.innerWidth <= 991) {
         setTimeout(window._jcpFixLayout, 500);
         setTimeout(window._jcpFixLayout, 1500);
+        // Continuously re-apply every 2s in case Webflow JS resets styles
+        setInterval(window._jcpFixLayout, 2000);
         setTimeout(window._jcpFixLayout, 3000);
         // Also run whenever a drawer opens
         var _layoutObsTarget = document.getElementById('modelDrawerWrap');
