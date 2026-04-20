@@ -798,48 +798,17 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       // CONFIG.fullSceneUrl = "...Mall_Loop.mp4" and sets fullVideo.src = CONFIG.fullSceneUrl.
       // Since we can't modify the external script, we intercept the HTMLMediaElement.src
       // setter to redirect the Mall_Loop.mp4 URL to our new WebM version.
-      (function interceptVideoUrls() {
-        // ── Mall_Loop + Close-Up Video URL Interceptor ──
-        // jscanvas.js is an external script that hardcodes video URLs in its CONFIG.
-        // Since we can't modify the external script, we intercept HTMLMediaElement.src
-        // to redirect original Pixelbin URLs to our new WebM versions.
-        var origin = window.location.origin;
-
-        // Mall_Loop (full scene background)
+      (function interceptMallLoopVideo() {
+        // Build the original URL via concatenation to prevent server-side html.replace()
+        // from corrupting it (the proxy replaces this URL string in the HTML).
         var origBase = 'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/';
         var origPath = 'JCP_Editions/Mall_Loop.mp4';
-        var mallLoopOrigUrl = origBase + origPath;
-        var mallLoopOldOpt = '/manus-storage/mall_loop_optimized_082bf458.mp4';
-        var mallLoopNewUrl = origin + '/manus-storage/MallLoop2_9c988735.webm';
-
-        // Close-up video URL mapping (original Pixelbin → new WebM)
-        // Build URLs via concatenation to prevent server-side html.replace() corruption.
-        var base1 = 'https://cdn.pixelbin.io/v2/falling-surf-7c8bb8/original/webflow-team/jcp-editions/2026/';
-        var base2 = origBase + 'JCP_Editions/';
-        var closeUpMap = {};
-        // Payment_loop_1_(1)_(1).mp4 → GlobalCommerce payments
-        closeUpMap[base1 + 'Payment_loop_1_(1)_(1).mp4'] = origin + '/manus-storage/GlobalCommerce,payments&fulfillments_d79f88f2.webm';
-        // Loop_1.mp4 → Security
-        closeUpMap[base2 + 'Loop_1.mp4'] = origin + '/manus-storage/SecureOperations&Monitoring_8b05de3d.webm';
-        // Loop_2.mp4 → Payment
-        closeUpMap[base2 + 'Loop_2.mp4'] = origin + '/manus-storage/GlobalCommerce,payments&fulfillments_d79f88f2.webm';
-        // Loop_3_(1).mp4 → Engagement
-        closeUpMap[base2 + 'Loop_3_(1).mp4'] = origin + '/manus-storage/CollaborativeWorkspaces&TeamManagement_b0ada4b6.webm';
-        // Loop_4_(1).mp4 → Intelligence
-        closeUpMap[base2 + 'Loop_4_(1).mp4'] = origin + '/manus-storage/AIPoweredVisualCommerce&generation_a474cbb3.webm';
-        // Loop_5_(1).mp4 → Build
-        closeUpMap[base2 + 'Loop_5_(1).mp4'] = origin + '/manus-storage/Operations,Automation,BuilderEcoSystem_54fa13e8.webm';
-        // Loop_6_(1).mp4 → Storefront
-        closeUpMap[base2 + 'Loop_6_(1).mp4'] = origin + '/manus-storage/RetailPresence&BrandExperience_349f4b03.webm';
-
-        // Also map the old optimized MP4 paths (from previous server-side html.replace)
-        closeUpMap['/manus-storage/closeup_payment_loop_1_opt_0f0de02d.mp4'] = origin + '/manus-storage/GlobalCommerce,payments&fulfillments_d79f88f2.webm';
-        closeUpMap['/manus-storage/closeup_loop_1_security_opt_15c6d183.mp4'] = origin + '/manus-storage/SecureOperations&Monitoring_8b05de3d.webm';
-        closeUpMap['/manus-storage/closeup_loop_2_payment_opt_3fd7023f.mp4'] = origin + '/manus-storage/GlobalCommerce,payments&fulfillments_d79f88f2.webm';
-        closeUpMap['/manus-storage/closeup_loop_3_engagement_opt_e6941743.mp4'] = origin + '/manus-storage/CollaborativeWorkspaces&TeamManagement_b0ada4b6.webm';
-        closeUpMap['/manus-storage/closeup_loop_4_intelligence_opt_c4dabcae.mp4'] = origin + '/manus-storage/AIPoweredVisualCommerce&generation_a474cbb3.webm';
-        closeUpMap['/manus-storage/closeup_loop_5_build_opt_ef4b54a2.mp4'] = origin + '/manus-storage/Operations,Automation,BuilderEcoSystem_54fa13e8.webm';
-        closeUpMap['/manus-storage/closeup_loop_6_storefront_opt_e241f98e.mp4'] = origin + '/manus-storage/RetailPresence&BrandExperience_349f4b03.webm';
+        var origUrl = origBase + origPath;
+        // Also match the server-side replaced URL (in case html.replace caught an inline ref)
+        var replacedUrl = '/manus-storage/mall_loop_optimized_082bf458.mp4';
+        // IMPORTANT: Use absolute URL with window.location.origin to avoid the <base href>
+        // tag resolving relative paths to Webflow instead of our server.
+        var newUrl = window.location.origin + '/manus-storage/MallLoop2_9c988735.webm';
 
         var desc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
         if (desc && desc.set) {
@@ -847,22 +816,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           Object.defineProperty(HTMLMediaElement.prototype, 'src', {
             set: function(val) {
               if (typeof val === 'string') {
-                // Check Mall_Loop
-                if (val === mallLoopOrigUrl || val === mallLoopOldOpt || val.indexOf('Mall_Loop.mp4') !== -1) {
+                if (val === origUrl || val === replacedUrl || val.indexOf('Mall_Loop.mp4') !== -1) {
                   console.log('[JCP] Intercepted Mall_Loop video, redirecting to new WebM');
-                  return originalSet.call(this, mallLoopNewUrl);
-                }
-                // Check close-up videos (exact match)
-                if (closeUpMap[val]) {
-                  console.log('[JCP] Intercepted close-up video: ' + val.split('/').pop());
-                  return originalSet.call(this, closeUpMap[val]);
-                }
-                // Check close-up videos (partial match for URLs resolved with base href)
-                for (var key in closeUpMap) {
-                  if (closeUpMap.hasOwnProperty(key) && val.indexOf(key) !== -1) {
-                    console.log('[JCP] Intercepted close-up video (partial): ' + val.split('/').pop());
-                    return originalSet.call(this, closeUpMap[key]);
-                  }
+                  return originalSet.call(this, newUrl);
                 }
               }
               return originalSet.call(this, val);
@@ -1590,17 +1546,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       // eagerly preload all 7 close-up video URLs so they're in the
       // browser HTTP cache when the user clicks a hotspot.
       (function preloadCloseUpVideos() {
-        // Preload the user-provided WebM close-up videos so they're in the
-        // browser HTTP cache when the user clicks a hotspot.
-        // Use absolute URLs to avoid <base href> resolving to Webflow.
-        var origin = window.location.origin;
+        // jscanvas.js is an external script that hardcodes close-up video URLs.
+        // We build the URLs dynamically here to prevent the server-side
+        // html.replace() from corrupting them.
+        var base1 = 'https://cdn.pixelbin.io/v2/falling-surf-7c8bb8/original/webflow-team/jcp-editions/2026/';
+        var base2 = 'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/';
         var closeUpUrls = [
-          origin + '/manus-storage/GlobalCommerce,payments&fulfillments_d79f88f2.webm',
-          origin + '/manus-storage/SecureOperations&Monitoring_8b05de3d.webm',
-          origin + '/manus-storage/CollaborativeWorkspaces&TeamManagement_b0ada4b6.webm',
-          origin + '/manus-storage/AIPoweredVisualCommerce&generation_a474cbb3.webm',
-          origin + '/manus-storage/Operations,Automation,BuilderEcoSystem_54fa13e8.webm',
-          origin + '/manus-storage/RetailPresence&BrandExperience_349f4b03.webm'
+          base1 + 'Payment_loop_1_(1)_(1).mp4',
+          base2 + 'Loop_1.mp4',
+          base2 + 'Loop_2.mp4',
+          base2 + 'Loop_3_(1).mp4',
+          base2 + 'Loop_4_(1).mp4',
+          base2 + 'Loop_5_(1).mp4',
+          base2 + 'Loop_6_(1).mp4'
         ];
         function doPreload() {
           closeUpUrls.forEach(function(url) {
@@ -2037,33 +1995,32 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     newMallLoopWebm
   );
 
-  // ── Replace close-up videos with user-provided WebM versions ──
-  // User provided 6 new WebM close-up scene videos (Apr 20, 2026).
-  // These replace the original Pixelbin MP4s in the HTML.
-  // jscanvas.js also sets these URLs dynamically, so a runtime interceptor
-  // is needed in addition to this HTML-level replacement.
+  // ── Replace close-up videos with optimized versions ──
+  // These are already lazy-loaded by jscanvas.js (preload="none", src set on click),
+  // but the files themselves are uncompressed 1080p/24fps. Optimized to 720p/30fps.
+  // Total savings: 9.4 MB → 2.4 MB (74% smaller when they do load).
   const closeUpReplacements: [string, string][] = [
-    // defaultCloseUpUrl — Payment_loop_1_(1)_(1).mp4 → GlobalCommerce payments
+    // defaultCloseUpUrl — Payment_loop_1_(1)_(1).mp4 (0.3 MB, already small)
     ['https://cdn.pixelbin.io/v2/falling-surf-7c8bb8/original/webflow-team/jcp-editions/2026/Payment_loop_1_(1)_(1).mp4',
-     '/manus-storage/GlobalCommerce,payments&fulfillments_d79f88f2.webm'],
-    // Loop_1.mp4 — Security → SecureOperations&Monitoring
+     '/manus-storage/closeup_payment_loop_1_opt_0f0de02d.mp4'],
+    // Loop_1.mp4 — security (2.5 MB → 0.4 MB)
     ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_1.mp4',
-     '/manus-storage/SecureOperations&Monitoring_8b05de3d.webm'],
-    // Loop_2.mp4 — Payment → GlobalCommerce payments
+     '/manus-storage/closeup_loop_1_security_opt_15c6d183.mp4'],
+    // Loop_2.mp4 — payment (2.5 MB → 0.4 MB)
     ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_2.mp4',
-     '/manus-storage/GlobalCommerce,payments&fulfillments_d79f88f2.webm'],
-    // Loop_3_(1).mp4 — Engagement → CollaborativeWorkspaces
+     '/manus-storage/closeup_loop_2_payment_opt_3fd7023f.mp4'],
+    // Loop_3_(1).mp4 — engagement (1.1 MB → 0.3 MB)
     ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_3_(1).mp4',
-     '/manus-storage/CollaborativeWorkspaces&TeamManagement_b0ada4b6.webm'],
-    // Loop_4_(1).mp4 — Intelligence → AIPoweredVisualCommerce
+     '/manus-storage/closeup_loop_3_engagement_opt_e6941743.mp4'],
+    // Loop_4_(1).mp4 — intelligence (1.0 MB → 0.4 MB)
     ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_4_(1).mp4',
-     '/manus-storage/AIPoweredVisualCommerce&generation_a474cbb3.webm'],
-    // Loop_5_(1).mp4 — Build → Operations,Automation,BuilderEcoSystem
+     '/manus-storage/closeup_loop_4_intelligence_opt_c4dabcae.mp4'],
+    // Loop_5_(1).mp4 — build (1.0 MB → 0.4 MB)
     ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_5_(1).mp4',
-     '/manus-storage/Operations,Automation,BuilderEcoSystem_54fa13e8.webm'],
-    // Loop_6_(1).mp4 — Storefront → RetailPresence&BrandExperience
+     '/manus-storage/closeup_loop_5_build_opt_ef4b54a2.mp4'],
+    // Loop_6_(1).mp4 — storefront (1.1 MB → 0.3 MB)
     ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_6_(1).mp4',
-     '/manus-storage/RetailPresence&BrandExperience_349f4b03.webm'],
+     '/manus-storage/closeup_loop_6_storefront_opt_e241f98e.mp4'],
   ];
   for (const [original, optimized] of closeUpReplacements) {
     html = html.replace(original, optimized);
