@@ -2189,6 +2189,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
                   if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
                     tabLinks[myIdx + 1].click();
+                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                    // Last tab or single tab: move to next sub-section with debounce
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var nextArrow = drawer.querySelector('.my-next');
+                      if (nextArrow) nextArrow.click();
+                    }
                   }
                 });
               }
@@ -2262,6 +2272,15 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
               if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
                 tabLinks[myIdx + 1].click();
+              } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                if (window._jcpTapDebounce) return;
+                window._jcpTapDebounce = true;
+                setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                var drawer = pane.closest('.modal-wrapper');
+                if (drawer) {
+                  var nextArrow = drawer.querySelector('.my-next');
+                  if (nextArrow) nextArrow.click();
+                }
               }
             });
           });
@@ -2341,6 +2360,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
                   if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
                     tabLinks[myIdx + 1].click();
+                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                    // Last tab or single tab: move to next sub-section with debounce
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var nextArrow = drawer.querySelector('.my-next');
+                      if (nextArrow) nextArrow.click();
+                    }
                   }
                 });
               }
@@ -2425,6 +2454,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
                   if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
                     tabLinks[myIdx + 1].click();
+                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                    // Last tab or single tab: move to next sub-section with debounce
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var nextArrow = drawer.querySelector('.my-next');
+                      if (nextArrow) nextArrow.click();
+                    }
                   }
                 });
               }
@@ -2498,6 +2537,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
                   if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
                     tabLinks[myIdx + 1].click();
+                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                    // Last tab or single tab: move to next sub-section with debounce
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var nextArrow = drawer.querySelector('.my-next');
+                      if (nextArrow) nextArrow.click();
+                    }
                   }
                 });
               }
@@ -2566,6 +2615,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
                   if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
                     tabLinks[myIdx + 1].click();
+                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                    // Last tab or single tab: move to next sub-section with debounce
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var nextArrow = drawer.querySelector('.my-next');
+                      if (nextArrow) nextArrow.click();
+                    }
                   }
                 });
               }
@@ -2628,6 +2687,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                   allPanes.forEach(function(p, idx) { if (p === pane) myIdx = idx; });
                   if (myIdx >= 0 && myIdx < tabLinks.length - 1) {
                     tabLinks[myIdx + 1].click();
+                  } else if (tabLinks.length <= 1 || myIdx === tabLinks.length - 1) {
+                    // Last tab or single tab: move to next sub-section with debounce
+                    if (window._jcpTapDebounce) return;
+                    window._jcpTapDebounce = true;
+                    setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+                    var drawer = pane.closest('.modal-wrapper');
+                    if (drawer) {
+                      var nextArrow = drawer.querySelector('.my-next');
+                      if (nextArrow) nextArrow.click();
+                    }
                   }
                 });
               }
