@@ -325,6 +325,35 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         transform: scale(1.25) !important;
         transform-origin: center center !important;
       }
+      /* Non-is-dif slides (API-First Tool, No-Code Tool) have a different layout.
+         The video background should use object-fit:contain to show the full composition
+         instead of being cropped. The Lottie overlay should not be scaled up. */
+      .tabs-content_wrapper:not(.is-dif) .tab_img-wrapper {
+        overflow: visible !important;
+      }
+      .tabs-content_wrapper:not(.is-dif) .tab_img-wrapper .desktop-bg-video-code {
+        width: 100% !important;
+        height: 100% !important;
+        position: absolute !important;
+        inset: 0 !important;
+      }
+      .tabs-content_wrapper:not(.is-dif) .tab_img-wrapper .desktop-bg-video-code video {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        object-position: center center !important;
+      }
+      .tabs-content_wrapper:not(.is-dif) .tab_img-wrapper .lottie-animation-9:not(.is-mobile) {
+        transform: scale(1) !important;
+        width: 100% !important;
+        height: 100% !important;
+        position: absolute !important;
+        inset: 0 !important;
+      }
+      .tabs-content_wrapper:not(.is-dif) .tab_img-wrapper .lottie-animation-9:not(.is-mobile) svg {
+        width: 100% !important;
+        height: 100% !important;
+      }
       /* Text panel takes fixed width on the left */
       .tab_text-wrap {
         width: 30% !important;

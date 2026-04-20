@@ -2720,4 +2720,10 @@
 ## Fix: Browser caching prevents seeing updates without incognito (Apr 20)
 - [x] Investigated: Cache-Control was "public, max-age=1800, stale-while-revalidate=300" (30 min browser cache)
 - [x] Changed all 3 Editions routes to "no-cache, no-store, must-revalidate" — browsers always fetch fresh
+- [x] Checkpoint saved (version 698be039)
+
+## Fix: No-Code Tool desktop graphic too zoomed in (Apr 20)
+- [x] Analyzed: non-is-dif slides (API-First Tool, No-Code Tool) had scale(1.25) on Lottie + overflow:hidden cropping video
+- [x] Fixed: object-fit:contain on video, scale(1) on Lottie, overflow:visible on wrapper for non-is-dif slides
+- [x] Desktop only — mobile unaffected (mobile uses static images)
 - [ ] Checkpoint saved
