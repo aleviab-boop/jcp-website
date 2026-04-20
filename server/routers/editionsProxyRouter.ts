@@ -2180,16 +2180,20 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         if (window.innerWidth > 991) return;
         var wrappers = document.querySelectorAll('#modelDrawerWrap .tabs-content_wrapper');
         wrappers.forEach(function(w) {
-          // Add is-dif class if missing — Webflow's non-is-dif variant uses
-          // display:grid + column-reverse at 479px which reverses the layout.
-          // Adding is-dif makes Webflow use display:flex + column-reverse instead,
-          // which our inline styles can then override.
-          if (!w.classList.contains('is-dif')) {
-            w.classList.add('is-dif');
+          // For non-is-dif wrappers: Webflow's 479px CSS forces column-reverse
+          // which we can't override. So we swap the DOM order of children
+          // (put img-wrapper BEFORE text-wrap) so that column-reverse
+          // visually renders as text-top, image-bottom.
+          if (!w.classList.contains('is-dif') && !w._jcpSwapped) {
+            var textWrap = w.querySelector('.tab_text-wrap');
+            var imgWrap = w.querySelector('.tab_img-wrapper');
+            if (textWrap && imgWrap) {
+              // Move img-wrapper before text-wrap in DOM
+              // column-reverse will then show: text (top), image (bottom)
+              w.insertBefore(imgWrap, textWrap);
+              w._jcpSwapped = true;
+            }
           }
-          w.style.setProperty('display', 'flex', 'important');
-          w.style.setProperty('flex-direction', 'column', 'important');
-          w.style.setProperty('flex-flow', 'column nowrap', 'important');
         });
       };
       // Run on load and periodically to catch dynamically rendered content
