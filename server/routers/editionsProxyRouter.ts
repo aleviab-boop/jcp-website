@@ -2681,23 +2681,21 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         obs.observe(document.body, { childList: true, subtree: true });
       })();
 
-      // ── FIX: Hotspot re-clickability after drawer close ──
-      // jscanvas.js has a state machine: idle → zooming-in → zoomed → zooming-out → idle.
-      // Hotspot taps only work when state === "idle". When the progress bar fills,
-      // showDrawer() opens the Webflow drawer. But the drawer's close button
-      // (X / "Back to Overview") only calls hideDrawer() — it does NOT call zoomOut(),
-      // so jscanvas state stays "zoomed" and hotspots become permanently unclickable.
-      // Fix: watch for the drawer closing (is-open removal) and simulate a backBtn click
-      // to trigger zoomOut() and return state to "idle".
-      (function fixHotspotReclick() {
+      // ── FIX: Drawer close behavior ──
+      // Desktop: Stay on close-up page when drawer closes. User can watch the video
+      // and click the bounding box to reopen the drawer. "← BACK TO OVERVIEW" button
+      // still available to zoom out manually.
+      // Mobile: Keep old behavior — zoom out to overview on drawer close.
+      (function fixDrawerClose() {
         var drawerWrap = document.querySelector('.model-drawer-wrap') || document.getElementById('modelDrawerWrap');
         if (!drawerWrap) {
-          // Retry after DOM is ready
-          setTimeout(fixHotspotReclick, 1000);
+          setTimeout(fixDrawerClose, 1000);
           return;
         }
         var wasOpen = false;
-        var triggering = false; // prevent re-entrant loop
+        var triggering = false;
+        var isDesktop = window.innerWidth > 991;
+
         var observer = new MutationObserver(function() {
           if (triggering) return;
           var isOpen = drawerWrap.classList.contains('is-open');
@@ -2708,15 +2706,66 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             document.body.classList.remove('jcp-drawer-open');
           }
           if (wasOpen && !isOpen) {
-            // Drawer just closed — trigger zoomOut via backBtn
-            // zoomOut() calls hideDrawer() internally, so guard against re-entry
-            triggering = true;
-            var backBtn = document.getElementById('backBtn');
-            if (backBtn) {
-              backBtn.click();
+            if (isDesktop) {
+              // DESKTOP: Stay on close-up page, reset progress bar so
+              // clicking the bounding box area reopens the drawer.
+              // Show the backBtn, zoomFrame, zoomLabel etc. so user sees the close-up UI
+              var zoomProgress = document.querySelector('.zoom-progress');
+              var zoomFrame = document.querySelector('.zoom-frame');
+              var zoomLabel = document.querySelector('.zoom-label');
+              var backBtn = document.getElementById('backBtn');
+              var camIndicator = document.querySelector('.cam-indicator');
+              var timestampEl = document.querySelector('.timestamp');
+              // Keep these visible so user sees the close-up UI
+              if (backBtn) backBtn.classList.add('visible');
+              if (zoomFrame) zoomFrame.classList.add('visible');
+              if (zoomLabel) zoomLabel.classList.add('visible');
+              if (camIndicator) camIndicator.classList.add('visible');
+              if (timestampEl) timestampEl.classList.add('visible');
+              // Show the progress bar and make the bounding box area clickable
+              if (zoomProgress) zoomProgress.classList.add('visible');
+              // Make the zoom-frame (bounding box) clickable to reopen drawer
+              if (zoomFrame && !zoomFrame._jcpClickable) {
+                zoomFrame._jcpClickable = true;
+                zoomFrame.style.cursor = 'pointer';
+                zoomFrame.style.pointerEvents = 'auto';
+                zoomFrame.addEventListener('click', function(e) {
+                  e.stopPropagation();
+                  // Find which drawer section was active and reopen it
+                  // We look at the highlighted nav link to determine the section
+                  var hudNav = document.querySelector('.hud-nav');
+                  var highlighted = hudNav ? hudNav.querySelector('a.highlighted') : null;
+                  var section = '';
+                  if (highlighted) {
+                    section = highlighted.dataset.section || highlighted.textContent.trim().toLowerCase();
+                  }
+                  // Directly call showDrawer if available, otherwise click the nav link
+                  if (section) {
+                    // Re-show the drawer by toggling classes
+                    drawerWrap.classList.remove('is-closing');
+                    drawerWrap.classList.add('is-open');
+                    // Find and activate the correct panel
+                    var panels = drawerWrap.querySelectorAll('.modal-wrapper');
+                    panels.forEach(function(p) {
+                      var k = (p.getAttribute('data-model') || '').trim();
+                      p.classList.toggle('is-active', k === section);
+                    });
+                    requestAnimationFrame(function() {
+                      drawerWrap.classList.add('is-visible');
+                      drawerWrap.setAttribute('aria-hidden', 'false');
+                    });
+                  }
+                });
+              }
+            } else {
+              // MOBILE: Zoom out to overview (old behavior)
+              triggering = true;
+              var backBtn = document.getElementById('backBtn');
+              if (backBtn) {
+                backBtn.click();
+              }
+              setTimeout(function() { triggering = false; }, 3000);
             }
-            // Reset flag after zoomOut animation completes (~2s)
-            setTimeout(function() { triggering = false; }, 3000);
           }
           wasOpen = isOpen;
         });
