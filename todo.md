@@ -2754,3 +2754,9 @@
 - [x] This ensures the drawer content is available in the DOM before setting up observers
 - [x] Auto-advance now works for all 6 drawers (Storefront, Payments, Intelligence, Security, Build, Engagement)
 - [x] Add tap-to-advance on mobile: clicking image advances to next card (all 6 drawers)
+
+## Editions 2026 Mobile Enhancements (Apr 21)
+- [x] Fixed auto-advance sub-sections (hook into drawer open event)
+- [x] Added tap-to-advance on mobile images (all 6 drawers)
+- [x] Fixed image injection to run when drawer opens
+- [x] Reset drawer to first card when opening (prevent random/abrupt starts)

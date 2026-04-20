@@ -2208,6 +2208,31 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         });
         sfObserver.observe(document.body, { childList: true, subtree: true });
         
+        // Hook into drawer open to inject images when drawer opens
+        var drawerWrap = document.getElementById('modelDrawerWrap');
+        if (drawerWrap) {
+          var drawerObserver = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+              if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                if (mutation.target.classList.contains('is-open')) {
+                  setTimeout(injectImages, 300);
+                  // Reset swiper to first slide when drawer opens
+                  setTimeout(function() {
+                    var swiper = mutation.target.querySelector('.swiper.model-swiper');
+                    if (swiper && swiper.swiper) {
+                      swiper.swiper.slideTo(0, 0);
+                    }
+                  }, 100);
+                }
+              }
+            });
+          });
+          var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
+          drawers.forEach(function(drawer) {
+            drawerObserver.observe(drawer, { attributes: true, attributeFilter: ['class'] });
+          });
+        }
+        
         // Add tap-to-advance handler for already-injected images
         function addTapHandlers() {
           if (window.innerWidth > 991) return; // Desktop: skip
