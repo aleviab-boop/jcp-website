@@ -2546,6 +2546,66 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         ctx.fillText = patchedFillText;
       })();
 
+      // AUTO-ADVANCE SUB-SECTIONS: Move to next sub-section when last tab finishes
+      (function setupAutoAdvanceSubsections() {
+        var drawerWrap = document.getElementById('modelDrawerWrap');
+        if (!drawerWrap) return;
+        var drawers = drawerWrap.querySelectorAll('.modal-wrapper');
+        
+        drawers.forEach(function(drawer) {
+          var parentSwiper = drawer.querySelector('.model-swiper');
+          if (!parentSwiper) return;
+          
+          var subSections = parentSwiper.querySelectorAll(':scope > .swiper-wrapper > .swiper-slide');
+          if (subSections.length === 0) return;
+          
+          subSections.forEach(function(subSection, subIdx) {
+            var childSwiper = subSection.querySelector('.swiper');
+            if (!childSwiper) return;
+            
+            var tabs = childSwiper.querySelectorAll(':scope > .swiper-wrapper > .swiper-slide');
+            if (tabs.length === 0) return;
+            
+            var lastTab = tabs[tabs.length - 1];
+            var hasTriggered = false;
+            
+            var observer = new MutationObserver(function(mutations) {
+              if (hasTriggered) return;
+              var isLastTabActive = lastTab.classList.contains('swiper-slide-active');
+              if (!isLastTabActive) { hasTriggered = false; return; }
+              
+              hasTriggered = true;
+              var video = lastTab.querySelector('video');
+              var lottie = lastTab.querySelector('[class*="lottie-animation"]');
+              
+              if (video && video.duration) {
+                var onVideoEnd = function() {
+                  video.removeEventListener('ended', onVideoEnd);
+                  var nextArrow = parentSwiper.querySelector('.w-next');
+                  if (nextArrow) setTimeout(function() { nextArrow.click(); }, 300);
+                };
+                if (!video.paused || video.currentTime > 0) {
+                  video.addEventListener('ended', onVideoEnd);
+                } else {
+                  var onPlay = function() {
+                    video.removeEventListener('play', onPlay);
+                    video.addEventListener('ended', onVideoEnd);
+                  };
+                  video.addEventListener('play', onPlay);
+                }
+              } else if (lottie) {
+                setTimeout(function() {
+                  var nextArrow = parentSwiper.querySelector('.w-next');
+                  if (nextArrow) nextArrow.click();
+                }, 4000);
+              }
+            });
+            
+            observer.observe(lastTab, { attributes: true, attributeFilter: ['class'] });
+          });
+        });
+      })();
+
       // Safety-net click interceptor for any edition links we might have missed
       // in server-side rewriting. Catches clicks in capture phase.
       document.addEventListener("click", function(e) {

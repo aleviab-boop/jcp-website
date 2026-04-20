@@ -2739,3 +2739,11 @@
 - [x] Found: drawn on canvas via drawDragHint() in jscanvas.js, py = canvasH - pillH - 22 (bottom)
 - [x] Monkey-patched canvas roundRect + fillText to shift Y to top (y=60) on mobile only
 - [ ] Checkpoint saved
+
+## Editions 2026 — Auto-advance sub-sections in drawers (Apr 21)
+- [x] Analyzed: .model-swiper (parent carousel) > .swiper-slide (sub-sections) > .swiper (child carousel) > .swiper-slide (tabs)
+- [x] Implemented: MutationObserver on last tab, detects when active, listens for video 'ended' or Lottie timeout (4s), clicks .w-next arrow
+- [x] Auto-loops: Swiper naturally loops back to first sub-section after last one
+- [x] Applied to all 6 drawers via single forEach loop
+- [x] All 123 tests passing (13 test files)
+- [ ] Checkpoint saved
