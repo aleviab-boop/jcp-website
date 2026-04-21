@@ -2928,3 +2928,7 @@
 - [x] Section boundary navigation: last card swipe-left → next sub-section, first card swipe-right → prev sub-section
 - [x] touch-action: pan-y on container, preventDefault on touchmove for horizontal swipe
 - [x] Mobile only (<=768px), do NOT break desktop or Webflow classes
+
+## Swipe Carousel Fix — Black Screen Bug
+- [x] Fix black screen on swipe: all-panes-visible flex row approach shows empty/unrendered panes
+- [x] Redesign carousel to use slide-transition overlay that keeps Webflow's single-active-pane model
