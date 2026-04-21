@@ -2813,4 +2813,12 @@
 - [x] Fix: swiper-slide-active guard + global _advanceLock + aggressive multi-attempt reset on drawer open
 - [x] Confirmed: Slide 0 → 1 → 2 sequential with no skips (monitored for 120s)
 - [x] Used swiper.slideNext() API instead of .my-next click for reliability
+- [x] Checkpoint saved
+
+## Feature: Video background for Editions 2026 loader on desktop (Apr 21)
+- [x] Upload HomepageMallLoader video to CDN (/manus-storage/homepage-mall-loader_00e89de7.mp4)
+- [x] Identified loader video replacement in editionsProxyRouter.ts (line ~3059)
+- [x] Added user's video as first <source> with data-desktop-only attribute
+- [x] Desktop only: on mobile (≤991px), JS removes desktop source so optimized versions play
+- [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved

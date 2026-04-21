@@ -1087,6 +1087,26 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         vidObs.observe(document.documentElement, { childList: true, subtree: true });
       })();
 
+      // ── Desktop-only loader video swap ──
+      // On mobile (≤991px), remove the user's desktop video source so the
+      // smaller optimized versions play instead. On desktop, the user's video
+      // is the first <source> and takes priority.
+      (function swapLoaderVideoForMobile() {
+        function swap() {
+          var v = document.getElementById('loaderVideo');
+          if (!v) { setTimeout(swap, 50); return; }
+          if (window.innerWidth <= 991) {
+            // Mobile: remove the desktop-only source
+            var desktopSrc = v.querySelector('source[data-desktop-only]');
+            if (desktopSrc) {
+              desktopSrc.parentNode.removeChild(desktopSrc);
+              v.load(); // reload with remaining sources
+            }
+          }
+        }
+        swap();
+      })();
+
       // ── Safari: Fix loader video black background ──
       // Safari (both desktop and iOS) can block video autoplay even when muted.
       // The loader video shows a black background (#1a1a1a) when it fails to play.
@@ -3056,24 +3076,23 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     ''
   );
 
-  // ── Replace loader video with optimized version ──
-  // Original: 5.8 MB, 1920x1080, 7.8 Mbps H.264
-  // Optimized MP4: 1.0 MB, 960x540, 1.4 Mbps H.264 (81% smaller)
-  // Optimized WebM: 1.6 MB, 960x540, VP9 (for Chrome/Firefox)
-  // The video plays behind a backdrop-filter:blur(2px) + dark overlay,
-  // so the reduced resolution is imperceptible.
+  // ── Replace loader video with user-provided version ──
+  // Desktop: Use user's HomepageMallLoader video (1.8 MB MP4)
+  // Mobile: Keep the original optimized versions (smaller file size)
   const originalLoaderVideoUrl = 'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Homepage_Mall_Loader_(2).mp4';
+  const userLoaderMp4Url = '/manus-storage/homepage-mall-loader_00e89de7.mp4';
   const optimizedMp4Url = '/manus-storage/loader_optimized_7cfd5898.mp4';
   const optimizedWebmUrl = '/manus-storage/loader_optimized_4fcd8f28.webm';
 
   // Replace the single <video> tag with a <video> that has <source> elements
-  // for format negotiation: WebM first (smaller for Chrome), MP4 fallback (Safari)
+  // Desktop gets the user's new video; mobile gets the optimized versions
+  // The JS injected below will swap the source at runtime based on screen width
   html = html.replace(
     new RegExp(
       `<video([^>]*?)src="${originalLoaderVideoUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"([^>]*?)>`,
       'i'
     ),
-    `<video$1$2><source src="${optimizedWebmUrl}" type="video/webm"><source src="${optimizedMp4Url}" type="video/mp4">`
+    `<video$1$2><source src="${userLoaderMp4Url}" type="video/mp4" data-desktop-only><source src="${optimizedWebmUrl}" type="video/webm"><source src="${optimizedMp4Url}" type="video/mp4">`
   );
 
   // Also replace the URL in jscanvas.js CONFIG if it appears inline
