@@ -2828,4 +2828,16 @@
 - [x] Root cause: global _advanceLock blocked all drawers when one fired; _wiredDrawers prevented retry on lazy-loaded content
 - [x] Fix: per-drawer _advanceLocks[key], retry wiring at 500ms/1500ms/3000ms, don't mark wired if no slides found
 - [x] All 123 tests passing
+- [x] Checkpoint saved
+
+## Fix: Move DRAG TO EXPLORE pill to top of screen on mobile (Apr 21)
+- [x] Root cause: canvas ID was wrong — code looked for 'jscanvas' but actual canvas is 'mainCanvas'
+- [x] Fixed canvas ID to 'mainCanvas' in patchCanvas() and MutationObserver
+- [x] Widened pill detection range: w 150-400, h 20-50 (was 200-220, 28-36)
+- [x] Added text-content fallback: detects arrow chars (◂ ▸) and "DRAG"+"EXPLORE" in fillText
+- [x] Added retry mechanism: tries every 500ms for up to 10 seconds if canvas not found
+- [x] Added MutationObserver to re-patch if canvas is recreated by Webflow
+- [x] Verified: pill roundRect(515, 1034, 250, 36) + fillText("◂", "DRAG TO EXPLORE", "▸") all detected
+- [x] Mobile only (≤991px): `if (window.innerWidth >= 992) return` guard — desktop unaffected
+- [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved

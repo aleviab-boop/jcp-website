@@ -2840,47 +2840,94 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       })();
 
       // ── FIX: Reposition "DRAG TO EXPLORE" to top on mobile ──
-      // The drawDragHint function in jscanvas.js positions the pill at the bottom:
-      //   py = canvasH - pillH - 22 (mobile)
-      // We monkey-patch the canvas context to intercept the roundRect call and
-      // shift the Y position to the top on mobile devices.
+      // The drawDragHint function in jscanvas.js positions the pill at the bottom.
+      // We monkey-patch the canvas context to intercept roundRect + fillText calls
+      // and shift the Y position to the top on mobile devices.
+      // Retries every 500ms until canvas is found, and re-patches if canvas is recreated.
       (function fixDragHintPosition() {
         if (window.innerWidth >= 992) return; // Desktop: leave at bottom
-        var canvas = document.getElementById('jscanvas');
-        if (!canvas) {
-          setTimeout(fixDragHintPosition, 500);
-          return;
+        var _patched = false;
+        var TARGET_Y = 60; // Top area, below nav icons
+
+        function patchCanvas() {
+          var canvas = document.getElementById('mainCanvas');
+          if (!canvas) return false;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) return false;
+          if (ctx._dragHintPatched) return true; // Already patched this context
+          ctx._dragHintPatched = true;
+
+          var origFillText = ctx.fillText.bind(ctx);
+          var origRoundRect = ctx.roundRect ? ctx.roundRect.bind(ctx) : null;
+          var inDragHint = false;
+          var yShift = 0;
+
+          if (origRoundRect) {
+            ctx.roundRect = function(x, y, w, h, r) {
+              // Detect the drag hint pill: near bottom of canvas, reasonable pill dimensions
+              // Widened range to catch variations (with/without arrows)
+              if (w >= 150 && w <= 400 && h >= 20 && h <= 50 && y > canvas.height * 0.4) {
+                inDragHint = true;
+                yShift = -(y - TARGET_Y);
+                return origRoundRect(x, y + yShift, w, h, r);
+              }
+              inDragHint = false;
+              yShift = 0;
+              return origRoundRect(x, y, w, h, r);
+            };
+          }
+
+          ctx.fillText = function(text, x, y) {
+            // Fallback: if roundRect didn't catch it, detect by text content
+            if (!inDragHint && typeof text === 'string' && y > canvas.height * 0.4) {
+              if ((text.indexOf('DRAG') !== -1 && text.indexOf('EXPLORE') !== -1) ||
+                  text === '\u25C2' || text === '\u25B8') {
+                inDragHint = true;
+                yShift = -(y - TARGET_Y - 10);
+              }
+            }
+            if (inDragHint && yShift !== 0) {
+              return origFillText(text, x, y + yShift);
+            }
+            return origFillText(text, x, y);
+          };
+
+          // Also patch strokeText if used for the arrows
+          var origStrokeText = ctx.strokeText ? ctx.strokeText.bind(ctx) : null;
+          if (origStrokeText) {
+            ctx.strokeText = function(text, x, y) {
+              if (inDragHint && yShift !== 0) {
+                return origStrokeText(text, x, y + yShift);
+              }
+              return origStrokeText(text, x, y);
+            };
+          }
+
+          return true;
         }
-        var ctx = canvas.getContext('2d');
-        if (!ctx) return;
-        // Override the drawDragHint by patching the rendering.
-        // We intercept fillText for "DRAG TO EXPLORE" and shift its Y.
-        var origFillText = ctx.fillText.bind(ctx);
-        var origRoundRect = ctx.roundRect.bind(ctx);
-        var origFill = ctx.fill.bind(ctx);
-        var origStroke = ctx.stroke.bind(ctx);
-        // Track if we're in the drag hint drawing phase
-        var inDragHint = false;
-        var yShift = 0;
-        ctx.roundRect = function(x, y, w, h, r) {
-          // Detect the drag hint pill: width 210, height 32 on mobile, near bottom
-          if (w >= 200 && w <= 220 && h >= 28 && h <= 36 && y > canvas.height * 0.5) {
-            inDragHint = true;
-            yShift = -(y - 60); // Move to y=60 (top area, below nav icons)
-            return origRoundRect(x, y + yShift, w, h, r);
-          }
-          inDragHint = false;
-          yShift = 0;
-          return origRoundRect(x, y, w, h, r);
-        };
-        var origFillTextFn = ctx.__proto__.fillText;
-        var patchedFillText = function(text, x, y) {
-          if (inDragHint && yShift !== 0) {
-            return origFillText(text, x, y + yShift);
-          }
-          return origFillText(text, x, y);
-        };
-        ctx.fillText = patchedFillText;
+
+        // Try immediately, then retry every 500ms for up to 10 seconds
+        if (!patchCanvas()) {
+          var attempts = 0;
+          var retryInterval = setInterval(function() {
+            attempts++;
+            if (patchCanvas() || attempts > 20) {
+              clearInterval(retryInterval);
+            }
+          }, 500);
+        }
+
+        // Also watch for canvas recreation (Webflow may rebuild it)
+        var observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(m) {
+            m.addedNodes.forEach(function(node) {
+              if (node.id === 'mainCanvas' || (node.querySelector && node.querySelector('#mainCanvas'))) {
+                setTimeout(patchCanvas, 100);
+              }
+            });
+          });
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
       })();
 
       // AUTO-ADVANCE SUB-SECTIONS: When autoplay wraps from last tab
