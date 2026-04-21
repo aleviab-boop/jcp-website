@@ -368,9 +368,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
            Remove forced dimensions so Webflow's responsive rules work. */
         .tab_img-wrapper {
           width: 100% !important;
-          height: 60dvh !important;
+          height: 70dvh !important;
           max-height: none !important;
-          overflow: clip !important;
+          overflow: hidden !important;
           flex: none !important;
           position: relative !important;
         }

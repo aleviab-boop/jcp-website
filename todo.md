@@ -2883,3 +2883,8 @@
 - [x] Added visibility:hidden + height:0 + overflow:hidden on inactive panes as extra safety
 - [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved
+
+## Fix: Drawer graphic height cropping on mobile (Apr 21)
+- [x] Increased .tab_img-wrapper height from 60dvh to 70dvh to prevent image cropping
+- [x] All 123 tests passing, TypeScript 0 errors
+- [ ] Checkpoint saved
