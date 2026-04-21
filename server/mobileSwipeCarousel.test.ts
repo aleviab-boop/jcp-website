@@ -59,14 +59,20 @@ describe('Mobile swipe: Simple gesture detection → click Webflow tab link', ()
     expect(src).toContain("classList.contains('w--current')");
   });
 
-  it('should click the next/prev .w-tab-link on swipe', async () => {
+  it('should click the next/prev .w-tab-link on swipe using clickTabLinkSafe', async () => {
     const src = await getRouterSource();
-    // On swipe left, click the next tab link (stored in nextLink variable)
-    expect(src).toContain('nextLink.click()');
+    // Uses clickTabLinkSafe to prevent Swiper slide change when clicking tab links
+    expect(src).toContain('function clickTabLinkSafe(link, swiperEl)');
+    // On swipe left, click the next tab link safely
+    expect(src).toContain('clickTabLinkSafe(nextLink, ctx.swiperEl)');
     expect(src).toContain('ctx.links[ctx.currentIdx + 1]');
-    // On swipe right, click the previous tab link (stored in prevLink variable)
-    expect(src).toContain('prevLink.click()');
+    // On swipe right, click the previous tab link safely
+    expect(src).toContain('clickTabLinkSafe(prevLink, ctx.swiperEl)');
     expect(src).toContain('ctx.links[ctx.currentIdx - 1]');
+    // Locks Swiper before clicking and restores after
+    expect(src).toContain('swiper.allowSlideNext = false');
+    expect(src).toContain('swiper.allowSlidePrev = false');
+    expect(src).toContain('swiper.slideTo(savedIdx, 0, false)');
   });
 
   it('should navigate to next/prev sub-section at boundaries', async () => {

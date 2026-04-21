@@ -3012,3 +3012,8 @@
 - [x] Swipe navigates between cards within the same subsection correctly
 - [x] Advances to next subsection only when on the last card of current subsection
 - [x] Clear stale _touchStartCtx when touchstart finds no context (prevents double-skip bug)
+
+## Fix: Tab link click triggers Swiper slide change
+- [x] Clicking .w-tab-link to change cards also triggers Swiper to advance to next subsection
+- [x] Implemented clickTabLinkSafe: locks Swiper (allowSlideNext/Prev=false), clicks tab link, forces Swiper back to saved index
+- [x] Re-enables Swiper after 100ms timeout with drift check

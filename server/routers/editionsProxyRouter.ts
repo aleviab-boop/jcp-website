@@ -3427,12 +3427,52 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           _cooldown = true;
           setTimeout(function() { _cooldown = false; }, 500);
 
+          // Helper: click a tab link WITHOUT triggering Swiper slide change.
+          // The problem: clicking .w-tab-link inside a Swiper slide causes Swiper
+          // to interpret it as a navigation event and advance to the next slide.
+          // Fix: lock Swiper, click the tab link, then force Swiper back.
+          function clickTabLinkSafe(link, swiperEl) {
+            var swiper = swiperEl && swiperEl.swiper;
+            var savedIdx = swiper ? swiper.activeIndex : -1;
+            console.log('[SWIPE] clickTabLinkSafe: swiperIdx=' + savedIdx + ' allowTouchMove=' + (swiper ? swiper.allowTouchMove : 'N/A'));
+
+            // Disable Swiper touch/transition before clicking
+            if (swiper) {
+              swiper.allowTouchMove = false;
+              swiper.allowSlideNext = false;
+              swiper.allowSlidePrev = false;
+            }
+
+            // Click the Webflow tab link
+            link.click();
+
+            // Force Swiper back to the same slide if it moved
+            if (swiper && swiper.activeIndex !== savedIdx) {
+              console.log('[SWIPE] clickTabLinkSafe: Swiper moved from ' + savedIdx + ' to ' + swiper.activeIndex + ', forcing back');
+              swiper.slideTo(savedIdx, 0, false);
+            }
+
+            // Re-enable Swiper after a short delay (let Webflow tab transition settle)
+            setTimeout(function() {
+              if (swiper) {
+                swiper.allowTouchMove = true;
+                swiper.allowSlideNext = true;
+                swiper.allowSlidePrev = true;
+                // Double-check: if Swiper drifted during the timeout, force it back
+                if (swiper.activeIndex !== savedIdx) {
+                  console.log('[SWIPE] clickTabLinkSafe: Swiper drifted to ' + swiper.activeIndex + ' during timeout, forcing back to ' + savedIdx);
+                  swiper.slideTo(savedIdx, 0, false);
+                }
+              }
+            }, 100);
+          }
+
           if (dx < 0) {
             // Swipe LEFT → next card
             if (ctx.currentIdx < ctx.totalTabs - 1) {
               var nextLink = ctx.links[ctx.currentIdx + 1];
               console.log('[SWIPE] → NEXT CARD: clicking tab link[' + (ctx.currentIdx + 1) + '] text="' + nextLink.textContent.trim().substring(0, 30) + '"');
-              nextLink.click();
+              clickTabLinkSafe(nextLink, ctx.swiperEl);
             } else {
               // Last card → go to next sub-section
               console.log('[SWIPE] → LAST CARD in subsection, advancing to NEXT SUBSECTION');
@@ -3443,7 +3483,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             if (ctx.currentIdx > 0) {
               var prevLink = ctx.links[ctx.currentIdx - 1];
               console.log('[SWIPE] → PREV CARD: clicking tab link[' + (ctx.currentIdx - 1) + '] text="' + prevLink.textContent.trim().substring(0, 30) + '"');
-              prevLink.click();
+              clickTabLinkSafe(prevLink, ctx.swiperEl);
             } else {
               // First card → go to previous sub-section
               console.log('[SWIPE] → FIRST CARD in subsection, going to PREV SUBSECTION');
