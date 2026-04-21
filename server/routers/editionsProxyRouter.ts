@@ -2234,10 +2234,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
       };
 
-      // ── Swipe gesture → reuses _jcpHandleTap (mobile only) ──
-      // Detects horizontal swipe on drawer content and calls the exact
-      // same _jcpHandleTap function that tap uses, just with a fake
-      // tapX on the left or right edge of the image.
+      // ── Swipe gesture (mobile only) ──
+      // Detects horizontal swipe anywhere in the drawer and navigates
+      // cards by clicking the appropriate .w-tab-link directly.
+      // Does NOT reuse _jcpHandleTap to avoid conflicts with image tap handlers.
       (function attachSwipeGestures() {
         if (window.innerWidth > 991) return;
         var drawerWrap = document.getElementById('modelDrawerWrap');
@@ -2257,7 +2257,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (!swiping) return;
           var t = e.touches[0];
           if (!t) return;
-          // Cancel if clearly vertical scrolling
           if (Math.abs(t.clientY - startY) > Math.abs(t.clientX - startX) * 1.5 && Math.abs(t.clientY - startY) > 20) {
             swiping = false;
           }
@@ -2269,28 +2268,44 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           var t = e.changedTouches[0];
           if (!t) return;
           var dX = t.clientX - startX;
-          if (Math.abs(dX) < 50) return; // too short
-          if (Math.abs(t.clientY - startY) > Math.abs(dX) * 1.2) return; // too vertical
+          var dY = t.clientY - startY;
+          if (Math.abs(dX) < 60) return;
+          if (Math.abs(dY) > Math.abs(dX)) return;
 
-          // Find the closest slide from the touch target
-          var el = e.target;
-          var slide = el.closest ? el.closest('.swiper-slide') : null;
+          // Skip if the touch target is an image (images have their own tap handlers)
+          var tag = e.target.tagName ? e.target.tagName.toLowerCase() : '';
+          if (tag === 'img' || tag === 'picture' || tag === 'video' || tag === 'canvas') return;
+          if (e.target.closest && e.target.closest('.tab_img-wrapper, .jcp-injected-img')) return;
+
+          // Find the active slide
+          var slide = e.target.closest ? e.target.closest('.swiper-slide') : null;
           if (!slide) {
-            var mw = el.closest ? el.closest('.modal-wrapper') : null;
+            var mw = e.target.closest ? e.target.closest('.modal-wrapper') : null;
             if (mw) slide = mw.querySelector('.swiper-slide-active');
           }
           if (!slide) return;
 
-          // Find any image inside the slide to pass to _jcpHandleTap
-          var img = slide.querySelector('.tab_img-wrapper .img, .tab_img-wrapper .picture, .tab_img-wrapper .picture-3, .tab_img-wrapper img, .jcp-injected-img');
-          if (!img) img = slide.querySelector('img');
-          if (!img) return;
+          // Find current tab and navigate
+          var tabLinks = Array.from(slide.querySelectorAll('.w-tab-link'));
+          var currentIdx = -1;
+          tabLinks.forEach(function(link, i) {
+            if (link.classList.contains('w--current')) currentIdx = i;
+          });
+          if (currentIdx < 0) return;
 
-          // Swipe left (dX < 0) = next = tap right side of image
-          // Swipe right (dX > 0) = prev = tap left side of image
-          var rect = img.getBoundingClientRect();
-          var fakeTapX = dX < 0 ? rect.right - 1 : rect.left + 1;
-          window._jcpHandleTap(img, fakeTapX);
+          var isNext = dX < 0; // swipe left = next
+          if (isNext && currentIdx < tabLinks.length - 1) {
+            tabLinks[currentIdx + 1].click();
+          } else if (!isNext && currentIdx > 0) {
+            tabLinks[currentIdx - 1].click();
+          } else {
+            // At boundary: go to next/prev sub-section
+            var modal = slide.closest('.modal-wrapper');
+            if (modal) {
+              var btn = modal.querySelector(isNext ? '.my-next' : '.my-prev');
+              if (btn) btn.click();
+            }
+          }
         }, { passive: true });
       })();
 
