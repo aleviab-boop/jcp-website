@@ -454,7 +454,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
            On mobile we need block layout so only the active pane is visible. */
         .w-tab-content {
           display: block !important;
-          overflow: hidden !important;
+          overflow: visible !important;
           height: auto !important;
         }
         /* CRITICAL: Ensure inactive tab panes stay hidden on mobile.
@@ -470,30 +470,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
         .w-tab-pane.w--tab-active {
           display: block !important;
-        }
-        /* Smooth swipe transition for tab content — use opacity fade only */
-        .w-tab-content {
-          position: relative !important;
-          overflow: hidden !important;
-        }
-        /* Disable Webflow's built-in tab transition (IX2 horizontal slide) on mobile
-           to prevent two panes showing side by side during swipe */
-        .w-tab-pane {
-          transition: none !important;
-          transform: none !important;
-          opacity: 1 !important;
-        }
-        .w-tab-pane:not(.w--tab-active) {
-          opacity: 0 !important;
-          position: absolute !important;
-          top: 0 !important;
-          left: 0 !important;
-          pointer-events: none !important;
-        }
-        .w-tab-pane.w--tab-active {
-          position: relative !important;
-          opacity: 1 !important;
-          pointer-events: auto !important;
         }
         /* Remove content-visibility on inactive drawers */
         .model-drawer-wrap:not(.is-active) {
@@ -2258,92 +2234,31 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
       };
 
-      // ── Swipe navigation handler (mobile only) ──
-      // Navigate cards by direction: 'left' = next, 'right' = previous
-      window._jcpHandleSwipe = function(el, direction) {
-        var now = Date.now();
-        if (now - window._jcpTapCooldown < 400) return;
-        window._jcpTapCooldown = now;
-        var slide = el.closest ? el.closest('.swiper-slide') : null;
-        if (!slide) slide = el;
-        var tabLinks = Array.from(slide.querySelectorAll('.w-tab-link'));
-        var currentIdx = -1;
-        tabLinks.forEach(function(link, i) {
-          if (link.classList.contains('w--current')) currentIdx = i;
-        });
-        if (currentIdx < 0) return;
-
-        // Determine target index
-        var targetIdx = direction === 'left' ? currentIdx + 1 : currentIdx - 1;
-
-        if (targetIdx >= 0 && targetIdx < tabLinks.length) {
-          // Hide ALL panes immediately to prevent double-display
-          var panes = slide.querySelectorAll('.w-tab-pane');
-          panes.forEach(function(p) {
-            p.style.display = 'none';
-            p.style.opacity = '0';
-          });
-          // Click the target tab link
-          tabLinks[targetIdx].click();
-          // After a brief delay, show only the new active pane
-          setTimeout(function() {
-            panes.forEach(function(p) {
-              if (p.classList.contains('w--tab-active')) {
-                p.style.display = 'block';
-                p.style.opacity = '1';
-              } else {
-                p.style.display = 'none';
-                p.style.opacity = '0';
-              }
-            });
-          }, 50);
-        } else if (direction === 'left' && targetIdx >= tabLinks.length) {
-          // Last tab → go to next sub-section
-          if (window._jcpTapDebounce) return;
-          window._jcpTapDebounce = true;
-          setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-          var d = el.closest ? el.closest('.modal-wrapper') : null;
-          if (d) { var a = d.querySelector('.my-next'); if (a) a.click(); }
-        } else if (direction === 'right' && targetIdx < 0) {
-          // First tab → go to previous sub-section
-          if (window._jcpTapDebounce) return;
-          window._jcpTapDebounce = true;
-          setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-          var d2 = el.closest ? el.closest('.modal-wrapper') : null;
-          if (d2) { var a2 = d2.querySelector('.my-prev'); if (a2) a2.click(); }
-        }
-      };
-
-      // ── Attach swipe gestures to drawer content on mobile ──
-      // Detects horizontal swipe on .swiper-slide elements inside #modelDrawerWrap
+      // ── Swipe gesture → reuses _jcpHandleTap (mobile only) ──
+      // Detects horizontal swipe on drawer content and calls the exact
+      // same _jcpHandleTap function that tap uses, just with a fake
+      // tapX on the left or right edge of the image.
       (function attachSwipeGestures() {
-        if (window.innerWidth > 991) return; // Desktop: do nothing
-        var startX = 0;
-        var startY = 0;
-        var swiping = false;
-        var SWIPE_THRESHOLD = 50; // minimum px to count as swipe
-        var VERTICAL_LIMIT = 1.2; // max vertical/horizontal ratio to still count as horizontal swipe
-
+        if (window.innerWidth > 991) return;
         var drawerWrap = document.getElementById('modelDrawerWrap');
         if (!drawerWrap) return;
 
+        var startX = 0, startY = 0, swiping = false;
+
         drawerWrap.addEventListener('touchstart', function(e) {
-          var touch = e.touches[0];
-          if (!touch) return;
-          startX = touch.clientX;
-          startY = touch.clientY;
+          var t = e.touches[0];
+          if (!t) return;
+          startX = t.clientX;
+          startY = t.clientY;
           swiping = true;
         }, { passive: true });
 
         drawerWrap.addEventListener('touchmove', function(e) {
-          // If user moves significantly more vertically than horizontally, cancel swipe
           if (!swiping) return;
-          var touch = e.touches[0];
-          if (!touch) return;
-          var dX = Math.abs(touch.clientX - startX);
-          var dY = Math.abs(touch.clientY - startY);
-          // If clearly scrolling vertically, cancel the swipe detection
-          if (dY > dX * 1.5 && dY > 20) {
+          var t = e.touches[0];
+          if (!t) return;
+          // Cancel if clearly vertical scrolling
+          if (Math.abs(t.clientY - startY) > Math.abs(t.clientX - startX) * 1.5 && Math.abs(t.clientY - startY) > 20) {
             swiping = false;
           }
         }, { passive: true });
@@ -2351,31 +2266,31 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         drawerWrap.addEventListener('touchend', function(e) {
           if (!swiping) return;
           swiping = false;
-          var touch = e.changedTouches[0];
-          if (!touch) return;
-          var deltaX = touch.clientX - startX;
-          var deltaY = touch.clientY - startY;
-          var absDX = Math.abs(deltaX);
-          var absDY = Math.abs(deltaY);
-          // Only trigger if horizontal distance exceeds threshold
-          // and the swipe is more horizontal than vertical
-          if (absDX < SWIPE_THRESHOLD) return;
-          if (absDY > absDX * VERTICAL_LIMIT) return;
-          // Find the nearest swiper-slide or tab content area
-          var target = e.target;
-          var slide = target.closest ? target.closest('.swiper-slide') : null;
+          var t = e.changedTouches[0];
+          if (!t) return;
+          var dX = t.clientX - startX;
+          if (Math.abs(dX) < 50) return; // too short
+          if (Math.abs(t.clientY - startY) > Math.abs(dX) * 1.2) return; // too vertical
+
+          // Find the closest slide from the touch target
+          var el = e.target;
+          var slide = el.closest ? el.closest('.swiper-slide') : null;
           if (!slide) {
-            // Also try the modal-wrapper itself for .is-dif sections
-            slide = target.closest ? target.closest('.modal-wrapper') : null;
-            if (slide) {
-              // Find the active swiper-slide inside
-              var activeSlide = slide.querySelector('.swiper-slide-active');
-              if (activeSlide) slide = activeSlide;
-            }
+            var mw = el.closest ? el.closest('.modal-wrapper') : null;
+            if (mw) slide = mw.querySelector('.swiper-slide-active');
           }
           if (!slide) return;
-          var direction = deltaX < 0 ? 'left' : 'right';
-          window._jcpHandleSwipe(slide, direction);
+
+          // Find any image inside the slide to pass to _jcpHandleTap
+          var img = slide.querySelector('.tab_img-wrapper .img, .tab_img-wrapper .picture, .tab_img-wrapper .picture-3, .tab_img-wrapper img, .jcp-injected-img');
+          if (!img) img = slide.querySelector('img');
+          if (!img) return;
+
+          // Swipe left (dX < 0) = next = tap right side of image
+          // Swipe right (dX > 0) = prev = tap left side of image
+          var rect = img.getBoundingClientRect();
+          var fakeTapX = dX < 0 ? rect.right - 1 : rect.left + 1;
+          window._jcpHandleTap(img, fakeTapX);
         }, { passive: true });
       })();
 
