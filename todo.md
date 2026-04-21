@@ -3059,3 +3059,20 @@
 - [x] Safari force-hide also uses both selectors
 - [x] Verified: showPill and _jcpToggleOverlays unchanged, DRAG TO EXPLORE intact
 - [x] All 152 tests passing, TypeScript 0 errors
+
+## Fix: DRAG TO EXPLORE pill visible when drawer panel is open
+- [ ] Pill (#jcp-drag-hint) shows on top of drawer panel (screenshot confirms)
+- [ ] CSS rule body.jcp-drawer-open #jcp-drag-hint should hide it but isn't working
+- [ ] Investigate: CSS targets #dragHint but pill has id="jcp-drag-hint" — selector mismatch
+- [ ] Fix the CSS selector and JS hiding to use correct #jcp-drag-hint ID
+
+## Fix: Loader stuck at 85% permanently + Drag pill visible during drawer
+- [x] Loader: faster lerp speed (0.2) when targetPct >= 100 so it doesn't stall near 85%
+- [x] Loader: animateKicker interval (1s) restarts rAF if it stalls (background tab)
+- [x] Loader: on completion, removes element from DOM after fade-out (700ms)
+- [x] Loader: nuclear fallback at 15s force-removes loader from DOM if still present
+- [x] Loader: main fallback reduced from 10s to 8s
+- [x] Pill: showPill() checks drawerWrap classes directly (is-open, is-visible, aria-hidden)
+- [x] Pill: uses setProperty('display', 'none', 'important') when drawer is open
+- [x] _jcpToggleOverlays: skips loader if it already has jcp-pct-hidden class
+- [x] All 152 tests passing, TypeScript 0 errors

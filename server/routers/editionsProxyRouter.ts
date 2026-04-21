@@ -2118,7 +2118,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         function animate() {
           if (done) return;
           if (currentPct < targetPct) {
-            currentPct += Math.max(0.5, (targetPct - currentPct) * 0.08);
+            // Faster lerp when close to 100 so it doesn't stall
+            var speed = targetPct >= 100 ? 0.2 : 0.08;
+            currentPct += Math.max(0.5, (targetPct - currentPct) * speed);
             if (currentPct > targetPct) currentPct = targetPct;
           }
           var display = Math.floor(currentPct);
@@ -2129,12 +2131,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             pctBar.style.width = '100%';
             setTimeout(function() {
               loader.classList.add('jcp-pct-hidden');
+              // Also remove from DOM after fade-out to ensure it's truly gone
+              setTimeout(function() {
+                if (loader.parentNode) loader.parentNode.removeChild(loader);
+              }, 700);
               done = true;
             }, 400);
             return;
           }
           requestAnimationFrame(animate);
         }
+
+        // Safety: keep animate running even if rAF stalls (e.g. background tab)
+        var animateKicker = setInterval(function() {
+          if (done) { clearInterval(animateKicker); return; }
+          if (targetPct > currentPct) requestAnimationFrame(animate);
+        }, 1000);
 
         // Phase 1 (0-30%): DOM + stylesheets loaded
         // Phase 2 (30-60%): Scripts loaded
@@ -2220,15 +2232,26 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
         }, 12000);
 
-        // Fallback: if after 10s still not done, complete anyway.
+        // Fallback: if after 8s still not done, complete anyway.
         // On mobile the site-loader CSS animation hides after ~4s and the
-        // canvas should be ready within 6-8s. 10s gives enough margin.
+        // canvas should be ready within 6-8s. 8s gives enough margin.
         setTimeout(function() {
           if (!done) {
             targetPct = 100;
             clearInterval(pollInterval);
           }
-        }, 10000);
+        }, 8000);
+
+        // Nuclear fallback: if after 15s the loader element is STILL in DOM, remove it
+        setTimeout(function() {
+          if (loader.parentNode) {
+            loader.classList.add('jcp-pct-hidden');
+            done = true;
+            setTimeout(function() {
+              if (loader.parentNode) loader.parentNode.removeChild(loader);
+            }, 700);
+          }
+        }, 15000);
 
         // Start animation loop
         requestAnimationFrame(animate);
@@ -2753,7 +2776,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         var dragHint = document.getElementById('jcp-drag-hint');
         var loader = document.querySelector('.jcp-pct-loader');
         if (dragHint) dragHint.style.setProperty('display', hide ? 'none' : 'block', 'important');
-        if (loader) loader.style.setProperty('display', hide ? 'none' : '', 'important');
+        // Only toggle loader if it hasn't been completed (removed from DOM or has jcp-pct-hidden)
+        if (loader && !loader.classList.contains('jcp-pct-hidden')) {
+          loader.style.setProperty('display', hide ? 'none' : '', 'important');
+        }
       }
 
       // ── Secondary overlay watcher: detect drawer open via .modal-wrapper.is-active ──
@@ -2918,12 +2944,21 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           // Only show after loading is done (canvas has content)
           if (canvas.width < 100) return false;
           if (!pill.parentNode) document.body.appendChild(pill);
-          // Don't show if drawer is open (CSS handles this via body.jcp-drawer-open)
-          // but also set display directly as a fallback
-          if (document.body.classList.contains('jcp-drawer-open')) {
-            pill.style.display = 'none';
+          // Check ALL drawer-open indicators before showing.
+          // The drawer can be open via body class, drawerWrap classes, or aria-hidden.
+          var drawerOpen = document.body.classList.contains('jcp-drawer-open');
+          if (!drawerOpen) {
+            var drawerWrap = document.getElementById('modelDrawerWrap');
+            if (drawerWrap) {
+              drawerOpen = drawerWrap.classList.contains('is-open') ||
+                           drawerWrap.classList.contains('is-visible') ||
+                           drawerWrap.getAttribute('aria-hidden') === 'false';
+            }
+          }
+          if (drawerOpen) {
+            pill.style.setProperty('display', 'none', 'important');
           } else {
-            pill.style.display = 'block';
+            pill.style.setProperty('display', 'block', 'important');
           }
           return true;
         }
