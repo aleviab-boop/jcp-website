@@ -2920,3 +2920,6 @@
 - [x] Also added .tab-text class to selector list (Webflow's description text class)
 - [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved
+
+## Mobile Swipe Navigation (Drawer Cards)
+- [x] Implement swipe left/right gesture on mobile drawer to navigate between cards (Webflow tabs) within sub-sections

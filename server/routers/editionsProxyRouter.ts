@@ -3198,6 +3198,120 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           return;
         }
       }, true);
+
+      // ── MOBILE SWIPE GESTURE: Navigate between cards (Webflow tabs) within drawer sub-sections ──
+      // Detects horizontal swipe anywhere on the page and clicks the appropriate
+      // .w-tab-link (for card navigation) or .my-next/.my-prev (at boundaries).
+      // This reuses the exact same Webflow .click() mechanism that already works
+      // for tap-on-image and keyboard arrows. No CSS changes, no class toggling.
+      // Mobile only (<=768px).
+      (function setupMobileSwipe() {
+        if (window.innerWidth > 768) return;
+
+        var _swipeStartX = 0;
+        var _swipeStartY = 0;
+        var _swipeLock = false; // prevents rapid double-fire
+
+        // Reuse the same helpers from arrow key navigation
+        function findActiveSwiper() {
+          var swiperEls = document.querySelectorAll('.model-swiper');
+          for (var i = 0; i < swiperEls.length; i++) {
+            var el = swiperEls[i];
+            var drawer = el.closest('.model-drawer-wrap') || el.closest('.model-drawer') || el.closest('[class*="drawer"]');
+            if (drawer) {
+              var style = window.getComputedStyle(drawer);
+              if (style.display === 'none' || style.visibility === 'hidden') continue;
+            }
+            if (el.offsetParent !== null && el.swiper) return el;
+          }
+          return null;
+        }
+
+        function findActiveTabMenu(swiperEl) {
+          var activeSlide = swiperEl.querySelector('.swiper-slide-active');
+          if (!activeSlide) return null;
+          return activeSlide.querySelector('.w-tab-menu');
+        }
+
+        document.addEventListener('touchstart', function(e) {
+          if (window.innerWidth > 768) return;
+          var t = e.touches[0];
+          if (!t) return;
+          _swipeStartX = t.clientX;
+          _swipeStartY = t.clientY;
+        }, { passive: true });
+
+        document.addEventListener('touchend', function(e) {
+          if (window.innerWidth > 768) return;
+          if (_swipeLock) return;
+          var t = e.changedTouches[0];
+          if (!t) return;
+
+          var dx = t.clientX - _swipeStartX;
+          var dy = t.clientY - _swipeStartY;
+          var absDx = Math.abs(dx);
+          var absDy = Math.abs(dy);
+
+          // Must be a clear horizontal gesture: >30px horizontal, more horizontal than vertical
+          if (absDx < 30 || absDy > absDx) return;
+
+          // Check if we're inside a drawer
+          var drawerWrap = document.getElementById('modelDrawerWrap');
+          if (!drawerWrap || !drawerWrap.classList.contains('is-open')) return;
+
+          var activeSwiperEl = findActiveSwiper();
+          if (!activeSwiperEl || !activeSwiperEl.swiper) return;
+
+          var tabMenu = findActiveTabMenu(activeSwiperEl);
+          if (!tabMenu) return;
+
+          var tabLinks = Array.prototype.slice.call(tabMenu.querySelectorAll('.w-tab-link'));
+          if (tabLinks.length < 2) return;
+
+          // Find current tab index
+          var currentIdx = -1;
+          for (var j = 0; j < tabLinks.length; j++) {
+            if (tabLinks[j].classList.contains('w--current')) {
+              currentIdx = j;
+              break;
+            }
+          }
+          if (currentIdx === -1) return;
+
+          _swipeLock = true;
+          setTimeout(function() { _swipeLock = false; }, 500);
+
+          if (dx < 0) {
+            // Swipe LEFT → go to NEXT card
+            if (currentIdx < tabLinks.length - 1) {
+              tabLinks[currentIdx + 1].click();
+            } else {
+              // Last card → go to next sub-section
+              var activeDrawer = drawerWrap.querySelector('.modal-wrapper.is-active');
+              if (activeDrawer) {
+                var nextBtn = activeDrawer.querySelector('.my-next');
+                if (nextBtn && !nextBtn.classList.contains('swiper-button-disabled')) {
+                  nextBtn.click();
+                }
+              }
+            }
+          } else {
+            // Swipe RIGHT → go to PREVIOUS card
+            if (currentIdx > 0) {
+              tabLinks[currentIdx - 1].click();
+            } else {
+              // First card → go to previous sub-section
+              var activeDrawer2 = drawerWrap.querySelector('.modal-wrapper.is-active');
+              if (activeDrawer2) {
+                var prevBtn = activeDrawer2.querySelector('.my-prev');
+                if (prevBtn && !prevBtn.classList.contains('swiper-button-disabled')) {
+                  prevBtn.click();
+                }
+              }
+            }
+          }
+        }, { passive: true });
+      })();
     </script>
   `;
   html = html.replace(
