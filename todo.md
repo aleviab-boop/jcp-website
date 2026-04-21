@@ -2868,4 +2868,10 @@
 - [x] Root cause: inactive .w-tab-pane elements not hidden on mobile — Webflow's display:none was being overridden
 - [x] Fix: added explicit `.w-tab-pane:not(.w--tab-active) { display: none !important; }` in mobile CSS
 - [x] All 123 tests passing, TypeScript 0 errors
+- [x] Checkpoint saved (4fb9c2ec)
+
+## Bug Fix: Engagement drawer graphic section cropped (Apr 21)
+- [x] Reverted Engagement-specific height override (removed auto/75dvh, now uses global 60dvh + overflow:clip)
+- [x] Changed static images back to absolute positioning with inset:0 + object-fit:contain (matches Build drawer)
+- [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved
