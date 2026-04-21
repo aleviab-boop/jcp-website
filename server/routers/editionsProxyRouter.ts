@@ -2980,7 +2980,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
           // Don't mark as wired if no slides found — allow retry
           if (slides.length === 0) {
-            console.log('[AutoAdvance] No slides found for ' + key + ', will retry');
             return;
           }
 
@@ -3049,9 +3048,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           // Only mark as wired if we actually wired at least one slide
           if (wiredCount > 0) {
             _wiredDrawers.add(key);
-            console.log('[AutoAdvance] Wired ' + key + ' with ' + wiredCount + ' slides');
           } else {
-            console.log('[AutoAdvance] No tab menus found in ' + key + ', will retry');
           }
         }
 
@@ -3142,12 +3139,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         // (2) stripping [r-automatic-tabs] attributes so even if the script
         // runs it finds nothing, (3) clearing all timeouts as nuclear option.
         (function disableRefokusAutoplay() {
-          console.log('[SWIPE] Disabling Refokus automatic-tabs on mobile...');
 
           // 1. Remove the Refokus script tag if it hasn't loaded yet
           var scripts = document.querySelectorAll('script[src*="refokus"], script[src*="automatic-tabs"]');
           scripts.forEach(function(s) {
-            console.log('[SWIPE] Removing Refokus script: ' + s.src);
             s.parentNode.removeChild(s);
           });
 
@@ -3159,13 +3154,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               var dur = el.getAttribute('r-automatic-tabs');
               el.removeAttribute('r-automatic-tabs');
               el.setAttribute('data-r-automatic-tabs-disabled', dur);
-              console.log('[SWIPE] Stripped r-automatic-tabs=' + dur + ' from element');
             });
             return els.length;
           }
           // Run immediately
           var count = stripAutoTabAttrs();
-          console.log('[SWIPE] Stripped r-automatic-tabs from ' + count + ' elements');
           // Also run after DOM mutations (Webflow may add elements dynamically)
           setTimeout(stripAutoTabAttrs, 500);
           setTimeout(stripAutoTabAttrs, 1500);
@@ -3178,7 +3171,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           for (var i = 0; i < maxId; i++) {
             clearTimeout(i);
           }
-          console.log('[SWIPE] Cleared ' + maxId + ' potential timeout IDs');
 
           // 4. Monkey-patch setTimeout to block any future Refokus autoplay timers.
           //    The Refokus script's timer callback calls .click() on .w-tab-link elements.
@@ -3193,7 +3185,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               var fnStr = fn.toString();
               // Refokus callback pattern: calls .click() and references w--current
               if (fnStr.indexOf('.click()') !== -1 || fnStr.indexOf('w--current') !== -1) {
-                console.log('[SWIPE] Blocked Refokus autoplay setTimeout (delay=' + delay + ')');
                 return _origSetTimeout(function(){}, 0); // return valid ID but do nothing
               }
             }
@@ -3233,7 +3224,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               }
             }
             if (count > 0) {
-              console.log('[SWIPE] Disabled Swiper touch on ' + count + ' swipers');
             }
             return count;
           }
@@ -3270,6 +3260,41 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }).observe(document.body, { childList: true, subtree: true });
         })();
 
+        // ── HIDE DRAG-TO-EXPLORE BADGE AND LOADING BAR WHEN SWIPER IS ACTIVE ──
+        // These UI elements are for the desktop 3D canvas experience.
+        // When .model-swiper.swiper-initialized is in the DOM (drawer carousel),
+        // they are irrelevant and should be hidden.
+        (function hideCanvasUIWhenSwiperActive() {
+          function toggleCanvasUI() {
+            var swiperActive = !!document.querySelector('.model-swiper.swiper-initialized');
+            // DRAG TO EXPLORE badge
+            var dragHint = document.getElementById('dragHint');
+            if (dragHint) {
+              dragHint.style.display = swiperActive ? 'none' : '';
+            }
+            // LOADING progress bar
+            var loaders = document.querySelectorAll('.jcp-pct-loader');
+            for (var i = 0; i < loaders.length; i++) {
+              loaders[i].style.display = swiperActive ? 'none' : '';
+            }
+          }
+
+          // Run on drawer open/close
+          var wrap = document.getElementById('modelDrawerWrap');
+          if (wrap) {
+            new MutationObserver(function() {
+              // Small delay to let Swiper initialize
+              setTimeout(toggleCanvasUI, 100);
+              setTimeout(toggleCanvasUI, 500);
+            }).observe(wrap, { attributes: true, attributeFilter: ['class'] });
+          }
+
+          // Also run on initial load and periodically to catch late Swiper init
+          toggleCanvasUI();
+          setTimeout(toggleCanvasUI, 1000);
+          setTimeout(toggleCanvasUI, 3000);
+        })();
+
         var SWIPE_THRESHOLD = 30; // px minimum horizontal distance to count as swipe
         var _startX = 0;
         var _startY = 0;
@@ -3281,29 +3306,24 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         // Helper: find the active tab context (tab links + current index)
         function findActiveTabContext() {
           var swiperEls = document.querySelectorAll('.model-swiper');
-          console.log('[SWIPE][findCtx] Found ' + swiperEls.length + ' .model-swiper elements');
           for (var i = 0; i < swiperEls.length; i++) {
             var el = swiperEls[i];
             var drawer = el.closest('.model-drawer-wrap') || el.closest('.model-drawer') || el.closest('[class*="drawer"]');
             if (drawer) {
               var style = window.getComputedStyle(drawer);
               if (style.display === 'none' || style.visibility === 'hidden') {
-                console.log('[SWIPE][findCtx] swiper[' + i + '] skipped: drawer hidden (display=' + style.display + ', visibility=' + style.visibility + ')');
                 continue;
               }
             }
             if (el.offsetParent === null) {
-              console.log('[SWIPE][findCtx] swiper[' + i + '] skipped: offsetParent is null');
               continue;
             }
             if (!el.swiper) {
-              console.log('[SWIPE][findCtx] swiper[' + i + '] skipped: no .swiper property');
               continue;
             }
 
             // Log ALL slides in this swiper (subsections)
             var allSlides = el.querySelectorAll('.swiper-slide');
-            console.log('[SWIPE][findCtx] swiper[' + i + '] has ' + allSlides.length + ' slides (subsections):');
             for (var s = 0; s < allSlides.length; s++) {
               var slide = allSlides[s];
               var isActive = slide.classList.contains('swiper-slide-active');
@@ -3319,22 +3339,18 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 cardNames.push((isCurrent ? '*' : '') + linkText + (isCurrent ? '*' : ''));
                 if (isCurrent) slideCurrentCard = k;
               }
-              console.log('[SWIPE][findCtx]   slide[' + s + ']' + (isActive ? ' [ACTIVE]' : '') + ': "' + slideName + '" | cards: ' + slideLinks.length + ' | currentCard: ' + slideCurrentCard + ' | names: [' + cardNames.join(', ') + ']');
             }
 
             var activeSlide = el.querySelector('.swiper-slide-active');
             if (!activeSlide) {
-              console.log('[SWIPE][findCtx] swiper[' + i + '] skipped: no .swiper-slide-active found');
               continue;
             }
             var tabMenu = activeSlide.querySelector('.w-tab-menu');
             if (!tabMenu) {
-              console.log('[SWIPE][findCtx] swiper[' + i + '] skipped: active slide has no .w-tab-menu');
               continue;
             }
             var links = tabMenu.querySelectorAll('.w-tab-link');
             if (links.length < 1) {
-              console.log('[SWIPE][findCtx] swiper[' + i + '] skipped: active slide has 0 tab links');
               continue;
             }
             var currentIdx = -1;
@@ -3342,12 +3358,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               if (links[j].classList.contains('w--current')) { currentIdx = j; break; }
             }
             if (currentIdx === -1) {
-              console.log('[SWIPE][findCtx] WARNING: no w--current found among ' + links.length + ' links, defaulting to 0');
               currentIdx = 0;
             }
             var activeHeading = activeSlide.querySelector('h3, h4, .heading, [class*="heading"]');
             var activeName = activeHeading ? activeHeading.textContent.trim().substring(0, 50) : '(no heading)';
-            console.log('[SWIPE][findCtx] RESULT: subsection="' + activeName + '" currentCard=' + currentIdx + '/' + links.length + ' cardText="' + links[currentIdx].textContent.trim().substring(0, 30) + '"');
             return {
               swiperEl: el,
               activeSlide: activeSlide,
@@ -3357,7 +3371,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               subsectionName: activeName
             };
           }
-          console.log('[SWIPE][findCtx] RESULT: null (no valid swiper found)');
           return null;
         }
 
@@ -3366,23 +3379,18 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         // slideNext() works regardless of allowTouchMove setting.
         function goNextSection() {
           var drawerWrap = document.getElementById('modelDrawerWrap');
-          if (!drawerWrap) { console.log('[SWIPE][goNext] no drawerWrap'); return; }
           var activeDrawer = drawerWrap.querySelector('.modal-wrapper.is-active');
-          if (!activeDrawer) { console.log('[SWIPE][goNext] no .modal-wrapper.is-active'); return; }
           var swiperEl = activeDrawer.querySelector('.model-swiper');
           var swiper = swiperEl ? swiperEl.swiper : null;
           if (swiper && swiper.activeIndex < swiper.slides.length - 1) {
-            console.log('[SWIPE][goNext] Using swiper.slideNext() from idx=' + swiper.activeIndex);
             swiper.slideNext();
           } else {
             // Fallback to button click
             var nextBtn = activeDrawer.querySelector('.my-next');
             var isDisabled = nextBtn ? nextBtn.classList.contains('swiper-button-disabled') : true;
-            console.log('[SWIPE][goNext] Fallback: nextBtn found=' + !!nextBtn + ' disabled=' + isDisabled);
             if (nextBtn && !isDisabled) {
               nextBtn.click();
             } else {
-              console.log('[SWIPE][goNext] cannot advance: last subsection or no button');
             }
           }
         }
@@ -3390,23 +3398,18 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         // Navigate to previous sub-section
         function goPrevSection() {
           var drawerWrap = document.getElementById('modelDrawerWrap');
-          if (!drawerWrap) { console.log('[SWIPE][goPrev] no drawerWrap'); return; }
           var activeDrawer = drawerWrap.querySelector('.modal-wrapper.is-active');
-          if (!activeDrawer) { console.log('[SWIPE][goPrev] no .modal-wrapper.is-active'); return; }
           var swiperEl = activeDrawer.querySelector('.model-swiper');
           var swiper = swiperEl ? swiperEl.swiper : null;
           if (swiper && swiper.activeIndex > 0) {
-            console.log('[SWIPE][goPrev] Using swiper.slidePrev() from idx=' + swiper.activeIndex);
             swiper.slidePrev();
           } else {
             // Fallback to button click
             var prevBtn = activeDrawer.querySelector('.my-prev');
             var isDisabled = prevBtn ? prevBtn.classList.contains('swiper-button-disabled') : true;
-            console.log('[SWIPE][goPrev] Fallback: prevBtn found=' + !!prevBtn + ' disabled=' + isDisabled);
             if (prevBtn && !isDisabled) {
               prevBtn.click();
             } else {
-              console.log('[SWIPE][goPrev] cannot go back: first subsection or no button');
             }
           }
         }
@@ -3422,7 +3425,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
           var ctx = findActiveTabContext();
           if (!ctx) {
-            console.log('[SWIPE] touchstart: no ctx found, clearing stale _touchStartCtx');
             _touchStartCtx = null;
             return;
           }
@@ -3435,7 +3437,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           _directionLocked = false;
           _isHorizontal = false;
           _touchStartCtx = ctx; // capture tab context NOW, before autoplay can change it
-          console.log('[SWIPE] touchstart: subsection="' + (ctx.subsectionName || '?') + '" currentCard=' + ctx.currentIdx + '/' + ctx.totalTabs + ' startX=' + _startX.toFixed(0));
         }, { passive: true });
 
         document.addEventListener('touchmove', function(e) {
@@ -3454,7 +3455,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; // not enough movement
             _directionLocked = true;
             _isHorizontal = Math.abs(dx) > Math.abs(dy);
-            console.log('[SWIPE] direction locked: horizontal=' + _isHorizontal + ' dx=' + dx.toFixed(0) + ' dy=' + dy.toFixed(0));
           }
 
           if (_isHorizontal) {
@@ -3463,28 +3463,21 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }, { passive: false });
 
         function handleTouchEnd(e) {
-          console.log('[SWIPE] touchend fired: dirLocked=' + _directionLocked + ' isHoriz=' + _isHorizontal + ' cooldown=' + _cooldown + ' hasCtx=' + !!_touchStartCtx);
           if (window.innerWidth > 768) return;
-          if (_cooldown) { console.log('[SWIPE] touchend: blocked by cooldown'); return; }
-          if (!_directionLocked || !_isHorizontal) { console.log('[SWIPE] touchend: not horizontal swipe'); return; }
 
           var endX = 0;
           if (e.changedTouches && e.changedTouches[0]) {
             endX = e.changedTouches[0].clientX;
           } else {
-            console.log('[SWIPE] touchend: no changedTouches');
             return;
           }
 
           var dx = endX - _startX;
-          console.log('[SWIPE] touchend: dx=' + dx.toFixed(0) + ' threshold=' + SWIPE_THRESHOLD);
-          if (Math.abs(dx) < SWIPE_THRESHOLD) { console.log('[SWIPE] touchend: below threshold'); return; }
 
           // Use the context captured at touchstart, NOT the current state
           // (Webflow autoplay may have moved w--current between touchstart and touchend)
           var ctx = _touchStartCtx;
           if (!ctx) {
-            console.log('[SWIPE] no touchStartCtx, falling back to findActiveTabContext');
             ctx = findActiveTabContext();
           }
           if (!ctx) return;
@@ -3492,10 +3485,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           // Double-check: also get current context to compare
           var currentCtx = findActiveTabContext();
           if (currentCtx && currentCtx.currentIdx !== ctx.currentIdx) {
-            console.log('[SWIPE] WARNING: autoplay moved idx from ' + ctx.currentIdx + ' to ' + currentCtx.currentIdx + ' during swipe!');
           }
 
-          console.log('[SWIPE] touchend ACTION: subsection="' + (ctx.subsectionName || '?') + '" currentCard=' + ctx.currentIdx + '/' + ctx.totalTabs + ' dx=' + dx.toFixed(0));
 
           // Set cooldown to prevent rapid-fire
           _cooldown = true;
@@ -3508,7 +3499,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           function clickTabLinkSafe(link, swiperEl) {
             var swiper = swiperEl && swiperEl.swiper;
             var savedIdx = swiper ? swiper.activeIndex : -1;
-            console.log('[SWIPE] clickTabLinkSafe: swiperIdx=' + savedIdx + ' allowTouchMove=' + (swiper ? swiper.allowTouchMove : 'N/A'));
 
             // Disable Swiper touch/transition before clicking
             if (swiper) {
@@ -3522,7 +3512,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
             // Force Swiper back to the same slide if it moved
             if (swiper && swiper.activeIndex !== savedIdx) {
-              console.log('[SWIPE] clickTabLinkSafe: Swiper moved from ' + savedIdx + ' to ' + swiper.activeIndex + ', forcing back');
               swiper.slideTo(savedIdx, 0, false);
             }
 
@@ -3534,7 +3523,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 swiper.allowSlidePrev = true;
                 // Double-check: if Swiper drifted during the timeout, force it back
                 if (swiper.activeIndex !== savedIdx) {
-                  console.log('[SWIPE] clickTabLinkSafe: Swiper drifted to ' + swiper.activeIndex + ' during timeout, forcing back to ' + savedIdx);
                   swiper.slideTo(savedIdx, 0, false);
                 }
               }
@@ -3545,22 +3533,18 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             // Swipe LEFT → next card
             if (ctx.currentIdx < ctx.totalTabs - 1) {
               var nextLink = ctx.links[ctx.currentIdx + 1];
-              console.log('[SWIPE] → NEXT CARD: clicking tab link[' + (ctx.currentIdx + 1) + '] text="' + nextLink.textContent.trim().substring(0, 30) + '"');
               clickTabLinkSafe(nextLink, ctx.swiperEl);
             } else {
               // Last card → go to next sub-section
-              console.log('[SWIPE] → LAST CARD in subsection, advancing to NEXT SUBSECTION');
               goNextSection();
             }
           } else {
             // Swipe RIGHT → previous card
             if (ctx.currentIdx > 0) {
               var prevLink = ctx.links[ctx.currentIdx - 1];
-              console.log('[SWIPE] → PREV CARD: clicking tab link[' + (ctx.currentIdx - 1) + '] text="' + prevLink.textContent.trim().substring(0, 30) + '"');
               clickTabLinkSafe(prevLink, ctx.swiperEl);
             } else {
               // First card → go to previous sub-section
-              console.log('[SWIPE] → FIRST CARD in subsection, going to PREV SUBSECTION');
               goPrevSection();
             }
           }

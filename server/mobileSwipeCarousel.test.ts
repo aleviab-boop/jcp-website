@@ -187,3 +187,23 @@ describe('Disable Swiper native touch handling on mobile', () => {
     expect(src).toContain('childList: true, subtree: true');
   });
 });
+
+describe('Hide canvas UI when swiper is active', () => {
+  it('should hide DRAG TO EXPLORE badge when .model-swiper.swiper-initialized is in DOM', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('function toggleCanvasUI()');
+    expect(src).toContain("querySelector('.model-swiper.swiper-initialized')");
+    expect(src).toContain("getElementById('dragHint')");
+  });
+
+  it('should hide LOADING progress bar when swiper is active', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain("querySelectorAll('.jcp-pct-loader')");
+  });
+
+  it('should restore elements when swiper is not active', async () => {
+    const src = await getRouterSource();
+    // Uses ternary to toggle display: none vs empty string
+    expect(src).toContain("swiperActive ? 'none' : ''");
+  });
+});

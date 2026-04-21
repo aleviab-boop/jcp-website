@@ -3024,3 +3024,10 @@
 - [x] Re-disables on drawer open, delayed intervals, and DOM mutations (MutationObserver)
 - [x] goNextSection/goPrevSection now use Swiper API directly (slideNext/slidePrev) with button click fallback
 - [x] All 149 tests passing (3 new Swiper touch disable tests)
+
+## Cleanup: Remove console logs and hide UI elements when swiper is active
+- [x] Remove all [SWIPE] and [AutoAdvance] console.log statements from injected script (48+3 lines removed)
+- [x] Hide "DRAG TO EXPLORE" badge (#dragHint) only when .model-swiper.swiper-initialized is in the DOM
+- [x] Hide "85% LOADING" progress bar (.jcp-pct-loader) only when .model-swiper.swiper-initialized is in the DOM
+- [x] Elements restored when swiper is not active (ternary toggle: display none vs empty)
+- [x] All 152 tests passing (3 new canvas UI hide tests)
