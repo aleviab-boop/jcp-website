@@ -3094,3 +3094,11 @@
 - [x] Loader fix: Hard DOM removal at 8s — fade out and removeChild regardless of rAF state
 - [x] Loader fix: Force 100% display at 6s in case rAF stalled
 - [x] All 152 tests passing, TypeScript 0 errors
+
+## Fix: Loader STILL stuck at 85% on mobile (attempt 6)
+- [x] Same root cause as pill: injected JS timeouts not firing on mobile
+- [x] Fix: Pure CSS @keyframes jcp-loader-auto-hide animation on .jcp-pct-loader
+- [x] Animation: visible for ~8.8s, fades to opacity:0 + visibility:hidden over ~1.2s
+- [x] Uses animation-fill-mode: forwards to keep final state (hidden)
+- [x] No JavaScript dependency at all — CSS guarantees the loader disappears
+- [x] All 152 tests passing, TypeScript 0 errors

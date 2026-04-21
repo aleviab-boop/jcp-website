@@ -896,6 +896,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       }
 
 
+      /* ── CSS auto-hide animation for the loader ── */
+      /* Pure CSS fallback: if JS timeouts don't fire on mobile,
+         this animation guarantees the loader fades out after 8s
+         and becomes invisible after 9s. No JavaScript needed. */
+      @keyframes jcp-loader-auto-hide {
+        0%   { opacity: 1; visibility: visible; }
+        88%  { opacity: 1; visibility: visible; } /* visible for ~8s */
+        100% { opacity: 0; visibility: hidden; pointer-events: none; }
+      }
+
       /* ── Percentage loader in bottom-right corner ── */
       .jcp-pct-loader {
         position: fixed;
@@ -907,11 +917,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         gap: 12px;
         font-family: 'Space Mono', 'Courier New', monospace;
         pointer-events: none;
-        transition: opacity 0.6s ease;
+        /* Auto-hide: 10s total animation = visible for ~8.8s, fade out over ~1.2s */
+        animation: jcp-loader-auto-hide 10s ease-out forwards;
       }
       .jcp-pct-loader.jcp-pct-hidden {
-        opacity: 0;
-        pointer-events: none;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
       }
       .jcp-pct-number {
         font-size: 28px;
