@@ -2944,3 +2944,8 @@
 
 ## Mobile Swipe Debug Logging
 - [x] Add console logs to mobile swipe carousel to debug black screen and card revert issues
+
+## Swipe Priority Over Autoplay Timer
+- [x] Pause autoplay timer during touch interaction so swipe takes priority
+- [x] Ensure touchmove/touchend fire correctly and aren't interrupted by timer
+- [x] On swipe to next card, reset the autoplay timer for that card

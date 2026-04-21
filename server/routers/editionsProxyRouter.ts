@@ -3043,6 +3043,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         observer.observe(document.body, { childList: true, subtree: true });
       })();
 
+      // ── GLOBAL SWIPE FLAG ──
+      // When true, the mobile swipe carousel is actively being used.
+      // AutoAdvance and Webflow autoplay should be suppressed.
+      window._jcpSwipeActive = false;
+
       // AUTO-ADVANCE SUB-SECTIONS: When autoplay wraps from last tab
       // back to first tab, click .my-next to go to the next sub-section.
       // Resets drawer to slide 0 on every open.
@@ -3118,6 +3123,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             var obs = new MutationObserver(function() {
               // CRITICAL: Only the ACTIVE swiper slide can trigger advance
               if (!slide.classList.contains('swiper-slide-active')) {
+                prevIdx = getCurrentTabIndex(menu);
+                return;
+              }
+
+              // SWIPE GUARD: Skip auto-advance when user is swiping
+              if (window._jcpSwipeActive) {
                 prevIdx = getCurrentTabIndex(menu);
                 return;
               }
@@ -3480,6 +3491,25 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
           console.log('[SWIPE-DEBUG] touchstart: slideIdx=' + _activeSlideIdx + ', cardCount=' + _cardCount + ', containerWidth=' + _containerWidth.toFixed(1) + ', currentSectionIdx=' + (sectionIndices[_activeSlideIdx] || 0) + ', startX=' + _startX.toFixed(1));
 
+          // SET SWIPE FLAG: Suppress autoplay and auto-advance during touch
+          window._jcpSwipeActive = true;
+
+          // Pause Webflow's built-in tab autoplay by stopping the timer
+          // Webflow uses window.Webflow to manage tab autoplay
+          // We stop it by triggering a fake interaction that pauses the autoplay
+          try {
+            var tabWidget = tabsEl.closest('[data-duration-in]') || tabsEl;
+            // Store original durations to restore later
+            if (!tabWidget._jcpOrigDurationIn) {
+              tabWidget._jcpOrigDurationIn = tabWidget.getAttribute('data-duration-in');
+              tabWidget._jcpOrigDurationOut = tabWidget.getAttribute('data-duration-out');
+            }
+            // Set very long durations to effectively pause autoplay
+            tabWidget.setAttribute('data-duration-in', '999999');
+            tabWidget.setAttribute('data-duration-out', '999999');
+            console.log('[SWIPE-DEBUG] touchstart: paused Webflow autoplay');
+          } catch(e) {}
+
           // Activate carousel mode on this slide
           activateCarousel(tabsEl, _activeSlideIdx);
           _activeTabContent = tabContent;
@@ -3592,6 +3622,28 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
           _isDragging = false;
           _activeTabContent = null;
+
+          // CLEAR SWIPE FLAG after snap animation completes
+          setTimeout(function() {
+            window._jcpSwipeActive = false;
+            console.log('[SWIPE-DEBUG] touchend: cleared _jcpSwipeActive flag');
+
+            // Restore Webflow autoplay durations
+            try {
+              var drawerWrap2 = document.getElementById('modelDrawerWrap');
+              if (drawerWrap2) {
+                var activeDrawer2 = drawerWrap2.querySelector('.modal-wrapper.is-active');
+                if (activeDrawer2) {
+                  var tabWidgets = activeDrawer2.querySelectorAll('[data-duration-in="999999"]');
+                  tabWidgets.forEach(function(tw) {
+                    if (tw._jcpOrigDurationIn) tw.setAttribute('data-duration-in', tw._jcpOrigDurationIn);
+                    if (tw._jcpOrigDurationOut) tw.setAttribute('data-duration-out', tw._jcpOrigDurationOut);
+                    console.log('[SWIPE-DEBUG] touchend: restored Webflow autoplay durations');
+                  });
+                }
+              }
+            } catch(e) {}
+          }, ANIM_DURATION + 100);
         }
 
         document.addEventListener('touchend', handleTouchEnd, { passive: true });
