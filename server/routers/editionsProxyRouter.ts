@@ -2230,9 +2230,25 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       window._jcpHandleTap = function() {}; // no-op, swipe carousel handles everything
 
       (function() {
-        if (window.innerWidth > 768) return;
-        var dw = document.getElementById('modelDrawerWrap');
-        if (!dw) return;
+        // Use 991px threshold to match other mobile checks.
+        // Also check parent window and matchMedia as fallbacks for iframe contexts.
+        var isMobile = window.innerWidth <= 991
+          || window.matchMedia('(max-width: 991px)').matches
+          || (window.parent && window.parent !== window && window.parent.innerWidth <= 991);
+        // Also detect touch capability as a signal
+        if (!isMobile && !('ontouchstart' in window)) return;
+        // Wait for modelDrawerWrap to exist (Webflow page is JS-rendered)
+        function tryInit() {
+          var dw = document.getElementById('modelDrawerWrap');
+          if (!dw) { setTimeout(tryInit, 300); return; }
+          initCarousel(dw);
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', tryInit);
+        } else {
+          tryInit();
+        }
+        function initCarousel(dw) {
 
         var SNAP_EASE = 'transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
         var THRESHOLD = 0.20; // 20% of card width to snap
@@ -2462,6 +2478,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             e.preventDefault();
           }
         }, { capture: true });
+        } // end initCarousel
       })();
 
       // ── JS-based layout fix: force text-top, image-bottom on mobile ──
