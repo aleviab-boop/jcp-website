@@ -598,14 +598,21 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           flex-direction: column !important;
           flex-flow: column nowrap !important;
         }
+        /* Override the global 60dvh height for Engagement — images are taller cards */
+        .modal-wrapper[data-model="engagement"] .tab_img-wrapper {
+          height: auto !important;
+          min-height: 50dvh !important;
+          max-height: 75dvh !important;
+          overflow: hidden !important;
+        }
         .modal-wrapper[data-model="engagement"] .tab_img-wrapper .jcp-engagement-static-img {
           display: block !important;
           width: 100% !important;
-          height: 100% !important;
+          height: auto !important;
+          max-height: 75dvh !important;
           object-fit: contain !important;
-          object-position: center !important;
-          position: absolute !important;
-          inset: 0 !important;
+          object-position: center top !important;
+          position: relative !important;
           z-index: 15 !important;
           background: transparent !important;
         }
@@ -767,6 +774,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         display: none !important;
         visibility: hidden !important;
         pointer-events: none !important;
+      }
+      /* Hide the CSS DRAG TO EXPLORE pill when a drawer panel is open */
+      body.jcp-drawer-open #jcp-drag-hint {
+        display: none !important;
       }
       /* Drawer panels — animated open/close via GSAP transforms */
       .model-drawer-wrap {

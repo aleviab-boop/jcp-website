@@ -2857,3 +2857,9 @@
 - [x] Glassmorphism style: backdrop-filter blur, semi-transparent bg, subtle border
 - [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved
+
+## Bug Fix: DRAG TO EXPLORE pill visible in drawer + broken layout (Apr 21)
+- [x] Hide CSS pill when drawer is open: added `body.jcp-drawer-open #jcp-drag-hint { display: none !important; }`
+- [x] Fix Engagement drawer card cut in half: overrode 60dvh height with auto height + 75dvh max, changed static image from absolute to relative positioning
+- [x] All 123 tests passing, TypeScript 0 errors
+- [ ] Checkpoint saved
