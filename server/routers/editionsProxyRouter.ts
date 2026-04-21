@@ -2038,8 +2038,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               nextIdx = (currentIdx - 1 + tabLinks.length) % tabLinks.length;
             }
 
-            // Click the target tab to trigger Webflow's tab switching + autoplay
-            tabLinks[nextIdx].click();
+            // Use _jcpSwitchTab on mobile (Webflow clicks are intercepted there)
+            if (window.innerWidth <= 991 && window._jcpSwitchTab) {
+              var slide = tabMenu.closest('.swiper-slide');
+              if (slide) window._jcpSwitchTab(slide, nextIdx);
+            } else {
+              tabLinks[nextIdx].click();
+            }
           }
         }
 
@@ -2194,28 +2199,41 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         requestAnimationFrame(animate);
       })();
 
-      // ── FORCE INSTANT TAB TRANSITIONS on mobile ──
-      // Webflow's tab engine reads data-duration-in/out from .w-tabs elements.
-      // Setting both to 0 makes transitions instant (no fade overlap).
+      // ── NEUTRALIZE WEBFLOW TAB ENGINE on mobile ──
+      // Webflow's tab click handler causes snap-back by running its own
+      // transition/IX2 logic. We intercept clicks on .w-tab-link inside
+      // the drawer in capture phase and stop them from reaching Webflow.
+      // Our _jcpSwitchTab handles switching via direct DOM manipulation.
       (function() {
         if (window.innerWidth > 991) return;
+        var dw = document.getElementById('modelDrawerWrap');
+        if (!dw) return;
+
+        // Intercept ALL clicks on tab links inside the drawer.
+        // Capture phase fires before Webflow's bubble-phase handler.
+        // stopImmediatePropagation prevents Webflow from seeing the click.
+        dw.addEventListener('click', function(e) {
+          var link = e.target.closest ? e.target.closest('.w-tab-link') : null;
+          if (link && dw.contains(link)) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+          }
+        }, true); // capture phase
+
+        // Also set data-duration to 0 as a safety net
         function forceInstantTabs() {
-          var allTabs = document.querySelectorAll('#modelDrawerWrap .w-tabs');
+          var allTabs = dw.querySelectorAll('.w-tabs');
           allTabs.forEach(function(t) {
             t.setAttribute('data-duration-in', '0');
             t.setAttribute('data-duration-out', '0');
           });
         }
-        // Run immediately and on drawer open
         forceInstantTabs();
         setTimeout(forceInstantTabs, 1000);
         setTimeout(forceInstantTabs, 3000);
-        var dw = document.getElementById('modelDrawerWrap');
-        if (dw) {
-          new MutationObserver(function() {
-            setTimeout(forceInstantTabs, 100);
-          }).observe(dw, { attributes: true, attributeFilter: ['class'], subtree: true });
-        }
+        new MutationObserver(function() {
+          setTimeout(forceInstantTabs, 100);
+        }).observe(dw, { attributes: true, attributeFilter: ['class'], subtree: true });
       })();
 
       // ── UNIFIED TOUCH SYSTEM for mobile (tap + swipe) ──
@@ -2225,14 +2243,49 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       window._jcpTouchStartY = 0;
       window._jcpTapCooldown = 0;
 
-      // Switch tab using Webflow's native .click() so Webflow stays in sync.
-      // This avoids the snap-back issue caused by manual class toggling.
+      // Manual tab switch — completely bypasses Webflow's tab engine.
+      // Sets a global flag so our auto-advance MutationObserver ignores the change.
+      // Does NOT call .click() — instead directly toggles classes and display.
+      window._jcpManualSwitch = false;
       window._jcpSwitchTab = function(slide, targetIdx) {
         if (!slide) return;
-        var tabLinks = Array.from(slide.querySelectorAll('.w-tab-link'));
+        var tabMenu = slide.querySelector('.w-tab-menu');
+        var tabContent = slide.querySelector('.w-tab-content');
+        if (!tabMenu || !tabContent) return;
+        var tabLinks = Array.from(tabMenu.querySelectorAll('.w-tab-link'));
+        var panes = Array.from(tabContent.querySelectorAll(':scope > .w-tab-pane'));
         if (targetIdx < 0 || targetIdx >= tabLinks.length) return;
+        if (targetIdx >= panes.length) return;
         if (tabLinks[targetIdx].classList.contains('w--current')) return;
-        tabLinks[targetIdx].click();
+
+        // Set flag so auto-advance observer ignores this change
+        window._jcpManualSwitch = true;
+
+        // Toggle tab links
+        tabLinks.forEach(function(l) { l.classList.remove('w--current'); l.setAttribute('aria-selected', 'false'); l.setAttribute('tabindex', '-1'); });
+        tabLinks[targetIdx].classList.add('w--current');
+        tabLinks[targetIdx].setAttribute('aria-selected', 'true');
+        tabLinks[targetIdx].removeAttribute('tabindex');
+
+        // Toggle panes — use both class and inline style for maximum reliability
+        panes.forEach(function(p) {
+          p.classList.remove('w--tab-active');
+          p.style.setProperty('display', 'none', 'important');
+          p.style.setProperty('opacity', '0', 'important');
+        });
+        panes[targetIdx].classList.add('w--tab-active');
+        panes[targetIdx].style.setProperty('display', 'block', 'important');
+        panes[targetIdx].style.setProperty('opacity', '1', 'important');
+
+        // Update progress dots
+        var dots = slide.querySelectorAll('.tabs-menu-10 .w-tab-link');
+        dots.forEach(function(d, i) {
+          if (i === targetIdx) d.classList.add('w--current');
+          else d.classList.remove('w--current');
+        });
+
+        // Clear flag after a delay (longer than any observer debounce)
+        setTimeout(function() { window._jcpManualSwitch = false; }, 500);
       };
 
       // Helper: get current tab index within a slide
@@ -3150,7 +3203,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             tabMenus.forEach(function(menu) {
               var firstLink = menu.querySelector('.w-tab-link');
               if (firstLink && !firstLink.classList.contains('w--current')) {
-                firstLink.click();
+                if (window.innerWidth <= 991 && window._jcpSwitchTab) {
+                  // On mobile, use our manual switch to avoid Webflow's intercepted click
+                  var slide = menu.closest('.swiper-slide');
+                  if (slide) window._jcpSwitchTab(slide, 0);
+                } else {
+                  firstLink.click();
+                }
               }
             });
           }
@@ -3195,6 +3254,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             var prevIdx = getCurrentTabIndex(menu);
 
             var obs = new MutationObserver(function() {
+              // CRITICAL: Ignore changes triggered by our manual swipe/tap switch
+              if (window._jcpManualSwitch) {
+                prevIdx = getCurrentTabIndex(menu);
+                return;
+              }
+
               // CRITICAL: Only the ACTIVE swiper slide can trigger advance
               if (!slide.classList.contains('swiper-slide-active')) {
                 prevIdx = getCurrentTabIndex(menu);

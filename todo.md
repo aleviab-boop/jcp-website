@@ -2949,3 +2949,12 @@
 - [x] MutationObserver re-applies on drawer open in case Webflow reinitializes
 - [x] TypeScript 0 errors
 - [ ] Checkpoint saved
+
+## Fix: Complete Webflow tab engine bypass on mobile (Apr 21 - FINAL)
+- [x] Capture-phase click interceptor on .w-tab-link prevents Webflow from processing tab clicks
+- [x] _jcpSwitchTab does direct DOM class/style toggling — no .click() on tab links
+- [x] _jcpManualSwitch flag prevents auto-advance MutationObserver from interfering
+- [x] resetDrawer uses _jcpSwitchTab on mobile instead of firstLink.click()
+- [x] Keyboard arrow handler uses _jcpSwitchTab on mobile
+- [x] All tab link .click() calls on mobile now routed through _jcpSwitchTab
+- [x] Desktop completely unaffected — all guards check window.innerWidth > 991
