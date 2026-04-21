@@ -188,26 +188,24 @@ describe('Disable Swiper native touch handling on mobile', () => {
   });
 });
 
-describe('Hide canvas UI when swiper is active', () => {
-  it('should inject CSS style tag with !important rules for dragHint and loader', async () => {
+describe('Hide canvas UI when drawer is open', () => {
+  it('should hide #dragHint via CSS when body has jcp-drawer-open class', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('body.jcp-swiper-active #dragHint');
+    expect(src).toContain('body.jcp-drawer-open #dragHint');
     expect(src).toContain('display: none !important');
-    expect(src).toContain('body.jcp-swiper-active .jcp-pct-loader');
   });
 
-  it('should toggle jcp-swiper-active class on body based on swiper presence', async () => {
+  it('should hide .jcp-pct-loader via CSS when body has jcp-drawer-open class', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('function toggleCanvasUI()');
-    expect(src).toContain("querySelector('.model-swiper.swiper-initialized')");
-    expect(src).toContain("classList.add('jcp-swiper-active')");
-    expect(src).toContain("classList.remove('jcp-swiper-active')");
+    expect(src).toContain('body.jcp-drawer-open .jcp-pct-loader');
+    expect(src).toContain('opacity: 0 !important');
+    expect(src).toContain('visibility: hidden !important');
   });
 
-  it('should re-check on drawer open and on delayed intervals', async () => {
+  it('should use the existing jcp-drawer-open class set by fixDrawerClose', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('setTimeout(toggleCanvasUI, 100)');
-    expect(src).toContain('setTimeout(toggleCanvasUI, 500)');
-    expect(src).toContain('setTimeout(toggleCanvasUI, 1000)');
+    // fixDrawerClose adds/removes jcp-drawer-open on body when drawer opens/closes
+    expect(src).toContain("classList.add('jcp-drawer-open')");
+    expect(src).toContain("classList.remove('jcp-drawer-open')");
   });
 });

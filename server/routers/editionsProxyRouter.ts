@@ -809,6 +809,18 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       body.jcp-drawer-open #jcp-drag-hint {
         display: none !important;
       }
+      /* Hide the original Webflow DRAG TO EXPLORE badge when drawer is open */
+      body.jcp-drawer-open #dragHint {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+      }
+      /* Hide the percentage loader when drawer is open */
+      body.jcp-drawer-open .jcp-pct-loader {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+      }
       /* Drawer panels — animated open/close via GSAP transforms */
       .model-drawer-wrap {
         will-change: transform, opacity;
@@ -3285,44 +3297,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }).observe(document.body, { childList: true, subtree: true });
         })();
 
-        // ── HIDE DRAG-TO-EXPLORE BADGE AND LOADING BAR WHEN SWIPER IS ACTIVE ──
-        // These UI elements are for the desktop 3D canvas experience.
-        // When .model-swiper.swiper-initialized is in the DOM (drawer carousel),
-        // they are irrelevant and should be hidden.
-        (function hideCanvasUIWhenSwiperActive() {
-          // Inject a <style> tag with a class-based approach:
-          // When body has .jcp-swiper-active, hide the drag hint and loader.
-          // This uses !important to override Webflow's IX2 animations.
-          var styleEl = document.createElement('style');
-          styleEl.textContent =
-            'body.jcp-swiper-active #dragHint { display: none !important; opacity: 0 !important; visibility: hidden !important; }' +
-            'body.jcp-swiper-active .jcp-pct-loader { display: none !important; opacity: 0 !important; visibility: hidden !important; }';
-          document.head.appendChild(styleEl);
-
-          function toggleCanvasUI() {
-            var swiperActive = !!document.querySelector('.model-swiper.swiper-initialized');
-            if (swiperActive) {
-              document.body.classList.add('jcp-swiper-active');
-            } else {
-              document.body.classList.remove('jcp-swiper-active');
-            }
-          }
-
-          // Run on drawer open/close
-          var wrap = document.getElementById('modelDrawerWrap');
-          if (wrap) {
-            new MutationObserver(function() {
-              // Small delay to let Swiper initialize
-              setTimeout(toggleCanvasUI, 100);
-              setTimeout(toggleCanvasUI, 500);
-            }).observe(wrap, { attributes: true, attributeFilter: ['class'] });
-          }
-
-          // Also run on initial load and periodically to catch late Swiper init
-          toggleCanvasUI();
-          setTimeout(toggleCanvasUI, 1000);
-          setTimeout(toggleCanvasUI, 3000);
-        })();
 
         var SWIPE_THRESHOLD = 30; // px minimum horizontal distance to count as swipe
         var _startX = 0;

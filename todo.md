@@ -3031,7 +3031,10 @@
 - [x] Hide "85% LOADING" progress bar (.jcp-pct-loader) only when .model-swiper.swiper-initialized is in the DOM
 - [x] Elements restored when swiper is not active (body class toggle: jcp-swiper-active)
 - [x] Uses CSS !important via injected <style> tag to override Webflow IX2 animations
-- [x] All 152 tests passing (3 canvas UI hide tests updated)
+- [x] FIXED: Moved from JS-based jcp-swiper-active to CSS-based body.jcp-drawer-open approach
+- [x] Removed hideCanvasUIWhenSwiperActive IIFE (was inside setupMobileSwipe, unreliable timing)
+- [x] Now uses proven body.jcp-drawer-open class set by fixDrawerClose (works on all devices)
+- [x] All 152 tests passing
 
 ## Fix: Remove <br> tags from .tabs-para_txt elements
 - [x] Strip all <br> tags from elements with class tabs-para_txt in the HTML proxy
