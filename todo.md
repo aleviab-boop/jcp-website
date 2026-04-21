@@ -2995,3 +2995,9 @@
 - [x] Re-strip attributes when drawers open
 - [x] Added diagnostic logging to touchmove and touchend for debugging
 - [x] All 146 tests passing (23 mobile swipe + autoplay tests updated)
+
+## Fix: Disable onClick tap-to-advance on mobile images (swipe only)
+- [x] Remove onClick/tap-to-advance handlers from static images on mobile (<=768px)
+- [x] Keep swipe-only navigation for card switching on mobile
+- [x] Tap handlers still active on tablets (769-991px) where swipe is not enabled
+- [x] Global _jcpHandleTap bails out early on mobile (<=768px)

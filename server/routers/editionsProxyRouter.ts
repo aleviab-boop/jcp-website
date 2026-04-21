@@ -2193,12 +2193,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         requestAnimationFrame(animate);
       })();
 
-      // ── GLOBAL TAP HANDLER for mobile static images ──
+      // ── GLOBAL TAP HANDLER for tablet static images ──
       // Uses the currently-active tab (w--current) at tap time instead of
       // a closure-captured pane reference, making it robust against autoplay.
       // Includes a 400ms cooldown to prevent double-firing from touchend+click.
+      // DISABLED on mobile (<=768px) — swipe gestures handle card navigation.
+      // Only active on tablets (769-991px) where swipe is not enabled.
       window._jcpTapCooldown = 0;
       window._jcpHandleTap = function(img, tapX) {
+        // On mobile phones, swipe handles navigation — skip tap handler
+        if (window.innerWidth <= 768) return;
         // Cooldown: ignore taps within 400ms of last tap to prevent double-fire
         var now = Date.now();
         if (now - window._jcpTapCooldown < 400) return;
@@ -2335,8 +2339,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
-              // Add tap-to-advance on mobile
-              if (window.innerWidth <= 991) {
+              // Add tap-to-advance on tablet only (769-991px)
+              // On mobile (<=768px), swipe gestures handle card navigation
+              if (window.innerWidth > 768 && window.innerWidth <= 991) {
                 img.style.cursor = 'pointer';
                 img.addEventListener('touchend', function(e) {
                   e.stopPropagation(); e.preventDefault();
@@ -2394,9 +2399,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           });
         }
         
-        // Add tap-to-advance handler for already-injected images
+        // Add tap-to-advance handler for already-injected images (tablet only)
         function addTapHandlers() {
-          if (window.innerWidth > 991) return;
+          // Only on tablets (769-991px); on mobile, swipe handles navigation
+          if (window.innerWidth <= 768 || window.innerWidth > 991) return;
           var images = document.querySelectorAll('.jcp-storefront-static-img');
           images.forEach(function(img) {
             if (img.hasListener) return;
@@ -2470,8 +2476,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
-              // Add tap-to-advance on mobile
-              if (window.innerWidth <= 991) {
+              // Add tap-to-advance on tablet only (769-991px)
+              // On mobile (<=768px), swipe gestures handle card navigation
+              if (window.innerWidth > 768 && window.innerWidth <= 991) {
                 img.style.cursor = 'pointer';
                 img.addEventListener('touchend', function(e) {
                   e.stopPropagation(); e.preventDefault();
@@ -2595,8 +2602,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
-              // Add tap-to-advance on mobile
-              if (window.innerWidth <= 991) {
+              // Add tap-to-advance on tablet only (769-991px)
+              // On mobile (<=768px), swipe gestures handle card navigation
+              if (window.innerWidth > 768 && window.innerWidth <= 991) {
                 img.style.cursor = 'pointer';
                 img.addEventListener('touchend', function(e) {
                   e.stopPropagation(); e.preventDefault();
@@ -2660,8 +2668,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
-              // Add tap-to-advance on mobile
-              if (window.innerWidth <= 991) {
+              // Add tap-to-advance on tablet only (769-991px)
+              // On mobile (<=768px), swipe gestures handle card navigation
+              if (window.innerWidth > 768 && window.innerWidth <= 991) {
                 img.style.cursor = 'pointer';
                 img.addEventListener('touchend', function(e) {
                   e.stopPropagation(); e.preventDefault();
@@ -2720,8 +2729,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
-              // Add tap-to-advance on mobile
-              if (window.innerWidth <= 991) {
+              // Add tap-to-advance on tablet only (769-991px)
+              // On mobile (<=768px), swipe gestures handle card navigation
+              if (window.innerWidth > 768 && window.innerWidth <= 991) {
                 img.style.cursor = 'pointer';
                 img.addEventListener('touchend', function(e) {
                   e.stopPropagation(); e.preventDefault();
@@ -2774,8 +2784,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               img.src = window.location.origin + cdnPath;
               img.alt = headingText;
               img.loading = 'lazy';
-              // Add tap-to-advance on mobile
-              if (window.innerWidth <= 991) {
+              // Add tap-to-advance on tablet only (769-991px)
+              // On mobile (<=768px), swipe gestures handle card navigation
+              if (window.innerWidth > 768 && window.innerWidth <= 991) {
                 img.style.cursor = 'pointer';
                 img.addEventListener('touchend', function(e) {
                   e.stopPropagation(); e.preventDefault();
