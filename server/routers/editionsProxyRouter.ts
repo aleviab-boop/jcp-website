@@ -2779,7 +2779,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           'Partner onboarding': '/manus-storage/build-partner-onboarding_fdab52dc.png',
           'Revenue sharing': '/manus-storage/build-revenue-sharing_1bd0a706.png',
           'Cloud Deployment': '/manus-storage/build-cloud-deployment_0feda835.png',
-          'Catalog Performance': '/manus-storage/build-catalog-performance_f4a86269.png'
+          'Catalog Performance': '/manus-storage/build-catalog-performance_f4a86269.png',
+          'Catalog performance': '/manus-storage/build-catalog-performance_f4a86269.png'
         };
         function injectImages() {
           var drawer = document.querySelector('.modal-wrapper[data-model="build"]');
