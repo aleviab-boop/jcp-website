@@ -433,13 +433,27 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         .w-tab-pane {
           contain: none !important;
         }
+        /* CRITICAL: Force w-tab-content to block layout on mobile.
+           On desktop it may use flex/grid which shows all panes side by side.
+           On mobile we need block layout so only the active pane is visible. */
+        .w-tab-content {
+          display: block !important;
+          overflow: visible !important;
+          height: auto !important;
+        }
         /* CRITICAL: Ensure inactive tab panes stay hidden on mobile.
            Webflow sets display:none on inactive .w-tab-pane, but other CSS
            (content-visibility, contain) can interfere. Reinforce it here. */
         .w-tab-pane:not(.w--tab-active) {
           display: none !important;
+          visibility: hidden !important;
+          height: 0 !important;
+          overflow: hidden !important;
           content-visibility: visible !important;
           contain-intrinsic-size: auto !important;
+        }
+        .w-tab-pane.w--tab-active {
+          display: block !important;
         }
         /* Remove content-visibility on inactive drawers */
         .model-drawer-wrap:not(.is-active) {

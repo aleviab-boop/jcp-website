@@ -2877,6 +2877,9 @@
 - [x] Checkpoint saved (cc8be971)
 
 ## Bug Fix: Build drawer also showing multiple tab panes side by side (Apr 21)
-- [ ] Same issue as Engagement — inactive tab panes visible on mobile
-- [ ] display:none rule may not be working — investigate why
+- [x] Root cause: .w-tab-content had flex/grid layout from desktop CSS leaking to mobile
+- [x] Fix: added mobile override `.w-tab-content { display: block !important; height: auto !important; }`
+- [x] Added `.w-tab-pane.w--tab-active { display: block !important; }` to ensure active pane shows
+- [x] Added visibility:hidden + height:0 + overflow:hidden on inactive panes as extra safety
+- [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved
