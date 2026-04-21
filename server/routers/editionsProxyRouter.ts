@@ -3279,6 +3279,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         var _containerWidth = 0; // recalculated via getBoundingClientRect on every swipe start
         var _cardCount = 0;
         var _animating = false;
+        var _pendingCleanup = false; // blocks new touchstarts during cleanup
+        var _sectionNavInProgress = false; // blocks during goNextSection/goPrevSection
 
         // Helper: find the currently visible model-swiper
         function findActiveSwiper() {
@@ -3564,6 +3566,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         document.addEventListener('touchstart', function(e) {
           if (window.innerWidth > 768) return;
           if (_animating) { console.log('[SWIPE-DEBUG] touchstart: blocked by _animating=true'); return; }
+          if (_pendingCleanup) { console.log('[SWIPE-DEBUG] touchstart: blocked by _pendingCleanup=true'); return; }
+          if (_sectionNavInProgress) { console.log('[SWIPE-DEBUG] touchstart: blocked by _sectionNavInProgress=true'); return; }
 
           // Only activate inside an open drawer
           var drawerWrap = document.getElementById('modelDrawerWrap');
@@ -3634,6 +3638,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           var t = e.touches[0];
           if (!t) return;
 
+          // Use clientX directly from the touch event, not _currentX
           var dx = t.clientX - _startX;
           var dy = t.clientY - _startY;
 
@@ -3655,13 +3660,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           // Horizontal swipe — prevent vertical scrolling
           e.preventDefault();
           _isDragging = true;
-          _currentX = t.clientX;
+          _currentX = t.clientX; // Track latest position for touchend
 
           // Calculate the translateX offset:
           // translateX(-(currentIndex * containerWidth) + dragDeltaX)
           var currentIdx = sectionIndices[_activeSlideIdx] || 0;
           var baseOffset = -(currentIdx * _containerWidth);
-          var dragDelta = _currentX - _startX;
+          var dragDelta = t.clientX - _startX; // Use touch event directly, not stale _currentX
 
           // Add resistance at edges
           var atEdge = false;
@@ -3694,7 +3699,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
 
           window._swipeLogCount = 0; // reset throttle counter
+          // Use _currentX which was updated in the last touchmove
           var dx = _currentX - _startX;
+          // Clamp dx to reasonable bounds (max 1.5x container width)
+          var maxDx = _containerWidth * 1.5;
+          if (dx > maxDx) dx = maxDx;
+          if (dx < -maxDx) dx = -maxDx;
           var currentIdx = sectionIndices[_activeSlideIdx] || 0;
           var threshold = _containerWidth * SNAP_THRESHOLD;
 
@@ -3710,7 +3720,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 // Last card → snap back then go to next sub-section
                 console.log('[SWIPE-DEBUG] touchend: DECISION → at LAST card, snap back + goNextSection');
                 snapTo(_activeTabContent, currentIdx, _activeSlideIdx, _cardCount);
-                setTimeout(goNextSection, 100);
+                _sectionNavInProgress = true;
+                setTimeout(function() {
+                  goNextSection();
+                  // Keep blocked until the slide transition settles
+                  setTimeout(function() { _sectionNavInProgress = false; }, 600);
+                }, ANIM_DURATION + 50);
               }
             } else {
               // Swipe RIGHT → previous card
@@ -3721,7 +3736,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 // First card → snap back then go to previous sub-section
                 console.log('[SWIPE-DEBUG] touchend: DECISION → at FIRST card, snap back + goPrevSection');
                 snapTo(_activeTabContent, currentIdx, _activeSlideIdx, _cardCount);
-                setTimeout(goPrevSection, 100);
+                _sectionNavInProgress = true;
+                setTimeout(function() {
+                  goPrevSection();
+                  // Keep blocked until the slide transition settles
+                  setTimeout(function() { _sectionNavInProgress = false; }, 600);
+                }, ANIM_DURATION + 50);
               }
             }
           } else {
@@ -3732,11 +3752,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
           _isDragging = false;
           _activeTabContent = null;
+          _pendingCleanup = true;
 
           // CLEAR SWIPE FLAG after snap animation completes
           setTimeout(function() {
             window._jcpSwipeActive = false;
-            console.log('[SWIPE-DEBUG] touchend: cleared _jcpSwipeActive flag');
+            _pendingCleanup = false;
+            console.log('[SWIPE-DEBUG] touchend: cleared _jcpSwipeActive and _pendingCleanup flags');
 
             // Restore Webflow autoplay durations
             try {

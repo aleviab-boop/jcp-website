@@ -2958,3 +2958,8 @@
 ## Black Screen on Swiped Cards — Lottie/Media Not Initialized
 - [x] Trigger Lottie play and media initialization on all panes when carousel activates
 - [x] Ensure inactive pane content (Lottie, videos, images) renders correctly when made visible via carousel CSS
+
+## Swipe Jerk & Zig-Zag Fix v2
+- [x] Fix dx accumulation bug: touchend dx exceeds screen width (529px, 599px on 430px screen)
+- [x] Fix goNextSection race condition: swiper slide changes during active swipe causing context switch
+- [x] Fix missing touchend between consecutive touchstarts
