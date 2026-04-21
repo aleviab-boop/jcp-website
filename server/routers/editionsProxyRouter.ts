@@ -2187,80 +2187,89 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       })();
 
       // ── UNIFIED TOUCH SYSTEM for mobile (tap + swipe) ──
-      // Tracks touch start position globally. On touchend, if the finger
-      // moved >30px horizontally it's a SWIPE (next/prev card only).
-      // If it stayed in place it's a TAP (left-half=prev, right-half=next,
-      // with sub-section boundary crossing).
-      // This eliminates conflicts between per-image handlers and a separate
-      // swipe listener.
+      // Single global touch tracker on the drawer. Distinguishes tap vs swipe.
+      // Uses _jcpSwitchTab to bypass Webflow's IX2 transition engine entirely.
       window._jcpTouchStartX = 0;
       window._jcpTouchStartY = 0;
       window._jcpTapCooldown = 0;
 
-      // Helper: navigate to next or previous CARD within the current slide
-      window._jcpNavCard = function(slide, direction) {
+      // Direct tab switch — bypasses Webflow's .click() transition.
+      // Manually toggles w--current on tab links and w--tab-active on panes.
+      window._jcpSwitchTab = function(slide, targetIdx) {
         if (!slide) return;
         var tabLinks = Array.from(slide.querySelectorAll('.w-tab-link'));
-        var currentIdx = -1;
-        tabLinks.forEach(function(link, i) {
-          if (link.classList.contains('w--current')) currentIdx = i;
+        var panes = Array.from(slide.querySelectorAll('.w-tab-content > .w-tab-pane'));
+        if (targetIdx < 0 || targetIdx >= tabLinks.length) return;
+        if (targetIdx >= panes.length) return;
+        // Remove active from all
+        tabLinks.forEach(function(l) { l.classList.remove('w--current'); });
+        panes.forEach(function(p) {
+          p.classList.remove('w--tab-active');
+          p.style.display = 'none';
+          p.style.opacity = '0';
         });
-        if (currentIdx < 0) return;
-        if (direction === 'next' && currentIdx < tabLinks.length - 1) {
-          tabLinks[currentIdx + 1].click();
-        } else if (direction === 'prev' && currentIdx > 0) {
-          tabLinks[currentIdx - 1].click();
+        // Activate target
+        tabLinks[targetIdx].classList.add('w--current');
+        panes[targetIdx].classList.add('w--tab-active');
+        panes[targetIdx].style.display = 'block';
+        panes[targetIdx].style.opacity = '1';
+        // Update the progress dots if they exist
+        var dots = slide.querySelectorAll('.oms-tabs_menu .oms-tabs_dot, .tabs-menu-10 .w-tab-link');
+        if (dots.length > 0) {
+          dots.forEach(function(d, i) {
+            if (i === targetIdx) d.classList.add('w--current');
+            else d.classList.remove('w--current');
+          });
         }
-        // At boundary: do nothing for swipe (only cards, not sub-sections)
       };
 
-      // Global touchstart tracker on the drawer
-      (function() {
-        if (window.innerWidth > 991) return;
-        var dw = document.getElementById('modelDrawerWrap');
-        if (!dw) return;
-        dw.addEventListener('touchstart', function(e) {
-          var t = e.touches[0];
-          if (!t) return;
-          window._jcpTouchStartX = t.clientX;
-          window._jcpTouchStartY = t.clientY;
-        }, { passive: true, capture: true });
-      })();
+      // Helper: get current tab index within a slide
+      window._jcpCurrentIdx = function(slide) {
+        var tabLinks = Array.from(slide.querySelectorAll('.w-tab-link'));
+        var idx = -1;
+        tabLinks.forEach(function(l, i) {
+          if (l.classList.contains('w--current')) idx = i;
+        });
+        return idx;
+      };
+
+      // Helper: get tab count within a slide
+      window._jcpTabCount = function(slide) {
+        return slide.querySelectorAll('.w-tab-link').length;
+      };
 
       // The tap handler called by per-image touchend/click listeners.
-      // Now swipe-aware: if finger moved >30px horizontally, treat as swipe.
+      // Swipe-aware: checks distance from touchstart.
       window._jcpHandleTap = function(img, tapX) {
         var now = Date.now();
         if (now - window._jcpTapCooldown < 400) return;
         window._jcpTapCooldown = now;
 
-        var dX = tapX - window._jcpTouchStartX;
-        var dY = 0; // We don't have endY here, but the image handlers fire
-        // only if the touch ended on the image, so vertical is acceptable.
-
         var slide = img.closest('.swiper-slide');
         if (!slide) return;
+        var currentIdx = window._jcpCurrentIdx(slide);
+        if (currentIdx < 0) return;
+        var count = window._jcpTabCount(slide);
 
-        // SWIPE: horizontal movement > 30px
+        var dX = tapX - window._jcpTouchStartX;
+
+        // SWIPE: finger moved >30px horizontally → next/prev card only
         if (Math.abs(dX) > 30) {
-          window._jcpNavCard(slide, dX < 0 ? 'next' : 'prev');
+          var targetIdx = dX < 0 ? currentIdx + 1 : currentIdx - 1;
+          if (targetIdx >= 0 && targetIdx < count) {
+            window._jcpSwitchTab(slide, targetIdx);
+          }
           return;
         }
 
-        // TAP: finger stayed in place — use left/right half logic
+        // TAP: finger stayed in place — left-half=prev, right-half=next
         var rect = img.getBoundingClientRect();
-        var relX = tapX - rect.left;
-        var isRight = relX > rect.width / 2;
-        var tabLinks = Array.from(slide.querySelectorAll('.w-tab-link'));
-        var currentIdx = -1;
-        tabLinks.forEach(function(link, i) {
-          if (link.classList.contains('w--current')) currentIdx = i;
-        });
-        if (currentIdx < 0) return;
+        var isRight = (tapX - rect.left) > rect.width / 2;
         if (isRight) {
-          if (currentIdx < tabLinks.length - 1) {
-            tabLinks[currentIdx + 1].click();
+          if (currentIdx < count - 1) {
+            window._jcpSwitchTab(slide, currentIdx + 1);
           } else {
+            // Last card → next sub-section
             if (window._jcpTapDebounce) return;
             window._jcpTapDebounce = true;
             setTimeout(function() { window._jcpTapDebounce = false; }, 800);
@@ -2269,8 +2278,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
         } else {
           if (currentIdx > 0) {
-            tabLinks[currentIdx - 1].click();
+            window._jcpSwitchTab(slide, currentIdx - 1);
           } else {
+            // First card → prev sub-section
             if (window._jcpTapDebounce) return;
             window._jcpTapDebounce = true;
             setTimeout(function() { window._jcpTapDebounce = false; }, 800);
@@ -2280,14 +2290,26 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
       };
 
-      // ── Swipe on non-image areas (text, empty space) ──
-      // For areas without per-image handlers, detect swipe at the drawer level.
+      // ── Global swipe detection on the entire drawer ──
+      // Works on ALL touch targets (images, text, empty space).
+      // Uses capture phase on touchstart, and a single touchend on the drawer.
+      // Per-image handlers still call _jcpHandleTap which now uses _jcpSwitchTab.
       (function() {
         if (window.innerWidth > 991) return;
         var dw = document.getElementById('modelDrawerWrap');
         if (!dw) return;
+
+        // Track touch start in capture phase (fires before any child handlers)
+        dw.addEventListener('touchstart', function(e) {
+          var t = e.touches[0];
+          if (!t) return;
+          window._jcpTouchStartX = t.clientX;
+          window._jcpTouchStartY = t.clientY;
+        }, { passive: true, capture: true });
+
+        // Swipe handler for non-image areas (text, headings, empty space)
         dw.addEventListener('touchend', function(e) {
-          // Only handle if the target is NOT an image (images have their own handlers)
+          // Skip if target is inside an image wrapper (those have their own handlers)
           var tag = e.target.tagName ? e.target.tagName.toLowerCase() : '';
           if (tag === 'img' || tag === 'picture' || tag === 'video' || tag === 'canvas') return;
           if (e.target.closest && e.target.closest('.tab_img-wrapper, .jcp-injected-img')) return;
@@ -2309,7 +2331,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             if (mw) slide = mw.querySelector('.swiper-slide-active');
           }
           if (!slide) return;
-          window._jcpNavCard(slide, dX < 0 ? 'next' : 'prev');
+          var currentIdx = window._jcpCurrentIdx(slide);
+          var count = window._jcpTabCount(slide);
+          var targetIdx = dX < 0 ? currentIdx + 1 : currentIdx - 1;
+          if (targetIdx >= 0 && targetIdx < count) {
+            window._jcpSwitchTab(slide, targetIdx);
+          }
         }, { passive: true });
       })();
 
