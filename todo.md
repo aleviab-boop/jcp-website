@@ -2820,5 +2820,6 @@
 - [x] Identified loader video replacement in editionsProxyRouter.ts (line ~3059)
 - [x] Added user's video as first <source> with data-desktop-only attribute
 - [x] Desktop only: on mobile (≤991px), JS removes desktop source so optimized versions play
+- [x] Fixed: all /manus-storage/ URLs now use absolute paths (requestOrigin prefix) to avoid <base href> resolving to Webflow
 - [x] All 123 tests passing, TypeScript 0 errors
-- [ ] Checkpoint saved
+- [x] Checkpoint saved

@@ -3080,13 +3080,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   // Desktop: Use user's HomepageMallLoader video (1.8 MB MP4)
   // Mobile: Keep the original optimized versions (smaller file size)
   const originalLoaderVideoUrl = 'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Homepage_Mall_Loader_(2).mp4';
-  const userLoaderMp4Url = '/manus-storage/homepage-mall-loader_00e89de7.mp4';
-  const optimizedMp4Url = '/manus-storage/loader_optimized_7cfd5898.mp4';
-  const optimizedWebmUrl = '/manus-storage/loader_optimized_4fcd8f28.webm';
+  const userLoaderMp4Url = `${requestOrigin}/manus-storage/homepage-mall-loader_00e89de7.mp4`;
+  const optimizedMp4Url = `${requestOrigin}/manus-storage/loader_optimized_7cfd5898.mp4`;
+  const optimizedWebmUrl = `${requestOrigin}/manus-storage/loader_optimized_4fcd8f28.webm`;
 
   // Replace the single <video> tag with a <video> that has <source> elements
   // Desktop gets the user's new video; mobile gets the optimized versions
   // The JS injected below will swap the source at runtime based on screen width
+  // NOTE: Must use absolute URLs because <base href> points to Webflow domain
   html = html.replace(
     new RegExp(
       `<video([^>]*?)src="${originalLoaderVideoUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"([^>]*?)>`,
@@ -3109,7 +3110,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   // so html.replace() alone won't work. We also inject a runtime interceptor
   // (see below) that catches video.src assignments from jscanvas.js.
   const originalMallLoopUrl = 'https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Mall_Loop.mp4';
-  const newMallLoopWebm = '/manus-storage/MallLoop2_9c988735.webm';
+  const newMallLoopWebm = `${requestOrigin}/manus-storage/MallLoop2_9c988735.webm`;
   // HTML-level replacement (catches any inline references)
   html = html.replace(
     originalMallLoopUrl,
@@ -3123,25 +3124,25 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   const closeUpReplacements: [string, string][] = [
     // defaultCloseUpUrl — Payment_loop_1_(1)_(1).mp4 (0.3 MB, already small)
     ['https://cdn.pixelbin.io/v2/falling-surf-7c8bb8/original/webflow-team/jcp-editions/2026/Payment_loop_1_(1)_(1).mp4',
-     '/manus-storage/closeup_payment_loop_1_opt_0f0de02d.mp4'],
+     `${requestOrigin}/manus-storage/closeup_payment_loop_1_opt_0f0de02d.mp4`],
     // Loop_1.mp4 — security (2.5 MB → 0.4 MB)
     ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_1.mp4',
-     '/manus-storage/closeup_loop_1_security_opt_15c6d183.mp4'],
+     `${requestOrigin}/manus-storage/closeup_loop_1_security_opt_15c6d183.mp4`],
     // Loop_2.mp4 — payment (2.5 MB → 0.4 MB)
     ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_2.mp4',
-     '/manus-storage/closeup_loop_2_payment_opt_3fd7023f.mp4'],
+     `${requestOrigin}/manus-storage/closeup_loop_2_payment_opt_3fd7023f.mp4`],
     // Loop_3_(1).mp4 — engagement (1.1 MB → 0.3 MB)
     ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_3_(1).mp4',
-     '/manus-storage/closeup_loop_3_engagement_opt_e6941743.mp4'],
+     `${requestOrigin}/manus-storage/closeup_loop_3_engagement_opt_e6941743.mp4`],
     // Loop_4_(1).mp4 — intelligence (1.0 MB → 0.4 MB)
     ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_4_(1).mp4',
-     '/manus-storage/closeup_loop_4_intelligence_opt_c4dabcae.mp4'],
+     `${requestOrigin}/manus-storage/closeup_loop_4_intelligence_opt_c4dabcae.mp4`],
     // Loop_5_(1).mp4 — build (1.0 MB → 0.4 MB)
     ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_5_(1).mp4',
-     '/manus-storage/closeup_loop_5_build_opt_ef4b54a2.mp4'],
+     `${requestOrigin}/manus-storage/closeup_loop_5_build_opt_ef4b54a2.mp4`],
     // Loop_6_(1).mp4 — storefront (1.1 MB → 0.3 MB)
     ['https://cdn.pixelbin.io/v2/nameless-waterfall-bf6e98/original/JCP_Editions/Loop_6_(1).mp4',
-     '/manus-storage/closeup_loop_6_storefront_opt_e241f98e.mp4'],
+     `${requestOrigin}/manus-storage/closeup_loop_6_storefront_opt_e241f98e.mp4`],
   ];
   for (const [original, optimized] of closeUpReplacements) {
     html = html.replace(original, optimized);
