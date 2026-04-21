@@ -3032,3 +3032,8 @@
 - [x] Elements restored when swiper is not active (body class toggle: jcp-swiper-active)
 - [x] Uses CSS !important via injected <style> tag to override Webflow IX2 animations
 - [x] All 152 tests passing (3 canvas UI hide tests updated)
+
+## Fix: Remove <br> tags from .tabs-para_txt elements
+- [x] Strip all <br> tags from elements with class tabs-para_txt in the HTML proxy
+- [x] Text flows as a single paragraph without line breaks
+- [x] Runs on DOMContentLoaded, delayed intervals, and drawer open events

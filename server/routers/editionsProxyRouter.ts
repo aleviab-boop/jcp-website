@@ -1424,6 +1424,31 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
       })();
 
+      // ── Remove <br> tags from .tabs-para_txt elements ──
+      // Webflow inserts <br> tags for desktop line-breaking, but on mobile
+      // they create awkward breaks. Replace them with spaces for flowing text.
+      (function stripBrFromTabsPara() {
+        function removeBrs() {
+          document.querySelectorAll('.tabs-para_txt').forEach(function(el) {
+            el.querySelectorAll('br').forEach(function(br) {
+              br.replaceWith(' ');
+            });
+          });
+        }
+        // Run on DOMContentLoaded and after drawer opens
+        document.addEventListener('DOMContentLoaded', removeBrs);
+        // Also run periodically to catch dynamically loaded content
+        setTimeout(removeBrs, 1000);
+        setTimeout(removeBrs, 3000);
+        // Watch for drawer open to re-strip
+        var wrap = document.getElementById('modelDrawerWrap');
+        if (wrap) {
+          new MutationObserver(function() {
+            setTimeout(removeBrs, 200);
+          }).observe(wrap, { attributes: true, attributeFilter: ['class'] });
+        }
+      })();
+
       // ── PERFORMANCE: Canvas rendering optimization ──
       // The original mainLoop runs at 60fps unconditionally.
       // This patch: (1) pauses rendering when tab is hidden,
