@@ -3121,3 +3121,14 @@
 - [x] Added padding-left/right: 0 !important to #modelDrawerWrap .tabs-content_wrapper
 - [x] All drawer card images now match Building Blocks full-width edge-to-edge layout
 - [x] All 152 tests passing, TypeScript 0 errors
+
+## Fix: Drawer card images still have side gaps (attempt 2)
+- [x] .tab_img-wrapper has padding:0 but image content still has visible side margins
+- [x] Need to inspect actual DOM hierarchy to find what's causing the gap
+- [x] Compare with Building Blocks card which is truly edge-to-edge
+- [x] Root cause: object-fit:contain on static images + fixed height container = letterboxing side gaps
+- [x] Fix: Changed container to use aspect-ratio:393/542 (matching image proportions) instead of fixed height
+- [x] Changed all static images from object-fit:contain to object-fit:cover with object-position:center top
+- [x] Updated all 6 drawer types: storefront, payments, intelligence, engagement, build, security
+- [x] Updated 767px and 479px breakpoints to use max-height instead of fixed height
+- [x] All 152 tests passing, TypeScript 0 errors

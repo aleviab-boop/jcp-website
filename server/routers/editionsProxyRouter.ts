@@ -375,12 +375,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           order: 2 !important;
         }
         /* Image wrapper: full-width edge-to-edge on mobile.
-           Remove all padding/margins so images fill the entire width,
-           matching the Building Blocks (.is-dif) layout. */
+           Use aspect-ratio matching the static images (786:1084 ≈ 393:542)
+           so the container shape matches the image shape exactly,
+           eliminating side gaps from object-fit: contain. */
         .tab_img-wrapper {
           width: 100% !important;
-          height: 70dvh !important;
-          max-height: none !important;
+          height: auto !important;
+          aspect-ratio: 393 / 542 !important;
+          max-height: 65dvh !important;
           overflow: hidden !important;
           flex: none !important;
           position: relative !important;
@@ -559,13 +561,15 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           flex-direction: column !important;
           flex-flow: column nowrap !important;
         }
-        /* Static image styling */
+        /* Static image styling: use object-fit:cover so images fill
+           the full width edge-to-edge with no side gaps. The container
+           uses aspect-ratio: 393/542 matching the image proportions. */
         #modelDrawerWrap > .modal-wrapper:first-child .tab_img-wrapper .jcp-storefront-static-img {
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: contain !important;
-          object-position: center !important;
+          object-fit: cover !important;
+          object-position: center top !important;
           position: absolute !important;
           inset: 0 !important;
           z-index: 15 !important;
@@ -599,8 +603,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: contain !important;
-          object-position: center !important;
+          object-fit: cover !important;
+          object-position: center top !important;
           position: absolute !important;
           inset: 0 !important;
           z-index: 15 !important;
@@ -629,8 +633,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: contain !important;
-          object-position: center !important;
+          object-fit: cover !important;
+          object-position: center top !important;
           position: absolute !important;
           inset: 0 !important;
           z-index: 15 !important;
@@ -657,8 +661,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: contain !important;
-          object-position: center !important;
+          object-fit: cover !important;
+          object-position: center top !important;
           position: absolute !important;
           inset: 0 !important;
           z-index: 15 !important;
@@ -685,8 +689,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: contain !important;
-          object-position: center !important;
+          object-fit: cover !important;
+          object-position: center top !important;
           position: absolute !important;
           inset: 0 !important;
           z-index: 15 !important;
@@ -713,8 +717,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: block !important;
           width: 100% !important;
           height: 100% !important;
-          object-fit: contain !important;
-          object-position: center !important;
+          object-fit: cover !important;
+          object-position: center top !important;
           position: absolute !important;
           inset: 0 !important;
           z-index: 15 !important;
@@ -764,9 +768,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       }
 
       @media screen and (max-width: 767px) {
-        /* Phone-specific: tighter image wrapper */
+        /* Phone-specific: slightly smaller max-height */
         .tab_img-wrapper {
-          height: 50dvh !important;
+          max-height: 55dvh !important;
         }
         /* Ensure mobile Lottie fills properly */
         .lottie-animation-9.is-mobile {
@@ -807,7 +811,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           order: 2 !important;
         }
         .tab_img-wrapper {
-          height: 45dvh !important;
+          max-height: 50dvh !important;
         }
         /* Smaller text on phone */
         .tab_text-wrap {
