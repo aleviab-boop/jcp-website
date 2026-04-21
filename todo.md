@@ -2798,11 +2798,19 @@
 ## Fix: Use full composite image for Real-Time Storytelling background (Apr 21)
 - [x] Replace pasted_file_uuZC3M_image (just store photo) with Screenshot2026-04-21at12.33.56PM (full composite with yellow bg + overlays)
 - [x] Upload and update URL in injection code
-- [ ] Checkpoint saved
+- [x] Checkpoint saved
 
 ## Fix: Auto-advance skipping sub-sections (Apr 21)
 - [x] Rewrote with index-based tracking (prevIdx/currIdx) instead of boolean wasOnLast flag
 - [x] Added debounce flag to prevent re-entry during advance
 - [x] Observe individual tab links instead of menu subtree for more precise detection
 - [x] Added 500ms delay before clicking .my-next to let transition settle
+- [x] Checkpoint saved
+
+## Fix: Auto-advance STILL skipping sub-sections (Apr 21 - attempt 3)
+- [x] Deep debug: monitored tab indices and swiper slide changes over 120 seconds
+- [x] Root cause: inactive slides' observers fired when Webflow reset their tabs, causing double-advance
+- [x] Fix: swiper-slide-active guard + global _advanceLock + aggressive multi-attempt reset on drawer open
+- [x] Confirmed: Slide 0 → 1 → 2 sequential with no skips (monitored for 120s)
+- [x] Used swiper.slideNext() API instead of .my-next click for reliability
 - [ ] Checkpoint saved

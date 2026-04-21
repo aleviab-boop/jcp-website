@@ -2865,27 +2865,41 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
       // AUTO-ADVANCE SUB-SECTIONS: When autoplay wraps from last tab
       // back to first tab, click .my-next to go to the next sub-section.
-      // Also resets drawer to slide 0 on open so the chain starts correctly.
+      // Resets drawer to slide 0 on every open.
+      //
+      // KEY FIXES:
+      // 1. Only the ACTIVE swiper slide's observer can trigger advance
+      // 2. Global lock prevents double-advance
+      // 3. Reset happens on EVERY drawer open (not just first time)
+      // 4. Multiple reset attempts to fight Webflow re-initialization
       (function setupAutoAdvance() {
         var _wiredDrawers = new Set();
+        var _advanceLock = false;
 
-        // Reset a drawer's swiper to slide 0 and all tabs to first tab
+        // Aggressively reset drawer to slide 0 with multiple attempts
         function resetDrawer(drawer) {
-          var swiperEl = drawer.querySelector('.model-swiper');
-          if (swiperEl && swiperEl.swiper) {
-            swiperEl.swiper.slideTo(0, 0); // instant jump to first slide
-          }
-          // Reset all tab widgets to first tab
-          var tabMenus = drawer.querySelectorAll('.w-tab-menu');
-          tabMenus.forEach(function(menu) {
-            var firstLink = menu.querySelector('.w-tab-link');
-            if (firstLink && !firstLink.classList.contains('w--current')) {
-              firstLink.click();
+          _advanceLock = false;
+          function doReset() {
+            var swiperEl = drawer.querySelector('.model-swiper');
+            if (swiperEl && swiperEl.swiper && swiperEl.swiper.activeIndex !== 0) {
+              swiperEl.swiper.slideTo(0, 0);
             }
-          });
+            // Reset all tab widgets to first tab
+            var tabMenus = drawer.querySelectorAll('.w-tab-menu');
+            tabMenus.forEach(function(menu) {
+              var firstLink = menu.querySelector('.w-tab-link');
+              if (firstLink && !firstLink.classList.contains('w--current')) {
+                firstLink.click();
+              }
+            });
+          }
+          // Multiple attempts: Webflow may re-initialize after our reset
+          doReset();
+          setTimeout(doReset, 300);
+          setTimeout(doReset, 800);
+          setTimeout(doReset, 1500);
         }
 
-        // Get the index of the currently active tab in a menu
         function getCurrentTabIndex(menu) {
           var links = menu.querySelectorAll('.w-tab-link');
           for (var i = 0; i < links.length; i++) {
@@ -2911,45 +2925,52 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             var totalTabs = tabLinks.length;
             var lastTabIdx = totalTabs - 1;
             var prevIdx = getCurrentTabIndex(menu);
-            var advancing = false; // debounce flag
 
             var obs = new MutationObserver(function() {
-              if (advancing) return; // prevent re-entry
+              // CRITICAL: Only the ACTIVE swiper slide can trigger advance
+              if (!slide.classList.contains('swiper-slide-active')) {
+                prevIdx = getCurrentTabIndex(menu);
+                return;
+              }
+
+              if (_advanceLock) return;
+
               var currIdx = getCurrentTabIndex(menu);
               if (currIdx === -1 || currIdx === prevIdx) return;
 
-              // Detect wrap: was on last tab, now on first tab (index 0)
+              // Detect wrap: last tab → first tab
               if (prevIdx === lastTabIdx && currIdx === 0) {
-                advancing = true;
+                _advanceLock = true;
                 var swiperEl = drawer.querySelector('.model-swiper');
-                var isLastSlide = false;
-                if (swiperEl && swiperEl.swiper) {
-                  isLastSlide = swiperEl.swiper.activeIndex >= swiperEl.swiper.slides.length - 1;
-                }
-                // Also check the .my-next button
+                var swiper = swiperEl ? swiperEl.swiper : null;
+                var isLastSlide = swiper ? (swiper.activeIndex >= swiper.slides.length - 1) : true;
                 var nextBtn = drawer.querySelector('.my-next');
                 var btnDisabled = nextBtn && nextBtn.classList.contains('swiper-button-disabled');
+
                 if (!isLastSlide && nextBtn && !btnDisabled) {
+                  // Use swiper API directly instead of clicking button
                   setTimeout(function() {
-                    nextBtn.click();
-                    advancing = false;
-                  }, 500);
+                    if (swiper) {
+                      swiper.slideNext();
+                    } else if (nextBtn) {
+                      nextBtn.click();
+                    }
+                    setTimeout(function() { _advanceLock = false; }, 1200);
+                  }, 400);
                 } else {
-                  advancing = false;
-                  // On last slide — cycle ends naturally
+                  _advanceLock = false;
                 }
               }
               prevIdx = currIdx;
             });
 
-            // Observe each individual tab link for class changes (more precise)
             tabLinks.forEach(function(link) {
               obs.observe(link, { attributes: true, attributeFilter: ['class'] });
             });
           });
         }
 
-        // Wire up when drawers open — drawers use 'is-active' class
+        // Wire up when drawers open
         var wrap = document.getElementById('modelDrawerWrap');
         if (!wrap) {
           setTimeout(setupAutoAdvance, 1000);
@@ -2958,33 +2979,30 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
         var drawers = wrap.querySelectorAll('.modal-wrapper');
 
+        // Watch each drawer for is-active class changes
         drawers.forEach(function(d) {
           new MutationObserver(function() {
             if (d.classList.contains('is-active')) {
-              // Reset to first slide when drawer opens
-              setTimeout(function() {
-                resetDrawer(d);
-                wire(d);
-              }, 600);
+              // ALWAYS reset on open, even if already wired
+              setTimeout(function() { resetDrawer(d); }, 200);
+              wire(d);
             }
           }).observe(d, { attributes: true, attributeFilter: ['class'] });
-          // Also handle already-active drawers
+          // Handle already-active drawers
           if (d.classList.contains('is-active')) {
-            setTimeout(function() {
-              resetDrawer(d);
-              wire(d);
-            }, 600);
+            setTimeout(function() { resetDrawer(d); }, 200);
+            wire(d);
           }
         });
 
-        // Backup: watch the wrap itself
+        // Backup: watch the wrap itself for is-open
         new MutationObserver(function() {
           if (wrap.classList.contains('is-open')) {
             var active = wrap.querySelector('.modal-wrapper.is-active');
-            if (active) setTimeout(function() {
-              resetDrawer(active);
+            if (active) {
+              setTimeout(function() { resetDrawer(active); }, 200);
               wire(active);
-            }, 600);
+            }
           }
         }).observe(wrap, { attributes: true, attributeFilter: ['class'] });
       })();
