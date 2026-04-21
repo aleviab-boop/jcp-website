@@ -3040,3 +3040,13 @@
 - [x] Strip all <br> tags from elements with class tabs-para_txt in the HTML proxy
 - [x] Text flows as a single paragraph without line breaks
 - [x] Runs on DOMContentLoaded, delayed intervals, and drawer open events
+
+## Fix: Hide overlay elements (DRAG TO EXPLORE + LOADING) when drawer is open on mobile
+- [x] Added _jcpToggleOverlays(hide) helper that directly sets display:none/block with !important on #jcp-drag-hint and .jcp-pct-loader
+- [x] Expanded fixDrawerClose MutationObserver to detect is-open, is-visible, AND aria-hidden="false" states
+- [x] Expanded attributeFilter to watch class, aria-hidden, and style changes
+- [x] Added _jcpToggleOverlays(isOpen) call inside MutationObserver callback (belt-and-suspenders with CSS)
+- [x] Added secondary watchModalWrappers() IIFE that polls every 1s for .modal-wrapper.is-active + drawerWrap visibility
+- [x] showPill() in fixDragHintPosition checks body.jcp-drawer-open before showing pill
+- [x] Initial state check uses is-open || is-visible || aria-hidden="false" and calls _jcpToggleOverlays(true)
+- [x] TypeScript 0 errors, all 152 tests passing

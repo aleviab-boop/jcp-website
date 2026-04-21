@@ -2744,11 +2744,49 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         obs.observe(document.body, { childList: true, subtree: true });
       })();
 
+      // ── Helper: Toggle overlay elements (drag hint + loader) visibility ──
+      function _jcpToggleOverlays(hide) {
+        var dragHint = document.getElementById('jcp-drag-hint');
+        var loader = document.querySelector('.jcp-pct-loader');
+        if (dragHint) dragHint.style.setProperty('display', hide ? 'none' : 'block', 'important');
+        if (loader) loader.style.setProperty('display', hide ? 'none' : '', 'important');
+      }
+
+      // ── Secondary overlay watcher: detect drawer open via .modal-wrapper.is-active ──
+      // This catches cases where is-open class isn't on #modelDrawerWrap
+      (function watchModalWrappers() {
+        function checkActive() {
+          var active = document.querySelector('.modal-wrapper.is-active');
+          var drawerWrap = document.getElementById('modelDrawerWrap');
+          // Drawer is showing content if a modal-wrapper is active AND drawerWrap is visible
+          var isShowing = active && drawerWrap && (
+            drawerWrap.classList.contains('is-open') ||
+            drawerWrap.classList.contains('is-visible') ||
+            drawerWrap.getAttribute('aria-hidden') === 'false' ||
+            getComputedStyle(drawerWrap).display !== 'none'
+          );
+          _jcpToggleOverlays(!!isShowing);
+          if (isShowing) {
+            document.body.classList.add('jcp-drawer-open');
+          }
+        }
+        // Poll periodically as a fallback
+        setInterval(checkActive, 1000);
+        // Also run on DOMContentLoaded and after delays
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', checkActive);
+        } else {
+          checkActive();
+        }
+        setTimeout(checkActive, 2000);
+        setTimeout(checkActive, 5000);
+      })();
+
       // ── FIX: Drawer close behavior ──
       // Desktop: Stay on close-up page when drawer closes. User can watch the video
-      // and click the bounding box to reopen the drawer. "← BACK TO OVERVIEW" button
+      // and click the bounding box to reopen the drawer. "\u2190 BACK TO OVERVIEW" button
       // still available to zoom out manually.
-      // Mobile: Keep old behavior — zoom out to overview on drawer close.
+      // Mobile: Keep old behavior \u2014 zoom out to overview on drawer close.
       (function fixDrawerClose() {
         var drawerWrap = document.querySelector('.model-drawer-wrap') || document.getElementById('modelDrawerWrap');
         if (!drawerWrap) {
@@ -2761,13 +2799,17 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
         var observer = new MutationObserver(function() {
           if (triggering) return;
-          var isOpen = drawerWrap.classList.contains('is-open');
+          var isOpen = drawerWrap.classList.contains('is-open') ||
+                       drawerWrap.classList.contains('is-visible') ||
+                       drawerWrap.getAttribute('aria-hidden') === 'false';
           // Toggle body class to hide/show hudNav via CSS
           if (isOpen) {
             document.body.classList.add('jcp-drawer-open');
           } else {
             document.body.classList.remove('jcp-drawer-open');
           }
+          // Directly hide/show overlay elements (belt-and-suspenders with CSS)
+          _jcpToggleOverlays(isOpen);
           if (wasOpen && !isOpen) {
             if (isDesktop) {
               // DESKTOP: Stay on close-up page, reset progress bar so
@@ -2832,7 +2874,17 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
           wasOpen = isOpen;
         });
-        observer.observe(drawerWrap, { attributes: true, attributeFilter: ['class'] });
+        observer.observe(drawerWrap, { attributes: true, attributeFilter: ['class', 'aria-hidden', 'style'] });
+
+        // ── Initial state check: if drawer is already open when observer starts ──
+        var initialOpen = drawerWrap.classList.contains('is-open') ||
+                          drawerWrap.classList.contains('is-visible') ||
+                          drawerWrap.getAttribute('aria-hidden') === 'false';
+        if (initialOpen) {
+          document.body.classList.add('jcp-drawer-open');
+          wasOpen = true;
+          _jcpToggleOverlays(true);
+        }
       })();
 
       // ── FIX: Reposition "DRAG TO EXPLORE" pill to top on mobile ──
@@ -2861,8 +2913,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (!canvas) return false;
           // Only show after loading is done (canvas has content)
           if (canvas.width < 100) return false;
-          document.body.appendChild(pill);
-          pill.style.display = 'block';
+          if (!pill.parentNode) document.body.appendChild(pill);
+          // Don't show if drawer is open (CSS handles this via body.jcp-drawer-open)
+          // but also set display directly as a fallback
+          if (document.body.classList.contains('jcp-drawer-open')) {
+            pill.style.display = 'none';
+          } else {
+            pill.style.display = 'block';
+          }
           return true;
         }
 
