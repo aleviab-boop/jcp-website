@@ -2888,3 +2888,9 @@
 - [x] Increased .tab_img-wrapper height from 60dvh to 70dvh to prevent image cropping
 - [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved
+
+## Fix: Intelligence drawer text alignment for AI Customer Support & AI Alignment (Apr 21)
+- [x] Root cause: .tab_text-wrap had width:30% from desktop rule, mobile override lacked .is-dif specificity
+- [x] Fix: added `.tabs-content_wrapper.is-dif .tab_text-wrap { width: 100% !important; max-width: 100% !important; }` in mobile media query
+- [x] All 123 tests passing, TypeScript 0 errors
+- [ ] Checkpoint saved

@@ -374,9 +374,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           flex: none !important;
           position: relative !important;
         }
-        .tab_text-wrap {
+        .tab_text-wrap,
+        .tabs-content_wrapper.is-dif .tab_text-wrap {
           width: 100% !important;
           min-width: unset !important;
+          max-width: 100% !important;
           flex: none !important;
           padding: 1.5rem 1rem !important;
         }
