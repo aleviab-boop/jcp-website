@@ -98,44 +98,51 @@ describe('Mobile swipe: Simple gesture detection → click Webflow tab link', ()
   });
 });
 
-describe('Disable Webflow autoplay on mobile', () => {
-  it('should define disableWebflowAutoplay IIFE inside setupMobileSwipe', async () => {
+describe('Disable Refokus automatic-tabs on mobile', () => {
+  it('should define disableRefokusAutoplay IIFE inside setupMobileSwipe', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('disableWebflowAutoplay');
+    expect(src).toContain('disableRefokusAutoplay');
   });
 
-  it('should set data-duration-in to 999999999 on all tab widgets', async () => {
+  it('should remove the Refokus script tag from the DOM', async () => {
     const src = await getRouterSource();
-    expect(src).toContain("el.setAttribute('data-duration-in', '999999999')");
+    expect(src).toContain('script[src*="refokus"]');
+    expect(src).toContain('script[src*="automatic-tabs"]');
+    expect(src).toContain('s.parentNode.removeChild(s)');
   });
 
-  it('should set data-duration-out to 0 on all tab widgets', async () => {
+  it('should strip r-automatic-tabs attributes from all elements', async () => {
     const src = await getRouterSource();
-    expect(src).toContain("el.setAttribute('data-duration-out', '0')");
+    expect(src).toContain('function stripAutoTabAttrs()');
+    expect(src).toContain("querySelectorAll('[r-automatic-tabs]')");
+    expect(src).toContain("removeAttribute('r-automatic-tabs')");
   });
 
-  it('should target .w-tabs, .autoplay-tabs, and [data-duration-in] elements', async () => {
+  it('should store disabled duration in data attribute for debugging', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('.w-tabs, .autoplay-tabs, [data-duration-in]');
+    expect(src).toContain("setAttribute('data-r-automatic-tabs-disabled'");
   });
 
-  it('should try to destroy Webflow tabs module on mobile', async () => {
+  it('should clear all existing timeouts as nuclear option', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('tabsModule.destroy');
-    expect(src).toContain('Webflow.require');
+    // Clears all timeout IDs up to the current max
+    expect(src).toContain('clearTimeout(i)');
+    expect(src).toContain('for (var i = 0; i < maxId; i++)');
   });
 
-  it('should run killAutoplay multiple times with setTimeout for Webflow re-initialization', async () => {
+  it('should monkey-patch setTimeout to block Refokus autoplay timers', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('setTimeout(killAutoplay, 500)');
-    expect(src).toContain('setTimeout(killAutoplay, 1500)');
-    expect(src).toContain('setTimeout(killAutoplay, 3000)');
+    expect(src).toContain('var _origSetTimeout = window.setTimeout');
+    expect(src).toContain('window.setTimeout = function');
+    // Should check for .click() pattern in callback source
+    expect(src).toContain("fnStr.indexOf('.click()')");
   });
 
-  it('should re-run killAutoplay when drawer opens', async () => {
+  it('should re-strip attributes when drawers open', async () => {
     const src = await getRouterSource();
-    // The disableWebflowAutoplay function watches for drawer open
+    // The disableRefokusAutoplay function watches for drawer open
     expect(src).toContain("wrap.classList.contains('is-open')");
+    expect(src).toContain('setTimeout(stripAutoTabAttrs');
   });
 
   it('should skip auto-advance MutationObserver on mobile', async () => {

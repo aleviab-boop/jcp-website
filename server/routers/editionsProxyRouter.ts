@@ -3224,47 +3224,80 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       (function setupMobileSwipe() {
         if (window.innerWidth > 768) return;
 
-        // ── DISABLE WEBFLOW AUTOPLAY ON MOBILE ──
-        // Webflow's tab autoplay uses data-duration-in on .w-tabs elements
-        // and internal setInterval/setTimeout timers. We kill it multiple ways:
-        (function disableWebflowAutoplay() {
-          function killAutoplay() {
-            // 1. Set absurdly high duration on all tab widgets so Webflow's timer never fires
-            var tabWidgets = document.querySelectorAll('.w-tabs, .autoplay-tabs, [data-duration-in]');
-            tabWidgets.forEach(function(el) {
-              el.setAttribute('data-duration-in', '999999999');
-              el.setAttribute('data-duration-out', '0');
+        // ── DISABLE REFOKUS AUTOMATIC-TABS ON MOBILE ──
+        // The tab autoplay is driven by Refokus "automatic-tabs" script
+        // (tools.refokus.com/automatic-tabs/bundle.v1.0.0.js).
+        // It reads [r-automatic-tabs] attributes and uses setTimeout to cycle
+        // through .w--current → nextElementSibling.click() on a timer.
+        // We kill it by: (1) removing the script tag before it loads,
+        // (2) stripping [r-automatic-tabs] attributes so even if the script
+        // runs it finds nothing, (3) clearing all timeouts as nuclear option.
+        (function disableRefokusAutoplay() {
+          console.log('[SWIPE] Disabling Refokus automatic-tabs on mobile...');
+
+          // 1. Remove the Refokus script tag if it hasn't loaded yet
+          var scripts = document.querySelectorAll('script[src*="refokus"], script[src*="automatic-tabs"]');
+          scripts.forEach(function(s) {
+            console.log('[SWIPE] Removing Refokus script: ' + s.src);
+            s.parentNode.removeChild(s);
+          });
+
+          // 2. Strip [r-automatic-tabs] attribute from all elements
+          //    This prevents the script from finding any tab containers to autoplay
+          function stripAutoTabAttrs() {
+            var els = document.querySelectorAll('[r-automatic-tabs]');
+            els.forEach(function(el) {
+              var dur = el.getAttribute('r-automatic-tabs');
+              el.removeAttribute('r-automatic-tabs');
+              el.setAttribute('data-r-automatic-tabs-disabled', dur);
+              console.log('[SWIPE] Stripped r-automatic-tabs=' + dur + ' from element');
             });
-            // 2. Find Webflow's IX2 / tabs engine timers and neuter them
-            //    Webflow stores autoplay state on .w-tabs elements via jQuery data or internal refs.
-            //    We also override the Webflow.require('tabs') if it exists.
-            if (window.Webflow && window.Webflow.require) {
-              try {
-                var tabsModule = window.Webflow.require('tabs');
-                if (tabsModule && tabsModule.destroy) {
-                  tabsModule.destroy();
-                  console.log('[SWIPE] Webflow tabs module destroyed on mobile');
-                }
-              } catch(e) {
-                // tabs module may not exist, that's fine
+            return els.length;
+          }
+          // Run immediately
+          var count = stripAutoTabAttrs();
+          console.log('[SWIPE] Stripped r-automatic-tabs from ' + count + ' elements');
+          // Also run after DOM mutations (Webflow may add elements dynamically)
+          setTimeout(stripAutoTabAttrs, 500);
+          setTimeout(stripAutoTabAttrs, 1500);
+          setTimeout(stripAutoTabAttrs, 3000);
+
+          // 3. Nuclear option: clear ALL existing timeouts to kill any already-started timers
+          //    The Refokus script stores timeout IDs in a closure we can't access,
+          //    so we clear a wide range of timeout IDs.
+          var maxId = setTimeout(function(){}, 0);
+          for (var i = 0; i < maxId; i++) {
+            clearTimeout(i);
+          }
+          console.log('[SWIPE] Cleared ' + maxId + ' potential timeout IDs');
+
+          // 4. Monkey-patch setTimeout to block any future Refokus autoplay timers.
+          //    The Refokus script's timer callback calls .click() on .w-tab-link elements.
+          //    We wrap setTimeout to detect and block these specific callbacks.
+          var _origSetTimeout = window.setTimeout;
+          window.setTimeout = function(fn, delay) {
+            // The Refokus script uses setTimeout with the tab duration (e.g. 4000ms)
+            // and the callback calls .click() on a tab link's nextElementSibling.
+            // We can identify these by checking if the callback source contains
+            // patterns from the Refokus bundle.
+            if (typeof fn === 'function' && delay >= 2000) {
+              var fnStr = fn.toString();
+              // Refokus callback pattern: calls .click() and references w--current
+              if (fnStr.indexOf('.click()') !== -1 || fnStr.indexOf('w--current') !== -1) {
+                console.log('[SWIPE] Blocked Refokus autoplay setTimeout (delay=' + delay + ')');
+                return _origSetTimeout(function(){}, 0); // return valid ID but do nothing
               }
             }
-            console.log('[SWIPE] Disabled Webflow autoplay on ' + tabWidgets.length + ' tab widgets');
-          }
-          // Run immediately and after Webflow may re-initialize
-          killAutoplay();
-          setTimeout(killAutoplay, 500);
-          setTimeout(killAutoplay, 1500);
-          setTimeout(killAutoplay, 3000);
-          setTimeout(killAutoplay, 5000);
-          // Also run whenever a drawer opens (Webflow may reinit tabs)
+            return _origSetTimeout.apply(window, arguments);
+          };
+
+          // 5. Also re-strip attributes when drawers open (Webflow may reinit)
           var wrap = document.getElementById('modelDrawerWrap');
           if (wrap) {
             new MutationObserver(function() {
               if (wrap.classList.contains('is-open')) {
-                setTimeout(killAutoplay, 200);
-                setTimeout(killAutoplay, 800);
-                setTimeout(killAutoplay, 2000);
+                setTimeout(stripAutoTabAttrs, 200);
+                setTimeout(stripAutoTabAttrs, 800);
               }
             }).observe(wrap, { attributes: true, attributeFilter: ['class'] });
           }
@@ -3364,6 +3397,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         document.addEventListener('touchmove', function(e) {
           if (window.innerWidth > 768) return;
           if (_cooldown) return;
+          if (!_touchStartCtx) return; // no valid touchstart was captured
           if (_directionLocked && !_isHorizontal) return; // vertical scroll, ignore
 
           var t = e.touches[0];
@@ -3376,6 +3410,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; // not enough movement
             _directionLocked = true;
             _isHorizontal = Math.abs(dx) > Math.abs(dy);
+            console.log('[SWIPE] direction locked: horizontal=' + _isHorizontal + ' dx=' + dx.toFixed(0) + ' dy=' + dy.toFixed(0));
           }
 
           if (_isHorizontal) {
@@ -3384,19 +3419,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }, { passive: false });
 
         function handleTouchEnd(e) {
+          console.log('[SWIPE] touchend fired: dirLocked=' + _directionLocked + ' isHoriz=' + _isHorizontal + ' cooldown=' + _cooldown + ' hasCtx=' + !!_touchStartCtx);
           if (window.innerWidth > 768) return;
-          if (_cooldown) return;
-          if (!_directionLocked || !_isHorizontal) return; // was not a horizontal swipe
+          if (_cooldown) { console.log('[SWIPE] touchend: blocked by cooldown'); return; }
+          if (!_directionLocked || !_isHorizontal) { console.log('[SWIPE] touchend: not horizontal swipe'); return; }
 
           var endX = 0;
           if (e.changedTouches && e.changedTouches[0]) {
             endX = e.changedTouches[0].clientX;
           } else {
+            console.log('[SWIPE] touchend: no changedTouches');
             return;
           }
 
           var dx = endX - _startX;
-          if (Math.abs(dx) < SWIPE_THRESHOLD) return; // too small, ignore
+          console.log('[SWIPE] touchend: dx=' + dx.toFixed(0) + ' threshold=' + SWIPE_THRESHOLD);
+          if (Math.abs(dx) < SWIPE_THRESHOLD) { console.log('[SWIPE] touchend: below threshold'); return; }
 
           // Use the context captured at touchstart, NOT the current state
           // (Webflow autoplay may have moved w--current between touchstart and touchend)

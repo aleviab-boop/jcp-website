@@ -2985,3 +2985,13 @@
 - [x] Re-run killAutoplay on drawer open to handle Webflow re-initialization
 - [x] Try to destroy Webflow tabs module via Webflow.require('tabs').destroy()
 - [x] All 146 tests passing (23 mobile swipe + autoplay tests)
+
+## Fix: Webflow Autoplay Still Interfering on Mobile (v2 - Refokus)
+- [x] Root cause identified: Refokus automatic-tabs script (tools.refokus.com/automatic-tabs/bundle.v1.0.0.js)
+- [x] Remove Refokus script tag from DOM on mobile before it loads
+- [x] Strip [r-automatic-tabs] attributes from all elements on mobile
+- [x] Clear all existing timeouts as nuclear option
+- [x] Monkey-patch setTimeout to block future Refokus autoplay timers
+- [x] Re-strip attributes when drawers open
+- [x] Added diagnostic logging to touchmove and touchend for debugging
+- [x] All 146 tests passing (23 mobile swipe + autoplay tests updated)
