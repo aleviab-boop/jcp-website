@@ -2194,9 +2194,33 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         requestAnimationFrame(animate);
       })();
 
+      // ── FORCE INSTANT TAB TRANSITIONS on mobile ──
+      // Webflow's tab engine reads data-duration-in/out from .w-tabs elements.
+      // Setting both to 0 makes transitions instant (no fade overlap).
+      (function() {
+        if (window.innerWidth > 991) return;
+        function forceInstantTabs() {
+          var allTabs = document.querySelectorAll('#modelDrawerWrap .w-tabs');
+          allTabs.forEach(function(t) {
+            t.setAttribute('data-duration-in', '0');
+            t.setAttribute('data-duration-out', '0');
+          });
+        }
+        // Run immediately and on drawer open
+        forceInstantTabs();
+        setTimeout(forceInstantTabs, 1000);
+        setTimeout(forceInstantTabs, 3000);
+        var dw = document.getElementById('modelDrawerWrap');
+        if (dw) {
+          new MutationObserver(function() {
+            setTimeout(forceInstantTabs, 100);
+          }).observe(dw, { attributes: true, attributeFilter: ['class'], subtree: true });
+        }
+      })();
+
       // ── UNIFIED TOUCH SYSTEM for mobile (tap + swipe) ──
       // Single global touch tracker on the drawer. Distinguishes tap vs swipe.
-      // Uses _jcpSwitchTab to bypass Webflow's IX2 transition engine entirely.
+      // Uses _jcpSwitchTab which calls Webflow's native .click() (instant due to data-duration=0).
       window._jcpTouchStartX = 0;
       window._jcpTouchStartY = 0;
       window._jcpTapCooldown = 0;

@@ -2942,3 +2942,10 @@
 - [x] Added transition:none, animation:none, opacity:1, transform:none on .w-tab-pane for instant switch
 - [ ] All tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved
+
+## Fix: Swipe still glitchy — force instant Webflow tab transitions (Apr 21)
+- [x] Root cause: Webflow's tab engine uses data-duration-in/out attributes to control fade transitions; during transition both panes are visible
+- [x] Fix: set data-duration-in="0" and data-duration-out="0" on all .w-tabs inside drawer on mobile
+- [x] MutationObserver re-applies on drawer open in case Webflow reinitializes
+- [x] TypeScript 0 errors
+- [ ] Checkpoint saved
