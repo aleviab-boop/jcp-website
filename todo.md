@@ -2970,3 +2970,8 @@
 - [ ] Only activate on screens <= 768px
 - [ ] No scroll-snap, no library, no breaking Webflow classes
 - [ ] Remove all previous swipe/tap attempts
+
+## Fix: Swipe goes to next sub-section instead of next card
+- [x] Swiper.js intercepts horizontal swipes before the card carousel gets them
+- [x] Disable Swiper.js touch handling on mobile (allowTouchMove=false, simulateTouch=false)
+- [x] Keep .my-prev / .my-next arrow buttons for sub-section navigation

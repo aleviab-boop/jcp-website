@@ -1913,6 +1913,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           swipers.forEach(function(el) {
             if (el.swiper) {
               el.swiper.params.slidesPerView = 1;
+              // On mobile, disable Swiper's touch/swipe so our card carousel
+              // handles horizontal swipes instead of Swiper navigating sub-sections
+              if (window.innerWidth <= 768) {
+                el.swiper.params.allowTouchMove = false;
+                el.swiper.params.simulateTouch = false;
+                el.swiper.params.touchMoveStopPropagation = false;
+                el.swiper.allowTouchMove = false;
+              }
               el.swiper.update();
             }
           });
