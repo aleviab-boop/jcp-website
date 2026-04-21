@@ -2923,3 +2923,8 @@
 
 ## Mobile Swipe Navigation (Drawer Cards)
 - [x] Implement swipe left/right gesture on mobile drawer to navigate between cards (Webflow tabs) within sub-sections
+- [x] Real translateX carousel: finger-following swipe with snap animation (0.35s cubic-bezier)
+- [x] Per-section currentIndex tracking with array, reset on section entry
+- [x] Section boundary navigation: last card swipe-left → next sub-section, first card swipe-right → prev sub-section
+- [x] touch-action: pan-y on container, preventDefault on touchmove for horizontal swipe
+- [x] Mobile only (<=768px), do NOT break desktop or Webflow classes
