@@ -3086,3 +3086,11 @@
 - [x] Fix: Uses setProperty('display','none','important') to force-hide when drawer is open
 - [x] Fix: _jcpToggleOverlays kept as fast-path for MutationObserver, enforcer overrides every 200ms
 - [x] All 152 tests passing, TypeScript 0 errors
+
+## Fix: Pill + Loader STILL visible (attempt 5 — fundamentally different approach)
+- [x] Root cause found: body.jcp-drawer-open class was NEVER added on mobile (JS not running)
+- [x] Pill fix: Pure CSS using sibling combinator .model-drawer-wrap.is-open ~ #jcp-drag-hint
+- [x] Pill fix: No JavaScript dependency — CSS alone hides pill when drawer has is-open/is-visible class
+- [x] Loader fix: Hard DOM removal at 8s — fade out and removeChild regardless of rAF state
+- [x] Loader fix: Force 100% display at 6s in case rAF stalled
+- [x] All 152 tests passing, TypeScript 0 errors

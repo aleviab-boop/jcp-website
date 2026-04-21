@@ -809,8 +809,28 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       body.jcp-drawer-open #jcp-drag-hint {
         display: none !important;
       }
+      /* PURE CSS: Hide pill when drawer is open using sibling combinator.
+         #jcp-drag-hint is appended to body AFTER #modelDrawerWrap in DOM order,
+         so the general sibling combinator (~) works here.
+         This does NOT depend on body.jcp-drawer-open class (which JS may fail to add). */
+      .model-drawer-wrap.is-open ~ #jcp-drag-hint,
+      .model-drawer-wrap.is-visible ~ #jcp-drag-hint,
+      #modelDrawerWrap.is-open ~ #jcp-drag-hint,
+      #modelDrawerWrap.is-visible ~ #jcp-drag-hint {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
       /* Hide the original Webflow DRAG TO EXPLORE badge when drawer is open */
       body.jcp-drawer-open #dragHint {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+      }
+      .model-drawer-wrap.is-open ~ .main-canvas #dragHint,
+      .model-drawer-wrap.is-visible ~ .main-canvas #dragHint,
+      #modelDrawerWrap.is-open ~ .main-canvas #dragHint,
+      #modelDrawerWrap.is-visible ~ .main-canvas #dragHint {
         display: none !important;
         opacity: 0 !important;
         visibility: hidden !important;
@@ -2232,26 +2252,35 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
         }, 12000);
 
-        // Fallback: if after 8s still not done, complete anyway.
-        // On mobile the site-loader CSS animation hides after ~4s and the
-        // canvas should be ready within 6-8s. 8s gives enough margin.
+        // Hard fallback at 6s: force targetPct to 100 and kick animate.
+        // If rAF is stalled, also directly set the display to show 100%.
         setTimeout(function() {
           if (!done) {
             targetPct = 100;
             clearInterval(pollInterval);
+            // Directly update display in case rAF is stalled
+            pctNumber.textContent = '100%';
+            pctBar.style.width = '100%';
+            // Kick animate one more time
+            requestAnimationFrame(animate);
           }
-        }, 8000);
+        }, 6000);
 
-        // Nuclear fallback: if after 15s the loader element is STILL in DOM, remove it
+        // Hard DOM removal at 8s: remove the loader element no matter what.
+        // This is the absolute guarantee — even if rAF never fires, the loader
+        // will be gone after 8 seconds.
         setTimeout(function() {
+          done = true;
+          clearInterval(animateKicker);
+          clearInterval(pollInterval);
           if (loader.parentNode) {
-            loader.classList.add('jcp-pct-hidden');
-            done = true;
+            loader.style.transition = 'opacity 0.4s ease';
+            loader.style.opacity = '0';
             setTimeout(function() {
               if (loader.parentNode) loader.parentNode.removeChild(loader);
-            }, 700);
+            }, 500);
           }
-        }, 15000);
+        }, 8000);
 
         // Start animation loop
         requestAnimationFrame(animate);
