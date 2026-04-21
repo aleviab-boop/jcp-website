@@ -3020,13 +3020,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 });
               }
             } else {
-              // MOBILE: Zoom out to overview (old behavior)
+              // MOBILE: Navigate back to Editions homepage (overview with bounding boxes)
               triggering = true;
-              var backBtn = document.getElementById('backBtn');
-              if (backBtn) {
-                backBtn.click();
-              }
-              setTimeout(function() { triggering = false; }, 3000);
+              // Extract the year from the current URL (e.g. /editions/2026/... → 2026)
+              var yearMatch = window.location.pathname.match(/\/editions\/(\d{4})/);
+              var edYear = yearMatch ? yearMatch[1] : '2026';
+              window.location.href = '/editions/' + edYear;
             }
           }
           wasOpen = isOpen;
