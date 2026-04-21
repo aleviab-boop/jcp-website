@@ -2949,3 +2949,8 @@
 - [x] Pause autoplay timer during touch interaction so swipe takes priority
 - [x] Ensure touchmove/touchend fire correctly and aren't interrupted by timer
 - [x] On swipe to next card, reset the autoplay timer for that card
+
+## Swipe Jerk Fix — Suppress Webflow Tab Switching During Carousel
+- [x] Stop syncTabLinks from clicking/changing Webflow tab classes during carousel mode (use only translateX)
+- [x] Prevent Webflow's tram transitions from firing opacity/display changes on panes during swipe
+- [x] Fix onSlideChange observer firing prematurely after goNextSection

@@ -969,7 +969,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           width: 100% !important;
           will-change: transform !important;
         }
-        .autoplay-tabs.jcp-carousel-active > .w-tab-content > .w-tab-pane {
+        .autoplay-tabs.jcp-carousel-active > .w-tab-content > .w-tab-pane,
+        .autoplay-tabs.jcp-carousel-active > .w-tab-content > .w-tab-pane:not(.w--tab-active) {
           display: block !important;
           visibility: visible !important;
           opacity: 1 !important;
@@ -979,10 +980,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           height: auto !important;
           overflow: visible !important;
           position: relative !important;
-        }
-        /* Kill Webflow tram transitions on panes when carousel is active */
-        .autoplay-tabs.jcp-carousel-active > .w-tab-content > .w-tab-pane {
+          /* Kill Webflow tram transitions on panes when carousel is active */
           transition: none !important;
+          /* Prevent Webflow from collapsing inactive panes */
+          content-visibility: visible !important;
+          contain-intrinsic-size: auto !important;
         }
         /* Tab menu (bottom dots) stays visible */
         .autoplay-tabs.jcp-carousel-active > .tabs-menu-10 {
@@ -3357,7 +3359,29 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         function deactivateCarousel(tabsEl) {
           if (!tabsEl) return;
           console.log('[SWIPE-DEBUG] deactivateCarousel: removing jcp-carousel-active');
+
+          // Before removing carousel class, sync Webflow classes to match
+          // the current carousel position so Webflow picks up where we left off
+          var swiperEl = findActiveSwiper();
+          var slideIdx = swiperEl ? getSlideIndex(swiperEl) : 0;
+          var currentIdx = sectionIndices[slideIdx] || 0;
+
+          // Remove carousel class FIRST so syncTabLinks does the full Webflow sync
           tabsEl.classList.remove('jcp-carousel-active');
+
+          // Now do the full Webflow class handoff
+          syncTabLinks(tabsEl, currentIdx);
+
+          // Reset dot opacity styles
+          var tabMenu = tabsEl.querySelector('.w-tab-menu');
+          if (tabMenu) {
+            var links = tabMenu.querySelectorAll('.w-tab-link');
+            for (var i = 0; i < links.length; i++) {
+              links[i].style.opacity = '';
+              links[i].removeAttribute('data-jcp-active');
+            }
+          }
+
           var tabContent = tabsEl.querySelector('.w-tab-content');
           if (tabContent) {
             tabContent.style.transform = '';
@@ -3366,9 +3390,37 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
 
         // Sync the w--current class on tab links and w--tab-active on panes
+        // IMPORTANT: When carousel is active, we do NOT touch Webflow classes
+        // to prevent Webflow's internal JS from fighting our translateX.
+        // We only update classes when deactivating the carousel (for Webflow handoff).
         function syncTabLinks(tabsEl, idx) {
           if (!tabsEl) return;
           console.log('[SWIPE-DEBUG] syncTabLinks: setting active idx=' + idx);
+
+          // When carousel is active, do NOT change Webflow classes.
+          // Changing w--current / w--tab-active triggers Webflow's tram engine
+          // which fights our translateX positioning and causes the jerk.
+          // Only update the visual dot indicators (via a data attribute).
+          if (tabsEl.classList.contains('jcp-carousel-active')) {
+            // Update dot indicators only (visual feedback without triggering Webflow)
+            var tabMenu = tabsEl.querySelector('.w-tab-menu');
+            if (tabMenu) {
+              var links = tabMenu.querySelectorAll('.w-tab-link');
+              for (var i = 0; i < links.length; i++) {
+                if (i === idx) {
+                  links[i].setAttribute('data-jcp-active', 'true');
+                  links[i].style.opacity = '1';
+                } else {
+                  links[i].removeAttribute('data-jcp-active');
+                  links[i].style.opacity = '0.4';
+                }
+              }
+            }
+            console.log('[SWIPE-DEBUG] syncTabLinks: carousel active, skipped Webflow class changes');
+            return;
+          }
+
+          // Carousel NOT active: do the full Webflow class sync (for handoff)
           var tabMenu = tabsEl.querySelector('.w-tab-menu');
           if (!tabMenu) return;
           var links = tabMenu.querySelectorAll('.w-tab-link');
@@ -3651,6 +3703,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
         // ── DRAWER/SLIDE CHANGE OBSERVER ──
         function onSlideChange() {
+          // Guard: skip during active swipe to prevent fighting
+          if (window._jcpSwipeActive) {
+            console.log('[SWIPE-DEBUG] onSlideChange: skipped, _jcpSwipeActive=true');
+            return;
+          }
           var swiperEl = findActiveSwiper();
           if (!swiperEl) { console.log('[SWIPE-DEBUG] onSlideChange: no active swiper'); return; }
           var activeSlide = getActiveSlide(swiperEl);
