@@ -75,12 +75,16 @@ describe('Mobile swipe: Simple gesture detection → click Webflow tab link', ()
     expect(src).toContain('swiper.slideTo(savedIdx, 0, false)');
   });
 
-  it('should navigate to next/prev sub-section at boundaries', async () => {
+  it('should navigate to next/prev sub-section at boundaries using Swiper API', async () => {
     const src = await getRouterSource();
     expect(src).toContain('function goNextSection()');
     expect(src).toContain('function goPrevSection()');
-    expect(src).toContain("activeDrawer.querySelector('.my-next')");
-    expect(src).toContain("activeDrawer.querySelector('.my-prev')");
+    // Uses Swiper API directly (slideNext/slidePrev) since allowTouchMove is disabled
+    expect(src).toContain('swiper.slideNext()');
+    expect(src).toContain('swiper.slidePrev()');
+    // Falls back to button click if Swiper API not available
+    expect(src).toContain("'.my-next'");
+    expect(src).toContain("'.my-prev'");
   });
 
   it('should have a cooldown to prevent rapid-fire swipes', async () => {
@@ -158,5 +162,28 @@ describe('Disable Refokus automatic-tabs on mobile', () => {
     // The setupAutoAdvance observer should bail out on mobile
     expect(src).toContain('// On mobile, autoplay is disabled');
     expect(src).toContain('if (window.innerWidth <= 768)');
+  });
+});
+
+describe('Disable Swiper native touch handling on mobile', () => {
+  it('should define disableSwiperTouch IIFE', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('function disableAllSwiperTouch()');
+    expect(src).toContain("querySelectorAll('.model-swiper')");
+  });
+
+  it('should disable allowTouchMove and simulateTouch on all swipers', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('sw.allowTouchMove = false');
+    expect(src).toContain('sw.params.allowTouchMove = false');
+    expect(src).toContain('sw.params.simulateTouch = false');
+  });
+
+  it('should re-disable when drawers open and on DOM mutations', async () => {
+    const src = await getRouterSource();
+    // Re-disable on drawer open
+    expect(src).toContain('disableAllSwiperTouch()');
+    // Watch for new .model-swiper elements
+    expect(src).toContain('childList: true, subtree: true');
   });
 });

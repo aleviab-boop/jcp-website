@@ -3017,3 +3017,10 @@
 - [x] Clicking .w-tab-link to change cards also triggers Swiper to advance to next subsection
 - [x] Implemented clickTabLinkSafe: locks Swiper (allowSlideNext/Prev=false), clicks tab link, forces Swiper back to saved index
 - [x] Re-enables Swiper after 100ms timeout with drift check
+
+## Fix: Swiper's own touch handling advances subsections on mobile
+- [x] Swiper's native swipe intercepts horizontal gestures and advances slides (subsections) before our touchend fires
+- [x] Disabled Swiper's allowTouchMove, params.allowTouchMove, and params.simulateTouch on all .model-swiper elements on mobile
+- [x] Re-disables on drawer open, delayed intervals, and DOM mutations (MutationObserver)
+- [x] goNextSection/goPrevSection now use Swiper API directly (slideNext/slidePrev) with button click fallback
+- [x] All 149 tests passing (3 new Swiper touch disable tests)

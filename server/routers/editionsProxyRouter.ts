@@ -3212,7 +3212,65 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
         })();
 
-        var SWIPE_THRESHOLD = 50; // px minimum horizontal distance to count as swipe
+        // ── DISABLE SWIPER'S OWN TOUCH HANDLING ON MOBILE ──
+        // Swiper's native touch handling intercepts horizontal swipes and advances
+        // slides (subsections) before our touchend handler fires. We disable it
+        // so only our custom swipe code controls navigation.
+        // goNextSection/goPrevSection still work because they click .my-next/.my-prev
+        // buttons which use Swiper's API (slideNext/slidePrev), not touch.
+        (function disableSwiperTouch() {
+          function disableAllSwiperTouch() {
+            var swipers = document.querySelectorAll('.model-swiper');
+            var count = 0;
+            for (var i = 0; i < swipers.length; i++) {
+              var sw = swipers[i].swiper;
+              if (sw && sw.allowTouchMove !== false) {
+                sw.allowTouchMove = false;
+                sw.params.allowTouchMove = false;
+                // Also disable simulateTouch to prevent mouse-based swipe simulation
+                sw.params.simulateTouch = false;
+                count++;
+              }
+            }
+            if (count > 0) {
+              console.log('[SWIPE] Disabled Swiper touch on ' + count + ' swipers');
+            }
+            return count;
+          }
+
+          // Run immediately
+          disableAllSwiperTouch();
+
+          // Run after delays (Swiper may initialize late)
+          setTimeout(disableAllSwiperTouch, 500);
+          setTimeout(disableAllSwiperTouch, 1500);
+          setTimeout(disableAllSwiperTouch, 3000);
+
+          // Re-disable when drawers open (Swiper may reinitialize)
+          var wrap = document.getElementById('modelDrawerWrap');
+          if (wrap) {
+            new MutationObserver(function() {
+              if (wrap.classList.contains('is-open')) {
+                // Disable immediately and after a short delay
+                disableAllSwiperTouch();
+                setTimeout(disableAllSwiperTouch, 200);
+                setTimeout(disableAllSwiperTouch, 500);
+              }
+            }).observe(wrap, { attributes: true, attributeFilter: ['class'] });
+          }
+
+          // Also watch for new .model-swiper elements being added to the DOM
+          new MutationObserver(function(mutations) {
+            for (var i = 0; i < mutations.length; i++) {
+              if (mutations[i].addedNodes.length > 0) {
+                disableAllSwiperTouch();
+                break;
+              }
+            }
+          }).observe(document.body, { childList: true, subtree: true });
+        })();
+
+        var SWIPE_THRESHOLD = 30; // px minimum horizontal distance to count as swipe
         var _startX = 0;
         var _startY = 0;
         var _directionLocked = false;
@@ -3304,19 +3362,28 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
 
         // Navigate to next sub-section
+        // Uses Swiper API directly since we disabled allowTouchMove.
+        // slideNext() works regardless of allowTouchMove setting.
         function goNextSection() {
           var drawerWrap = document.getElementById('modelDrawerWrap');
           if (!drawerWrap) { console.log('[SWIPE][goNext] no drawerWrap'); return; }
           var activeDrawer = drawerWrap.querySelector('.modal-wrapper.is-active');
           if (!activeDrawer) { console.log('[SWIPE][goNext] no .modal-wrapper.is-active'); return; }
-          var nextBtn = activeDrawer.querySelector('.my-next');
-          var isDisabled = nextBtn ? nextBtn.classList.contains('swiper-button-disabled') : true;
-          console.log('[SWIPE][goNext] nextBtn found=' + !!nextBtn + ' disabled=' + isDisabled);
-          if (nextBtn && !isDisabled) {
-            console.log('[SWIPE][goNext] CLICKING next subsection button');
-            nextBtn.click();
+          var swiperEl = activeDrawer.querySelector('.model-swiper');
+          var swiper = swiperEl ? swiperEl.swiper : null;
+          if (swiper && swiper.activeIndex < swiper.slides.length - 1) {
+            console.log('[SWIPE][goNext] Using swiper.slideNext() from idx=' + swiper.activeIndex);
+            swiper.slideNext();
           } else {
-            console.log('[SWIPE][goNext] cannot advance: no button or disabled');
+            // Fallback to button click
+            var nextBtn = activeDrawer.querySelector('.my-next');
+            var isDisabled = nextBtn ? nextBtn.classList.contains('swiper-button-disabled') : true;
+            console.log('[SWIPE][goNext] Fallback: nextBtn found=' + !!nextBtn + ' disabled=' + isDisabled);
+            if (nextBtn && !isDisabled) {
+              nextBtn.click();
+            } else {
+              console.log('[SWIPE][goNext] cannot advance: last subsection or no button');
+            }
           }
         }
 
@@ -3326,14 +3393,21 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (!drawerWrap) { console.log('[SWIPE][goPrev] no drawerWrap'); return; }
           var activeDrawer = drawerWrap.querySelector('.modal-wrapper.is-active');
           if (!activeDrawer) { console.log('[SWIPE][goPrev] no .modal-wrapper.is-active'); return; }
-          var prevBtn = activeDrawer.querySelector('.my-prev');
-          var isDisabled = prevBtn ? prevBtn.classList.contains('swiper-button-disabled') : true;
-          console.log('[SWIPE][goPrev] prevBtn found=' + !!prevBtn + ' disabled=' + isDisabled);
-          if (prevBtn && !isDisabled) {
-            console.log('[SWIPE][goPrev] CLICKING prev subsection button');
-            prevBtn.click();
+          var swiperEl = activeDrawer.querySelector('.model-swiper');
+          var swiper = swiperEl ? swiperEl.swiper : null;
+          if (swiper && swiper.activeIndex > 0) {
+            console.log('[SWIPE][goPrev] Using swiper.slidePrev() from idx=' + swiper.activeIndex);
+            swiper.slidePrev();
           } else {
-            console.log('[SWIPE][goPrev] cannot go back: no button or disabled');
+            // Fallback to button click
+            var prevBtn = activeDrawer.querySelector('.my-prev');
+            var isDisabled = prevBtn ? prevBtn.classList.contains('swiper-button-disabled') : true;
+            console.log('[SWIPE][goPrev] Fallback: prevBtn found=' + !!prevBtn + ' disabled=' + isDisabled);
+            if (prevBtn && !isDisabled) {
+              prevBtn.click();
+            } else {
+              console.log('[SWIPE][goPrev] cannot go back: first subsection or no button');
+            }
           }
         }
 
