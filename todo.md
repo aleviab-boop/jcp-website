@@ -3129,3 +3129,10 @@
 - [x] Selector: #modelDrawerWrap > .modal-wrapper:first-child .tabs-content_wrapper:not(.is-dif) .tab_img-wrapper
 - [x] Only affects Storefront drawer's API-First Tool and No-Code Tool cards, no other drawers changed
 - [x] All 152 tests passing, TypeScript 0 errors
+
+## Fix: Build drawer Cloud Deployment & Catalog Performance cards empty on mobile
+- [x] Upload Cloud Deployment static PNG to CDN → /manus-storage/build-cloud-deployment_0feda835.png
+- [x] Upload Catalog Performance static PNG to CDN → /manus-storage/build-catalog-performance_f4a86269.png
+- [x] Wire both images into Build drawer injection code (added to imageMap in injectBuildStaticImages)
+- [x] Only affects these two cards on mobile, no other changes
+- [x] All 152 tests passing, TypeScript 0 errors
