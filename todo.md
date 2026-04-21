@@ -3001,3 +3001,8 @@
 - [x] Keep swipe-only navigation for card switching on mobile
 - [x] Tap handlers still active on tablets (769-991px) where swipe is not enabled
 - [x] Global _jcpHandleTap bails out early on mobile (<=768px)
+
+## Fix: Disable tap-to-advance on tablets as well
+- [x] Remove tap-to-advance handlers on all devices (not just mobile <=768px)
+- [x] Make _jcpHandleTap a complete no-op
+- [x] Verified desktop (>991px) is unaffected — static images never injected on desktop
