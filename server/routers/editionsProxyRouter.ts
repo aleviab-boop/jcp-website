@@ -454,7 +454,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
            On mobile we need block layout so only the active pane is visible. */
         .w-tab-content {
           display: block !important;
-          overflow: visible !important;
+          overflow: hidden !important;
           height: auto !important;
         }
         /* CRITICAL: Ensure inactive tab panes stay hidden on mobile.
@@ -471,22 +471,29 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         .w-tab-pane.w--tab-active {
           display: block !important;
         }
-        /* Smooth swipe transition for tab content */
+        /* Smooth swipe transition for tab content — use opacity fade only */
         .w-tab-content {
           position: relative !important;
+          overflow: hidden !important;
+        }
+        /* Disable Webflow's built-in tab transition (IX2 horizontal slide) on mobile
+           to prevent two panes showing side by side during swipe */
+        .w-tab-pane {
+          transition: none !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+        .w-tab-pane:not(.w--tab-active) {
+          opacity: 0 !important;
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
+          pointer-events: none !important;
         }
         .w-tab-pane.w--tab-active {
-          animation: jcpFadeSlideIn 0.3s ease-out !important;
-        }
-        @keyframes jcpFadeSlideIn {
-          from {
-            opacity: 0;
-            transform: translateX(var(--jcp-slide-dir, 30px));
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
+          position: relative !important;
+          opacity: 1 !important;
+          pointer-events: auto !important;
         }
         /* Remove content-visibility on inactive drawers */
         .model-drawer-wrap:not(.is-active) {
@@ -2257,42 +2264,53 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         var now = Date.now();
         if (now - window._jcpTapCooldown < 400) return;
         window._jcpTapCooldown = now;
-        var slide = el.closest('.swiper-slide');
-        if (!slide) return;
+        var slide = el.closest ? el.closest('.swiper-slide') : null;
+        if (!slide) slide = el;
         var tabLinks = Array.from(slide.querySelectorAll('.w-tab-link'));
         var currentIdx = -1;
         tabLinks.forEach(function(link, i) {
           if (link.classList.contains('w--current')) currentIdx = i;
         });
         if (currentIdx < 0) return;
-        // Set CSS variable for slide animation direction
-        // Swipe left (next) → content slides in from right (+30px)
-        // Swipe right (prev) → content slides in from left (-30px)
-        var slideDir = direction === 'left' ? '30px' : '-30px';
-        var tabContent = slide.querySelector('.w-tab-content');
-        if (tabContent) tabContent.style.setProperty('--jcp-slide-dir', slideDir);
-        if (direction === 'left') {
-          // Swipe left = go to NEXT card
-          if (currentIdx < tabLinks.length - 1) {
-            tabLinks[currentIdx + 1].click();
-          } else {
-            if (window._jcpTapDebounce) return;
-            window._jcpTapDebounce = true;
-            setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-            var d = el.closest('.modal-wrapper');
-            if (d) { var a = d.querySelector('.my-next'); if (a) a.click(); }
-          }
-        } else {
-          // Swipe right = go to PREVIOUS card
-          if (currentIdx > 0) {
-            tabLinks[currentIdx - 1].click();
-          } else {
-            if (window._jcpTapDebounce) return;
-            window._jcpTapDebounce = true;
-            setTimeout(function() { window._jcpTapDebounce = false; }, 800);
-            var d2 = el.closest('.modal-wrapper');
-            if (d2) { var a2 = d2.querySelector('.my-prev'); if (a2) a2.click(); }
-          }
+
+        // Determine target index
+        var targetIdx = direction === 'left' ? currentIdx + 1 : currentIdx - 1;
+
+        if (targetIdx >= 0 && targetIdx < tabLinks.length) {
+          // Hide ALL panes immediately to prevent double-display
+          var panes = slide.querySelectorAll('.w-tab-pane');
+          panes.forEach(function(p) {
+            p.style.display = 'none';
+            p.style.opacity = '0';
+          });
+          // Click the target tab link
+          tabLinks[targetIdx].click();
+          // After a brief delay, show only the new active pane
+          setTimeout(function() {
+            panes.forEach(function(p) {
+              if (p.classList.contains('w--tab-active')) {
+                p.style.display = 'block';
+                p.style.opacity = '1';
+              } else {
+                p.style.display = 'none';
+                p.style.opacity = '0';
+              }
+            });
+          }, 50);
+        } else if (direction === 'left' && targetIdx >= tabLinks.length) {
+          // Last tab → go to next sub-section
+          if (window._jcpTapDebounce) return;
+          window._jcpTapDebounce = true;
+          setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+          var d = el.closest ? el.closest('.modal-wrapper') : null;
+          if (d) { var a = d.querySelector('.my-next'); if (a) a.click(); }
+        } else if (direction === 'right' && targetIdx < 0) {
+          // First tab → go to previous sub-section
+          if (window._jcpTapDebounce) return;
+          window._jcpTapDebounce = true;
+          setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+          var d2 = el.closest ? el.closest('.modal-wrapper') : null;
+          if (d2) { var a2 = d2.querySelector('.my-prev'); if (a2) a2.click(); }
         }
       };
 
@@ -2318,7 +2336,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }, { passive: true });
 
         drawerWrap.addEventListener('touchmove', function(e) {
-          // Keep passive — don't preventDefault to allow normal scroll
+          // If user moves significantly more vertically than horizontally, cancel swipe
+          if (!swiping) return;
+          var touch = e.touches[0];
+          if (!touch) return;
+          var dX = Math.abs(touch.clientX - startX);
+          var dY = Math.abs(touch.clientY - startY);
+          // If clearly scrolling vertically, cancel the swipe detection
+          if (dY > dX * 1.5 && dY > 20) {
+            swiping = false;
+          }
         }, { passive: true });
 
         drawerWrap.addEventListener('touchend', function(e) {

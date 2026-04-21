@@ -2928,3 +2928,9 @@
 - [ ] All tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved
 - [x] Ensure swipe transitions are smooth and not glitchy (CSS fade+slide animation on tab content)
+
+## Fix: Swipe showing two cards side by side / glitchy transition (Apr 21)
+- [x] Root cause: swipe triggers Webflow's built-in horizontal scroll showing adjacent cards
+- [x] Fix: overflow:hidden on .w-tab-content, disable IX2 transitions, manually hide panes before click
+- [x] Ensure smooth single-card transition on swipe (hide all panes → click tab → show active pane)
+- [ ] Checkpoint saved
