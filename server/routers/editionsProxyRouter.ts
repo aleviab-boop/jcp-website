@@ -383,17 +383,18 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           padding: 1.5rem 1rem !important;
           box-sizing: border-box !important;
         }
-        /* Fix text spacing in .is-dif sections (AI Customer Support, AI Alignment) */
+        /* Fix text not filling full width in .is-dif sections (AI Customer Support, AI Alignment) */
         .tabs-content_wrapper.is-dif .tab_text-wrap p,
         .tabs-content_wrapper.is-dif .tab_text-wrap .text-size-small,
+        .tabs-content_wrapper.is-dif .tab_text-wrap .tab-text,
         .tabs-content_wrapper.is-dif .tab_text-wrap .tabs-desc-txt,
         .tabs-content_wrapper.is-dif .tab_text-wrap div[class*="desc"] {
-          word-spacing: normal !important;
-          letter-spacing: normal !important;
+          text-align: justify !important;
           line-height: 1.5 !important;
           white-space: normal !important;
           max-width: 100% !important;
           width: 100% !important;
+          display: block !important;
         }
         /* CRITICAL: Remove desktop Lottie scale on mobile — causes overflow */
         .tab_img-wrapper .lottie-animation-9 {
@@ -2555,7 +2556,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           'Open Telecom Platform': '/manus-storage/intelligence-open-telecom-platform_20eaf7d2.png',
           'AI customer support': '/manus-storage/intelligence-ai-customer-support_ab5f18fe.png',
           'AI alignment': '/manus-storage/intelligence-ai-alignment_30d912c8.png',
-          'AI + Green-Energy DCs': '/manus-storage/intelligence-ai-green-energy-dcs_4a94ab2d.png'
+          'AI + Green-Energy DCs': '/manus-storage/intelligence-ai-green-energy-dcs_4a94ab2d.png',
+          'Cloud Deployment': '/manus-storage/pasted_file_3liXl3_image_8ac7455b.png',
+          'Catalog Performance': '/manus-storage/pasted_file_9Wqg8c_image_07b3568a.png'
         };
 
         function injectImages() {

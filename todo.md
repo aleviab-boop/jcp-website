@@ -2907,3 +2907,16 @@
 - [x] Added box-sizing:border-box on .tab_text-wrap to prevent padding from shrinking content width
 - [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved
+## Fix: Add Cloud Deployment & Catalog Performance images to Intelligence drawer mobile (Apr 21)
+- [x] Upload Cloud Deployment image to CDN via manus-upload-file --webdev
+- [x] Upload Catalog Performance image to CDN via manus-upload-file --webdev
+- [x] Add both entries to imageMap in editionsProxyRouter.ts (mobile-only guard already exists)
+- [x] All 123 tests passing, TypeScript 0 errors
+- [ ] Checkpoint saved
+## Fix: Text not filling full width in .is-dif sections on mobile (Apr 21)
+- [x] Root cause: paragraph text in monospace font wasn't filling the text box width, leaving right side empty
+- [x] Fix: replaced letter-spacing:normal/word-spacing:normal with text-align:justify to fill full width
+- [x] Added display:block to ensure text elements expand to full container width
+- [x] Also added .tab-text class to selector list (Webflow's description text class)
+- [x] All 123 tests passing, TypeScript 0 errors
+- [ ] Checkpoint saved
