@@ -381,6 +381,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           max-width: 100% !important;
           flex: none !important;
           padding: 1.5rem 1rem !important;
+          box-sizing: border-box !important;
+        }
+        /* Fix text spacing in .is-dif sections (AI Customer Support, AI Alignment) */
+        .tabs-content_wrapper.is-dif .tab_text-wrap p,
+        .tabs-content_wrapper.is-dif .tab_text-wrap .text-size-small,
+        .tabs-content_wrapper.is-dif .tab_text-wrap .tabs-desc-txt,
+        .tabs-content_wrapper.is-dif .tab_text-wrap div[class*="desc"] {
+          word-spacing: normal !important;
+          letter-spacing: normal !important;
+          line-height: 1.5 !important;
+          white-space: normal !important;
+          max-width: 100% !important;
+          width: 100% !important;
         }
         /* CRITICAL: Remove desktop Lottie scale on mobile — causes overflow */
         .tab_img-wrapper .lottie-animation-9 {

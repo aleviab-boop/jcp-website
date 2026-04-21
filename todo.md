@@ -2901,3 +2901,9 @@
 - [x] Replaced old screenshot path with new mobile-specific image
 - [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved
+
+## Fix: Excessive text spacing in AI Customer Support & AI Alignment on mobile (Apr 21)
+- [x] Added text styling fix for .is-dif sections: word-spacing:normal, letter-spacing:normal, line-height:1.5, white-space:normal, width:100%
+- [x] Added box-sizing:border-box on .tab_text-wrap to prevent padding from shrinking content width
+- [x] All 123 tests passing, TypeScript 0 errors
+- [ ] Checkpoint saved
