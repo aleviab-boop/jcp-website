@@ -2939,6 +2939,26 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         setTimeout(enforce, 2000);
       })();
 
+      // ── MOBILE: Intercept X button to trigger zoom-out camera effect ──
+      // On mobile, when user taps X (close) on the drawer, we want the camera to
+      // zoom out to the overview (3D mall scene) instead of just closing the drawer.
+      // We intercept the .close-btn-link click BEFORE jscanvas.js handles it,
+      // prevent the default hideDrawer(), and instead click backBtn which triggers
+      // zoomOut() (which includes hideDrawer() + camera animation).
+      (function interceptMobileClose() {
+        if (window.innerWidth > 991) return; // Desktop: skip entirely
+        document.addEventListener('click', function(e) {
+          var closeLink = e.target.closest('.close-btn-link');
+          if (!closeLink) return;
+          var backBtn = document.getElementById('backBtn');
+          if (backBtn) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            backBtn.click();
+          }
+        }, true); // useCapture=true to fire BEFORE jscanvas.js handler
+      })();
+
       // ── FIX: Drawer close behavior ──
       // Desktop: Stay on close-up page when drawer closes. User can watch the video
       // and click the bounding box to reopen the drawer. "\u2190 BACK TO OVERVIEW" button

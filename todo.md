@@ -3136,3 +3136,9 @@
 - [x] Wire both images into Build drawer injection code (added to imageMap in injectBuildStaticImages)
 - [x] Only affects these two cards on mobile, no other changes
 - [x] All 152 tests passing, TypeScript 0 errors
+
+## Feature: Drawer X button triggers zoom-out camera effect on mobile
+- [x] Intercept .close-btn-link click on mobile with useCapture=true (fires before jscanvas.js)
+- [x] Prevent default hideDrawer() and instead trigger backBtn.click() → zoomOut()
+- [x] Desktop behavior completely unchanged (interceptor skipped when width > 991)
+- [x] All 152 tests passing, TypeScript 0 errors
