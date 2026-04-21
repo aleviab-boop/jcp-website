@@ -189,21 +189,25 @@ describe('Disable Swiper native touch handling on mobile', () => {
 });
 
 describe('Hide canvas UI when swiper is active', () => {
-  it('should hide DRAG TO EXPLORE badge when .model-swiper.swiper-initialized is in DOM', async () => {
+  it('should inject CSS style tag with !important rules for dragHint and loader', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('body.jcp-swiper-active #dragHint');
+    expect(src).toContain('display: none !important');
+    expect(src).toContain('body.jcp-swiper-active .jcp-pct-loader');
+  });
+
+  it('should toggle jcp-swiper-active class on body based on swiper presence', async () => {
     const src = await getRouterSource();
     expect(src).toContain('function toggleCanvasUI()');
     expect(src).toContain("querySelector('.model-swiper.swiper-initialized')");
-    expect(src).toContain("getElementById('dragHint')");
+    expect(src).toContain("classList.add('jcp-swiper-active')");
+    expect(src).toContain("classList.remove('jcp-swiper-active')");
   });
 
-  it('should hide LOADING progress bar when swiper is active', async () => {
+  it('should re-check on drawer open and on delayed intervals', async () => {
     const src = await getRouterSource();
-    expect(src).toContain("querySelectorAll('.jcp-pct-loader')");
-  });
-
-  it('should restore elements when swiper is not active', async () => {
-    const src = await getRouterSource();
-    // Uses ternary to toggle display: none vs empty string
-    expect(src).toContain("swiperActive ? 'none' : ''");
+    expect(src).toContain('setTimeout(toggleCanvasUI, 100)');
+    expect(src).toContain('setTimeout(toggleCanvasUI, 500)');
+    expect(src).toContain('setTimeout(toggleCanvasUI, 1000)');
   });
 });

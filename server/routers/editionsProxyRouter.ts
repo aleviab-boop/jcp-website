@@ -3265,17 +3265,21 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         // When .model-swiper.swiper-initialized is in the DOM (drawer carousel),
         // they are irrelevant and should be hidden.
         (function hideCanvasUIWhenSwiperActive() {
+          // Inject a <style> tag with a class-based approach:
+          // When body has .jcp-swiper-active, hide the drag hint and loader.
+          // This uses !important to override Webflow's IX2 animations.
+          var styleEl = document.createElement('style');
+          styleEl.textContent =
+            'body.jcp-swiper-active #dragHint { display: none !important; opacity: 0 !important; visibility: hidden !important; }' +
+            'body.jcp-swiper-active .jcp-pct-loader { display: none !important; opacity: 0 !important; visibility: hidden !important; }';
+          document.head.appendChild(styleEl);
+
           function toggleCanvasUI() {
             var swiperActive = !!document.querySelector('.model-swiper.swiper-initialized');
-            // DRAG TO EXPLORE badge
-            var dragHint = document.getElementById('dragHint');
-            if (dragHint) {
-              dragHint.style.display = swiperActive ? 'none' : '';
-            }
-            // LOADING progress bar
-            var loaders = document.querySelectorAll('.jcp-pct-loader');
-            for (var i = 0; i < loaders.length; i++) {
-              loaders[i].style.display = swiperActive ? 'none' : '';
+            if (swiperActive) {
+              document.body.classList.add('jcp-swiper-active');
+            } else {
+              document.body.classList.remove('jcp-swiper-active');
             }
           }
 

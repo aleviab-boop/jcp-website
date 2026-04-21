@@ -3029,5 +3029,6 @@
 - [x] Remove all [SWIPE] and [AutoAdvance] console.log statements from injected script (48+3 lines removed)
 - [x] Hide "DRAG TO EXPLORE" badge (#dragHint) only when .model-swiper.swiper-initialized is in the DOM
 - [x] Hide "85% LOADING" progress bar (.jcp-pct-loader) only when .model-swiper.swiper-initialized is in the DOM
-- [x] Elements restored when swiper is not active (ternary toggle: display none vs empty)
-- [x] All 152 tests passing (3 new canvas UI hide tests)
+- [x] Elements restored when swiper is not active (body class toggle: jcp-swiper-active)
+- [x] Uses CSS !important via injected <style> tag to override Webflow IX2 animations
+- [x] All 152 tests passing (3 canvas UI hide tests updated)
