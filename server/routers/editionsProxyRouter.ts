@@ -3094,7 +3094,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 return;
               }
 
-              // (swipe guard removed — new swipe approach uses cooldown instead)
+              // On mobile, autoplay is disabled — swipe handles section navigation directly.
+              // Skip auto-advance to prevent interference.
+              if (window.innerWidth <= 768) {
+                prevIdx = getCurrentTabIndex(menu);
+                return;
+              }
 
               if (_advanceLocks[key]) return;
 
@@ -3219,12 +3224,59 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       (function setupMobileSwipe() {
         if (window.innerWidth > 768) return;
 
+        // ── DISABLE WEBFLOW AUTOPLAY ON MOBILE ──
+        // Webflow's tab autoplay uses data-duration-in on .w-tabs elements
+        // and internal setInterval/setTimeout timers. We kill it multiple ways:
+        (function disableWebflowAutoplay() {
+          function killAutoplay() {
+            // 1. Set absurdly high duration on all tab widgets so Webflow's timer never fires
+            var tabWidgets = document.querySelectorAll('.w-tabs, .autoplay-tabs, [data-duration-in]');
+            tabWidgets.forEach(function(el) {
+              el.setAttribute('data-duration-in', '999999999');
+              el.setAttribute('data-duration-out', '0');
+            });
+            // 2. Find Webflow's IX2 / tabs engine timers and neuter them
+            //    Webflow stores autoplay state on .w-tabs elements via jQuery data or internal refs.
+            //    We also override the Webflow.require('tabs') if it exists.
+            if (window.Webflow && window.Webflow.require) {
+              try {
+                var tabsModule = window.Webflow.require('tabs');
+                if (tabsModule && tabsModule.destroy) {
+                  tabsModule.destroy();
+                  console.log('[SWIPE] Webflow tabs module destroyed on mobile');
+                }
+              } catch(e) {
+                // tabs module may not exist, that's fine
+              }
+            }
+            console.log('[SWIPE] Disabled Webflow autoplay on ' + tabWidgets.length + ' tab widgets');
+          }
+          // Run immediately and after Webflow may re-initialize
+          killAutoplay();
+          setTimeout(killAutoplay, 500);
+          setTimeout(killAutoplay, 1500);
+          setTimeout(killAutoplay, 3000);
+          setTimeout(killAutoplay, 5000);
+          // Also run whenever a drawer opens (Webflow may reinit tabs)
+          var wrap = document.getElementById('modelDrawerWrap');
+          if (wrap) {
+            new MutationObserver(function() {
+              if (wrap.classList.contains('is-open')) {
+                setTimeout(killAutoplay, 200);
+                setTimeout(killAutoplay, 800);
+                setTimeout(killAutoplay, 2000);
+              }
+            }).observe(wrap, { attributes: true, attributeFilter: ['class'] });
+          }
+        })();
+
         var SWIPE_THRESHOLD = 50; // px minimum horizontal distance to count as swipe
         var _startX = 0;
         var _startY = 0;
         var _directionLocked = false;
         var _isHorizontal = false;
         var _cooldown = false; // prevents rapid-fire swipes
+        var _touchStartCtx = null; // tab context captured at touchstart
 
         // Helper: find the active tab context (tab links + current index)
         function findActiveTabContext() {
@@ -3305,6 +3357,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           _startY = t.clientY;
           _directionLocked = false;
           _isHorizontal = false;
+          _touchStartCtx = ctx; // capture tab context NOW, before autoplay can change it
+          console.log('[SWIPE] touchstart: captured ctx currentIdx=' + ctx.currentIdx + '/' + ctx.totalTabs);
         }, { passive: true });
 
         document.addEventListener('touchmove', function(e) {
@@ -3344,10 +3398,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           var dx = endX - _startX;
           if (Math.abs(dx) < SWIPE_THRESHOLD) return; // too small, ignore
 
-          var ctx = findActiveTabContext();
+          // Use the context captured at touchstart, NOT the current state
+          // (Webflow autoplay may have moved w--current between touchstart and touchend)
+          var ctx = _touchStartCtx;
+          if (!ctx) {
+            console.log('[SWIPE] no touchStartCtx, falling back to findActiveTabContext');
+            ctx = findActiveTabContext();
+          }
           if (!ctx) return;
 
-          console.log('[SWIPE] dx=' + dx.toFixed(0) + ', currentIdx=' + ctx.currentIdx + '/' + ctx.totalTabs);
+          // Double-check: also get current context to compare
+          var currentCtx = findActiveTabContext();
+          if (currentCtx && currentCtx.currentIdx !== ctx.currentIdx) {
+            console.log('[SWIPE] WARNING: autoplay moved idx from ' + ctx.currentIdx + ' to ' + currentCtx.currentIdx + ' during swipe!');
+          }
+
+          console.log('[SWIPE] dx=' + dx.toFixed(0) + ', using touchStart ctx: currentIdx=' + ctx.currentIdx + '/' + ctx.totalTabs);
 
           // Set cooldown to prevent rapid-fire
           _cooldown = true;

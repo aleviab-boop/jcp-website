@@ -90,4 +90,58 @@ describe('Mobile swipe: Simple gesture detection → click Webflow tab link', ()
     const src = await getRouterSource();
     expect(src).toContain("classList.contains('swiper-button-disabled')");
   });
+
+  it('should capture tab context at touchstart to avoid autoplay race condition', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('_touchStartCtx');
+    expect(src).toContain('_touchStartCtx = ctx');
+  });
+});
+
+describe('Disable Webflow autoplay on mobile', () => {
+  it('should define disableWebflowAutoplay IIFE inside setupMobileSwipe', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('disableWebflowAutoplay');
+  });
+
+  it('should set data-duration-in to 999999999 on all tab widgets', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain("el.setAttribute('data-duration-in', '999999999')");
+  });
+
+  it('should set data-duration-out to 0 on all tab widgets', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain("el.setAttribute('data-duration-out', '0')");
+  });
+
+  it('should target .w-tabs, .autoplay-tabs, and [data-duration-in] elements', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('.w-tabs, .autoplay-tabs, [data-duration-in]');
+  });
+
+  it('should try to destroy Webflow tabs module on mobile', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('tabsModule.destroy');
+    expect(src).toContain('Webflow.require');
+  });
+
+  it('should run killAutoplay multiple times with setTimeout for Webflow re-initialization', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('setTimeout(killAutoplay, 500)');
+    expect(src).toContain('setTimeout(killAutoplay, 1500)');
+    expect(src).toContain('setTimeout(killAutoplay, 3000)');
+  });
+
+  it('should re-run killAutoplay when drawer opens', async () => {
+    const src = await getRouterSource();
+    // The disableWebflowAutoplay function watches for drawer open
+    expect(src).toContain("wrap.classList.contains('is-open')");
+  });
+
+  it('should skip auto-advance MutationObserver on mobile', async () => {
+    const src = await getRouterSource();
+    // The setupAutoAdvance observer should bail out on mobile
+    expect(src).toContain('// On mobile, autoplay is disabled');
+    expect(src).toContain('if (window.innerWidth <= 768)');
+  });
 });

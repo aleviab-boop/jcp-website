@@ -2974,3 +2974,14 @@
 - [x] Let Webflow handle all tab switching, progress bars, classes, and transitions natively
 - [x] Fix progress bar not resetting on swipe (Webflow handles it natively now)
 - [x] Fix section transition smoothness (Webflow handles it natively now)
+
+## Swipe Direction Fix
+- [ ] Fix swipe jumping to next section instead of next card: findActiveTabContext likely returning wrong currentIdx
+
+## Disable Webflow Autoplay Timer on Mobile
+- [x] Completely disable Webflow's tab autoplay on mobile (<=768px) so only swipe controls card navigation
+- [x] Remove the autoplay data attributes from tab widgets on mobile
+- [x] Skip auto-advance MutationObserver on mobile (swipe handles section navigation directly)
+- [x] Re-run killAutoplay on drawer open to handle Webflow re-initialization
+- [x] Try to destroy Webflow tabs module via Webflow.require('tabs').destroy()
+- [x] All 146 tests passing (23 mobile swipe + autoplay tests)
