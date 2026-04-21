@@ -2179,8 +2179,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
 
         // Phase 5: Detect site-loader removal (3D scene fully ready)
+        // Use BOTH class selector AND getElementById — the Webflow element
+        // has class="site-loader" id="siteLoader" and either may be present.
         function checkLoaderGone() {
-          var siteLoader = document.querySelector('.site-loader');
+          var siteLoader = document.querySelector('.site-loader') || document.getElementById('siteLoader');
           if (!siteLoader || siteLoader.classList.contains('hidden') ||
               siteLoader.style.display === 'none' || siteLoader.style.opacity === '0' ||
               getComputedStyle(siteLoader).opacity === '0' ||
@@ -2205,7 +2207,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         // should fire, but if the Promise chain is broken, the loader stays forever.
         // This forces the loader to hide and the percentage to complete.
         setTimeout(function() {
-          var siteLoader = document.querySelector('.site-loader');
+          var siteLoader = document.querySelector('.site-loader') || document.getElementById('siteLoader');
           if (siteLoader && !siteLoader.classList.contains('hidden')) {
             // Force-hide the Webflow site loader
             siteLoader.classList.add('hidden');
@@ -2218,13 +2220,15 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
         }, 12000);
 
-        // Fallback: if after 20s still not done, complete anyway
+        // Fallback: if after 10s still not done, complete anyway.
+        // On mobile the site-loader CSS animation hides after ~4s and the
+        // canvas should be ready within 6-8s. 10s gives enough margin.
         setTimeout(function() {
           if (!done) {
             targetPct = 100;
             clearInterval(pollInterval);
           }
-        }, 20000);
+        }, 10000);
 
         // Start animation loop
         requestAnimationFrame(animate);

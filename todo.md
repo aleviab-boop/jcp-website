@@ -3050,3 +3050,12 @@
 - [x] showPill() in fixDragHintPosition checks body.jcp-drawer-open before showing pill
 - [x] Initial state check uses is-open || is-visible || aria-hidden="false" and calls _jcpToggleOverlays(true)
 - [x] TypeScript 0 errors, all 152 tests passing
+
+## Fix: Percentage loader stuck at 85% (attempt 2 — conservative)
+- [x] Previous fix broke DRAG TO EXPLORE hint — rolled back to 638cdc84
+- [x] Apply MINIMAL changes: only fix loader completion, do NOT touch showPill or _jcpToggleOverlays
+- [x] Fix checkLoaderGone() to use both .site-loader and #siteLoader selectors
+- [x] Reduce fallback timeout from 20s to 10s
+- [x] Safari force-hide also uses both selectors
+- [x] Verified: showPill and _jcpToggleOverlays unchanged, DRAG TO EXPLORE intact
+- [x] All 152 tests passing, TypeScript 0 errors
