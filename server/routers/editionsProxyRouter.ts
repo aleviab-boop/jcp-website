@@ -374,9 +374,9 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         #modelDrawerWrap .tabs-content_wrapper .sound_wrapper {
           order: 2 !important;
         }
-        /* Image wrapper: let Webflow's native 60dvh rule apply.
-           Use overflow:clip (not hidden) to avoid scroll trapping.
-           Remove forced dimensions so Webflow's responsive rules work. */
+        /* Image wrapper: full-width edge-to-edge on mobile.
+           Remove all padding/margins so images fill the entire width,
+           matching the Building Blocks (.is-dif) layout. */
         .tab_img-wrapper {
           width: 100% !important;
           height: 70dvh !important;
@@ -384,6 +384,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           overflow: hidden !important;
           flex: none !important;
           position: relative !important;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+        /* Ensure the parent wrapper also has no side padding */
+        #modelDrawerWrap .tabs-content_wrapper {
+          padding-left: 0 !important;
+          padding-right: 0 !important;
         }
         .tab_text-wrap,
         .tabs-content_wrapper.is-dif .tab_text-wrap {

@@ -3115,3 +3115,9 @@
 - [x] #modelDrawerWrap .tabs-content_wrapper .tab_img-wrapper { order: 1 !important }
 - [x] Works with both flex and grid layouts, no JS dependency
 - [x] All 152 tests passing, TypeScript 0 errors
+
+## Fix: Drawer card images should be full-width edge-to-edge (like Building Blocks)
+- [x] Added padding: 0 !important and margin: 0 !important to .tab_img-wrapper on mobile
+- [x] Added padding-left/right: 0 !important to #modelDrawerWrap .tabs-content_wrapper
+- [x] All drawer card images now match Building Blocks full-width edge-to-edge layout
+- [x] All 152 tests passing, TypeScript 0 errors
