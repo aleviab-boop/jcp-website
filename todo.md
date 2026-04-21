@@ -2938,3 +2938,9 @@
 - [x] Use getBoundingClientRect().width for accurate width on every swipe start
 - [x] translateX on the track: -(currentIndex * containerWidth) + dragDeltaX
 - [x] Fix card being shifted/cut off after swipe
+
+## Hotspot Click Bug (Desktop)
+- [ ] Fix circular pulsing hotspot not responding to clicks on desktop edition page
+
+## Mobile Swipe Debug Logging
+- [x] Add console logs to mobile swipe carousel to debug black screen and card revert issues

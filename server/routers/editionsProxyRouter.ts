@@ -3295,14 +3295,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
         // Activate carousel mode on a .autoplay-tabs element
         function activateCarousel(tabsEl, slideIdx) {
-          if (!tabsEl) return;
+          if (!tabsEl) { console.log('[SWIPE-DEBUG] activateCarousel: tabsEl is null'); return; }
           tabsEl.classList.add('jcp-carousel-active');
           var tabContent = tabsEl.querySelector('.w-tab-content');
-          if (!tabContent) return;
+          if (!tabContent) { console.log('[SWIPE-DEBUG] activateCarousel: no .w-tab-content found'); return; }
 
           var panes = tabContent.querySelectorAll(':scope > .w-tab-pane');
           var count = panes.length;
-          if (count < 2) return;
+          if (count < 2) { console.log('[SWIPE-DEBUG] activateCarousel: only ' + count + ' pane(s), skipping'); return; }
 
           // Initialize section index if not set
           if (sectionIndices[slideIdx] === undefined) {
@@ -3314,6 +3314,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               }
             }
             sectionIndices[slideIdx] = activeIdx;
+            console.log('[SWIPE-DEBUG] activateCarousel: initialized sectionIndices[' + slideIdx + '] = ' + activeIdx);
           }
 
           // Get accurate container width via getBoundingClientRect
@@ -3322,6 +3323,21 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           tabContent.style.transition = 'none';
           tabContent.style.transform = 'translateX(' + (-(idx * containerW)) + 'px)';
 
+          // Log pane details for debugging black screen
+          console.log('[SWIPE-DEBUG] activateCarousel: slideIdx=' + slideIdx + ', idx=' + idx + ', containerW=' + containerW.toFixed(1) + ', paneCount=' + count);
+          for (var p = 0; p < panes.length; p++) {
+            var pane = panes[p];
+            var paneRect = pane.getBoundingClientRect();
+            var children = pane.children;
+            var firstChild = children.length > 0 ? children[0] : null;
+            var hasImages = pane.querySelectorAll('img').length;
+            var hasLottie = pane.querySelectorAll('lottie-player, [data-w-id]').length;
+            var computedDisplay = window.getComputedStyle(pane).display;
+            var computedVisibility = window.getComputedStyle(pane).visibility;
+            var computedOpacity = window.getComputedStyle(pane).opacity;
+            console.log('[SWIPE-DEBUG]   pane[' + p + ']: ' + paneRect.width.toFixed(0) + 'x' + paneRect.height.toFixed(0) + ', display=' + computedDisplay + ', visibility=' + computedVisibility + ', opacity=' + computedOpacity + ', children=' + children.length + ', imgs=' + hasImages + ', lottie=' + hasLottie + ', firstChild=' + (firstChild ? firstChild.tagName + '.' + (firstChild.className || '').substring(0,40) : 'none') + ', classes=' + pane.className.substring(0,60));
+          }
+
           // Sync the w--current class on tab links
           syncTabLinks(tabsEl, idx);
         }
@@ -3329,6 +3345,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         // Deactivate carousel mode
         function deactivateCarousel(tabsEl) {
           if (!tabsEl) return;
+          console.log('[SWIPE-DEBUG] deactivateCarousel: removing jcp-carousel-active');
           tabsEl.classList.remove('jcp-carousel-active');
           var tabContent = tabsEl.querySelector('.w-tab-content');
           if (tabContent) {
@@ -3340,6 +3357,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         // Sync the w--current class on tab links and w--tab-active on panes
         function syncTabLinks(tabsEl, idx) {
           if (!tabsEl) return;
+          console.log('[SWIPE-DEBUG] syncTabLinks: setting active idx=' + idx);
           var tabMenu = tabsEl.querySelector('.w-tab-menu');
           if (!tabMenu) return;
           var links = tabMenu.querySelectorAll('.w-tab-link');
@@ -3368,13 +3386,15 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
         // Snap to a specific card index with animation
         function snapTo(tabContent, idx, slideIdx, totalCards) {
-          if (!tabContent) return;
+          if (!tabContent) { console.log('[SWIPE-DEBUG] snapTo: tabContent is null'); return; }
           _animating = true;
           sectionIndices[slideIdx] = idx;
           // Recalculate width for accurate snap
           var containerW = tabContent.getBoundingClientRect().width;
+          var translateVal = -(idx * containerW);
           tabContent.style.transition = SNAP_EASING;
-          tabContent.style.transform = 'translateX(' + (-(idx * containerW)) + 'px)';
+          tabContent.style.transform = 'translateX(' + translateVal + 'px)';
+          console.log('[SWIPE-DEBUG] snapTo: idx=' + idx + ', slideIdx=' + slideIdx + ', containerW=' + containerW.toFixed(1) + ', translateX=' + translateVal.toFixed(1) + ', totalCards=' + totalCards);
 
           // Sync tab links
           var tabsEl = tabContent.closest('.autoplay-tabs');
@@ -3384,6 +3404,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           setTimeout(function() {
             if (tabContent) tabContent.style.transition = 'none';
             _animating = false;
+            console.log('[SWIPE-DEBUG] snapTo: animation complete, _animating=false');
           }, ANIM_DURATION + 50);
         }
 
@@ -3395,7 +3416,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (!activeDrawer) return;
           var nextBtn = activeDrawer.querySelector('.my-next');
           if (nextBtn && !nextBtn.classList.contains('swiper-button-disabled')) {
+            console.log('[SWIPE-DEBUG] goNextSection: clicking .my-next');
             nextBtn.click();
+          } else {
+            console.log('[SWIPE-DEBUG] goNextSection: .my-next not found or disabled');
           }
         }
 
@@ -3407,7 +3431,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (!activeDrawer) return;
           var prevBtn = activeDrawer.querySelector('.my-prev');
           if (prevBtn && !prevBtn.classList.contains('swiper-button-disabled')) {
+            console.log('[SWIPE-DEBUG] goPrevSection: clicking .my-prev');
             prevBtn.click();
+          } else {
+            console.log('[SWIPE-DEBUG] goPrevSection: .my-prev not found or disabled');
           }
         }
 
@@ -3415,26 +3442,26 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
         document.addEventListener('touchstart', function(e) {
           if (window.innerWidth > 768) return;
-          if (_animating) return;
+          if (_animating) { console.log('[SWIPE-DEBUG] touchstart: blocked by _animating=true'); return; }
 
           // Only activate inside an open drawer
           var drawerWrap = document.getElementById('modelDrawerWrap');
           if (!drawerWrap || !drawerWrap.classList.contains('is-open')) return;
 
           var swiperEl = findActiveSwiper();
-          if (!swiperEl) return;
+          if (!swiperEl) { console.log('[SWIPE-DEBUG] touchstart: no active swiper found'); return; }
 
           var activeSlide = getActiveSlide(swiperEl);
-          if (!activeSlide) return;
+          if (!activeSlide) { console.log('[SWIPE-DEBUG] touchstart: no active slide found'); return; }
 
           var tabsEl = activeSlide.querySelector('.autoplay-tabs');
-          if (!tabsEl) return;
+          if (!tabsEl) { console.log('[SWIPE-DEBUG] touchstart: no .autoplay-tabs found in active slide'); return; }
 
           var tabContent = tabsEl.querySelector('.w-tab-content');
-          if (!tabContent) return;
+          if (!tabContent) { console.log('[SWIPE-DEBUG] touchstart: no .w-tab-content found'); return; }
 
           var panes = tabContent.querySelectorAll(':scope > .w-tab-pane');
-          if (panes.length < 2) return;
+          if (panes.length < 2) { console.log('[SWIPE-DEBUG] touchstart: only ' + panes.length + ' pane(s), skipping'); return; }
 
           var t = e.touches[0];
           if (!t) return;
@@ -3450,6 +3477,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           // CRITICAL: Recalculate container width on every swipe start
           // using getBoundingClientRect for accuracy
           _containerWidth = tabContent.getBoundingClientRect().width;
+
+          console.log('[SWIPE-DEBUG] touchstart: slideIdx=' + _activeSlideIdx + ', cardCount=' + _cardCount + ', containerWidth=' + _containerWidth.toFixed(1) + ', currentSectionIdx=' + (sectionIndices[_activeSlideIdx] || 0) + ', startX=' + _startX.toFixed(1));
 
           // Activate carousel mode on this slide
           activateCarousel(tabsEl, _activeSlideIdx);
@@ -3495,50 +3524,69 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           var dragDelta = _currentX - _startX;
 
           // Add resistance at edges
+          var atEdge = false;
           if ((currentIdx === 0 && dragDelta > 0) ||
               (currentIdx === _cardCount - 1 && dragDelta < 0)) {
             dragDelta = dragDelta * 0.3; // Rubber-band effect
+            atEdge = true;
           }
 
+          var finalTranslate = baseOffset + dragDelta;
           _activeTabContent.style.transition = 'none';
-          _activeTabContent.style.transform = 'translateX(' + (baseOffset + dragDelta) + 'px)';
+          _activeTabContent.style.transform = 'translateX(' + finalTranslate + 'px)';
+
+          // Throttled logging (every 10th move)
+          if (!window._swipeLogCount) window._swipeLogCount = 0;
+          window._swipeLogCount++;
+          if (window._swipeLogCount % 10 === 0) {
+            console.log('[SWIPE-DEBUG] touchmove: currentIdx=' + currentIdx + ', baseOffset=' + baseOffset.toFixed(1) + ', dragDelta=' + dragDelta.toFixed(1) + ', finalTranslate=' + finalTranslate.toFixed(1) + ', atEdge=' + atEdge + ', containerW=' + _containerWidth.toFixed(1));
+          }
 
         }, { passive: false });
 
         function handleTouchEnd(e) {
           if (window.innerWidth > 768) return;
           if (!_activeTabContent || !_isDragging) {
+            console.log('[SWIPE-DEBUG] touchend: early exit, _activeTabContent=' + !!_activeTabContent + ', _isDragging=' + _isDragging);
             _activeTabContent = null;
             _isDragging = false;
             return;
           }
 
+          window._swipeLogCount = 0; // reset throttle counter
           var dx = _currentX - _startX;
           var currentIdx = sectionIndices[_activeSlideIdx] || 0;
           var threshold = _containerWidth * SNAP_THRESHOLD;
+
+          console.log('[SWIPE-DEBUG] touchend: dx=' + dx.toFixed(1) + ', currentIdx=' + currentIdx + ', threshold=' + threshold.toFixed(1) + ', cardCount=' + _cardCount + ', slideIdx=' + _activeSlideIdx + ', containerW=' + _containerWidth.toFixed(1));
 
           if (Math.abs(dx) > threshold) {
             if (dx < 0) {
               // Swipe LEFT → next card
               if (currentIdx < _cardCount - 1) {
+                console.log('[SWIPE-DEBUG] touchend: DECISION → snap to NEXT card idx=' + (currentIdx + 1));
                 snapTo(_activeTabContent, currentIdx + 1, _activeSlideIdx, _cardCount);
               } else {
                 // Last card → snap back then go to next sub-section
+                console.log('[SWIPE-DEBUG] touchend: DECISION → at LAST card, snap back + goNextSection');
                 snapTo(_activeTabContent, currentIdx, _activeSlideIdx, _cardCount);
                 setTimeout(goNextSection, 100);
               }
             } else {
               // Swipe RIGHT → previous card
               if (currentIdx > 0) {
+                console.log('[SWIPE-DEBUG] touchend: DECISION → snap to PREV card idx=' + (currentIdx - 1));
                 snapTo(_activeTabContent, currentIdx - 1, _activeSlideIdx, _cardCount);
               } else {
                 // First card → snap back then go to previous sub-section
+                console.log('[SWIPE-DEBUG] touchend: DECISION → at FIRST card, snap back + goPrevSection');
                 snapTo(_activeTabContent, currentIdx, _activeSlideIdx, _cardCount);
                 setTimeout(goPrevSection, 100);
               }
             }
           } else {
             // Didn't pass threshold → snap back
+            console.log('[SWIPE-DEBUG] touchend: DECISION → below threshold, snap BACK to idx=' + currentIdx);
             snapTo(_activeTabContent, currentIdx, _activeSlideIdx, _cardCount);
           }
 
@@ -3552,15 +3600,17 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         // ── DRAWER/SLIDE CHANGE OBSERVER ──
         function onSlideChange() {
           var swiperEl = findActiveSwiper();
-          if (!swiperEl) return;
+          if (!swiperEl) { console.log('[SWIPE-DEBUG] onSlideChange: no active swiper'); return; }
           var activeSlide = getActiveSlide(swiperEl);
-          if (!activeSlide) return;
+          if (!activeSlide) { console.log('[SWIPE-DEBUG] onSlideChange: no active slide'); return; }
 
           // Deactivate carousel on all other slides
           var allTabs = document.querySelectorAll('.autoplay-tabs.jcp-carousel-active');
+          var deactivatedCount = 0;
           allTabs.forEach(function(t) {
             if (!activeSlide.contains(t)) {
               deactivateCarousel(t);
+              deactivatedCount++;
             }
           });
 
@@ -3568,7 +3618,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           var tabsEl = activeSlide.querySelector('.autoplay-tabs');
           if (tabsEl) {
             var slideIdx = getSlideIndex(swiperEl);
+            console.log('[SWIPE-DEBUG] onSlideChange: activating carousel on slideIdx=' + slideIdx + ', deactivated ' + deactivatedCount + ' others');
             activateCarousel(tabsEl, slideIdx);
+          } else {
+            console.log('[SWIPE-DEBUG] onSlideChange: no .autoplay-tabs in active slide');
           }
         }
 
@@ -3579,6 +3632,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           modals.forEach(function(m) {
             new MutationObserver(function() {
               if (m.classList.contains('is-active')) {
+                console.log('[SWIPE-DEBUG] OBSERVER: modal became active, resetting sectionIndices');
                 sectionIndices = {};
                 setTimeout(onSlideChange, 300);
                 setTimeout(onSlideChange, 800);
@@ -3588,10 +3642,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
           new MutationObserver(function() {
             if (drawerWrap.classList.contains('is-open')) {
+              console.log('[SWIPE-DEBUG] OBSERVER: drawer opened, resetting sectionIndices');
               sectionIndices = {};
               setTimeout(onSlideChange, 300);
               setTimeout(onSlideChange, 800);
             } else {
+              console.log('[SWIPE-DEBUG] OBSERVER: drawer closed, deactivating all carousels');
               var allTabs = document.querySelectorAll('.autoplay-tabs.jcp-carousel-active');
               allTabs.forEach(function(t) { deactivateCarousel(t); });
               sectionIndices = {};
