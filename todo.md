@@ -2840,4 +2840,11 @@
 - [x] Verified: pill roundRect(515, 1034, 250, 36) + fillText("◂", "DRAG TO EXPLORE", "▸") all detected
 - [x] Mobile only (≤991px): `if (window.innerWidth >= 992) return` guard — desktop unaffected
 - [x] All 123 tests passing, TypeScript 0 errors
+- [x] Checkpoint saved (cf1a85ef)
+
+## Bug Fix: DRAG TO EXPLORE pill moving OTHER elements too (Apr 21)
+- [x] roundRect detection too broad — catches scrolling ticker text boxes and nav elements, not just the pill
+- [x] Fix: TEXT-FIRST detection — only "DRAG TO EXPLORE" text triggers shift, roundRect matched by learned Y position
+- [x] Only shift draws that are part of the pill (roundRect at pillY + "DRAG TO EXPLORE" + arrows ◂ ▸)
+- [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved

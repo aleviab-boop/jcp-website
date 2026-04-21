@@ -2839,14 +2839,15 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         observer.observe(drawerWrap, { attributes: true, attributeFilter: ['class'] });
       })();
 
-      // ── FIX: Reposition "DRAG TO EXPLORE" to top on mobile ──
-      // The drawDragHint function in jscanvas.js positions the pill at the bottom.
-      // We monkey-patch the canvas context to intercept roundRect + fillText calls
-      // and shift the Y position to the top on mobile devices.
-      // Retries every 500ms until canvas is found, and re-patches if canvas is recreated.
+      // ── FIX: Reposition "DRAG TO EXPLORE" pill to top on mobile ──
+      // Strategy: TEXT-FIRST detection. We ONLY shift draws that are part of
+      // the drag hint pill. The draw sequence is:
+      //   1. roundRect (pill background) → 2. fillText("◂") → 3. fillText("DRAG TO EXPLORE") → 4. fillText("▸")
+      // We record the last roundRect call, then when we see "DRAG TO EXPLORE"
+      // in fillText, we know the preceding roundRect was the pill background.
+      // On subsequent frames, we use the known pill Y to identify and shift it.
       (function fixDragHintPosition() {
         if (window.innerWidth >= 992) return; // Desktop: leave at bottom
-        var _patched = false;
         var TARGET_Y = 60; // Top area, below nav icons
 
         function patchCanvas() {
@@ -2854,49 +2855,84 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (!canvas) return false;
           var ctx = canvas.getContext('2d');
           if (!ctx) return false;
-          if (ctx._dragHintPatched) return true; // Already patched this context
+          if (ctx._dragHintPatched) return true;
           ctx._dragHintPatched = true;
 
           var origFillText = ctx.fillText.bind(ctx);
           var origRoundRect = ctx.roundRect ? ctx.roundRect.bind(ctx) : null;
-          var inDragHint = false;
+          var origStrokeText = ctx.strokeText ? ctx.strokeText.bind(ctx) : null;
+
+          // Known pill Y position (learned from first detection)
+          var pillY = -1;
+          var pillH = -1;
           var yShift = 0;
+
+          // Buffer: remember the last roundRect call so we can replay it shifted
+          var lastRR = null;
+          // Flag: are we currently in the pill draw sequence?
+          var shiftActive = false;
 
           if (origRoundRect) {
             ctx.roundRect = function(x, y, w, h, r) {
-              // Detect the drag hint pill: near bottom of canvas, reasonable pill dimensions
-              // Widened range to catch variations (with/without arrows)
-              if (w >= 150 && w <= 400 && h >= 20 && h <= 50 && y > canvas.height * 0.4) {
-                inDragHint = true;
+              // If we already know the pill Y, check if this roundRect matches it
+              if (pillY > 0 && Math.abs(y - pillY) < 5 && Math.abs(h - pillH) < 5) {
+                shiftActive = true;
                 yShift = -(y - TARGET_Y);
                 return origRoundRect(x, y + yShift, w, h, r);
               }
-              inDragHint = false;
-              yShift = 0;
+              // Otherwise, buffer this call (might be the pill, we'll know when fillText fires)
+              shiftActive = false;
+              lastRR = { x: x, y: y, w: w, h: h, r: r };
               return origRoundRect(x, y, w, h, r);
             };
           }
 
+          // The draw sequence each frame is:
+          //   roundRect(pill bg) → fill() → fillText("◂") → fillText("DRAG TO EXPLORE") → fillText("▸")
+          // Problem: ◂ comes BEFORE "DRAG TO EXPLORE", so we can't know it's the pill yet.
+          // Solution: On first frame, we learn pillY from the "DRAG TO EXPLORE" text position.
+          // On subsequent frames, we recognize the pill roundRect by its Y and shift everything.
+          // For the very first frame, the pill bg + ◂ won't be shifted (acceptable — it's one frame).
+
           ctx.fillText = function(text, x, y) {
-            // Fallback: if roundRect didn't catch it, detect by text content
-            if (!inDragHint && typeof text === 'string' && y > canvas.height * 0.4) {
-              if ((text.indexOf('DRAG') !== -1 && text.indexOf('EXPLORE') !== -1) ||
-                  text === '\u25C2' || text === '\u25B8') {
-                inDragHint = true;
-                yShift = -(y - TARGET_Y - 10);
+            var str = typeof text === 'string' ? text : '';
+
+            // Detect "DRAG TO EXPLORE" text — confirms we're in the pill
+            if (str.indexOf('DRAG') !== -1 && str.indexOf('EXPLORE') !== -1 && y > canvas.height * 0.3) {
+              // Learn pill position from this text's Y
+              if (pillY < 0) {
+                pillY = y;
+                // Also learn from the buffered roundRect
+                if (lastRR && lastRR.y > canvas.height * 0.3) {
+                  pillY = lastRR.y;
+                  pillH = lastRR.h;
+                }
               }
-            }
-            if (inDragHint && yShift !== 0) {
+              yShift = -(y - TARGET_Y - 10);
+              shiftActive = true;
               return origFillText(text, x, y + yShift);
             }
+
+            // Arrow characters (◂ ▸) — shift if we're in the pill sequence OR near known pill Y
+            if ((str === '\u25C2' || str === '\u25B8') && y > canvas.height * 0.3) {
+              if (shiftActive && yShift !== 0) {
+                // Already confirmed pill this frame
+                if (str === '\u25B8') shiftActive = false; // ▸ is the last element
+                return origFillText(text, x, y + yShift);
+              }
+              if (pillY > 0 && Math.abs(y - (pillY + (pillH > 0 ? pillH/2 + 4 : 18))) < 10) {
+                // Near known pill text Y — this is the left arrow before confirmation
+                yShift = -(y - TARGET_Y - 10);
+                return origFillText(text, x, y + yShift);
+              }
+            }
+
             return origFillText(text, x, y);
           };
 
-          // Also patch strokeText if used for the arrows
-          var origStrokeText = ctx.strokeText ? ctx.strokeText.bind(ctx) : null;
           if (origStrokeText) {
             ctx.strokeText = function(text, x, y) {
-              if (inDragHint && yShift !== 0) {
+              if (shiftActive && yShift !== 0) {
                 return origStrokeText(text, x, y + yShift);
               }
               return origStrokeText(text, x, y);
@@ -2917,7 +2953,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }, 500);
         }
 
-        // Also watch for canvas recreation (Webflow may rebuild it)
+        // Watch for canvas recreation
         var observer = new MutationObserver(function(mutations) {
           mutations.forEach(function(m) {
             m.addedNodes.forEach(function(node) {
