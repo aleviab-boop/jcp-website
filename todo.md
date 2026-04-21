@@ -3142,3 +3142,11 @@
 - [x] Prevent default hideDrawer() and instead trigger backBtn.click() → zoomOut()
 - [x] Desktop behavior completely unchanged (interceptor skipped when width > 991)
 - [x] All 152 tests passing, TypeScript 0 errors
+
+## Feature: Cache-busting for updated CSS/JS
+- [x] All 3 route handlers already had Cache-Control: no-cache, no-store, must-revalidate
+- [x] Added Pragma: no-cache, Expires: 0, Surrogate-Control: no-store for older browsers/CDN edge caches
+- [x] Reduced server-side in-memory cache TTL from 30 min to 5 min
+- [x] Added POST /api/editions-proxy/flush-cache endpoint to manually clear server cache
+- [x] Exported flushEditionsCache() function for programmatic cache clearing
+- [x] All 152 tests passing, TypeScript 0 errors

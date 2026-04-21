@@ -30,7 +30,7 @@ const EDITION_MAP: Record<string, string> = {
 
 // Simple in-memory cache to avoid hitting Webflow on every request
 const cache: Record<string, { html: string; timestamp: number }> = {};
-const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
+const CACHE_TTL = 5 * 60 * 1000; // 5 minutes (short TTL to serve fresh content quickly after updates)
 
 /**
  * Rewrite internal Webflow links to ABSOLUTE proxy URLs.
@@ -3943,9 +3943,24 @@ export function warmEditionsCache() {
   }
 }
 
+/** Flush the in-memory editions cache so the next request fetches fresh HTML from Webflow */
+export function flushEditionsCache() {
+  const keys = Object.keys(cache);
+  keys.forEach((k) => delete cache[k]);
+  return keys.length;
+}
+
 export function registerEditionsProxyRoutes(app: Router) {
-  // ─── Direct edition routes (no iframe, no React SPA overhead) ───────────
-  // These serve the Webflow proxy HTML directly as full pages.
+  // ─── Cache flush endpoint ─────────────────────────────────────────────────────
+  // POST /api/editions-proxy/flush-cache to clear the server-side cache
+  // so the next visitor gets fresh content from Webflow
+  app.post("/api/editions-proxy/flush-cache", (req: Request, res: Response) => {
+    const flushed = flushEditionsCache();
+    console.log(`[EditionsProxy] Cache flushed: ${flushed} entries cleared`);
+    res.json({ success: true, flushed });
+  });
+
+  // ─── Direct edition routes (no iframe, no React SPA overhead) ───────────── // These serve the Webflow proxy HTML directly as full pages.
   // When users navigate to /editions/2026, they get the Webflow content
   // without any React app wrapper or iframe — single rendering pipeline.
   app.get("/editions/:year(\\d{4})", async (req: Request, res: Response) => {
@@ -3962,6 +3977,9 @@ export function registerEditionsProxyRoutes(app: Router) {
       const html = await fetchWebflowPage(webflowPath, origin);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.setHeader("Pragma", "no-cache");
+      res.setHeader("Expires", "0");
+      res.setHeader("Surrogate-Control", "no-store");
       res.send(html);
     } catch (error: any) {
       console.error(`[EditionsDirect] Error fetching ${year}:`, error.message);
@@ -3984,6 +4002,9 @@ export function registerEditionsProxyRoutes(app: Router) {
       const html = await fetchWebflowPage(webflowPath, origin);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.setHeader("Pragma", "no-cache");
+      res.setHeader("Expires", "0");
+      res.setHeader("Surrogate-Control", "no-store");
       res.removeHeader("X-Frame-Options");
       res.send(html);
     } catch (error: any) {
@@ -4007,6 +4028,9 @@ export function registerEditionsProxyRoutes(app: Router) {
       const html = await fetchWebflowPage(webflowPath, origin);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.setHeader("Pragma", "no-cache");
+      res.setHeader("Expires", "0");
+      res.setHeader("Surrogate-Control", "no-store");
       res.removeHeader("X-Frame-Options");
       res.send(html);
     } catch (error: any) {
