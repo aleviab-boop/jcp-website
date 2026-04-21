@@ -3223,60 +3223,117 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         // Helper: find the active tab context (tab links + current index)
         function findActiveTabContext() {
           var swiperEls = document.querySelectorAll('.model-swiper');
+          console.log('[SWIPE][findCtx] Found ' + swiperEls.length + ' .model-swiper elements');
           for (var i = 0; i < swiperEls.length; i++) {
             var el = swiperEls[i];
             var drawer = el.closest('.model-drawer-wrap') || el.closest('.model-drawer') || el.closest('[class*="drawer"]');
             if (drawer) {
               var style = window.getComputedStyle(drawer);
-              if (style.display === 'none' || style.visibility === 'hidden') continue;
-            }
-            if (el.offsetParent !== null && el.swiper) {
-              var activeSlide = el.querySelector('.swiper-slide-active');
-              if (!activeSlide) continue;
-              var tabMenu = activeSlide.querySelector('.w-tab-menu');
-              if (!tabMenu) continue;
-              var links = tabMenu.querySelectorAll('.w-tab-link');
-              if (links.length < 2) continue; // single-card section, no swipe needed
-              var currentIdx = -1;
-              for (var j = 0; j < links.length; j++) {
-                if (links[j].classList.contains('w--current')) { currentIdx = j; break; }
+              if (style.display === 'none' || style.visibility === 'hidden') {
+                console.log('[SWIPE][findCtx] swiper[' + i + '] skipped: drawer hidden (display=' + style.display + ', visibility=' + style.visibility + ')');
+                continue;
               }
-              if (currentIdx === -1) currentIdx = 0;
-              return {
-                swiperEl: el,
-                activeSlide: activeSlide,
-                links: links,
-                currentIdx: currentIdx,
-                totalTabs: links.length
-              };
             }
+            if (el.offsetParent === null) {
+              console.log('[SWIPE][findCtx] swiper[' + i + '] skipped: offsetParent is null');
+              continue;
+            }
+            if (!el.swiper) {
+              console.log('[SWIPE][findCtx] swiper[' + i + '] skipped: no .swiper property');
+              continue;
+            }
+
+            // Log ALL slides in this swiper (subsections)
+            var allSlides = el.querySelectorAll('.swiper-slide');
+            console.log('[SWIPE][findCtx] swiper[' + i + '] has ' + allSlides.length + ' slides (subsections):');
+            for (var s = 0; s < allSlides.length; s++) {
+              var slide = allSlides[s];
+              var isActive = slide.classList.contains('swiper-slide-active');
+              var slideHeading = slide.querySelector('h3, h4, .heading, [class*="heading"]');
+              var slideName = slideHeading ? slideHeading.textContent.trim().substring(0, 50) : '(no heading)';
+              var slideTabMenu = slide.querySelector('.w-tab-menu');
+              var slideLinks = slideTabMenu ? slideTabMenu.querySelectorAll('.w-tab-link') : [];
+              var slideCurrentCard = -1;
+              var cardNames = [];
+              for (var k = 0; k < slideLinks.length; k++) {
+                var linkText = slideLinks[k].textContent.trim().substring(0, 30);
+                var isCurrent = slideLinks[k].classList.contains('w--current');
+                cardNames.push((isCurrent ? '*' : '') + linkText + (isCurrent ? '*' : ''));
+                if (isCurrent) slideCurrentCard = k;
+              }
+              console.log('[SWIPE][findCtx]   slide[' + s + ']' + (isActive ? ' [ACTIVE]' : '') + ': "' + slideName + '" | cards: ' + slideLinks.length + ' | currentCard: ' + slideCurrentCard + ' | names: [' + cardNames.join(', ') + ']');
+            }
+
+            var activeSlide = el.querySelector('.swiper-slide-active');
+            if (!activeSlide) {
+              console.log('[SWIPE][findCtx] swiper[' + i + '] skipped: no .swiper-slide-active found');
+              continue;
+            }
+            var tabMenu = activeSlide.querySelector('.w-tab-menu');
+            if (!tabMenu) {
+              console.log('[SWIPE][findCtx] swiper[' + i + '] skipped: active slide has no .w-tab-menu');
+              continue;
+            }
+            var links = tabMenu.querySelectorAll('.w-tab-link');
+            if (links.length < 1) {
+              console.log('[SWIPE][findCtx] swiper[' + i + '] skipped: active slide has 0 tab links');
+              continue;
+            }
+            var currentIdx = -1;
+            for (var j = 0; j < links.length; j++) {
+              if (links[j].classList.contains('w--current')) { currentIdx = j; break; }
+            }
+            if (currentIdx === -1) {
+              console.log('[SWIPE][findCtx] WARNING: no w--current found among ' + links.length + ' links, defaulting to 0');
+              currentIdx = 0;
+            }
+            var activeHeading = activeSlide.querySelector('h3, h4, .heading, [class*="heading"]');
+            var activeName = activeHeading ? activeHeading.textContent.trim().substring(0, 50) : '(no heading)';
+            console.log('[SWIPE][findCtx] RESULT: subsection="' + activeName + '" currentCard=' + currentIdx + '/' + links.length + ' cardText="' + links[currentIdx].textContent.trim().substring(0, 30) + '"');
+            return {
+              swiperEl: el,
+              activeSlide: activeSlide,
+              links: links,
+              currentIdx: currentIdx,
+              totalTabs: links.length,
+              subsectionName: activeName
+            };
           }
+          console.log('[SWIPE][findCtx] RESULT: null (no valid swiper found)');
           return null;
         }
 
         // Navigate to next sub-section
         function goNextSection() {
           var drawerWrap = document.getElementById('modelDrawerWrap');
-          if (!drawerWrap) return;
+          if (!drawerWrap) { console.log('[SWIPE][goNext] no drawerWrap'); return; }
           var activeDrawer = drawerWrap.querySelector('.modal-wrapper.is-active');
-          if (!activeDrawer) return;
+          if (!activeDrawer) { console.log('[SWIPE][goNext] no .modal-wrapper.is-active'); return; }
           var nextBtn = activeDrawer.querySelector('.my-next');
-          if (nextBtn && !nextBtn.classList.contains('swiper-button-disabled')) {
-            console.log('[SWIPE] goNextSection');
+          var isDisabled = nextBtn ? nextBtn.classList.contains('swiper-button-disabled') : true;
+          console.log('[SWIPE][goNext] nextBtn found=' + !!nextBtn + ' disabled=' + isDisabled);
+          if (nextBtn && !isDisabled) {
+            console.log('[SWIPE][goNext] CLICKING next subsection button');
             nextBtn.click();
+          } else {
+            console.log('[SWIPE][goNext] cannot advance: no button or disabled');
           }
         }
 
         // Navigate to previous sub-section
         function goPrevSection() {
           var drawerWrap = document.getElementById('modelDrawerWrap');
-          if (!drawerWrap) return;
+          if (!drawerWrap) { console.log('[SWIPE][goPrev] no drawerWrap'); return; }
           var activeDrawer = drawerWrap.querySelector('.modal-wrapper.is-active');
-          if (!activeDrawer) return;
+          if (!activeDrawer) { console.log('[SWIPE][goPrev] no .modal-wrapper.is-active'); return; }
           var prevBtn = activeDrawer.querySelector('.my-prev');
-          if (prevBtn && !prevBtn.classList.contains('swiper-button-disabled')) {
-            console.log('[SWIPE] goPrevSection');
+          var isDisabled = prevBtn ? prevBtn.classList.contains('swiper-button-disabled') : true;
+          console.log('[SWIPE][goPrev] prevBtn found=' + !!prevBtn + ' disabled=' + isDisabled);
+          if (prevBtn && !isDisabled) {
+            console.log('[SWIPE][goPrev] CLICKING prev subsection button');
             prevBtn.click();
+          } else {
+            console.log('[SWIPE][goPrev] cannot go back: no button or disabled');
           }
         }
 
@@ -3290,7 +3347,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (!drawerWrap || !drawerWrap.classList.contains('is-open')) return;
 
           var ctx = findActiveTabContext();
-          if (!ctx) return; // no multi-card section active
+          if (!ctx) {
+            console.log('[SWIPE] touchstart: no ctx found, clearing stale _touchStartCtx');
+            _touchStartCtx = null;
+            return;
+          }
 
           var t = e.touches[0];
           if (!t) return;
@@ -3300,7 +3361,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           _directionLocked = false;
           _isHorizontal = false;
           _touchStartCtx = ctx; // capture tab context NOW, before autoplay can change it
-          console.log('[SWIPE] touchstart: captured ctx currentIdx=' + ctx.currentIdx + '/' + ctx.totalTabs);
+          console.log('[SWIPE] touchstart: subsection="' + (ctx.subsectionName || '?') + '" currentCard=' + ctx.currentIdx + '/' + ctx.totalTabs + ' startX=' + _startX.toFixed(0));
         }, { passive: true });
 
         document.addEventListener('touchmove', function(e) {
@@ -3360,7 +3421,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             console.log('[SWIPE] WARNING: autoplay moved idx from ' + ctx.currentIdx + ' to ' + currentCtx.currentIdx + ' during swipe!');
           }
 
-          console.log('[SWIPE] dx=' + dx.toFixed(0) + ', using touchStart ctx: currentIdx=' + ctx.currentIdx + '/' + ctx.totalTabs);
+          console.log('[SWIPE] touchend ACTION: subsection="' + (ctx.subsectionName || '?') + '" currentCard=' + ctx.currentIdx + '/' + ctx.totalTabs + ' dx=' + dx.toFixed(0));
 
           // Set cooldown to prevent rapid-fire
           _cooldown = true;
@@ -3369,21 +3430,23 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (dx < 0) {
             // Swipe LEFT → next card
             if (ctx.currentIdx < ctx.totalTabs - 1) {
-              console.log('[SWIPE] clicking NEXT tab link idx=' + (ctx.currentIdx + 1));
-              ctx.links[ctx.currentIdx + 1].click();
+              var nextLink = ctx.links[ctx.currentIdx + 1];
+              console.log('[SWIPE] → NEXT CARD: clicking tab link[' + (ctx.currentIdx + 1) + '] text="' + nextLink.textContent.trim().substring(0, 30) + '"');
+              nextLink.click();
             } else {
               // Last card → go to next sub-section
-              console.log('[SWIPE] at last card, going to next section');
+              console.log('[SWIPE] → LAST CARD in subsection, advancing to NEXT SUBSECTION');
               goNextSection();
             }
           } else {
             // Swipe RIGHT → previous card
             if (ctx.currentIdx > 0) {
-              console.log('[SWIPE] clicking PREV tab link idx=' + (ctx.currentIdx - 1));
-              ctx.links[ctx.currentIdx - 1].click();
+              var prevLink = ctx.links[ctx.currentIdx - 1];
+              console.log('[SWIPE] → PREV CARD: clicking tab link[' + (ctx.currentIdx - 1) + '] text="' + prevLink.textContent.trim().substring(0, 30) + '"');
+              prevLink.click();
             } else {
               // First card → go to previous sub-section
-              console.log('[SWIPE] at first card, going to prev section');
+              console.log('[SWIPE] → FIRST CARD in subsection, going to PREV SUBSECTION');
               goPrevSection();
             }
           }

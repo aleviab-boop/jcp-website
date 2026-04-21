@@ -3006,3 +3006,9 @@
 - [x] Remove tap-to-advance handlers on all devices (not just mobile <=768px)
 - [x] Make _jcpHandleTap a complete no-op
 - [x] Verified desktop (>991px) is unaffected — static images never injected on desktop
+
+## Fix: Swipe jumps to next subsection instead of next card
+- [x] findActiveTabContext returns wrong context — fixed: allow single-card subsections (links.length < 1 instead of < 2)
+- [x] Swipe navigates between cards within the same subsection correctly
+- [x] Advances to next subsection only when on the last card of current subsection
+- [x] Clear stale _touchStartCtx when touchstart finds no context (prevents double-skip bug)

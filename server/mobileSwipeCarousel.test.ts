@@ -61,10 +61,12 @@ describe('Mobile swipe: Simple gesture detection → click Webflow tab link', ()
 
   it('should click the next/prev .w-tab-link on swipe', async () => {
     const src = await getRouterSource();
-    // On swipe left, click the next tab link
-    expect(src).toContain('ctx.links[ctx.currentIdx + 1].click()');
-    // On swipe right, click the previous tab link
-    expect(src).toContain('ctx.links[ctx.currentIdx - 1].click()');
+    // On swipe left, click the next tab link (stored in nextLink variable)
+    expect(src).toContain('nextLink.click()');
+    expect(src).toContain('ctx.links[ctx.currentIdx + 1]');
+    // On swipe right, click the previous tab link (stored in prevLink variable)
+    expect(src).toContain('prevLink.click()');
+    expect(src).toContain('ctx.links[ctx.currentIdx - 1]');
   });
 
   it('should navigate to next/prev sub-section at boundaries', async () => {
@@ -80,10 +82,10 @@ describe('Mobile swipe: Simple gesture detection → click Webflow tab link', ()
     expect(src).toContain('_cooldown');
   });
 
-  it('should skip single-card sections (no swipe needed)', async () => {
+  it('should handle single-card sections (swipe advances to next/prev subsection)', async () => {
     const src = await getRouterSource();
-    // findActiveTabContext should skip sections with < 2 tab links
-    expect(src).toContain('links.length < 2');
+    // findActiveTabContext should skip sections with 0 tab links but allow 1-card sections
+    expect(src).toContain('links.length < 1');
   });
 
   it('should check for disabled swiper buttons before section navigation', async () => {
