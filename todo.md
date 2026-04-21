@@ -3076,3 +3076,13 @@
 - [x] Pill: uses setProperty('display', 'none', 'important') when drawer is open
 - [x] _jcpToggleOverlays: skips loader if it already has jcp-pct-hidden class
 - [x] All 152 tests passing, TypeScript 0 errors
+
+## Fix: DRAG TO EXPLORE pill + loader still visible during drawer (attempt 4 — enforcer approach)
+- [x] Root cause: showPill() used setProperty('display','block','important') which overrode CSS !important
+- [x] Root cause: watchModalWrappers polled every 1s and called _jcpToggleOverlays(false) re-showing pill
+- [x] Fix: Replaced watchModalWrappers with enforceOverlayVisibility() — 200ms poll, single source of truth
+- [x] Fix: showPill() no longer sets display at all — only appends pill to DOM
+- [x] Fix: enforceOverlayVisibility checks drawerWrap.classList for is-open/is-visible and aria-hidden
+- [x] Fix: Uses setProperty('display','none','important') to force-hide when drawer is open
+- [x] Fix: _jcpToggleOverlays kept as fast-path for MutationObserver, enforcer overrides every 200ms
+- [x] All 152 tests passing, TypeScript 0 errors

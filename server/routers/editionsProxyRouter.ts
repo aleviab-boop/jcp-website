@@ -2772,44 +2772,85 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       })();
 
       // ── Helper: Toggle overlay elements (drag hint + loader) visibility ──
+      // NOTE: enforceOverlayVisibility() is the primary visibility controller (200ms poll).
+      // This helper is kept for the fixDrawerClose MutationObserver to call as a
+      // fast-path response to drawer state changes (before the next 200ms tick).
       function _jcpToggleOverlays(hide) {
         var dragHint = document.getElementById('jcp-drag-hint');
         var loader = document.querySelector('.jcp-pct-loader');
-        if (dragHint) dragHint.style.setProperty('display', hide ? 'none' : 'block', 'important');
-        // Only toggle loader if it hasn't been completed (removed from DOM or has jcp-pct-hidden)
+        if (dragHint) {
+          if (hide) {
+            dragHint.style.setProperty('display', 'none', 'important');
+          } else if (dragHint.parentNode) {
+            dragHint.style.setProperty('display', 'block', 'important');
+          }
+        }
         if (loader && !loader.classList.contains('jcp-pct-hidden')) {
-          loader.style.setProperty('display', hide ? 'none' : '', 'important');
+          if (hide) {
+            loader.style.setProperty('display', 'none', 'important');
+          } else {
+            loader.style.removeProperty('display');
+          }
         }
       }
 
-      // ── Secondary overlay watcher: detect drawer open via .modal-wrapper.is-active ──
-      // This catches cases where is-open class isn't on #modelDrawerWrap
-      (function watchModalWrappers() {
-        function checkActive() {
-          var active = document.querySelector('.modal-wrapper.is-active');
+      // ── CONTINUOUS overlay visibility enforcer ──
+      // Polls every 200ms to check drawer state and force-hide/show overlays.
+      // This is the single source of truth for overlay visibility — it overrides
+      // any stale inline styles set by showPill() or other code.
+      (function enforceOverlayVisibility() {
+        function isDrawerOpen() {
           var drawerWrap = document.getElementById('modelDrawerWrap');
-          // Drawer is showing content if a modal-wrapper is active AND drawerWrap is visible
-          var isShowing = active && drawerWrap && (
-            drawerWrap.classList.contains('is-open') ||
-            drawerWrap.classList.contains('is-visible') ||
-            drawerWrap.getAttribute('aria-hidden') === 'false' ||
-            getComputedStyle(drawerWrap).display !== 'none'
-          );
-          _jcpToggleOverlays(!!isShowing);
-          if (isShowing) {
+          if (!drawerWrap) return false;
+          return drawerWrap.classList.contains('is-open') ||
+                 drawerWrap.classList.contains('is-visible') ||
+                 drawerWrap.getAttribute('aria-hidden') === 'false';
+        }
+
+        function enforce() {
+          var open = isDrawerOpen();
+          var pill = document.getElementById('jcp-drag-hint');
+          var loader = document.querySelector('.jcp-pct-loader');
+
+          // Toggle body class for CSS rules
+          if (open) {
             document.body.classList.add('jcp-drawer-open');
+          } else {
+            document.body.classList.remove('jcp-drawer-open');
+          }
+
+          // Force pill visibility via inline !important (overrides everything)
+          if (pill) {
+            if (open) {
+              pill.style.setProperty('display', 'none', 'important');
+            } else {
+              // Only show if pill was previously set up (has parentNode)
+              if (pill.parentNode) {
+                pill.style.setProperty('display', 'block', 'important');
+              }
+            }
+          }
+
+          // Force loader visibility (only if not completed)
+          if (loader && !loader.classList.contains('jcp-pct-hidden')) {
+            if (open) {
+              loader.style.setProperty('display', 'none', 'important');
+            } else {
+              loader.style.removeProperty('display');
+            }
           }
         }
-        // Poll periodically as a fallback
-        setInterval(checkActive, 1000);
-        // Also run on DOMContentLoaded and after delays
+
+        // Run every 200ms — fast enough to catch drawer open/close transitions
+        setInterval(enforce, 200);
+        // Also run immediately and after common delays
+        enforce();
         if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', checkActive);
-        } else {
-          checkActive();
+          document.addEventListener('DOMContentLoaded', enforce);
         }
-        setTimeout(checkActive, 2000);
-        setTimeout(checkActive, 5000);
+        setTimeout(enforce, 500);
+        setTimeout(enforce, 1000);
+        setTimeout(enforce, 2000);
       })();
 
       // ── FIX: Drawer close behavior ──
@@ -2937,28 +2978,18 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           'border:1px solid rgba(255,255,255,0.15);white-space:nowrap;' +
           'display:none;text-align:center;';
 
-        // Show the pill once the canvas is loaded
+        // Append the pill to the DOM once the canvas is loaded.
+        // Visibility is managed entirely by enforceOverlayVisibility() (200ms poll).
+        // This function ONLY handles DOM insertion — never sets display.
         function showPill() {
           var canvas = document.getElementById('mainCanvas');
           if (!canvas) return false;
           // Only show after loading is done (canvas has content)
           if (canvas.width < 100) return false;
-          if (!pill.parentNode) document.body.appendChild(pill);
-          // Check ALL drawer-open indicators before showing.
-          // The drawer can be open via body class, drawerWrap classes, or aria-hidden.
-          var drawerOpen = document.body.classList.contains('jcp-drawer-open');
-          if (!drawerOpen) {
-            var drawerWrap = document.getElementById('modelDrawerWrap');
-            if (drawerWrap) {
-              drawerOpen = drawerWrap.classList.contains('is-open') ||
-                           drawerWrap.classList.contains('is-visible') ||
-                           drawerWrap.getAttribute('aria-hidden') === 'false';
-            }
-          }
-          if (drawerOpen) {
-            pill.style.setProperty('display', 'none', 'important');
-          } else {
-            pill.style.setProperty('display', 'block', 'important');
+          if (!pill.parentNode) {
+            document.body.appendChild(pill);
+            // The pill starts with display:none in its cssText.
+            // enforceOverlayVisibility() will set it to block if drawer is closed.
           }
           return true;
         }
