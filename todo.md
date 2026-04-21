@@ -2958,3 +2958,15 @@
 - [x] Keyboard arrow handler uses _jcpSwitchTab on mobile
 - [x] All tab link .click() calls on mobile now routed through _jcpSwitchTab
 - [x] Desktop completely unaffected — all guards check window.innerWidth > 991
+
+## Feature: Real drag-to-swipe carousel (FINAL implementation)
+- [ ] Build translateX-based swipe carousel for mobile drawer cards
+- [ ] Cards follow finger in real-time during swipe (no transition while touching)
+- [ ] On release: snap to next/prev card if swiped >20% width, else snap back
+- [ ] Snap animation: transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94)
+- [ ] Use touchstart/touchmove/touchend/touchcancel events
+- [ ] preventDefault on touchmove to stop page scroll during horizontal swipe
+- [ ] touch-action: pan-y on card container
+- [ ] Only activate on screens <= 768px
+- [ ] No scroll-snap, no library, no breaking Webflow classes
+- [ ] Remove all previous swipe/tap attempts
