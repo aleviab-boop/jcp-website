@@ -363,6 +363,17 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           flex-flow: column !important;
           height: auto !important;
         }
+        /* PURE CSS: Force text on top, image on bottom on all mobile sizes.
+           Works with both flex and grid layouts. */
+        #modelDrawerWrap .tabs-content_wrapper .tab_text-wrap {
+          order: -1 !important;
+        }
+        #modelDrawerWrap .tabs-content_wrapper .tab_img-wrapper {
+          order: 1 !important;
+        }
+        #modelDrawerWrap .tabs-content_wrapper .sound_wrapper {
+          order: 2 !important;
+        }
         /* Image wrapper: let Webflow's native 60dvh rule apply.
            Use overflow:clip (not hidden) to avoid scroll trapping.
            Remove forced dimensions so Webflow's responsive rules work. */
@@ -774,6 +785,19 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           display: flex !important;
           flex-direction: column !important;
           flex-flow: column nowrap !important;
+        }
+        /* PURE CSS: Force text on top, image on bottom.
+           CSS order works with both flex and grid layouts.
+           This replaces the JS _jcpFixLayout approach which wasn't executing on mobile. */
+        #modelDrawerWrap .tabs-content_wrapper .tab_text-wrap {
+          order: -1 !important;
+        }
+        #modelDrawerWrap .tabs-content_wrapper .tab_img-wrapper {
+          order: 1 !important;
+        }
+        /* Also handle sound-wrapper if present */
+        #modelDrawerWrap .tabs-content_wrapper .sound_wrapper {
+          order: 2 !important;
         }
         .tab_img-wrapper {
           height: 45dvh !important;

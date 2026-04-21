@@ -3102,3 +3102,16 @@
 - [x] Uses animation-fill-mode: forwards to keep final state (hidden)
 - [x] No JavaScript dependency at all — CSS guarantees the loader disappears
 - [x] All 152 tests passing, TypeScript 0 errors
+
+## Fix: Storefront drawer API-First Tool & No Code Tool showing Lottie/video instead of static images
+- [ ] Cards showing original Webflow Lottie/video content (pink Commerce API mockup) instead of static PNGs
+- [ ] Check injectStorefrontStaticImages function to see which cards it targets
+- [ ] Fix image injection for API-First Tool and No Code Tool cards
+
+## Fix: API-First Tool & No Code Tool cards — image on top, text below (should be reversed)
+- [x] Root cause: JS _jcpFixLayout wasn't executing on mobile (same as pill/loader)
+- [x] Fix: Pure CSS order properties in both 991px and 479px media queries
+- [x] #modelDrawerWrap .tabs-content_wrapper .tab_text-wrap { order: -1 !important }
+- [x] #modelDrawerWrap .tabs-content_wrapper .tab_img-wrapper { order: 1 !important }
+- [x] Works with both flex and grid layouts, no JS dependency
+- [x] All 152 tests passing, TypeScript 0 errors
