@@ -2963,3 +2963,14 @@
 - [x] Fix dx accumulation bug: touchend dx exceeds screen width (529px, 599px on 430px screen)
 - [x] Fix goNextSection race condition: swiper slide changes during active swipe causing context switch
 - [x] Fix missing touchend between consecutive touchstarts
+
+## Black Screen Fix v2 — Add w--tab-active to all panes
+- [ ] Add w--tab-active class to ALL panes when carousel activates so content renders
+- [ ] Remove extra w--tab-active classes on deactivation, restoring only the correct one
+
+## Complete Swipe Rebuild — Work WITH Webflow
+- [x] Remove entire translateX carousel system (CSS + JS IIFE)
+- [x] Replace with simple swipe-gesture-to-click: detect horizontal swipe, click the correct w-tab-link
+- [x] Let Webflow handle all tab switching, progress bars, classes, and transitions natively
+- [x] Fix progress bar not resetting on swipe (Webflow handles it natively now)
+- [x] Fix section transition smoothness (Webflow handles it natively now)

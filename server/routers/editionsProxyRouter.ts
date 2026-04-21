@@ -953,44 +953,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         will-change: color, opacity;
       }
 
-      /* ── MOBILE SWIPE CAROUSEL: card-track structure ── */
-      /* When JS adds .jcp-carousel-active to .autoplay-tabs, the .w-tab-content
-         becomes the overflow:hidden container and its children (.w-tab-pane) become
-         flex items in a row. translateX is applied to .w-tab-content itself as the track.
-         Structure: .w-tab-content (container+track, overflow:hidden, display:flex)
-                      → .w-tab-pane (card, width:100%, flex-shrink:0) */
+      /* ── MOBILE SWIPE: touch-action for swipe gesture detection ── */
       @media screen and (max-width: 768px) {
-        .autoplay-tabs.jcp-carousel-active > .w-tab-content {
-          display: flex !important;
-          flex-direction: row !important;
-          flex-wrap: nowrap !important;
-          overflow: hidden !important;
-          position: relative !important;
-          width: 100% !important;
-          will-change: transform !important;
-        }
-        .autoplay-tabs.jcp-carousel-active > .w-tab-content > .w-tab-pane,
-        .autoplay-tabs.jcp-carousel-active > .w-tab-content > .w-tab-pane:not(.w--tab-active) {
-          display: block !important;
-          visibility: visible !important;
-          opacity: 1 !important;
-          width: 100% !important;
-          flex: 0 0 100% !important;
-          min-width: 0 !important;
-          height: auto !important;
-          overflow: visible !important;
-          position: relative !important;
-          /* Kill Webflow tram transitions on panes when carousel is active */
-          transition: none !important;
-          /* Prevent Webflow from collapsing inactive panes */
-          content-visibility: visible !important;
-          contain-intrinsic-size: auto !important;
-        }
-        /* Tab menu (bottom dots) stays visible */
-        .autoplay-tabs.jcp-carousel-active > .tabs-menu-10 {
-          flex-shrink: 0 !important;
-          position: relative !important;
-          z-index: 10 !important;
+        .autoplay-tabs > .w-tab-content {
+          touch-action: pan-y !important;
         }
       }
 
@@ -3047,8 +3013,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
       // ── GLOBAL SWIPE FLAG ──
       // When true, the mobile swipe carousel is actively being used.
-      // AutoAdvance and Webflow autoplay should be suppressed.
-      window._jcpSwipeActive = false;
+      // (swipe flag removed — new swipe approach uses cooldown instead)
 
       // AUTO-ADVANCE SUB-SECTIONS: When autoplay wraps from last tab
       // back to first tab, click .my-next to go to the next sub-section.
@@ -3129,11 +3094,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 return;
               }
 
-              // SWIPE GUARD: Skip auto-advance when user is swiping
-              if (window._jcpSwipeActive) {
-                prevIdx = getCurrentTabIndex(menu);
-                return;
-              }
+              // (swipe guard removed — new swipe approach uses cooldown instead)
 
               if (_advanceLocks[key]) return;
 
@@ -3251,39 +3212,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
       }, true);
 
-      // ── MOBILE SWIPE CAROUSEL: card-track translateX carousel ──
-      // On mobile (<=768px), converts each .autoplay-tabs into a horizontal
-      // carousel: .w-tab-content = container+track (overflow:hidden, display:flex),
-      // .w-tab-pane = cards (width:100%, flex-shrink:0).
-      // translateX on the track = -(currentIndex * containerWidth) + dragDeltaX.
-      // containerWidth is recalculated via getBoundingClientRect() on every swipe start.
+      // ── MOBILE SWIPE: Simple gesture detection → click Webflow tab link ──
+      // On mobile (<=768px), detects horizontal swipe gestures and clicks
+      // the next/prev .w-tab-link. Webflow handles all tab switching,
+      // progress bars, classes, and transitions natively. No translateX.
       (function setupMobileSwipe() {
         if (window.innerWidth > 768) return;
 
-        var SNAP_THRESHOLD = 0.20; // 20% of container width
-        var ANIM_DURATION = 350; // ms
-        var SNAP_EASING = 'transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-
-        // Per-section state: sectionIndices[slideIdx] = currentCardIndex
-        var sectionIndices = {};
-
-        // Touch state
+        var SWIPE_THRESHOLD = 50; // px minimum horizontal distance to count as swipe
         var _startX = 0;
         var _startY = 0;
-        var _currentX = 0;
-        var _isDragging = false;
         var _directionLocked = false;
         var _isHorizontal = false;
-        var _activeTabContent = null; // the .w-tab-content (track) being swiped
-        var _activeSlideIdx = -1;
-        var _containerWidth = 0; // recalculated via getBoundingClientRect on every swipe start
-        var _cardCount = 0;
-        var _animating = false;
-        var _pendingCleanup = false; // blocks new touchstarts during cleanup
-        var _sectionNavInProgress = false; // blocks during goNextSection/goPrevSection
+        var _cooldown = false; // prevents rapid-fire swipes
 
-        // Helper: find the currently visible model-swiper
-        function findActiveSwiper() {
+        // Helper: find the active tab context (tab links + current index)
+        function findActiveTabContext() {
           var swiperEls = document.querySelectorAll('.model-swiper');
           for (var i = 0; i < swiperEls.length; i++) {
             var el = swiperEls[i];
@@ -3292,243 +3236,28 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               var style = window.getComputedStyle(drawer);
               if (style.display === 'none' || style.visibility === 'hidden') continue;
             }
-            if (el.offsetParent !== null && el.swiper) return el;
+            if (el.offsetParent !== null && el.swiper) {
+              var activeSlide = el.querySelector('.swiper-slide-active');
+              if (!activeSlide) continue;
+              var tabMenu = activeSlide.querySelector('.w-tab-menu');
+              if (!tabMenu) continue;
+              var links = tabMenu.querySelectorAll('.w-tab-link');
+              if (links.length < 2) continue; // single-card section, no swipe needed
+              var currentIdx = -1;
+              for (var j = 0; j < links.length; j++) {
+                if (links[j].classList.contains('w--current')) { currentIdx = j; break; }
+              }
+              if (currentIdx === -1) currentIdx = 0;
+              return {
+                swiperEl: el,
+                activeSlide: activeSlide,
+                links: links,
+                currentIdx: currentIdx,
+                totalTabs: links.length
+              };
+            }
           }
           return null;
-        }
-
-        // Helper: get the slide index within the swiper
-        function getSlideIndex(swiperEl) {
-          if (swiperEl && swiperEl.swiper) return swiperEl.swiper.activeIndex;
-          return -1;
-        }
-
-        // Helper: get the active swiper slide element
-        function getActiveSlide(swiperEl) {
-          return swiperEl ? swiperEl.querySelector('.swiper-slide-active') : null;
-        }
-
-        // Activate carousel mode on a .autoplay-tabs element
-        function activateCarousel(tabsEl, slideIdx) {
-          if (!tabsEl) { console.log('[SWIPE-DEBUG] activateCarousel: tabsEl is null'); return; }
-          tabsEl.classList.add('jcp-carousel-active');
-          var tabContent = tabsEl.querySelector('.w-tab-content');
-          if (!tabContent) { console.log('[SWIPE-DEBUG] activateCarousel: no .w-tab-content found'); return; }
-
-          var panes = tabContent.querySelectorAll(':scope > .w-tab-pane');
-          var count = panes.length;
-          if (count < 2) { console.log('[SWIPE-DEBUG] activateCarousel: only ' + count + ' pane(s), skipping'); return; }
-
-          // Initialize section index if not set
-          if (sectionIndices[slideIdx] === undefined) {
-            var activeIdx = 0;
-            for (var i = 0; i < panes.length; i++) {
-              if (panes[i].classList.contains('w--tab-active')) {
-                activeIdx = i;
-                break;
-              }
-            }
-            sectionIndices[slideIdx] = activeIdx;
-            console.log('[SWIPE-DEBUG] activateCarousel: initialized sectionIndices[' + slideIdx + '] = ' + activeIdx);
-          }
-
-          // Get accurate container width via getBoundingClientRect
-          var containerW = tabContent.getBoundingClientRect().width;
-          var idx = sectionIndices[slideIdx];
-          tabContent.style.transition = 'none';
-          tabContent.style.transform = 'translateX(' + (-(idx * containerW)) + 'px)';
-
-          // Log pane details for debugging black screen
-          console.log('[SWIPE-DEBUG] activateCarousel: slideIdx=' + slideIdx + ', idx=' + idx + ', containerW=' + containerW.toFixed(1) + ', paneCount=' + count);
-          for (var p = 0; p < panes.length; p++) {
-            var pane = panes[p];
-            var paneRect = pane.getBoundingClientRect();
-            var children = pane.children;
-            var firstChild = children.length > 0 ? children[0] : null;
-            var hasImages = pane.querySelectorAll('img').length;
-            var hasLottie = pane.querySelectorAll('lottie-player, [data-w-id]').length;
-            var computedDisplay = window.getComputedStyle(pane).display;
-            var computedVisibility = window.getComputedStyle(pane).visibility;
-            var computedOpacity = window.getComputedStyle(pane).opacity;
-            console.log('[SWIPE-DEBUG]   pane[' + p + ']: ' + paneRect.width.toFixed(0) + 'x' + paneRect.height.toFixed(0) + ', display=' + computedDisplay + ', visibility=' + computedVisibility + ', opacity=' + computedOpacity + ', children=' + children.length + ', imgs=' + hasImages + ', lottie=' + hasLottie + ', firstChild=' + (firstChild ? firstChild.tagName + '.' + (firstChild.className || '').substring(0,40) : 'none') + ', classes=' + pane.className.substring(0,60));
-          }
-
-          // Sync the w--current class on tab links
-          syncTabLinks(tabsEl, idx);
-
-          // ── CRITICAL: Initialize Lotties and videos in all panes ──
-          // When carousel activates, all panes become display:block via CSS.
-          // But Lotties in inactive panes were skipped by initLottie() because
-          // they were display:none when the drawer opened. Now they're visible,
-          // so we need to initialize them.
-          for (var q = 0; q < panes.length; q++) {
-            var paneEl = panes[q];
-            // Initialize skipped Lotties
-            var lotties = paneEl.querySelectorAll('[data-animation-type="lottie"][data-deferred-src]');
-            lotties.forEach(function(l) {
-              if (!l._jcpLottieInit) {
-                // The element is now visible because of jcp-carousel-active CSS
-                // Force-clear the skipped flag and try init
-                l._jcpLottieSkipped = false;
-                if (window.lottie) {
-                  var src = l.getAttribute('data-deferred-src');
-                  if (src) {
-                    l.setAttribute('data-src', src);
-                    l._jcpLottieInit = true;
-                    try {
-                      var inst = window.lottie.loadAnimation({
-                        container: l,
-                        renderer: l.getAttribute('data-renderer') || 'svg',
-                        loop: l.getAttribute('data-loop') !== '0',
-                        autoplay: true,
-                        path: src
-                      });
-                      l._lottie = inst;
-                      l._jcpLottieInstance = inst;
-                      console.log('[SWIPE-DEBUG] activateCarousel: initialized Lottie in pane[' + q + '], src=' + src.substring(src.lastIndexOf('/') + 1));
-                    } catch(e) {
-                      l.setAttribute('data-autoplay', '1');
-                    }
-                  }
-                }
-              } else if (l._jcpLottieInstance && l._jcpLottieInstance.isPaused) {
-                // Already initialized but paused — resume it
-                l._jcpLottieInstance.play();
-                console.log('[SWIPE-DEBUG] activateCarousel: resumed paused Lottie in pane[' + q + ']');
-              }
-            });
-
-            // Play paused videos in all panes
-            var videos = paneEl.querySelectorAll('video');
-            videos.forEach(function(v) {
-              if (v.paused && (v.hasAttribute('autoplay') || v.autoplay)) {
-                v.play().catch(function() {});
-              }
-              // Also load lazy videos
-              if (v.hasAttribute('data-lazy-src')) {
-                v.src = v.getAttribute('data-lazy-src');
-                v.removeAttribute('data-lazy-src');
-                v.load();
-                v.play().catch(function() {});
-              }
-            });
-          }
-        }
-
-        // Deactivate carousel mode
-        function deactivateCarousel(tabsEl) {
-          if (!tabsEl) return;
-          console.log('[SWIPE-DEBUG] deactivateCarousel: removing jcp-carousel-active');
-
-          // Before removing carousel class, sync Webflow classes to match
-          // the current carousel position so Webflow picks up where we left off
-          var swiperEl = findActiveSwiper();
-          var slideIdx = swiperEl ? getSlideIndex(swiperEl) : 0;
-          var currentIdx = sectionIndices[slideIdx] || 0;
-
-          // Remove carousel class FIRST so syncTabLinks does the full Webflow sync
-          tabsEl.classList.remove('jcp-carousel-active');
-
-          // Now do the full Webflow class handoff
-          syncTabLinks(tabsEl, currentIdx);
-
-          // Reset dot opacity styles
-          var tabMenu = tabsEl.querySelector('.w-tab-menu');
-          if (tabMenu) {
-            var links = tabMenu.querySelectorAll('.w-tab-link');
-            for (var i = 0; i < links.length; i++) {
-              links[i].style.opacity = '';
-              links[i].removeAttribute('data-jcp-active');
-            }
-          }
-
-          var tabContent = tabsEl.querySelector('.w-tab-content');
-          if (tabContent) {
-            tabContent.style.transform = '';
-            tabContent.style.transition = '';
-          }
-        }
-
-        // Sync the w--current class on tab links and w--tab-active on panes
-        // IMPORTANT: When carousel is active, we do NOT touch Webflow classes
-        // to prevent Webflow's internal JS from fighting our translateX.
-        // We only update classes when deactivating the carousel (for Webflow handoff).
-        function syncTabLinks(tabsEl, idx) {
-          if (!tabsEl) return;
-          console.log('[SWIPE-DEBUG] syncTabLinks: setting active idx=' + idx);
-
-          // When carousel is active, do NOT change Webflow classes.
-          // Changing w--current / w--tab-active triggers Webflow's tram engine
-          // which fights our translateX positioning and causes the jerk.
-          // Only update the visual dot indicators (via a data attribute).
-          if (tabsEl.classList.contains('jcp-carousel-active')) {
-            // Update dot indicators only (visual feedback without triggering Webflow)
-            var tabMenu = tabsEl.querySelector('.w-tab-menu');
-            if (tabMenu) {
-              var links = tabMenu.querySelectorAll('.w-tab-link');
-              for (var i = 0; i < links.length; i++) {
-                if (i === idx) {
-                  links[i].setAttribute('data-jcp-active', 'true');
-                  links[i].style.opacity = '1';
-                } else {
-                  links[i].removeAttribute('data-jcp-active');
-                  links[i].style.opacity = '0.4';
-                }
-              }
-            }
-            console.log('[SWIPE-DEBUG] syncTabLinks: carousel active, skipped Webflow class changes');
-            return;
-          }
-
-          // Carousel NOT active: do the full Webflow class sync (for handoff)
-          var tabMenu = tabsEl.querySelector('.w-tab-menu');
-          if (!tabMenu) return;
-          var links = tabMenu.querySelectorAll('.w-tab-link');
-          for (var i = 0; i < links.length; i++) {
-            if (i === idx) {
-              links[i].classList.add('w--current');
-              links[i].setAttribute('aria-selected', 'true');
-            } else {
-              links[i].classList.remove('w--current');
-              links[i].setAttribute('aria-selected', 'false');
-            }
-          }
-          // Also sync pane active class
-          var tabContent = tabsEl.querySelector('.w-tab-content');
-          if (tabContent) {
-            var panes = tabContent.querySelectorAll(':scope > .w-tab-pane');
-            for (var j = 0; j < panes.length; j++) {
-              if (j === idx) {
-                panes[j].classList.add('w--tab-active');
-              } else {
-                panes[j].classList.remove('w--tab-active');
-              }
-            }
-          }
-        }
-
-        // Snap to a specific card index with animation
-        function snapTo(tabContent, idx, slideIdx, totalCards) {
-          if (!tabContent) { console.log('[SWIPE-DEBUG] snapTo: tabContent is null'); return; }
-          _animating = true;
-          sectionIndices[slideIdx] = idx;
-          // Recalculate width for accurate snap
-          var containerW = tabContent.getBoundingClientRect().width;
-          var translateVal = -(idx * containerW);
-          tabContent.style.transition = SNAP_EASING;
-          tabContent.style.transform = 'translateX(' + translateVal + 'px)';
-          console.log('[SWIPE-DEBUG] snapTo: idx=' + idx + ', slideIdx=' + slideIdx + ', containerW=' + containerW.toFixed(1) + ', translateX=' + translateVal.toFixed(1) + ', totalCards=' + totalCards);
-
-          // Sync tab links
-          var tabsEl = tabContent.closest('.autoplay-tabs');
-          syncTabLinks(tabsEl, idx);
-
-          // Clear transition after animation completes
-          setTimeout(function() {
-            if (tabContent) tabContent.style.transition = 'none';
-            _animating = false;
-            console.log('[SWIPE-DEBUG] snapTo: animation complete, _animating=false');
-          }, ANIM_DURATION + 50);
         }
 
         // Navigate to next sub-section
@@ -3539,10 +3268,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (!activeDrawer) return;
           var nextBtn = activeDrawer.querySelector('.my-next');
           if (nextBtn && !nextBtn.classList.contains('swiper-button-disabled')) {
-            console.log('[SWIPE-DEBUG] goNextSection: clicking .my-next');
+            console.log('[SWIPE] goNextSection');
             nextBtn.click();
-          } else {
-            console.log('[SWIPE-DEBUG] goNextSection: .my-next not found or disabled');
           }
         }
 
@@ -3554,339 +3281,106 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (!activeDrawer) return;
           var prevBtn = activeDrawer.querySelector('.my-prev');
           if (prevBtn && !prevBtn.classList.contains('swiper-button-disabled')) {
-            console.log('[SWIPE-DEBUG] goPrevSection: clicking .my-prev');
+            console.log('[SWIPE] goPrevSection');
             prevBtn.click();
-          } else {
-            console.log('[SWIPE-DEBUG] goPrevSection: .my-prev not found or disabled');
           }
         }
 
         // ── TOUCH HANDLERS ──
-
         document.addEventListener('touchstart', function(e) {
           if (window.innerWidth > 768) return;
-          if (_animating) { console.log('[SWIPE-DEBUG] touchstart: blocked by _animating=true'); return; }
-          if (_pendingCleanup) { console.log('[SWIPE-DEBUG] touchstart: blocked by _pendingCleanup=true'); return; }
-          if (_sectionNavInProgress) { console.log('[SWIPE-DEBUG] touchstart: blocked by _sectionNavInProgress=true'); return; }
+          if (_cooldown) return;
 
           // Only activate inside an open drawer
           var drawerWrap = document.getElementById('modelDrawerWrap');
           if (!drawerWrap || !drawerWrap.classList.contains('is-open')) return;
 
-          var swiperEl = findActiveSwiper();
-          if (!swiperEl) { console.log('[SWIPE-DEBUG] touchstart: no active swiper found'); return; }
-
-          var activeSlide = getActiveSlide(swiperEl);
-          if (!activeSlide) { console.log('[SWIPE-DEBUG] touchstart: no active slide found'); return; }
-
-          var tabsEl = activeSlide.querySelector('.autoplay-tabs');
-          if (!tabsEl) { console.log('[SWIPE-DEBUG] touchstart: no .autoplay-tabs found in active slide'); return; }
-
-          var tabContent = tabsEl.querySelector('.w-tab-content');
-          if (!tabContent) { console.log('[SWIPE-DEBUG] touchstart: no .w-tab-content found'); return; }
-
-          var panes = tabContent.querySelectorAll(':scope > .w-tab-pane');
-          if (panes.length < 2) { console.log('[SWIPE-DEBUG] touchstart: only ' + panes.length + ' pane(s), skipping'); return; }
+          var ctx = findActiveTabContext();
+          if (!ctx) return; // no multi-card section active
 
           var t = e.touches[0];
           if (!t) return;
 
           _startX = t.clientX;
           _startY = t.clientY;
-          _currentX = t.clientX;
-          _isDragging = false;
           _directionLocked = false;
           _isHorizontal = false;
-          _activeSlideIdx = getSlideIndex(swiperEl);
-          _cardCount = panes.length;
-          // CRITICAL: Recalculate container width on every swipe start
-          // using getBoundingClientRect for accuracy
-          _containerWidth = tabContent.getBoundingClientRect().width;
-
-          console.log('[SWIPE-DEBUG] touchstart: slideIdx=' + _activeSlideIdx + ', cardCount=' + _cardCount + ', containerWidth=' + _containerWidth.toFixed(1) + ', currentSectionIdx=' + (sectionIndices[_activeSlideIdx] || 0) + ', startX=' + _startX.toFixed(1));
-
-          // SET SWIPE FLAG: Suppress autoplay and auto-advance during touch
-          window._jcpSwipeActive = true;
-
-          // Pause Webflow's built-in tab autoplay by stopping the timer
-          // Webflow uses window.Webflow to manage tab autoplay
-          // We stop it by triggering a fake interaction that pauses the autoplay
-          try {
-            var tabWidget = tabsEl.closest('[data-duration-in]') || tabsEl;
-            // Store original durations to restore later
-            if (!tabWidget._jcpOrigDurationIn) {
-              tabWidget._jcpOrigDurationIn = tabWidget.getAttribute('data-duration-in');
-              tabWidget._jcpOrigDurationOut = tabWidget.getAttribute('data-duration-out');
-            }
-            // Set very long durations to effectively pause autoplay
-            tabWidget.setAttribute('data-duration-in', '999999');
-            tabWidget.setAttribute('data-duration-out', '999999');
-            console.log('[SWIPE-DEBUG] touchstart: paused Webflow autoplay');
-          } catch(e) {}
-
-          // Activate carousel mode on this slide
-          activateCarousel(tabsEl, _activeSlideIdx);
-          _activeTabContent = tabContent;
-
         }, { passive: true });
 
         document.addEventListener('touchmove', function(e) {
           if (window.innerWidth > 768) return;
-          if (_animating) return;
-          if (!_activeTabContent) return;
+          if (_cooldown) return;
+          if (_directionLocked && !_isHorizontal) return; // vertical scroll, ignore
 
           var t = e.touches[0];
           if (!t) return;
 
-          // Use clientX directly from the touch event, not _currentX
           var dx = t.clientX - _startX;
           var dy = t.clientY - _startY;
 
-          // Lock direction on first significant movement
           if (!_directionLocked) {
-            var absDx = Math.abs(dx);
-            var absDy = Math.abs(dy);
-            if (absDx < 5 && absDy < 5) return;
+            if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; // not enough movement
             _directionLocked = true;
-            _isHorizontal = absDx > absDy;
+            _isHorizontal = Math.abs(dx) > Math.abs(dy);
           }
 
-          if (!_isHorizontal) {
-            // Vertical scroll — let the browser handle it, tear down
-            _activeTabContent = null;
-            return;
+          if (_isHorizontal) {
+            e.preventDefault(); // prevent vertical scroll during horizontal swipe
           }
-
-          // Horizontal swipe — prevent vertical scrolling
-          e.preventDefault();
-          _isDragging = true;
-          _currentX = t.clientX; // Track latest position for touchend
-
-          // Calculate the translateX offset:
-          // translateX(-(currentIndex * containerWidth) + dragDeltaX)
-          var currentIdx = sectionIndices[_activeSlideIdx] || 0;
-          var baseOffset = -(currentIdx * _containerWidth);
-          var dragDelta = t.clientX - _startX; // Use touch event directly, not stale _currentX
-
-          // Add resistance at edges
-          var atEdge = false;
-          if ((currentIdx === 0 && dragDelta > 0) ||
-              (currentIdx === _cardCount - 1 && dragDelta < 0)) {
-            dragDelta = dragDelta * 0.3; // Rubber-band effect
-            atEdge = true;
-          }
-
-          var finalTranslate = baseOffset + dragDelta;
-          _activeTabContent.style.transition = 'none';
-          _activeTabContent.style.transform = 'translateX(' + finalTranslate + 'px)';
-
-          // Throttled logging (every 10th move)
-          if (!window._swipeLogCount) window._swipeLogCount = 0;
-          window._swipeLogCount++;
-          if (window._swipeLogCount % 10 === 0) {
-            console.log('[SWIPE-DEBUG] touchmove: currentIdx=' + currentIdx + ', baseOffset=' + baseOffset.toFixed(1) + ', dragDelta=' + dragDelta.toFixed(1) + ', finalTranslate=' + finalTranslate.toFixed(1) + ', atEdge=' + atEdge + ', containerW=' + _containerWidth.toFixed(1));
-          }
-
         }, { passive: false });
 
         function handleTouchEnd(e) {
           if (window.innerWidth > 768) return;
-          if (!_activeTabContent || !_isDragging) {
-            console.log('[SWIPE-DEBUG] touchend: early exit, _activeTabContent=' + !!_activeTabContent + ', _isDragging=' + _isDragging);
-            _activeTabContent = null;
-            _isDragging = false;
+          if (_cooldown) return;
+          if (!_directionLocked || !_isHorizontal) return; // was not a horizontal swipe
+
+          var endX = 0;
+          if (e.changedTouches && e.changedTouches[0]) {
+            endX = e.changedTouches[0].clientX;
+          } else {
             return;
           }
 
-          window._swipeLogCount = 0; // reset throttle counter
-          // Use _currentX which was updated in the last touchmove
-          var dx = _currentX - _startX;
-          // Clamp dx to reasonable bounds (max 1.5x container width)
-          var maxDx = _containerWidth * 1.5;
-          if (dx > maxDx) dx = maxDx;
-          if (dx < -maxDx) dx = -maxDx;
-          var currentIdx = sectionIndices[_activeSlideIdx] || 0;
-          var threshold = _containerWidth * SNAP_THRESHOLD;
+          var dx = endX - _startX;
+          if (Math.abs(dx) < SWIPE_THRESHOLD) return; // too small, ignore
 
-          console.log('[SWIPE-DEBUG] touchend: dx=' + dx.toFixed(1) + ', currentIdx=' + currentIdx + ', threshold=' + threshold.toFixed(1) + ', cardCount=' + _cardCount + ', slideIdx=' + _activeSlideIdx + ', containerW=' + _containerWidth.toFixed(1));
+          var ctx = findActiveTabContext();
+          if (!ctx) return;
 
-          if (Math.abs(dx) > threshold) {
-            if (dx < 0) {
-              // Swipe LEFT → next card
-              if (currentIdx < _cardCount - 1) {
-                console.log('[SWIPE-DEBUG] touchend: DECISION → snap to NEXT card idx=' + (currentIdx + 1));
-                snapTo(_activeTabContent, currentIdx + 1, _activeSlideIdx, _cardCount);
-              } else {
-                // Last card → snap back then go to next sub-section
-                console.log('[SWIPE-DEBUG] touchend: DECISION → at LAST card, snap back + goNextSection');
-                snapTo(_activeTabContent, currentIdx, _activeSlideIdx, _cardCount);
-                _sectionNavInProgress = true;
-                setTimeout(function() {
-                  goNextSection();
-                  // Keep blocked until the slide transition settles
-                  setTimeout(function() { _sectionNavInProgress = false; }, 600);
-                }, ANIM_DURATION + 50);
-              }
+          console.log('[SWIPE] dx=' + dx.toFixed(0) + ', currentIdx=' + ctx.currentIdx + '/' + ctx.totalTabs);
+
+          // Set cooldown to prevent rapid-fire
+          _cooldown = true;
+          setTimeout(function() { _cooldown = false; }, 500);
+
+          if (dx < 0) {
+            // Swipe LEFT → next card
+            if (ctx.currentIdx < ctx.totalTabs - 1) {
+              console.log('[SWIPE] clicking NEXT tab link idx=' + (ctx.currentIdx + 1));
+              ctx.links[ctx.currentIdx + 1].click();
             } else {
-              // Swipe RIGHT → previous card
-              if (currentIdx > 0) {
-                console.log('[SWIPE-DEBUG] touchend: DECISION → snap to PREV card idx=' + (currentIdx - 1));
-                snapTo(_activeTabContent, currentIdx - 1, _activeSlideIdx, _cardCount);
-              } else {
-                // First card → snap back then go to previous sub-section
-                console.log('[SWIPE-DEBUG] touchend: DECISION → at FIRST card, snap back + goPrevSection');
-                snapTo(_activeTabContent, currentIdx, _activeSlideIdx, _cardCount);
-                _sectionNavInProgress = true;
-                setTimeout(function() {
-                  goPrevSection();
-                  // Keep blocked until the slide transition settles
-                  setTimeout(function() { _sectionNavInProgress = false; }, 600);
-                }, ANIM_DURATION + 50);
-              }
+              // Last card → go to next sub-section
+              console.log('[SWIPE] at last card, going to next section');
+              goNextSection();
             }
           } else {
-            // Didn't pass threshold → snap back
-            console.log('[SWIPE-DEBUG] touchend: DECISION → below threshold, snap BACK to idx=' + currentIdx);
-            snapTo(_activeTabContent, currentIdx, _activeSlideIdx, _cardCount);
+            // Swipe RIGHT → previous card
+            if (ctx.currentIdx > 0) {
+              console.log('[SWIPE] clicking PREV tab link idx=' + (ctx.currentIdx - 1));
+              ctx.links[ctx.currentIdx - 1].click();
+            } else {
+              // First card → go to previous sub-section
+              console.log('[SWIPE] at first card, going to prev section');
+              goPrevSection();
+            }
           }
-
-          _isDragging = false;
-          _activeTabContent = null;
-          _pendingCleanup = true;
-
-          // CLEAR SWIPE FLAG after snap animation completes
-          setTimeout(function() {
-            window._jcpSwipeActive = false;
-            _pendingCleanup = false;
-            console.log('[SWIPE-DEBUG] touchend: cleared _jcpSwipeActive and _pendingCleanup flags');
-
-            // Restore Webflow autoplay durations
-            try {
-              var drawerWrap2 = document.getElementById('modelDrawerWrap');
-              if (drawerWrap2) {
-                var activeDrawer2 = drawerWrap2.querySelector('.modal-wrapper.is-active');
-                if (activeDrawer2) {
-                  var tabWidgets = activeDrawer2.querySelectorAll('[data-duration-in="999999"]');
-                  tabWidgets.forEach(function(tw) {
-                    if (tw._jcpOrigDurationIn) tw.setAttribute('data-duration-in', tw._jcpOrigDurationIn);
-                    if (tw._jcpOrigDurationOut) tw.setAttribute('data-duration-out', tw._jcpOrigDurationOut);
-                    console.log('[SWIPE-DEBUG] touchend: restored Webflow autoplay durations');
-                  });
-                }
-              }
-            } catch(e) {}
-          }, ANIM_DURATION + 100);
         }
 
         document.addEventListener('touchend', handleTouchEnd, { passive: true });
-        document.addEventListener('touchcancel', handleTouchEnd, { passive: true });
-
-        // ── DRAWER/SLIDE CHANGE OBSERVER ──
-        function onSlideChange() {
-          // Guard: skip during active swipe to prevent fighting
-          if (window._jcpSwipeActive) {
-            console.log('[SWIPE-DEBUG] onSlideChange: skipped, _jcpSwipeActive=true');
-            return;
-          }
-          var swiperEl = findActiveSwiper();
-          if (!swiperEl) { console.log('[SWIPE-DEBUG] onSlideChange: no active swiper'); return; }
-          var activeSlide = getActiveSlide(swiperEl);
-          if (!activeSlide) { console.log('[SWIPE-DEBUG] onSlideChange: no active slide'); return; }
-
-          // Deactivate carousel on all other slides
-          var allTabs = document.querySelectorAll('.autoplay-tabs.jcp-carousel-active');
-          var deactivatedCount = 0;
-          allTabs.forEach(function(t) {
-            if (!activeSlide.contains(t)) {
-              deactivateCarousel(t);
-              deactivatedCount++;
-            }
-          });
-
-          // Activate on the current slide
-          var tabsEl = activeSlide.querySelector('.autoplay-tabs');
-          if (tabsEl) {
-            var slideIdx = getSlideIndex(swiperEl);
-            console.log('[SWIPE-DEBUG] onSlideChange: activating carousel on slideIdx=' + slideIdx + ', deactivated ' + deactivatedCount + ' others');
-            activateCarousel(tabsEl, slideIdx);
-          } else {
-            console.log('[SWIPE-DEBUG] onSlideChange: no .autoplay-tabs in active slide');
-          }
-        }
-
-        // Watch for drawer opens
-        var drawerWrap = document.getElementById('modelDrawerWrap');
-        if (drawerWrap) {
-          var modals = drawerWrap.querySelectorAll('.modal-wrapper');
-          modals.forEach(function(m) {
-            new MutationObserver(function() {
-              if (m.classList.contains('is-active')) {
-                console.log('[SWIPE-DEBUG] OBSERVER: modal became active, resetting sectionIndices');
-                sectionIndices = {};
-                setTimeout(onSlideChange, 300);
-                setTimeout(onSlideChange, 800);
-              }
-            }).observe(m, { attributes: true, attributeFilter: ['class'] });
-          });
-
-          new MutationObserver(function() {
-            if (drawerWrap.classList.contains('is-open')) {
-              console.log('[SWIPE-DEBUG] OBSERVER: drawer opened, resetting sectionIndices');
-              sectionIndices = {};
-              setTimeout(onSlideChange, 300);
-              setTimeout(onSlideChange, 800);
-            } else {
-              console.log('[SWIPE-DEBUG] OBSERVER: drawer closed, deactivating all carousels');
-              var allTabs = document.querySelectorAll('.autoplay-tabs.jcp-carousel-active');
-              allTabs.forEach(function(t) { deactivateCarousel(t); });
-              sectionIndices = {};
-            }
-          }).observe(drawerWrap, { attributes: true, attributeFilter: ['class'] });
-        }
-
-        // Watch for swiper slide changes
-        function watchSwiperChanges() {
-          var swipers = document.querySelectorAll('.model-swiper');
-          swipers.forEach(function(el) {
-            if (el.swiper && !el._jcpCarouselWatched) {
-              el._jcpCarouselWatched = true;
-              el.swiper.on('slideChange', function() {
-                setTimeout(onSlideChange, 200);
-              });
-            }
-          });
-        }
-        setTimeout(watchSwiperChanges, 1500);
-        setTimeout(watchSwiperChanges, 3000);
-        setTimeout(watchSwiperChanges, 5000);
-
-        // Intercept tab link clicks to sync carousel position
-        document.addEventListener('click', function(e) {
-          if (window.innerWidth > 768) return;
-          var link = e.target.closest('.w-tab-link');
-          if (!link) return;
-          var tabMenu = link.closest('.w-tab-menu');
-          if (!tabMenu) return;
-          var tabsEl = link.closest('.autoplay-tabs');
-          if (!tabsEl || !tabsEl.classList.contains('jcp-carousel-active')) return;
-
-          var links = tabMenu.querySelectorAll('.w-tab-link');
-          var clickedIdx = -1;
-          for (var i = 0; i < links.length; i++) {
-            if (links[i] === link) { clickedIdx = i; break; }
-          }
-          if (clickedIdx === -1) return;
-
-          var swiperEl = findActiveSwiper();
-          var slideIdx = swiperEl ? getSlideIndex(swiperEl) : _activeSlideIdx;
-
-          var tabContent = tabsEl.querySelector('.w-tab-content');
-          if (tabContent) {
-            e.preventDefault();
-            e.stopPropagation();
-            snapTo(tabContent, clickedIdx, slideIdx, tabContent.querySelectorAll(':scope > .w-tab-pane').length);
-          }
-        }, true);
+        document.addEventListener('touchcancel', function() {
+          _directionLocked = false;
+          _isHorizontal = false;
+        }, { passive: true });
 
       })();
     </script>
@@ -3895,6 +3389,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     /(<body[^>]*>)/i,
     `$1${injectedScript}`
   );
+
 
   // ── Strip all audio from HTML ──
   // Remove the background music MP3 URL from data-audio-src attributes
