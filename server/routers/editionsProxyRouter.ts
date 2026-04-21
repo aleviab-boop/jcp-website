@@ -2435,6 +2435,53 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         pmObserver.observe(document.body, { childList: true, subtree: true });
       })();
 
+      // ── INTELLIGENCE DRAWER: Desktop background image for Real-Time Storytelling ──
+      // On desktop (>991px), inject the store image as background behind the Lottie
+      // animation in the Real-Time Storytelling tab of the Intelligence drawer.
+      (function injectRTSBackground() {
+        if (window.innerWidth <= 991) return; // Mobile: handled separately below
+
+        // IMPORTANT: Use absolute URL with window.location.origin to avoid <base href>
+        // resolving relative paths to Webflow instead of our proxy server.
+        var bgUrl = window.location.origin + '/manus-storage/pasted_file_uuZC3M_image_7f3eeef6.png';
+
+        function inject() {
+          var intDrawer = document.querySelector('.modal-wrapper[data-model="intelligence"]');
+          if (!intDrawer) return;
+          var firstSlide = intDrawer.querySelector('.model-swiper .swiper-slide');
+          if (!firstSlide) return;
+          var firstPane = firstSlide.querySelector('.w-tab-content .w-tab-pane');
+          if (!firstPane) return;
+          var imgWrapper = firstPane.querySelector('.tab_img-wrapper');
+          if (!imgWrapper) return;
+          // Already injected?
+          if (imgWrapper.querySelector('.jcp-rts-bg')) return;
+          var picture = imgWrapper.querySelector('picture');
+          if (picture) {
+            // Replace the picture's img src with our store image
+            var img = picture.querySelector('img');
+            if (img) {
+              img.src = bgUrl;
+              img.srcset = '';
+            }
+            var sources = picture.querySelectorAll('source');
+            sources.forEach(function(s) { s.srcset = ''; });
+            // Ensure picture fills the wrapper and sits behind Lottie (z-index 5)
+            picture.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:2;';
+            if (img) img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+            picture.classList.add('jcp-rts-bg');
+          }
+          // Hide the jcp-center-graphic (analytics dashboard image) that sits on top at z-index 10
+          var centerGraphic = imgWrapper.querySelector('.jcp-center-graphic');
+          if (centerGraphic) centerGraphic.style.display = 'none';
+        }
+
+        // Run on load and watch for drawer open
+        setTimeout(inject, 2000);
+        var obs = new MutationObserver(function() { setTimeout(inject, 500); });
+        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+      })();
+
       // ── INTELLIGENCE DRAWER: Mobile static image injection ──
       // On mobile (<=991px), replace Lottie/video content in the Intelligence drawer
       // (data-model="intelligence") with user-provided static PNGs.
@@ -2442,7 +2489,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         if (window.innerWidth > 991) return; // Desktop: do nothing
 
         var imageMap = {
-          'Real-Time Storytelling': '/manus-storage/intelligence-real-time-storytelling_5fde7804.png',
+          'Real-Time Storytelling': '/manus-storage/Screenshot2026-04-21at12.33.56PM_c7a59513.png',
           'KPI Tracking': '/manus-storage/intelligence-kpi-tracking_6b18ccfa.png',
           'JioFrames & JioStar': '/manus-storage/intelligence-jioframes-jiostar_07f39cf5.png',
           'Open Telecom Platform': '/manus-storage/intelligence-open-telecom-platform_20eaf7d2.png',
@@ -2818,15 +2865,37 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
       // AUTO-ADVANCE SUB-SECTIONS: When autoplay wraps from last tab
       // back to first tab, click .my-next to go to the next sub-section.
+      // Also resets drawer to slide 0 on open so the chain starts correctly.
       (function setupAutoAdvance() {
-        // Simple approach: observe each slide's tab menu.
-        // Track which tab was last current. When it transitions from
-        // lastTab -> firstTab (the wrap-around), advance the sub-section.
+        var _wiredDrawers = new Set();
+
+        // Reset a drawer's swiper to slide 0 and all tabs to first tab
+        function resetDrawer(drawer) {
+          var swiperEl = drawer.querySelector('.model-swiper');
+          if (swiperEl && swiperEl.swiper) {
+            swiperEl.swiper.slideTo(0, 0); // instant jump to first slide
+          }
+          // Reset all tab widgets to first tab
+          var tabMenus = drawer.querySelectorAll('.w-tab-menu');
+          tabMenus.forEach(function(menu) {
+            var firstLink = menu.querySelector('.w-tab-link');
+            if (firstLink && !firstLink.classList.contains('w--current')) {
+              firstLink.click();
+            }
+          });
+        }
+
         function wire(drawer) {
+          var key = drawer.getAttribute('data-model') || 'unknown';
+          if (_wiredDrawers.has(key)) return;
+          _wiredDrawers.add(key);
+
           var slides = drawer.querySelectorAll('.model-swiper .swiper-slide');
-          slides.forEach(function(slide) {
+          if (slides.length === 0) slides = drawer.querySelectorAll('.swiper-slide');
+
+          slides.forEach(function(slide, slideIdx) {
             var tabLinks = slide.querySelectorAll('.w-tab-menu .w-tab-link');
-            if (tabLinks.length < 2) return; // single-tab slides don't need this
+            if (tabLinks.length < 2) return;
 
             var firstTab = tabLinks[0];
             var lastTab  = tabLinks[tabLinks.length - 1];
@@ -2834,16 +2903,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
             var obs = new MutationObserver(function() {
               var isFirstNow = firstTab.classList.contains('w--current');
-              // Detect wrap: was on last tab, now on first tab
+              var isLastNow = lastTab.classList.contains('w--current');
               if (wasOnLast && isFirstNow) {
                 wasOnLast = false;
-                // Advance to next sub-section
                 var nextBtn = drawer.querySelector('.my-next');
-                if (nextBtn) {
-                  setTimeout(function() { nextBtn.click(); }, 200);
+                if (nextBtn && !nextBtn.classList.contains('swiper-button-disabled')) {
+                  setTimeout(function() { nextBtn.click(); }, 300);
                 }
+                // If on last slide (button disabled), do nothing — cycle ends
               }
-              wasOnLast = lastTab.classList.contains('w--current');
+              wasOnLast = isLastNow;
             });
 
             var menu = slide.querySelector('.w-tab-menu');
@@ -2853,18 +2922,44 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           });
         }
 
-        // Wire up when drawers open
+        // Wire up when drawers open — drawers use 'is-active' class
         var wrap = document.getElementById('modelDrawerWrap');
-        if (!wrap) return;
+        if (!wrap) {
+          setTimeout(setupAutoAdvance, 1000);
+          return;
+        }
+
         var drawers = wrap.querySelectorAll('.modal-wrapper');
+
         drawers.forEach(function(d) {
           new MutationObserver(function() {
-            if (d.classList.contains('is-open')) {
-              setTimeout(function() { wire(d); }, 500);
+            if (d.classList.contains('is-active')) {
+              // Reset to first slide when drawer opens
+              setTimeout(function() {
+                resetDrawer(d);
+                wire(d);
+              }, 600);
             }
           }).observe(d, { attributes: true, attributeFilter: ['class'] });
-          if (d.classList.contains('is-open')) setTimeout(function() { wire(d); }, 500);
+          // Also handle already-active drawers
+          if (d.classList.contains('is-active')) {
+            setTimeout(function() {
+              resetDrawer(d);
+              wire(d);
+            }, 600);
+          }
         });
+
+        // Backup: watch the wrap itself
+        new MutationObserver(function() {
+          if (wrap.classList.contains('is-open')) {
+            var active = wrap.querySelector('.modal-wrapper.is-active');
+            if (active) setTimeout(function() {
+              resetDrawer(active);
+              wire(active);
+            }, 600);
+          }
+        }).observe(wrap, { attributes: true, attributeFilter: ['class'] });
       })();
 
       // Safety-net click interceptor for any edition links we might have missed

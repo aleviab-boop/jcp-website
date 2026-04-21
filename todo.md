@@ -2779,3 +2779,18 @@
 - [x] API-First Tool / No-Code Tool layout confirmed working (no longer reversed)
 - [x] TypeScript 0 errors
 - [x] Checkpoint saved
+
+## Fix: Auto-advance not moving to next sub-section (Apr 21)
+- [x] Debug: found .my-next was disabled on last slide, drawer opened on slide 4 instead of 0
+- [x] Fix: reset swiper to slide 0 on drawer open, check swiper-button-disabled before clicking
+- [x] Auto-advance chain works: Composable → Merchant → Go-to-Market → Brand → Customer Data
+- [ ] Checkpoint saved
+
+## Fix: Place background image behind Lottie for Real-Time Storytelling on desktop (Apr 21)
+- [x] Inject user's image as background behind the Lottie animation container on desktop
+- [x] Lottie stays on top, image sits behind it (z-index layering: picture z-2, Lottie z-5)
+- [x] Only for Real-Time Storytelling tab in Intelligence drawer
+- [x] Hidden jcp-center-graphic (analytics dashboard) that was blocking the store photo
+- [x] Used window.location.origin for absolute URL (avoids Webflow base href resolution)
+- [x] All 123 tests passing (13 test files)
+- [ ] Checkpoint saved
