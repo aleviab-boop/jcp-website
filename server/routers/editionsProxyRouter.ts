@@ -454,8 +454,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
            On mobile we need block layout so only the active pane is visible. */
         .w-tab-content {
           display: block !important;
-          overflow: visible !important;
+          overflow: hidden !important;
           height: auto !important;
+          position: relative !important;
+        }
+        /* Force instant tab transitions on mobile — no fade/slide from Webflow */
+        .w-tab-pane {
+          transition: none !important;
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
         }
         /* CRITICAL: Ensure inactive tab panes stay hidden on mobile.
            Webflow sets display:none on inactive .w-tab-pane, but other CSS
@@ -2193,34 +2201,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       window._jcpTouchStartY = 0;
       window._jcpTapCooldown = 0;
 
-      // Direct tab switch — bypasses Webflow's .click() transition.
-      // Manually toggles w--current on tab links and w--tab-active on panes.
+      // Switch tab using Webflow's native .click() so Webflow stays in sync.
+      // This avoids the snap-back issue caused by manual class toggling.
       window._jcpSwitchTab = function(slide, targetIdx) {
         if (!slide) return;
         var tabLinks = Array.from(slide.querySelectorAll('.w-tab-link'));
-        var panes = Array.from(slide.querySelectorAll('.w-tab-content > .w-tab-pane'));
         if (targetIdx < 0 || targetIdx >= tabLinks.length) return;
-        if (targetIdx >= panes.length) return;
-        // Remove active from all
-        tabLinks.forEach(function(l) { l.classList.remove('w--current'); });
-        panes.forEach(function(p) {
-          p.classList.remove('w--tab-active');
-          p.style.display = 'none';
-          p.style.opacity = '0';
-        });
-        // Activate target
-        tabLinks[targetIdx].classList.add('w--current');
-        panes[targetIdx].classList.add('w--tab-active');
-        panes[targetIdx].style.display = 'block';
-        panes[targetIdx].style.opacity = '1';
-        // Update the progress dots if they exist
-        var dots = slide.querySelectorAll('.oms-tabs_menu .oms-tabs_dot, .tabs-menu-10 .w-tab-link');
-        if (dots.length > 0) {
-          dots.forEach(function(d, i) {
-            if (i === targetIdx) d.classList.add('w--current');
-            else d.classList.remove('w--current');
-          });
-        }
+        if (tabLinks[targetIdx].classList.contains('w--current')) return;
+        tabLinks[targetIdx].click();
       };
 
       // Helper: get current tab index within a slide

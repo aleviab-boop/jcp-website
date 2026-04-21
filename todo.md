@@ -2934,3 +2934,11 @@
 - [x] Fix: overflow:hidden on .w-tab-content, disable IX2 transitions, manually hide panes before click
 - [x] Ensure smooth single-card transition on swipe (hide all panes → click tab → show active pane)
 - [ ] Checkpoint saved
+
+## Fix: Swipe snapping back to original card (Apr 21)
+- [x] Root cause: manual class toggling fought Webflow's internal tab state, causing snap-back
+- [x] Fix: reverted to Webflow native .click() for tab switching (keeps Webflow in sync)
+- [x] Added overflow:hidden on .w-tab-content to prevent adjacent panes from showing during transition
+- [x] Added transition:none, animation:none, opacity:1, transform:none on .w-tab-pane for instant switch
+- [ ] All tests passing, TypeScript 0 errors
+- [ ] Checkpoint saved
