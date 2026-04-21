@@ -2874,4 +2874,9 @@
 - [x] Reverted Engagement-specific height override (removed auto/75dvh, now uses global 60dvh + overflow:clip)
 - [x] Changed static images back to absolute positioning with inset:0 + object-fit:contain (matches Build drawer)
 - [x] All 123 tests passing, TypeScript 0 errors
+- [x] Checkpoint saved (cc8be971)
+
+## Bug Fix: Build drawer also showing multiple tab panes side by side (Apr 21)
+- [ ] Same issue as Engagement — inactive tab panes visible on mobile
+- [ ] display:none rule may not be working — investigate why
 - [ ] Checkpoint saved
