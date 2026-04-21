@@ -8,53 +8,57 @@ async function getRouterSource(): Promise<string> {
   return readFile(ROUTER_PATH, 'utf-8');
 }
 
-describe('Mobile swipe carousel: CSS (single-pane approach)', () => {
-  it('should have jcp-swiping class for active pane during drag', async () => {
+describe('Mobile swipe carousel: CSS (card-track approach)', () => {
+  it('should have jcp-carousel-active class that activates the flex row layout', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('.w-tab-pane.jcp-swiping');
-    expect(src).toContain('will-change: transform');
+    expect(src).toContain('.autoplay-tabs.jcp-carousel-active > .w-tab-content');
   });
 
-  it('should have jcp-slide-in animation for forward navigation', async () => {
+  it('should set w-tab-content to flex row with overflow hidden when active', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('.w-tab-pane.jcp-slide-in');
-    expect(src).toContain('jcpSlideIn');
-    expect(src).toContain('from { transform: translateX(100%); }');
-    expect(src).toContain('to { transform: translateX(0); }');
+    // Find the carousel-active CSS block
+    const cssBlock = src.substring(
+      src.indexOf('.autoplay-tabs.jcp-carousel-active > .w-tab-content'),
+      src.indexOf('/* Tab menu (bottom dots)')
+    );
+    expect(cssBlock).toContain('display: flex !important');
+    expect(cssBlock).toContain('flex-direction: row !important');
+    expect(cssBlock).toContain('flex-wrap: nowrap !important');
+    expect(cssBlock).toContain('overflow: hidden !important');
+    expect(cssBlock).toContain('width: 100% !important');
   });
 
-  it('should have jcp-slide-in-reverse animation for backward navigation', async () => {
+  it('should make all w-tab-pane children visible with width:100% and flex-shrink:0', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('.w-tab-pane.jcp-slide-in-reverse');
-    expect(src).toContain('jcpSlideInReverse');
-    expect(src).toContain('from { transform: translateX(-100%); }');
+    expect(src).toContain('.autoplay-tabs.jcp-carousel-active > .w-tab-content > .w-tab-pane');
+    const cssBlock = src.substring(
+      src.indexOf('.autoplay-tabs.jcp-carousel-active > .w-tab-content > .w-tab-pane'),
+      src.indexOf('/* Kill Webflow tram')
+    );
+    expect(cssBlock).toContain('display: block !important');
+    expect(cssBlock).toContain('visibility: visible !important');
+    expect(cssBlock).toContain('width: 100% !important');
+    expect(cssBlock).toContain('flex: 0 0 100% !important');
   });
 
-  it('should have jcp-swipe-active class for overflow clipping on tab content', async () => {
+  it('should kill Webflow tram transitions on panes when carousel is active', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('.w-tab-content.jcp-swipe-active');
-    expect(src).toContain('overflow: hidden !important');
+    expect(src).toContain('transition: none !important');
   });
 
-  it('should scope swipe CSS to max-width: 768px media query', async () => {
+  it('should scope carousel CSS to max-width: 768px media query', async () => {
     const src = await getRouterSource();
-    const match = src.match(/@media screen and \(max-width: 768px\)[\s\S]*?jcp-swiping/);
+    const match = src.match(/@media screen and \(max-width: 768px\)[\s\S]*?jcp-carousel-active/);
     expect(match).not.toBeNull();
   });
 
-  it('should use 0.35s cubic-bezier animation timing', async () => {
+  it('should have will-change: transform on the track container', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94)');
-  });
-
-  it('should NOT have the old jcp-carousel-active approach that shows all panes', async () => {
-    const src = await getRouterSource();
-    // The old approach made all panes visible in a flex row - this caused black screens
-    expect(src).not.toContain('.autoplay-tabs.jcp-carousel-active > .w-tab-content > .w-tab-pane');
+    expect(src).toContain('will-change: transform !important');
   });
 });
 
-describe('Mobile swipe carousel: JS engine (single-pane approach)', () => {
+describe('Mobile swipe carousel: JS engine (card-track approach)', () => {
   it('should define setupMobileSwipe IIFE', async () => {
     const src = await getRouterSource();
     expect(src).toContain('setupMobileSwipe');
@@ -70,9 +74,28 @@ describe('Mobile swipe carousel: JS engine (single-pane approach)', () => {
     expect(src).toContain('SNAP_THRESHOLD = 0.20');
   });
 
-  it('should use 350ms animation duration matching CSS', async () => {
+  it('should use 350ms animation duration', async () => {
     const src = await getRouterSource();
     expect(src).toContain('ANIM_DURATION = 350');
+  });
+
+  it('should define SNAP_EASING with 0.35s cubic-bezier', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain("SNAP_EASING = 'transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94)'");
+  });
+
+  it('should track per-section state with sectionIndices', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('sectionIndices = {}');
+  });
+
+  it('should use getBoundingClientRect for container width calculation', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('getBoundingClientRect().width');
+    // Should appear multiple times: in activateCarousel, snapTo, and touchstart
+    const matches = src.match(/getBoundingClientRect\(\)\.width/g);
+    expect(matches).not.toBeNull();
+    expect(matches!.length).toBeGreaterThanOrEqual(3);
   });
 
   it('should register touchstart, touchmove, touchend, touchcancel events', async () => {
@@ -83,9 +106,15 @@ describe('Mobile swipe carousel: JS engine (single-pane approach)', () => {
     expect(src).toContain("document.addEventListener('touchcancel'");
   });
 
-  it('should use translateX for pane positioning during drag', async () => {
+  it('should use translateX for track positioning', async () => {
     const src = await getRouterSource();
     expect(src).toContain("translateX(");
+  });
+
+  it('should calculate translateX as -(currentIndex * containerWidth) + dragDelta', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('-(currentIdx * _containerWidth)');
+    expect(src).toContain('baseOffset + dragDelta');
   });
 
   it('should call preventDefault on touchmove for horizontal swipe', async () => {
@@ -103,17 +132,22 @@ describe('Mobile swipe carousel: JS engine (single-pane approach)', () => {
     expect(src).toContain('dragDelta * 0.3');
   });
 
-  it('should have getTabInfo helper to find active tab state', async () => {
+  it('should have activateCarousel and deactivateCarousel functions', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('function getTabInfo(');
+    expect(src).toContain('function activateCarousel(');
+    expect(src).toContain('function deactivateCarousel(');
   });
 
-  it('should have cleanPane function to remove swipe classes/styles', async () => {
+  it('should sync w--current and w--tab-active classes manually', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('function cleanPane(');
-    expect(src).toContain("'jcp-swiping'");
-    expect(src).toContain("'jcp-slide-in'");
-    expect(src).toContain("'jcp-slide-in-reverse'");
+    expect(src).toContain('function syncTabLinks(');
+    expect(src).toContain("classList.add('w--current')");
+    expect(src).toContain("classList.add('w--tab-active')");
+  });
+
+  it('should have snapTo function for animated snapping', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('function snapTo(');
   });
 
   it('should navigate to next/prev sub-section at boundaries', async () => {
@@ -122,20 +156,6 @@ describe('Mobile swipe carousel: JS engine (single-pane approach)', () => {
     expect(src).toContain('function goPrevSection()');
     expect(src).toContain("activeDrawer.querySelector('.my-next')");
     expect(src).toContain("activeDrawer.querySelector('.my-prev')");
-  });
-
-  it('should click Webflow tab links to switch panes (not manual class toggling)', async () => {
-    const src = await getRouterSource();
-    // The new approach clicks tab links and lets Webflow handle the pane switch
-    expect(src).toContain('.click()');
-    // Should use info.links to click
-    expect(src).toContain('info.links[');
-  });
-
-  it('should apply jcp-slide-in class on the new pane after Webflow switches', async () => {
-    const src = await getRouterSource();
-    expect(src).toContain("classList.add('jcp-slide-in')");
-    expect(src).toContain("classList.add('jcp-slide-in-reverse')");
   });
 
   it('should use direction locking to distinguish horizontal vs vertical swipe', async () => {
@@ -154,14 +174,30 @@ describe('Mobile swipe carousel: JS engine (single-pane approach)', () => {
     expect(touchMoveSection).toContain("style.transition = 'none'");
   });
 
-  it('should add jcp-swipe-active class to tab content during swipe', async () => {
-    const src = await getRouterSource();
-    expect(src).toContain("classList.add('jcp-swipe-active')");
-    expect(src).toContain("classList.remove('jcp-swipe-active')");
-  });
-
   it('should only activate inside an open drawer', async () => {
     const src = await getRouterSource();
     expect(src).toContain("drawerWrap.classList.contains('is-open')");
+  });
+
+  it('should watch for drawer opens and swiper slide changes', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('function onSlideChange()');
+    expect(src).toContain('function watchSwiperChanges()');
+    expect(src).toContain("el.swiper.on('slideChange'");
+  });
+
+  it('should intercept tab link clicks to sync carousel position', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain("var link = e.target.closest('.w-tab-link')");
+  });
+
+  it('should reset sectionIndices when drawer opens', async () => {
+    const src = await getRouterSource();
+    // sectionIndices should be reset to {} when a drawer opens
+    const drawerSection = src.substring(
+      src.indexOf('Watch for drawer opens'),
+      src.indexOf('Watch for swiper slide changes')
+    );
+    expect(drawerSection).toContain('sectionIndices = {}');
   });
 });

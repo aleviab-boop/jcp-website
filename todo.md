@@ -2932,3 +2932,9 @@
 ## Swipe Carousel Fix — Black Screen Bug
 - [x] Fix black screen on swipe: all-panes-visible flex row approach shows empty/unrendered panes
 - [x] Redesign carousel to use slide-transition overlay that keeps Webflow's single-active-pane model
+
+## Swipe Carousel Rebuild — Proper Card-Track Structure
+- [x] Rebuild carousel with container (overflow:hidden) → track (flex row, translateX) → cards (width:100%, flex-shrink:0)
+- [x] Use getBoundingClientRect().width for accurate width on every swipe start
+- [x] translateX on the track: -(currentIndex * containerWidth) + dragDeltaX
+- [x] Fix card being shifted/cut off after swipe

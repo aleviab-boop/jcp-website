@@ -953,36 +953,43 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         will-change: color, opacity;
       }
 
-      /* ── MOBILE SWIPE CAROUSEL: single-pane slide animation ── */
-      /* JS applies .jcp-swiping to the active .w-tab-pane during drag.
-         The pane follows the finger via inline transform:translateX().
-         On snap, JS clicks the Webflow tab link and applies a brief
-         slide-in animation on the NEW active pane. No inactive panes
-         are ever made visible — Webflow's display:none/block stays intact. */
+      /* ── MOBILE SWIPE CAROUSEL: card-track structure ── */
+      /* When JS adds .jcp-carousel-active to .autoplay-tabs, the .w-tab-content
+         becomes the overflow:hidden container and its children (.w-tab-pane) become
+         flex items in a row. translateX is applied to .w-tab-content itself as the track.
+         Structure: .w-tab-content (container+track, overflow:hidden, display:flex)
+                      → .w-tab-pane (card, width:100%, flex-shrink:0) */
       @media screen and (max-width: 768px) {
-        /* During drag: the active pane slides with the finger */
-        .w-tab-pane.jcp-swiping {
+        .autoplay-tabs.jcp-carousel-active > .w-tab-content {
+          display: flex !important;
+          flex-direction: row !important;
+          flex-wrap: nowrap !important;
+          overflow: hidden !important;
+          position: relative !important;
+          width: 100% !important;
           will-change: transform !important;
         }
-        /* Slide-in animation for the newly activated pane */
-        .w-tab-pane.jcp-slide-in {
-          animation: jcpSlideIn 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards !important;
+        .autoplay-tabs.jcp-carousel-active > .w-tab-content > .w-tab-pane {
+          display: block !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+          width: 100% !important;
+          flex: 0 0 100% !important;
+          min-width: 0 !important;
+          height: auto !important;
+          overflow: visible !important;
+          position: relative !important;
         }
-        .w-tab-pane.jcp-slide-in-reverse {
-          animation: jcpSlideInReverse 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards !important;
+        /* Kill Webflow tram transitions on panes when carousel is active */
+        .autoplay-tabs.jcp-carousel-active > .w-tab-content > .w-tab-pane {
+          transition: none !important;
         }
-        /* Ensure tab content clips overflow during swipe */
-        .w-tab-content.jcp-swipe-active {
-          overflow: hidden !important;
+        /* Tab menu (bottom dots) stays visible */
+        .autoplay-tabs.jcp-carousel-active > .tabs-menu-10 {
+          flex-shrink: 0 !important;
+          position: relative !important;
+          z-index: 10 !important;
         }
-      }
-      @keyframes jcpSlideIn {
-        from { transform: translateX(100%); }
-        to { transform: translateX(0); }
-      }
-      @keyframes jcpSlideInReverse {
-        from { transform: translateX(-100%); }
-        to { transform: translateX(0); }
       }
 
       /* ── Remove all audio UI elements ── */
@@ -3231,16 +3238,21 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
       }, true);
 
-      // ── MOBILE SWIPE CAROUSEL: single-pane slide animation ──
-      // On mobile (<=768px), detects horizontal swipe on the active .w-tab-pane,
-      // slides it with the finger via translateX, and on release clicks the
-      // Webflow tab link to switch panes. The NEW pane gets a CSS slide-in
-      // animation. No inactive panes are ever made visible.
+      // ── MOBILE SWIPE CAROUSEL: card-track translateX carousel ──
+      // On mobile (<=768px), converts each .autoplay-tabs into a horizontal
+      // carousel: .w-tab-content = container+track (overflow:hidden, display:flex),
+      // .w-tab-pane = cards (width:100%, flex-shrink:0).
+      // translateX on the track = -(currentIndex * containerWidth) + dragDeltaX.
+      // containerWidth is recalculated via getBoundingClientRect() on every swipe start.
       (function setupMobileSwipe() {
         if (window.innerWidth > 768) return;
 
-        var SNAP_THRESHOLD = 0.20; // 20% of pane width
-        var ANIM_DURATION = 350; // ms, matches CSS animation
+        var SNAP_THRESHOLD = 0.20; // 20% of container width
+        var ANIM_DURATION = 350; // ms
+        var SNAP_EASING = 'transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+
+        // Per-section state: sectionIndices[slideIdx] = currentCardIndex
+        var sectionIndices = {};
 
         // Touch state
         var _startX = 0;
@@ -3249,12 +3261,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         var _isDragging = false;
         var _directionLocked = false;
         var _isHorizontal = false;
-        var _activePane = null; // the currently visible .w-tab-pane
-        var _activeTabContent = null;
-        var _paneWidth = 0;
+        var _activeTabContent = null; // the .w-tab-content (track) being swiped
+        var _activeSlideIdx = -1;
+        var _containerWidth = 0; // recalculated via getBoundingClientRect on every swipe start
+        var _cardCount = 0;
         var _animating = false;
-        var _currentTabIdx = -1;
-        var _totalTabs = 0;
 
         // Helper: find the currently visible model-swiper
         function findActiveSwiper() {
@@ -3271,32 +3282,109 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           return null;
         }
 
+        // Helper: get the slide index within the swiper
+        function getSlideIndex(swiperEl) {
+          if (swiperEl && swiperEl.swiper) return swiperEl.swiper.activeIndex;
+          return -1;
+        }
+
         // Helper: get the active swiper slide element
         function getActiveSlide(swiperEl) {
           return swiperEl ? swiperEl.querySelector('.swiper-slide-active') : null;
         }
 
-        // Helper: find the active tab info in the current swiper slide
-        function getTabInfo(slide) {
-          if (!slide) return null;
-          var tabMenu = slide.querySelector('.w-tab-menu');
-          if (!tabMenu) return null;
-          var links = Array.prototype.slice.call(tabMenu.querySelectorAll('.w-tab-link'));
-          if (links.length < 2) return null;
-          var currentIdx = -1;
-          for (var i = 0; i < links.length; i++) {
-            if (links[i].classList.contains('w--current')) { currentIdx = i; break; }
+        // Activate carousel mode on a .autoplay-tabs element
+        function activateCarousel(tabsEl, slideIdx) {
+          if (!tabsEl) return;
+          tabsEl.classList.add('jcp-carousel-active');
+          var tabContent = tabsEl.querySelector('.w-tab-content');
+          if (!tabContent) return;
+
+          var panes = tabContent.querySelectorAll(':scope > .w-tab-pane');
+          var count = panes.length;
+          if (count < 2) return;
+
+          // Initialize section index if not set
+          if (sectionIndices[slideIdx] === undefined) {
+            var activeIdx = 0;
+            for (var i = 0; i < panes.length; i++) {
+              if (panes[i].classList.contains('w--tab-active')) {
+                activeIdx = i;
+                break;
+              }
+            }
+            sectionIndices[slideIdx] = activeIdx;
           }
-          if (currentIdx === -1) currentIdx = 0;
-          var tabContent = slide.querySelector('.w-tab-content');
-          var activePane = tabContent ? tabContent.querySelector('.w-tab-pane.w--tab-active') : null;
-          return {
-            links: links,
-            currentIdx: currentIdx,
-            total: links.length,
-            tabContent: tabContent,
-            activePane: activePane
-          };
+
+          // Get accurate container width via getBoundingClientRect
+          var containerW = tabContent.getBoundingClientRect().width;
+          var idx = sectionIndices[slideIdx];
+          tabContent.style.transition = 'none';
+          tabContent.style.transform = 'translateX(' + (-(idx * containerW)) + 'px)';
+
+          // Sync the w--current class on tab links
+          syncTabLinks(tabsEl, idx);
+        }
+
+        // Deactivate carousel mode
+        function deactivateCarousel(tabsEl) {
+          if (!tabsEl) return;
+          tabsEl.classList.remove('jcp-carousel-active');
+          var tabContent = tabsEl.querySelector('.w-tab-content');
+          if (tabContent) {
+            tabContent.style.transform = '';
+            tabContent.style.transition = '';
+          }
+        }
+
+        // Sync the w--current class on tab links and w--tab-active on panes
+        function syncTabLinks(tabsEl, idx) {
+          if (!tabsEl) return;
+          var tabMenu = tabsEl.querySelector('.w-tab-menu');
+          if (!tabMenu) return;
+          var links = tabMenu.querySelectorAll('.w-tab-link');
+          for (var i = 0; i < links.length; i++) {
+            if (i === idx) {
+              links[i].classList.add('w--current');
+              links[i].setAttribute('aria-selected', 'true');
+            } else {
+              links[i].classList.remove('w--current');
+              links[i].setAttribute('aria-selected', 'false');
+            }
+          }
+          // Also sync pane active class
+          var tabContent = tabsEl.querySelector('.w-tab-content');
+          if (tabContent) {
+            var panes = tabContent.querySelectorAll(':scope > .w-tab-pane');
+            for (var j = 0; j < panes.length; j++) {
+              if (j === idx) {
+                panes[j].classList.add('w--tab-active');
+              } else {
+                panes[j].classList.remove('w--tab-active');
+              }
+            }
+          }
+        }
+
+        // Snap to a specific card index with animation
+        function snapTo(tabContent, idx, slideIdx, totalCards) {
+          if (!tabContent) return;
+          _animating = true;
+          sectionIndices[slideIdx] = idx;
+          // Recalculate width for accurate snap
+          var containerW = tabContent.getBoundingClientRect().width;
+          tabContent.style.transition = SNAP_EASING;
+          tabContent.style.transform = 'translateX(' + (-(idx * containerW)) + 'px)';
+
+          // Sync tab links
+          var tabsEl = tabContent.closest('.autoplay-tabs');
+          syncTabLinks(tabsEl, idx);
+
+          // Clear transition after animation completes
+          setTimeout(function() {
+            if (tabContent) tabContent.style.transition = 'none';
+            _animating = false;
+          }, ANIM_DURATION + 50);
         }
 
         // Navigate to next sub-section
@@ -3323,14 +3411,6 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
         }
 
-        // Clean up any swipe classes/styles from a pane
-        function cleanPane(pane) {
-          if (!pane) return;
-          pane.classList.remove('jcp-swiping', 'jcp-slide-in', 'jcp-slide-in-reverse');
-          pane.style.transform = '';
-          pane.style.transition = '';
-        }
-
         // ── TOUCH HANDLERS ──
 
         document.addEventListener('touchstart', function(e) {
@@ -3345,8 +3425,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (!swiperEl) return;
 
           var activeSlide = getActiveSlide(swiperEl);
-          var info = getTabInfo(activeSlide);
-          if (!info || !info.activePane) return;
+          if (!activeSlide) return;
+
+          var tabsEl = activeSlide.querySelector('.autoplay-tabs');
+          if (!tabsEl) return;
+
+          var tabContent = tabsEl.querySelector('.w-tab-content');
+          if (!tabContent) return;
+
+          var panes = tabContent.querySelectorAll(':scope > .w-tab-pane');
+          if (panes.length < 2) return;
 
           var t = e.touches[0];
           if (!t) return;
@@ -3357,23 +3445,22 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           _isDragging = false;
           _directionLocked = false;
           _isHorizontal = false;
-          _activePane = info.activePane;
-          _activeTabContent = info.tabContent;
-          _paneWidth = info.activePane.offsetWidth || info.tabContent.offsetWidth;
-          _currentTabIdx = info.currentIdx;
-          _totalTabs = info.total;
+          _activeSlideIdx = getSlideIndex(swiperEl);
+          _cardCount = panes.length;
+          // CRITICAL: Recalculate container width on every swipe start
+          // using getBoundingClientRect for accuracy
+          _containerWidth = tabContent.getBoundingClientRect().width;
 
-          // Mark the tab content for overflow clipping
-          if (_activeTabContent) _activeTabContent.classList.add('jcp-swipe-active');
-          // Mark the pane for will-change
-          _activePane.classList.add('jcp-swiping');
+          // Activate carousel mode on this slide
+          activateCarousel(tabsEl, _activeSlideIdx);
+          _activeTabContent = tabContent;
 
         }, { passive: true });
 
         document.addEventListener('touchmove', function(e) {
           if (window.innerWidth > 768) return;
           if (_animating) return;
-          if (!_activePane) return;
+          if (!_activeTabContent) return;
 
           var t = e.touches[0];
           if (!t) return;
@@ -3391,10 +3478,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
 
           if (!_isHorizontal) {
-            // Vertical scroll — clean up and let browser handle
-            cleanPane(_activePane);
-            if (_activeTabContent) _activeTabContent.classList.remove('jcp-swipe-active');
-            _activePane = null;
+            // Vertical scroll — let the browser handle it, tear down
             _activeTabContent = null;
             return;
           }
@@ -3404,153 +3488,160 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           _isDragging = true;
           _currentX = t.clientX;
 
+          // Calculate the translateX offset:
+          // translateX(-(currentIndex * containerWidth) + dragDeltaX)
+          var currentIdx = sectionIndices[_activeSlideIdx] || 0;
+          var baseOffset = -(currentIdx * _containerWidth);
           var dragDelta = _currentX - _startX;
 
-          // Add resistance at edges (first card swiping right, last card swiping left)
-          if ((_currentTabIdx === 0 && dragDelta > 0) ||
-              (_currentTabIdx === _totalTabs - 1 && dragDelta < 0)) {
-            dragDelta = dragDelta * 0.3;
+          // Add resistance at edges
+          if ((currentIdx === 0 && dragDelta > 0) ||
+              (currentIdx === _cardCount - 1 && dragDelta < 0)) {
+            dragDelta = dragDelta * 0.3; // Rubber-band effect
           }
 
-          // Move the active pane with the finger
-          _activePane.style.transition = 'none';
-          _activePane.style.transform = 'translateX(' + dragDelta + 'px)';
+          _activeTabContent.style.transition = 'none';
+          _activeTabContent.style.transform = 'translateX(' + (baseOffset + dragDelta) + 'px)';
 
         }, { passive: false });
 
         function handleTouchEnd(e) {
           if (window.innerWidth > 768) return;
-          if (!_activePane || !_isDragging) {
-            if (_activePane) {
-              cleanPane(_activePane);
-              if (_activeTabContent) _activeTabContent.classList.remove('jcp-swipe-active');
-            }
-            _activePane = null;
+          if (!_activeTabContent || !_isDragging) {
             _activeTabContent = null;
             _isDragging = false;
             return;
           }
 
           var dx = _currentX - _startX;
-          var threshold = _paneWidth * SNAP_THRESHOLD;
-          var pastThreshold = Math.abs(dx) > threshold;
+          var currentIdx = sectionIndices[_activeSlideIdx] || 0;
+          var threshold = _containerWidth * SNAP_THRESHOLD;
 
-          if (pastThreshold && dx < 0 && _currentTabIdx < _totalTabs - 1) {
-            // Swipe LEFT → next card
-            _animating = true;
-            // Slide the current pane out to the left
-            _activePane.style.transition = 'transform ' + ANIM_DURATION + 'ms cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-            _activePane.style.transform = 'translateX(-100%)';
-            var pane = _activePane;
-            var tabContent = _activeTabContent;
-            var slide = _activePane.closest('.swiper-slide');
-            setTimeout(function() {
-              cleanPane(pane);
-              // Click the next tab link to let Webflow switch panes
-              var info = getTabInfo(slide);
-              if (info && info.links[_currentTabIdx + 1]) {
-                info.links[_currentTabIdx + 1].click();
-                // After Webflow switches, apply slide-in animation on the new pane
-                setTimeout(function() {
-                  var newInfo = getTabInfo(slide);
-                  if (newInfo && newInfo.activePane) {
-                    newInfo.activePane.classList.add('jcp-slide-in');
-                    setTimeout(function() {
-                      cleanPane(newInfo.activePane);
-                      if (tabContent) tabContent.classList.remove('jcp-swipe-active');
-                      _animating = false;
-                    }, ANIM_DURATION);
-                  } else {
-                    if (tabContent) tabContent.classList.remove('jcp-swipe-active');
-                    _animating = false;
-                  }
-                }, 50);
+          if (Math.abs(dx) > threshold) {
+            if (dx < 0) {
+              // Swipe LEFT → next card
+              if (currentIdx < _cardCount - 1) {
+                snapTo(_activeTabContent, currentIdx + 1, _activeSlideIdx, _cardCount);
               } else {
-                if (tabContent) tabContent.classList.remove('jcp-swipe-active');
-                _animating = false;
+                // Last card → snap back then go to next sub-section
+                snapTo(_activeTabContent, currentIdx, _activeSlideIdx, _cardCount);
+                setTimeout(goNextSection, 100);
               }
-            }, ANIM_DURATION);
-
-          } else if (pastThreshold && dx > 0 && _currentTabIdx > 0) {
-            // Swipe RIGHT → previous card
-            _animating = true;
-            _activePane.style.transition = 'transform ' + ANIM_DURATION + 'ms cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-            _activePane.style.transform = 'translateX(100%)';
-            var pane2 = _activePane;
-            var tabContent2 = _activeTabContent;
-            var slide2 = _activePane.closest('.swiper-slide');
-            setTimeout(function() {
-              cleanPane(pane2);
-              var info = getTabInfo(slide2);
-              if (info && info.links[_currentTabIdx - 1]) {
-                info.links[_currentTabIdx - 1].click();
-                setTimeout(function() {
-                  var newInfo = getTabInfo(slide2);
-                  if (newInfo && newInfo.activePane) {
-                    newInfo.activePane.classList.add('jcp-slide-in-reverse');
-                    setTimeout(function() {
-                      cleanPane(newInfo.activePane);
-                      if (tabContent2) tabContent2.classList.remove('jcp-swipe-active');
-                      _animating = false;
-                    }, ANIM_DURATION);
-                  } else {
-                    if (tabContent2) tabContent2.classList.remove('jcp-swipe-active');
-                    _animating = false;
-                  }
-                }, 50);
+            } else {
+              // Swipe RIGHT → previous card
+              if (currentIdx > 0) {
+                snapTo(_activeTabContent, currentIdx - 1, _activeSlideIdx, _cardCount);
               } else {
-                if (tabContent2) tabContent2.classList.remove('jcp-swipe-active');
-                _animating = false;
+                // First card → snap back then go to previous sub-section
+                snapTo(_activeTabContent, currentIdx, _activeSlideIdx, _cardCount);
+                setTimeout(goPrevSection, 100);
               }
-            }, ANIM_DURATION);
-
-          } else if (pastThreshold && dx < 0 && _currentTabIdx === _totalTabs - 1) {
-            // Last card, swipe left → snap back then go to next sub-section
-            _animating = true;
-            _activePane.style.transition = 'transform ' + ANIM_DURATION + 'ms cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-            _activePane.style.transform = 'translateX(0)';
-            var pane3 = _activePane;
-            var tc3 = _activeTabContent;
-            setTimeout(function() {
-              cleanPane(pane3);
-              if (tc3) tc3.classList.remove('jcp-swipe-active');
-              _animating = false;
-              goNextSection();
-            }, ANIM_DURATION);
-
-          } else if (pastThreshold && dx > 0 && _currentTabIdx === 0) {
-            // First card, swipe right → snap back then go to previous sub-section
-            _animating = true;
-            _activePane.style.transition = 'transform ' + ANIM_DURATION + 'ms cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-            _activePane.style.transform = 'translateX(0)';
-            var pane4 = _activePane;
-            var tc4 = _activeTabContent;
-            setTimeout(function() {
-              cleanPane(pane4);
-              if (tc4) tc4.classList.remove('jcp-swipe-active');
-              _animating = false;
-              goPrevSection();
-            }, ANIM_DURATION);
-
+            }
           } else {
             // Didn't pass threshold → snap back
-            _activePane.style.transition = 'transform ' + ANIM_DURATION + 'ms cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-            _activePane.style.transform = 'translateX(0)';
-            var pane5 = _activePane;
-            var tc5 = _activeTabContent;
-            setTimeout(function() {
-              cleanPane(pane5);
-              if (tc5) tc5.classList.remove('jcp-swipe-active');
-            }, ANIM_DURATION);
+            snapTo(_activeTabContent, currentIdx, _activeSlideIdx, _cardCount);
           }
 
           _isDragging = false;
-          _activePane = null;
           _activeTabContent = null;
         }
 
         document.addEventListener('touchend', handleTouchEnd, { passive: true });
         document.addEventListener('touchcancel', handleTouchEnd, { passive: true });
+
+        // ── DRAWER/SLIDE CHANGE OBSERVER ──
+        function onSlideChange() {
+          var swiperEl = findActiveSwiper();
+          if (!swiperEl) return;
+          var activeSlide = getActiveSlide(swiperEl);
+          if (!activeSlide) return;
+
+          // Deactivate carousel on all other slides
+          var allTabs = document.querySelectorAll('.autoplay-tabs.jcp-carousel-active');
+          allTabs.forEach(function(t) {
+            if (!activeSlide.contains(t)) {
+              deactivateCarousel(t);
+            }
+          });
+
+          // Activate on the current slide
+          var tabsEl = activeSlide.querySelector('.autoplay-tabs');
+          if (tabsEl) {
+            var slideIdx = getSlideIndex(swiperEl);
+            activateCarousel(tabsEl, slideIdx);
+          }
+        }
+
+        // Watch for drawer opens
+        var drawerWrap = document.getElementById('modelDrawerWrap');
+        if (drawerWrap) {
+          var modals = drawerWrap.querySelectorAll('.modal-wrapper');
+          modals.forEach(function(m) {
+            new MutationObserver(function() {
+              if (m.classList.contains('is-active')) {
+                sectionIndices = {};
+                setTimeout(onSlideChange, 300);
+                setTimeout(onSlideChange, 800);
+              }
+            }).observe(m, { attributes: true, attributeFilter: ['class'] });
+          });
+
+          new MutationObserver(function() {
+            if (drawerWrap.classList.contains('is-open')) {
+              sectionIndices = {};
+              setTimeout(onSlideChange, 300);
+              setTimeout(onSlideChange, 800);
+            } else {
+              var allTabs = document.querySelectorAll('.autoplay-tabs.jcp-carousel-active');
+              allTabs.forEach(function(t) { deactivateCarousel(t); });
+              sectionIndices = {};
+            }
+          }).observe(drawerWrap, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        // Watch for swiper slide changes
+        function watchSwiperChanges() {
+          var swipers = document.querySelectorAll('.model-swiper');
+          swipers.forEach(function(el) {
+            if (el.swiper && !el._jcpCarouselWatched) {
+              el._jcpCarouselWatched = true;
+              el.swiper.on('slideChange', function() {
+                setTimeout(onSlideChange, 200);
+              });
+            }
+          });
+        }
+        setTimeout(watchSwiperChanges, 1500);
+        setTimeout(watchSwiperChanges, 3000);
+        setTimeout(watchSwiperChanges, 5000);
+
+        // Intercept tab link clicks to sync carousel position
+        document.addEventListener('click', function(e) {
+          if (window.innerWidth > 768) return;
+          var link = e.target.closest('.w-tab-link');
+          if (!link) return;
+          var tabMenu = link.closest('.w-tab-menu');
+          if (!tabMenu) return;
+          var tabsEl = link.closest('.autoplay-tabs');
+          if (!tabsEl || !tabsEl.classList.contains('jcp-carousel-active')) return;
+
+          var links = tabMenu.querySelectorAll('.w-tab-link');
+          var clickedIdx = -1;
+          for (var i = 0; i < links.length; i++) {
+            if (links[i] === link) { clickedIdx = i; break; }
+          }
+          if (clickedIdx === -1) return;
+
+          var swiperEl = findActiveSwiper();
+          var slideIdx = swiperEl ? getSlideIndex(swiperEl) : _activeSlideIdx;
+
+          var tabContent = tabsEl.querySelector('.w-tab-content');
+          if (tabContent) {
+            e.preventDefault();
+            e.stopPropagation();
+            snapTo(tabContent, clickedIdx, slideIdx, tabContent.querySelectorAll(':scope > .w-tab-pane').length);
+          }
+        }, true);
 
       })();
     </script>
