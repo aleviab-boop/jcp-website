@@ -2894,11 +2894,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       // 4. Multiple reset attempts to fight Webflow re-initialization
       (function setupAutoAdvance() {
         var _wiredDrawers = new Set();
-        var _advanceLock = false;
+        // Per-drawer lock instead of global lock
+        var _advanceLocks = {};
 
         // Aggressively reset drawer to slide 0 with multiple attempts
         function resetDrawer(drawer) {
-          _advanceLock = false;
+          var key = drawer.getAttribute('data-model') || 'unknown';
+          _advanceLocks[key] = false;
           function doReset() {
             var swiperEl = drawer.querySelector('.model-swiper');
             if (swiperEl && swiperEl.swiper && swiperEl.swiper.activeIndex !== 0) {
@@ -2931,17 +2933,24 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         function wire(drawer) {
           var key = drawer.getAttribute('data-model') || 'unknown';
           if (_wiredDrawers.has(key)) return;
-          _wiredDrawers.add(key);
 
           var slides = drawer.querySelectorAll('.model-swiper .swiper-slide');
           if (slides.length === 0) slides = drawer.querySelectorAll('.swiper-slide');
 
+          // Don't mark as wired if no slides found — allow retry
+          if (slides.length === 0) {
+            console.log('[AutoAdvance] No slides found for ' + key + ', will retry');
+            return;
+          }
+
+          var wiredCount = 0;
           slides.forEach(function(slide, slideIdx) {
             var menu = slide.querySelector('.w-tab-menu');
             if (!menu) return;
             var tabLinks = menu.querySelectorAll('.w-tab-link');
             if (tabLinks.length < 2) return;
 
+            wiredCount++;
             var totalTabs = tabLinks.length;
             var lastTabIdx = totalTabs - 1;
             var prevIdx = getCurrentTabIndex(menu);
@@ -2953,14 +2962,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                 return;
               }
 
-              if (_advanceLock) return;
+              if (_advanceLocks[key]) return;
 
               var currIdx = getCurrentTabIndex(menu);
               if (currIdx === -1 || currIdx === prevIdx) return;
 
               // Detect wrap: last tab → first tab
               if (prevIdx === lastTabIdx && currIdx === 0) {
-                _advanceLock = true;
+                _advanceLocks[key] = true;
                 var swiperEl = drawer.querySelector('.model-swiper');
                 var swiper = swiperEl ? swiperEl.swiper : null;
                 var isLastSlide = swiper ? (swiper.activeIndex >= swiper.slides.length - 1) : true;
@@ -2975,10 +2984,10 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
                     } else if (nextBtn) {
                       nextBtn.click();
                     }
-                    setTimeout(function() { _advanceLock = false; }, 1200);
+                    setTimeout(function() { _advanceLocks[key] = false; }, 1200);
                   }, 400);
                 } else {
-                  _advanceLock = false;
+                  _advanceLocks[key] = false;
                 }
               }
               prevIdx = currIdx;
@@ -2988,6 +2997,14 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
               obs.observe(link, { attributes: true, attributeFilter: ['class'] });
             });
           });
+
+          // Only mark as wired if we actually wired at least one slide
+          if (wiredCount > 0) {
+            _wiredDrawers.add(key);
+            console.log('[AutoAdvance] Wired ' + key + ' with ' + wiredCount + ' slides');
+          } else {
+            console.log('[AutoAdvance] No tab menus found in ' + key + ', will retry');
+          }
         }
 
         // Wire up when drawers open
@@ -3005,7 +3022,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
             if (d.classList.contains('is-active')) {
               // ALWAYS reset on open, even if already wired
               setTimeout(function() { resetDrawer(d); }, 200);
+              // Try wiring immediately, and retry after delays for lazy-loaded content
               wire(d);
+              setTimeout(function() { wire(d); }, 500);
+              setTimeout(function() { wire(d); }, 1500);
+              setTimeout(function() { wire(d); }, 3000);
             }
           }).observe(d, { attributes: true, attributeFilter: ['class'] });
           // Handle already-active drawers

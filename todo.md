@@ -2823,3 +2823,9 @@
 - [x] Fixed: all /manus-storage/ URLs now use absolute paths (requestOrigin prefix) to avoid <base href> resolving to Webflow
 - [x] All 123 tests passing, TypeScript 0 errors
 - [x] Checkpoint saved
+
+## Fix: Auto-advance only works in Storefront, not other drawers (Apr 21)
+- [x] Root cause: global _advanceLock blocked all drawers when one fired; _wiredDrawers prevented retry on lazy-loaded content
+- [x] Fix: per-drawer _advanceLocks[key], retry wiring at 500ms/1500ms/3000ms, don't mark wired if no slides found
+- [x] All 123 tests passing
+- [ ] Checkpoint saved
