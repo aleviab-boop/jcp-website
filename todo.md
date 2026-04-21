@@ -3121,3 +3121,11 @@
 - [x] Added padding-left/right: 0 !important to #modelDrawerWrap .tabs-content_wrapper
 - [x] All drawer card images now match Building Blocks full-width edge-to-edge layout
 - [x] All 152 tests passing, TypeScript 0 errors
+
+## Fix: API-First Tool & No-Code Tool card layout — huge empty gap below image
+- [x] Root cause: non-.is-dif cards got height:70dvh (fixed) from generic .tab_img-wrapper rule
+- [x] Building Blocks (.is-dif) had height:auto + aspect-ratio:393/542 → no gap
+- [x] Fix: Added scoped rule for Storefront non-.is-dif cards with same height:auto + aspect-ratio treatment
+- [x] Selector: #modelDrawerWrap > .modal-wrapper:first-child .tabs-content_wrapper:not(.is-dif) .tab_img-wrapper
+- [x] Only affects Storefront drawer's API-First Tool and No-Code Tool cards, no other drawers changed
+- [x] All 152 tests passing, TypeScript 0 errors

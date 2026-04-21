@@ -744,6 +744,17 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           overflow: hidden !important;
           position: relative !important;
         }
+
+        /* ── API-FIRST TOOL & NO-CODE TOOL SLIDE FIX ──
+           The non-.is-dif slides in the Storefront drawer (API-First Tool, No-Code Tool)
+           were getting height:70dvh from the generic .tab_img-wrapper rule, creating a
+           huge empty gap below the image. Apply the same height:auto + aspect-ratio
+           treatment as .is-dif cards so the container sizes to its content. */
+        #modelDrawerWrap > .modal-wrapper:first-child .tabs-content_wrapper:not(.is-dif) .tab_img-wrapper {
+          height: auto !important;
+          aspect-ratio: 393 / 542 !important;
+          max-height: 55dvh !important;
+        }
         .tabs-content_wrapper.is-dif .lottie-animation-9.is-mobile {
           width: 100% !important;
           height: 100% !important;
