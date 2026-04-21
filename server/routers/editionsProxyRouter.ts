@@ -3353,6 +3353,64 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
           // Sync the w--current class on tab links
           syncTabLinks(tabsEl, idx);
+
+          // ── CRITICAL: Initialize Lotties and videos in all panes ──
+          // When carousel activates, all panes become display:block via CSS.
+          // But Lotties in inactive panes were skipped by initLottie() because
+          // they were display:none when the drawer opened. Now they're visible,
+          // so we need to initialize them.
+          for (var q = 0; q < panes.length; q++) {
+            var paneEl = panes[q];
+            // Initialize skipped Lotties
+            var lotties = paneEl.querySelectorAll('[data-animation-type="lottie"][data-deferred-src]');
+            lotties.forEach(function(l) {
+              if (!l._jcpLottieInit) {
+                // The element is now visible because of jcp-carousel-active CSS
+                // Force-clear the skipped flag and try init
+                l._jcpLottieSkipped = false;
+                if (window.lottie) {
+                  var src = l.getAttribute('data-deferred-src');
+                  if (src) {
+                    l.setAttribute('data-src', src);
+                    l._jcpLottieInit = true;
+                    try {
+                      var inst = window.lottie.loadAnimation({
+                        container: l,
+                        renderer: l.getAttribute('data-renderer') || 'svg',
+                        loop: l.getAttribute('data-loop') !== '0',
+                        autoplay: true,
+                        path: src
+                      });
+                      l._lottie = inst;
+                      l._jcpLottieInstance = inst;
+                      console.log('[SWIPE-DEBUG] activateCarousel: initialized Lottie in pane[' + q + '], src=' + src.substring(src.lastIndexOf('/') + 1));
+                    } catch(e) {
+                      l.setAttribute('data-autoplay', '1');
+                    }
+                  }
+                }
+              } else if (l._jcpLottieInstance && l._jcpLottieInstance.isPaused) {
+                // Already initialized but paused — resume it
+                l._jcpLottieInstance.play();
+                console.log('[SWIPE-DEBUG] activateCarousel: resumed paused Lottie in pane[' + q + ']');
+              }
+            });
+
+            // Play paused videos in all panes
+            var videos = paneEl.querySelectorAll('video');
+            videos.forEach(function(v) {
+              if (v.paused && (v.hasAttribute('autoplay') || v.autoplay)) {
+                v.play().catch(function() {});
+              }
+              // Also load lazy videos
+              if (v.hasAttribute('data-lazy-src')) {
+                v.src = v.getAttribute('data-lazy-src');
+                v.removeAttribute('data-lazy-src');
+                v.load();
+                v.play().catch(function() {});
+              }
+            });
+          }
         }
 
         // Deactivate carousel mode

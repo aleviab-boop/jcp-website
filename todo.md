@@ -2954,3 +2954,7 @@
 - [x] Stop syncTabLinks from clicking/changing Webflow tab classes during carousel mode (use only translateX)
 - [x] Prevent Webflow's tram transitions from firing opacity/display changes on panes during swipe
 - [x] Fix onSlideChange observer firing prematurely after goNextSection
+
+## Black Screen on Swiped Cards — Lottie/Media Not Initialized
+- [x] Trigger Lottie play and media initialization on all panes when carousel activates
+- [x] Ensure inactive pane content (Lottie, videos, images) renders correctly when made visible via carousel CSS
