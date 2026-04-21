@@ -188,18 +188,17 @@ describe('Disable Swiper native touch handling on mobile', () => {
   });
 });
 
-describe('Hide canvas UI when drawer is open', () => {
+describe('Overlay visibility management when drawer is open', () => {
   it('should hide #dragHint via CSS when body has jcp-drawer-open class', async () => {
     const src = await getRouterSource();
     expect(src).toContain('body.jcp-drawer-open #dragHint');
     expect(src).toContain('display: none !important');
   });
 
-  it('should hide .jcp-pct-loader via CSS when body has jcp-drawer-open class', async () => {
+  it('should only hide .jcp-pct-loader via CSS when it has completed (jcp-pct-hidden)', async () => {
     const src = await getRouterSource();
-    expect(src).toContain('body.jcp-drawer-open .jcp-pct-loader');
-    expect(src).toContain('opacity: 0 !important');
-    expect(src).toContain('visibility: hidden !important');
+    // The CSS rule should target the completed loader, not the running one
+    expect(src).toContain('body.jcp-drawer-open .jcp-pct-loader.jcp-pct-hidden');
   });
 
   it('should use the existing jcp-drawer-open class set by fixDrawerClose', async () => {
@@ -207,5 +206,65 @@ describe('Hide canvas UI when drawer is open', () => {
     // fixDrawerClose adds/removes jcp-drawer-open on body when drawer opens/closes
     expect(src).toContain("classList.add('jcp-drawer-open')");
     expect(src).toContain("classList.remove('jcp-drawer-open')");
+  });
+
+  it('should define _jcpToggleOverlays helper that checks loader completion state', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('function _jcpToggleOverlays(hide)');
+    // Should check if loader is done before hiding
+    expect(src).toContain("loader.classList.contains('jcp-pct-hidden')");
+  });
+
+  it('should NOT hide the loader while it is still animating', async () => {
+    const src = await getRouterSource();
+    // The toggle function should skip hiding an in-progress loader
+    expect(src).toContain("Loader still running");
+  });
+
+  it('should call _jcpToggleOverlays from fixDrawerClose MutationObserver', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('_jcpToggleOverlays(isOpen)');
+  });
+
+  it('should call _jcpToggleOverlays from watchModalWrappers poller', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('_jcpToggleOverlays(!!isShowing)');
+  });
+
+  it('should observe class, aria-hidden, and style attributes on drawer', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain("attributeFilter: ['class', 'aria-hidden', 'style']");
+  });
+});
+
+describe('Percentage loader completion and drag hint sequencing', () => {
+  it('should use both class and ID selectors for site-loader detection', async () => {
+    const src = await getRouterSource();
+    // checkLoaderGone should use both selectors
+    expect(src).toContain("document.querySelector('.site-loader') || document.getElementById('siteLoader')");
+  });
+
+  it('should have an 8s fallback timeout for loader completion', async () => {
+    const src = await getRouterSource();
+    // Reduced from 20s to 8s to ensure loader completes before user interacts
+    expect(src).toContain('}, 8000)');
+    expect(src).toContain('targetPct = 100');
+  });
+
+  it('should show drag hint only after percentage loader completes', async () => {
+    const src = await getRouterSource();
+    // showPill checks for jcp-pct-hidden class on the loader
+    expect(src).toContain("pctLoader.classList.contains('jcp-pct-hidden')");
+    expect(src).toContain("Loader still running, don't show pill yet");
+  });
+
+  it('should retry drag hint setup up to 40 attempts to account for loader completion time', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain('attempts > 40');
+  });
+
+  it('should add jcp-pct-hidden class when loader reaches 100%', async () => {
+    const src = await getRouterSource();
+    expect(src).toContain("loader.classList.add('jcp-pct-hidden')");
   });
 });
