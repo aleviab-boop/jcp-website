@@ -2840,16 +2840,37 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       })();
 
       // ── FIX: Reposition "DRAG TO EXPLORE" pill to top on mobile ──
-      // Strategy: TEXT-FIRST detection. We ONLY shift draws that are part of
-      // the drag hint pill. The draw sequence is:
-      //   1. roundRect (pill background) → 2. fillText("◂") → 3. fillText("DRAG TO EXPLORE") → 4. fillText("▸")
-      // We record the last roundRect call, then when we see "DRAG TO EXPLORE"
-      // in fillText, we know the preceding roundRect was the pill background.
-      // On subsequent frames, we use the known pill Y to identify and shift it.
+      // Strategy: CSS OVERLAY approach.
+      // 1. Hide the original canvas-drawn pill by making its draws invisible
+      // 2. Create a styled HTML pill element positioned at the top center
+      // This gives us full control over centering, sizing, and styling.
       (function fixDragHintPosition() {
         if (window.innerWidth >= 992) return; // Desktop: leave at bottom
-        var TARGET_Y = 60; // Top area, below nav icons
 
+        // Create the CSS overlay pill
+        var pill = document.createElement('div');
+        pill.id = 'jcp-drag-hint';
+        pill.innerHTML = '\u25C2 &nbsp;DRAG TO EXPLORE&nbsp; \u25B8';
+        pill.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);' +
+          'background:rgba(30,30,30,0.75);color:rgba(255,255,255,0.85);' +
+          'font-family:"Space Mono",monospace;font-size:10px;letter-spacing:2px;' +
+          'padding:6px 16px;border-radius:20px;z-index:9999;pointer-events:none;' +
+          'backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);' +
+          'border:1px solid rgba(255,255,255,0.15);white-space:nowrap;' +
+          'display:none;text-align:center;';
+
+        // Show the pill once the canvas is loaded
+        function showPill() {
+          var canvas = document.getElementById('mainCanvas');
+          if (!canvas) return false;
+          // Only show after loading is done (canvas has content)
+          if (canvas.width < 100) return false;
+          document.body.appendChild(pill);
+          pill.style.display = 'block';
+          return true;
+        }
+
+        // Hide the original canvas pill by making its draws transparent
         function patchCanvas() {
           var canvas = document.getElementById('mainCanvas');
           if (!canvas) return false;
@@ -2860,94 +2881,68 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
           var origFillText = ctx.fillText.bind(ctx);
           var origRoundRect = ctx.roundRect ? ctx.roundRect.bind(ctx) : null;
-          var origStrokeText = ctx.strokeText ? ctx.strokeText.bind(ctx) : null;
+          var origFill = ctx.fill.bind(ctx);
+          var origSave = ctx.save.bind(ctx);
+          var origRestore = ctx.restore.bind(ctx);
 
-          // Known pill Y position (learned from first detection)
           var pillY = -1;
           var pillH = -1;
-          var yShift = 0;
-
-          // Buffer: remember the last roundRect call so we can replay it shifted
-          var lastRR = null;
-          // Flag: are we currently in the pill draw sequence?
-          var shiftActive = false;
+          var hidePill = false;
+          var origAlpha = 1;
 
           if (origRoundRect) {
             ctx.roundRect = function(x, y, w, h, r) {
-              // If we already know the pill Y, check if this roundRect matches it
+              // Once we know pill Y, hide matching roundRects
               if (pillY > 0 && Math.abs(y - pillY) < 5 && Math.abs(h - pillH) < 5) {
-                shiftActive = true;
-                yShift = -(y - TARGET_Y);
-                return origRoundRect(x, y + yShift, w, h, r);
+                hidePill = true;
+                origAlpha = ctx.globalAlpha;
+                ctx.globalAlpha = 0;
+                return origRoundRect(x, y, w, h, r);
               }
-              // Otherwise, buffer this call (might be the pill, we'll know when fillText fires)
-              shiftActive = false;
-              lastRR = { x: x, y: y, w: w, h: h, r: r };
+              if (hidePill) {
+                ctx.globalAlpha = origAlpha;
+                hidePill = false;
+              }
               return origRoundRect(x, y, w, h, r);
             };
           }
 
-          // The draw sequence each frame is:
-          //   roundRect(pill bg) → fill() → fillText("◂") → fillText("DRAG TO EXPLORE") → fillText("▸")
-          // Problem: ◂ comes BEFORE "DRAG TO EXPLORE", so we can't know it's the pill yet.
-          // Solution: On first frame, we learn pillY from the "DRAG TO EXPLORE" text position.
-          // On subsequent frames, we recognize the pill roundRect by its Y and shift everything.
-          // For the very first frame, the pill bg + ◂ won't be shifted (acceptable — it's one frame).
-
           ctx.fillText = function(text, x, y) {
             var str = typeof text === 'string' ? text : '';
 
-            // Detect "DRAG TO EXPLORE" text — confirms we're in the pill
+            // Detect DRAG TO EXPLORE to learn pill position
             if (str.indexOf('DRAG') !== -1 && str.indexOf('EXPLORE') !== -1 && y > canvas.height * 0.3) {
-              // Learn pill position from this text's Y
               if (pillY < 0) {
-                pillY = y;
-                // Also learn from the buffered roundRect
-                if (lastRR && lastRR.y > canvas.height * 0.3) {
-                  pillY = lastRR.y;
-                  pillH = lastRR.h;
-                }
+                pillY = y - 18; // approximate roundRect Y from text Y
+                pillH = 36;
               }
-              yShift = -(y - TARGET_Y - 10);
-              shiftActive = true;
-              return origFillText(text, x, y + yShift);
+              // Hide original text
+              return; // don't draw
             }
 
-            // Arrow characters (◂ ▸) — shift if we're in the pill sequence OR near known pill Y
-            if ((str === '\u25C2' || str === '\u25B8') && y > canvas.height * 0.3) {
-              if (shiftActive && yShift !== 0) {
-                // Already confirmed pill this frame
-                if (str === '\u25B8') shiftActive = false; // ▸ is the last element
-                return origFillText(text, x, y + yShift);
-              }
-              if (pillY > 0 && Math.abs(y - (pillY + (pillH > 0 ? pillH/2 + 4 : 18))) < 10) {
-                // Near known pill text Y — this is the left arrow before confirmation
-                yShift = -(y - TARGET_Y - 10);
-                return origFillText(text, x, y + yShift);
-              }
+            // Hide arrow chars near pill Y
+            if (pillY > 0 && (str === '\u25C2' || str === '\u25B8') && Math.abs(y - (pillY + 18)) < 10) {
+              return; // don't draw
             }
 
             return origFillText(text, x, y);
           };
 
-          if (origStrokeText) {
-            ctx.strokeText = function(text, x, y) {
-              if (shiftActive && yShift !== 0) {
-                return origStrokeText(text, x, y + yShift);
-              }
-              return origStrokeText(text, x, y);
-            };
-          }
-
           return true;
         }
 
-        // Try immediately, then retry every 500ms for up to 10 seconds
-        if (!patchCanvas()) {
+        // Try immediately, then retry
+        function trySetup() {
+          var canvasOk = patchCanvas();
+          var pillOk = showPill();
+          return canvasOk && pillOk;
+        }
+
+        if (!trySetup()) {
           var attempts = 0;
           var retryInterval = setInterval(function() {
             attempts++;
-            if (patchCanvas() || attempts > 20) {
+            if (trySetup() || attempts > 20) {
               clearInterval(retryInterval);
             }
           }, 500);
@@ -2958,7 +2953,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           mutations.forEach(function(m) {
             m.addedNodes.forEach(function(node) {
               if (node.id === 'mainCanvas' || (node.querySelector && node.querySelector('#mainCanvas'))) {
-                setTimeout(patchCanvas, 100);
+                setTimeout(trySetup, 100);
               }
             });
           });

@@ -2848,3 +2848,12 @@
 - [x] Only shift draws that are part of the pill (roundRect at pillY + "DRAG TO EXPLORE" + arrows ◂ ▸)
 - [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved
+
+## Refine: DRAG TO EXPLORE pill — center text + smaller size (Apr 21)
+- [x] Rewrote from canvas monkey-patching to CSS overlay approach
+- [x] Hide original canvas pill (suppress roundRect + fillText draws)
+- [x] Create HTML pill element: fixed position, top:70px, centered with transform:translateX(-50%)
+- [x] Smaller pill: font-size:10px, padding:6px 16px, letter-spacing:2px
+- [x] Glassmorphism style: backdrop-filter blur, semi-transparent bg, subtle border
+- [x] All 123 tests passing, TypeScript 0 errors
+- [ ] Checkpoint saved
