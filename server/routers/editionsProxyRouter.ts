@@ -815,11 +815,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         opacity: 0 !important;
         visibility: hidden !important;
       }
-      /* Percentage loader: let it complete visibly even when drawer is open.
-         The loader sits at z-index 999999 and auto-hides via .jcp-pct-hidden
-         once it reaches 100%. Hiding it prematurely via CSS caused the loader
-         to appear stuck at 85% because the user never saw the completion. */
-      body.jcp-drawer-open .jcp-pct-loader.jcp-pct-hidden {
+      /* Hide the percentage loader when drawer is open */
+      body.jcp-drawer-open .jcp-pct-loader {
         display: none !important;
         opacity: 0 !important;
         visibility: hidden !important;
@@ -2182,10 +2179,8 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         }
 
         // Phase 5: Detect site-loader removal (3D scene fully ready)
-        // Use BOTH class selector AND getElementById to handle Webflow's
-        // element which has class="site-loader" id="siteLoader"
         function checkLoaderGone() {
-          var siteLoader = document.querySelector('.site-loader') || document.getElementById('siteLoader');
+          var siteLoader = document.querySelector('.site-loader');
           if (!siteLoader || siteLoader.classList.contains('hidden') ||
               siteLoader.style.display === 'none' || siteLoader.style.opacity === '0' ||
               getComputedStyle(siteLoader).opacity === '0' ||
@@ -2210,7 +2205,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         // should fire, but if the Promise chain is broken, the loader stays forever.
         // This forces the loader to hide and the percentage to complete.
         setTimeout(function() {
-          var siteLoader = document.querySelector('.site-loader') || document.getElementById('siteLoader');
+          var siteLoader = document.querySelector('.site-loader');
           if (siteLoader && !siteLoader.classList.contains('hidden')) {
             // Force-hide the Webflow site loader
             siteLoader.classList.add('hidden');
@@ -2223,16 +2218,13 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
         }, 12000);
 
-        // Fallback: if after 8s still not done, complete anyway.
-        // On mobile the site-loader CSS animation hides after 4s, and the
-        // canvas should be ready within 6s. 8s gives enough margin while
-        // ensuring the user sees the loader complete before interacting.
+        // Fallback: if after 20s still not done, complete anyway
         setTimeout(function() {
           if (!done) {
             targetPct = 100;
             clearInterval(pollInterval);
           }
-        }, 8000);
+        }, 20000);
 
         // Start animation loop
         requestAnimationFrame(animate);
@@ -2753,30 +2745,11 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
       })();
 
       // ── Helper: Toggle overlay elements (drag hint + loader) visibility ──
-      // The loader should NOT be hidden while it's still animating (not yet at 100%),
-      // because hiding it via display:none causes the user to never see the completion.
-      // Instead, only hide the drag hint when the drawer opens. The loader will
-      // complete on its own and auto-hide via the jcp-pct-hidden class.
       function _jcpToggleOverlays(hide) {
         var dragHint = document.getElementById('jcp-drag-hint');
         var loader = document.querySelector('.jcp-pct-loader');
         if (dragHint) dragHint.style.setProperty('display', hide ? 'none' : 'block', 'important');
-        if (loader) {
-          // Only hide the loader if it has already completed (has jcp-pct-hidden class).
-          // If still animating, let it run to completion so the user sees the full progress.
-          var loaderDone = loader.classList.contains('jcp-pct-hidden');
-          if (hide && !loaderDone) {
-            // Loader still running — don't hide it, let it complete visibly.
-            // It sits at z-index 999999 so it shows above the drawer.
-          } else if (hide && loaderDone) {
-            loader.style.setProperty('display', 'none', 'important');
-          } else {
-            // Restoring visibility — only if not already hidden by completion
-            if (!loaderDone) {
-              loader.style.setProperty('display', '', 'important');
-            }
-          }
-        }
+        if (loader) loader.style.setProperty('display', hide ? 'none' : '', 'important');
       }
 
       // ── Secondary overlay watcher: detect drawer open via .modal-wrapper.is-active ──
@@ -2934,19 +2907,12 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           'border:1px solid rgba(255,255,255,0.15);white-space:nowrap;' +
           'display:none;text-align:center;';
 
-        // Show the pill once the canvas is loaded AND the percentage loader has finished.
-        // The loader must complete (reach 100% and get jcp-pct-hidden class) before
-        // the drag hint appears, so the user sees a clean transition.
+        // Show the pill once the canvas is loaded
         function showPill() {
           var canvas = document.getElementById('mainCanvas');
           if (!canvas) return false;
           // Only show after loading is done (canvas has content)
           if (canvas.width < 100) return false;
-          // Wait for percentage loader to finish before showing drag hint
-          var pctLoader = document.querySelector('.jcp-pct-loader');
-          if (pctLoader && !pctLoader.classList.contains('jcp-pct-hidden')) {
-            return false; // Loader still running, don't show pill yet
-          }
           if (!pill.parentNode) document.body.appendChild(pill);
           // Don't show if drawer is open (CSS handles this via body.jcp-drawer-open)
           // but also set display directly as a fallback
@@ -3030,10 +2996,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           var attempts = 0;
           var retryInterval = setInterval(function() {
             attempts++;
-            // Increased from 20 to 40 attempts because showPill() now waits
-            // for the percentage loader to complete (up to 8s fallback).
-            // 40 * 500ms = 20s total, which covers the 8s loader + margin.
-            if (trySetup() || attempts > 40) {
+            if (trySetup() || attempts > 20) {
               clearInterval(retryInterval);
             }
           }, 500);
