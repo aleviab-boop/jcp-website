@@ -2536,7 +2536,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         if (window.innerWidth > 991) return; // Desktop: do nothing
 
         var imageMap = {
-          'Real-Time Storytelling': '/manus-storage/Screenshot2026-04-21at12.33.56PM_c7a59513.png',
+          'Real-Time Storytelling': '/manus-storage/intelligence-realtime-storytelling-mobile_702e359b.png',
           'KPI Tracking': '/manus-storage/intelligence-kpi-tracking_6b18ccfa.png',
           'JioFrames & JioStar': '/manus-storage/intelligence-jioframes-jiostar_07f39cf5.png',
           'Open Telecom Platform': '/manus-storage/intelligence-open-telecom-platform_20eaf7d2.png',

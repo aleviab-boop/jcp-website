@@ -2894,3 +2894,10 @@
 - [x] Fix: added `.tabs-content_wrapper.is-dif .tab_text-wrap { width: 100% !important; max-width: 100% !important; }` in mobile media query
 - [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved
+
+## Fix: Replace Real-time Storytelling mobile image in Intelligence drawer (Apr 21)
+- [x] Uploaded user-provided mobile image: intelligence-realtime-storytelling-mobile_702e359b.png
+- [x] Found Real-Time Storytelling entry in imageMap at line 2539
+- [x] Replaced old screenshot path with new mobile-specific image
+- [x] All 123 tests passing, TypeScript 0 errors
+- [ ] Checkpoint saved
