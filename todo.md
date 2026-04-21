@@ -2920,3 +2920,11 @@
 - [x] Also added .tab-text class to selector list (Webflow's description text class)
 - [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved
+
+## Feature: Swipe left/right gesture for drawer card navigation on mobile (Apr 21)
+- [x] Add touch swipe gesture detection (touchstart/touchmove/touchend) on mobile drawer content
+- [x] Swipe left = next card, swipe right = previous card (triggers same logic as arrow tap)
+- [x] Mobile only (≤991px), desktop unaffected
+- [ ] All tests passing, TypeScript 0 errors
+- [ ] Checkpoint saved
+- [x] Ensure swipe transitions are smooth and not glitchy (CSS fade+slide animation on tab content)

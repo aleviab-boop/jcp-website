@@ -471,6 +471,23 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         .w-tab-pane.w--tab-active {
           display: block !important;
         }
+        /* Smooth swipe transition for tab content */
+        .w-tab-content {
+          position: relative !important;
+        }
+        .w-tab-pane.w--tab-active {
+          animation: jcpFadeSlideIn 0.3s ease-out !important;
+        }
+        @keyframes jcpFadeSlideIn {
+          from {
+            opacity: 0;
+            transform: translateX(var(--jcp-slide-dir, 30px));
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
         /* Remove content-visibility on inactive drawers */
         .model-drawer-wrap:not(.is-active) {
           content-visibility: visible !important;
@@ -2233,6 +2250,107 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           }
         }
       };
+
+      // ── Swipe navigation handler (mobile only) ──
+      // Navigate cards by direction: 'left' = next, 'right' = previous
+      window._jcpHandleSwipe = function(el, direction) {
+        var now = Date.now();
+        if (now - window._jcpTapCooldown < 400) return;
+        window._jcpTapCooldown = now;
+        var slide = el.closest('.swiper-slide');
+        if (!slide) return;
+        var tabLinks = Array.from(slide.querySelectorAll('.w-tab-link'));
+        var currentIdx = -1;
+        tabLinks.forEach(function(link, i) {
+          if (link.classList.contains('w--current')) currentIdx = i;
+        });
+        if (currentIdx < 0) return;
+        // Set CSS variable for slide animation direction
+        // Swipe left (next) → content slides in from right (+30px)
+        // Swipe right (prev) → content slides in from left (-30px)
+        var slideDir = direction === 'left' ? '30px' : '-30px';
+        var tabContent = slide.querySelector('.w-tab-content');
+        if (tabContent) tabContent.style.setProperty('--jcp-slide-dir', slideDir);
+        if (direction === 'left') {
+          // Swipe left = go to NEXT card
+          if (currentIdx < tabLinks.length - 1) {
+            tabLinks[currentIdx + 1].click();
+          } else {
+            if (window._jcpTapDebounce) return;
+            window._jcpTapDebounce = true;
+            setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+            var d = el.closest('.modal-wrapper');
+            if (d) { var a = d.querySelector('.my-next'); if (a) a.click(); }
+          }
+        } else {
+          // Swipe right = go to PREVIOUS card
+          if (currentIdx > 0) {
+            tabLinks[currentIdx - 1].click();
+          } else {
+            if (window._jcpTapDebounce) return;
+            window._jcpTapDebounce = true;
+            setTimeout(function() { window._jcpTapDebounce = false; }, 800);
+            var d2 = el.closest('.modal-wrapper');
+            if (d2) { var a2 = d2.querySelector('.my-prev'); if (a2) a2.click(); }
+          }
+        }
+      };
+
+      // ── Attach swipe gestures to drawer content on mobile ──
+      // Detects horizontal swipe on .swiper-slide elements inside #modelDrawerWrap
+      (function attachSwipeGestures() {
+        if (window.innerWidth > 991) return; // Desktop: do nothing
+        var startX = 0;
+        var startY = 0;
+        var swiping = false;
+        var SWIPE_THRESHOLD = 50; // minimum px to count as swipe
+        var VERTICAL_LIMIT = 1.2; // max vertical/horizontal ratio to still count as horizontal swipe
+
+        var drawerWrap = document.getElementById('modelDrawerWrap');
+        if (!drawerWrap) return;
+
+        drawerWrap.addEventListener('touchstart', function(e) {
+          var touch = e.touches[0];
+          if (!touch) return;
+          startX = touch.clientX;
+          startY = touch.clientY;
+          swiping = true;
+        }, { passive: true });
+
+        drawerWrap.addEventListener('touchmove', function(e) {
+          // Keep passive — don't preventDefault to allow normal scroll
+        }, { passive: true });
+
+        drawerWrap.addEventListener('touchend', function(e) {
+          if (!swiping) return;
+          swiping = false;
+          var touch = e.changedTouches[0];
+          if (!touch) return;
+          var deltaX = touch.clientX - startX;
+          var deltaY = touch.clientY - startY;
+          var absDX = Math.abs(deltaX);
+          var absDY = Math.abs(deltaY);
+          // Only trigger if horizontal distance exceeds threshold
+          // and the swipe is more horizontal than vertical
+          if (absDX < SWIPE_THRESHOLD) return;
+          if (absDY > absDX * VERTICAL_LIMIT) return;
+          // Find the nearest swiper-slide or tab content area
+          var target = e.target;
+          var slide = target.closest ? target.closest('.swiper-slide') : null;
+          if (!slide) {
+            // Also try the modal-wrapper itself for .is-dif sections
+            slide = target.closest ? target.closest('.modal-wrapper') : null;
+            if (slide) {
+              // Find the active swiper-slide inside
+              var activeSlide = slide.querySelector('.swiper-slide-active');
+              if (activeSlide) slide = activeSlide;
+            }
+          }
+          if (!slide) return;
+          var direction = deltaX < 0 ? 'left' : 'right';
+          window._jcpHandleSwipe(slide, direction);
+        }, { passive: true });
+      })();
 
       // ── JS-based layout fix: force text-top, image-bottom on mobile ──
       // Webflow's CSS at 479px uses display:grid + column-reverse which puts
