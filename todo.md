@@ -2847,7 +2847,7 @@
 - [x] Fix: TEXT-FIRST detection — only "DRAG TO EXPLORE" text triggers shift, roundRect matched by learned Y position
 - [x] Only shift draws that are part of the pill (roundRect at pillY + "DRAG TO EXPLORE" + arrows ◂ ▸)
 - [x] All 123 tests passing, TypeScript 0 errors
-- [ ] Checkpoint saved
+- [x] Checkpoint saved (7898318d)
 
 ## Refine: DRAG TO EXPLORE pill — center text + smaller size (Apr 21)
 - [x] Rewrote from canvas monkey-patching to CSS overlay approach
@@ -2856,10 +2856,16 @@
 - [x] Smaller pill: font-size:10px, padding:6px 16px, letter-spacing:2px
 - [x] Glassmorphism style: backdrop-filter blur, semi-transparent bg, subtle border
 - [x] All 123 tests passing, TypeScript 0 errors
-- [ ] Checkpoint saved
+- [x] Checkpoint saved (7898318d)
 
 ## Bug Fix: DRAG TO EXPLORE pill visible in drawer + broken layout (Apr 21)
 - [x] Hide CSS pill when drawer is open: added `body.jcp-drawer-open #jcp-drag-hint { display: none !important; }`
 - [x] Fix Engagement drawer card cut in half: overrode 60dvh height with auto height + 75dvh max, changed static image from absolute to relative positioning
+- [x] All 123 tests passing, TypeScript 0 errors
+- [x] Checkpoint saved (7898318d)
+
+## Bug Fix: Engagement drawer showing multiple tab panes side by side (Apr 21)
+- [x] Root cause: inactive .w-tab-pane elements not hidden on mobile — Webflow's display:none was being overridden
+- [x] Fix: added explicit `.w-tab-pane:not(.w--tab-active) { display: none !important; }` in mobile CSS
 - [x] All 123 tests passing, TypeScript 0 errors
 - [ ] Checkpoint saved

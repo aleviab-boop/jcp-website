@@ -433,9 +433,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
         .w-tab-pane {
           contain: none !important;
         }
-        /* Remove content-visibility on mobile — causes blank sections */
-        .model-drawer-wrap:not(.is-active),
+        /* CRITICAL: Ensure inactive tab panes stay hidden on mobile.
+           Webflow sets display:none on inactive .w-tab-pane, but other CSS
+           (content-visibility, contain) can interfere. Reinforce it here. */
         .w-tab-pane:not(.w--tab-active) {
+          display: none !important;
+          content-visibility: visible !important;
+          contain-intrinsic-size: auto !important;
+        }
+        /* Remove content-visibility on inactive drawers */
+        .model-drawer-wrap:not(.is-active) {
           content-visibility: visible !important;
           contain-intrinsic-size: auto !important;
         }
