@@ -2784,7 +2784,7 @@
 - [x] Debug: found .my-next was disabled on last slide, drawer opened on slide 4 instead of 0
 - [x] Fix: reset swiper to slide 0 on drawer open, check swiper-button-disabled before clicking
 - [x] Auto-advance chain works: Composable → Merchant → Go-to-Market → Brand → Customer Data
-- [ ] Checkpoint saved
+- [x] Checkpoint saved
 
 ## Fix: Place background image behind Lottie for Real-Time Storytelling on desktop (Apr 21)
 - [x] Inject user's image as background behind the Lottie animation container on desktop
@@ -2793,4 +2793,16 @@
 - [x] Hidden jcp-center-graphic (analytics dashboard) that was blocking the store photo
 - [x] Used window.location.origin for absolute URL (avoids Webflow base href resolution)
 - [x] All 123 tests passing (13 test files)
+- [x] Checkpoint saved
+
+## Fix: Use full composite image for Real-Time Storytelling background (Apr 21)
+- [x] Replace pasted_file_uuZC3M_image (just store photo) with Screenshot2026-04-21at12.33.56PM (full composite with yellow bg + overlays)
+- [x] Upload and update URL in injection code
+- [ ] Checkpoint saved
+
+## Fix: Auto-advance skipping sub-sections (Apr 21)
+- [x] Rewrote with index-based tracking (prevIdx/currIdx) instead of boolean wasOnLast flag
+- [x] Added debounce flag to prevent re-entry during advance
+- [x] Observe individual tab links instead of menu subtree for more precise detection
+- [x] Added 500ms delay before clicking .my-next to let transition settle
 - [ ] Checkpoint saved

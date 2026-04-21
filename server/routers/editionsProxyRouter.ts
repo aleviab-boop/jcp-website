@@ -2443,7 +2443,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
 
         // IMPORTANT: Use absolute URL with window.location.origin to avoid <base href>
         // resolving relative paths to Webflow instead of our proxy server.
-        var bgUrl = window.location.origin + '/manus-storage/pasted_file_uuZC3M_image_7f3eeef6.png';
+        var bgUrl = window.location.origin + '/manus-storage/Screenshot2026-04-21at12.33.56PM_6ab04d8e.png';
 
         function inject() {
           var intDrawer = document.querySelector('.modal-wrapper[data-model="intelligence"]');
@@ -2885,6 +2885,15 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           });
         }
 
+        // Get the index of the currently active tab in a menu
+        function getCurrentTabIndex(menu) {
+          var links = menu.querySelectorAll('.w-tab-link');
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].classList.contains('w--current')) return i;
+          }
+          return -1;
+        }
+
         function wire(drawer) {
           var key = drawer.getAttribute('data-model') || 'unknown';
           if (_wiredDrawers.has(key)) return;
@@ -2894,31 +2903,49 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
           if (slides.length === 0) slides = drawer.querySelectorAll('.swiper-slide');
 
           slides.forEach(function(slide, slideIdx) {
-            var tabLinks = slide.querySelectorAll('.w-tab-menu .w-tab-link');
+            var menu = slide.querySelector('.w-tab-menu');
+            if (!menu) return;
+            var tabLinks = menu.querySelectorAll('.w-tab-link');
             if (tabLinks.length < 2) return;
 
-            var firstTab = tabLinks[0];
-            var lastTab  = tabLinks[tabLinks.length - 1];
-            var wasOnLast = lastTab.classList.contains('w--current');
+            var totalTabs = tabLinks.length;
+            var lastTabIdx = totalTabs - 1;
+            var prevIdx = getCurrentTabIndex(menu);
+            var advancing = false; // debounce flag
 
             var obs = new MutationObserver(function() {
-              var isFirstNow = firstTab.classList.contains('w--current');
-              var isLastNow = lastTab.classList.contains('w--current');
-              if (wasOnLast && isFirstNow) {
-                wasOnLast = false;
-                var nextBtn = drawer.querySelector('.my-next');
-                if (nextBtn && !nextBtn.classList.contains('swiper-button-disabled')) {
-                  setTimeout(function() { nextBtn.click(); }, 300);
+              if (advancing) return; // prevent re-entry
+              var currIdx = getCurrentTabIndex(menu);
+              if (currIdx === -1 || currIdx === prevIdx) return;
+
+              // Detect wrap: was on last tab, now on first tab (index 0)
+              if (prevIdx === lastTabIdx && currIdx === 0) {
+                advancing = true;
+                var swiperEl = drawer.querySelector('.model-swiper');
+                var isLastSlide = false;
+                if (swiperEl && swiperEl.swiper) {
+                  isLastSlide = swiperEl.swiper.activeIndex >= swiperEl.swiper.slides.length - 1;
                 }
-                // If on last slide (button disabled), do nothing — cycle ends
+                // Also check the .my-next button
+                var nextBtn = drawer.querySelector('.my-next');
+                var btnDisabled = nextBtn && nextBtn.classList.contains('swiper-button-disabled');
+                if (!isLastSlide && nextBtn && !btnDisabled) {
+                  setTimeout(function() {
+                    nextBtn.click();
+                    advancing = false;
+                  }, 500);
+                } else {
+                  advancing = false;
+                  // On last slide — cycle ends naturally
+                }
               }
-              wasOnLast = isLastNow;
+              prevIdx = currIdx;
             });
 
-            var menu = slide.querySelector('.w-tab-menu');
-            if (menu) {
-              obs.observe(menu, { attributes: true, attributeFilter: ['class'], subtree: true });
-            }
+            // Observe each individual tab link for class changes (more precise)
+            tabLinks.forEach(function(link) {
+              obs.observe(link, { attributes: true, attributeFilter: ['class'] });
+            });
           });
         }
 
