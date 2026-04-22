@@ -76,7 +76,7 @@ export default function JcpFooter() {
       linkGroups={LINK_GROUPS}
       legalLinks={[
         { label: "Privacy Policy", href: "/privacy-policy" },
-        { label: "Terms & Conditions", href: "/privacy-policy" },
+        { label: "Terms & Conditions", href: "/terms" },
       ]}
       copyright={`© ${new Date().getFullYear()} Shopsense Retail Technologies Limited`}
     />

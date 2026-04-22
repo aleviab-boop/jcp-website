@@ -3160,3 +3160,11 @@
 - [x] Contact page /privacy and /terms links now also resolve correctly
 - [x] All 152 tests passing, TypeScript 0 errorsvacy-policy
 - [ ] Update Contact page links from /privacy to /privacy-policy
+
+## Feature: Terms & Conditions page (adapted from Fynd)
+- [x] Scraped content from fynd.com/terms-and-conditions (31 sections)
+- [x] Adapted content: replaced all Fynd/Fynd.com references with JCP/JioCommerce
+- [x] Created TermsAndConditions.tsx page with clean dark design matching site style
+- [x] Added routes: /terms, /terms-and-conditions
+- [x] Updated footer Terms & Conditions link from /privacy-policy to /terms
+- [x] All 152 tests passing, TypeScript 0 errors

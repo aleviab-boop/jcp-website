@@ -78,6 +78,7 @@ const CaseStudyNetmeds = lazy(() => import("./pages/CaseStudyNetmeds"));
 
 // Legal
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
 
 // Dynamic & Admin (heaviest — lazy loaded last)
 const DynamicLandingPage = lazy(() => import("./pages/DynamicLandingPage"));
@@ -292,7 +293,8 @@ function Router() {
           <Route path="/unsubscribe" component={Unsubscribe} />
           <Route path="/privacy-policy" component={PrivacyPolicy} />
           <Route path="/privacy" component={PrivacyPolicy} />
-          <Route path="/terms" component={PrivacyPolicy} />
+          <Route path="/terms" component={TermsAndConditions} />
+          <Route path="/terms-and-conditions" component={TermsAndConditions} />
           <Route path="/sections" component={SectionShowcase} />
 
           {/* Fallback */}
