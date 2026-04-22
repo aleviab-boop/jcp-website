@@ -3150,3 +3150,13 @@
 - [x] Added POST /api/editions-proxy/flush-cache endpoint to manually clear server cache
 - [x] Exported flushEditionsCache() function for programmatic cache clearing
 - [x] All 152 tests passing, TypeScript 0 errors
+
+## Feature: ## Feature: Privacy Policy page from PDFs
+- [x] Extract content from JCPPrivacyPolicy.pdf
+- [x] Extract content from AcceptableUserPolicy.pdf
+- [x] Create PrivacyPolicy.tsx page combining both documents
+- [x] Add routes: /privacy-policy, /privacy, /terms
+- [x] Update footer links from href="#" to /privacy-policy
+- [x] Contact page /privacy and /terms links now also resolve correctly
+- [x] All 152 tests passing, TypeScript 0 errorsvacy-policy
+- [ ] Update Contact page links from /privacy to /privacy-policy

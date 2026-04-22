@@ -75,8 +75,8 @@ export default function JcpFooter() {
       tagline="The enterprise commerce platform powering India's fastest-growing retail brands. AI-driven, omnichannel, and built for scale."
       linkGroups={LINK_GROUPS}
       legalLinks={[
-        { label: "Privacy Policy", href: "#" },
-        { label: "Terms & Conditions", href: "#" },
+        { label: "Privacy Policy", href: "/privacy-policy" },
+        { label: "Terms & Conditions", href: "/privacy-policy" },
       ]}
       copyright={`© ${new Date().getFullYear()} Shopsense Retail Technologies Limited`}
     />

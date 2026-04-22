@@ -76,6 +76,9 @@ const CaseStudyTira = lazy(() => import("./pages/CaseStudyTira"));
 const CaseStudyAjio = lazy(() => import("./pages/CaseStudyAjio"));
 const CaseStudyNetmeds = lazy(() => import("./pages/CaseStudyNetmeds"));
 
+// Legal
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+
 // Dynamic & Admin (heaviest — lazy loaded last)
 const DynamicLandingPage = lazy(() => import("./pages/DynamicLandingPage"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
@@ -287,6 +290,9 @@ function Router() {
           <Route path="/admin" component={AdminDashboard} />
           <Route path="/admin/approval" component={ApprovalWorkflow} />
           <Route path="/unsubscribe" component={Unsubscribe} />
+          <Route path="/privacy-policy" component={PrivacyPolicy} />
+          <Route path="/privacy" component={PrivacyPolicy} />
+          <Route path="/terms" component={PrivacyPolicy} />
           <Route path="/sections" component={SectionShowcase} />
 
           {/* Fallback */}
