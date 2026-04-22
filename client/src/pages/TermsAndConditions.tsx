@@ -88,8 +88,8 @@ export default function TermsAndConditions() {
             <p>
               If you do not agree with any of these Terms or Platform Policies, you must not access or use JCP
               Platform. If you have any questions regarding these Terms, you may contact us at{" "}
-              <a href="mailto:support@jiocommerce.io" className="text-blue-400 hover:underline">
-                support@jiocommerce.io
+              <a href="mailto:jcp@gofynd.com" className="text-blue-400 hover:underline">
+                jcp@gofynd.com
               </a>
               . These Terms govern your access and use of JCP Platform, and apply to all transactions, services,
               and/or dealings between you and the Company in connection with the JCP Platform.
@@ -230,8 +230,8 @@ export default function TermsAndConditions() {
             <p>
               You can opt-out from receiving promotional communications at any time by following the unsubscribe
               instructions included in such communications or by contacting JCP at{" "}
-              <a href="mailto:support@jiocommerce.io" className="text-blue-400 hover:underline">
-                support@jiocommerce.io
+              <a href="mailto:jcp@gofynd.com" className="text-blue-400 hover:underline">
+                jcp@gofynd.com
               </a>
               . Service-related or transactional communications may continue as permitted under applicable law.
             </p>
@@ -490,8 +490,8 @@ export default function TermsAndConditions() {
             <p>
               If you believe that your intellectual property rights have been infringed through the JCP Platform,
               please notify us at{" "}
-              <a href="mailto:support@jiocommerce.io" className="text-blue-400 hover:underline">
-                support@jiocommerce.io
+              <a href="mailto:jcp@gofynd.com" className="text-blue-400 hover:underline">
+                jcp@gofynd.com
               </a>
               .
             </p>
@@ -645,8 +645,8 @@ export default function TermsAndConditions() {
               <p>Ajit Nagar, Kondivita, Andheri East, Mumbai 400093</p>
               <p>
                 Email:{" "}
-                <a href="mailto:support@jiocommerce.io" className="text-blue-400 hover:underline">
-                  support@jiocommerce.io
+                <a href="mailto:jcp@gofynd.com" className="text-blue-400 hover:underline">
+                  jcp@gofynd.com
                 </a>
               </p>
             </div>
@@ -663,8 +663,8 @@ export default function TermsAndConditions() {
               </p>
               <p className="mt-4">
                 Email:{" "}
-                <a href="mailto:grievance@jiocommerce.io" className="text-blue-400 hover:underline">
-                  grievance@jiocommerce.io
+                <a href="mailto:jcp@gofynd.com" className="text-blue-400 hover:underline">
+                  jcp@gofynd.com
                 </a>
               </p>
               <p>
