@@ -2,22 +2,177 @@ import { Link, useParams } from "wouter";
 import { useSEO } from "@/hooks/useSEO";
 import SiteLayout from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
 import {
   ArrowLeft,
   Calendar,
   Clock,
   Tag,
-  Share2,
   BarChart3,
   Loader2,
   User,
+  Twitter,
+  Linkedin,
+  Link2,
+  ChevronRight,
 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 
+// ── Table of Contents ──────────────────────────────────────────────────────────
+interface TocItem {
+  id: string;
+  text: string;
+  level: number;
+}
+
+function extractToc(html: string): TocItem[] {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, "text/html");
+  const headings = Array.from(doc.querySelectorAll("h2, h3"));
+  return headings.map((h, i) => {
+    const id = h.id || `section-${i}`;
+    return { id, text: h.textContent || "", level: parseInt(h.tagName[1]) };
+  });
+}
+
+function injectHeadingIds(html: string): string {
+  let counter = 0;
+  return html.replace(/<(h[23])([^>]*)>/gi, (_match, tag, attrs) => {
+    if (/id=/i.test(attrs)) return `<${tag}${attrs}>`;
+    const id = `section-${counter++}`;
+    return `<${tag}${attrs} id="${id}">`;
+  });
+}
+
+// ── Social Share ───────────────────────────────────────────────────────────────
+function ShareButtons({ title }: { title: string }) {
+  const url = typeof window !== "undefined" ? window.location.href : "";
+  const encoded = encodeURIComponent(url);
+  const encodedTitle = encodeURIComponent(title);
+
+  const copyLink = () => {
+    navigator.clipboard.writeText(url).then(() => toast.success("Link copied!"));
+  };
+
+  return (
+    <div className="flex flex-col gap-2 mt-4">
+      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-1">Share</p>
+      <a
+        href={`https://twitter.com/intent/tweet?url=${encoded}&text=${encodedTitle}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+      >
+        <Twitter className="w-4 h-4" /> X / Twitter
+      </a>
+      <a
+        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encoded}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+      >
+        <Linkedin className="w-4 h-4" /> LinkedIn
+      </a>
+      <button
+        onClick={copyLink}
+        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors text-left"
+      >
+        <Link2 className="w-4 h-4" /> Copy Link
+      </button>
+    </div>
+  );
+}
+
+// ── Sticky Sidebar ─────────────────────────────────────────────────────────────
+function ArticleSidebar({
+  toc,
+  post,
+  activeId,
+}: {
+  toc: TocItem[];
+  post: { title: string; publishedAt?: number | Date | null; author?: string | null; readTimeMinutes?: number | null };
+  activeId: string;
+}) {
+  return (
+    <aside className="hidden lg:block w-64 shrink-0">
+      <div className="sticky top-28 space-y-6">
+        {/* TOC */}
+        {toc.length > 0 && (
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">
+              Contents
+            </p>
+            <nav className="space-y-1">
+              {toc.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={`flex items-start gap-1.5 text-sm leading-snug transition-colors py-0.5 ${
+                    item.level === 3 ? "pl-3" : ""
+                  } ${
+                    activeId === item.id
+                      ? "text-[#0057FF] font-medium"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {activeId === item.id && (
+                    <ChevronRight className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#0057FF]" />
+                  )}
+                  <span>{item.text}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+        )}
+
+        {/* Divider */}
+        <div className="border-t border-border/40" />
+
+        {/* Meta */}
+        <div className="space-y-3">
+          {post.publishedAt && (
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Calendar className="w-4 h-4 shrink-0" />
+              <span>
+                {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+              </span>
+            </div>
+          )}
+          {post.readTimeMinutes && (
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Clock className="w-4 h-4 shrink-0" />
+              <span>{post.readTimeMinutes} min read</span>
+            </div>
+          )}
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <User className="w-4 h-4 shrink-0" />
+            <span>{post.author || "JioCommerce Team"}</span>
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className="border-t border-border/40" />
+
+        {/* Share */}
+        <ShareButtons title={post.title} />
+      </div>
+    </aside>
+  );
+}
+
+// ── Main Component ─────────────────────────────────────────────────────────────
 export default function BlogDetail() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug || "";
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [toc, setToc] = useState<TocItem[]>([]);
+  const [activeId, setActiveId] = useState("");
+  const [processedHtml, setProcessedHtml] = useState("");
 
   const { data: post, isLoading, error } = trpc.content.getBlogPost.useQuery(
     { slug },
@@ -25,8 +180,6 @@ export default function BlogDetail() {
   );
 
   // ── SEO ──────────────────────────────────────────────────────────────────
-  // Must be called unconditionally (before any early returns) to satisfy
-  // React's Rules of Hooks. Derive values from post when available.
   const tags = post?.tags && Array.isArray(post.tags) ? (post.tags as string[]) : [];
 
   const seoTitle = (() => {
@@ -53,10 +206,33 @@ export default function BlogDetail() {
     .filter(Boolean)
     .join(", ");
 
-  // Hook called unconditionally — no early returns above this line
   useSEO({ title: seoTitle, description: seoDescription, keywords: seoKeywords });
 
-  // ── Early returns (after all hooks) ──────────────────────────────────────
+  // ── Process HTML: inject IDs + extract TOC ────────────────────────────────
+  useEffect(() => {
+    if (!post) return;
+    const raw = (post.htmlContent || post.content || "").replace(/<a\s[^>]*>(.*?)<\/a>/gi, "$1");
+    const withIds = injectHeadingIds(raw);
+    setProcessedHtml(withIds);
+    setToc(extractToc(withIds));
+  }, [post]);
+
+  // ── Active TOC item via IntersectionObserver ──────────────────────────────
+  useEffect(() => {
+    if (!contentRef.current || toc.length === 0) return;
+    const headings = contentRef.current.querySelectorAll("h2[id], h3[id]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+    );
+    headings.forEach((h) => observer.observe(h));
+    return () => observer.disconnect();
+  }, [toc, processedHtml]);
+
+  // ── Early returns ─────────────────────────────────────────────────────────
   if (isLoading) {
     return (
       <SiteLayout>
@@ -74,7 +250,9 @@ export default function BlogDetail() {
         <div className="min-h-[60vh] flex flex-col items-center justify-center">
           <BarChart3 className="w-16 h-16 text-muted-foreground/30 mb-4" />
           <h2 className="text-2xl font-bold text-foreground mb-2">Article Not Found</h2>
-          <p className="text-muted-foreground mb-6">The article you're looking for doesn't exist or has been removed.</p>
+          <p className="text-muted-foreground mb-6">
+            The article you're looking for doesn't exist or has been removed.
+          </p>
           <Link href="/blog">
             <Button variant="outline" className="gap-2">
               <ArrowLeft className="w-4 h-4" /> Back to Blog
@@ -87,28 +265,21 @@ export default function BlogDetail() {
 
   return (
     <SiteLayout>
-      {/* Hero */}
-      <section className="relative bg-[#F1F3FE] py-12 md:py-16">
+      {/* ── Hero Header ──────────────────────────────────────────────────── */}
+      <section className="bg-[#F1F3FE] pt-12 pb-0 md:pt-16">
         <div className="container">
-          <Link href="/blog" className="inline-flex items-center text-sm text-[#555] hover:text-[#0057FF] mb-6 gap-1">
+          <Link
+            href="/blog"
+            className="inline-flex items-center text-sm text-[#555] hover:text-[#0057FF] mb-6 gap-1"
+          >
             <ArrowLeft className="w-4 h-4" /> Back to Blog
           </Link>
-          <div className="max-w-3xl">
+
+          <div className="max-w-4xl">
             <div className="flex items-center gap-3 mb-4 flex-wrap">
               {post.category && (
                 <span className="text-xs font-medium text-[#0057FF] bg-white/90 px-3 py-1 rounded-full border border-[#0057FF]/20">
                   {post.category}
-                </span>
-              )}
-              {post.publishedAt && (
-                <span className="text-xs text-[#666] flex items-center gap-1">
-                  <Calendar className="w-3 h-3" />
-                  {new Date(post.publishedAt).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
-                </span>
-              )}
-              {post.readTimeMinutes && (
-                <span className="text-xs text-[#666] flex items-center gap-1">
-                  <Clock className="w-3 h-3" /> {post.readTimeMinutes} min read
                 </span>
               )}
             </div>
@@ -116,104 +287,113 @@ export default function BlogDetail() {
               {post.title}
             </h1>
             {post.excerpt && (
-              <p className="text-lg text-[#555] leading-relaxed">{post.excerpt}</p>
+              <p className="text-lg text-[#555] leading-relaxed max-w-3xl">{post.excerpt}</p>
             )}
-            <div className="flex items-center gap-4 mt-6">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-[#0057FF]/10 flex items-center justify-center">
-                  <User className="w-4 h-4 text-[#0057FF]" />
-                </div>
-                <span className="text-sm text-[#333]">{post.author || "JioCommerce Team"}</span>
-              </div>
-              {post.seoScore && (
-                <div className="flex items-center gap-2">
-                  <div className="h-2 w-16 bg-gray-200 rounded-full overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${post.seoScore >= 70 ? "bg-green-500" : post.seoScore >= 40 ? "bg-yellow-500" : "bg-red-500"}`}
-                      style={{ width: `${post.seoScore}%` }}
-                    />
-                  </div>
-                  <span className="text-xs text-[#666]">SEO {post.seoScore}/100</span>
-                </div>
-              )}
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Featured Image */}
+      {/* ── Featured Image ────────────────────────────────────────────────── */}
       {post.featuredImageUrl && (
-        <section className="bg-background -mt-8 relative z-10">
+        <section className="bg-[#F1F3FE] pt-8 pb-0">
           <div className="container">
-            <div className="max-w-4xl mx-auto">
+            <div className="max-w-4xl">
               <img
                 src={post.featuredImageUrl}
                 alt={post.title}
-                className="w-full h-auto rounded-2xl shadow-xl border border-border/50 block"
+                className="w-full h-auto rounded-2xl shadow-xl border border-border/30 block"
               />
             </div>
           </div>
         </section>
       )}
 
-      {/* Article Content */}
+      {/* ── Two-Column Article Layout ─────────────────────────────────────── */}
       <section className="py-12 bg-background">
         <div className="container">
-          <div className="max-w-3xl mx-auto">
-            <article
-              className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-strong:text-foreground prose-li:text-muted-foreground"
-              dangerouslySetInnerHTML={{
-                __html: (post.htmlContent || post.content || "")
-                  .replace(/<a\s[^>]*>(.*?)<\/a>/gi, "$1")
-              }}
-            />
+          <div className="flex gap-12 items-start">
+            {/* Left Sidebar */}
+            <ArticleSidebar toc={toc} post={post} activeId={activeId} />
 
-            {/* Tags */}
-            {tags.length > 0 && (
-              <div className="mt-10 pt-6 border-t border-border/50">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <Tag className="w-4 h-4 text-muted-foreground" />
-                  {tags.map((tag) => (
-                    <span key={tag} className="text-xs bg-secondary px-3 py-1 rounded-full text-muted-foreground hover:bg-secondary/80 transition-colors">
-                      {String(tag)}
-                    </span>
-                  ))}
+            {/* Article Content */}
+            <div className="flex-1 min-w-0">
+              {/* Mobile meta */}
+              <div className="flex items-center gap-4 flex-wrap mb-8 lg:hidden">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <User className="w-4 h-4" />
+                  <span>{post.author || "JioCommerce Team"}</span>
                 </div>
+                {post.publishedAt && (
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Calendar className="w-4 h-4" />
+                    <span>
+                      {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                        month: "long",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                    </span>
+                  </div>
+                )}
+                {post.readTimeMinutes && (
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Clock className="w-4 h-4" />
+                    <span>{post.readTimeMinutes} min read</span>
+                  </div>
+                )}
               </div>
-            )}
 
-            {/* Share */}
-            <div className="mt-6 pt-6 border-t border-border/50 flex items-center justify-between">
-              <span className="text-sm text-muted-foreground">Share this article</span>
-              <div className="flex gap-2">
-                <Button variant="outline" className="gap-1" onClick={() => navigator.clipboard.writeText(window.location.href)}>
-                  <Share2 className="w-3.5 h-3.5" /> Copy Link
-                </Button>
+              {/* Article body */}
+              <div
+                ref={contentRef}
+                className="
+                  prose prose-lg max-w-none
+                  prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-foreground
+                  prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b prose-h2:border-border/30
+                  prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
+                  prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:mb-5
+                  prose-strong:text-foreground prose-strong:font-semibold
+                  prose-li:text-muted-foreground prose-li:leading-relaxed prose-li:mb-1
+                  prose-ul:my-4 prose-ol:my-4
+                  prose-blockquote:border-l-4 prose-blockquote:border-[#0057FF] prose-blockquote:bg-[#0057FF]/5 prose-blockquote:px-4 prose-blockquote:py-2 prose-blockquote:rounded-r-lg prose-blockquote:text-muted-foreground prose-blockquote:not-italic
+                  prose-img:rounded-xl prose-img:shadow-md prose-img:my-8
+                  prose-code:bg-secondary prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
+                "
+                dangerouslySetInnerHTML={{ __html: processedHtml }}
+              />
+
+              {/* Tags */}
+              {tags.length > 0 && (
+                <div className="mt-10 pt-6 border-t border-border/50">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <Tag className="w-4 h-4 text-muted-foreground" />
+                    {tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-xs bg-secondary px-3 py-1 rounded-full text-muted-foreground hover:bg-secondary/80 transition-colors"
+                      >
+                        {String(tag)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Mobile share */}
+              <div className="mt-6 pt-6 border-t border-border/50 lg:hidden">
+                <ShareButtons title={post.title} />
               </div>
             </div>
-
-            {/* SEO Metadata (visible for admin) */}
-            {(post.metaTitle || post.metaDescription) && (
-              <Card className="mt-8 border-[#0057FF]/20 bg-[#0057FF]/5">
-                <CardContent className="p-4">
-                  <h4 className="text-sm font-semibold text-[#0057FF] mb-2">SEO Metadata</h4>
-                  {post.metaTitle && (
-                    <p className="text-xs text-muted-foreground mb-1"><strong>Title:</strong> {post.metaTitle}</p>
-                  )}
-                  {post.metaDescription && (
-                    <p className="text-xs text-muted-foreground"><strong>Description:</strong> {post.metaDescription}</p>
-                  )}
-                </CardContent>
-              </Card>
-            )}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
+      {/* ── CTA ──────────────────────────────────────────────────────────── */}
       <section className="py-16 md:py-20 bg-[#0057FF]">
         <div className="container text-center">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Want More Insights?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">
+            Want More Insights?
+          </h2>
           <p className="text-base leading-relaxed text-white/80 mb-8 max-w-2xl mx-auto">
             Explore our full library of commerce insights, technology deep-dives, and industry analysis.
           </p>

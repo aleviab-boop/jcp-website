@@ -3168,3 +3168,13 @@
 - [x] Added routes: /terms, /terms-and-conditions
 - [x] Updated footer Terms & Conditions link from /privacy-policy to /terms
 - [x] All 152 tests passing, TypeScript 0 errors
+
+## Feature: Blog post layout redesign (match Webflow format)
+- [x] Two-column layout: sticky left sidebar + article content
+- [x] Left sidebar: table of contents (auto-generated from H2/H3 headings with IDs injected), date, author, social share icons
+- [x] Active TOC item highlighted via IntersectionObserver
+- [x] Removed SEO metadata card from public view
+- [x] Added social share: X/Twitter, LinkedIn, copy link (desktop sidebar + mobile bottom)
+- [x] Improved prose styling: H2 with border dividers, blockquote styling, better spacing
+- [x] Mobile: meta info shown inline at top, share buttons at bottom
+- [x] TypeScript 0 errors, 151/152 tests passing (1 pre-existing Gmail SMTP failure)
