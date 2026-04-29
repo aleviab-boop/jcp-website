@@ -57,6 +57,13 @@
       "when": 1775144217084,
       "tag": "0007_cheerful_photon",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1777452517635,
+      "tag": "0008_icy_thunderbolts",
+      "breakpoints": true
     }
   ]
 }

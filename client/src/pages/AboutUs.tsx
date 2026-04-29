@@ -18,6 +18,7 @@ const milestones = [
   { year: "2021", title: "Jio Commerce Launch", description: "Launched Jio Commerce as a full-stack unified commerce platform for enterprise brands." },
   { year: "2023", title: "100+ Brands", description: "Crossed the milestone of powering 100+ enterprise brands across India and globally." },
   { year: "2025", title: "Editions 2025", description: "Released the biggest platform update with AI Commerce Co-Pilot, global expansion, and composable APIs." },
+  { year: "2026", title: "Editions 2026", description: "Launched Editions 2026 with next-generation agentic commerce, real-time AI personalization, and expanded global infrastructure." },
 ];
 
 const stats = [

@@ -13,6 +13,8 @@ import { z } from "zod";
 import { eq, desc, and, sql, asc } from "drizzle-orm";
 import { publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
+import { generateImage } from "../_core/imageGeneration";
+import { storagePut } from "../storage";
 import {
   homepageContent,
   blogPosts,
@@ -264,6 +266,69 @@ export const contentRouter = router({
   triggerBlogRefresh: publicProcedure.mutation(async () => {
     return refreshExistingBlogs();
   }),
+
+  // ─── Blog Section Images ────────────────────────────────────
+  generateSectionImages: publicProcedure
+    .input(z.object({ slug: z.string() }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) return null;
+
+      const posts = await db
+        .select()
+        .from(blogPosts)
+        .where(and(eq(blogPosts.slug, input.slug), eq(blogPosts.status, "published")))
+        .limit(1);
+
+      if (posts.length === 0) return null;
+      const post = posts[0];
+
+      // If section images already exist, return them
+      if (post.sectionImages && Object.keys(post.sectionImages as Record<string, string>).length > 0) {
+        return post.sectionImages as Record<string, string>;
+      }
+
+      // Extract H2 headings from the HTML content
+      const h2Regex = /<h2[^>]*>([^<]+)<\/h2>/gi;
+      const headings: string[] = [];
+      let match;
+      const html = post.htmlContent || post.content || "";
+      while ((match = h2Regex.exec(html)) !== null) {
+        headings.push(match[1].trim());
+      }
+
+      // Generate images for up to 4 H2 sections
+      const sectionsToImage = headings.slice(0, 4);
+      const sectionImages: Record<string, string> = {};
+
+      await Promise.all(
+        sectionsToImage.map(async (heading) => {
+          try {
+            const prompt = `Professional, modern illustration for a commerce technology blog section titled "${heading}". Context: article about "${post.title}". Clean, minimalist style, dark background, neon accent colors (green, blue, magenta). No text in the image. Abstract data visualization or commerce concept.`;
+            const { url: genUrl } = await generateImage({ prompt });
+            if (!genUrl) return;
+            // Upload to S3 for persistent storage
+            const resp = await fetch(genUrl);
+            const buf = Buffer.from(await resp.arrayBuffer());
+            const key = `blog-sections/${post.slug}/${heading.replace(/[^a-z0-9]/gi, "-").toLowerCase()}.png`;
+            const { url: s3Url } = await storagePut(key, buf, "image/png");
+            sectionImages[heading] = s3Url;
+          } catch {
+            // Skip failed images silently
+          }
+        })
+      );
+
+      // Persist to DB
+      if (Object.keys(sectionImages).length > 0) {
+        await db
+          .update(blogPosts)
+          .set({ sectionImages })
+          .where(eq(blogPosts.id, post.id));
+      }
+
+      return sectionImages;
+    }),
 
   // ─── Content Topics ─────────────────────────────────────────
   getContentTopics: publicProcedure

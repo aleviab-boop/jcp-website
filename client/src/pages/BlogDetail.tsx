@@ -15,8 +15,9 @@ import {
   Linkedin,
   Link2,
   ChevronRight,
+  ImageIcon,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { toast } from "sonner";
 
 // ── Table of Contents ──────────────────────────────────────────────────────────
@@ -42,6 +43,23 @@ function injectHeadingIds(html: string): string {
     if (/id=/i.test(attrs)) return `<${tag}${attrs}>`;
     const id = `section-${counter++}`;
     return `<${tag}${attrs} id="${id}">`;
+  });
+}
+
+/**
+ * Inject section images into HTML after each H2 whose text matches a key in sectionImages.
+ * Images are inserted as a styled figure element immediately after the closing </h2>.
+ */
+function injectSectionImages(html: string, sectionImages: Record<string, string>): string {
+  if (!sectionImages || Object.keys(sectionImages).length === 0) return html;
+
+  return html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (fullMatch, attrs, innerText) => {
+    const text = innerText.replace(/<[^>]+>/g, "").trim();
+    const imageUrl = sectionImages[text];
+    if (!imageUrl) return fullMatch;
+
+    const figure = `<figure class="section-image-figure" style="margin:1.5rem 0 2rem;border-radius:12px;overflow:hidden;"><img src="${imageUrl}" alt="${text}" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px;" /></figure>`;
+    return `<h2${attrs}>${innerText}</h2>${figure}`;
   });
 }
 
@@ -173,11 +191,25 @@ export default function BlogDetail() {
   const [toc, setToc] = useState<TocItem[]>([]);
   const [activeId, setActiveId] = useState("");
   const [processedHtml, setProcessedHtml] = useState("");
+  const [sectionImages, setSectionImages] = useState<Record<string, string>>({});
+  const [imagesGenerating, setImagesGenerating] = useState(false);
 
   const { data: post, isLoading, error } = trpc.content.getBlogPost.useQuery(
     { slug },
     { enabled: !!slug }
   );
+
+  const generateSectionImagesMutation = trpc.content.generateSectionImages.useMutation({
+    onSuccess: (data) => {
+      if (data && Object.keys(data).length > 0) {
+        setSectionImages(data as Record<string, string>);
+      }
+      setImagesGenerating(false);
+    },
+    onError: () => {
+      setImagesGenerating(false);
+    },
+  });
 
   // ── SEO ──────────────────────────────────────────────────────────────────
   const tags = post?.tags && Array.isArray(post.tags) ? (post.tags as string[]) : [];
@@ -215,7 +247,23 @@ export default function BlogDetail() {
     const withIds = injectHeadingIds(raw);
     setProcessedHtml(withIds);
     setToc(extractToc(withIds));
-  }, [post]);
+
+    // Load existing section images from DB
+    if (post.sectionImages && Object.keys(post.sectionImages as Record<string, string>).length > 0) {
+      setSectionImages(post.sectionImages as Record<string, string>);
+    } else {
+      // Trigger generation if no images exist yet
+      setImagesGenerating(true);
+      generateSectionImagesMutation.mutate({ slug: post.slug });
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [post?.id]);
+
+  // ── Inject section images into HTML when both are ready ───────────────────
+  const finalHtml = useCallback(() => {
+    if (!processedHtml) return "";
+    return injectSectionImages(processedHtml, sectionImages);
+  }, [processedHtml, sectionImages]);
 
   // ── Active TOC item via IntersectionObserver ──────────────────────────────
   useEffect(() => {
@@ -343,6 +391,14 @@ export default function BlogDetail() {
                 )}
               </div>
 
+              {/* Image generation status */}
+              {imagesGenerating && (
+                <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6 bg-secondary/50 px-4 py-2 rounded-lg">
+                  <ImageIcon className="w-4 h-4 animate-pulse text-[#0057FF]" />
+                  <span>Generating section illustrations… this may take a moment.</span>
+                </div>
+              )}
+
               {/* Article body */}
               <div
                 ref={contentRef}
@@ -359,7 +415,7 @@ export default function BlogDetail() {
                   prose-img:rounded-xl prose-img:shadow-md prose-img:my-8
                   prose-code:bg-secondary prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
                 "
-                dangerouslySetInnerHTML={{ __html: processedHtml }}
+                dangerouslySetInnerHTML={{ __html: finalHtml() }}
               />
 
               {/* Tags */}

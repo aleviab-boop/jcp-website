@@ -5467,13 +5467,13 @@ export default function Home() {
                 </motion.div>
               </MagneticButton>
               <MagneticButton strength={0.3}>
-                <a href="https://jiocommerce-v2.webflow.io/editions/2025" target="_blank" rel="noopener noreferrer"
+                <a href="/editions/2026"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full border text-sm font-semibold transition-colors hover:bg-white/10"
                   style={{ borderColor: 'rgba(255,255,255,0.4)', color: '#FFFFFF' }}
                 >
                   <span className="flex items-center gap-2">
                     <Play className="w-4 h-4" />
-                    Explore Editions 2025
+                    Explore Editions 2026
                   </span>
                 </a>
               </MagneticButton>

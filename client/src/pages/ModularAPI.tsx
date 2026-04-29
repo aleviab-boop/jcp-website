@@ -13,7 +13,7 @@ export default function ModularAPI() {
         subtext="JioCommerce's modular API architecture lets you compose exactly the commerce capabilities you need. Use our pre-built modules or build custom experiences with our comprehensive REST and GraphQL APIs."
         cta={{ label: "View API Docs", href: "/contact-us" }}
         secondaryCta={{ label: "Watch Demo", href: "/contact-us" }}
-        trustBadges={["200+ API Endpoints", "99.99% API Uptime", "<50ms Avg Response Time"]}
+        trustBadges={["200+ API Endpoints", "99.9% API Uptime", "<50ms Avg Response Time"]}
         imageUrl={heroImages["modular-api"]}
         imagePosition="right"
       />
@@ -38,7 +38,7 @@ export default function ModularAPI() {
         subheading="JioCommerce APIs are built for enterprise scale and reliability."
         metrics={[
           { value: "200+", bodyCopy: "API Endpoints" },
-          { value: "99.99%", bodyCopy: "API Uptime" },
+          { value: "99.9%", bodyCopy: "API Uptime" },
           { value: "<50ms", bodyCopy: "Avg Response Time" },
           { value: "10M+", bodyCopy: "Daily API Calls" },
         ]}

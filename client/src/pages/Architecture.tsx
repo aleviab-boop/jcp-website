@@ -13,7 +13,7 @@ export default function Architecture() {
         subtext="A cloud-native, microservices architecture that delivers enterprise-grade performance, reliability, and flexibility for commerce at any scale."
         cta={{ label: "Explore APIs", href: "/modular-api" }}
         secondaryCta={{ label: "Talk to Engineering", href: "/contact-us" }}
-        trustBadges={["99.99% Uptime SLA", "<50ms API Latency", "10B+ API Calls/Month"]}
+        trustBadges={["99.9% Uptime SLA", "<50ms API Latency", "10B+ API Calls/Month"]}
         imageUrl={heroImages["architecture"]}
         imagePosition="right"
       />
@@ -42,7 +42,7 @@ export default function Architecture() {
       <Metrics
         title="Platform Performance"
         metrics={[
-          { value: "99.99%", bodyCopy: "Uptime" },
+          { value: "99.9%", bodyCopy: "Uptime" },
           { value: "<50ms", bodyCopy: "API Latency" },
           { value: "10B+", bodyCopy: "Monthly API Calls" },
           { value: "200+", bodyCopy: "Edge Locations" },

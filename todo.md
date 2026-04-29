@@ -3178,3 +3178,26 @@
 - [x] Improved prose styling: H2 with border dividers, blockquote styling, better spacing
 - [x] Mobile: meta info shown inline at top, share buttons at bottom
 - [x] TypeScript 0 errors, 151/152 tests passing (1 pre-existing Gmail SMTP failure)
+
+## Feature: Blog section images (auto-generated per H2)
+- [ ] Add sectionImages JSON column to blog_posts table in drizzle schema
+- [ ] Add server procedure to generate section images via AI image generation
+- [ ] Store generated image URLs in S3 and save to sectionImages column
+- [ ] Update BlogDetail.tsx to inject section images after each H2 heading
+- [ ] Images should be relevant to section heading + article context
+
+## Completed: Blog section images (auto-generated per H2)
+- [x] Add sectionImages JSON column to blog_posts table in drizzle schema
+- [x] Generated migration SQL (0008_icy_thunderbolts.sql) and applied ALTER TABLE
+- [x] Added generateImage + storagePut imports to contentRouter.ts
+- [x] Added generateSectionImages mutation procedure to contentRouter.ts
+- [x] Updated BlogDetail.tsx: calls generateSectionImages on load, injects images after H2 headings
+- [x] Shows loading indicator while images are being generated
+- [x] Caches results in DB sectionImages column (skips generation if already present)
+- [x] TypeScript 0 errors, 151/152 tests passing (1 pre-existing Gmail SMTP failure)
+
+## Completed: Audit fixes
+- [x] Hero CTA "Explore Editions 2025" → "Explore Editions 2026" linking to /editions/2026
+- [x] SectionShowcase.tsx editions link updated to /editions/2026
+- [x] Standardized uptime SLA to 99.9% (Architecture.tsx, ModularAPI.tsx were showing 99.99%)
+- [x] Added 2026 milestone to About Us timeline (Editions 2026 entry)
