@@ -1067,7 +1067,48 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   `;
   html = html.replace("</head>", `${injectedStyles}</head>`);
 
-  // ── PERFORMANCE: Add preconnect hints for critical origins ──
+  // ── 2024-specific: Force scrolling for long scrollable page ──
+  // The 2024 edition is a long vertically-scrolling page (62 sections).
+  // Lenis smooth scroll sets html { overflow: hidden } which prevents
+  // scrolling inside an iframe. Override it here.
+  if (webflowPath.includes('/2024')) {
+    const scrollableStyles = `
+      <style>
+        /* Force scrolling for 2024 edition (long scrollable page) */
+        html, html.lenis, html.lenis-smooth, html.lenis-stopped {
+          overflow: visible !important;
+          overflow-y: auto !important;
+          height: auto !important;
+        }
+        body {
+          overflow: visible !important;
+          overflow-y: auto !important;
+          height: auto !important;
+          position: static !important;
+        }
+        .lenis-wrapper, .smooth-wrapper {
+          overflow: visible !important;
+          height: auto !important;
+          position: static !important;
+        }
+        /* Undo the modal/swiper overflow:hidden rules that are 2025-specific */
+        .modal-wrapper,
+        .main-content-wrap,
+        .container-in,
+        .swiper.model-swiper,
+        .swiper.model-swiper .swiper-wrapper,
+        .swiper-slide,
+        .autoplay-tabs,
+        .autoplay-tabs > .w-tab-content {
+          overflow: visible !important;
+          height: auto !important;
+        }
+      </style>
+    `;
+    html = html.replace('</head>', `${scrollableStyles}</head>`);
+  }
+
+  // ── PERFORMANCE: Add preconnect hints for critical origins ───
   const preconnectHints = `
     <link rel="preconnect" href="https://cdn.pixelbin.io" crossorigin>
     <link rel="preconnect" href="https://cdn.prod.website-files.com" crossorigin>
@@ -3892,6 +3933,43 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
   ];
   for (const [original, optimized] of closeUpReplacements) {
     html = html.replace(original, optimized);
+  }
+
+  // ── For scrollable editions (2024): inject height reporter ──
+  // This sends the document height to the parent so the iframe can resize
+  if (webflowPath.includes('/2024')) {
+    const heightReporterScript = `
+      <script>
+        (function() {
+          function reportHeight() {
+            var h = Math.max(
+              document.body.scrollHeight,
+              document.body.offsetHeight,
+              document.documentElement.scrollHeight,
+              document.documentElement.offsetHeight
+            );
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: 'jcp-iframe-height', height: h }, '*');
+            }
+          }
+          // Report on load
+          if (document.readyState === 'complete') {
+            reportHeight();
+          } else {
+            window.addEventListener('load', reportHeight);
+          }
+          // Report periodically for dynamic content
+          setInterval(reportHeight, 1000);
+          // Also report on resize
+          window.addEventListener('resize', reportHeight);
+          // Report after animations settle
+          setTimeout(reportHeight, 2000);
+          setTimeout(reportHeight, 5000);
+          setTimeout(reportHeight, 10000);
+        })();
+      </script>
+    `;
+    html = html.replace('</body>', `${heightReporterScript}</body>`);
   }
 
   // Cache the result

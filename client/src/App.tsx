@@ -57,8 +57,9 @@ const CoPilot = lazy(() => import("./pages/CoPilot"));
 
 // Resources
 const Editions2026 = lazy(() => import("./pages/Editions2026"));
-const Editions2025 = lazy(() => import("./pages/Editions2025"));
-const Editions2024 = lazy(() => import("./pages/Editions2024"));
+// Editions 2024 and 2025 are served directly by Express (no React wrapper/iframe)
+// const Editions2025 = lazy(() => import("./pages/Editions2025"));
+// const Editions2024 = lazy(() => import("./pages/Editions2024"));
 const ProfessionalServices = lazy(() => import("./pages/ProfessionalServices"));
 
 // AI Engine
@@ -265,10 +266,8 @@ function Router() {
           {/* Resources */}
           <Route path="/editions/2026" component={Editions2026} />
           <Route path="/editions-2026" component={Editions2026} />
-          <Route path="/editions-2025" component={Editions2025} />
-          <Route path="/editions/2025" component={Editions2025} />
-          <Route path="/editions-2024" component={Editions2024} />
-          <Route path="/editions/2024" component={Editions2024} />
+          {/* Editions 2024 and 2025 are served directly by Express — no React route */}
+          {/* Navigation to /editions/2024 or /editions/2025 uses full page load */}
           <Route path="/professional-services" component={ProfessionalServices} />
 
           {/* AI Engine */}
