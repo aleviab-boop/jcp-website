@@ -3249,3 +3249,6 @@
 - [x] Investigate how origin is derived in editionsProxyRouter.ts (getRequestOrigin uses Host header, which is Cloud Run URL in production)
 - [x] Fix: Added Cloud Run URL detection in getRequestOrigin — if host ends with .a.run.app, returns https://jiocommerce.io
 - [x] Test: Verified with curl -H "Host: vp7on4a2hn-irpjiadzwa-ue.a.run.app" — all links now show https://jiocommerce.io/editions/...
+
+## Hide SEO score meters from blog cards
+- [x] Find and hide the SEO tag meters (SEO 50, SEO 76, SEO 100) from blog listing cards (removed from Blog.tsx)

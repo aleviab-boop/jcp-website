@@ -227,18 +227,7 @@ export default function Blog() {
                             ))}
                           </div>
                         )}
-                        <div className="flex items-center justify-between">
-                          {post.seoScore && (
-                            <div className="flex items-center gap-1 flex-1 mr-3">
-                              <div className="h-1.5 flex-1 bg-secondary rounded-full overflow-hidden max-w-[80px]">
-                                <div
-                                  className={`h-full rounded-full ${post.seoScore >= 70 ? "bg-green-500" : post.seoScore >= 40 ? "bg-yellow-500" : "bg-red-500"}`}
-                                  style={{ width: `${post.seoScore}%` }}
-                                />
-                              </div>
-                              <span className="text-[10px] text-muted-foreground">SEO {post.seoScore}</span>
-                            </div>
-                          )}
+                        <div className="flex items-center justify-end">
                           <span className="text-xs font-medium text-[#0057FF] flex items-center gap-1 group-hover:underline">
                             Read <ArrowRight className="w-3 h-3" />
                           </span>
