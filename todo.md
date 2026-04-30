@@ -3216,3 +3216,8 @@
 - [x] Identify issues with Editions 2024 main page and subpages
 - [x] Fix any proxy routing or link rewriting issues (2024 is single-page, no subpages needed)
 - [x] Verify all 2024 pages render correctly
+
+## Bug Fix: Editions 2025 blank page on deployed site (jiocommerce.io)
+- [x] Diagnose why /editions/2025 shows broken page icon on live site
+- [x] Fix the proxy/fetch issue (relative /editions/ links were resolved to Webflow by <base> tag; now rewritten to absolute origin URLs before base tag injection)
+- [x] Verify fix works on deployed domain

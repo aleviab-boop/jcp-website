@@ -41,10 +41,17 @@ const CACHE_TTL = 5 * 60 * 1000; // 5 minutes (short TTL to serve fresh content 
  * @param origin - The request origin (e.g., https://jiocommerce.io)
  */
 function rewriteInternalLinks(html: string, origin: string): string {
-  // Rewrite relative /editions/YEAR links — keep them as /editions/YEAR
-  // since we now serve directly at /editions/:year (no proxy prefix needed).
-  // Only Webflow's internal paths (like /editions/edition-2026) need rewriting.
-  // Relative /editions/YEAR links are already correct, so no rewrite needed.
+  // Rewrite relative /editions/ links to absolute origin-based URLs.
+  // This is CRITICAL because we inject a <base href="webflow.io"> tag later
+  // which would otherwise resolve these relative links to Webflow instead of our domain.
+  html = html.replace(
+    /href="\/editions\/(\d{4})\/([^"]+)"/gi,
+    `href="${origin}/editions/$1/$2"`
+  );
+  html = html.replace(
+    /href="\/editions\/(\d{4})"/gi,
+    `href="${origin}/editions/$1"`
+  );
 
   // Rewrite absolute Webflow URLs for editions → clean /editions/YEAR
   html = html.replace(
