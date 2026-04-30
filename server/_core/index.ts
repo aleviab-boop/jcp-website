@@ -11,6 +11,7 @@ import { registerUploadRoutes } from "../routers/uploadRouter";
 import { registerNewsletterTrackingRoute } from "../routers/newsletterTrackingRouter";
 import { registerEditionsProxyRoutes, warmEditionsCache } from "../routers/editionsProxyRouter";
 import { registerStorageProxy } from "./storageProxy";
+import { registerScheduledSyncRoutes } from "../routers/scheduledSyncRouter";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -47,6 +48,8 @@ async function startServer() {
   registerNewsletterTrackingRoute(app);
   // Editions proxy (serves Webflow pages under our domain)
   registerEditionsProxyRoutes(app);
+  // Scheduled task ingestion endpoints
+  registerScheduledSyncRoutes(app);
   // tRPC API
   app.use(
     "/api/trpc",

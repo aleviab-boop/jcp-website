@@ -3201,3 +3201,9 @@
 - [x] SectionShowcase.tsx editions link updated to /editions/2026
 - [x] Standardized uptime SLA to 99.9% (Architecture.tsx, ModularAPI.tsx were showing 99.99%)
 - [x] Added 2026 milestone to About Us timeline (Editions 2026 entry)
+
+## Scheduled Task: Slack Update Log Sync (Option B)
+- [x] Add /api/scheduled/sync-update-log POST endpoint (accepts array of release note entries, user role allowed)
+- [x] Register endpoint in Express server (outside tRPC)
+- [ ] Save checkpoint and deploy
+- [ ] Create scheduled Manus agent task (weekly, Fridays 9am IST) to fetch Slack #general release notes and POST to endpoint
