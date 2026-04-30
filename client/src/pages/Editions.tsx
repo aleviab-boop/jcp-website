@@ -130,7 +130,8 @@ export default function Editions() {
                     JCP {ed.year}
                   </h2>
                 </div>
-<Link href={ed.href}>
+{ed.year === "2026" ? (
+                  <Link href={ed.href}>
                     <motion.button
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.97 }}
@@ -140,6 +141,18 @@ export default function Editions() {
                       Explore Edition <ArrowRight />
                     </motion.button>
                   </Link>
+                ) : (
+                  <a href={ed.href}>
+                    <motion.button
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.97 }}
+                      className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all"
+                      style={{ background: `linear-gradient(135deg, ${ed.gradient.replace("from-[", "").replace("] to-[", ", ").replace("]", "")})` }}
+                    >
+                      Explore Edition <ArrowRight />
+                    </motion.button>
+                  </a>
+                )}
               </div>
               <p className="text-gray-600 text-base leading-relaxed max-w-2xl">{ed.summary}</p>
             </div>
@@ -160,11 +173,17 @@ export default function Editions() {
             {/* Footer CTA */}
             <div className="px-8 py-5 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
               <span className="text-sm text-gray-500">Full release notes, demos, and changelogs inside</span>
-<Link href={ed.href}>
+{ed.year === "2026" ? (
+                <Link href={ed.href}>
                   <button className="text-sm font-semibold flex items-center gap-1.5 hover:gap-2.5 transition-all" style={{ color: ed.tagColor }}>
                     View full edition <ArrowRight />
                   </button>
                 </Link>
+              ) : (
+                <a href={ed.href} className="text-sm font-semibold flex items-center gap-1.5 hover:gap-2.5 transition-all" style={{ color: ed.tagColor, textDecoration: 'none' }}>
+                  View full edition <ArrowRight />
+                </a>
+              )}
             </div>
           </motion.div>
         ))}

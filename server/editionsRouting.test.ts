@@ -106,20 +106,18 @@ describe("Editions Internal Routing", () => {
   });
 
   describe("Route registered in App.tsx", () => {
-    it("App.tsx has /editions/2026 route", () => {
+    it("App.tsx has /editions/2026 route (only 2026 uses React route)", () => {
       const content = readFile("App.tsx");
       expect(content).toContain("/editions/2026");
       expect(content).toContain("Editions2026");
     });
 
-    it("App.tsx has /editions/2025 route", () => {
+    it("App.tsx does NOT have /editions/2025 or /editions/2024 React routes (served by Express directly)", () => {
       const content = readFile("App.tsx");
-      expect(content).toContain("/editions/2025");
-    });
-
-    it("App.tsx has /editions/2024 route", () => {
-      const content = readFile("App.tsx");
-      expect(content).toContain("/editions/2024");
+      // 2024/2025 are served directly by Express to avoid iframe layout issues
+      // The comment mentioning them is fine, but no Route component should exist
+      expect(content).not.toMatch(/Route.*path="\/editions\/2025"/);
+      expect(content).not.toMatch(/Route.*path="\/editions\/2024"/);
     });
   });
 

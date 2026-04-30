@@ -3221,3 +3221,12 @@
 - [x] Diagnose why /editions/2025 shows broken page icon on live site
 - [x] Fix the proxy/fetch issue (relative /editions/ links were resolved to Webflow by <base> tag; now rewritten to absolute origin URLs before base tag injection)
 - [x] Verify fix works on deployed domain
+
+## Bug Fix: Editions 2024/2025 misaligned, overlapped, stretched layout
+- [x] Investigate current rendering of both pages on deployed site
+- [x] Analyze proxy code and injected CSS/JS overrides causing layout issues
+- [x] Fix: removed /editions/2024 and /editions/2025 React routes from App.tsx (iframe approach caused h-screen constraint)
+- [x] Fix: changed Editions.tsx card links to use <a href> for 2024/2025 (full page navigation to Express direct routes)
+- [x] Updated editionsRouting.test.ts to reflect new routing (2024/2025 served by Express, 2026 stays as React route)
+- [x] Test both pages render correctly (2024: 34k px scrollable, 2025: all 6 theme cards, subpages work)
+- [x] Save checkpoint
