@@ -3230,3 +3230,9 @@
 - [x] Updated editionsRouting.test.ts to reflect new routing (2024/2025 served by Express, 2026 stays as React route)
 - [x] Test both pages render correctly (2024: 34k px scrollable, 2025: all 6 theme cards, subpages work)
 - [x] Save checkpoint
+
+## Remove Lazy Loading & Fix 404 for Editions 2024/2025
+- [x] Remove any lazy loading from Editions 2024 and 2025 pages (added year parameter to fetchWebflowPage, early return for non-2026 with minimal styles only)
+- [x] Ensure Editions 2024 and 2025 do not return 404 after publishing (routes registered before SPA catch-all, Webflow source pages confirmed 200)
+- [x] Test both pages on dev server (2024: 200 OK + 34k px scrollable, 2025: 200 OK + all 6 theme cards)
+- [x] Verify no 404 errors (all routes return 200, invalid year returns 404 correctly)

@@ -94,7 +94,8 @@ function rewriteInternalLinks(html: string, origin: string): string {
   return html;
 }
 
-async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Promise<string> {
+async function fetchWebflowPage(webflowPath: string, requestOrigin: string, year?: string): Promise<string> {
+  const is2026 = year === "2026" || webflowPath.includes("edition-2026");
   const url = `${WEBFLOW_BASE}${webflowPath}`;
 
   // Check cache (keyed by URL + origin since origin affects link rewriting)
@@ -159,6 +160,43 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string): Pro
     /(<(?:script|link)[^>]*(?:src|href)=")\/([^/"][^"]*")/gi,
     `$1${WEBFLOW_BASE}/$2`
   );
+
+  // For non-2026 editions, use minimal styles only
+  if (!is2026) {
+    const minimalStyles = `
+      <style>
+        html { display: block !important; }
+        .w-webflow-badge { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+        body { margin: 0; padding: 0; overflow-x: hidden; }
+        html.lenis-stopped { overflow: auto !important; }
+      </style>
+    `;
+    html = html.replace("</head>", `${minimalStyles}</head>`);
+
+    // Inject a minimal click interceptor for internal links
+    const minimalScript = `
+      <script>
+        document.addEventListener('click', function(e) {
+          var a = e.target.closest('a[href]');
+          if (!a) return;
+          var href = a.getAttribute('href');
+          if (href && href.indexOf('/editions/') !== -1 && href.indexOf('webflow.io') === -1) {
+            // Already rewritten to absolute — let browser navigate naturally
+            return;
+          }
+        });
+      </script>
+    `;
+    html = html.replace(/(<body[^>]*>)/i, `$1${minimalScript}`);
+
+    // Cache the result
+    cache[cacheKey] = { html, timestamp: Date.now() };
+    return html;
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // Below: 2026-specific performance optimizations, lazy loading, and injected JS
+  // ═══════════════════════════════════════════════════════════════════════════
 
   // Inject styles
   const injectedStyles = `
@@ -3939,7 +3977,7 @@ export function warmEditionsCache() {
       if (!webflowPath) continue;
       setTimeout(async () => {
         try {
-          await fetchWebflowPage(webflowPath, origin);
+          await fetchWebflowPage(webflowPath, origin, year);
           console.log(`[CacheWarm] Warmed ${year} for ${origin}`);
         } catch (e: any) {
           console.warn(`[CacheWarm] Failed ${year} for ${origin}: ${e.message}`);
@@ -3970,18 +4008,18 @@ export function registerEditionsProxyRoutes(app: Router) {
   // ─── Direct edition routes (no iframe, no React SPA overhead) ───────────── // These serve the Webflow proxy HTML directly as full pages.
   // When users navigate to /editions/2026, they get the Webflow content
   // without any React app wrapper or iframe — single rendering pipeline.
-  app.get("/editions/:year(\\d{4})", async (req: Request, res: Response) => {
+  app.get("/editions/:year(\\d{4})", async (req: Request, res: Response, next: any) => {
     const { year } = req.params;
     const webflowPath = resolveWebflowPath(year);
 
     if (!webflowPath) {
       // Not a valid edition year — let the SPA handle it (404 page)
-      return (req as any).next?.() || res.status(404).send("Edition not found");
+      return next();
     }
 
     try {
       const origin = getRequestOrigin(req);
-      const html = await fetchWebflowPage(webflowPath, origin);
+      const html = await fetchWebflowPage(webflowPath, origin, year);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.setHeader("Pragma", "no-cache");
@@ -3996,17 +4034,17 @@ export function registerEditionsProxyRoutes(app: Router) {
 
   // ─── Direct edition subpage routes (e.g. /editions/2025/market-smarter) ───────
   // These serve Webflow-proxied subpages directly without the React SPA.
-  app.get("/editions/:year(\\d{4})/:subpage(*)", async (req: Request, res: Response) => {
+  app.get("/editions/:year(\\d{4})/:subpage(*)", async (req: Request, res: Response, next: any) => {
     const { year, subpage } = req.params;
     const webflowPath = resolveWebflowPath(year, subpage as string);
 
     if (!webflowPath) {
-      return (req as any).next?.() || res.status(404).send("Edition subpage not found");
+      return next();
     }
 
     try {
       const origin = getRequestOrigin(req);
-      const html = await fetchWebflowPage(webflowPath, origin);
+      const html = await fetchWebflowPage(webflowPath, origin, year);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.setHeader("Pragma", "no-cache");
@@ -4031,7 +4069,7 @@ export function registerEditionsProxyRoutes(app: Router) {
 
     try {
       const origin = getRequestOrigin(req);
-      const html = await fetchWebflowPage(webflowPath, origin);
+      const html = await fetchWebflowPage(webflowPath, origin, year);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.setHeader("Pragma", "no-cache");
@@ -4057,7 +4095,7 @@ export function registerEditionsProxyRoutes(app: Router) {
 
     try {
       const origin = getRequestOrigin(req);
-      const html = await fetchWebflowPage(webflowPath, origin);
+      const html = await fetchWebflowPage(webflowPath, origin, year);
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.setHeader("Pragma", "no-cache");
