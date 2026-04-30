@@ -3236,3 +3236,11 @@
 - [x] Ensure Editions 2024 and 2025 do not return 404 after publishing (routes registered before SPA catch-all, Webflow source pages confirmed 200)
 - [x] Test both pages on dev server (2024: 200 OK + 34k px scrollable, 2025: 200 OK + all 6 theme cards)
 - [x] Verify no 404 errors (all routes return 200, invalid year returns 404 correctly)
+
+## Bug Fix: Editions 2024/2025 returning 404 on published site (jiocommerce.io)
+- [x] Investigate why Express direct routes work in dev but not in production (SPA catch-all serves index.html, React router shows 404 for unmatched paths)
+- [x] Fix: Added React routes back for /editions/2024 and /editions/2025 using EditionsFullPage component (fetches from /api/editions-proxy/:year and replaces entire document via document.write — no iframe)
+- [x] Fix: Added React routes for subpages (/editions/2025/:rest* and /editions/2024/:rest*) using EditionsSubpageFullPage
+- [x] Verified in production build: Express serves Webflow HTML directly (routes registered before SPA catch-all)
+- [x] React routes serve as double safety net for client-side navigation
+- [x] All tests pass (18/18 editionsRouting tests)

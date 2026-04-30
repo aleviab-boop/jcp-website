@@ -42,19 +42,23 @@ describe("Editions Internal Routing", () => {
     });
   });
 
-  describe("Edition pages use EditionsProxy component", () => {
-    const editionPages = [
-      { file: "pages/Editions2024.tsx", year: "2024" },
-      { file: "pages/Editions2025.tsx", year: "2025" },
-      { file: "pages/Editions2026.tsx", year: "2026" },
-    ];
+  describe("Edition pages use correct rendering approach", () => {
+    it("pages/Editions2024.tsx uses EditionsFullPage (document.write, no iframe)", () => {
+      const content = readFile("pages/Editions2024.tsx");
+      expect(content).toContain("EditionsFullPage");
+      expect(content).toContain('year="2024"');
+    });
 
-    editionPages.forEach(({ file, year }) => {
-      it(`${file} uses EditionsProxy with year="${year}"`, () => {
-        const content = readFile(file);
-        expect(content).toContain("EditionsProxy");
-        expect(content).toContain(`year="${year}"`);
-      });
+    it("pages/Editions2025.tsx uses EditionsFullPage (document.write, no iframe)", () => {
+      const content = readFile("pages/Editions2025.tsx");
+      expect(content).toContain("EditionsFullPage");
+      expect(content).toContain('year="2025"');
+    });
+
+    it("pages/Editions2026.tsx uses EditionsProxy (iframe for 3D interactive)", () => {
+      const content = readFile("pages/Editions2026.tsx");
+      expect(content).toContain("EditionsProxy");
+      expect(content).toContain('year="2026"');
     });
   });
 
@@ -112,12 +116,11 @@ describe("Editions Internal Routing", () => {
       expect(content).toContain("Editions2026");
     });
 
-    it("App.tsx does NOT have /editions/2025 or /editions/2024 React routes (served by Express directly)", () => {
+    it("App.tsx has /editions/2025 and /editions/2024 React routes (EditionsFullPage approach)", () => {
       const content = readFile("App.tsx");
-      // 2024/2025 are served directly by Express to avoid iframe layout issues
-      // The comment mentioning them is fine, but no Route component should exist
-      expect(content).not.toMatch(/Route.*path="\/editions\/2025"/);
-      expect(content).not.toMatch(/Route.*path="\/editions\/2024"/);
+      // 2024/2025 use EditionsFullPage which fetches from API proxy and replaces document
+      expect(content).toMatch(/Route.*path="\/editions\/2025"/);
+      expect(content).toMatch(/Route.*path="\/editions\/2024"/);
     });
   });
 
