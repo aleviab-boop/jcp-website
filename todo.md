@@ -3205,5 +3205,9 @@
 ## Scheduled Task: Slack Update Log Sync (Option B)
 - [x] Add /api/scheduled/sync-update-log POST endpoint (accepts array of release note entries, user role allowed)
 - [x] Register endpoint in Express server (outside tRPC)
-- [ ] Save checkpoint and deploy
-- [ ] Create scheduled Manus agent task (weekly, Fridays 9am IST) to fetch Slack #general release notes and POST to endpoint
+- [x] Save checkpoint and deploy (version 61037433)
+- [x] Create scheduled Manus agent task (weekly, Fridays 9am IST) to fetch Slack #general release notes and POST to endpoint
+
+## Bug Fix: Editions 2025 internal pages showing 404
+- [x] Added /editions/:year/:subpage(*) Express route to proxy Webflow subpages directly
+- [x] Verified Market Smarter and Create Without Limits pages now render correctly

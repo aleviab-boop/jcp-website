@@ -3987,6 +3987,31 @@ export function registerEditionsProxyRoutes(app: Router) {
     }
   });
 
+  // ─── Direct edition subpage routes (e.g. /editions/2025/market-smarter) ───────
+  // These serve Webflow-proxied subpages directly without the React SPA.
+  app.get("/editions/:year(\\d{4})/:subpage(*)", async (req: Request, res: Response) => {
+    const { year, subpage } = req.params;
+    const webflowPath = resolveWebflowPath(year, subpage as string);
+
+    if (!webflowPath) {
+      return (req as any).next?.() || res.status(404).send("Edition subpage not found");
+    }
+
+    try {
+      const origin = getRequestOrigin(req);
+      const html = await fetchWebflowPage(webflowPath, origin);
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.setHeader("Pragma", "no-cache");
+      res.setHeader("Expires", "0");
+      res.setHeader("Surrogate-Control", "no-store");
+      res.send(html);
+    } catch (error: any) {
+      console.error(`[EditionsDirect] Error fetching ${year}/${subpage}:`, error.message);
+      res.status(502).json({ error: "Failed to load edition subpage" });
+    }
+  });
+
   // Handle main edition pages: /api/editions-proxy/2024, /api/editions-proxy/2025, etc.
   app.get("/api/editions-proxy/:year", async (req: Request, res: Response) => {
     const { year } = req.params;
