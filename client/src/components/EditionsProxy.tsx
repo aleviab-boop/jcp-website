@@ -4,9 +4,6 @@ interface EditionsProxyProps {
   year: string;
   title: string;
   description: string;
-  /** If true, the edition page is a long scrollable page (e.g. 2024).
-   *  If false/undefined, it's a fixed-viewport experience (e.g. 2025 swiper). */
-  scrollable?: boolean;
 }
 
 /**
@@ -19,16 +16,17 @@ interface EditionsProxyProps {
  * animated loader (video + scrambling text) is visible while the 3D
  * scene and heavy assets load.
  *
- * For scrollable editions (2024): the iframe dynamically resizes to match
- * its content height via postMessage from the injected script, allowing
- * the parent page to scroll naturally.
+ * Arrow key navigation:
+ * - ArrowLeft/ArrowRight: navigate between swiper slides
+ * - ArrowUp/ArrowDown: cycle through bottom tabs within the active slide
  *
- * For fixed-viewport editions (2025): the iframe stays at 100vh and
- * arrow key navigation is forwarded via postMessage.
+ * The parent page listens for keydown events and forwards them to the
+ * iframe via postMessage, since keyboard focus may not always be on the
+ * iframe. The injected script inside the proxy also listens for both
+ * native keydown events AND postMessage events for maximum reliability.
  */
-export default function EditionsProxy({ year, title, description, scrollable }: EditionsProxyProps) {
+export default function EditionsProxy({ year, title, description }: EditionsProxyProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
 
   // Set document title and meta description
   useEffect(() => {
@@ -58,31 +56,8 @@ export default function EditionsProxy({ year, title, description, scrollable }: 
     };
   }, []);
 
-  // For scrollable editions: listen for height messages from the iframe
+  // Parent-level keydown listener that forwards arrow keys to the iframe
   useEffect(() => {
-    if (!scrollable) return;
-
-    const handleMessage = (event: MessageEvent) => {
-      if (event.data?.type === "jcp-iframe-height" && typeof event.data.height === "number") {
-        const iframe = iframeRef.current;
-        if (iframe) {
-          iframe.style.height = `${event.data.height}px`;
-        }
-        const container = containerRef.current;
-        if (container) {
-          container.style.height = `${event.data.height}px`;
-        }
-      }
-    };
-
-    window.addEventListener("message", handleMessage);
-    return () => window.removeEventListener("message", handleMessage);
-  }, [scrollable]);
-
-  // Parent-level keydown listener that forwards arrow keys to the iframe (for non-scrollable editions)
-  useEffect(() => {
-    if (scrollable) return; // Don't hijack arrow keys for scrollable pages
-
     const handleKeyDown = (e: KeyboardEvent) => {
       const validKeys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
       if (!validKeys.includes(e.key)) return;
@@ -106,29 +81,10 @@ export default function EditionsProxy({ year, title, description, scrollable }: 
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [scrollable]);
+  }, []);
 
   const proxyUrl = `/api/editions-proxy/${year}`;
 
-  if (scrollable) {
-    // For scrollable editions (2024): use a tall container that grows with content
-    return (
-      <div ref={containerRef} className="relative w-full min-h-screen bg-black">
-        <iframe
-          ref={iframeRef}
-          src={proxyUrl}
-          title={title}
-          className="w-full border-0"
-          style={{ height: "100vh", overflow: "auto" }}
-          allow="autoplay; fullscreen; encrypted-media; accelerometer; gyroscope; picture-in-picture; web-share; clipboard-write"
-          allowFullScreen
-          tabIndex={0}
-        />
-      </div>
-    );
-  }
-
-  // For fixed-viewport editions (2025): keep the h-screen approach
   return (
     <div className="relative w-full h-screen bg-black">
       <iframe
@@ -136,7 +92,6 @@ export default function EditionsProxy({ year, title, description, scrollable }: 
         src={proxyUrl}
         title={title}
         className="w-full h-full border-0"
-        style={{ overflow: "auto" }}
         allow="autoplay; fullscreen; encrypted-media; accelerometer; gyroscope; picture-in-picture; web-share; clipboard-write"
         allowFullScreen
         tabIndex={0}
