@@ -3244,3 +3244,8 @@
 - [x] Verified in production build: Express serves Webflow HTML directly (routes registered before SPA catch-all)
 - [x] React routes serve as double safety net for client-side navigation
 - [x] All tests pass (18/18 editionsRouting tests)
+
+## Bug Fix: Editions 2025/2024 internal links show Cloud Run URL instead of custom domain
+- [x] Investigate how origin is derived in editionsProxyRouter.ts (getRequestOrigin uses Host header, which is Cloud Run URL in production)
+- [x] Fix: Added Cloud Run URL detection in getRequestOrigin — if host ends with .a.run.app, returns https://jiocommerce.io
+- [x] Test: Verified with curl -H "Host: vp7on4a2hn-irpjiadzwa-ue.a.run.app" — all links now show https://jiocommerce.io/editions/...

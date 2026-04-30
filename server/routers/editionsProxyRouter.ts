@@ -3954,10 +3954,19 @@ function resolveWebflowPath(year: string, subpage?: string): string | null {
 
 /**
  * Determine the request origin for link rewriting.
+ * In production on Cloud Run, the Host header may be the internal Cloud Run URL
+ * (e.g., xxx-yyy-ue.a.run.app) instead of the custom domain. We detect this
+ * and fall back to the primary custom domain.
  */
 function getRequestOrigin(req: Request): string {
   const proto = req.headers["x-forwarded-proto"] || req.protocol || "https";
-  const host = req.headers["x-forwarded-host"] || req.headers.host || "jiocommerce.io";
+  const host = (req.headers["x-forwarded-host"] as string) || req.headers.host || "jiocommerce.io";
+  
+  // Detect Cloud Run internal URLs and replace with the custom domain
+  if (host.endsWith(".a.run.app") || host.endsWith(".run.app")) {
+    return "https://jiocommerce.io";
+  }
+  
   return `${proto}://${host}`;
 }
 
