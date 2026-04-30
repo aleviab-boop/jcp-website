@@ -169,6 +169,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, year
         .w-webflow-badge { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
         body { margin: 0; padding: 0; overflow-x: hidden; }
         html.lenis-stopped { overflow: auto !important; }
+        .loader-wrap { display: none !important; }
       </style>
     `;
     html = html.replace("</head>", `${minimalStyles}</head>`);

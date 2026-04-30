@@ -3252,3 +3252,6 @@
 
 ## Hide SEO score meters from blog cards
 - [x] Find and hide the SEO tag meters (SEO 50, SEO 76, SEO 100) from blog listing cards (removed from Blog.tsx)
+
+## Hide scroll-to-top button from Editions 2024
+- [x] Hide the "TOP" scroll-to-top button from Editions 2024 page (added .loader-wrap { display: none !important; } to minimal styles for non-2026 editions)
