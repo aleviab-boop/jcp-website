@@ -5641,7 +5641,7 @@ export default function Home() {
         label="Customer Success"
         title="Powering India's commerce leaders"
         subtext="See how enterprise brands use JCP to scale operations, improve margins, and delight customers."
-        primaryButtonLabel="View all case studies"
+        primaryButtonLabel=""
         cards={[
           {
             label: "JioMart",
