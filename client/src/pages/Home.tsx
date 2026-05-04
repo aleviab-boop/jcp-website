@@ -1299,7 +1299,7 @@ function EnterpriseReadyShopify() {
   const STATS = [
     { label: 'HIGHER CONVERSIONS', value: '15%', icon: <TrendingUp size={16} /> },
     { label: 'ORDERS PROCESSED', value: '1B+', icon: <ShoppingCart size={16} /> },
-    { label: 'ENTERPRISE BRANDS', value: '300+', icon: <Store size={16} /> },
+    { label: 'ENTERPRISE BRANDS', value: '100+', icon: <Store size={16} /> },
   ];
 
   return (
@@ -1398,7 +1398,7 @@ function EnterpriseReadyShopify() {
               fontSize: '1rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.5)',
               maxWidth: 480, marginBottom: 32,
             }}>
-              JCP Checkout converts 15% higher on average than other commerce platforms and powers 300+ enterprise brands across India.
+              JCP Checkout converts 15% higher on average than other commerce platforms and powers 100+ enterprise brands across India.
             </p>
 
             {/* CTA buttons */}
