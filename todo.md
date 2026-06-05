@@ -3255,3 +3255,11 @@
 
 ## Hide scroll-to-top button from Editions 2024
 - [x] Hide the "TOP" scroll-to-top button from Editions 2024 page (added .loader-wrap { display: none !important; } to minimal styles for non-2026 editions)
+
+## JCP Internal Deck Improvements (Jun 2026)
+- [x] Update homepage stats: add peak throughput (350K/hr), customer count (200M+), stores served (30K+), per-brand metrics (JioMart 1.6M/day, AJIO 12.4K sellers, Tira 2.5× AOV)
+- [x] Add specific AI metrics to AI section: revenue per search lift (+7.4–10.7%), cataloging speed (40hr→2min/1K SKUs), ZIP agent engagement (88%), JIIA Google Cloud Next '26 mention
+- [x] Expand brand/customer gallery to show all 7 flagship channels with screenshots and metrics
+- [x] Add "One Platform, 78 Brands" narrative section to homepage
+- [x] Add architecture/product surface diagram (8 products, one platform)
+- [x] Add lightweight Q2 AMJ 2026 roadmap section (5 themes + feature counts)

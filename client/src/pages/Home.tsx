@@ -40,6 +40,7 @@ import {
   Quote, Code2, Puzzle, ChevronLeft, RefreshCw,
   Shield, Server, Headphones, Lock, Target, Rocket,
   MapPin, ShoppingBag, Clock, Award, Activity,
+  Warehouse, Tag,
 } from "lucide-react";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -1297,9 +1298,9 @@ function EnterpriseReadyShopify() {
   ];
 
   const STATS = [
-    { label: 'HIGHER CONVERSIONS', value: '15%', icon: <TrendingUp size={16} /> },
-    { label: 'ORDERS PROCESSED', value: '1B+', icon: <ShoppingCart size={16} /> },
-    { label: 'ENTERPRISE BRANDS', value: '100+', icon: <Store size={16} /> },
+    { label: 'ORDERS / DAY', value: '700K+', icon: <ShoppingCart size={16} /> },
+    { label: 'PEAK / HOUR', value: '350K', icon: <TrendingUp size={16} /> },
+    { label: 'CHANNELS LIVE', value: '78', icon: <Store size={16} /> },
   ];
 
   return (
@@ -1398,7 +1399,7 @@ function EnterpriseReadyShopify() {
               fontSize: '1rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.5)',
               maxWidth: 480, marginBottom: 32,
             }}>
-              JCP Checkout converts 15% higher on average than other commerce platforms and powers 100+ enterprise brands across India.
+              350K orders/hour tested with headroom held. One platform powering 100+ enterprise brands, 200M+ customers, and 30K+ stores across India.
             </p>
 
             {/* CTA buttons */}
@@ -2729,10 +2730,10 @@ const INTEGRATIONS = [
 ];
 
 const AI_VALUE_ITEMS = [
-  { icon: TrendingUp, title: "Predict & optimise inventory", desc: "Predict demand and optimise inventory automatically — reduce stockouts by up to 40%." },
-  { icon: Truck, title: "Auto-route for SLA at lowest cost", desc: "Auto-route orders to hit SLA at the lowest cost — saving 15–25% on logistics spend." },
-  { icon: Sparkles, title: "Generate catalog content at scale", desc: "Generate and enrich catalog content at scale — 10× faster time-to-shelf with AI copywriting." },
-  { icon: Target, title: "Personalise journeys in real time", desc: "Personalise journeys and offers in real time — driving 2× higher conversion with contextual recommendations." },
+  { icon: TrendingUp, title: "+7.4–10.7% revenue per search", desc: "Vertex Search shipped to 5 channels — 90M+ A/B searches over 70+ days. Zero-result queries dropped 53–75%. Click-through up 23% on Tira." },
+  { icon: Sparkles, title: "40 hours → 2 minutes per 1,000 SKUs", desc: "Web Grounding cataloging live on Netmeds, Reliance Digital, and Tira. 89% attribute accuracy vs ground truth. Vendor cost collapsed to near-zero." },
+  { icon: Brain, title: "88% agent engagement on AJIO", desc: "ZIP, the AJIO Commerce Agent, covers 100% of 2.6M+ SKUs with natural-language search and recommendations. Featured on Google Cloud Next '26." },
+  { icon: Target, title: "JIIA on Google Cloud Next '26", desc: "JioMart's Gemini multimodal pipeline indexes 40M+ catalog images. Intent → bundle in one step. Featured on the Google Cloud Next main stage, 29 Apr 2026." },
 ];
 
 const SCROLL_STORY_CARDS = [
@@ -2750,8 +2751,8 @@ const USE_CASES = [
 
 const CASE_STUDIES = [
   { brand: "JioMart", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_2c175930.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_5aa07fd2.webp", logoHeight: 36, outcome: "Scaled to 200+ cities with unified commerce operations and AI-powered demand forecasting.", metrics: ["200+ cities", "3× order growth", "99.9% uptime"] },
-  { brand: "Tira Beauty", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_13f4d803.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_47bf4ad2.webp", logoHeight: 28, outcome: "Launched omnichannel beauty retail with personalised recommendations driving 40% repeat purchases.", metrics: ["40% repeat rate", "2.5× AOV lift", "50+ stores"] },
-  { brand: "Ajio", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b4465741.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6.png", logoHeight: 32, outcome: "Transformed marketplace operations with intelligent order routing and automated seller management.", metrics: ["10K+ sellers", "99.2% SLA", "25% cost reduction"] },
+  { brand: "Tira Beauty", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_13f4d803.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_47bf4ad2.webp", logoHeight: 28, outcome: "Vertex Search drove +7.4% revenue per search on Tira in 71 days of A/B testing. Zero-result queries dropped 53% and CTR rose 23%.", metrics: ["+7.4% revenue/search", "2.5× AOV uplift", "−53% zero-results"] },
+  { brand: "Ajio", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b4465741.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6.png", logoHeight: 32, outcome: "ZIP, the AJIO Commerce Agent, delivers conversational AI shopping with 88% positive engagement across 100% of 2.6M+ SKUs.", metrics: ["12.4K sellers", "88% agent engagement", "2.6M+ SKUs covered"] },
   { brand: "Netmeds", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_d2c2eb34.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_fa4bed58.webp", logoHeight: 40, outcome: "Enabled hyperlocal pharmacy delivery with real-time inventory sync across 1,000+ partner stores.", metrics: ["1,000+ stores", "30-min delivery", "95% fill rate"] },
 ];
 
@@ -2777,28 +2778,28 @@ const AI_CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzp
 
 const AI_FEATURES = [
   {
-    tag: "Demand Forecasting",
-    title: "Predict & optimise inventory",
-    desc: "Reduce stockouts by up to 40% with AI-powered demand forecasting across every SKU and location.",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-inventory-P7fXa9TJwEhWzmX6mQtuYZ.webp",
-    stat: "40%",
-    statLabel: "fewer stockouts",
-  },
-  {
-    tag: "Catalog AI",
-    title: "Generate catalog content at scale",
-    desc: "10× faster time-to-shelf with AI copywriting, auto-tagging, and multi-channel syndication.",
+    tag: "Vertex Search",
+    title: "+7.4–10.7% revenue per search",
+    desc: "Live across 5 channels — Tira, Netmeds, Reliance Digital, Swadesh, Urban Ladder. 90M+ production searches, 70+ days of A/B vs Algolia. Zero-result queries dropped 53–75%. Zero-downtime cutover.",
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-catalog-VYMzopjKwqEapoNkerh2tf.webp",
-    stat: "10×",
-    statLabel: "faster time-to-shelf",
+    stat: "+9%",
+    statLabel: "avg revenue per search",
   },
   {
-    tag: "Personalisation",
-    title: "Personalise journeys in real time",
-    desc: "2× higher conversion with contextual recommendations powered by real-time behavioural signals.",
+    tag: "Web Grounding",
+    title: "40 hours → 2 minutes per 1,000 SKUs",
+    desc: "Cataloging live on Netmeds, Reliance Digital, and Tira. 89% attribute accuracy vs ground truth. 332 of 382 attributes auto-filled. Vendor enrichment cost collapsed to near-zero.",
+    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-inventory-P7fXa9TJwEhWzmX6mQtuYZ.webp",
+    stat: "89%",
+    statLabel: "attribute accuracy",
+  },
+  {
+    tag: "Agentic Commerce",
+    title: "ZIP & JIIA — L4 agentic shopping",
+    desc: "ZIP on AJIO: 88% positive engagement, 100% catalog coverage of 2.6M+ SKUs. JIIA on JioMart: Gemini multimodal pipeline over 40M+ images. Featured on Google Cloud Next '26 main stage.",
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-personalisation-d6VujnnPPCdFuUUgs8dySR.webp",
-    stat: "2×",
-    statLabel: "conversion lift",
+    stat: "88%",
+    statLabel: "agent engagement",
   },
 ];
 
@@ -4675,10 +4676,10 @@ function ScrollCue({ ready }: { ready: boolean }) {
 
 /* ── Stat Grid: count-up with hover inversion ─────────────────────────────── */
 const HERO_STATS = [
-  { value: 100, suffix: '+', label: 'Enterprise Brands', blurb: 'Powering India\u2019s top retail' },
-  { value: 1, suffix: 'B+', label: 'Orders Processed', blurb: 'And counting every second' },
-  { value: 99.9, suffix: '%', label: 'Platform Uptime', blurb: 'Enterprise-grade SLA' },
-  { value: 150, suffix: '+', label: 'New Features in 2025', blurb: 'Continuous innovation' },
+  { value: 700, suffix: 'K+', label: 'Orders / Day', blurb: 'Live production load, FY26' },
+  { value: 200, suffix: 'M+', label: 'Customers FY26', blurb: 'Across 78 channels' },
+  { value: 30, suffix: 'K+', label: 'Stores Served', blurb: 'Online + in-store unified' },
+  { value: 78, suffix: '', label: 'Channels Live', blurb: '68 live · 5 pilot · 5 build' },
 ];
 
 function StatCountUp({ target, suffix, start }: { target: number; suffix: string; start: boolean }) {
@@ -4691,12 +4692,12 @@ function StatCountUp({ target, suffix, start }: { target: number; suffix: string
       if (!startTs) startTs = ts;
       const p = Math.min((ts - startTs) / dur, 1);
       const eased = 1 - Math.pow(1 - p, 4); // quartic ease-out
-      setVal(target === 99.9 ? +(eased * target).toFixed(1) : Math.floor(eased * target));
+      setVal(Math.floor(eased * target));
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }, [target, start]);
-  const display = target === 99.9 ? val.toFixed(1) : (target >= 1000 ? `${(val / 1000).toFixed(1)}K` : val);
+  const display = val.toLocaleString();
   return <>{display}{suffix}</>;
 }
 
@@ -5300,6 +5301,380 @@ function WhatsNewSection() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   Q2 AMJ 2026 ROADMAP — 5 themes, lightweight preview
+   ═══════════════════════════════════════════════════════════════════════════ */
+const ROADMAP_THEMES = [
+  { icon: Zap, name: 'Money Flows', features: 34, headline: 'Payments, settlements, discount engine, wallet', color: '#F59E0B' },
+  { icon: Package, name: 'Operations Spine', features: 38, headline: 'OMS v3, WMS dark-store, 10 carrier integrations', color: '#3B82F6' },
+  { icon: ShoppingCart, name: 'Storefront', features: 29, headline: 'Headless PWA, composable checkout, AI search', color: '#0057FF' },
+  { icon: Layers, name: 'Foundation', features: 41, headline: 'Platform infra, observability, multi-tenancy', color: '#6366F1' },
+  { icon: Shield, name: 'Trust & Identity', features: 21, headline: 'Auth, fraud, compliance, seller KYC', color: '#10B981' },
+];
+function RoadmapSection() {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useFMInView(ref, { once: true, amount: 0.15 });
+  const total = ROADMAP_THEMES.reduce((s, t) => s + t.features, 0);
+  return (
+    <section
+      ref={ref as React.Ref<HTMLElement>}
+      className="shopify-section"
+      style={{
+        background: 'linear-gradient(135deg, #0a1628 0%, #0d1f35 100%)',
+        padding: 'clamp(64px, 8vw, 112px) 0',
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <motion.div
+          className="text-center mb-14"
+          initial={{ opacity: 0, y: 32 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, ease: EASE }}
+        >
+          <span className="liquis-chapter-label block mb-3" style={{ color: 'rgba(255,255,255,0.5)' }}>Q2 AMJ 2026 Roadmap</span>
+          <h2 className="liquis-heading-sm mb-4" style={{ color: '#FFFFFF' }}>
+            {total} features.{' '}
+            <span style={{
+              background: 'linear-gradient(135deg, #3B82F6 0%, #1ECAAE 100%)',
+              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+            }}>5 themes.</span>
+          </h2>
+          <p className="text-lg max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.6)' }}>
+            What's shipping next across the JCP platform — from money flows to trust infrastructure.
+          </p>
+        </motion.div>
+        {/* Theme cards */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 'clamp(12px, 2vw, 20px)' }}>
+          {ROADMAP_THEMES.map((t, i) => (
+            <motion.div
+              key={t.name}
+              initial={{ opacity: 0, y: 24 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.1 + i * 0.1, ease: EASE }}
+              style={{
+                background: 'rgba(255,255,255,0.04)',
+                border: '1px solid rgba(255,255,255,0.08)',
+                borderRadius: 14,
+                padding: 'clamp(18px, 2.5vw, 28px)',
+                display: 'flex', flexDirection: 'column' as const, gap: 14,
+              }}
+              whileHover={{ background: 'rgba(255,255,255,0.07)', borderColor: `${t.color}44` }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{
+                  width: 40, height: 40, borderRadius: 10,
+                  background: `${t.color}20`,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}>
+                  <t.icon size={20} style={{ color: t.color }} />
+                </div>
+                <span style={{
+                  fontSize: 24, fontWeight: 800, color: t.color, lineHeight: 1,
+                  fontVariantNumeric: 'tabular-nums',
+                }}>{t.features}</span>
+              </div>
+              <div>
+                <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#FFFFFF', marginBottom: 6 }}>{t.name}</div>
+                <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', lineHeight: 1.5 }}>{t.headline}</div>
+              </div>
+              <div style={{ height: 3, borderRadius: 2, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
+                <motion.div
+                  style={{ height: '100%', background: t.color, borderRadius: 2 }}
+                  initial={{ width: 0 }}
+                  animate={inView ? { width: `${(t.features / total) * 100}%` } : {}}
+                  transition={{ duration: 1, delay: 0.4 + i * 0.1, ease: 'easeOut' }}
+                />
+              </div>
+            </motion.div>
+          ))}
+        </div>
+        {/* Footer note */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.6, delay: 0.8, ease: EASE }}
+          style={{ textAlign: 'center' as const, marginTop: 32, fontSize: 13, color: 'rgba(255,255,255,0.35)' }}
+        >
+          Roadmap reflects committed Q2 AMJ 2026 scope. Features subject to prioritisation changes.
+        </motion.p>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PLATFORM ARCHITECTURE — 8 products, one platform
+   ═══════════════════════════════════════════════════════════════════════════ */
+const PLATFORM_PRODUCTS = [
+  { icon: ShoppingCart, name: 'E-Commerce', desc: 'Headless storefronts, AI search, one-click checkout', color: '#0057FF' },
+  { icon: Package, name: 'OMS', desc: 'Intelligent order routing, SLA engine, returns', color: '#3B82F6' },
+  { icon: Warehouse, name: 'WMS', desc: 'Dark stores, fulfilment centres, real-time slotting', color: '#6366F1' },
+  { icon: Truck, name: 'TMS', desc: 'Carrier integrations, last-mile, 10 carriers FY26', color: '#8B5CF6' },
+  { icon: Tag, name: 'Catalog', desc: 'Web Grounding, AI enrichment, 2.6M+ SKUs', color: '#A855F7' },
+  { icon: Brain, name: 'AI Layer', desc: 'Vertex Search, ZIP, JIIA, demand forecasting', color: '#EC4899' },
+  { icon: BarChart3, name: 'Analytics', desc: 'Real-time dashboards, cohort analysis, ROAS', color: '#F59E0B' },
+  { icon: Store, name: 'Seller Hub', desc: 'Onboarding, commissions, payouts, 12.4K sellers', color: '#10B981' },
+];
+function PlatformArchitectureSection() {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useFMInView(ref, { once: true, amount: 0.15 });
+  return (
+    <section
+      ref={ref as React.Ref<HTMLElement>}
+      className="shopify-section"
+      style={{
+        background: '#FFFFFF',
+        padding: 'clamp(64px, 8vw, 112px) 0',
+        borderTop: '1px solid rgba(0,0,0,0.06)',
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <motion.div
+          className="text-center mb-14"
+          initial={{ opacity: 0, y: 32 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, ease: EASE }}
+        >
+          <span className="liquis-chapter-label block mb-3">Platform Architecture</span>
+          <h2 className="liquis-heading-sm mb-4" style={{ color: '#141414' }}>
+            8 products.{' '}
+            <span style={{
+              background: 'linear-gradient(135deg, #0057FF 0%, #3B82F6 50%, #1ECAAE 100%)',
+              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+            }}>One platform.</span>
+          </h2>
+          <p className="text-lg max-w-2xl mx-auto" style={{ color: 'var(--jio-color-body)' }}>
+            Every JCP product shares the same data substrate, auth layer, and AI pipeline. Build on one, get all eight.
+          </p>
+        </motion.div>
+        {/* Product grid */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 'clamp(12px, 2vw, 20px)' }}>
+          {PLATFORM_PRODUCTS.map((p, i) => (
+            <motion.div
+              key={p.name}
+              initial={{ opacity: 0, y: 24 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.1 + i * 0.07, ease: EASE }}
+              style={{
+                background: '#F8F9FF',
+                border: '1px solid rgba(0,0,0,0.07)',
+                borderRadius: 14,
+                padding: 'clamp(18px, 2.5vw, 28px)',
+                display: 'flex', flexDirection: 'column' as const, gap: 12,
+                transition: 'box-shadow 0.2s, transform 0.2s',
+              }}
+              whileHover={{ y: -4, boxShadow: `0 12px 32px ${p.color}22` }}
+            >
+              <div style={{
+                width: 44, height: 44, borderRadius: 12,
+                background: `${p.color}14`,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}>
+                <p.icon size={22} style={{ color: p.color }} />
+              </div>
+              <div>
+                <div style={{ fontSize: '1rem', fontWeight: 700, color: '#141414', marginBottom: 4 }}>{p.name}</div>
+                <div style={{ fontSize: 13, color: '#6B7280', lineHeight: 1.5 }}>{p.desc}</div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+        {/* Connecting bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.7, ease: EASE }}
+          style={{
+            marginTop: 40,
+            padding: 'clamp(16px, 2vw, 24px) clamp(20px, 3vw, 40px)',
+            background: 'linear-gradient(135deg, #0057FF08 0%, #1ECAAE08 100%)',
+            border: '1px solid rgba(0,87,255,0.1)',
+            borderRadius: 14,
+            textAlign: 'center' as const,
+          }}
+        >
+          <p style={{ fontSize: 15, color: '#374151', margin: 0 }}>
+            <strong style={{ color: '#0057FF' }}>Shared substrate:</strong> one auth layer · one event bus · one AI pipeline · one release train · 78 channels
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ONE PLATFORM, 78 BRANDS — Narrative section
+   ═══════════════════════════════════════════════════════════════════════════ */
+function OnePlatform78BrandsSection() {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useFMInView(ref, { once: true, amount: 0.2 });
+  const BEFORE = [
+    '78 codebases to keep alive',
+    '78 release trains to coordinate',
+    '78 catalogs to enrich',
+    'Every AI capability built 78 times',
+    'Brand teams blocked on shared ops',
+  ];
+  const AFTER = [
+    'One codebase, one release train',
+    'Each capability builds once · ships everywhere',
+    'Vertex Search · 5 channels · 1 cutover',
+    'Web Grounding · 3 brands · 1 pipeline',
+    '200M+ customers on the same substrate',
+  ];
+  return (
+    <section
+      ref={ref as React.Ref<HTMLElement>}
+      className="shopify-section"
+      style={{
+        background: '#F8F9FF',
+        padding: 'clamp(64px, 8vw, 112px) 0',
+        borderTop: '1px solid rgba(0,0,0,0.06)',
+        borderBottom: '1px solid rgba(0,0,0,0.06)',
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <motion.div
+          className="text-center mb-14"
+          initial={{ opacity: 0, y: 32 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, ease: EASE }}
+        >
+          <span className="liquis-chapter-label block mb-3">The Platform Bet</span>
+          <h2 className="liquis-heading-sm mb-4" style={{ color: '#141414' }}>
+            78 stacks. Or{' '}
+            <span style={{
+              background: 'linear-gradient(135deg, #0057FF 0%, #3B82F6 50%, #1ECAAE 100%)',
+              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+            }}>one.</span>
+          </h2>
+          <p className="text-lg max-w-2xl mx-auto" style={{ color: 'var(--jio-color-body)' }}>
+            Reliance Retail runs 78 commerce channels. Built channel-by-channel, that’s 78 codebases, 78 release trains, 78 AI roadmaps. Every breakthrough re-built 78 times.
+            <strong style={{ color: '#141414' }}> JCP is the bet that one stack does it instead.</strong>
+          </p>
+        </motion.div>
+        {/* Before / After grid */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 'clamp(16px, 3vw, 40px)', alignItems: 'start' }}
+          className="max-md:!grid-cols-1">
+          {/* BEFORE */}
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
+            style={{
+              background: '#FFF5F5', border: '1px solid rgba(239,68,68,0.2)',
+              borderRadius: 16, padding: 'clamp(20px, 3vw, 32px)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
+              <span style={{
+                width: 28, height: 28, borderRadius: '50%', background: 'rgba(239,68,68,0.1)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontSize: 14, color: '#EF4444', fontWeight: 700, flexShrink: 0,
+              }}>78</span>
+              <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' as const, color: '#EF4444' }}>Before · The Tax</span>
+            </div>
+            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#141414', marginBottom: 16 }}>78 separate stacks.</h3>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column' as const, gap: 10 }}>
+              {BEFORE.map((item, i) => (
+                <motion.li
+                  key={i}
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={inView ? { opacity: 1, x: 0 } : {}}
+                  transition={{ duration: 0.4, delay: 0.3 + i * 0.08, ease: EASE }}
+                  style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14, color: '#374151', lineHeight: 1.5 }}
+                >
+                  <span style={{ color: '#EF4444', fontWeight: 700, flexShrink: 0, marginTop: 1 }}>×</span>
+                  {item}
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+          {/* Arrow divider */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={inView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.4, ease: EASE }}
+            className="max-md:hidden"
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: 80 }}
+          >
+            <div style={{
+              width: 48, height: 48, borderRadius: '50%',
+              background: 'linear-gradient(135deg, #0057FF, #3B82F6)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              boxShadow: '0 8px 24px rgba(0,87,255,0.25)',
+            }}>
+              <ArrowRight size={20} color="#fff" />
+            </div>
+          </motion.div>
+          {/* AFTER */}
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.25, ease: EASE }}
+            style={{
+              background: '#F0FDF4', border: '1px solid rgba(16,185,129,0.2)',
+              borderRadius: 16, padding: 'clamp(20px, 3vw, 32px)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
+              <span style={{
+                width: 28, height: 28, borderRadius: '50%', background: 'rgba(16,185,129,0.1)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontSize: 14, color: '#10B981', fontWeight: 700, flexShrink: 0,
+              }}>1</span>
+              <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' as const, color: '#10B981' }}>After · One Stack</span>
+            </div>
+            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#141414', marginBottom: 16 }}>One stack. 78 brands.</h3>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column' as const, gap: 10 }}>
+              {AFTER.map((item, i) => (
+                <motion.li
+                  key={i}
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={inView ? { opacity: 1, x: 0 } : {}}
+                  transition={{ duration: 0.4, delay: 0.3 + i * 0.08, ease: EASE }}
+                  style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14, color: '#374151', lineHeight: 1.5 }}
+                >
+                  <CheckCircle2 size={16} style={{ color: '#10B981', flexShrink: 0, marginTop: 2 }} />
+                  {item}
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
+        {/* Bottom proof bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.6, ease: EASE }}
+          style={{
+            marginTop: 40, padding: 'clamp(16px, 2vw, 24px) clamp(20px, 3vw, 40px)',
+            background: 'linear-gradient(135deg, rgba(0,87,255,0.04) 0%, rgba(30,202,174,0.04) 100%)',
+            border: '1px solid rgba(0,87,255,0.12)', borderRadius: 14,
+            display: 'flex', flexWrap: 'wrap' as const, gap: 'clamp(16px, 3vw, 40px)',
+            alignItems: 'center', justifyContent: 'center',
+          }}
+        >
+          {[
+            { val: '350K/hr', label: 'Peak tested · headroom held' },
+            { val: '5 channels', label: 'Vertex Search · 1 cutover' },
+            { val: '3 brands', label: 'Web Grounding · 1 pipeline' },
+            { val: '200M+', label: 'Customers on same substrate' },
+          ].map((item, i) => (
+            <div key={i} style={{ textAlign: 'center' as const }}>
+              <div style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 800, color: '#0057FF', lineHeight: 1.1 }}>{item.val}</div>
+              <div style={{ fontSize: 12, color: '#6B7280', marginTop: 4, fontWeight: 500 }}>{item.label}</div>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    MAIN HOME COMPONENT
    ═══════════════════════════════════════════════════════════════════════════ */
 export default function Home() {
@@ -5488,8 +5863,8 @@ export default function Home() {
             >
               {[
                 { num: '100+', text: ' enterprise brands' },
-                { num: '1B+', text: ' orders processed' },
-                { num: '99.9%', text: ' uptime SLA' },
+                { num: '700K+', text: ' orders/day' },
+                { num: '200M+', text: ' customers' },
               ].map((t, i) => (
                 <div key={i} className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: '#818CF8' }} />
@@ -5518,8 +5893,11 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════════════════════
           STATS — Count-up with hover inversion (LIGHT)
          ══════════════════════════════════════════════════════════════════════ */}
-      <StatGrid />
-
+            <StatGrid />
+      {/* ══════════════════════════════════════════════════════════════════════
+          ONE PLATFORM, 78 BRANDS — Narrative section (LIGHT)
+         ══════════════════════════════════════════════════════════════════════ */}
+      <OnePlatform78BrandsSection />
       {/* ══════════════════════════════════════════════════════════════════════
           SHOPIFY-STYLE DARK WORLD MAP — Commerce Channels (DARK)
          ══════════════════════════════════════════════════════════════════════ */}
@@ -5659,41 +6037,73 @@ export default function Home() {
             label: "Tira Beauty",
             logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo-white_dbc01e2f.png",
             logoHeight: 40,
-            quote: "We launched omnichannel beauty retail with personalised recommendations that drove a 40% repeat purchase rate. JCP made it possible in record time.",
+            quote: "Vertex Search drove a 7.4% revenue-per-search lift on Tira in 71 days of A/B testing. Zero-result queries dropped 53% and click-through rate rose 23%.",
             metrics: [
-              { value: "40%", label: "Repeat purchase rate", type: "profit" },
-              { value: "2.5×", label: "AOV lift", type: "profit" },
-              { value: "50+", label: "Stores live" },
-              { value: "6 mo", label: "Time to launch" },
+              { value: "+7.4%", label: "Revenue per search", type: "profit" },
+              { value: "2.5×", label: "AOV uplift", type: "profit" },
+              { value: "−53%", label: "Zero-result queries", type: "profit" },
+              { value: "97.7M", label: "Searches A/B tested" },
             ],
           },
           {
             label: "Ajio",
             logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo-white_9d577ede.png",
             logoHeight: 30,
-            quote: "Intelligent order routing and automated seller management transformed our marketplace operations. We now handle 10K+ sellers with the same team size.",
+            quote: "ZIP, the AJIO Commerce Agent, delivers conversational AI shopping with 88% positive engagement across 100% of AJIO's 2.6M+ SKU catalog.",
             metrics: [
-              { value: "10K+", label: "Active sellers" },
-              { value: "99.2%", label: "SLA compliance" },
-              { value: "25%", label: "Cost reduction", type: "profit" },
-              { value: "2×", label: "Seller onboarding speed", type: "profit" },
+              { value: "12.4K", label: "Active sellers" },
+              { value: "88%", label: "Agent engagement", type: "profit" },
+              { value: "2.6M+", label: "SKUs covered" },
+              { value: "100%", label: "Catalog coverage", type: "profit" },
             ],
           },
           {
             label: "Netmeds",
             logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo-white_415fa4b2.png",
             logoHeight: 36,
-            quote: "Real-time inventory sync across 1,000+ partner stores enabled hyperlocal pharmacy delivery in 30 minutes. JCP is the backbone of our quick commerce operation.",
+            quote: "Vertex Search on Netmeds drove +10.7% revenue per search in 80 days of A/B testing. Zero-result queries dropped 75% and purchase rate rose 14.5%.",
             metrics: [
-              { value: "1,000+", label: "Partner stores" },
-              { value: "30 min", label: "Delivery SLA" },
-              { value: "95%", label: "Fill rate" },
-              { value: "3×", label: "Order volume growth", type: "profit" },
+              { value: "+10.7%", label: "Revenue per search", type: "profit" },
+              { value: "−75%", label: "Zero-result queries", type: "profit" },
+              { value: "+14.5%", label: "Purchase rate", type: "profit" },
+              { value: "3.8M", label: "Searches A/B tested" },
+            ],
+          },
+          {
+            label: "Reliance Digital",
+            logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/reliance-digital-white_5f2e3a1b.png",
+            logoHeight: 36,
+            quote: "Web Grounding cataloging on Reliance Digital delivered 35–40% faster enrichment, 75% first-pass auto-fill, and 50–64% throughput gain on the same team size.",
+            metrics: [
+              { value: "35–40%", label: "Faster enrichment", type: "profit" },
+              { value: "75%", label: "First-pass auto-fill", type: "profit" },
+              { value: "50–64%", label: "Throughput gain", type: "profit" },
+              { value: "30K+", label: "Stores served" },
+            ],
+          },
+          {
+            label: "FreshPik",
+            logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/freshpik-white_3c8d2f1a.png",
+            logoHeight: 36,
+            quote: "FreshPik runs fresh-food commerce on JCP with real-time inventory, dark-store fulfilment, and same-day delivery — all on the same unified platform as 77 other brands.",
+            metrics: [
+              { value: "700K+", label: "Platform orders/day" },
+              { value: "1 stack", label: "For 78 channels", type: "profit" },
+              { value: "200M+", label: "Customers FY26" },
+              { value: "30K+", label: "Stores on platform" },
             ],
           },
         ]}
       />
 
+      {/* ══════════════════════════════════════════════════════════════════════
+          Q2 AMJ 2026 ROADMAP — 5 themes (DARK)
+         ══════════════════════════════════════════════════════════════════════ */}
+      <RoadmapSection />
+      {/* ══════════════════════════════════════════════════════════════════════
+          PLATFORM ARCHITECTURE — 8 products, one platform (LIGHT)
+         ══════════════════════════════════════════════════════════════════════ */}
+      <PlatformArchitectureSection />
       {/* ══════════════════════════════════════════════════════════════════════
           ACCORDION — Platform FAQ
          ══════════════════════════════════════════════════════════════════════ */}
