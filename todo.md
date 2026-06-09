@@ -3269,3 +3269,8 @@
 - [x] Implement proper H1-H6 heading tags with correct hierarchy in blog content
 - [x] Add proper spacing between blog sections (paragraphs, headings, images)
 - [x] Apply fixes to all blogs (ensure the blog content renderer handles all posts consistently)
+
+## Blog Section Images — Replace with Realistic Photos
+- [x] Update section image generation prompt to produce realistic, photographic images (no neon/abstract/dark, no text)
+- [x] Clear existing section images from database to force regeneration
+- [x] Verify new images render correctly on blog detail pages

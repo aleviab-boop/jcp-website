@@ -304,7 +304,7 @@ export const contentRouter = router({
       await Promise.all(
         sectionsToImage.map(async (heading) => {
           try {
-            const prompt = `Professional, modern illustration for a commerce technology blog section titled "${heading}". Context: article about "${post.title}". Clean, minimalist style, dark background, neon accent colors (green, blue, magenta). No text in the image. Abstract data visualization or commerce concept.`;
+            const prompt = `Realistic high-quality photograph for a blog section about "${heading}". Context: article titled "${post.title}". Shot in a real-world setting — modern retail store, warehouse, office, or technology workspace as appropriate. Natural lighting, shallow depth of field, professional editorial photography style. Absolutely no text, no words, no labels, no watermarks, no overlays in the image. No illustrations, no neon colors, no abstract graphics.`;
             const { url: genUrl } = await generateImage({ prompt });
             if (!genUrl) return;
             // Upload to S3 for persistent storage
