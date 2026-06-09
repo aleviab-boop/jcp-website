@@ -681,10 +681,11 @@ function generateSlug(title: string): string {
 
 function markdownToHtml(markdown: string): string {
   let html = markdown;
-  // Headers
+  // Headers (H4 first, then H3, H2; # maps to H2 since H1 is reserved for page title)
+  html = html.replace(/^#### (.+)$/gm, "<h4>$1</h4>");
   html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
   html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
-  html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+  html = html.replace(/^# (.+)$/gm, "<h2>$1</h2>");
   // Bold and italic
   html = html.replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>");
   html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");

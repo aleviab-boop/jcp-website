@@ -58,7 +58,7 @@ function injectSectionImages(html: string, sectionImages: Record<string, string>
     const imageUrl = sectionImages[text];
     if (!imageUrl) return fullMatch;
 
-    const figure = `<figure class="section-image-figure" style="margin:1.5rem 0 2rem;border-radius:12px;overflow:hidden;"><img src="${imageUrl}" alt="${text}" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px;" /></figure>`;
+    const figure = `<figure class="section-image-figure" style="margin:2rem auto 2.5rem;max-width:640px;border-radius:12px;overflow:hidden;"><img src="${imageUrl}" alt="${text}" loading="lazy" style="width:100%;max-height:360px;object-fit:cover;display:block;border-radius:12px;" /></figure>`;
     return `<h2${attrs}>${innerText}</h2>${figure}`;
   });
 }
@@ -405,14 +405,16 @@ export default function BlogDetail() {
                 className="
                   prose prose-lg max-w-none
                   prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-foreground
-                  prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b prose-h2:border-border/30
-                  prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
-                  prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:mb-5
+                  prose-h1:text-3xl prose-h1:mt-14 prose-h1:mb-6
+                  prose-h2:text-2xl prose-h2:mt-14 prose-h2:mb-5 prose-h2:pb-3 prose-h2:border-b prose-h2:border-border/30
+                  prose-h3:text-xl prose-h3:mt-10 prose-h3:mb-4
+                  prose-h4:text-lg prose-h4:mt-8 prose-h4:mb-3
+                  prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:mb-6
                   prose-strong:text-foreground prose-strong:font-semibold
-                  prose-li:text-muted-foreground prose-li:leading-relaxed prose-li:mb-1
-                  prose-ul:my-4 prose-ol:my-4
+                  prose-li:text-muted-foreground prose-li:leading-relaxed prose-li:mb-2
+                  prose-ul:my-5 prose-ol:my-5
                   prose-blockquote:border-l-4 prose-blockquote:border-[#0057FF] prose-blockquote:bg-[#0057FF]/5 prose-blockquote:px-4 prose-blockquote:py-2 prose-blockquote:rounded-r-lg prose-blockquote:text-muted-foreground prose-blockquote:not-italic
-                  prose-img:rounded-xl prose-img:shadow-md prose-img:my-8
+                  prose-img:rounded-xl prose-img:shadow-md prose-img:my-6 prose-img:max-h-[360px] prose-img:object-cover prose-img:mx-auto
                   prose-code:bg-secondary prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
                 "
                 dangerouslySetInnerHTML={{ __html: finalHtml() }}

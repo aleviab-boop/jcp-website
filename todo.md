@@ -3263,3 +3263,9 @@
 - [x] Add "One Platform, 78 Brands" narrative section to homepage
 - [x] Add architecture/product surface diagram (8 products, one platform)
 - [x] Add lightweight Q2 AMJ 2026 roadmap section (5 themes + feature counts)
+
+## Blog Rendering Fixes
+- [x] Fix blog section images (non-hero) to be appropriately sized instead of full-width/oversized
+- [x] Implement proper H1-H6 heading tags with correct hierarchy in blog content
+- [x] Add proper spacing between blog sections (paragraphs, headings, images)
+- [x] Apply fixes to all blogs (ensure the blog content renderer handles all posts consistently)
