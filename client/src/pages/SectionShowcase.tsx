@@ -48,7 +48,7 @@ export default function SectionShowcase() {
       <Metrics
         label="Section 14 — Metrics"
         title="Trusted by India's largest retailers"
-        subtext="Real numbers from real deployments across 78+ enterprise channels."
+        subtext="Real numbers from real deployments across 100+ enterprise brands."
         metrics={[
           { value: '₹2.4T', bodyCopy: 'GMV Processed' },
           { value: '1B+', bodyCopy: 'Orders Fulfilled' },
@@ -204,7 +204,7 @@ export default function SectionShowcase() {
       <Banner
         type="purple"
         title="Ready to transform your commerce?"
-        subtext="Join 78+ enterprise channels already using JCP to power their retail operations."
+        subtext="Join 100+ enterprise brands already using JCP to power their retail operations."
         primaryCta={{ label: 'Request a Demo', href: '/contact-us' }}
         secondaryCta={{ label: 'Talk to Sales', href: '/contact-us' }}
       />
