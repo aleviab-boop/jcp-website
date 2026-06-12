@@ -3274,3 +3274,9 @@
 - [x] Update section image generation prompt to produce realistic, photographic images (no neon/abstract/dark, no text)
 - [x] Clear existing section images from database to force regeneration
 - [x] Verify new images render correctly on blog detail pages
+
+## Homepage Scroll & Layout Bug Fixes
+- [x] Fix ScrollReveal component: remove y transform (causes 50px section jump), keep only opacity fade-in
+- [x] Fix Framer Motion scroll warning: add position relative to ScrollReveal sections
+- [x] Fix AnimatePresence height animations in AI and Commerce tabs: use min-height containers to prevent layout shifts
+- [x] Fix Lottie placeholder aspect ratio mismatch in Powering Commerce section

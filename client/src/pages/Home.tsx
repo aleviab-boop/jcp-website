@@ -119,9 +119,8 @@ function ScrollReveal({ children, className = "", id, ...rest }: { children: Rea
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.3"] });
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [50, 0]);
   return (
-    <motion.section ref={ref} id={id} className={className} style={{ opacity, y }} {...rest}>
+    <motion.section ref={ref} id={id} className={className} style={{ opacity, position: "relative" }} {...rest}>
       {children}
     </motion.section>
   );
@@ -2279,18 +2278,20 @@ function PoweringCommerceRelianceRetail() {
           animate={inView ? { opacity: 1, scale: 1 } : {}}
           transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
         >
-          {lottieData ? (
-            <Lottie
-              animationData={lottieData}
-              loop
-              autoPlay
-              style={{ width: "100%", height: "auto" }}
-            />
-          ) : (
-            <div className="w-full aspect-[1440/800] bg-gray-50 rounded-2xl animate-pulse flex items-center justify-center">
-              <RefreshCw className="h-8 w-8 text-gray-300 animate-spin" />
-            </div>
-          )}
+          <div className="w-full aspect-[1440/800] relative">
+            {lottieData ? (
+              <Lottie
+                animationData={lottieData}
+                loop
+                autoPlay
+                className="absolute inset-0 w-full h-full"
+              />
+            ) : (
+              <div className="absolute inset-0 bg-gray-50 rounded-2xl animate-pulse flex items-center justify-center">
+                <RefreshCw className="h-8 w-8 text-gray-300 animate-spin" />
+              </div>
+            )}
+          </div>
         </motion.div>
       </div>
     </section>
@@ -3197,21 +3198,22 @@ function AICommerceDarkCard() {
                 }}>
                   {f.title}
                 </div>
-                <AnimatePresence>
-                  {active === i && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3 }}
-                      style={{ overflow: "hidden" }}
-                    >
-                      <p style={{ fontSize: 13, color: "rgba(255,255,255,0.45)", margin: "4px 0 0", lineHeight: 1.5 }}>
-                        {f.desc}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div style={{ minHeight: active === i ? 40 : 0, overflow: "hidden", transition: "min-height 0.3s ease" }}>
+                  <AnimatePresence>
+                    {active === i && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                      >
+                        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.45)", margin: "4px 0 0", lineHeight: 1.5 }}>
+                          {f.desc}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
                 {active === i && (
                   <motion.div
                     style={{
@@ -4258,26 +4260,27 @@ function ShopifyPlatformSteps() {
                   </span>
                 </div>
                 {/* Expand on active: show CTA */}
-                <AnimatePresence>
-                  {i === active && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.4, ease: EASE }}
-                      className="overflow-hidden"
-                    >
-                      <Link href={step.href}>
-                        <span
-                          className="inline-flex items-center gap-2 mt-4 ml-10 text-sm font-medium transition-colors hover:text-white"
-                          style={{ color: "#1ECAAE" }}
-                        >
-                          Learn more <ArrowRight className="w-4 h-4" />
-                        </span>
-                      </Link>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div style={{ minHeight: i === active ? 32 : 0, overflow: "hidden", transition: "min-height 0.3s ease" }}>
+                  <AnimatePresence>
+                    {i === active && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <Link href={step.href}>
+                          <span
+                            className="inline-flex items-center gap-2 mt-4 ml-10 text-sm font-medium transition-colors hover:text-white"
+                            style={{ color: "#1ECAAE" }}
+                          >
+                            Learn more <ArrowRight className="w-4 h-4" />
+                          </span>
+                        </Link>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               </button>
             ))}
 
