@@ -6070,7 +6070,7 @@ export default function Home() {
           },
           {
             label: "Reliance Digital",
-            logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/reliance-digital-white_5f2e3a1b.png",
+            logo: "/manus-storage/reliance-digital-logo_c6ba9f3b.png",
             logoHeight: 36,
             quote: "Web Grounding cataloging on Reliance Digital delivered 35–40% faster enrichment, 75% first-pass auto-fill, and 50–64% throughput gain on the same team size.",
             metrics: [
@@ -6082,7 +6082,7 @@ export default function Home() {
           },
           {
             label: "FreshPik",
-            logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/freshpik-white_3c8d2f1a.png",
+            logo: "/manus-storage/freshpik-logo_de445ed1.jpg",
             logoHeight: 36,
             quote: "FreshPik runs fresh-food commerce on JCP with real-time inventory, dark-store fulfilment, and same-day delivery — all on the same unified platform as 77 other brands.",
             metrics: [
