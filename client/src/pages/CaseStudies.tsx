@@ -1061,7 +1061,7 @@ export default function CaseStudies() {
               </span>
             </h2>
             <p className="text-white/60 text-lg max-w-2xl mx-auto mb-10">
-              Join 100+ enterprise brands that trust JCP to unify, automate, and scale their commerce operations.
+              Join 78+ enterprise channels that trust JCP to unify, automate, and scale their commerce operations.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link href="/contact-us">

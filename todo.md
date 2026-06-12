@@ -3280,3 +3280,5 @@
 - [x] Fix Framer Motion scroll warning: add position relative to ScrollReveal sections
 - [x] Fix AnimatePresence height animations in AI and Commerce tabs: use min-height containers to prevent layout shifts
 - [x] Fix Lottie placeholder aspect ratio mismatch in Powering Commerce section
+- [x] Fix content inconsistency: change "100+ enterprise brands" to "78+ enterprise channels" across all pages
+- [x] Fix Framer Motion position warning: add position relative to #root element

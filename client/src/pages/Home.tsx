@@ -1398,7 +1398,7 @@ function EnterpriseReadyShopify() {
               fontSize: '1rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.5)',
               maxWidth: 480, marginBottom: 32,
             }}>
-              350K orders/hour tested with headroom held. One platform powering 100+ enterprise brands, 200M+ customers, and 30K+ stores across India.
+              350K orders/hour tested with headroom held. One platform powering 78+ enterprise channels, 200M+ customers, and 30K+ stores across India.
             </p>
 
             {/* CTA buttons */}
@@ -4462,7 +4462,7 @@ function EnterpriseCapabilitiesSection() {  const ref = useRef<HTMLElement>(null
               margin: '0 auto',
             }}
           >
-            The platform trusted by 100+ enterprise brands to handle billions of transactions with 99.9% uptime.
+            The platform trusted by 78+ enterprise channels to handle billions of transactions with 99.9% uptime.
           </p>
         </div>
 
@@ -5865,7 +5865,7 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.75 }}
             >
               {[
-                { num: '100+', text: ' enterprise brands' },
+                { num: '78+', text: ' enterprise channels' },
                 { num: '700K+', text: ' orders/day' },
                 { num: '200M+', text: ' customers' },
               ].map((t, i) => (
@@ -6230,7 +6230,7 @@ export default function Home() {
          ══════════════════════════════════════════════════════════════════════ */}
       <Banner
         heading="Ready to modernise your commerce with AI?"
-        body="Join 100+ enterprise brands already scaling with JCP. Get a personalised demo tailored to your business — no credit card required."
+        body="Join 78+ enterprise channels already scaling with JCP. Get a personalised demo tailored to your business — no credit card required."
         type="dark"
         textAlign="center"
         showImage={false}
