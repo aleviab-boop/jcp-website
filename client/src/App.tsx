@@ -65,6 +65,7 @@ const ProfessionalServices = lazy(() => import("./pages/ProfessionalServices"));
 
 // AI Engine
 const AICommerceEngine = lazy(() => import("./pages/AICommerceEngine"));
+const AgenticCommerce = lazy(() => import("./pages/AgenticCommerce"));
 
 // Use-case landing pages
 const OmnichannelRetail = lazy(() => import("./pages/OmnichannelRetail"));
@@ -276,6 +277,7 @@ function Router() {
 
           {/* AI Engine */}
           <Route path="/ai-commerce-engine" component={AICommerceEngine} />
+          <Route path="/platform/agentic-commerce" component={AgenticCommerce} />
 
           {/* Use-case landing pages */}
           <Route path="/solutions/omnichannel-retail" component={OmnichannelRetail} />

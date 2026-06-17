@@ -4,7 +4,7 @@ import {
   ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain, Globe, Layers, Cpu,
   RefreshCw, ShoppingBag, Infinity, Grid3X3, Code2, Puzzle, Radio, Calendar,
   Newspaper, Settings, Users, Briefcase, Activity,
-  Zap, ArrowRight, Warehouse,
+  Zap, ArrowRight, Warehouse, Bot,
 } from "lucide-react";
 import { Navigation } from "@/sections";
 import type { NavItem } from "@/sections/types";
@@ -52,6 +52,7 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Pick & Pack", href: "/pick-and-pack", description: "Warehouse picking & packing workflows", icon: <Package className="w-4 h-4" />, domain: "fulfillment", domainLabel: "Fulfillment" } as any,
       { label: "Marketing & Promotions", href: "/marketing-and-promotions", description: "Campaigns, coupons & loyalty", icon: <Tag className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
       { label: "AI for Commerce", href: "/ai-for-commerce", description: "Embedded AI across the platform", icon: <Brain className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
+      { label: "Agentic Commerce", href: "/platform/agentic-commerce", description: "Autonomous AI agents in production", icon: <Bot className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
       { label: "Commerce Co-Pilot", href: "/co-pilot", description: "AI assistant for commerce teams", icon: <Cpu className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
       { label: "Abandoned Cart Recovery", href: "/abandoned-cart", description: "Re-engage lost shoppers", icon: <ShoppingBag className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
     ],

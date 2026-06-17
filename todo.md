@@ -3282,3 +3282,12 @@
 - [x] Fix Lottie placeholder aspect ratio mismatch in Powering Commerce section
 - [x] Fix content inconsistency: change "100+ enterprise brands" to "78+ enterprise channels" across all pages
 - [x] Fix Framer Motion position warning: add position relative to #root element
+
+## Agentic Commerce Landing Page
+- [x] Create AgenticCommerce.tsx page with all sections (Hero, Definition, Three Agents, How It Works, Metrics, Comparison, Use Cases, Case Studies, Platform/Governance, Scale, FAQ, CTA)
+- [x] Build custom animated hero graphic (live agent simulation with rotating actions feed)
+- [x] Generate and upload 3 section images (agents, governance, scale)
+- [x] Register route at /platform/agentic-commerce in App.tsx
+- [x] Add navigation link under Platform > Growth in JcpNavigation.tsx
+- [x] Apply useSEO hook with proper title, description, keywords
+- [x] Verify page renders correctly with no TypeScript errors
