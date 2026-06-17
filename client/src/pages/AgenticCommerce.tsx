@@ -315,7 +315,7 @@ export default function AgenticCommerce() {
                     </Button>
                   </motion.div>
                 </Link>
-                <a href="#case-studies">
+                <a href="#use-cases">
                   <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
                     <Button variant="outline" className="h-13 px-8 rounded-xl font-semibold text-base border-2" style={{ borderColor: A, color: A }}>
                       See Agents in Action
@@ -557,43 +557,7 @@ export default function AgenticCommerce() {
         </div>
       </Section>
 
-      {/* ── CASE STUDIES ── */}
-      <Section bg="#FFFFFF" id="case-studies">
-        <div className="container">
-          <motion.div className="text-center mb-14" initial={fadeUp.hidden} whileInView={fadeUp.show} viewport={{ once: true }}>
-            <span className="liquis-chapter-label block mb-3">Agents in Production</span>
-            <h2 className="liquis-heading-lg" style={{ color: "#141414" }}>
-              Real agents. Real brands.{" "}
-              <span style={{ background: `linear-gradient(135deg, ${A} 0%, ${A2} 100%)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Real outcomes.</span>
-            </h2>
-          </motion.div>
-          <div className="grid md:grid-cols-2 gap-6">
-            {CASE_STUDIES.map((cs, i) => (
-              <motion.div key={cs.brand} initial={cascade(i).hidden} whileInView={cascade(i).show} viewport={{ once: true, amount: 0.2 }}
-                className="p-8 rounded-2xl border relative overflow-hidden"
-                style={{ background: "#FAFBFF", borderColor: `${A}12` }}
-                whileHover={{ y: -8, boxShadow: `0 20px 50px ${A}12`, borderColor: A }}>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${A}10` }}>
-                    <Sparkles className="w-5 h-5" style={{ color: A }} />
-                  </div>
-                  <div>
-                    <div className="font-bold text-sm" style={{ color: "#141414" }}>{cs.brand}</div>
-                    <div className="text-[11px] text-gray-400">{cs.industry} · {cs.agent}</div>
-                  </div>
-                </div>
-                <p className="text-sm text-gray-600 leading-relaxed mb-5 italic">"{cs.quote}"</p>
-                <div className="flex flex-wrap gap-2">
-                  {cs.metrics.map((m) => (
-                    <span key={m} className="text-[11px] font-semibold px-2.5 py-1 rounded-full"
-                      style={{ background: `${A}08`, color: A }}>{m}</span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </Section>
+
 
       {/* ── PLATFORM / GOVERNANCE ── */}
       <Section bg="#F7F8FA" id="platform">
