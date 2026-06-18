@@ -253,7 +253,7 @@ const FAQS = [
 
 /* ─── Images ───────────────────────────────────────────────────────────── */
 const IMG_AGENTS = "/manus-storage/agentic-commerce-agents-real_10347aa4.jpg";
-const IMG_GOVERNANCE = "/manus-storage/agentic-commerce-governance-real_881bbff3.jpg";
+const IMG_GOVERNANCE = "/manus-storage/agentic-commerce-governance-v2_3ebf1ad3.jpg";
 const IMG_SCALE = "/manus-storage/agentic-commerce-scale-real_525a6954.jpg";
 
 /* ─── Main component ──────────────────────────────────────────────────── */
