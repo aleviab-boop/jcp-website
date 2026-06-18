@@ -3293,7 +3293,7 @@
 - [x] Verify page renders correctly with no TypeScript errors
 
 ## Agentic Commerce Page — Replace AI Slop Images with Real Photography
-- [ ] Find real-life images for agents section (enterprise tech/retail operations)
-- [ ] Find real-life image for governance/platform section (data center/cloud infrastructure)
-- [ ] Find real-life image for scale section (warehouse/logistics operations)
-- [ ] Upload all images to CDN and update AgenticCommerce.tsx
+- [x] Find real-life images for agents section (enterprise tech/retail operations)
+- [x] Find real-life image for governance/platform section (data center/cloud infrastructure)
+- [x] Find real-life image for scale section (warehouse/logistics operations)
+- [x] Upload all images to CDN and update AgenticCommerce.tsx
