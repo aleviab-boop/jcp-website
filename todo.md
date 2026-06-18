@@ -3297,3 +3297,12 @@
 - [x] Find real-life image for governance/platform section (data center/cloud infrastructure)
 - [x] Find real-life image for scale section (warehouse/logistics operations)
 - [x] Upload all images to CDN and update AgenticCommerce.tsx
+
+## Agentic Commerce — Deduplication Fixes
+- [x] Remove dead CASE_STUDIES array (section was removed but data remains)
+- [x] Remove Hero trust badges (repeat stats from Agents section below)
+- [x] Consolidate Metrics section into Scale section as one "By the Numbers" block
+- [x] Reduce "88% engagement" from 7 to 3 mentions max
+- [x] Replace stat repetitions in Use Cases with outcome language
+- [x] Deduplicate "shared context / ecosystem learning" (keep only in Governance)
+- [x] Clean up "not a demo / in production" repetitions

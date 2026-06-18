@@ -130,7 +130,7 @@ function AgentHeroSimulation() {
       </div>
       <div className="text-center mb-4">
         <div className="text-xs font-bold" style={{ color: "#141414" }}>Agent Orchestrator</div>
-        <div className="text-[10px] text-gray-400">3 agents active · 700K+ orders/day</div>
+        <div className="text-[10px] text-gray-400">3 agents active · processing live traffic</div>
       </div>
 
       {/* Live action feed */}
@@ -170,18 +170,11 @@ function AgentHeroSimulation() {
 }
 
 /* ─── Content arrays ───────────────────────────────────────────────────── */
-const METRICS = [
-  { value: 88, suffix: "%", label: "Agent Engagement (ZIP)" },
-  { value: 10.7, suffix: "%", prefix: "+", label: "Revenue per Search (Vertex)" },
-  { value: 89, suffix: "%", label: "Catalog Accuracy (Web Grounding)" },
-  { value: 40, suffix: "M+", label: "Images Indexed (JIIA)" },
-];
-
 const AGENTS_DATA = [
   {
     name: "ZIP",
     subtitle: "Conversational Commerce Agent",
-    body: "ZIP handles the entire shopping journey on AJIO through natural language. It searches, recommends, compares, and guides 2.6M+ SKUs from 12.4K sellers — achieving 88% positive engagement without human handoff.",
+    body: "ZIP handles the entire shopping journey on AJIO through natural language. It searches, recommends, compares, and guides purchases across the full catalog — achieving 88% positive engagement without human handoff.",
     metrics: ["88% engagement", "2.6M+ SKUs", "100% catalog coverage"],
     icon: MessageSquare,
     color: "#6366F1",
@@ -189,7 +182,7 @@ const AGENTS_DATA = [
   {
     name: "JIIA",
     subtitle: "Multimodal Shopping Agent",
-    body: "JIIA uses Gemini's multimodal pipeline to understand product intent from images, text, and context simultaneously. It indexes 40M+ catalog images on JioMart, converting visual intent into shoppable bundles in a single step.",
+    body: "JIIA uses Gemini's multimodal pipeline to understand product intent from images, text, and context simultaneously. It converts visual intent into shoppable bundles in a single step — featured at Google Cloud Next '26.",
     metrics: ["40M+ images", "Intent → bundle", "Google Cloud Next '26"],
     icon: Eye,
     color: "#8B5CF6",
@@ -205,26 +198,19 @@ const AGENTS_DATA = [
 ];
 
 const HOW_IT_WORKS = [
-  { step: "01", title: "Perceive", desc: "Agents continuously ingest signals: search queries, click patterns, inventory changes, customer messages, and catalog gaps. They build real-time understanding of the commerce ecosystem.", icon: Eye },
-  { step: "02", title: "Reason", desc: "Using Gemini and Vertex AI, agents evaluate options against business rules, customer preferences, and historical outcomes. They reason about trade-offs, not just pattern-match.", icon: Brain },
-  { step: "03", title: "Act", desc: "Agents execute: re-ranking search results, enriching catalog entries, responding to customer queries, or flagging anomalies for human review. All actions are logged, auditable, and reversible.", icon: Zap },
+  { step: "01", title: "Perceive", desc: "Agents continuously ingest signals: search queries, click patterns, inventory changes, customer messages, and catalog gaps.", icon: Eye },
+  { step: "02", title: "Reason", desc: "Using Gemini and Vertex AI, agents evaluate options against business rules, customer preferences, and historical outcomes — reasoning about trade-offs, not just pattern-matching.", icon: Brain },
+  { step: "03", title: "Act", desc: "Agents execute: re-ranking search results, enriching catalog entries, responding to customer queries, or flagging anomalies for human review. All actions are logged and reversible.", icon: Zap },
   { step: "04", title: "Learn", desc: "Every interaction feeds back into the agent's context. ZIP improves fashion intent. JIIA refines bundle accuracy. Web Grounding sharpens extraction. The system compounds.", icon: RefreshCw },
 ];
 
 const USE_CASES = [
-  { title: "Search & Discovery", desc: "Vertex Search agents re-rank results in real time based on shopper intent, inventory availability, and margin targets. +7.4–10.7% revenue per search.", icon: Search },
-  { title: "Catalog & Content", desc: "Web Grounding agents autonomously enrich product listings — extracting attributes, generating descriptions, and filling gaps from the open web. 89% accuracy.", icon: Database },
-  { title: "Customer Engagement", desc: "ZIP and JIIA handle conversational commerce — from product discovery to purchase completion — without human handoff. 88% positive engagement.", icon: MessageSquare },
+  { title: "Search & Discovery", desc: "Vertex Search agents re-rank results in real time based on shopper intent, inventory availability, and margin targets — driving measurable revenue uplift per search session.", icon: Search },
+  { title: "Catalog & Content", desc: "Web Grounding agents autonomously enrich product listings — extracting attributes, generating descriptions, and filling gaps from the open web at a pace no manual team can match.", icon: Database },
+  { title: "Customer Engagement", desc: "Conversational agents handle the full shopping journey — from product discovery to purchase completion — understanding intent across text, images, and context.", icon: MessageSquare },
   { title: "Merchandising & Pricing", desc: "Agents analyze demand signals, competitor pricing, and inventory levels to recommend optimal pricing and assortment decisions in real time.", icon: TrendingUp },
   { title: "Operations & Fulfillment", desc: "Intelligent routing agents determine the optimal fulfillment node for each order based on proximity, stock levels, SLA requirements, and delivery cost.", icon: Package },
   { title: "Quality & Compliance", desc: "Monitoring agents continuously scan catalog content for policy violations, incorrect attributes, and pricing anomalies — flagging issues before they reach customers.", icon: Shield },
-];
-
-const CASE_STUDIES = [
-  { brand: "AJIO", agent: "ZIP", industry: "Fashion & Lifestyle", quote: "ZIP delivers conversational AI shopping with 88% positive engagement across 100% of AJIO's 2.6M+ SKU catalog from 12.4K sellers.", metrics: ["88% engagement", "2.6M+ SKUs", "12.4K sellers"] },
-  { brand: "Tira Beauty", agent: "Vertex Search", industry: "Beauty & Wellness", quote: "Vertex Search drove +7.4% revenue per search on Tira in 71 days of A/B testing. Zero-result queries dropped 53% and CTR rose 23%.", metrics: ["+7.4% revenue/search", "2.5× AOV uplift", "−53% zero-results"] },
-  { brand: "Netmeds", agent: "Vertex Search + Web Grounding", industry: "Health & Pharma", quote: "Vertex Search on Netmeds drove +10.7% revenue per search in 80 days of A/B testing. Web Grounding auto-fills 332 of 382 attributes per SKU.", metrics: ["+10.7% revenue/search", "89% accuracy", "40hr → 2min"] },
-  { brand: "Reliance Digital", agent: "Web Grounding", industry: "Consumer Electronics", quote: "Web Grounding on Reliance Digital delivered 35–40% faster enrichment, 75% first-pass auto-fill, and 50–64% throughput gain on the same team size.", metrics: ["75% auto-fill", "50–64% throughput", "Same team size"] },
 ];
 
 const COMPARISON = [
@@ -245,10 +231,10 @@ const FAQS = [
   { q: "What is agentic commerce?", a: "Agentic commerce refers to AI systems that autonomously operate commerce functions — search, cataloging, customer service, pricing, and fulfillment — without requiring human input for each action. Unlike traditional AI that waits for prompts, agentic systems perceive their environment, reason about options, and execute decisions within governed boundaries." },
   { q: "How is this different from chatbots or AI assistants?", a: "Chatbots respond to questions. AI assistants help humans complete tasks. Agentic systems operate independently — they perceive context, make decisions, and take action across the commerce stack. ZIP doesn't just answer questions about products; it understands shopping intent, searches the catalog, compares options, and guides the purchase — all autonomously." },
   { q: "What level of autonomy do JCP agents have?", a: "JCP agents operate at L4 autonomy — they handle end-to-end workflows within their domain (search, catalog, customer engagement) and escalate to humans only at defined boundaries. They don't require per-task approval but operate within scoped permissions and business rules." },
-  { q: "Are the agents live in production?", a: "Yes. ZIP is live on AJIO (88% engagement, 2.6M+ SKUs). JIIA is live on JioMart (40M+ images). Web Grounding is live on Netmeds, Reliance Digital, and Tira. Vertex Search is live across 5 channels. These are not demos or pilots — they handle production traffic daily." },
+  { q: "Are the agents live in production?", a: "Yes. ZIP is live on AJIO, JIIA is live on JioMart, and Web Grounding is live on Netmeds, Reliance Digital, and Tira. Vertex Search is live across 5 channels. These handle production traffic daily at enterprise scale." },
   { q: "What foundation models power the agents?", a: "JCP agents run on Google Cloud's Vertex AI platform, using Gemini multimodal models for understanding, Vertex Search for retrieval, and custom embeddings for domain-specific reasoning. The platform is model-agnostic at the orchestration layer, allowing model upgrades without agent redesign." },
   { q: "How do you ensure agent safety and governance?", a: "Every agent action is logged, auditable, and reversible. Agents operate within scoped permissions — ZIP can search and recommend but cannot modify pricing. Web Grounding can enrich attributes but cannot publish without review. Human escalation boundaries are defined per agent and per brand." },
-  { q: "Can agents operate across multiple brands simultaneously?", a: "Yes — this is JCP's unique advantage. Because 100+ brands share a single platform, agents learn from the entire ecosystem. A search pattern discovered on Tira Beauty improves results on Netmeds. A catalog enrichment model trained on Reliance Digital applies to all electronics brands. Scale creates compounding intelligence." },
+  { q: "Can agents operate across multiple brands simultaneously?", a: "Yes — this is JCP's unique advantage. Because 100+ brands share a single platform, agents learn from the entire ecosystem. A search pattern discovered on one brand improves results across all others. Scale creates compounding intelligence." },
 ];
 
 /* ─── Images ───────────────────────────────────────────────────────────── */
@@ -260,7 +246,7 @@ const IMG_SCALE = "/manus-storage/agentic-commerce-scale-real_525a6954.jpg";
 export default function AgenticCommerce() {
   useSEO({
     title: "Agentic Commerce Platform | Jio Commerce Platform",
-    description: "AI agents that autonomously operate search, catalog, and customer engagement across 100+ enterprise brands. Production-proven on 700K+ orders/day.",
+    description: "AI agents that autonomously operate search, catalog, and customer engagement across 100+ enterprise brands. Production-proven at scale.",
     keywords: "agentic commerce, AI agents for commerce, autonomous commerce, commerce AI platform, JCP agentic AI",
   });
 
@@ -305,7 +291,7 @@ export default function AgenticCommerce() {
               </motion.h1>
               <motion.p className="text-xl text-gray-500 leading-relaxed mb-8 max-w-lg"
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2, ease: EASE }}>
-                JCP deploys autonomous AI agents that manage search, catalog, and customer interactions across 100+ enterprise brands — not as a roadmap item, but in production today. 700K+ orders per day, shaped by agents that think, act, and learn.
+                JCP deploys autonomous AI agents that manage search, catalog, and customer interactions across 100+ enterprise brands — in production today, shaping 700K+ orders per day.
               </motion.p>
               <motion.div className="flex flex-wrap gap-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3, ease: EASE }}>
                 <Link href="/contact-us">
@@ -322,14 +308,6 @@ export default function AgenticCommerce() {
                     </Button>
                   </motion.div>
                 </a>
-              </motion.div>
-              {/* Trust badges */}
-              <motion.div className="flex flex-wrap gap-6 mt-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
-                {["88% Agent Engagement", "40M+ Images Indexed", "Google Cloud Next '26"].map((b) => (
-                  <div key={b} className="flex items-center gap-2 text-sm font-medium text-gray-500">
-                    <CheckCircle2 className="w-4 h-4" style={{ color: A }} /> {b}
-                  </div>
-                ))}
               </motion.div>
             </div>
 
@@ -352,7 +330,7 @@ export default function AgenticCommerce() {
               <strong>Agentic commerce</strong> is the shift from AI that assists to AI that autonomously operates. Where traditional AI tools wait for instructions, agentic systems perceive context, make decisions, and execute actions across the commerce stack — without human intervention at every step.
             </blockquote>
             <p className="text-gray-500 leading-relaxed pl-6">
-              JCP's agents operate at L4 autonomy — they handle end-to-end workflows, escalating to humans only at defined boundaries. This isn't a demo. It's live across Reliance Retail's 100+ brands.
+              JCP's agents operate at L4 autonomy — they handle end-to-end workflows, escalating to humans only at defined boundaries. Live across Reliance Retail's enterprise brands today.
             </p>
           </motion.div>
         </div>
@@ -364,13 +342,13 @@ export default function AgenticCommerce() {
           <motion.div className="text-center mb-14" initial={fadeUp.hidden} whileInView={fadeUp.show} viewport={{ once: true }}>
             <span className="liquis-chapter-label block mb-3">Production Agents</span>
             <h2 className="liquis-heading-lg" style={{ color: "#141414" }}>
-              Three agents. Live in production.{" "}
+              Three agents. Three domains.{" "}
               <span style={{ background: `linear-gradient(135deg, ${A} 0%, ${A2} 100%)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                 Measurable outcomes.
               </span>
             </h2>
             <p className="text-gray-500 text-lg max-w-2xl mx-auto mt-4">
-              Each agent operates autonomously within its domain, continuously learning from millions of daily interactions across Reliance Retail's commerce ecosystem.
+              Each agent operates autonomously within its domain, continuously learning from millions of daily interactions.
             </p>
           </motion.div>
 
@@ -423,9 +401,6 @@ export default function AgenticCommerce() {
                 how agents operate
               </span>
             </h2>
-            <p className="text-gray-500 text-lg max-w-xl mx-auto mt-4">
-              Unlike rule-based automation, JCP agents perceive their environment, reason about options, and take action within governed boundaries.
-            </p>
           </motion.div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {HOW_IT_WORKS.map((step, i) => {
@@ -453,27 +428,8 @@ export default function AgenticCommerce() {
         </div>
       </Section>
 
-      {/* ── METRICS ── */}
-      <Section bg="#F7F8FA" id="metrics">
-        <div className="container">
-          <motion.div className="text-center mb-12" initial={fadeUp.hidden} whileInView={fadeUp.show} viewport={{ once: true }}>
-            <span className="liquis-chapter-label block mb-3">Production Metrics</span>
-            <h2 className="liquis-heading-lg" style={{ color: "#141414" }}>
-              Agentic commerce{" "}
-              <span style={{ background: `linear-gradient(135deg, ${A} 0%, ${A2} 100%)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>in numbers</span>
-            </h2>
-            <p className="text-gray-500 text-lg max-w-xl mx-auto mt-4">
-              Real metrics from agents operating across Reliance Retail's commerce ecosystem.
-            </p>
-          </motion.div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {METRICS.map((m, i) => <CountUp key={m.label} target={m.value} suffix={m.suffix} prefix={m.prefix} label={m.label} index={i} />)}
-          </div>
-        </div>
-      </Section>
-
       {/* ── COMPARISON TABLE ── */}
-      <Section bg="#FFFFFF" id="comparison">
+      <Section bg="#F7F8FA" id="comparison">
         <div className="container">
           <motion.div className="text-center mb-14" initial={fadeUp.hidden} whileInView={fadeUp.show} viewport={{ once: true }}>
             <span className="liquis-chapter-label block mb-3">Agentic vs Traditional</span>
@@ -481,9 +437,6 @@ export default function AgenticCommerce() {
               From AI-assisted to{" "}
               <span style={{ background: `linear-gradient(135deg, ${A} 0%, ${A2} 100%)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>AI-operated</span>
             </h2>
-            <p className="text-gray-500 text-lg max-w-xl mx-auto mt-4">
-              Traditional AI tools wait for prompts. Agentic systems perceive, decide, and act — continuously.
-            </p>
           </motion.div>
           <motion.div className="rounded-2xl border overflow-hidden shadow-sm" style={{ borderColor: `${A}15` }}
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE }}>
@@ -523,7 +476,7 @@ export default function AgenticCommerce() {
       </Section>
 
       {/* ── USE CASES ── */}
-      <Section bg="#F7F8FA" id="use-cases">
+      <Section bg="#FFFFFF" id="use-cases">
         <div className="container">
           <motion.div className="text-center mb-14" initial={fadeUp.hidden} whileInView={fadeUp.show} viewport={{ once: true }}>
             <span className="liquis-chapter-label block mb-3">Where Agents Operate</span>
@@ -532,7 +485,7 @@ export default function AgenticCommerce() {
               <span style={{ background: `linear-gradient(135deg, ${A} 0%, ${A2} 100%)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>commerce stack</span>
             </h2>
             <p className="text-gray-500 text-lg max-w-xl mx-auto mt-4">
-              JCP agents don't live in a silo. They operate across every layer of commerce — from the moment a shopper searches to the moment an order is fulfilled.
+              From the moment a shopper searches to the moment an order is fulfilled — agents operate across every layer.
             </p>
           </motion.div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -541,7 +494,7 @@ export default function AgenticCommerce() {
               return (
                 <motion.div key={uc.title} initial={spiral(i).hidden} whileInView={spiral(i).show} viewport={{ once: true, amount: 0.2 }}
                   className="p-7 rounded-2xl border group"
-                  style={{ background: "#FFFFFF", borderColor: `${A}08` }}
+                  style={{ background: "#F7F8FA", borderColor: `${A}08` }}
                   whileHover={{ y: -10, scale: 1.02, boxShadow: `0 24px 60px ${A}14`, borderColor: A }}>
                   <motion.div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
                     style={{ background: `${A}08` }}
@@ -556,8 +509,6 @@ export default function AgenticCommerce() {
           </div>
         </div>
       </Section>
-
-
 
       {/* ── PLATFORM / GOVERNANCE ── */}
       <Section bg="#F7F8FA" id="platform">
@@ -581,7 +532,7 @@ export default function AgenticCommerce() {
                 {[
                   { title: "Foundation models, not fine-tuned toys", desc: "Gemini multimodal, Vertex Search, and custom embeddings power each agent. No single point of model failure." },
                   { title: "Governed autonomy", desc: "Each agent has scoped permissions, audit trails, and human escalation boundaries. Full compliance with enterprise data policies." },
-                  { title: "Shared context across 100+ brands", desc: "Agents learn from the entire Reliance Retail ecosystem. A pattern discovered on Tira improves search on Netmeds. Scale creates intelligence." },
+                  { title: "Cross-brand compounding intelligence", desc: "Agents learn from the entire Reliance Retail ecosystem. A pattern discovered on one brand improves results across all others." },
                 ].map((p, i) => (
                   <motion.div key={p.title} initial={cascade(i).hidden} whileInView={cascade(i).show} viewport={{ once: true, amount: 0.1 }}
                     className="flex gap-3 p-4 rounded-xl border"
@@ -607,25 +558,27 @@ export default function AgenticCommerce() {
         </div>
       </Section>
 
-      {/* ── SCALE VISUAL ── */}
+      {/* ── BY THE NUMBERS (consolidated metrics + scale) ── */}
       <Section bg="#FFFFFF" id="scale">
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={fadeUp.hidden} whileInView={fadeUp.show} viewport={{ once: true }}>
-              <span className="liquis-chapter-label block mb-4">Enterprise Scale</span>
+              <span className="liquis-chapter-label block mb-4">By the Numbers</span>
               <h2 className="liquis-heading-lg mb-6" style={{ color: "#141414" }}>
                 Proven at{" "}
-                <span style={{ background: `linear-gradient(135deg, ${A} 0%, ${A2} 100%)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>billion-order scale</span>
+                <span style={{ background: `linear-gradient(135deg, ${A} 0%, ${A2} 100%)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>enterprise scale</span>
               </h2>
               <p className="text-gray-500 text-lg leading-relaxed mb-8">
-                JCP's agentic commerce platform processes 700K+ orders daily across 100+ brands in 15+ countries. The agents don't slow down at scale — they get smarter.
+                Real metrics from agents operating in production across Reliance Retail's commerce ecosystem — not benchmarks, not projections.
               </p>
               <div className="grid grid-cols-2 gap-4">
                 {[
                   { value: "700K+", label: "Orders/day" },
-                  { value: "100+", label: "Brands" },
+                  { value: "100+", label: "Enterprise brands" },
                   { value: "15+", label: "Countries" },
                   { value: "350K/hr", label: "Peak decisions" },
+                  { value: "+10.7%", label: "Revenue per search" },
+                  { value: "40hr→2min", label: "Catalog enrichment" },
                 ].map((s, i) => (
                   <motion.div key={s.label} initial={cascade(i).hidden} whileInView={cascade(i).show} viewport={{ once: true, amount: 0.2 }}
                     className="p-4 rounded-xl border text-center"
@@ -681,7 +634,7 @@ export default function AgenticCommerce() {
               Your commerce should operate itself.
             </h2>
             <p className="text-white/70 text-xl max-w-xl mx-auto mb-10">
-              See how JCP's agentic commerce platform can transform your operations from human-dependent to AI-operated — with governance, scale, and measurable outcomes.
+              See how JCP's agentic commerce platform can transform your operations — with governance, scale, and measurable outcomes.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link href="/contact-us">
