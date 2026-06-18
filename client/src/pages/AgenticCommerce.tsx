@@ -252,9 +252,9 @@ const FAQS = [
 ];
 
 /* ─── Images ───────────────────────────────────────────────────────────── */
-const IMG_AGENTS = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/agentic-commerce-agents-ktRG5YRs5mieVjvVDkDcAZ.webp";
-const IMG_GOVERNANCE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/agentic-commerce-governance-5QX9vCq7ZKNU4P9BEc3afA.webp";
-const IMG_SCALE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/agentic-commerce-scale-EnGsHLVMqbrNjoWZd7Yiqg.webp";
+const IMG_AGENTS = "/manus-storage/agentic-commerce-agents-real_10347aa4.jpg";
+const IMG_GOVERNANCE = "/manus-storage/agentic-commerce-governance-real_905b9d57.jpg";
+const IMG_SCALE = "/manus-storage/agentic-commerce-scale-real_525a6954.jpg";
 
 /* ─── Main component ──────────────────────────────────────────────────── */
 export default function AgenticCommerce() {
