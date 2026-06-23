@@ -3306,3 +3306,12 @@
 - [x] Replace stat repetitions in Use Cases with outcome language
 - [x] Deduplicate "shared context / ecosystem learning" (keep only in Governance)
 - [x] Clean up "not a demo / in production" repetitions
+
+## New Landing Pages (2 additional)
+- [ ] Research competitor content gaps from scraping sources
+- [ ] Choose 2 landing page topics that don't duplicate existing content
+- [ ] Find real-life images with Indian characters for both pages
+- [ ] Build landing page 1 with full content and sections
+- [ ] Build landing page 2 with full content and sections
+- [ ] Register routes and navigation links
+- [ ] Verify rendering and save checkpoint

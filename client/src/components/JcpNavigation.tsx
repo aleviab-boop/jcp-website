@@ -4,7 +4,7 @@ import {
   ShoppingCart, Store, Package, BarChart3, Truck, Tag, Brain, Globe, Layers, Cpu,
   RefreshCw, ShoppingBag, Infinity, Grid3X3, Code2, Puzzle, Radio, Calendar,
   Newspaper, Settings, Users, Briefcase, Activity,
-  Zap, ArrowRight, Warehouse, Bot,
+  Zap, ArrowRight, Warehouse, Bot, Blocks, Building2,
 } from "lucide-react";
 import { Navigation } from "@/sections";
 import type { NavItem } from "@/sections/types";
@@ -71,6 +71,8 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Global Commerce", href: "/global-commerce", description: "Enter new markets with localised commerce", icon: <Globe className="w-4 h-4" />, domain: "platform", domainLabel: "Platform" } as any,
       { label: "Modular API", href: "/modular-api", description: "Headless commerce APIs", icon: <Code2 className="w-4 h-4" />, domain: "platform", domainLabel: "Platform" } as any,
       { label: "Extension Ecosystem", href: "/extension-ecosystem", description: "500+ pre-built integrations", icon: <Puzzle className="w-4 h-4" />, domain: "platform", domainLabel: "Platform" } as any,
+      { label: "Composable Commerce", href: "/platform/composable-commerce", description: "Best-of-breed modular architecture", icon: <Blocks className="w-4 h-4" />, domain: "platform", domainLabel: "Platform" } as any,
+      { label: "B2B Commerce", href: "/solutions/b2b-commerce", description: "Enterprise wholesale & bulk operations", icon: <Building2 className="w-4 h-4" />, domain: "platform", domainLabel: "Platform" } as any,
     ],
   },
   {

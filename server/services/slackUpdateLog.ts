@@ -258,12 +258,12 @@ function extractTitle(text: string): string {
 }
 
 function extractProduct(text: string, title: string): string | null {
-  // Common Fynd products
+  // JCP products
   const products = [
-    "Boltic", "Store OS", "Kaily", "Fynd Academy", "Theme Editor",
+    "Boltic", "Store OS", "Kaily", "Academy", "Theme Editor",
     "Magic Canvas", "Pixelbin", "Retail Account", "JCP", "JioCommerce",
-    "OmniPOS", "Endless Aisle", "Fynd Create", "Fynd Snap",
-    "Inventory", "Order Management", "Catalog", "Warehouse",
+    "OmniPOS", "Endless Aisle", "Create", "Snap",
+    "Inventory", "Order Management", "Catalog", "Warehouse", "Citadel",
   ];
   const combined = `${title} ${text}`.toLowerCase();
   for (const product of products) {
@@ -351,7 +351,7 @@ function extractSummary(text: string): string {
 
   // Use first paragraph after title
   const lines = cleanSlackText(text).split("\n").filter((l) => l.trim().length > 20);
-  return lines.slice(1, 3).join(" ").substring(0, 300) || lines[0]?.substring(0, 300) || "Product update from Fynd.";
+  return lines.slice(1, 3).join(" ").substring(0, 300) || lines[0]?.substring(0, 300) || "Product update from JCP.";
 }
 
 function parseSlackMessage(msg: SlackMessage): ParsedReleaseNote {

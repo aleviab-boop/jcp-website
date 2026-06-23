@@ -3,7 +3,7 @@
  * 
  * Generates SEO/GEO/AEO-optimized blog posts by:
  * 1. Analyzing competitor blogs for trending topics
- * 2. Extracting relevant topics from Fynd.com and industry sources
+ * 2. Extracting relevant topics from JioCommerce and industry sources
  * 3. Using LLM to generate original, high-quality content
  * 4. Optimizing for search engines, geographic relevance, and answer engines
  * 5. Auto-publishing on a weekly schedule
@@ -41,7 +41,7 @@ export async function extractTopicsFromScrapedContent(): Promise<ExtractedTopic[
   const db = await getDb();
   if (!db) return [];
 
-  // Get recent scraped content from competitors and Fynd
+  // Get recent scraped content from competitors and JioCommerce
   const recentPages = await db
     .select()
     .from(contentPages)
@@ -84,7 +84,7 @@ export async function extractTopicsFromScrapedContent(): Promise<ExtractedTopic[
     messages: [
       {
         role: "system",
-        content: `You are an expert e-commerce content strategist for JioCommerce, an enterprise commerce platform by Fynd. 
+        content: `You are an expert e-commerce content strategist for JioCommerce, an enterprise commerce platform by Jio Commerce Platform (JCP). 
 Your job is to analyze competitor and industry content and extract trending blog topics that would be valuable for JioCommerce's audience.
 
 Focus areas:
@@ -231,7 +231,7 @@ export async function generateBlogPost(
     messages: [
       {
         role: "system",
-        content: `You are an expert content writer for JioCommerce, an enterprise commerce platform powered by Fynd (India's leading retail technology company). Write authoritative, insightful blog posts that position JioCommerce as a thought leader in e-commerce and retail technology.
+        content: `You are an expert content writer for JioCommerce, an enterprise commerce platform powered by Jio Commerce Platform (India's leading retail technology company). Write authoritative, insightful blog posts that position JioCommerce as a thought leader in e-commerce and retail technology.
 
 Writing guidelines:
 - Write in a professional but engaging tone

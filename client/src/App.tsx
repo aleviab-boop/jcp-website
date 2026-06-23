@@ -67,6 +67,10 @@ const ProfessionalServices = lazy(() => import("./pages/ProfessionalServices"));
 const AICommerceEngine = lazy(() => import("./pages/AICommerceEngine"));
 const AgenticCommerce = lazy(() => import("./pages/AgenticCommerce"));
 
+// New landing pages
+const B2BCommerce = lazy(() => import("./pages/B2BCommerce"));
+const ComposableCommerce = lazy(() => import("./pages/ComposableCommerce"));
+
 // Use-case landing pages
 const OmnichannelRetail = lazy(() => import("./pages/OmnichannelRetail"));
 const MarketplaceScale = lazy(() => import("./pages/MarketplaceScale"));
@@ -278,6 +282,10 @@ function Router() {
           {/* AI Engine */}
           <Route path="/ai-commerce-engine" component={AICommerceEngine} />
           <Route path="/platform/agentic-commerce" component={AgenticCommerce} />
+          <Route path="/platform/composable-commerce" component={ComposableCommerce} />
+
+          {/* B2B */}
+          <Route path="/solutions/b2b-commerce" component={B2BCommerce} />
 
           {/* Use-case landing pages */}
           <Route path="/solutions/omnichannel-retail" component={OmnichannelRetail} />

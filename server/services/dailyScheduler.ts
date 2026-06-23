@@ -24,7 +24,7 @@ import { runScheduledSends } from "./smartScheduler";
  * Daily Scheduler - Manages the complete autonomous pipeline:
  * 
  * DAILY CYCLE:
- * 1. Scrape all sources (jiocommerce.io, Fynd.com, competitors)
+ * 1. Scrape all sources (jiocommerce.io, platform sources, competitors)
  * 2. Detect content changes and store in DB
  * 3. Refresh homepage sections from latest scraped data
  * 4. Auto-generate new landing pages from newly discovered content
@@ -125,7 +125,7 @@ const DEFAULT_SOURCES = [
     },
   },
   {
-    name: "Fynd.com - Blog & News",
+    name: "JCP Platform - Blog & News",
     sourceType: "fynd" as const,
     baseUrl: "https://www.fynd.com",
     frequency: "daily" as const,
@@ -135,7 +135,7 @@ const DEFAULT_SOURCES = [
     },
   },
   {
-    name: "Fynd.com - Platform Updates",
+    name: "JCP Platform - Updates",
     sourceType: "fynd" as const,
     baseUrl: "https://www.fynd.com",
     frequency: "daily" as const,

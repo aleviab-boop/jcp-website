@@ -337,7 +337,7 @@ ${platformHighlight ? `
         <td>
           <div style="color:#7fa8d0;font-size:12px;line-height:1.8;">
             <strong style="color:#ffffff;">JioCommerce Platform</strong><br />
-            Powered by Fynd · Reliance Retail<br />
+            Powered by JCP · Reliance Retail<br />
             <a href="${siteUrl}" style="color:${JCP_ACCENT};text-decoration:none;">${siteUrl}</a>
           </div>
         </td>

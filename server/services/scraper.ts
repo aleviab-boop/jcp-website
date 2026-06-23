@@ -3,7 +3,7 @@
  *
  * Scrapes blog/news/resource content from:
  *  - jiocommerce.io (blog, editions, updates)
- *  - fynd.com (blog, resources)
+ *  - platform sources (blog, resources)
  *  - shopify.com/blog
  *  - bigcommerce.com/blog
  *  - any custom source in the DB
