@@ -4339,11 +4339,10 @@ function AgenticCommerceTeaser() {
     <section
       ref={sectionRef as React.Ref<HTMLElement>}
       id="agentic"
+      className="shopify-section-dark"
       style={{
         background: '#0A0A0A',
         padding: 'clamp(72px, 9vw, 120px) 0',
-        position: 'relative',
-        overflow: 'hidden',
       }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
