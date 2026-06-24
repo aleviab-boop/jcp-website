@@ -3315,3 +3315,13 @@
 - [ ] Build landing page 2 with full content and sections
 - [ ] Register routes and navigation links
 - [ ] Verify rendering and save checkpoint
+
+## Agentic Commerce Teaser: Shopify-Style Redesign
+- [x] Redesign Agentic Commerce teaser section on homepage to match Shopify homepage style
+- [x] Dark background (#0A0A0A) with bold left-aligned heading
+- [x] 3-column card grid with real-life photography (Indian characters)
+- [x] Upload 3 card images to CDN (shopper, discovery, retail)
+- [x] Replace watermarked discovery card image with free Pexels photo
+- [x] White pill CTA button: "Explore Agentic Commerce →"
+- [x] Stat badges on each card (88% engagement, 40M+ images, 89% accuracy)
+- [x] Add horizontal slider for mobile if cards don't fit

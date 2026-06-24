@@ -4309,274 +4309,135 @@ function ShopifyPlatformSteps() {
 function AgenticCommerceTeaser() {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useFMInView(sectionRef, { once: true, amount: 0.2 });
-  const [activeAgent, setActiveAgent] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!isInView) return;
-    const timer = setInterval(() => setActiveAgent(prev => (prev + 1) % 3), 3500);
-    return () => clearInterval(timer);
-  }, [isInView]);
-
-  const AGENTS = [
-    { name: 'ZIP', desc: 'Conversational shopping on AJIO', stat: '88%', statLabel: 'engagement', letter: 'Z', color: '#3B82F6' },
-    { name: 'JIIA', desc: 'Visual search & discovery', stat: '40M+', statLabel: 'images enriched', letter: 'J', color: '#8B5CF6' },
-    { name: 'Web Grounding', desc: 'Auto catalog enrichment', stat: '89%', statLabel: 'accuracy', letter: 'W', color: '#10B981' },
-  ];
-
-  const FEED = [
-    { letter: 'Z', action: 'Resolved style query → added to cart', brand: 'AJIO', time: '2s ago', color: '#3B82F6' },
-    { letter: 'J', action: 'Enriched 847 product images', brand: 'Tira', time: '5s ago', color: '#8B5CF6' },
-    { letter: 'W', action: 'Auto-filled 12 product specs', brand: 'Reliance Digital', time: '8s ago', color: '#10B981' },
-    { letter: 'Z', action: 'Cross-sold matching accessories', brand: 'AJIO', time: '12s ago', color: '#3B82F6' },
-    { letter: 'J', action: 'Generated alt-text for 2.1K SKUs', brand: 'Netmeds', time: '15s ago', color: '#8B5CF6' },
-  ];
-
-  // Floating product images around edges (Shopify-style)
-  const FLOATING_ITEMS = [
-    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-personalisation-d6VujnnPPCdFuUUgs8dySR.webp', top: '5%', left: '-40px', size: 90, rotate: -5, delay: 0 },
-    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-catalog-VYMzopjKwqEapoNkerh2tf.webp', top: '5%', right: '-40px', size: 85, rotate: 4, delay: 0.3 },
-    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-inventory-P7fXa9TJwEhWzmX6mQtuYZ.webp', bottom: '5%', left: '-35px', size: 80, rotate: 3, delay: 0.6 },
-    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-KzpvWYrpm55jwTkTyKHpZf.webp', bottom: '5%', right: '-40px', size: 85, rotate: -4, delay: 0.9 },
+  const CARDS = [
+    {
+      image: '/manus-storage/agentic-card-shopper_a0fed221.jpg',
+      title: 'Conversational shopping',
+      description: 'ZIP resolves style queries, cross-sells accessories, and guides shoppers to checkout — all through natural conversation on AJIO.',
+      stat: '88%',
+      statLabel: 'engagement rate',
+    },
+    {
+      image: '/manus-storage/agentic-card-discovery_b8a1b6f6.jpg',
+      title: 'Visual search & discovery',
+      description: 'JIIA enriches 40M+ product images with alt-text, tags, and visual attributes — making every SKU discoverable.',
+      stat: '40M+',
+      statLabel: 'images enriched',
+    },
+    {
+      image: '/manus-storage/agentic-card-retail_5e58f3cc.jpg',
+      title: 'Autonomous catalog operations',
+      description: 'Web Grounding auto-fills specs, validates listings, and keeps catalogs fresh across 100+ brands without manual intervention.',
+      stat: '89%',
+      statLabel: 'accuracy',
+    },
   ];
 
   return (
     <section
       ref={sectionRef as React.Ref<HTMLElement>}
-      className="shopify-section"
+      id="agentic"
       style={{
-        background: 'linear-gradient(180deg, #F8FAFF 0%, #EEF2FF 40%, #F5F0FF 100%)',
+        background: '#0A0A0A',
         padding: 'clamp(72px, 9vw, 120px) 0',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      {/* Soft decorative blobs */}
-      <div style={{
-        position: 'absolute', top: '-10%', right: '-5%', width: 600, height: 600,
-        borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%)',
-        pointerEvents: 'none',
-      }} />
-      <div style={{
-        position: 'absolute', bottom: '-8%', left: '-3%', width: 500, height: 500,
-        borderRadius: '50%', background: 'radial-gradient(circle, rgba(16,185,129,0.05) 0%, transparent 70%)',
-        pointerEvents: 'none',
-      }} />
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" style={{ position: 'relative', zIndex: 2 }}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
-          style={{ textAlign: 'center', marginBottom: 'clamp(40px, 5vw, 64px)' }}
+          style={{ marginBottom: 'clamp(40px, 5vw, 64px)' }}
         >
-          <span style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6,
-            marginBottom: 16, padding: '6px 16px', borderRadius: 999,
-            fontSize: 12, fontWeight: 600, letterSpacing: '0.05em',
-            color: '#6366F1', background: 'rgba(99,102,241,0.08)',
-            border: '1px solid rgba(99,102,241,0.15)',
-          }}>
-            <Sparkles size={14} /> Agentic Commerce
-          </span>
           <h2 style={{
-            fontSize: 'clamp(2rem, 5vw, 3.25rem)',
-            fontWeight: 600, lineHeight: 1.15, letterSpacing: '-0.02em',
-            color: '#111827', marginBottom: 16,
+            fontSize: 'clamp(2.25rem, 5vw, 3.5rem)',
+            fontWeight: 400, lineHeight: 1.15, letterSpacing: '-0.02em',
+            color: '#FFFFFF', maxWidth: 700,
           }}>
-            AI that doesn’t just recommend.{' '}
-            <span style={{
-              background: 'linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #10B981 100%)',
-              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}>It operates.</span>
+            AI agents that don't just recommend.{' '}
+            <span style={{ color: '#FFFFFF', fontWeight: 400 }}>They operate.</span>
           </h2>
-          <p style={{
-            fontSize: 'clamp(1rem, 1.6vw, 1.125rem)', lineHeight: 1.7,
-            color: '#6B7280', maxWidth: 580, margin: '0 auto',
-          }}>
-            Three AI agents running live across 100+ brands — handling search, enrichment, and shopping at 700K+ orders/day.
-          </p>
         </motion.div>
 
-        {/* Main content: 2-column with floating images clustered around the graphic */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start" style={{ position: 'relative' }}>
-          {/* Floating product images — clustered around the graphic */}
-          {FLOATING_ITEMS.map((item, i) => (
+        {/* Cards — horizontal scroll on mobile, grid on desktop */}
+        <div
+          ref={scrollRef}
+          className="flex lg:grid lg:grid-cols-3 gap-6 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 snap-x snap-mandatory"
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
+          {CARDS.map((card, i) => (
             <motion.div
-              key={i}
-              initial={{ opacity: 0, scale: 0.8, y: 20 }}
-              animate={isInView ? { opacity: 0.85, scale: 1, y: [0, -6, 0] } : {}}
-              transition={{
-                opacity: { duration: 0.6, delay: item.delay },
-                scale: { duration: 0.6, delay: item.delay },
-                y: { duration: 4, repeat: Infinity, ease: 'easeInOut', delay: item.delay },
-              }}
-              className="hidden lg:block"
-              style={{
-                position: 'absolute',
-                top: item.top, left: item.left, right: (item as any).right, bottom: (item as any).bottom,
-                width: item.size, height: item.size,
-                borderRadius: 14,
-                overflow: 'hidden',
-                boxShadow: '0 6px 24px rgba(0,0,0,0.1)',
-                transform: `rotate(${item.rotate}deg)`,
-                zIndex: 1,
-              }}
+              key={card.title}
+              initial={{ opacity: 0, y: 40 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: i * 0.15 }}
+              className="snap-start"
+              style={{ minWidth: '300px', flex: '0 0 auto' }}
             >
-              <img src={item.src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              {/* Image */}
+              <div style={{
+                borderRadius: 16,
+                overflow: 'hidden',
+                aspectRatio: '4/3',
+                marginBottom: 20,
+              }}>
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </div>
+              {/* Text */}
+              <h3 style={{
+                fontSize: 'clamp(1rem, 1.5vw, 1.125rem)',
+                fontWeight: 500, color: '#FFFFFF',
+                marginBottom: 8,
+              }}>
+                {card.title}
+              </h3>
+              <p style={{
+                fontSize: 14, lineHeight: 1.6,
+                color: '#9CA3AF',
+              }}>
+                {card.description}
+              </p>
+              {/* Stat badge */}
+              <div style={{ marginTop: 12, display: 'inline-flex', alignItems: 'baseline', gap: 6 }}>
+                <span style={{ fontSize: 20, fontWeight: 700, color: '#FFFFFF' }}>{card.stat}</span>
+                <span style={{ fontSize: 12, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{card.statLabel}</span>
+              </div>
             </motion.div>
           ))}
-          {/* LEFT: Agent cards */}
-          <motion.div
-            initial="hidden"
-            animate={isInView ? 'show' : 'hidden'}
-            variants={stagger}
-            className="flex flex-col gap-4"
-          >
-            {AGENTS.map((agent, i) => (
-              <motion.div
-                key={agent.name}
-                variants={fadeUp}
-                onClick={() => setActiveAgent(i)}
-                style={{
-                  padding: '20px 24px',
-                  borderRadius: 16,
-                  background: activeAgent === i ? '#FFFFFF' : 'rgba(255,255,255,0.6)',
-                  border: activeAgent === i ? `2px solid ${agent.color}25` : '1px solid rgba(0,0,0,0.05)',
-                  cursor: 'pointer',
-                  transition: 'all 0.3s ease',
-                  boxShadow: activeAgent === i
-                    ? `0 4px 20px ${agent.color}12, 0 8px 32px rgba(0,0,0,0.06)`
-                    : '0 2px 8px rgba(0,0,0,0.03)',
-                }}
-                whileHover={{ scale: 1.02, boxShadow: '0 8px 32px rgba(0,0,0,0.08)' }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                  <div style={{
-                    width: 44, height: 44, borderRadius: 12, flexShrink: 0,
-                    background: `${agent.color}10`, border: `1.5px solid ${agent.color}25`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: agent.color, fontWeight: 700, fontSize: 16,
-                  }}>
-                    {agent.letter}
-                  </div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 15, fontWeight: 600, color: '#111827' }}>{agent.name}</div>
-                    <div style={{ fontSize: 13, color: '#6B7280', marginTop: 2 }}>{agent.desc}</div>
-                  </div>
-                  <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: 22, fontWeight: 700, color: agent.color, lineHeight: 1 }}>{agent.stat}</div>
-                    <div style={{ fontSize: 11, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.03em' }}>{agent.statLabel}</div>
-                  </div>
-                </div>
-                {activeAgent === i && (
-                  <motion.div
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: 0.4 }}
-                    style={{ height: 3, borderRadius: 2, marginTop: 14, background: `linear-gradient(to right, ${agent.color}, ${agent.color}30)`, transformOrigin: 'left' }}
-                  />
-                )}
-              </motion.div>
-            ))}
-
-            {/* CTA */}
-            <motion.div variants={fadeUp} style={{ marginTop: 8 }}>
-              <Link href="/platform/agentic-commerce">
-                <motion.button
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  style={{
-                    fontSize: 14, fontWeight: 600,
-                    padding: '13px 28px', borderRadius: 12,
-                    background: 'linear-gradient(135deg, #6366F1, #8B5CF6)',
-                    color: '#FFFFFF', border: 'none',
-                    cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8,
-                    boxShadow: '0 4px 16px rgba(99,102,241,0.3)',
-                  }}
-                >
-                  Explore Agentic Commerce <ArrowRight size={16} />
-                </motion.button>
-              </Link>
-            </motion.div>
-          </motion.div>
-
-          {/* RIGHT: Live agent feed — floating white card */}
-          <motion.div
-            initial={{ opacity: 0, y: 40, scale: 0.96 }}
-            animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            style={{
-              background: '#FFFFFF',
-              borderRadius: 20,
-              padding: 'clamp(20px, 3vw, 28px)',
-              boxShadow: '0 4px 16px rgba(0,0,0,0.04), 0 16px 56px rgba(99,102,241,0.08), 0 0 0 1px rgba(0,0,0,0.03)',
-            }}
-          >
-            {/* Feed header */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 18, paddingBottom: 14, borderBottom: '1px solid #F3F4F6' }}>
-              <motion.div
-                animate={{ opacity: [1, 0.3, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                style={{ width: 8, height: 8, borderRadius: '50%', background: '#10B981' }}
-              />
-              <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#10B981' }}>Live Agent Activity</span>
-              <span style={{ marginLeft: 'auto', fontSize: 11, color: '#9CA3AF', fontWeight: 500 }}>Real-time</span>
-            </div>
-
-            {/* Feed items */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {FEED.map((item, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: 16 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.5 + i * 0.1 }}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: 12,
-                    padding: '12px 14px', borderRadius: 12,
-                    background: '#F9FAFB',
-                    border: '1px solid #F3F4F6',
-                    transition: 'background 0.2s',
-                  }}
-                  whileHover={{ backgroundColor: '#F3F4F6' }}
-                >
-                  <div style={{
-                    width: 32, height: 32, borderRadius: 8, flexShrink: 0,
-                    background: `${item.color}10`, border: `1px solid ${item.color}20`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: item.color, fontSize: 13, fontWeight: 700,
-                  }}>
-                    {item.letter}
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 13, fontWeight: 500, color: '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.action}</div>
-                    <div style={{ fontSize: 11, color: '#9CA3AF' }}>{item.brand} · {item.time}</div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Bottom stats */}
-            <div style={{
-              marginTop: 18, paddingTop: 16,
-              borderTop: '1px solid #F3F4F6',
-              display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8,
-            }}>
-              {[
-                { label: 'Decisions/sec', value: '2,400+', color: '#6366F1' },
-                { label: 'Brands active', value: '100+', color: '#8B5CF6' },
-                { label: 'Accuracy', value: '89%', color: '#10B981' },
-              ].map(s => (
-                <div key={s.label} style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: 'clamp(1.1rem, 2vw, 1.4rem)', fontWeight: 700, color: s.color, lineHeight: 1 }}>{s.value}</div>
-                  <div style={{ fontSize: 10, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: 4 }}>{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
         </div>
+
+        {/* CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          style={{ marginTop: 48 }}
+        >
+          <Link href="/platform/agentic-commerce">
+            <motion.button
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              style={{
+                fontSize: 15, fontWeight: 500,
+                padding: '14px 28px', borderRadius: 999,
+                background: '#FFFFFF',
+                color: '#0A0A0A', border: 'none',
+                cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8,
+              }}
+            >
+              Explore Agentic Commerce <ArrowRight size={16} />
+            </motion.button>
+          </Link>
+        </motion.div>
       </div>
     </section>
   );
