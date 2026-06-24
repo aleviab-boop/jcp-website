@@ -4308,257 +4308,275 @@ function ShopifyPlatformSteps() {
    ══════════════════════════════════════════════════════════════════════════ */
 function AgenticCommerceTeaser() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
+  const isInView = useFMInView(sectionRef, { once: true, amount: 0.2 });
   const [activeAgent, setActiveAgent] = useState(0);
 
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setVisible(true); obs.unobserve(el); }
-    }, { threshold: 0.15 });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!visible) return;
-    const timer = setInterval(() => setActiveAgent(prev => (prev + 1) % 3), 4000);
+    if (!isInView) return;
+    const timer = setInterval(() => setActiveAgent(prev => (prev + 1) % 3), 3500);
     return () => clearInterval(timer);
-  }, [visible]);
-
-  const JIO = "'JioTypeW05', sans-serif";
+  }, [isInView]);
 
   const AGENTS = [
-    { name: 'ZIP', desc: 'Conversational commerce agent for AJIO', stat: '88%', statLabel: 'Positive engagement', icon: <Bot size={20} />, color: '#3B82F6' },
-    { name: 'JIIA', desc: 'Visual search & product discovery engine', stat: '40M+', statLabel: 'Images enriched', icon: <Eye size={20} />, color: '#8B5CF6' },
-    { name: 'Web Grounding', desc: 'Autonomous catalog enrichment agent', stat: '89%', statLabel: 'First-pass accuracy', icon: <Cpu size={20} />, color: '#1ECAAE' },
+    { name: 'ZIP', desc: 'Conversational shopping on AJIO', stat: '88%', statLabel: 'engagement', letter: 'Z', color: '#3B82F6' },
+    { name: 'JIIA', desc: 'Visual search & discovery', stat: '40M+', statLabel: 'images enriched', letter: 'J', color: '#8B5CF6' },
+    { name: 'Web Grounding', desc: 'Auto catalog enrichment', stat: '89%', statLabel: 'accuracy', letter: 'W', color: '#10B981' },
   ];
 
-  const LIVE_ACTIONS = [
-    { agent: 'ZIP', action: 'Resolved style query → added to cart', brand: 'AJIO', time: '2s ago' },
-    { agent: 'JIIA', action: 'Enriched 847 product images', brand: 'Tira', time: '5s ago' },
-    { agent: 'Web Grounding', action: 'Auto-filled 12 product specs', brand: 'Reliance Digital', time: '8s ago' },
-    { agent: 'ZIP', action: 'Cross-sold matching accessories', brand: 'AJIO', time: '12s ago' },
-    { agent: 'JIIA', action: 'Generated alt-text for 2.1K SKUs', brand: 'Netmeds', time: '15s ago' },
+  const FEED = [
+    { letter: 'Z', action: 'Resolved style query → added to cart', brand: 'AJIO', time: '2s ago', color: '#3B82F6' },
+    { letter: 'J', action: 'Enriched 847 product images', brand: 'Tira', time: '5s ago', color: '#8B5CF6' },
+    { letter: 'W', action: 'Auto-filled 12 product specs', brand: 'Reliance Digital', time: '8s ago', color: '#10B981' },
+    { letter: 'Z', action: 'Cross-sold matching accessories', brand: 'AJIO', time: '12s ago', color: '#3B82F6' },
+    { letter: 'J', action: 'Generated alt-text for 2.1K SKUs', brand: 'Netmeds', time: '15s ago', color: '#8B5CF6' },
+  ];
+
+  // Floating product images around edges (Shopify-style)
+  const FLOATING_ITEMS = [
+    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-personalisation-d6VujnnPPCdFuUUgs8dySR.webp', top: '8%', left: '2%', size: 100, rotate: -6, delay: 0 },
+    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-catalog-VYMzopjKwqEapoNkerh2tf.webp', top: '15%', right: '3%', size: 90, rotate: 4, delay: 0.3 },
+    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-inventory-P7fXa9TJwEhWzmX6mQtuYZ.webp', bottom: '12%', left: '4%', size: 85, rotate: 3, delay: 0.6 },
+    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-KzpvWYrpm55jwTkTyKHpZf.webp', bottom: '18%', right: '2%', size: 95, rotate: -4, delay: 0.9 },
   ];
 
   return (
     <section
       ref={sectionRef as React.Ref<HTMLElement>}
-      className="shopify-section-dark"
+      className="shopify-section"
       style={{
-        background: 'linear-gradient(160deg, #020818 0%, #0a1230 50%, #050d20 100%)',
-        padding: 'clamp(72px, 9vw, 130px) 0',
+        background: 'linear-gradient(180deg, #F8FAFF 0%, #EEF2FF 40%, #F5F0FF 100%)',
+        padding: 'clamp(72px, 9vw, 120px) 0',
         position: 'relative',
         overflow: 'hidden',
-        fontFamily: JIO,
       }}
     >
-      {/* Subtle grid */}
+      {/* Soft decorative blobs */}
       <div style={{
-        position: 'absolute', inset: 0, opacity: 0.025,
-        backgroundImage: 'linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)',
-        backgroundSize: '48px 48px',
+        position: 'absolute', top: '-10%', right: '-5%', width: 600, height: 600,
+        borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%)',
+        pointerEvents: 'none',
+      }} />
+      <div style={{
+        position: 'absolute', bottom: '-8%', left: '-3%', width: 500, height: 500,
+        borderRadius: '50%', background: 'radial-gradient(circle, rgba(16,185,129,0.05) 0%, transparent 70%)',
+        pointerEvents: 'none',
       }} />
 
-      {/* Glow orbs */}
-      <div style={{
-        position: 'absolute', top: '15%', right: '10%', width: 500, height: 500,
-        borderRadius: '50%', background: 'radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 65%)',
-        filter: 'blur(100px)', pointerEvents: 'none',
-      }} />
-      <div style={{
-        position: 'absolute', bottom: '10%', left: '5%', width: 400, height: 400,
-        borderRadius: '50%', background: 'radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 65%)',
-        filter: 'blur(80px)', pointerEvents: 'none',
-      }} />
+      {/* Floating product images (Shopify-style scattered edges) */}
+      {FLOATING_ITEMS.map((item, i) => (
+        <motion.div
+          key={i}
+          initial={{ opacity: 0, scale: 0.8, y: 20 }}
+          animate={isInView ? { opacity: 0.7, scale: 1, y: [0, -8, 0] } : {}}
+          transition={{
+            opacity: { duration: 0.6, delay: item.delay },
+            scale: { duration: 0.6, delay: item.delay },
+            y: { duration: 4, repeat: Infinity, ease: 'easeInOut', delay: item.delay },
+          }}
+          className="hidden lg:block"
+          style={{
+            position: 'absolute',
+            top: item.top, left: item.left, right: (item as any).right, bottom: (item as any).bottom,
+            width: item.size, height: item.size,
+            borderRadius: 16,
+            overflow: 'hidden',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.08)',
+            transform: `rotate(${item.rotate}deg)`,
+            zIndex: 0,
+          }}
+        >
+          <img src={item.src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        </motion.div>
+      ))}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ position: 'relative', zIndex: 1 }}>
-        {/* Section header — centered, Shopify-style */}
-        <div style={{
-          textAlign: 'center' as const, marginBottom: 'clamp(48px, 6vw, 72px)',
-          opacity: visible ? 1 : 0,
-          transform: visible ? 'translateY(0)' : 'translateY(30px)',
-          transition: 'opacity 0.8s ease, transform 0.8s ease',
-        }}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" style={{ position: 'relative', zIndex: 2 }}>
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7 }}
+          style={{ textAlign: 'center', marginBottom: 'clamp(40px, 5vw, 64px)' }}
+        >
           <span style={{
-            display: 'inline-block', marginBottom: 20,
-            padding: '5px 14px', borderRadius: 999,
-            fontSize: 11, fontWeight: 600, letterSpacing: '0.1em',
-            textTransform: 'uppercase' as const,
-            color: '#3B82F6', background: 'rgba(59,130,246,0.1)',
-            border: '1px solid rgba(59,130,246,0.25)',
+            display: 'inline-flex', alignItems: 'center', gap: 6,
+            marginBottom: 16, padding: '6px 16px', borderRadius: 999,
+            fontSize: 12, fontWeight: 600, letterSpacing: '0.05em',
+            color: '#6366F1', background: 'rgba(99,102,241,0.08)',
+            border: '1px solid rgba(99,102,241,0.15)',
           }}>
-            Agentic Commerce
+            <Sparkles size={14} /> Agentic Commerce
           </span>
           <h2 style={{
-            fontFamily: JIO, fontSize: 'clamp(2rem, 5.5vw, 3.5rem)',
-            fontWeight: 500, lineHeight: 1.1, letterSpacing: '-0.03em',
-            color: '#FFFFFF', marginBottom: 20,
+            fontSize: 'clamp(2rem, 5vw, 3.25rem)',
+            fontWeight: 600, lineHeight: 1.15, letterSpacing: '-0.02em',
+            color: '#111827', marginBottom: 16,
           }}>
-            AI that doesn't just recommend.{' '}
+            AI that doesn’t just recommend.{' '}
             <span style={{
-              background: 'linear-gradient(135deg, #3B82F6 0%, #8B5CF6 50%, #1ECAAE 100%)',
+              background: 'linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #10B981 100%)',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
             }}>It operates.</span>
           </h2>
           <p style={{
-            fontSize: 'clamp(1rem, 1.8vw, 1.15rem)', lineHeight: 1.7,
-            color: 'rgba(255,255,255,0.5)', maxWidth: 640, margin: '0 auto',
+            fontSize: 'clamp(1rem, 1.6vw, 1.125rem)', lineHeight: 1.7,
+            color: '#6B7280', maxWidth: 580, margin: '0 auto',
           }}>
-            Three production-grade AI agents — perceiving, reasoning, and acting across 100+ brands at 700K+ orders/day. No human handoff required.
+            Three AI agents running live across 100+ brands — handling search, enrichment, and shopping at 700K+ orders/day.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Two-column layout: Agent cards left, Live feed right */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(24px, 4vw, 56px)', alignItems: 'start' }}
-          className="max-lg:!grid-cols-1"
-        >
+        {/* Main content: 2-column */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           {/* LEFT: Agent cards */}
-          <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 16 }}>
+          <motion.div
+            initial="hidden"
+            animate={isInView ? 'show' : 'hidden'}
+            variants={stagger}
+            className="flex flex-col gap-4"
+          >
             {AGENTS.map((agent, i) => (
               <motion.div
                 key={agent.name}
+                variants={fadeUp}
                 onClick={() => setActiveAgent(i)}
                 style={{
-                  padding: 'clamp(16px, 2vw, 24px)',
+                  padding: '20px 24px',
                   borderRadius: 16,
-                  background: activeAgent === i ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.02)',
-                  border: `1px solid ${activeAgent === i ? agent.color + '40' : 'rgba(255,255,255,0.06)'}`,
+                  background: activeAgent === i ? '#FFFFFF' : 'rgba(255,255,255,0.6)',
+                  border: activeAgent === i ? `2px solid ${agent.color}25` : '1px solid rgba(0,0,0,0.05)',
                   cursor: 'pointer',
                   transition: 'all 0.3s ease',
-                  opacity: visible ? 1 : 0,
-                  transform: visible ? 'translateX(0)' : 'translateX(-30px)',
-                  transitionDelay: `${0.2 + i * 0.12}s`,
+                  boxShadow: activeAgent === i
+                    ? `0 4px 20px ${agent.color}12, 0 8px 32px rgba(0,0,0,0.06)`
+                    : '0 2px 8px rgba(0,0,0,0.03)',
                 }}
-                whileHover={{ scale: 1.02, backgroundColor: 'rgba(255,255,255,0.05)' }}
+                whileHover={{ scale: 1.02, boxShadow: '0 8px 32px rgba(0,0,0,0.08)' }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                   <div style={{
-                    width: 36, height: 36, borderRadius: 10,
-                    background: `${agent.color}15`, border: `1px solid ${agent.color}30`,
+                    width: 44, height: 44, borderRadius: 12, flexShrink: 0,
+                    background: `${agent.color}10`, border: `1.5px solid ${agent.color}25`,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: agent.color,
+                    color: agent.color, fontWeight: 700, fontSize: 16,
                   }}>
-                    {agent.icon}
+                    {agent.letter}
                   </div>
-                  <div>
-                    <div style={{ fontSize: 15, fontWeight: 600, color: '#FFFFFF' }}>{agent.name}</div>
-                    <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.45)' }}>{agent.desc}</div>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontSize: 15, fontWeight: 600, color: '#111827' }}>{agent.name}</div>
+                    <div style={{ fontSize: 13, color: '#6B7280', marginTop: 2 }}>{agent.desc}</div>
                   </div>
-                  <div style={{ marginLeft: 'auto', textAlign: 'right' as const }}>
-                    <div style={{ fontSize: 'clamp(1.25rem, 2.5vw, 1.75rem)', fontWeight: 700, color: agent.color, lineHeight: 1 }}>{agent.stat}</div>
-                    <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase' as const, letterSpacing: '0.05em' }}>{agent.statLabel}</div>
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: 22, fontWeight: 700, color: agent.color, lineHeight: 1 }}>{agent.stat}</div>
+                    <div style={{ fontSize: 11, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.03em' }}>{agent.statLabel}</div>
                   </div>
                 </div>
                 {activeAgent === i && (
                   <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    transition={{ duration: 0.3 }}
-                    style={{ overflow: 'hidden' }}
-                  >
-                    <div style={{ height: 3, borderRadius: 2, marginTop: 12, background: `linear-gradient(to right, ${agent.color}, transparent)` }} />
-                  </motion.div>
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 0.4 }}
+                    style={{ height: 3, borderRadius: 2, marginTop: 14, background: `linear-gradient(to right, ${agent.color}, ${agent.color}30)`, transformOrigin: 'left' }}
+                  />
                 )}
               </motion.div>
             ))}
 
             {/* CTA */}
-            <div style={{ marginTop: 8 }}>
+            <motion.div variants={fadeUp} style={{ marginTop: 8 }}>
               <Link href="/platform/agentic-commerce">
                 <motion.button
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   style={{
-                    fontFamily: JIO, fontSize: 14, fontWeight: 600,
-                    padding: '12px 28px', borderRadius: 10,
-                    background: 'linear-gradient(135deg, #3B82F6, #8B5CF6)', color: '#FFFFFF', border: 'none',
-                    cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8,
+                    fontSize: 14, fontWeight: 600,
+                    padding: '13px 28px', borderRadius: 12,
+                    background: 'linear-gradient(135deg, #6366F1, #8B5CF6)',
+                    color: '#FFFFFF', border: 'none',
+                    cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8,
+                    boxShadow: '0 4px 16px rgba(99,102,241,0.3)',
                   }}
                 >
                   Explore Agentic Commerce <ArrowRight size={16} />
                 </motion.button>
               </Link>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
-          {/* RIGHT: Live agent feed */}
-          <div style={{
-            background: 'rgba(255,255,255,0.03)',
-            border: '1px solid rgba(255,255,255,0.08)',
-            borderRadius: 20, padding: 'clamp(20px, 3vw, 32px)',
-            opacity: visible ? 1 : 0,
-            transform: visible ? 'translateY(0)' : 'translateY(40px)',
-            transition: 'opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s',
-          }}>
+          {/* RIGHT: Live agent feed — floating white card */}
+          <motion.div
+            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+            animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            style={{
+              background: '#FFFFFF',
+              borderRadius: 20,
+              padding: 'clamp(20px, 3vw, 28px)',
+              boxShadow: '0 4px 16px rgba(0,0,0,0.04), 0 16px 56px rgba(99,102,241,0.08), 0 0 0 1px rgba(0,0,0,0.03)',
+            }}
+          >
             {/* Feed header */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 18, paddingBottom: 14, borderBottom: '1px solid #F3F4F6' }}>
               <motion.div
                 animate={{ opacity: [1, 0.3, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                style={{ width: 8, height: 8, borderRadius: '50%', background: '#4ADE80' }}
+                style={{ width: 8, height: 8, borderRadius: '50%', background: '#10B981' }}
               />
-              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: '#4ADE80' }}>Live Agent Activity</span>
-              <span style={{ marginLeft: 'auto', fontSize: 11, color: 'rgba(255,255,255,0.3)' }}>Real-time</span>
+              <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#10B981' }}>Live Agent Activity</span>
+              <span style={{ marginLeft: 'auto', fontSize: 11, color: '#9CA3AF', fontWeight: 500 }}>Real-time</span>
             </div>
 
             {/* Feed items */}
-            <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 12 }}>
-              <AnimatePresence mode="popLayout">
-                {LIVE_ACTIONS.map((action, i) => (
-                  <motion.div
-                    key={action.action + i}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    transition={{ duration: 0.4, delay: i * 0.08 }}
-                    style={{
-                      display: 'flex', alignItems: 'center', gap: 12,
-                      padding: '12px 14px', borderRadius: 12,
-                      background: 'rgba(255,255,255,0.03)',
-                      border: '1px solid rgba(255,255,255,0.05)',
-                    }}
-                  >
-                    <div style={{
-                      width: 28, height: 28, borderRadius: 8, flexShrink: 0,
-                      background: AGENTS.find(a => a.name === action.agent)?.color + '18',
-                      border: `1px solid ${AGENTS.find(a => a.name === action.agent)?.color}30`,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      color: AGENTS.find(a => a.name === action.agent)?.color,
-                      fontSize: 12, fontWeight: 700,
-                    }}>
-                      {action.agent[0]}
-                    </div>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: 13, color: '#FFFFFF', whiteSpace: 'nowrap' as const, overflow: 'hidden', textOverflow: 'ellipsis' }}>{action.action}</div>
-                      <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)' }}>{action.brand} · {action.time}</div>
-                    </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {FEED.map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={isInView ? { opacity: 1, x: 0 } : {}}
+                  transition={{ duration: 0.4, delay: 0.5 + i * 0.1 }}
+                  style={{
+                    display: 'flex', alignItems: 'center', gap: 12,
+                    padding: '12px 14px', borderRadius: 12,
+                    background: '#F9FAFB',
+                    border: '1px solid #F3F4F6',
+                    transition: 'background 0.2s',
+                  }}
+                  whileHover={{ backgroundColor: '#F3F4F6' }}
+                >
+                  <div style={{
+                    width: 32, height: 32, borderRadius: 8, flexShrink: 0,
+                    background: `${item.color}10`, border: `1px solid ${item.color}20`,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    color: item.color, fontSize: 13, fontWeight: 700,
+                  }}>
+                    {item.letter}
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: 13, fontWeight: 500, color: '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.action}</div>
+                    <div style={{ fontSize: 11, color: '#9CA3AF' }}>{item.brand} · {item.time}</div>
+                  </div>
+                </motion.div>
+              ))}
             </div>
 
-            {/* Bottom stat bar */}
+            {/* Bottom stats */}
             <div style={{
-              marginTop: 20, paddingTop: 16,
-              borderTop: '1px solid rgba(255,255,255,0.06)',
-              display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12,
+              marginTop: 18, paddingTop: 16,
+              borderTop: '1px solid #F3F4F6',
+              display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8,
             }}>
               {[
-                { label: 'Decisions/sec', value: '2,400+' },
-                { label: 'Brands active', value: '100+' },
-                { label: 'Accuracy', value: '89%' },
+                { label: 'Decisions/sec', value: '2,400+', color: '#6366F1' },
+                { label: 'Brands active', value: '100+', color: '#8B5CF6' },
+                { label: 'Accuracy', value: '89%', color: '#10B981' },
               ].map(s => (
-                <div key={s.label} style={{ textAlign: 'center' as const }}>
-                  <div style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)', fontWeight: 700, color: '#FFFFFF', lineHeight: 1 }}>{s.value}</div>
-                  <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase' as const, letterSpacing: '0.05em', marginTop: 4 }}>{s.label}</div>
+                <div key={s.label} style={{ textAlign: 'center' }}>
+                  <div style={{ fontSize: 'clamp(1.1rem, 2vw, 1.4rem)', fontWeight: 700, color: s.color, lineHeight: 1 }}>{s.value}</div>
+                  <div style={{ fontSize: 10, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: 4 }}>{s.label}</div>
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
@@ -4866,7 +4884,7 @@ function HeroLineReveal({ ready }: { ready: boolean }) {
 
 /* ── Showreel Spin Wheel: rotating SVG text on circular path ──────────────── */
 function ShowreelWheel({ ready }: { ready: boolean }) {
-  const TEXT = "WATCH SHOWREEL \u00b7 WATCH SHOWREEL \u00b7 WATCH SHOWREEL \u00b7 ";
+  const TEXT = "WATCH SHOWREEL · WATCH SHOWREEL · WATCH SHOWREEL · ";
   return (
     <motion.div
       className="showreel-container relative"
