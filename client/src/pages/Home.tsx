@@ -4333,10 +4333,10 @@ function AgenticCommerceTeaser() {
 
   // Floating product images around edges (Shopify-style)
   const FLOATING_ITEMS = [
-    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-personalisation-d6VujnnPPCdFuUUgs8dySR.webp', top: '-30px', left: '-60px', size: 80, rotate: -6, delay: 0 },
-    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-catalog-VYMzopjKwqEapoNkerh2tf.webp', top: '-25px', right: '-50px', size: 75, rotate: 4, delay: 0.3 },
-    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-inventory-P7fXa9TJwEhWzmX6mQtuYZ.webp', bottom: '-25px', left: '-50px', size: 70, rotate: 3, delay: 0.6 },
-    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-KzpvWYrpm55jwTkTyKHpZf.webp', bottom: '-30px', right: '-55px', size: 78, rotate: -4, delay: 0.9 },
+    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-personalisation-d6VujnnPPCdFuUUgs8dySR.webp', top: '5%', left: '-40px', size: 90, rotate: -5, delay: 0 },
+    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-catalog-VYMzopjKwqEapoNkerh2tf.webp', top: '5%', right: '-40px', size: 85, rotate: 4, delay: 0.3 },
+    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-inventory-P7fXa9TJwEhWzmX6mQtuYZ.webp', bottom: '5%', left: '-35px', size: 80, rotate: 3, delay: 0.6 },
+    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-KzpvWYrpm55jwTkTyKHpZf.webp', bottom: '5%', right: '-40px', size: 85, rotate: -4, delay: 0.9 },
   ];
 
   return (
