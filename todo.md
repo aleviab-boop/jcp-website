@@ -3325,3 +3325,11 @@
 - [x] White pill CTA button: "Explore Agentic Commerce →"
 - [x] Stat badges on each card (88% engagement, 40M+ images, 89% accuracy)
 - [x] Add horizontal slider for mobile if cards don't fit
+
+## Homepage: B2B & Composable Commerce Brief Section (Shopify Climate-inspired)
+- [x] Scrape Shopify /in/climate page for layout reference
+- [x] Review existing B2B Commerce and Composable Commerce pages for content
+- [x] Generate/find real-life images for B2B and Composable Commerce cards
+- [x] Build new homepage section component with dark bg, overlapping rounded image cards, and descriptive text
+- [x] Integrate section into homepage between appropriate sections
+- [x] Verify rendering and save checkpoint

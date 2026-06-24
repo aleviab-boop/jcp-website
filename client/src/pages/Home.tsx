@@ -4442,6 +4442,165 @@ function AgenticCommerceTeaser() {
   );
 }
 
+/* ── B2B & Composable Commerce Brief (Shopify Climate-inspired) ──────────── */
+function B2BComposableBrief() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useFMInView(ref, { once: true, amount: 0.15 });
+
+  return (
+    <section
+      ref={ref as React.Ref<HTMLElement>}
+      className="shopify-section-dark"
+      style={{
+        background: 'linear-gradient(160deg, #0a1628 0%, #0d1f35 50%, #091420 100%)',
+        padding: 'clamp(72px, 8vw, 110px) 0',
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* ─── B2B Commerce ─── */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7 }}
+          className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-24 lg:mb-32"
+        >
+          {/* Images collage — left */}
+          <div className="relative" style={{ minHeight: 420 }}>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="absolute top-0 left-0 w-[55%] rounded-2xl overflow-hidden shadow-2xl"
+              style={{ aspectRatio: '3/4', zIndex: 2 }}
+            >
+              <img
+                src="/manus-storage/b2b-hero-boardroom_4818da88.webp"
+                alt="Indian business professionals discussing B2B commerce strategy"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.7, delay: 0.25 }}
+              className="absolute top-[15%] left-[40%] w-[55%] rounded-2xl overflow-hidden shadow-2xl"
+              style={{ aspectRatio: '4/3', zIndex: 3 }}
+            >
+              <img
+                src="/manus-storage/b2b-kirana-digital_7d66d5c6.jpg"
+                alt="Digital kirana store adopting B2B commerce in India"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+          </div>
+
+          {/* Text — right */}
+          <div>
+            <span className="text-xs font-bold tracking-[0.2em] uppercase mb-4 block" style={{ color: 'rgba(30,202,174,0.9)' }}>
+              Sell to Businesses
+            </span>
+            <h3 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.75rem)', fontWeight: 400, lineHeight: 1.2, color: '#FFFFFF', marginBottom: 24 }}>
+              B2B Commerce
+            </h3>
+            <p style={{ fontSize: '1.1rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.75)', marginBottom: 20 }}>
+              Custom catalogs, trade credit, bulk ordering, and GST-compliant invoicing — all from the same platform that powers your D2C. Built for India's wholesale economy at enterprise scale.
+            </p>
+            <p style={{ fontSize: '1rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.6)' }}>
+              With JCP, businesses can manage company accounts with tiered pricing, offer Net 30/60/90 payment terms, handle multi-entity billing, and integrate with existing ERPs — while running B2B and D2C from a single unified platform.
+            </p>
+            <Link href="/solutions/b2b-commerce">
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="mt-8"
+                style={{
+                  fontSize: 15, fontWeight: 500,
+                  padding: '14px 28px', borderRadius: 999,
+                  background: '#FFFFFF', color: '#0A0A0A',
+                  border: 'none', cursor: 'pointer',
+                  display: 'inline-flex', alignItems: 'center', gap: 8,
+                }}
+              >
+                Explore B2B Commerce <ArrowRight size={16} />
+              </motion.button>
+            </Link>
+          </div>
+        </motion.div>
+
+        {/* ─── Composable Commerce ─── */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center"
+        >
+          {/* Text — left */}
+          <div className="order-2 lg:order-1">
+            <span className="text-xs font-bold tracking-[0.2em] uppercase mb-4 block" style={{ color: 'rgba(30,202,174,0.9)' }}>
+              Modular Architecture
+            </span>
+            <h3 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.75rem)', fontWeight: 400, lineHeight: 1.2, color: '#FFFFFF', marginBottom: 24 }}>
+              Composable Commerce
+            </h3>
+            <p style={{ fontSize: '1.1rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.75)', marginBottom: 20 }}>
+              Assemble best-of-breed commerce components into your ideal architecture. Swap any module without replatforming. Evolve at your pace, not your vendor's roadmap.
+            </p>
+            <p style={{ fontSize: '1rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.6)' }}>
+              JCP's MACH-certified architecture lets you mix and match search, payments, OMS, and fulfilment from any provider. Lower TCO, faster innovation, zero vendor lock-in — with an orchestration layer that keeps everything in sync.
+            </p>
+            <Link href="/platform/composable-commerce">
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="mt-8"
+                style={{
+                  fontSize: 15, fontWeight: 500,
+                  padding: '14px 28px', borderRadius: 999,
+                  background: '#FFFFFF', color: '#0A0A0A',
+                  border: 'none', cursor: 'pointer',
+                  display: 'inline-flex', alignItems: 'center', gap: 8,
+                }}
+              >
+                Explore Composable Commerce <ArrowRight size={16} />
+              </motion.button>
+            </Link>
+          </div>
+
+          {/* Images collage — right */}
+          <div className="relative order-1 lg:order-2" style={{ minHeight: 420 }}>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.7, delay: 0.35 }}
+              className="absolute top-0 right-0 w-[55%] rounded-2xl overflow-hidden shadow-2xl"
+              style={{ aspectRatio: '3/4', zIndex: 2 }}
+            >
+              <img
+                src="/manus-storage/composable-hero-developer_0048fe05.jpg"
+                alt="Indian developer working on composable commerce architecture"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.7, delay: 0.5 }}
+              className="absolute top-[15%] right-[40%] w-[55%] rounded-2xl overflow-hidden shadow-2xl"
+              style={{ aspectRatio: '4/3', zIndex: 3 }}
+            >
+              <img
+                src="/manus-storage/composable-startup-team_1b7ca5a0.jpg"
+                alt="Indian startup team collaborating on modular commerce platform"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 /* ── Enterprise Capabilities: Premium dark section ──────────────── */
 function EnterpriseCapabilitiesSection() {  const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
@@ -6111,6 +6270,11 @@ export default function Home() {
           AGENTIC COMMERCE TEASER — AI agents that operate (DARK)
          ══════════════════════════════════════════════════════════════════════ */}
       <AgenticCommerceTeaser />
+
+      {/* ══════════════════════════════════════════════════════════════════════
+          B2B & COMPOSABLE COMMERCE BRIEF (Shopify Climate-inspired) (DARK)
+         ══════════════════════════════════════════════════════════════════════ */}
+      <B2BComposableBrief />
 
       {/* ══════════════════════════════════════════════════════════════════════
           SOLUTIONS HUB — Isometric graphic with JCP at center (LIGHT)
