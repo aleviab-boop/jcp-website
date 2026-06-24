@@ -40,7 +40,7 @@ import {
   Quote, Code2, Puzzle, ChevronLeft, RefreshCw,
   Shield, Server, Headphones, Lock, Target, Rocket,
   MapPin, ShoppingBag, Clock, Award, Activity,
-  Warehouse, Tag,
+  Warehouse, Tag, Bot, Eye, Cpu,
 } from "lucide-react";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -4303,6 +4303,268 @@ function ShopifyPlatformSteps() {
   );
 }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   AGENTIC COMMERCE TEASER — Shopify-inspired dark section ("There's no better place")
+   ══════════════════════════════════════════════════════════════════════════ */
+function AgenticCommerceTeaser() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [activeAgent, setActiveAgent] = useState(0);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setVisible(true); obs.unobserve(el); }
+    }, { threshold: 0.15 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+    const timer = setInterval(() => setActiveAgent(prev => (prev + 1) % 3), 4000);
+    return () => clearInterval(timer);
+  }, [visible]);
+
+  const JIO = "'JioTypeW05', sans-serif";
+
+  const AGENTS = [
+    { name: 'ZIP', desc: 'Conversational commerce agent for AJIO', stat: '88%', statLabel: 'Positive engagement', icon: <Bot size={20} />, color: '#3B82F6' },
+    { name: 'JIIA', desc: 'Visual search & product discovery engine', stat: '40M+', statLabel: 'Images enriched', icon: <Eye size={20} />, color: '#8B5CF6' },
+    { name: 'Web Grounding', desc: 'Autonomous catalog enrichment agent', stat: '89%', statLabel: 'First-pass accuracy', icon: <Cpu size={20} />, color: '#1ECAAE' },
+  ];
+
+  const LIVE_ACTIONS = [
+    { agent: 'ZIP', action: 'Resolved style query → added to cart', brand: 'AJIO', time: '2s ago' },
+    { agent: 'JIIA', action: 'Enriched 847 product images', brand: 'Tira', time: '5s ago' },
+    { agent: 'Web Grounding', action: 'Auto-filled 12 product specs', brand: 'Reliance Digital', time: '8s ago' },
+    { agent: 'ZIP', action: 'Cross-sold matching accessories', brand: 'AJIO', time: '12s ago' },
+    { agent: 'JIIA', action: 'Generated alt-text for 2.1K SKUs', brand: 'Netmeds', time: '15s ago' },
+  ];
+
+  return (
+    <section
+      ref={sectionRef as React.Ref<HTMLElement>}
+      className="shopify-section-dark"
+      style={{
+        background: 'linear-gradient(160deg, #020818 0%, #0a1230 50%, #050d20 100%)',
+        padding: 'clamp(72px, 9vw, 130px) 0',
+        position: 'relative',
+        overflow: 'hidden',
+        fontFamily: JIO,
+      }}
+    >
+      {/* Subtle grid */}
+      <div style={{
+        position: 'absolute', inset: 0, opacity: 0.025,
+        backgroundImage: 'linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)',
+        backgroundSize: '48px 48px',
+      }} />
+
+      {/* Glow orbs */}
+      <div style={{
+        position: 'absolute', top: '15%', right: '10%', width: 500, height: 500,
+        borderRadius: '50%', background: 'radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 65%)',
+        filter: 'blur(100px)', pointerEvents: 'none',
+      }} />
+      <div style={{
+        position: 'absolute', bottom: '10%', left: '5%', width: 400, height: 400,
+        borderRadius: '50%', background: 'radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 65%)',
+        filter: 'blur(80px)', pointerEvents: 'none',
+      }} />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ position: 'relative', zIndex: 1 }}>
+        {/* Section header — centered, Shopify-style */}
+        <div style={{
+          textAlign: 'center' as const, marginBottom: 'clamp(48px, 6vw, 72px)',
+          opacity: visible ? 1 : 0,
+          transform: visible ? 'translateY(0)' : 'translateY(30px)',
+          transition: 'opacity 0.8s ease, transform 0.8s ease',
+        }}>
+          <span style={{
+            display: 'inline-block', marginBottom: 20,
+            padding: '5px 14px', borderRadius: 999,
+            fontSize: 11, fontWeight: 600, letterSpacing: '0.1em',
+            textTransform: 'uppercase' as const,
+            color: '#3B82F6', background: 'rgba(59,130,246,0.1)',
+            border: '1px solid rgba(59,130,246,0.25)',
+          }}>
+            Agentic Commerce
+          </span>
+          <h2 style={{
+            fontFamily: JIO, fontSize: 'clamp(2rem, 5.5vw, 3.5rem)',
+            fontWeight: 500, lineHeight: 1.1, letterSpacing: '-0.03em',
+            color: '#FFFFFF', marginBottom: 20,
+          }}>
+            AI that doesn't just recommend.{' '}
+            <span style={{
+              background: 'linear-gradient(135deg, #3B82F6 0%, #8B5CF6 50%, #1ECAAE 100%)',
+              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}>It operates.</span>
+          </h2>
+          <p style={{
+            fontSize: 'clamp(1rem, 1.8vw, 1.15rem)', lineHeight: 1.7,
+            color: 'rgba(255,255,255,0.5)', maxWidth: 640, margin: '0 auto',
+          }}>
+            Three production-grade AI agents — perceiving, reasoning, and acting across 100+ brands at 700K+ orders/day. No human handoff required.
+          </p>
+        </div>
+
+        {/* Two-column layout: Agent cards left, Live feed right */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(24px, 4vw, 56px)', alignItems: 'start' }}
+          className="max-lg:!grid-cols-1"
+        >
+          {/* LEFT: Agent cards */}
+          <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 16 }}>
+            {AGENTS.map((agent, i) => (
+              <motion.div
+                key={agent.name}
+                onClick={() => setActiveAgent(i)}
+                style={{
+                  padding: 'clamp(16px, 2vw, 24px)',
+                  borderRadius: 16,
+                  background: activeAgent === i ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.02)',
+                  border: `1px solid ${activeAgent === i ? agent.color + '40' : 'rgba(255,255,255,0.06)'}`,
+                  cursor: 'pointer',
+                  transition: 'all 0.3s ease',
+                  opacity: visible ? 1 : 0,
+                  transform: visible ? 'translateX(0)' : 'translateX(-30px)',
+                  transitionDelay: `${0.2 + i * 0.12}s`,
+                }}
+                whileHover={{ scale: 1.02, backgroundColor: 'rgba(255,255,255,0.05)' }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+                  <div style={{
+                    width: 36, height: 36, borderRadius: 10,
+                    background: `${agent.color}15`, border: `1px solid ${agent.color}30`,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    color: agent.color,
+                  }}>
+                    {agent.icon}
+                  </div>
+                  <div>
+                    <div style={{ fontSize: 15, fontWeight: 600, color: '#FFFFFF' }}>{agent.name}</div>
+                    <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.45)' }}>{agent.desc}</div>
+                  </div>
+                  <div style={{ marginLeft: 'auto', textAlign: 'right' as const }}>
+                    <div style={{ fontSize: 'clamp(1.25rem, 2.5vw, 1.75rem)', fontWeight: 700, color: agent.color, lineHeight: 1 }}>{agent.stat}</div>
+                    <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase' as const, letterSpacing: '0.05em' }}>{agent.statLabel}</div>
+                  </div>
+                </div>
+                {activeAgent === i && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    transition={{ duration: 0.3 }}
+                    style={{ overflow: 'hidden' }}
+                  >
+                    <div style={{ height: 3, borderRadius: 2, marginTop: 12, background: `linear-gradient(to right, ${agent.color}, transparent)` }} />
+                  </motion.div>
+                )}
+              </motion.div>
+            ))}
+
+            {/* CTA */}
+            <div style={{ marginTop: 8 }}>
+              <Link href="/platform/agentic-commerce">
+                <motion.button
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  style={{
+                    fontFamily: JIO, fontSize: 14, fontWeight: 600,
+                    padding: '12px 28px', borderRadius: 10,
+                    background: 'linear-gradient(135deg, #3B82F6, #8B5CF6)', color: '#FFFFFF', border: 'none',
+                    cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8,
+                  }}
+                >
+                  Explore Agentic Commerce <ArrowRight size={16} />
+                </motion.button>
+              </Link>
+            </div>
+          </div>
+
+          {/* RIGHT: Live agent feed */}
+          <div style={{
+            background: 'rgba(255,255,255,0.03)',
+            border: '1px solid rgba(255,255,255,0.08)',
+            borderRadius: 20, padding: 'clamp(20px, 3vw, 32px)',
+            opacity: visible ? 1 : 0,
+            transform: visible ? 'translateY(0)' : 'translateY(40px)',
+            transition: 'opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s',
+          }}>
+            {/* Feed header */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
+              <motion.div
+                animate={{ opacity: [1, 0.3, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                style={{ width: 8, height: 8, borderRadius: '50%', background: '#4ADE80' }}
+              />
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: '#4ADE80' }}>Live Agent Activity</span>
+              <span style={{ marginLeft: 'auto', fontSize: 11, color: 'rgba(255,255,255,0.3)' }}>Real-time</span>
+            </div>
+
+            {/* Feed items */}
+            <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 12 }}>
+              <AnimatePresence mode="popLayout">
+                {LIVE_ACTIONS.map((action, i) => (
+                  <motion.div
+                    key={action.action + i}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{ duration: 0.4, delay: i * 0.08 }}
+                    style={{
+                      display: 'flex', alignItems: 'center', gap: 12,
+                      padding: '12px 14px', borderRadius: 12,
+                      background: 'rgba(255,255,255,0.03)',
+                      border: '1px solid rgba(255,255,255,0.05)',
+                    }}
+                  >
+                    <div style={{
+                      width: 28, height: 28, borderRadius: 8, flexShrink: 0,
+                      background: AGENTS.find(a => a.name === action.agent)?.color + '18',
+                      border: `1px solid ${AGENTS.find(a => a.name === action.agent)?.color}30`,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      color: AGENTS.find(a => a.name === action.agent)?.color,
+                      fontSize: 12, fontWeight: 700,
+                    }}>
+                      {action.agent[0]}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: 13, color: '#FFFFFF', whiteSpace: 'nowrap' as const, overflow: 'hidden', textOverflow: 'ellipsis' }}>{action.action}</div>
+                      <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)' }}>{action.brand} · {action.time}</div>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </div>
+
+            {/* Bottom stat bar */}
+            <div style={{
+              marginTop: 20, paddingTop: 16,
+              borderTop: '1px solid rgba(255,255,255,0.06)',
+              display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12,
+            }}>
+              {[
+                { label: 'Decisions/sec', value: '2,400+' },
+                { label: 'Brands active', value: '100+' },
+                { label: 'Accuracy', value: '89%' },
+              ].map(s => (
+                <div key={s.label} style={{ textAlign: 'center' as const }}>
+                  <div style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)', fontWeight: 700, color: '#FFFFFF', lineHeight: 1 }}>{s.value}</div>
+                  <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase' as const, letterSpacing: '0.05em', marginTop: 4 }}>{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ── Enterprise Capabilities: Premium dark section ──────────────── */
 function EnterpriseCapabilitiesSection() {  const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
@@ -5967,6 +6229,11 @@ export default function Home() {
           SHOPIFY-STYLE — Interactive Platform Steps (DARK)
          ══════════════════════════════════════════════════════════════════════ */}
       <ShopifyPlatformSteps />
+
+      {/* ══════════════════════════════════════════════════════════════════════
+          AGENTIC COMMERCE TEASER — AI agents that operate (DARK)
+         ══════════════════════════════════════════════════════════════════════ */}
+      <AgenticCommerceTeaser />
 
       {/* ══════════════════════════════════════════════════════════════════════
           SOLUTIONS HUB — Isometric graphic with JCP at center (LIGHT)
