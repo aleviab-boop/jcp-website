@@ -4333,10 +4333,10 @@ function AgenticCommerceTeaser() {
 
   // Floating product images around edges (Shopify-style)
   const FLOATING_ITEMS = [
-    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-personalisation-d6VujnnPPCdFuUUgs8dySR.webp', top: '8%', left: '2%', size: 100, rotate: -6, delay: 0 },
-    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-catalog-VYMzopjKwqEapoNkerh2tf.webp', top: '15%', right: '3%', size: 90, rotate: 4, delay: 0.3 },
-    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-inventory-P7fXa9TJwEhWzmX6mQtuYZ.webp', bottom: '12%', left: '4%', size: 85, rotate: 3, delay: 0.6 },
-    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-KzpvWYrpm55jwTkTyKHpZf.webp', bottom: '18%', right: '2%', size: 95, rotate: -4, delay: 0.9 },
+    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-personalisation-d6VujnnPPCdFuUUgs8dySR.webp', top: '-30px', left: '-60px', size: 80, rotate: -6, delay: 0 },
+    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-catalog-VYMzopjKwqEapoNkerh2tf.webp', top: '-25px', right: '-50px', size: 75, rotate: 4, delay: 0.3 },
+    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-inventory-P7fXa9TJwEhWzmX6mQtuYZ.webp', bottom: '-25px', left: '-50px', size: 70, rotate: 3, delay: 0.6 },
+    { src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-KzpvWYrpm55jwTkTyKHpZf.webp', bottom: '-30px', right: '-55px', size: 78, rotate: -4, delay: 0.9 },
   ];
 
   return (
@@ -4361,33 +4361,6 @@ function AgenticCommerceTeaser() {
         borderRadius: '50%', background: 'radial-gradient(circle, rgba(16,185,129,0.05) 0%, transparent 70%)',
         pointerEvents: 'none',
       }} />
-
-      {/* Floating product images (Shopify-style scattered edges) */}
-      {FLOATING_ITEMS.map((item, i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, scale: 0.8, y: 20 }}
-          animate={isInView ? { opacity: 0.7, scale: 1, y: [0, -8, 0] } : {}}
-          transition={{
-            opacity: { duration: 0.6, delay: item.delay },
-            scale: { duration: 0.6, delay: item.delay },
-            y: { duration: 4, repeat: Infinity, ease: 'easeInOut', delay: item.delay },
-          }}
-          className="hidden lg:block"
-          style={{
-            position: 'absolute',
-            top: item.top, left: item.left, right: (item as any).right, bottom: (item as any).bottom,
-            width: item.size, height: item.size,
-            borderRadius: 16,
-            overflow: 'hidden',
-            boxShadow: '0 8px 32px rgba(0,0,0,0.08)',
-            transform: `rotate(${item.rotate}deg)`,
-            zIndex: 0,
-          }}
-        >
-          <img src={item.src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-        </motion.div>
-      ))}
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" style={{ position: 'relative', zIndex: 2 }}>
         {/* Header */}
@@ -4426,8 +4399,34 @@ function AgenticCommerceTeaser() {
           </p>
         </motion.div>
 
-        {/* Main content: 2-column */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        {/* Main content: 2-column with floating images clustered around the graphic */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start" style={{ position: 'relative' }}>
+          {/* Floating product images — clustered around the graphic */}
+          {FLOATING_ITEMS.map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, scale: 0.8, y: 20 }}
+              animate={isInView ? { opacity: 0.85, scale: 1, y: [0, -6, 0] } : {}}
+              transition={{
+                opacity: { duration: 0.6, delay: item.delay },
+                scale: { duration: 0.6, delay: item.delay },
+                y: { duration: 4, repeat: Infinity, ease: 'easeInOut', delay: item.delay },
+              }}
+              className="hidden lg:block"
+              style={{
+                position: 'absolute',
+                top: item.top, left: item.left, right: (item as any).right, bottom: (item as any).bottom,
+                width: item.size, height: item.size,
+                borderRadius: 14,
+                overflow: 'hidden',
+                boxShadow: '0 6px 24px rgba(0,0,0,0.1)',
+                transform: `rotate(${item.rotate}deg)`,
+                zIndex: 1,
+              }}
+            >
+              <img src={item.src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            </motion.div>
+          ))}
           {/* LEFT: Agent cards */}
           <motion.div
             initial="hidden"
