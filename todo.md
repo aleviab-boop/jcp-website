@@ -3338,3 +3338,8 @@
 - [x] Combine jiomartvideo.mp4 (first) and freshpik.mp4 (second) with fade transition
 - [x] Upload combined video to CDN
 - [x] Replace old platform overview video URL on homepage
+
+## ATD High-Priority Fixes (June 2026)
+- [x] Fix OMS page: overlapping text in "Platform Highlights" section — FALSE POSITIVE (text-only Bento cards are intentional)
+- [x] Fix Catalog Management page: invisible text in "Key Metrics" — FALSE POSITIVE (counters work correctly once scrolled into view)
+- [x] Fix About Us page: invisible text in "Join Our Mission" section — FIXED (added dark bg-[#131313] background)

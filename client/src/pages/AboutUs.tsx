@@ -176,7 +176,7 @@ export default function AboutUs() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 md:py-20 text-white">
+      <section className="py-16 md:py-20 text-white bg-[#131313] rounded-3xl mx-4 md:mx-8 mb-12">
         <div className="container text-center">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Join Our Mission</h2>
           <p className="text-base leading-relaxed text-white/70 mb-8 max-w-2xl mx-auto">
