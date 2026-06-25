@@ -3333,3 +3333,8 @@
 - [x] Build new homepage section component with dark bg, overlapping rounded image cards, and descriptive text
 - [x] Integrate section into homepage between appropriate sections
 - [x] Verify rendering and save checkpoint
+
+## Platform Overview Video Update
+- [x] Combine jiomartvideo.mp4 (first) and freshpik.mp4 (second) with fade transition
+- [x] Upload combined video to CDN
+- [x] Replace old platform overview video URL on homepage
