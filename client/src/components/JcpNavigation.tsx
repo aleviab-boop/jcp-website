@@ -40,7 +40,7 @@ function JcpLogoDark() {
 // ─── Nav items with domain grouping for mega-menu category sidebar ────────────
 const NAV_ITEMS: NavItem[] = [
   {
-    label: "Platform",
+    label: "Products",
     children: [
       { label: "E-Commerce Solutions", href: "/ecommerce-solutions", description: "Full-featured online storefront platform", icon: <ShoppingCart className="w-4 h-4" />, domain: "commerce", domainLabel: "Commerce" } as any,
       { label: "In-Store Commerce", href: "/in-store-commerce", description: "Smart checkout & BOPIS capabilities", icon: <Store className="w-4 h-4" />, domain: "commerce", domainLabel: "Commerce" } as any,

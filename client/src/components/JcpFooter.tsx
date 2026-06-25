@@ -17,7 +17,7 @@ function JcpIconLogo() {
 // ─── Link groups ─────────────────────────────────────────────────────────────
 const LINK_GROUPS: FooterLinkGroup[] = [
   {
-    title: "Platform",
+    title: "Products",
     links: [
       { label: "E-Commerce Solutions", href: "/ecommerce-solutions" },
       { label: "In-Store Commerce", href: "/in-store-commerce" },

@@ -7,7 +7,7 @@ import { getLoginUrl } from "@/const";
 import RequestDemoModal from "@/components/RequestDemoModal";
 
 const NAV_ITEMS = {
-  Platform: {
+  Products: {
     icon: Grid3X3,
     items: [
       { label: "E-Commerce Solutions", href: "/ecommerce-solutions", icon: ShoppingCart, desc: "Full-featured online storefront platform" },
