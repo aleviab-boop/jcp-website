@@ -2079,7 +2079,7 @@ function PlatformOverviewChannels() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, ease: EASE }}
         >
-          <span className="liquis-chapter-label block mb-4">Platform Overview</span>
+          <span className="liquis-chapter-label block mb-4">Platform Demo</span>
           <h2
             style={{
               fontFamily: 'JioTypeW05, sans-serif',
@@ -6230,7 +6230,7 @@ export default function Home() {
                 </div>
                 <div className="flex-1 mx-4">
                   <div className="rounded-md px-3 py-1 text-xs text-center" style={{ background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.5)", fontFamily: "monospace" }}>
-                    jiocommerce.io — Platform Overview
+                    jiocommerce.io
                   </div>
                 </div>
                 <motion.div
