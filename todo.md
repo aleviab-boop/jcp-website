@@ -3343,3 +3343,12 @@
 - [x] Fix OMS page: overlapping text in "Platform Highlights" section — FALSE POSITIVE (text-only Bento cards are intentional)
 - [x] Fix Catalog Management page: invisible text in "Key Metrics" — FALSE POSITIVE (counters work correctly once scrolled into view)
 - [x] Fix About Us page: invisible text in "Join Our Mission" section — FIXED (added dark bg-[#131313] background)
+
+## Extension Ecosystem Page
+- [x] Scrape all 23 extensions from Webflow page (names, descriptions, images, categories)
+- [x] Download and upload all extension logos to CDN
+- [x] Back up complete extension data as JSON
+- [x] Build ExtensionEcosystem.tsx page with category filter, search, and card grid
+- [x] Add route in App.tsx under /extension-ecosystem (already existed)
+- [x] Add navigation link in site header under Platform dropdown (already existed)
+- [x] Verify page renders correctly on desktop and mobile
