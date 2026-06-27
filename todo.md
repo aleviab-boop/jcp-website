@@ -3352,3 +3352,9 @@
 - [x] Add route in App.tsx under /extension-ecosystem (already existed)
 - [x] Add navigation link in site header under Platform dropdown (already existed)
 - [x] Verify page renders correctly on desktop and mobile
+
+## Blog Post: Digital Closet
+- [x] Create blog post "Digital Closet: Your Wardrobe, Reimagined by AI" with full HTML content
+- [x] Upload 4 app screenshots (closet wardrobe, category filter, AI stylist, virtual try-on) to CDN
+- [x] Insert blog post into database with proper category, tags, SEO metadata
+- [x] Verify blog post renders correctly with images, TOC, and formatting
