@@ -3358,3 +3358,20 @@
 - [x] Upload 4 app screenshots (closet wardrobe, category filter, AI stylist, virtual try-on) to CDN
 - [x] Insert blog post into database with proper category, tags, SEO metadata
 - [x] Verify blog post renders correctly with images, TOC, and formatting
+
+## Blog Post: StyleOS (renamed from Digital Closet)
+- [x] Rename blog post from "Digital Closet" to "StyleOS: Your Wardrobe, Reimagined by AI"
+- [x] Replace all content with new StyleOS text
+- [x] Replace watermarked hero image with clean Pexels photo
+- [x] Remove Virtual Try-On image, center remaining 3 app screenshots (max-width 360px)
+
+## Blog Post: Fynd Horizon
+- [x] Scrape content from glass.jiocommerce.io/fynd-horizon (password-protected)
+- [x] Upload 4 images (installation, infinite aisle, hardware kit, admin dashboard) to CDN
+- [x] Upload Fynd Horizon video to CDN storage
+- [x] Rewrite content for general readers (no technical implementation details)
+- [x] Create HTML content with stats grid, embedded video, step-by-step journey, inline images
+- [x] Insert blog post into database with status=published, category=Innovation
+- [x] Set publishedAt date so post appears in blog listing
+- [x] Verify blog post renders correctly with images, video, TOC, and formatting
+- [x] Verify post appears as featured item on /blog listing page
