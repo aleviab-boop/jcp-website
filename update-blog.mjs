@@ -5,20 +5,29 @@ import fs from 'fs';
 const newHtml = fs.readFileSync('/home/ubuntu/fynd-horizon-new-blog.html', 'utf-8');
 const conn = await mysql.createConnection(process.env.DATABASE_URL);
 
-// Update the blog post content and also clear sectionImages so they regenerate
+// Check column names
+const [cols] = await conn.execute("SHOW COLUMNS FROM blog_posts LIKE '%image%'");
+console.log('Image columns:', cols.map(c => c.Field));
+
+// Update the blog post content and clear sectionImages
 await conn.execute(
   "UPDATE blog_posts SET htmlContent = ?, sectionImages = NULL WHERE slug = 'fynd-horizon-the-future-of-ultra-fast-retail'",
   [newHtml]
 );
 
-// Update the excerpt/description to match the new tone
-const newExcerpt = "You know that feeling when you walk into a clothing store, spot something gorgeous, and then spend twenty minutes hunting for your size? What if none of that had to happen anymore? Fynd Horizon is a completely new way to shop — already live in select Reliance Trends stores.";
-await conn.execute(
-  "UPDATE blog_posts SET excerpt = ? WHERE slug = 'fynd-horizon-the-future-of-ultra-fast-retail'",
-  [newExcerpt]
-);
+// Update featured image column (find correct name)
+const [allCols] = await conn.execute("SHOW COLUMNS FROM blog_posts");
+const colNames = allCols.map(c => c.Field);
+const featCol = colNames.find(c => c.toLowerCase().includes('featured') || c.toLowerCase().includes('cover') || c.toLowerCase().includes('hero'));
+console.log('All columns:', colNames.join(', '));
+if (featCol) {
+  await conn.execute(
+    `UPDATE blog_posts SET ${featCol} = ? WHERE slug = 'fynd-horizon-the-future-of-ultra-fast-retail'`,
+    ['/manus-storage/Heroimagefyndhorizon_585b46f6.jpg']
+  );
+  console.log(`Updated ${featCol} column`);
+}
 
 console.log('Blog post updated successfully');
-console.log('New HTML length:', newHtml.length);
 await conn.end();
 process.exit(0);
