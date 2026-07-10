@@ -3390,3 +3390,11 @@
 - [x] Add comparison section, detailed feature explanations
 - [x] Ensure mobile compatibility
 - [x] Remove old thin content and replace with rich, structured sections
+
+## In-Store Commerce Page Revamp
+- [x] Redesign with Shopify-inspired deep layout (FiftyFifty sections, IndexFiftyFifty, Bento)
+- [x] Generate 6 new 3D-style images matching website blue/indigo color scheme
+- [x] Add SEO/AEO/GEO optimized content (leading, one of the best, etc.)
+- [x] Add more content depth - feature deep dives, how it works, comparison
+- [x] Add customer success stories, FAQ, and CTA sections
+- [x] Remove thin RichIconSection and replace with rich structured sections
