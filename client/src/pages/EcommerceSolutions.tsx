@@ -1,6 +1,5 @@
 import SiteLayout from "@/components/SiteLayout";
-import { Hero, RichIconSection, FeatureSplitSection, Metrics, FAQ, Banner, FiftyFifty, IndexFiftyFifty, Bento, ProductCards, Comparison, Quote, CaseStudyAndSuccessStories, FullWidthMedia } from "@/sections";
-import { Globe, Smartphone, CreditCard, BarChart3, Search, Layers, Shield, Package, Palette } from "lucide-react";
+import { Hero, FeatureSplitSection, Metrics, FAQ, Banner, FiftyFifty, IndexFiftyFifty, Bento, ProductCards, Comparison, Quote, CaseStudyAndSuccessStories } from "@/sections";
 
 const IMAGES = {
   hero: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-hero-new-M6Y7AZW2X8vzVnhqRw9NhG.webp",
@@ -28,7 +27,7 @@ export default function EcommerceSolutions() {
         imagePosition="right"
       />
 
-      {/* ─── Built-in Differentiators Strip ─── */}
+      {/* ─── Key Metrics Strip ─── */}
       <Metrics
         type="full-bleed"
         title="Built Into Every Store"
@@ -40,30 +39,12 @@ export default function EcommerceSolutions() {
         ]}
       />
 
-      {/* ─── Core Capabilities ─── */}
-      <RichIconSection
-        label="Platform Capabilities"
-        title="A comprehensive, enterprise-grade eCommerce toolkit"
-        subtext="Everything you need to build, manage, and scale your online commerce operations — from catalog to checkout, marketing to analytics."
-        cards={[
-          { icon: <Palette className="w-5 h-5" />, subtitle: "Storefront Builder", body: "Launch stunning, high-converting storefronts with pre-built themes, drag-and-drop customization, and full headless API support for custom builds." },
-          { icon: <Search className="w-5 h-5" />, subtitle: "AI-Powered Search & Discovery", body: "Deliver fast, relevant search results with semantic understanding, typo tolerance, visual search, and personalized ranking for every shopper." },
-          { icon: <CreditCard className="w-5 h-5" />, subtitle: "Unified Payments & Checkout", body: "Accept 50+ payment methods including UPI, cards, wallets, BNPL, and international gateways — all from a single, optimized checkout flow." },
-          { icon: <Package className="w-5 h-5" />, subtitle: "Order Management System", body: "Intelligent order routing, split shipment handling, fulfillment orchestration, and real-time tracking across all channels and fulfillment nodes." },
-          { icon: <Layers className="w-5 h-5" />, subtitle: "Headless Commerce APIs", body: "Decouple frontend from backend with battle-tested REST and GraphQL APIs. Build any experience on any device with maximum flexibility." },
-          { icon: <BarChart3 className="w-5 h-5" />, subtitle: "Commerce Analytics & Insights", body: "Real-time dashboards for sales performance, customer behavior, funnel analysis, inventory health, and marketing attribution across all channels." },
-          { icon: <Globe className="w-5 h-5" />, subtitle: "Multi-Market & Multi-Currency", body: "Sell globally with localized storefronts, multi-currency pricing, regional tax compliance, and language-specific content for every market." },
-          { icon: <Shield className="w-5 h-5" />, subtitle: "Enterprise Security & Compliance", body: "PCI DSS Level 1 certified, SOC 2 compliant, with end-to-end encryption, DDoS protection, and automated fraud detection built in." },
-          { icon: <Smartphone className="w-5 h-5" />, subtitle: "Mobile-First Commerce", body: "Responsive storefronts, progressive web apps, and native mobile SDKs that deliver app-like shopping experiences on every device." },
-        ]}
-      />
-
-      {/* ─── Feature Deep Dive: Storefront Builder ─── */}
+      {/* ─── Feature 1: Storefront Builder ─── */}
       <FiftyFifty
         imagePosition="right"
         label="Storefront Builder"
         title="Design your store exactly the way you envision it"
-        subtext="Whether you choose from 200+ professionally designed themes or build completely custom with our headless APIs, Jio Commerce Platform gives you the creative freedom to bring your brand to life — no coding required."
+        subtext="Choose from 200+ professionally designed themes or build completely custom with headless APIs. Jio Commerce Platform gives you the creative freedom to bring your brand to life — no coding required."
         image={IMAGES.storefront}
         showPointer
         pointers={[
@@ -75,7 +56,7 @@ export default function EcommerceSolutions() {
         primaryCta={{ label: "Explore Themes", href: "/contact-us" }}
       />
 
-      {/* ─── Feature Deep Dive: AI Search ─── */}
+      {/* ─── Feature 2: AI Search ─── */}
       <FiftyFifty
         imagePosition="left"
         label="AI-Powered Search"
@@ -92,7 +73,7 @@ export default function EcommerceSolutions() {
         primaryCta={{ label: "See AI Search in Action", href: "/contact-us" }}
       />
 
-      {/* ─── Feature Deep Dive: Checkout ─── */}
+      {/* ─── Feature 3: Checkout Optimization ─── */}
       <FiftyFifty
         imagePosition="right"
         label="Checkout Optimization"
@@ -109,23 +90,58 @@ export default function EcommerceSolutions() {
         primaryCta={{ label: "Boost Your Conversions", href: "/contact-us" }}
       />
 
-      {/* ─── Omnichannel Section ─── */}
-      <FullWidthMedia
-        type="feature"
+      {/* ─── Feature 4: Omnichannel Commerce ─── */}
+      <FiftyFifty
+        imagePosition="left"
         label="Omnichannel Commerce"
         title="Sell everywhere your customers are — from one platform"
         subtext="Manage your website, mobile app, physical stores, social commerce, and marketplace listings from a single unified dashboard. Inventory syncs in real-time, orders flow into one queue, and customers get a seamless experience regardless of where they shop."
         image={IMAGES.omnichannel}
-        showFeatures
-        features={[
-          { title: "Unified Inventory", subtext: "Real-time stock sync across all channels and warehouses" },
-          { title: "Centralized Orders", subtext: "Manage and fulfill orders from every channel in one place" },
-          { title: "Consistent Experience", subtext: "Seamless customer journey across every touchpoint" },
+        showPointer
+        pointers={[
+          { title: "Unified Inventory Sync", subtext: "Real-time stock synchronization across all channels, warehouses, and fulfillment nodes — no overselling, ever." },
+          { title: "Centralized Order Management", subtext: "Every order from every channel flows into a single queue with intelligent routing and automated fulfillment." },
+          { title: "Social Commerce Integration", subtext: "Sell directly on Instagram, Facebook, WhatsApp, and other social platforms with native checkout experiences." },
+          { title: "Marketplace Connectors", subtext: "List and manage products on Amazon, Flipkart, Myntra, and 20+ marketplaces from one catalog." },
         ]}
-        primaryCta={{ label: "Explore Channels", href: "/channels" }}
+        primaryCta={{ label: "Explore Channels", href: "/contact-us" }}
       />
 
-      {/* ─── How It Works: IndexFiftyFifty ─── */}
+      {/* ─── Feature 5: Analytics ─── */}
+      <FiftyFifty
+        imagePosition="right"
+        label="Commerce Analytics"
+        title="Data-driven decisions that accelerate growth"
+        subtext="Get a complete picture of your business performance with real-time analytics that cover every aspect of your commerce operations — from traffic sources to customer lifetime value."
+        image={IMAGES.analytics}
+        showPointer
+        pointers={[
+          { title: "Real-Time Sales Dashboard", subtext: "Monitor revenue, orders, AOV, and conversion rates as they happen — across all channels simultaneously." },
+          { title: "Customer Behavior Insights", subtext: "Understand how shoppers browse, search, and buy with heatmaps, session recordings, and funnel analysis." },
+          { title: "Marketing Attribution", subtext: "Track ROI across paid ads, organic search, social media, email, and affiliate channels with multi-touch attribution." },
+          { title: "Predictive Analytics", subtext: "AI-powered forecasting for demand planning, inventory optimization, and revenue projections." },
+        ]}
+        primaryCta={{ label: "See Analytics Demo", href: "/contact-us" }}
+      />
+
+      {/* ─── Feature 6: Headless Commerce ─── */}
+      <FiftyFifty
+        imagePosition="left"
+        label="Headless Commerce"
+        title="Build any experience on any device — with full control"
+        subtext="For brands that demand complete creative freedom, our headless commerce APIs provide the most flexible foundation in the industry. Use any frontend framework, deploy on any infrastructure, and still leverage the full power of our commerce backend."
+        image={IMAGES.headless}
+        showPointer
+        pointers={[
+          { title: "Battle-Tested APIs", subtext: "GraphQL and REST APIs serving millions of queries daily, deployed globally at the edge with no rate limits." },
+          { title: "Framework Agnostic", subtext: "Works with React, Next.js, Vue, Angular, Flutter, or any framework — pre-built SDKs for faster development." },
+          { title: "Commerce Components", subtext: "Pre-built cart, checkout, product display, and search components that work in any frontend stack." },
+          { title: "Global Edge Deployment", subtext: "CDN-optimized API responses with 300+ points of presence for sub-100ms response times worldwide." },
+        ]}
+        primaryCta={{ label: "View API Documentation", href: "/modular-api" }}
+      />
+
+      {/* ─── How It Works ─── */}
       <IndexFiftyFifty
         label="How It Works"
         title="From zero to live store in weeks, not months"
@@ -178,53 +194,19 @@ export default function EcommerceSolutions() {
         ]}
       />
 
-      {/* ─── Analytics Deep Dive ─── */}
-      <FiftyFifty
-        imagePosition="left"
-        label="Commerce Analytics"
-        title="Data-driven decisions that accelerate growth"
-        subtext="Get a complete picture of your business performance with real-time analytics that cover every aspect of your commerce operations — from traffic sources to customer lifetime value."
-        image={IMAGES.analytics}
-        showPointer
-        pointers={[
-          { title: "Real-Time Sales Dashboard", subtext: "Monitor revenue, orders, AOV, and conversion rates as they happen — across all channels simultaneously." },
-          { title: "Customer Behavior Insights", subtext: "Understand how shoppers browse, search, and buy with heatmaps, session recordings, and funnel analysis." },
-          { title: "Marketing Attribution", subtext: "Track ROI across paid ads, organic search, social media, email, and affiliate channels with multi-touch attribution." },
-          { title: "Predictive Analytics", subtext: "AI-powered forecasting for demand planning, inventory optimization, and revenue projections." },
-        ]}
-        primaryCta={{ label: "See Analytics Demo", href: "/contact-us" }}
-      />
-
-      {/* ─── Headless Commerce ─── */}
-      <FiftyFifty
-        imagePosition="right"
-        label="Headless Commerce"
-        title="Build any experience on any device — with full control"
-        subtext="For brands that demand complete creative freedom, our headless commerce APIs provide the most flexible foundation in the industry. Use any frontend framework, deploy on any infrastructure, and still leverage the full power of our commerce backend."
-        image={IMAGES.headless}
-        showPointer
-        pointers={[
-          { title: "Battle-Tested APIs", subtext: "GraphQL and REST APIs serving millions of queries daily, deployed globally at the edge with no rate limits." },
-          { title: "Framework Agnostic", subtext: "Works with React, Next.js, Vue, Angular, Flutter, or any framework — pre-built SDKs for faster development." },
-          { title: "Commerce Components", subtext: "Pre-built cart, checkout, product display, and search components that work in any frontend stack." },
-          { title: "Global Edge Deployment", subtext: "CDN-optimized API responses with 300+ points of presence for sub-100ms response times worldwide." },
-        ]}
-        primaryCta={{ label: "View API Documentation", href: "/modular-api" }}
-      />
-
-      {/* ─── Bento Grid: All Features ─── */}
+      {/* ─── Additional Capabilities Bento ─── */}
       <Bento
-        label="Everything You Need"
-        title="All the features your store needs, right out of the box"
+        label="More Built-In"
+        title="Enterprise capabilities that come standard"
         subtext="No plugins to install, no third-party integrations to maintain. Every feature is built-in, tested, and optimized for performance."
         grid="assymetric-horizontal"
         cards={[
-          { imageSize: "wide", image: IMAGES.checkout, subtitle: "World-Class Checkout", body: "Proven to convert 15% better than industry average with one-page flow, express payments, and smart recovery." },
-          { imageSize: "square", subtitle: "SEO & Marketing Tools", body: "Built-in SEO optimization, meta tag management, structured data, sitemaps, and marketing automation tools." },
-          { imageSize: "small", subtitle: "Multi-Language Support", body: "Translate your store into 50+ languages with AI-powered translation and locale-specific content management." },
-          { imageSize: "small", subtitle: "Product Recommendations", body: "AI-driven personalized recommendations that increase average order value by up to 35%." },
-          { imageSize: "square", subtitle: "Inventory Management", body: "Real-time stock tracking across all locations, automated reorder points, and multi-warehouse support." },
-          { imageSize: "wide", image: IMAGES.analytics, subtitle: "Advanced Analytics", body: "Comprehensive dashboards with real-time sales, customer insights, funnel analysis, and predictive forecasting." },
+          { imageSize: "wide", image: IMAGES.omnichannel, subtitle: "Multi-Market & Multi-Currency", body: "Sell globally with localized storefronts, multi-currency pricing, regional tax compliance, and language-specific content for every market." },
+          { imageSize: "square", subtitle: "SEO & Marketing Tools", body: "Built-in SEO optimization, meta tag management, structured data, sitemaps, and marketing automation tools that drive organic traffic." },
+          { imageSize: "small", subtitle: "Product Recommendations", body: "AI-driven personalized recommendations that increase average order value by up to 35% through cross-sell and upsell." },
+          { imageSize: "small", subtitle: "Enterprise Security", body: "PCI DSS Level 1 certified, SOC 2 compliant, with end-to-end encryption, DDoS protection, and automated fraud detection." },
+          { imageSize: "square", subtitle: "Inventory Management", body: "Real-time stock tracking across all locations, automated reorder points, and multi-warehouse support with intelligent allocation." },
+          { imageSize: "wide", image: IMAGES.analytics, subtitle: "Order Management System", body: "Intelligent order routing, split shipment handling, fulfillment orchestration, and real-time tracking across all channels." },
         ]}
       />
 
@@ -269,7 +251,7 @@ export default function EcommerceSolutions() {
         designation="VP Engineering, JioMart"
       />
 
-      {/* ─── Product Cards: Use Cases ─── */}
+      {/* ─── Use Cases ─── */}
       <ProductCards
         label="Built For Every Business"
         title="One platform, endless possibilities"
@@ -294,19 +276,6 @@ export default function EcommerceSolutions() {
             pointers: [{ text: "Multi-vendor onboarding" }, { text: "Automated commission splits" }, { text: "Vendor analytics dashboard" }, { text: "Dispute resolution tools" }],
             cta: { label: "Marketplace Platform", href: "/contact-us" },
           },
-        ]}
-      />
-
-      {/* ─── Why Choose Section ─── */}
-      <FeatureSplitSection
-        heading="Why leading brands choose Jio Commerce Platform"
-        features={[
-          { stepLabel: "Fastest Time to Market", body: "Launch your online store in weeks, not months. Pre-built templates, guided setup, and dedicated onboarding specialists get you selling faster than any other enterprise platform." },
-          { stepLabel: "Lowest Total Cost of Ownership", body: "Eliminate the need for multiple vendors, reduce integration complexity, and cut maintenance costs by up to 60% with an all-in-one platform that scales with you." },
-          { stepLabel: "Unlimited Scalability", body: "Handle flash sales with 100x traffic spikes, seasonal peaks, and rapid growth without worrying about infrastructure. Auto-scaling is built into every layer of the platform." },
-          { stepLabel: "Omnichannel by Design", body: "Seamlessly connect your online store with physical retail, marketplaces, social commerce, and conversational commerce channels — all from one unified backend." },
-          { stepLabel: "AI-Native Commerce", body: "From personalized search and recommendations to automated content generation and predictive analytics — AI is embedded in every feature, not bolted on." },
-          { stepLabel: "Indian Market Expertise", body: "Purpose-built for India's unique commerce landscape — UPI-first payments, vernacular language support, hyperlocal delivery, and compliance with Indian regulations." },
         ]}
       />
 
