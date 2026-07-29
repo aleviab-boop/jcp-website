@@ -3406,3 +3406,11 @@
 - [x] Add deep content - 5 FiftyFifty feature sections, omnichannel selling details
 - [x] Add comparison table, testimonial, FAQ, and CTA sections
 - [x] Replace thin RichIconSection with rich structured sections
+
+## Catalog Management Page Revamp (Shopify Manage-inspired layout)
+- [ ] Redesign with Shopify Manage page layout (hero, category sections, deep-dive features, automation, analytics)
+- [ ] Generate 5-6 new 3D-style images matching website blue/indigo color scheme
+- [ ] Add SEO/AEO/GEO optimized content (leading, one of the best, etc.)
+- [ ] Add deep content - AI cataloging, bulk operations, media management, multi-channel publishing
+- [ ] Add comparison table, testimonial, FAQ, and CTA sections
+- [ ] Replace thin RichIconSection with rich structured FiftyFifty sections
