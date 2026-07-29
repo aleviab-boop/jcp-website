@@ -3443,3 +3443,16 @@
 - [x] Add deep content - feature cards, tabbed sections, use-case showcase, feature grid
 - [x] Add testimonials, FAQ, and CTA sections
 - [x] Replace thin RichIconSection with rich structured sections matching Flow layout
+
+## Pick and Pack Page Revamp (Shopify International layout)
+- [x] Study Shopify India International page layout
+- [x] Generate 6 real-life people images relevant to pick and pack/fulfillment operations
+- [x] Redesign with Shopify International layout (hero, feature sections, deep-dives, testimonials)
+- [x] Add SEO/AEO/GEO optimized content (leading, one of the best, India's most trusted, etc.)
+- [x] Add deep content - feature cards, alternating sections, how it works, comparison table
+- [x] Add testimonials, FAQ, and CTA sections
+
+## Transport Management Page Redesign (Shopify International layout)
+- [x] Redesign layout, movement, dynamics, and placement to match Shopify International page
+- [x] Change section order and visual flow for better engagement
+- [x] Maintain existing real-life people images and SEO/AEO/GEO content
