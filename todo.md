@@ -3456,3 +3456,9 @@
 - [x] Redesign layout, movement, dynamics, and placement to match Shopify International page
 - [x] Change section order and visual flow for better engagement
 - [x] Maintain existing real-life people images and SEO/AEO/GEO content
+
+## Pick and Pack Page Redesign (match Shopify International exact layout)
+- [x] Study Shopify International page structure in detail (section order, visual flow)
+- [x] Redesign Pick and Pack to match Shopify International placement, design, structure and layout
+- [x] Make it visually distinct from Transport Management page
+- [x] Use different section components and ordering than TMS
