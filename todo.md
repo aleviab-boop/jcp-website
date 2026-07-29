@@ -3430,3 +3430,8 @@
 - [x] Add deep content - 5 FiftyFifty feature sections, 4-step workflow, Bento grid
 - [x] Add Comparison table, testimonial, FAQ, and CTA banner
 - [x] Replace thin RichIconSection with rich structured sections
+
+## Warehouse Management Page Redesign v2 (Match Shopify Flow exactly)
+- [x] Study Shopify Flow page layout in detail (exact section order, visual patterns)
+- [x] Redesign page to match Flow's layout: ProductCards, FeatureSplitSection accordion, dark FullWidthText, alternating FiftyFifty
+- [x] Change placement and design to closely mirror the Flow page structure
