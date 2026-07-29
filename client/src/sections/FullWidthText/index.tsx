@@ -24,7 +24,7 @@ export function FullWidthText({
   const vPad = device === 'mobile' ? 40 : 80;
 
   return (
-    <section style={{ paddingTop: vPad, paddingBottom: vPad, fontFamily: JIO_FONT }}>
+    <section style={{ paddingTop: vPad, paddingBottom: vPad, fontFamily: JIO_FONT, background: onDarkBg ? '#0a0a0a' : 'transparent' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`flex flex-col ${itemsAlign} ${textAlign} max-w-3xl ${alignment === 'center' ? 'mx-auto' : ''}`}>
           {showLabel && label && (
