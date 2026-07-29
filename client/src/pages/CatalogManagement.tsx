@@ -2,12 +2,12 @@ import SiteLayout from "@/components/SiteLayout";
 import { Hero, FiftyFifty, IndexFiftyFifty, Metrics, Bento, Comparison, Quote, FAQ, Banner } from "@/sections";
 
 const IMAGES = {
-  hero: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-hero-LQFS3JuDYHj8QCPtdJZ9HQ.webp",
-  aiCataloging: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-ai-cataloging-8VnXGxnn4QVoFn93LzoVCK.webp",
-  bulkOperations: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-bulk-operations-TZwGhcqQs5f9mh9xzhkfJQ.webp",
-  mediaManagement: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-media-management-HKWFfcsEKY3aPsasuuEo2D.webp",
-  multichannel: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-multichannel-eZEzJE3s6BxTAQq6V9hrV6.webp",
-  seoOptimization: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-seo-optimization-KV35WAV5nn6aWyJWZXArzq.webp",
+  hero: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-hero-v2-hArkHWm7AaPBLceWPUxiJN.webp",
+  aiCataloging: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-ai-v2-42WpTZ6QeCuRz3GvGnykQd.webp",
+  bulkOperations: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-bulk-v2-oWdWb2KjN2MwgKFxA4vJTq.webp",
+  mediaManagement: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-media-v2-aDgQENzTpaEyTaJkhfdoyL.webp",
+  multichannel: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-multichannel-v2-9TCM45BvKap2skeMn3xdv6.webp",
+  seoOptimization: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-seo-v2-9Kwtw8pjVKjJcMm8dD53WQ.webp",
 };
 
 export default function CatalogManagement() {
