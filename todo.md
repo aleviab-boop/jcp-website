@@ -3483,3 +3483,12 @@
 - [x] Make layout visually distinct from other revamped pages
 - [x] Ensure NO repetitive images across the page (14 unique images, each used once)
 - [x] Add FAQ and CTA sections
+
+## Commerce Co-pilot Page Revamp (Shopify Marketing Automation Tools layout)
+- [x] Study Shopify India Marketing Automation Tools page layout (section order, visual flow, placement)
+- [x] Generate 13 unique real-life people images relevant to AI copilot/commerce assistant
+- [x] Redesign with Shopify Marketing Automation Tools layout (Hero, Metrics, ProductCards, FiftyFifty, Bento, FullWidthText, IndexFiftyFifty, Accordion, Quote, FAQ, Banner)
+- [x] Add SEO/AEO/GEO optimized content
+- [x] Make layout visually distinct from other revamped pages
+- [x] Ensure NO repetitive images across the page (13 unique images, each used exactly once)
+- [x] Add FAQ and CTA sections
