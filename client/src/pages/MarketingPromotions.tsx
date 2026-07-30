@@ -24,6 +24,13 @@ const IMAGES = {
   flashSale: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-flash-sale-8pUncPr37HLLCE4Ea3vzbc.webp",
   loyaltyProgram: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-loyalty-program-equDPTrADadzWX3Gjp3WcC.webp",
   discountCodes: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-discount-codes-fk7gpan8o4nV4GKuivs3zr.webp",
+  instagramShopping: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-instagram-shopping-XHRCvj8DiJz2wHbFdDAX9c.webp",
+  facebookStorefront: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-facebook-storefront-6MbBXCUn5dDXyP96GfBAWc.webp",
+  cartRecovery: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-cart-recovery-m7CzhyesK26dtKkvHJbKnz.webp",
+  welcomeSeries: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-welcome-series-Ww9zhnWcpbLjRZ7sNJsSW8.webp",
+  roiAnalytics: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-roi-analytics-GdsVBoYA3PvbTBCYVkJysZ.webp",
+  socialDashboard: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-social-dashboard-KnPsejfuH9cJbuJ5tcYwFx.webp",
+  winbackCampaign: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-winback-campaign-nSmkvay7uRURUTudTqDYg2.webp",
 };
 
 export default function MarketingPromotions() {
@@ -65,9 +72,9 @@ export default function MarketingPromotions() {
         subtext="Sell on India's most popular social platforms, build brand loyalty, and manage all your social commerce from JioCommerce."
         image={IMAGES.socialCommerce}
         cards={[
-          { image: IMAGES.socialCommerce, heading: "Instagram Shopping", body: "Tag products in posts, stories, and reels. Let customers buy without leaving the app." },
+          { image: IMAGES.instagramShopping, heading: "Instagram Shopping", body: "Tag products in posts, stories, and reels. Let customers buy without leaving the app." },
           { image: IMAGES.whatsappCommerce, heading: "WhatsApp Commerce", body: "Send catalogs, process orders, and provide support — all within India's favorite messaging app." },
-          { image: IMAGES.discountCodes, heading: "Facebook Shops", body: "Create a full storefront on Facebook with synchronized inventory and automated order management." },
+          { image: IMAGES.facebookStorefront, heading: "Facebook Shops", body: "Create a full storefront on Facebook with synchronized inventory and automated order management." },
         ]}
       />
 
@@ -77,7 +84,7 @@ export default function MarketingPromotions() {
         label="UNIFIED SOCIAL DASHBOARD"
         title="All your social channels in one place"
         subtext="Manage product catalogs, track engagement, fulfill orders, and measure channel performance across every social platform from a single JioCommerce dashboard. No switching between apps."
-        image={IMAGES.whatsappCommerce}
+        image={IMAGES.socialDashboard}
         showPointer
         pointers={[
           { title: "One-click product sync", subtext: "Push your entire catalog to Instagram, Facebook, and WhatsApp simultaneously." },
@@ -96,9 +103,9 @@ export default function MarketingPromotions() {
         subtext="Set up intelligent automation workflows that nurture leads, recover abandoned carts, and drive repeat purchases without manual effort."
         image={IMAGES.emailAutomation}
         cards={[
-          { image: IMAGES.emailAutomation, heading: "Cart Recovery", body: "Automated multi-step sequences via email, SMS, and WhatsApp recover up to 45% of abandoned carts." },
-          { image: IMAGES.loyaltyProgram, heading: "Welcome Series", body: "Convert first-time visitors into loyal customers with personalized onboarding journeys." },
-          { image: IMAGES.flashSale, heading: "Win-Back Campaigns", body: "Re-engage dormant customers with AI-timed offers based on their purchase history and preferences." },
+          { image: IMAGES.cartRecovery, heading: "Cart Recovery", body: "Automated multi-step sequences via email, SMS, and WhatsApp recover up to 45% of abandoned carts." },
+          { image: IMAGES.welcomeSeries, heading: "Welcome Series", body: "Convert first-time visitors into loyal customers with personalized onboarding journeys." },
+          { image: IMAGES.winbackCampaign, heading: "Win-Back Campaigns", body: "Re-engage dormant customers with AI-timed offers based on their purchase history and preferences." },
         ]}
       />
 
@@ -176,7 +183,7 @@ export default function MarketingPromotions() {
         label="MARKETING ANALYTICS"
         title="Measure what matters. Optimize what works."
         subtext="Full-funnel analytics with revenue attribution across every channel. Know exactly which campaigns, creatives, and audiences are driving your growth — and double down on what works."
-        image={IMAGES.analytics}
+        image={IMAGES.roiAnalytics}
         showPointer
         pointers={[
           { title: "Multi-touch attribution", subtext: "Understand the full customer journey across channels, not just last-click." },
