@@ -3462,3 +3462,11 @@
 - [x] Redesign Pick and Pack to match Shopify International placement, design, structure and layout
 - [x] Make it visually distinct from Transport Management page
 - [x] Use different section components and ordering than TMS
+
+## Marketing & Promotions Page Revamp (Shopify Channels layout)
+- [x] Study Shopify India Channels page layout (section order, visual flow, placement)
+- [x] Generate 6 real-life people images relevant to marketing/promotions operations
+- [x] Redesign with Shopify Channels layout (hero, channel cards, feature sections, testimonial)
+- [x] Add SEO/AEO/GEO optimized content
+- [x] Make layout visually distinct from Transport Management and Pick and Pack pages
+- [x] Add FAQ and CTA sections
