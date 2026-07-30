@@ -3474,3 +3474,12 @@
 ## Marketing & Promotions - Fix Repetitive Images
 - [x] Generate 5 unique images (WhatsApp Commerce, Email Automation, Flash Sale, Loyalty Program, Discount Codes)
 - [x] Replace repeated image URLs with distinct images per section
+
+## AI for Commerce Page Revamp (Shopify Enterprise layout)
+- [x] Study Shopify India Enterprise page layout (section order, visual flow, placement)
+- [x] Generate 14 unique real-life people images relevant to AI/commerce operations
+- [x] Redesign with Shopify Enterprise layout (hero, metrics, 3-col cards, FiftyFifty, Bento, IconBanners, IndexFiftyFifty, Accordion, Comparison, Quote, FAQ, Banner)
+- [x] Add SEO/AEO/GEO optimized content
+- [x] Make layout visually distinct from other revamped pages
+- [x] Ensure NO repetitive images across the page (14 unique images, each used once)
+- [x] Add FAQ and CTA sections
