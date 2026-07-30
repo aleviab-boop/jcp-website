@@ -3470,3 +3470,7 @@
 - [x] Add SEO/AEO/GEO optimized content
 - [x] Make layout visually distinct from Transport Management and Pick and Pack pages
 - [x] Add FAQ and CTA sections
+
+## Marketing & Promotions - Fix Repetitive Images
+- [x] Generate 5 unique images (WhatsApp Commerce, Email Automation, Flash Sale, Loyalty Program, Discount Codes)
+- [x] Replace repeated image URLs with distinct images per section

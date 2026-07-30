@@ -19,6 +19,11 @@ const IMAGES = {
   analytics: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-analytics-QN8o6aqYVYKxRJTLQeMydF.webp",
   promotions: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-promotions-GnmXqYFBPN7Aw973N4Ui5S.webp",
   seo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-seo-MaVB2V5MMk87p4hjvHMtKX.webp",
+  whatsappCommerce: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-whatsapp-commerce-JhGxg9gwsKyx4MFa36txkb.webp",
+  emailAutomation: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-email-automation-dCxg8BoigoHwcpC4T7E3WA.webp",
+  flashSale: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-flash-sale-8pUncPr37HLLCE4Ea3vzbc.webp",
+  loyaltyProgram: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-loyalty-program-equDPTrADadzWX3Gjp3WcC.webp",
+  discountCodes: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-discount-codes-fk7gpan8o4nV4GKuivs3zr.webp",
 };
 
 export default function MarketingPromotions() {
@@ -60,9 +65,9 @@ export default function MarketingPromotions() {
         subtext="Sell on India's most popular social platforms, build brand loyalty, and manage all your social commerce from JioCommerce."
         image={IMAGES.socialCommerce}
         cards={[
-          { heading: "Instagram Shopping", body: "Tag products in posts, stories, and reels. Let customers buy without leaving the app." },
-          { heading: "WhatsApp Commerce", body: "Send catalogs, process orders, and provide support — all within India's favorite messaging app." },
-          { heading: "Facebook Shops", body: "Create a full storefront on Facebook with synchronized inventory and automated order management." },
+          { image: IMAGES.socialCommerce, heading: "Instagram Shopping", body: "Tag products in posts, stories, and reels. Let customers buy without leaving the app." },
+          { image: IMAGES.whatsappCommerce, heading: "WhatsApp Commerce", body: "Send catalogs, process orders, and provide support — all within India's favorite messaging app." },
+          { image: IMAGES.discountCodes, heading: "Facebook Shops", body: "Create a full storefront on Facebook with synchronized inventory and automated order management." },
         ]}
       />
 
@@ -72,7 +77,7 @@ export default function MarketingPromotions() {
         label="UNIFIED SOCIAL DASHBOARD"
         title="All your social channels in one place"
         subtext="Manage product catalogs, track engagement, fulfill orders, and measure channel performance across every social platform from a single JioCommerce dashboard. No switching between apps."
-        image={IMAGES.socialCommerce}
+        image={IMAGES.whatsappCommerce}
         showPointer
         pointers={[
           { title: "One-click product sync", subtext: "Push your entire catalog to Instagram, Facebook, and WhatsApp simultaneously." },
@@ -89,11 +94,11 @@ export default function MarketingPromotions() {
         label="EMAIL & AUTOMATION"
         title="From browse to buy — automatically"
         subtext="Set up intelligent automation workflows that nurture leads, recover abandoned carts, and drive repeat purchases without manual effort."
-        image={IMAGES.campaignAutomation}
+        image={IMAGES.emailAutomation}
         cards={[
-          { image: IMAGES.campaignAutomation, heading: "Cart Recovery", body: "Automated multi-step sequences via email, SMS, and WhatsApp recover up to 45% of abandoned carts." },
-          { image: IMAGES.analytics, heading: "Welcome Series", body: "Convert first-time visitors into loyal customers with personalized onboarding journeys." },
-          { image: IMAGES.promotions, heading: "Win-Back Campaigns", body: "Re-engage dormant customers with AI-timed offers based on their purchase history and preferences." },
+          { image: IMAGES.emailAutomation, heading: "Cart Recovery", body: "Automated multi-step sequences via email, SMS, and WhatsApp recover up to 45% of abandoned carts." },
+          { image: IMAGES.loyaltyProgram, heading: "Welcome Series", body: "Convert first-time visitors into loyal customers with personalized onboarding journeys." },
+          { image: IMAGES.flashSale, heading: "Win-Back Campaigns", body: "Re-engage dormant customers with AI-timed offers based on their purchase history and preferences." },
         ]}
       />
 
@@ -141,7 +146,7 @@ export default function MarketingPromotions() {
           {
             title: "Discount Codes & Coupons",
             body: "Generate unique or bulk discount codes with advanced rules — minimum order, specific products, first-time buyers, or VIP tiers.",
-            image: IMAGES.promotions,
+            image: IMAGES.discountCodes,
             showImage: true,
             pointers: [{ text: "Percentage & flat discounts" }, { text: "Auto-apply at checkout" }, { text: "Usage limits & expiry" }],
             cta: { label: "Create Discount", href: "/contact-us" },
@@ -149,7 +154,7 @@ export default function MarketingPromotions() {
           {
             title: "Flash Sales & Timers",
             body: "Create urgency with countdown timers, limited-stock alerts, and time-bound offers that drive immediate action.",
-            image: IMAGES.promotions,
+            image: IMAGES.flashSale,
             showImage: true,
             pointers: [{ text: "Countdown widgets" }, { text: "Stock scarcity alerts" }, { text: "Scheduled activation" }],
             cta: { label: "Set Up Flash Sale", href: "/contact-us" },
@@ -157,7 +162,7 @@ export default function MarketingPromotions() {
           {
             title: "Loyalty & Rewards",
             body: "Build a points-based loyalty program that rewards purchases, referrals, reviews, and social shares.",
-            image: IMAGES.promotions,
+            image: IMAGES.loyaltyProgram,
             showImage: true,
             pointers: [{ text: "Points per purchase" }, { text: "Referral bonuses" }, { text: "Tier-based rewards" }],
             cta: { label: "Launch Loyalty Program", href: "/contact-us" },
