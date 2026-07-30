@@ -30,7 +30,7 @@ const IMAGES = {
   welcomeSeries: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-welcome-series-Ww9zhnWcpbLjRZ7sNJsSW8.webp",
   roiAnalytics: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-roi-analytics-GdsVBoYA3PvbTBCYVkJysZ.webp",
   socialDashboard: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-social-dashboard-KnPsejfuH9cJbuJ5tcYwFx.webp",
-  winbackCampaign: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-winback-campaign-nSmkvay7uRURUTudTqDYg2.webp",
+  winbackCampaign: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/mktg-winback-campaign-v2-SdxdEgSosRUeXBcL27bBHD.webp",
 };
 
 export default function MarketingPromotions() {
