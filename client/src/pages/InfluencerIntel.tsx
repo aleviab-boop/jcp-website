@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Search, TrendingUp, BarChart3, Users, Zap, Shield, FileText, CreditCard, Eye, MessageSquare, Star, ArrowRight, Sparkles, Menu, X } from "lucide-react";
+import { Search, TrendingUp, BarChart3, Users, Zap, Shield, CreditCard, Eye, MessageSquare, Star, ArrowRight, Sparkles } from "lucide-react";
+import SiteLayout from "@/components/SiteLayout";
 
 // ─── Design Tokens (matching live lander) ────────────────────────────────────
 const COLORS = {
@@ -61,50 +62,7 @@ function useFadeIn() {
   return { ref, className: `transition-all duration-700 ease-out ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}` };
 }
 
-// ─── Navigation ──────────────────────────────────────────────────────────────
-function Navigation() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${scrolled ? "bg-white/95 backdrop-blur-md shadow-sm" : "bg-white/80 backdrop-blur-sm"}`} style={{ borderBottom: `1px solid ${COLORS.line}` }}>
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="text-xl font-extrabold tracking-tight" style={{ color: COLORS.ink }}>Influencer Intel</span>
-        </div>
-        <div className="hidden md:flex items-center gap-8">
-          <a href="#features" className="text-sm font-medium hover:opacity-70 transition" style={{ color: COLORS.ink2 }}>Features</a>
-          <a href="#database" className="text-sm font-medium hover:opacity-70 transition" style={{ color: COLORS.ink2 }}>Database</a>
-          <a href="#how-it-works" className="text-sm font-medium hover:opacity-70 transition" style={{ color: COLORS.ink2 }}>How it works</a>
-          <a href={`${PLATFORM_URL}/pricing`} target="_blank" rel="noopener" className="text-sm font-medium hover:opacity-70 transition" style={{ color: COLORS.ink2 }}>Pricing</a>
-        </div>
-        <div className="hidden md:flex items-center gap-3">
-          <a href={PLATFORM_URL} target="_blank" rel="noopener" className="text-sm font-medium px-4 py-2 rounded-full hover:bg-gray-100 transition" style={{ color: COLORS.ink }}>Log in</a>
-          <a href={PLATFORM_URL} target="_blank" rel="noopener" className="text-sm font-semibold px-5 py-2.5 rounded-full text-black hover:scale-[1.02] transition-transform" style={{ background: COLORS.yellow }}>Book a demo</a>
-        </div>
-        <button className="md:hidden p-2" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu">
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-      {mobileOpen && (
-        <div className="md:hidden bg-white border-t px-6 py-4 space-y-3" style={{ borderColor: COLORS.line }}>
-          <a href="#features" className="block text-sm font-medium py-2" style={{ color: COLORS.ink2 }}>Features</a>
-          <a href="#database" className="block text-sm font-medium py-2" style={{ color: COLORS.ink2 }}>Database</a>
-          <a href="#how-it-works" className="block text-sm font-medium py-2" style={{ color: COLORS.ink2 }}>How it works</a>
-          <a href={`${PLATFORM_URL}/pricing`} target="_blank" rel="noopener" className="block text-sm font-medium py-2" style={{ color: COLORS.ink2 }}>Pricing</a>
-          <hr style={{ borderColor: COLORS.line }} />
-          <a href={PLATFORM_URL} target="_blank" rel="noopener" className="block text-sm font-semibold text-center py-3 rounded-full text-black" style={{ background: COLORS.yellow }}>Book a demo</a>
-        </div>
-      )}
-    </nav>
-  );
-}
 
 // ─── Hero Section ────────────────────────────────────────────────────────────
 function HeroSection() {
@@ -134,7 +92,7 @@ function HeroSection() {
   }, [displayText, isTyping, placeholderIdx]);
 
   return (
-    <section className="pt-24 md:pt-32 pb-8 md:pb-12" style={{ background: COLORS.bgGradient }}>
+    <section className="pt-12 md:pt-20 pb-8 md:pb-12" style={{ background: COLORS.bgGradient }}>
       <div className="max-w-[900px] mx-auto px-6 md:px-12 text-center">
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-8" style={{ background: COLORS.violetLight, color: COLORS.violet }}>
@@ -562,68 +520,24 @@ function FinalCTA() {
   );
 }
 
-// ─── Footer ──────────────────────────────────────────────────────────────────
-function Footer() {
-  const productLinks = ["Influencer Database", "Campaign Management", "Comment to DM", "Competitor Analysis", "Search", "Payouts", "Authenticity Score", "ER Calculator"];
-  const companyLinks = ["Influencer directories", "Case studies", "Team", "Contact", "Privacy Policy", "Terms"];
 
-  return (
-    <footer className="border-t py-12" style={{ borderColor: COLORS.line, background: "white" }}>
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
-          <div>
-            <p className="text-lg font-extrabold mb-3" style={{ color: COLORS.ink }}>Influencer Intel</p>
-            <p className="text-sm mb-4" style={{ color: COLORS.ink2 }}>India's AI-native InfluencerOS. Discover, Predict, Monitor.</p>
-            <div className="flex gap-4">
-              <a href="#" className="text-sm hover:underline" style={{ color: COLORS.ink2 }}>Instagram</a>
-              <a href="#" className="text-sm hover:underline" style={{ color: COLORS.ink2 }}>LinkedIn</a>
-            </div>
-          </div>
-          <div>
-            <p className="text-sm font-semibold mb-3" style={{ color: COLORS.ink }}>Product</p>
-            <ul className="space-y-2">
-              {productLinks.map((link) => (
-                <li key={link}><a href={PLATFORM_URL} target="_blank" rel="noopener" className="text-sm hover:underline" style={{ color: COLORS.ink2 }}>{link}</a></li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="text-sm font-semibold mb-3" style={{ color: COLORS.ink }}>Company</p>
-            <ul className="space-y-2">
-              {companyLinks.map((link) => (
-                <li key={link}><a href={PLATFORM_URL} target="_blank" rel="noopener" className="text-sm hover:underline" style={{ color: COLORS.ink2 }}>{link}</a></li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="border-t pt-6 flex flex-col md:flex-row justify-between items-center gap-4" style={{ borderColor: COLORS.line }}>
-          <p className="text-xs" style={{ color: COLORS.ink2 }}>&copy; 2026 Influencer Intel. All rights reserved.</p>
-          <div className="flex gap-4 text-xs" style={{ color: COLORS.ink2 }}>
-            <a href="#" className="hover:underline">Terms of Service</a>
-            <a href="#" className="hover:underline">Privacy Policy</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-}
 
 // ─── Main Page ───────────────────────────────────────────────────────────────
 export default function InfluencerIntel() {
   return (
-    <div className="min-h-screen bg-white" style={{ fontFamily: "'Inter', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" }}>
-      <Navigation />
-      <HeroSection />
-      <TrustBar />
-      <PlatformOverview />
-      <DatabaseSection />
-      <FeatureGrid />
-      <TrendingSection />
-      <HowItWorks />
-      <BuiltForTeams />
-      <FAQSection />
-      <FinalCTA />
-      <Footer />
-    </div>
+    <SiteLayout>
+      <div style={{ fontFamily: "'Inter', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" }}>
+        <HeroSection />
+        <TrustBar />
+        <PlatformOverview />
+        <DatabaseSection />
+        <FeatureGrid />
+        <TrendingSection />
+        <HowItWorks />
+        <BuiltForTeams />
+        <FAQSection />
+        <FinalCTA />
+      </div>
+    </SiteLayout>
   );
 }

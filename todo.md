@@ -3508,3 +3508,10 @@
 - [x] Add new TrendingSection with actual trending page screenshot
 - [x] Update all 4 Platform Overview tabs to use real screenshots (Database, Campaign, Competitor, AI Content)
 - [x] TypeScript 0 errors, all images rendering correctly
+
+## Influencer Intel - Convert to JCP Landing Page (not standalone platform)
+- [x] Remove custom Navigation component (use JCP site nav instead)
+- [x] Remove custom Footer component (use JCP site footer instead)
+- [x] Wrap page in JCP SiteLayout so it uses the main site header/footer
+- [x] Adjust hero section padding to account for JCP site header
+- [x] Verify page renders correctly within JCP site layout
