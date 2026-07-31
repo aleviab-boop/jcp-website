@@ -55,6 +55,7 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Agentic Commerce", href: "/platform/agentic-commerce", description: "Autonomous AI agents in production", icon: <Bot className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
       { label: "Commerce Co-Pilot", href: "/co-pilot", description: "AI assistant for commerce teams", icon: <Cpu className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
       { label: "Abandoned Cart Recovery", href: "/abandoned-cart", description: "Re-engage lost shoppers", icon: <ShoppingBag className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
+      { label: "Influencer Intel", href: "/influencer-intel", description: "Discover, predict & manage influencer campaigns", icon: <Users className="w-4 h-4" />, domain: "growth", domainLabel: "Growth" } as any,
     ],
   },
   {
