@@ -3492,3 +3492,11 @@
 - [x] Make layout visually distinct from other revamped pages
 - [x] Ensure NO repetitive images across the page (13 unique images, each used exactly once)
 - [x] Add FAQ and CTA sections
+
+## Influencer Intel Landing Page
+- [x] Generate product mockup screenshots for hero and feature sections (4 unique images)
+- [x] Build landing page with Shopify Checkout-inspired design (minimal, high-contrast, big bold type)
+- [x] Include all 10 sections: Nav, Hero, Trust bar, Feature pillars, Spotlight, How it works, Built for teams, Feature grid, CTA, Footer
+- [x] Add SEO meta tags and structured content
+- [x] Add route at /influencer-intel
+- [x] Ensure unique images throughout (no repetition) + workflow diagram

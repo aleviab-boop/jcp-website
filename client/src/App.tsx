@@ -83,6 +83,9 @@ const CaseStudyTira = lazy(() => import("./pages/CaseStudyTira"));
 const CaseStudyAjio = lazy(() => import("./pages/CaseStudyAjio"));
 const CaseStudyNetmeds = lazy(() => import("./pages/CaseStudyNetmeds"));
 
+// Influencer Intel
+const InfluencerIntel = lazy(() => import("./pages/InfluencerIntel"));
+
 // Legal
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
@@ -304,6 +307,7 @@ function Router() {
           <Route path="/admin" component={AdminDashboard} />
           <Route path="/admin/approval" component={ApprovalWorkflow} />
           <Route path="/unsubscribe" component={Unsubscribe} />
+          <Route path="/influencer-intel" component={InfluencerIntel} />
           <Route path="/privacy-policy" component={PrivacyPolicy} />
           <Route path="/privacy" component={PrivacyPolicy} />
           <Route path="/terms" component={TermsAndConditions} />
