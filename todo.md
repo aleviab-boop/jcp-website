@@ -3536,3 +3536,11 @@
 - [x] Improve feature grid cards - less cluttered, better spacing and hierarchy
 - [x] Add glossy/shimmer finish across the entire page (Shopify-style polish)
 - [x] Add subtle glass-morphism effects, shimmer animations, and refined shadows
+
+## Influencer Intel - Replace Repeated Images with Real-Life People
+- [x] Replace repeated IMAGES.discover (used 3x) - keep in Platform Overview, replace in Hero and HowItWorks
+- [x] Replace repeated IMAGES.campaign (used 2x) - keep in Platform Overview, replace in HowItWorks
+- [x] Replace repeated IMAGES.competitor (used 2x) - keep in Platform Overview, replace in HowItWorks
+- [x] Replace repeated IMAGES.contentIdeas (used 2x) - keep in Platform Overview, replace in HowItWorks
+- [x] Replace repeated IMAGES.trending (used 2x) - keep in Trending section, replace in HowItWorks
+- [x] Use real-life people/influencer images for Hero and HowItWorks sections

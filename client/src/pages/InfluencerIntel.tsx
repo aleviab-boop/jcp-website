@@ -25,6 +25,13 @@ const IMAGES = {
   competitor: "/manus-storage/ii-actual-competitor_08c6343e.webp",
   contentIdeas: "/manus-storage/ii-actual-content_c4ef6299.webp",
   trending: "/manus-storage/ii-actual-trending_0f441161.webp",
+  // Real-life people images
+  heroInfluencer: "/manus-storage/ii-hero-influencer_46fe5599.jpg",
+  brandCollab: "/manus-storage/ii-brand-collab_2dacf15a.jpg",
+  contentCreator: "/manus-storage/ii-content-creator_17fa6dd4.jpg",
+  marketingTeam: "/manus-storage/ii-marketing-team_bca016bc.jpg",
+  socialTrends: "/manus-storage/ii-social-trends_1a096800.jpg",
+  beautyCreator: "/manus-storage/ii-beauty-creator_cae6dd37.jpg",
 };
 
 const PLATFORM_URL = "https://influencer-intel-platform.vercel.app";
@@ -118,9 +125,10 @@ function HeroSection() {
             <div className="absolute inset-4 rounded-3xl blur-2xl opacity-30" style={{ background: `linear-gradient(135deg, ${COLORS.violet}40, #7C3AED30)` }} />
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/50 backdrop-blur-sm" style={{ boxShadow: "0 25px 50px -12px rgba(90, 49, 244, 0.15), 0 0 0 1px rgba(255,255,255,0.8) inset" }}>
               <img
-                src={IMAGES.discover}
-                alt="Creator database with AI-powered search"
-                className="w-full h-auto"
+                src={IMAGES.heroInfluencer}
+                alt="Content creator with professional ring light setup"
+                className="w-full h-auto object-cover"
+                style={{ aspectRatio: '16/10' }}
                 loading="eager"
               />
               {/* Glossy overlay */}
@@ -454,11 +462,11 @@ function HowItWorks() {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const slides = [
-    { image: IMAGES.discover, label: "Step 1", title: "Discover Creators", description: "Search 8,500+ scored creators with AI-powered filters" },
-    { image: IMAGES.campaign, label: "Step 2", title: "Run Campaigns", description: "Automate outreach, approvals, and recruitment pipelines" },
-    { image: IMAGES.contentIdeas, label: "Step 3", title: "Generate Content Briefs", description: "AI creates scene-by-scene scripts tailored to each creator" },
-    { image: IMAGES.competitor, label: "Step 4", title: "Analyze Competition", description: "Track creator overlaps and share of voice vs competitors" },
-    { image: IMAGES.trending, label: "Step 5", title: "Monitor Trends", description: "Stay ahead with real-time Google Trends and viral moments" },
+    { image: IMAGES.brandCollab, label: "Step 1", title: "Discover Creators", description: "Search 8,500+ scored creators with AI-powered filters" },
+    { image: IMAGES.marketingTeam, label: "Step 2", title: "Run Campaigns", description: "Automate outreach, approvals, and recruitment pipelines" },
+    { image: IMAGES.contentCreator, label: "Step 3", title: "Generate Content Briefs", description: "AI creates scene-by-scene scripts tailored to each creator" },
+    { image: IMAGES.socialTrends, label: "Step 4", title: "Analyze Competition", description: "Track creator overlaps and share of voice vs competitors" },
+    { image: IMAGES.beautyCreator, label: "Step 5", title: "Monitor Trends", description: "Stay ahead with real-time Google Trends and viral moments" },
   ];
 
   useEffect(() => {
