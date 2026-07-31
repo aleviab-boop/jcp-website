@@ -16,12 +16,14 @@ const COLORS = {
   coral: "#FF5252",
 };
 
-// ─── Image Assets ────────────────────────────────────────────────────────────
+// ─── Image Assets (Actual Platform Screenshots) ─────────────────────────────
 const IMAGES = {
-  heroDashboard: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-hero-dashboard-7GHg5hec3uq5Sy3ontAZR5.webp",
-  discover: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-discover-search-mHJdyJU6wrxZySQD5Vzf8W.webp",
-  predict: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-predict-engine-DoKGPBLTuKmm4pgKBR524S.webp",
-  campaign: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-campaign-dashboard-3J4dChPXFPeGJuHw7b8ahg.webp",
+  heroDashboard: "/manus-storage/ii-actual-search_556d6d4f.webp",
+  discover: "/manus-storage/ii-actual-database_f42d7c94.webp",
+  campaign: "/manus-storage/ii-actual-campaign_d9b5823a.webp",
+  competitor: "/manus-storage/ii-actual-competitor_08c6343e.webp",
+  contentIdeas: "/manus-storage/ii-actual-content_c4ef6299.webp",
+  trending: "/manus-storage/ii-actual-trending_0f441161.webp",
   workflow: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/influencer-intel-workflow-v2_1_-4eqQMJDMtmXCGxPjnJmQYW.webp",
 };
 
@@ -238,48 +240,19 @@ function PlatformOverview() {
   const tabContent = [
     // Database tab
     <div key={0} className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
-      <img src={IMAGES.discover} alt="Influencer Intel — Creator database with AI-powered search" className="w-full h-auto" loading="lazy" />
+      <img src={IMAGES.discover} alt="Influencer Intel — Creator database with 8,520+ indexed and scored Indian creators" className="w-full h-auto" loading="lazy" />
     </div>,
     // Campaign tab
     <div key={1} className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
-      <img src={IMAGES.campaign} alt="Influencer Intel — Campaign management dashboard" className="w-full h-auto" loading="lazy" />
+      <img src={IMAGES.campaign} alt="Influencer Intel — Campaign management dashboard with outreach automation" className="w-full h-auto" loading="lazy" />
     </div>,
     // Competitor tab
     <div key={2} className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
-      <img src={IMAGES.predict} alt="Influencer Intel — Competitor analysis and benchmarking" className="w-full h-auto" loading="lazy" />
+      <img src={IMAGES.competitor} alt="Influencer Intel — Competitor analysis showing brand mentions and creator overlaps" className="w-full h-auto" loading="lazy" />
     </div>,
     // Content Idea Generator tab
-    <div key={3} className="p-8 rounded-2xl border bg-white" style={{ borderColor: COLORS.line }}>
-      <div className="flex items-center gap-2 mb-4">
-        <Sparkles size={18} style={{ color: COLORS.violet }} />
-        <span className="text-sm font-semibold" style={{ color: COLORS.ink }}>Content idea generator</span>
-      </div>
-      <div className="mb-4 p-3 rounded-xl border-2 border-dashed" style={{ borderColor: COLORS.violet + "40" }}>
-        <p className="text-xs font-medium mb-1" style={{ color: COLORS.ink2 }}>Prompt</p>
-        <p className="text-sm" style={{ color: COLORS.ink }}>Festive Diwali reel for a ghee skincare line, metro women 25–34</p>
-      </div>
-      <div className="space-y-3">
-        <div className="flex items-start gap-2">
-          <span className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ background: COLORS.violet }}></span>
-          <p className="text-sm" style={{ color: COLORS.ink }}>Hook: "3 things nobody tells you about festive skin…"</p>
-        </div>
-        <div className="flex items-start gap-2">
-          <span className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ background: COLORS.violet }}></span>
-          <p className="text-sm" style={{ color: COLORS.ink }}>Format: 15s reel · trending audio</p>
-        </div>
-        <div className="flex items-start gap-2">
-          <span className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ background: COLORS.violet }}></span>
-          <p className="text-sm" style={{ color: COLORS.ink }}>CTA: comment "GLOW" for the routine</p>
-        </div>
-        <div className="flex items-start gap-2">
-          <span className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ background: COLORS.violet }}></span>
-          <p className="text-sm" style={{ color: COLORS.ink }}>Best window: Thu 7–9pm</p>
-        </div>
-      </div>
-      <div className="mt-4 flex items-center justify-between">
-        <span className="text-xs" style={{ color: COLORS.ink2 }}>Generated in 1.2s</span>
-        <span className="text-xs font-semibold px-3 py-1.5 rounded-full" style={{ background: COLORS.yellowLight, color: COLORS.ink }}>Full script + PDF →</span>
-      </div>
+    <div key={3} className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
+      <img src={IMAGES.contentIdeas} alt="Influencer Intel — AI content idea generator with reel scripts and PDF export" className="w-full h-auto" loading="lazy" />
     </div>,
   ];
 
@@ -429,11 +402,56 @@ function FeatureGrid() {
   );
 }
 
+// ─── Trending Section ───────────────────────────────────────────────────────
+function TrendingSection() {
+  const fade = useFadeIn();
+  return (
+    <section className="py-16 md:py-24" style={{ background: COLORS.bgGradient }}>
+      <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          {/* Left: Content */}
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] mb-3" style={{ color: COLORS.green }}>Real-time intelligence</p>
+            <h2 className="text-[32px] md:text-[44px] font-extrabold leading-[1.1] tracking-[-0.02em] mb-5" style={{ color: COLORS.ink }}>
+              Stay ahead with trending topics
+            </h2>
+            <p className="text-base mb-6" style={{ color: COLORS.ink2 }}>
+              Monitor live Google Trends, breaking news, and viral moments across India. Get instant alerts when topics relevant to your brand start trending — so you can activate creators before competitors.
+            </p>
+            <ul className="space-y-3 mb-6">
+              <li className="flex items-center gap-3">
+                <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ background: COLORS.green }}>✓</span>
+                <span className="text-sm" style={{ color: COLORS.ink }}>Live Google Trends integration</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ background: COLORS.green }}>✓</span>
+                <span className="text-sm" style={{ color: COLORS.ink }}>Breaking news & viral moment alerts</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ background: COLORS.green }}>✓</span>
+                <span className="text-sm" style={{ color: COLORS.ink }}>Category-specific trend tracking</span>
+              </li>
+            </ul>
+            <a href={`${PLATFORM_URL}/trending`} target="_blank" rel="noopener" className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold text-sm hover:scale-[1.02] transition-transform" style={{ background: COLORS.green }}>
+              Explore Trending <TrendingUp size={16} />
+            </a>
+          </div>
+
+          {/* Right: Screenshot */}
+          <div className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
+            <img src={IMAGES.trending} alt="Influencer Intel — Trending topics with live Google Trends and news" className="w-full h-auto" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ─── How It Works (Workflow) ─────────────────────────────────────────────────
 function HowItWorks() {
   const fade = useFadeIn();
   return (
-    <section id="how-it-works" className="py-16 md:py-24" style={{ background: COLORS.bgGradient }}>
+    <section id="how-it-works" className="py-16 md:py-24" style={{ background: "white" }}>
       <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
         <div className="text-center mb-12">
           <h2 className="text-[28px] md:text-[40px] font-extrabold tracking-[-0.01em] mb-4" style={{ color: COLORS.ink }}>How the platform works</h2>
@@ -600,6 +618,7 @@ export default function InfluencerIntel() {
       <PlatformOverview />
       <DatabaseSection />
       <FeatureGrid />
+      <TrendingSection />
       <HowItWorks />
       <BuiltForTeams />
       <FAQSection />

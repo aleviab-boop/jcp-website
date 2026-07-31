@@ -3500,3 +3500,11 @@
 - [x] Add SEO meta tags and structured content
 - [x] Add route at /influencer-intel
 - [x] Ensure unique images throughout (no repetition) + workflow diagram
+
+## Influencer Intel - Actual Platform Screenshots
+- [x] Capture 6 actual platform screenshots from influencer-intel-platform.vercel.app (database, campaign, competitor/brand mentions, AI content, trending, search)
+- [x] Upload all 6 screenshots to CDN via manus-upload-file --webdev
+- [x] Replace AI-generated mockup images with actual platform screenshots in PlatformOverview tabs
+- [x] Add new TrendingSection with actual trending page screenshot
+- [x] Update all 4 Platform Overview tabs to use real screenshots (Database, Campaign, Competitor, AI Content)
+- [x] TypeScript 0 errors, all images rendering correctly
