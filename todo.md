@@ -3520,3 +3520,9 @@
 - [x] Add hover effects to feature grid cards that reveal more detailed descriptions
 - [x] Keep default layout clean/uncluttered — details only appear on hover
 - [x] Smooth transition animations for reveal
+
+## Influencer Intel - Replace Workflow with Animated Video
+- [x] Remove the static workflow image from "How the platform works" section
+- [x] Add animated slideshow that cycles through actual platform screenshots
+- [x] Autoplay with smooth crossfade transitions between screens
+- [x] Include step labels/captions for each screen

@@ -436,18 +436,132 @@ function TrendingSection() {
   );
 }
 
-// ─── How It Works (Workflow) ─────────────────────────────────────────────────
+// ─── How It Works (Animated Video Slideshow) ────────────────────────────────
 function HowItWorks() {
   const fade = useFadeIn();
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isInView, setIsInView] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  const slides = [
+    { image: IMAGES.discover, label: "Step 1", title: "Discover Creators", description: "Search 8,500+ scored creators with AI-powered filters" },
+    { image: IMAGES.campaign, label: "Step 2", title: "Run Campaigns", description: "Automate outreach, approvals, and recruitment pipelines" },
+    { image: IMAGES.contentIdeas, label: "Step 3", title: "Generate Content Briefs", description: "AI creates scene-by-scene scripts tailored to each creator" },
+    { image: IMAGES.competitor, label: "Step 4", title: "Analyze Competition", description: "Track creator overlaps and share of voice vs competitors" },
+    { image: IMAGES.trending, label: "Step 5", title: "Monitor Trends", description: "Stay ahead with real-time Google Trends and viral moments" },
+  ];
+
+  // Auto-advance when in view
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.3 }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isInView) return;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slides.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [isInView, slides.length]);
+
   return (
-    <section id="how-it-works" className="py-16 md:py-24" style={{ background: "white" }}>
+    <section id="how-it-works" className="py-16 md:py-24" style={{ background: "white" }} ref={sectionRef}>
       <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
         <div className="text-center mb-12">
           <h2 className="text-[28px] md:text-[40px] font-extrabold tracking-[-0.01em] mb-4" style={{ color: COLORS.ink }}>How the platform works</h2>
-          <p className="text-base max-w-2xl mx-auto" style={{ color: COLORS.ink2 }}>Discovery engine + live search, end to end</p>
+          <p className="text-base max-w-2xl mx-auto" style={{ color: COLORS.ink2 }}>See the full workflow in action — from discovery to insights</p>
         </div>
-        <div className="rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: COLORS.line }}>
-          <img src={IMAGES.workflow} alt="Influencer Intel — End-to-end workflow: Discovery Engine + Live Search" className="w-full h-auto" loading="lazy" />
+
+        {/* Video-style slideshow */}
+        <div className="relative rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: COLORS.line }}>
+          {/* Progress bar */}
+          <div className="absolute top-0 left-0 right-0 z-20 flex gap-1 p-3">
+            {slides.map((_, i) => (
+              <div key={i} className="flex-1 h-1 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.3)" }}>
+                <div
+                  className="h-full rounded-full"
+                  style={{
+                    background: i === activeSlide ? COLORS.violet : i < activeSlide ? "white" : "transparent",
+                    width: i === activeSlide ? "100%" : i < activeSlide ? "100%" : "0%",
+                    transition: i === activeSlide ? "width 3.5s linear" : "width 0.3s ease",
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Slides */}
+          <div className="relative aspect-[16/9] bg-gray-900">
+            {slides.map((slide, i) => (
+              <div
+                key={i}
+                className="absolute inset-0 transition-opacity duration-700 ease-in-out"
+                style={{ opacity: i === activeSlide ? 1 : 0 }}
+              >
+                <img
+                  src={slide.image}
+                  alt={slide.title}
+                  className="w-full h-full object-cover object-top"
+                  loading="lazy"
+                />
+              </div>
+            ))}
+
+            {/* Bottom gradient overlay with caption */}
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 md:p-8 z-10">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded" style={{ background: COLORS.violet, color: "white" }}>
+                  {slides[activeSlide].label}
+                </span>
+                <span className="text-white/70 text-sm">{activeSlide + 1} / {slides.length}</span>
+              </div>
+              <h3 className="text-white text-xl md:text-2xl font-bold mb-1">{slides[activeSlide].title}</h3>
+              <p className="text-white/80 text-sm md:text-base">{slides[activeSlide].description}</p>
+            </div>
+          </div>
+
+          {/* Navigation dots */}
+          <div className="absolute bottom-4 right-6 z-20 flex gap-2">
+            {slides.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setActiveSlide(i)}
+                className="w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer"
+                style={{
+                  background: i === activeSlide ? "white" : "rgba(255,255,255,0.4)",
+                  transform: i === activeSlide ? "scale(1.3)" : "scale(1)",
+                }}
+                aria-label={`Go to step ${i + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Step indicators below */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2 mt-6">
+          {slides.map((slide, i) => (
+            <button
+              key={i}
+              onClick={() => setActiveSlide(i)}
+              className="text-center p-3 rounded-xl transition-all duration-300 cursor-pointer"
+              style={{
+                background: i === activeSlide ? COLORS.violetLight : "transparent",
+                border: i === activeSlide ? `2px solid ${COLORS.violet}` : "2px solid transparent",
+              }}
+            >
+              <span className="text-xs font-bold uppercase tracking-wider block mb-1" style={{ color: i === activeSlide ? COLORS.violet : COLORS.ink2 }}>
+                {slide.label}
+              </span>
+              <span className="text-xs font-medium block" style={{ color: i === activeSlide ? COLORS.ink : COLORS.ink2 }}>
+                {slide.title}
+              </span>
+            </button>
+          ))}
         </div>
       </div>
     </section>
