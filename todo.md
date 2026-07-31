@@ -3531,3 +3531,8 @@
 - [x] Redesign hero to 50:50 layout (text left, real platform screenshot right)
 - [x] Remove the animated search bar and tag pills from hero
 - [x] Use actual platform screenshot as the right-side graphic
+
+## Influencer Intel - Declutter Feature Grid + Glossy Finish
+- [x] Improve feature grid cards - less cluttered, better spacing and hierarchy
+- [x] Add glossy/shimmer finish across the entire page (Shopify-style polish)
+- [x] Add subtle glass-morphism effects, shimmer animations, and refined shadows

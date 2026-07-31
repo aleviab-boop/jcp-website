@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Search, TrendingUp, BarChart3, Users, Zap, Shield, CreditCard, Eye, MessageSquare, Star, ArrowRight, Sparkles } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 
-// ─── Design Tokens (matching live lander) ────────────────────────────────────
+// ─── Design Tokens ──────────────────────────────────────────────────────────
 const COLORS = {
   violet: "#5A31F4",
   violetLight: "#EEE9FF",
@@ -25,7 +25,6 @@ const IMAGES = {
   competitor: "/manus-storage/ii-actual-competitor_08c6343e.webp",
   contentIdeas: "/manus-storage/ii-actual-content_c4ef6299.webp",
   trending: "/manus-storage/ii-actual-trending_0f441161.webp",
-  workflow: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/influencer-intel-workflow-v2_1_-4eqQMJDMtmXCGxPjnJmQYW.webp",
 };
 
 const PLATFORM_URL = "https://influencer-intel-platform.vercel.app";
@@ -34,20 +33,7 @@ const PLATFORM_URL = "https://influencer-intel-platform.vercel.app";
 const BRAND_LOGOS_ROW1 = ["GUESS", "Heineken", "H&M", "L'ORÉAL", "OPPO", "Nykaa", "PHILIPS", "Myntra", "Unilever", "Puma"];
 const BRAND_LOGOS_ROW2 = ["Nike", "adidas", "Samsung", "Spotify", "Netflix", "SONY", "NIVEA", "ZARA", "boAt", "Mamaearth"];
 
-// ─── Animated Search Placeholders ────────────────────────────────────────────
-const SEARCH_PLACEHOLDERS = [
-  "Vegan food bloggers in Mumbai",
-  "Festive Diwali ethnic-wear creators who post in Hindi",
-  "Summer Goa lookbook",
-  "Fitness micro-influencers under 50K followers",
-  "Tech reviewers in Bangalore with high engagement",
-  "Beauty creators for skincare brand collaboration",
-];
-
-// ─── Category Chips ──────────────────────────────────────────────────────────
-const CATEGORY_CHIPS = ["AI creators", "Micro influencer", "UGC creators", "Barter ready", "Cricket lover", "Podcast", "Beauty", "Gym freak", "Fashion", "Trading", "Education", "Food blogger"];
-
-// ─── Fade-in Animation Hook ──────────────────────────────────────────────────
+// ─── Fade-in Animation Hook ─────────────────────────────────────────────────
 function useFadeIn() {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -63,54 +49,53 @@ function useFadeIn() {
 }
 
 
-
-// ─── Hero Section ────────────────────────────────────────────────────────────
+// ─── Hero Section (50:50 Split) ─────────────────────────────────────────────
 function HeroSection() {
   return (
-    <section className="pt-16 md:pt-24 pb-12 md:pb-16" style={{ background: COLORS.bgGradient }}>
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12">
+    <section className="relative pt-16 md:pt-24 pb-12 md:pb-16 overflow-hidden">
+      {/* Glossy background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#faf8ff] via-[#f3eeff] to-[#f0f8ff]" />
+      <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full opacity-20 blur-[100px]" style={{ background: COLORS.violet }} />
+      <div className="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] rounded-full opacity-15 blur-[80px]" style={{ background: "#00C853" }} />
+
+      <div className="relative max-w-[1200px] mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
           {/* Left: Text Content */}
           <div>
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-6" style={{ background: COLORS.violetLight, color: COLORS.violet }}>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-6 backdrop-blur-sm border border-white/60" style={{ background: "rgba(238,233,255,0.7)", color: COLORS.violet }}>
               India's AI-native InfluencerOS
             </div>
 
-            {/* Headline */}
             <h1 className="text-[32px] md:text-[48px] font-extrabold leading-[1.1] tracking-[-0.02em] mb-5" style={{ color: COLORS.ink }}>
               Scale creator marketing{" "}
-              <span style={{ color: COLORS.violet }}>effortlessly</span>
+              <span className="bg-gradient-to-r from-[#5A31F4] to-[#8B5CF6] bg-clip-text text-transparent">effortlessly</span>
             </h1>
 
-            {/* Subtext */}
             <p className="text-base md:text-lg leading-relaxed mb-8" style={{ color: COLORS.ink2 }}>
               Get instant influencer-marketing impact — find creators, run campaigns, manage contracts, and handle payouts, all in one place.
             </p>
 
-            {/* CTAs */}
             <div className="flex flex-wrap gap-4 mb-8">
               <a
                 href={PLATFORM_URL}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-white font-semibold text-sm hover:scale-[1.02] transition-transform shadow-lg"
-                style={{ background: COLORS.violet }}
+                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-white font-semibold text-sm transition-all duration-300 shadow-lg shadow-violet-500/25 hover:shadow-xl hover:shadow-violet-500/35 hover:scale-[1.02]"
+                style={{ background: `linear-gradient(135deg, ${COLORS.violet}, #7C3AED)` }}
               >
-                Start discovering <ArrowRight size={16} />
+                Start discovering <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
               </a>
               <a
                 href={PLATFORM_URL}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm border-2 hover:shadow-md transition"
-                style={{ borderColor: COLORS.violet, color: COLORS.violet }}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm border-2 hover:shadow-md transition-all duration-300 backdrop-blur-sm"
+                style={{ borderColor: COLORS.violet, color: COLORS.violet, background: "rgba(255,255,255,0.6)" }}
               >
                 Book a demo
               </a>
             </div>
 
-            {/* Stats row */}
             <div className="flex gap-8">
               <div>
                 <div className="text-2xl font-bold" style={{ color: COLORS.ink }}>8,500+</div>
@@ -127,18 +112,22 @@ function HeroSection() {
             </div>
           </div>
 
-          {/* Right: Platform Screenshot */}
+          {/* Right: Platform Screenshot with glossy frame */}
           <div className="relative">
-            <div className="rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: COLORS.line }}>
+            {/* Glow behind the card */}
+            <div className="absolute inset-4 rounded-3xl blur-2xl opacity-30" style={{ background: `linear-gradient(135deg, ${COLORS.violet}40, #7C3AED30)` }} />
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/50 backdrop-blur-sm" style={{ boxShadow: "0 25px 50px -12px rgba(90, 49, 244, 0.15), 0 0 0 1px rgba(255,255,255,0.8) inset" }}>
               <img
                 src={IMAGES.discover}
-                alt="Influencer Intel platform — Creator database with AI-powered search"
+                alt="Creator database with AI-powered search"
                 className="w-full h-auto"
                 loading="eager"
               />
+              {/* Glossy overlay */}
+              <div className="absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-transparent pointer-events-none" />
             </div>
             {/* Floating accent card */}
-            <div className="absolute -bottom-4 -left-4 bg-white rounded-xl shadow-xl p-3 border" style={{ borderColor: COLORS.line }}>
+            <div className="absolute -bottom-4 -left-4 bg-white/90 backdrop-blur-md rounded-xl shadow-xl p-3 border border-white/60" style={{ boxShadow: "0 8px 32px rgba(90,49,244,0.12)" }}>
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: COLORS.violetLight }}>
                   <Search size={14} style={{ color: COLORS.violet }} />
@@ -159,11 +148,11 @@ function HeroSection() {
 // ─── Trust Bar (Brand Marquee) ───────────────────────────────────────────────
 function TrustBar() {
   return (
-    <section className="py-10 border-y overflow-hidden" style={{ borderColor: COLORS.line, background: "white" }}>
-      <p className="text-center text-sm font-semibold mb-6" style={{ color: COLORS.ink2 }}>
+    <section className="py-10 overflow-hidden relative" style={{ background: "rgba(255,255,255,0.7)", backdropFilter: "blur(12px)" }}>
+      <div className="absolute inset-0 border-y" style={{ borderColor: "rgba(90,49,244,0.06)" }} />
+      <p className="relative text-center text-sm font-semibold mb-6" style={{ color: COLORS.ink2 }}>
         Trusted by <strong style={{ color: COLORS.ink }}>500+ brands</strong>
       </p>
-      {/* Row 1 - scrolling left */}
       <div className="relative mb-4">
         <div className="flex animate-[scroll-left_30s_linear_infinite] gap-12 items-center">
           {[...BRAND_LOGOS_ROW1, ...BRAND_LOGOS_ROW1].map((brand, i) => (
@@ -171,7 +160,6 @@ function TrustBar() {
           ))}
         </div>
       </div>
-      {/* Row 2 - scrolling right */}
       <div className="relative">
         <div className="flex animate-[scroll-right_35s_linear_infinite] gap-12 items-center">
           {[...BRAND_LOGOS_ROW2, ...BRAND_LOGOS_ROW2].map((brand, i) => (
@@ -215,27 +203,13 @@ function PlatformOverview() {
     },
   ];
 
-  const tabContent = [
-    // Database tab
-    <div key={0} className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
-      <img src={IMAGES.discover} alt="Influencer Intel — Creator database with 8,520+ indexed and scored Indian creators" className="w-full h-auto" loading="lazy" />
-    </div>,
-    // Campaign tab
-    <div key={1} className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
-      <img src={IMAGES.campaign} alt="Influencer Intel — Campaign management dashboard with outreach automation" className="w-full h-auto" loading="lazy" />
-    </div>,
-    // Competitor tab
-    <div key={2} className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
-      <img src={IMAGES.competitor} alt="Influencer Intel — Competitor analysis showing brand mentions and creator overlaps" className="w-full h-auto" loading="lazy" />
-    </div>,
-    // Content Idea Generator tab
-    <div key={3} className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
-      <img src={IMAGES.contentIdeas} alt="Influencer Intel — AI content idea generator with reel scripts and PDF export" className="w-full h-auto" loading="lazy" />
-    </div>,
-  ];
+  const tabImages = [IMAGES.discover, IMAGES.campaign, IMAGES.competitor, IMAGES.contentIdeas];
 
   return (
-    <section className="py-16 md:py-24" style={{ background: "white" }}>
+    <section className="py-16 md:py-24 relative overflow-hidden" style={{ background: "white" }}>
+      {/* Subtle shimmer line at top */}
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-violet-200/50 to-transparent" />
+
       <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
         <div className="text-center mb-14">
           <h2 className="text-[28px] md:text-[40px] font-extrabold tracking-[-0.01em] mb-4" style={{ color: COLORS.ink }}>
@@ -253,8 +227,12 @@ function PlatformOverview() {
               <button
                 key={i}
                 onClick={() => setActiveTab(i)}
-                className={`w-full text-left p-4 rounded-xl border-2 transition-all ${activeTab === i ? "border-dashed shadow-md" : "border-transparent hover:bg-gray-50"}`}
-                style={{ borderColor: activeTab === i ? COLORS.yellow : "transparent", background: activeTab === i ? COLORS.yellowLight + "40" : undefined }}
+                className={`w-full text-left p-4 rounded-xl transition-all duration-300 ${activeTab === i ? "shadow-lg" : "hover:bg-gray-50/80"}`}
+                style={{
+                  background: activeTab === i ? "rgba(255,255,255,0.9)" : undefined,
+                  border: activeTab === i ? `2px solid ${COLORS.violet}30` : "2px solid transparent",
+                  boxShadow: activeTab === i ? `0 8px 32px rgba(90,49,244,0.08), inset 0 1px 0 rgba(255,255,255,0.9)` : undefined,
+                }}
               >
                 <div className="flex items-center gap-3 mb-1">
                   <span style={{ color: activeTab === i ? COLORS.violet : COLORS.ink2 }}>{tab.icon}</span>
@@ -267,9 +245,13 @@ function PlatformOverview() {
             ))}
           </div>
 
-          {/* Right: Content */}
+          {/* Right: Screenshot with glossy frame */}
           <div className="flex items-center">
-            {tabContent[activeTab]}
+            <div className="relative w-full rounded-2xl overflow-hidden" style={{ boxShadow: "0 25px 60px -12px rgba(0,0,0,0.08), 0 0 0 1px rgba(90,49,244,0.06)" }}>
+              <img src={tabImages[activeTab]} alt={tabs[activeTab].title} className="w-full h-auto transition-opacity duration-500" loading="lazy" />
+              {/* Top glossy reflection */}
+              <div className="absolute inset-0 bg-gradient-to-b from-white/8 via-transparent to-transparent pointer-events-none" />
+            </div>
           </div>
         </div>
       </div>
@@ -289,8 +271,10 @@ function DatabaseSection() {
   ];
 
   return (
-    <section id="database" className="py-16 md:py-24" style={{ background: COLORS.bgGradient }}>
-      <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
+    <section id="database" className="py-16 md:py-24 relative overflow-hidden" style={{ background: COLORS.bgGradient }}>
+      <div className="absolute top-[20%] left-[-10%] w-[300px] h-[300px] rounded-full opacity-10 blur-[80px]" style={{ background: COLORS.coral }} />
+
+      <div ref={fade.ref} className={`relative max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Left */}
           <div>
@@ -301,19 +285,18 @@ function DatabaseSection() {
             <p className="text-base mb-6" style={{ color: COLORS.ink2 }}>
               Search across India with 12+ data metrics, 14+ categories and 10+ languages. Every creator is credibility-scored with live engagement data and an AI match to your brief.
             </p>
-            {/* City tags */}
             <div className="flex flex-wrap gap-2 mb-6">
               {cities.map((city) => (
-                <span key={city} className="px-3 py-1 rounded-full text-xs font-semibold border" style={{ borderColor: COLORS.line, color: COLORS.ink2 }}>{city}</span>
+                <span key={city} className="px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm" style={{ background: "rgba(255,255,255,0.7)", border: "1px solid rgba(232,232,236,0.8)", color: COLORS.ink2 }}>{city}</span>
               ))}
             </div>
-            <a href={PLATFORM_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold text-sm hover:scale-[1.02] transition-transform" style={{ background: COLORS.coral }}>
+            <a href={PLATFORM_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold text-sm transition-all duration-300 shadow-lg shadow-red-500/20 hover:shadow-xl hover:shadow-red-500/30 hover:scale-[1.02]" style={{ background: `linear-gradient(135deg, ${COLORS.coral}, #FF7043)` }}>
               Explore the database <ArrowRight size={16} />
             </a>
           </div>
 
-          {/* Right: Creator Cards */}
-          <div className="p-6 rounded-2xl border bg-white/80 backdrop-blur-sm" style={{ borderColor: COLORS.line }}>
+          {/* Right: Creator Cards with glass effect */}
+          <div className="p-6 rounded-2xl backdrop-blur-md border border-white/60" style={{ background: "rgba(255,255,255,0.75)", boxShadow: "0 16px 48px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9)" }}>
             <div className="flex items-center gap-2 mb-4">
               <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: COLORS.green }}></span>
               <span className="text-xs" style={{ color: COLORS.ink2 }}>Live search · summer Goa lookbook</span>
@@ -321,8 +304,8 @@ function DatabaseSection() {
             </div>
             <div className="space-y-3">
               {creators.map((c, i) => (
-                <div key={i} className="flex items-center gap-4 p-3 rounded-xl border hover:shadow-sm transition" style={{ borderColor: COLORS.line }}>
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white" style={{ background: COLORS.violet }}>
+                <div key={i} className="flex items-center gap-4 p-3 rounded-xl border border-white/60 hover:shadow-md transition-all duration-300" style={{ background: "rgba(255,255,255,0.6)" }}>
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white shadow-md" style={{ background: `linear-gradient(135deg, ${COLORS.violet}, #7C3AED)` }}>
                     {c.name.split(" ").map(n => n[0]).join("")}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -340,67 +323,74 @@ function DatabaseSection() {
   );
 }
 
-// ─── Feature Grid (8 cards) ──────────────────────────────────────────────────
+// ─── Feature Grid (Decluttered - 2 rows of 4, clean cards with shimmer) ─────
 function FeatureGrid() {
   const fade = useFadeIn();
   const features = [
-    { action: "Run campaign", title: "Campaign Management", desc: "Automate outreach, approvals, and recruitment pipelines end-to-end.", detail: "Send personalized invitations at scale, track acceptances, manage multi-stage content review pipelines, and process creator payouts — all from a single unified dashboard.", icon: <BarChart3 size={18} /> },
-    { action: "Search creators", title: "Influencer Discovery", desc: "Type a brief in plain English, get a credibility-scored shortlist in minutes.", detail: "AI matches creators against your brief using 12+ data metrics including engagement rate, audience demographics, credibility score, and content style across 14+ categories.", icon: <Search size={18} /> },
-    { action: "Generate brief", title: "AI Campaign Intelligence", desc: "Auto-generate content briefs and reel concepts tailored to each creator.", detail: "Get scene-by-scene reel scripts, alternative creative concepts, caption variations, and downloadable PDF briefs — ready to hand directly to creators for production.", icon: <Sparkles size={18} /> },
-    { action: "View report", title: "AI Analytics Dashboard", desc: "Predicted vs. real likes & views, with confidence and trend signals.", detail: "Compare forecasted engagement against actual performance with confidence intervals. Track trend signals, audience growth patterns, and ROI metrics over time.", icon: <TrendingUp size={18} /> },
-    { action: "Benchmark", title: "Competitor Analysis", desc: "Track creator overlaps and share of voice against your competitors.", detail: "Uncover which creators mention competing brands, analyze share of voice by category and geography, and identify untapped creator segments in your market.", icon: <Eye size={18} /> },
-    { action: "Auto-reply", title: "Comment to DM", desc: "Turn comments into personalized conversations, automatically.", detail: "Set trigger keywords on your posts. When users comment, the system sends a personalized DM with your campaign link, product info, or custom message — zero manual effort.", icon: <MessageSquare size={18} /> },
-    { action: "Send payout", title: "Contracts & Payments", desc: "Streamlined agreements and creator payouts in one flow.", detail: "Generate creator agreements with customizable templates, track deliverable milestones, and process bulk payouts with automated invoicing and tax documentation.", icon: <CreditCard size={18} /> },
-    { action: "Run check", title: "Quality & Fraud", desc: "Fake-follower detection and a 0\u2013100 quality gate on every creator.", detail: "Detect fake followers, engagement pods, and bot activity using ML analysis. Every creator receives a credibility score before you invest — protecting your campaign budget.", icon: <Shield size={18} /> },
+    { action: "RUN CAMPAIGN", title: "Campaign Management", desc: "Automate outreach, approvals, and recruitment pipelines end-to-end.", icon: <BarChart3 size={20} />, color: COLORS.violet },
+    { action: "SEARCH CREATORS", title: "Influencer Discovery", desc: "Type a brief in plain English, get a credibility-scored shortlist in minutes.", icon: <Search size={20} />, color: "#3B82F6" },
+    { action: "GENERATE BRIEF", title: "AI Content Intelligence", desc: "Auto-generate content briefs and reel concepts tailored to each creator.", icon: <Sparkles size={20} />, color: "#8B5CF6" },
+    { action: "VIEW REPORT", title: "AI Analytics Dashboard", desc: "Predicted vs. real engagement, with confidence and trend signals.", icon: <TrendingUp size={20} />, color: COLORS.green },
+    { action: "BENCHMARK", title: "Competitor Analysis", desc: "Track creator overlaps and share of voice against your competitors.", icon: <Eye size={20} />, color: "#F59E0B" },
+    { action: "AUTO-REPLY", title: "Comment to DM", desc: "Turn comments into personalized conversations, automatically.", icon: <MessageSquare size={20} />, color: "#EC4899" },
+    { action: "SEND PAYOUT", title: "Contracts & Payments", desc: "Streamlined agreements and creator payouts in one flow.", icon: <CreditCard size={20} />, color: "#14B8A6" },
+    { action: "RUN CHECK", title: "Quality & Fraud", desc: "Fake-follower detection and a 0–100 quality gate on every creator.", icon: <Shield size={20} />, color: COLORS.coral },
   ];
 
   return (
-    <section id="features" className="py-16 md:py-24" style={{ background: "white" }}>
-      <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
-        <div className="text-center mb-4">
+    <section id="features" className="py-16 md:py-24 relative overflow-hidden" style={{ background: "white" }}>
+      {/* Ambient glow */}
+      <div className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-[0.04] blur-[100px]" style={{ background: COLORS.violet }} />
+
+      <div ref={fade.ref} className={`relative max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
+        <div className="text-center mb-14">
           <p className="text-xs font-semibold uppercase tracking-[0.08em] mb-3" style={{ color: COLORS.ink2 }}>Everything in one place</p>
           <h2 className="text-[28px] md:text-[40px] font-extrabold tracking-[-0.01em] mb-4" style={{ color: COLORS.ink }}>Quality content at scale</h2>
           <p className="text-base max-w-2xl mx-auto" style={{ color: COLORS.ink2 }}>One platform to discover, recruit, brief, run, and measure — the full influencer lifecycle.</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {features.map((f, i) => (
             <a
               key={i}
               href={PLATFORM_URL}
               target="_blank"
               rel="noopener"
-              className="group relative p-5 rounded-2xl border overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-violet-300 hover:-translate-y-1"
-              style={{ borderColor: COLORS.line }}
+              className="group relative p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1.5 overflow-hidden"
+              style={{
+                background: "rgba(255,255,255,0.8)",
+                border: "1px solid rgba(232,232,236,0.8)",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.03), inset 0 1px 0 rgba(255,255,255,0.9)",
+              }}
             >
-              {/* Default state */}
-              <div className="transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-[-8px]">
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-300" style={{ background: COLORS.violetLight, color: COLORS.violet }}>
-                    {f.icon}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 mb-2">
-                  <Sparkles size={12} style={{ color: COLORS.violet }} />
-                  <span className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: COLORS.violet }}>{f.action}</span>
-                </div>
-                <h3 className="text-[15px] font-bold mb-2" style={{ color: COLORS.ink }}>{f.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: COLORS.ink2 }}>{f.desc}</p>
+              {/* Shimmer on hover */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/40 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
               </div>
 
-              {/* Hover reveal state */}
-              <div className="absolute inset-0 p-5 flex flex-col justify-center opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 rounded-2xl" style={{ background: `linear-gradient(135deg, ${COLORS.violet}, #7C3AED)` }}>
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/20 text-white">
-                    {f.icon}
-                  </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-white/80">{f.action}</span>
+              {/* Hover glow border */}
+              <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style={{ boxShadow: `0 8px 32px ${f.color}15, 0 0 0 1px ${f.color}20, inset 0 1px 0 rgba(255,255,255,1)` }} />
+
+              {/* Content */}
+              <div className="relative z-10">
+                {/* Icon */}
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110" style={{ background: `${f.color}12`, color: f.color }}>
+                  {f.icon}
                 </div>
-                <h3 className="text-[15px] font-bold mb-3 text-white">{f.title}</h3>
-                <p className="text-[13px] leading-relaxed text-white/90">{f.detail}</p>
-                <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-white/80">
-                  <span>Learn more</span>
-                  <ArrowRight size={12} />
+
+                {/* Action label */}
+                <span className="text-[10px] font-bold uppercase tracking-[0.1em] block mb-2" style={{ color: f.color }}>{f.action}</span>
+
+                {/* Title */}
+                <h3 className="text-[15px] font-bold mb-2.5 leading-tight" style={{ color: COLORS.ink }}>{f.title}</h3>
+
+                {/* Description */}
+                <p className="text-[13px] leading-relaxed" style={{ color: COLORS.ink2 }}>{f.desc}</p>
+
+                {/* Arrow */}
+                <div className="mt-4 flex items-center gap-1 opacity-0 group-hover:opacity-100 translate-x-[-4px] group-hover:translate-x-0 transition-all duration-300">
+                  <span className="text-xs font-semibold" style={{ color: f.color }}>Learn more</span>
+                  <ArrowRight size={12} style={{ color: f.color }} />
                 </div>
               </div>
             </a>
@@ -415,8 +405,10 @@ function FeatureGrid() {
 function TrendingSection() {
   const fade = useFadeIn();
   return (
-    <section className="py-16 md:py-24" style={{ background: COLORS.bgGradient }}>
-      <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
+    <section className="py-16 md:py-24 relative overflow-hidden" style={{ background: COLORS.bgGradient }}>
+      <div className="absolute bottom-0 right-[-5%] w-[350px] h-[350px] rounded-full opacity-10 blur-[80px]" style={{ background: COLORS.green }} />
+
+      <div ref={fade.ref} className={`relative max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Left: Content */}
           <div>
@@ -428,27 +420,25 @@ function TrendingSection() {
               Monitor live Google Trends, breaking news, and viral moments across India. Get instant alerts when topics relevant to your brand start trending — so you can activate creators before competitors.
             </p>
             <ul className="space-y-3 mb-6">
-              <li className="flex items-center gap-3">
-                <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ background: COLORS.green }}>✓</span>
-                <span className="text-sm" style={{ color: COLORS.ink }}>Live Google Trends integration</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ background: COLORS.green }}>✓</span>
-                <span className="text-sm" style={{ color: COLORS.ink }}>Breaking news & viral moment alerts</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ background: COLORS.green }}>✓</span>
-                <span className="text-sm" style={{ color: COLORS.ink }}>Category-specific trend tracking</span>
-              </li>
+              {["Live Google Trends integration", "Breaking news & viral moment alerts", "Category-specific trend tracking"].map((item, i) => (
+                <li key={i} className="flex items-center gap-3">
+                  <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white shadow-sm" style={{ background: `linear-gradient(135deg, ${COLORS.green}, #4CAF50)` }}>✓</span>
+                  <span className="text-sm" style={{ color: COLORS.ink }}>{item}</span>
+                </li>
+              ))}
             </ul>
-            <a href={`${PLATFORM_URL}/trending`} target="_blank" rel="noopener" className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold text-sm hover:scale-[1.02] transition-transform" style={{ background: COLORS.green }}>
+            <a href={`${PLATFORM_URL}/trending`} target="_blank" rel="noopener" className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold text-sm transition-all duration-300 shadow-lg shadow-green-500/20 hover:shadow-xl hover:shadow-green-500/30 hover:scale-[1.02]" style={{ background: `linear-gradient(135deg, ${COLORS.green}, #4CAF50)` }}>
               Explore Trending <TrendingUp size={16} />
             </a>
           </div>
 
-          {/* Right: Screenshot */}
-          <div className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
-            <img src={IMAGES.trending} alt="Influencer Intel — Trending topics with live Google Trends and news" className="w-full h-auto" loading="lazy" />
+          {/* Right: Screenshot with glossy frame */}
+          <div className="relative">
+            <div className="absolute inset-4 rounded-3xl blur-2xl opacity-20" style={{ background: `linear-gradient(135deg, ${COLORS.green}40, #4CAF5030)` }} />
+            <div className="relative rounded-2xl overflow-hidden" style={{ boxShadow: "0 25px 60px -12px rgba(0,200,83,0.1), 0 0 0 1px rgba(0,200,83,0.06)" }}>
+              <img src={IMAGES.trending} alt="Trending topics with live Google Trends and news" className="w-full h-auto" loading="lazy" />
+              <div className="absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-transparent pointer-events-none" />
+            </div>
           </div>
         </div>
       </div>
@@ -471,7 +461,6 @@ function HowItWorks() {
     { image: IMAGES.trending, label: "Step 5", title: "Monitor Trends", description: "Stay ahead with real-time Google Trends and viral moments" },
   ];
 
-  // Auto-advance when in view
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => setIsInView(entry.isIntersecting),
@@ -490,15 +479,18 @@ function HowItWorks() {
   }, [isInView, slides.length]);
 
   return (
-    <section id="how-it-works" className="py-16 md:py-24" style={{ background: "white" }} ref={sectionRef}>
-      <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
+    <section id="how-it-works" className="py-16 md:py-24 relative overflow-hidden" style={{ background: "white" }} ref={sectionRef}>
+      {/* Top shimmer line */}
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-violet-200/50 to-transparent" />
+
+      <div ref={fade.ref} className={`relative max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
         <div className="text-center mb-12">
           <h2 className="text-[28px] md:text-[40px] font-extrabold tracking-[-0.01em] mb-4" style={{ color: COLORS.ink }}>How the platform works</h2>
           <p className="text-base max-w-2xl mx-auto" style={{ color: COLORS.ink2 }}>See the full workflow in action — from discovery to insights</p>
         </div>
 
-        {/* Video-style slideshow */}
-        <div className="relative rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: COLORS.line }}>
+        {/* Video-style slideshow with glossy frame */}
+        <div className="relative rounded-2xl overflow-hidden" style={{ boxShadow: "0 30px 60px -12px rgba(90,49,244,0.12), 0 0 0 1px rgba(90,49,244,0.06), inset 0 1px 0 rgba(255,255,255,0.8)" }}>
           {/* Progress bar */}
           <div className="absolute top-0 left-0 right-0 z-20 flex gap-1 p-3">
             {slides.map((_, i) => (
@@ -535,7 +527,7 @@ function HowItWorks() {
             {/* Bottom gradient overlay with caption */}
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 md:p-8 z-10">
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded" style={{ background: COLORS.violet, color: "white" }}>
+                <span className="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded shadow-md" style={{ background: `linear-gradient(135deg, ${COLORS.violet}, #7C3AED)`, color: "white" }}>
                   {slides[activeSlide].label}
                 </span>
                 <span className="text-white/70 text-sm">{activeSlide + 1} / {slides.length}</span>
@@ -555,11 +547,15 @@ function HowItWorks() {
                 style={{
                   background: i === activeSlide ? "white" : "rgba(255,255,255,0.4)",
                   transform: i === activeSlide ? "scale(1.3)" : "scale(1)",
+                  boxShadow: i === activeSlide ? "0 0 8px rgba(255,255,255,0.5)" : "none",
                 }}
                 aria-label={`Go to step ${i + 1}`}
               />
             ))}
           </div>
+
+          {/* Glossy top reflection */}
+          <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-white/5 to-transparent pointer-events-none z-10" />
         </div>
 
         {/* Step indicators below */}
@@ -570,8 +566,9 @@ function HowItWorks() {
               onClick={() => setActiveSlide(i)}
               className="text-center p-3 rounded-xl transition-all duration-300 cursor-pointer"
               style={{
-                background: i === activeSlide ? COLORS.violetLight : "transparent",
-                border: i === activeSlide ? `2px solid ${COLORS.violet}` : "2px solid transparent",
+                background: i === activeSlide ? "rgba(238,233,255,0.7)" : "transparent",
+                border: i === activeSlide ? `2px solid ${COLORS.violet}40` : "2px solid transparent",
+                boxShadow: i === activeSlide ? "0 4px 12px rgba(90,49,244,0.08)" : "none",
               }}
             >
               <span className="text-xs font-bold uppercase tracking-wider block mb-1" style={{ color: i === activeSlide ? COLORS.violet : COLORS.ink2 }}>
@@ -595,21 +592,38 @@ function BuiltForTeams() {
     { icon: <Users size={24} />, title: "Agencies", desc: "Manage multiple clients and campaigns from one place. Multi-brand dashboards, team roles, and bulk operations.", color: COLORS.violet },
     { icon: <Zap size={24} />, title: "Brands & Marketers", desc: "Run influencer campaigns in-house, end to end. From discovery to payout without agency fees.", color: COLORS.green },
     { icon: <Star size={24} />, title: "Creators", desc: "Get discovered, receive briefs, and get paid on time. Build your portfolio and track your growth.", color: COLORS.coral },
-    { icon: <Shield size={24} />, title: "Super Admins", desc: "Full oversight, roles, and controls across the platform. Manage accounts, billing, and permissions.", color: COLORS.yellow },
+    { icon: <Shield size={24} />, title: "Super Admins", desc: "Full oversight, roles, and controls across the platform. Manage accounts, billing, and permissions.", color: "#F59E0B" },
   ];
 
   return (
-    <section className="py-16 md:py-24" style={{ background: "white" }}>
-      <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
+    <section className="py-16 md:py-24 relative overflow-hidden" style={{ background: COLORS.bgGradient }}>
+      <div className="absolute top-[30%] right-[-5%] w-[300px] h-[300px] rounded-full opacity-10 blur-[80px]" style={{ background: COLORS.violet }} />
+
+      <div ref={fade.ref} className={`relative max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
         <div className="text-center mb-12">
           <h2 className="text-[28px] md:text-[40px] font-extrabold tracking-[-0.01em]" style={{ color: COLORS.ink }}>Built for agencies, brands, and creators</h2>
         </div>
         <div className="grid md:grid-cols-4 gap-5">
           {roles.map((r, i) => (
-            <div key={i} className="p-6 rounded-2xl border hover:shadow-lg transition-shadow" style={{ borderColor: COLORS.line }}>
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: r.color + "15", color: r.color }}>{r.icon}</div>
-              <h3 className="text-lg font-bold mb-2" style={{ color: COLORS.ink }}>{r.title}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: COLORS.ink2 }}>{r.desc}</p>
+            <div
+              key={i}
+              className="group p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden relative"
+              style={{
+                background: "rgba(255,255,255,0.75)",
+                border: "1px solid rgba(232,232,236,0.8)",
+                backdropFilter: "blur(12px)",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.03), inset 0 1px 0 rgba(255,255,255,0.9)",
+              }}
+            >
+              {/* Hover shimmer */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/50 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+              </div>
+              <div className="relative z-10">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110" style={{ background: r.color + "12", color: r.color }}>{r.icon}</div>
+                <h3 className="text-lg font-bold mb-2" style={{ color: COLORS.ink }}>{r.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: COLORS.ink2 }}>{r.desc}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -631,24 +645,34 @@ function FAQSection() {
     { q: "Do you offer UGC?", a: "Yes. You can discover UGC creators, send briefs, manage content approvals, and handle payouts — all within the platform. Filter specifically for 'UGC creators' or 'Barter ready' creators." },
     { q: "How do you ensure influencer quality?", a: "Every creator gets a 0–100 quality score based on fake-follower detection, engagement authenticity, audience demographics, and content consistency. We flag inflated or bot-driven accounts automatically." },
     { q: "How is pricing structured?", a: "We offer flexible plans for agencies, brands, and individual marketers. Visit our pricing page or book a demo to get a custom quote based on your team size and campaign volume." },
-    { q: "How do I get started?", a: "Sign up for free, describe your first campaign, and start discovering creators immediately. No credit card required. Agency demo available at agency@gmail.com / agency." },
+    { q: "How do I get started?", a: "Sign up for free, describe your first campaign, and start discovering creators immediately. No credit card required." },
   ];
 
   return (
-    <section className="py-16 md:py-24" style={{ background: COLORS.bgGradient }}>
+    <section className="py-16 md:py-24 relative" style={{ background: "white" }}>
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-violet-200/40 to-transparent" />
+
       <div ref={fade.ref} className={`max-w-[800px] mx-auto px-6 md:px-12 ${fade.className}`}>
         <div className="text-center mb-12">
           <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.01em]" style={{ color: COLORS.ink }}>Frequently asked questions</h2>
         </div>
         <div className="space-y-3">
           {faqs.map((faq, i) => (
-            <div key={i} className="rounded-xl border overflow-hidden" style={{ borderColor: COLORS.line, background: "white" }}>
+            <div
+              key={i}
+              className="rounded-xl overflow-hidden transition-all duration-300"
+              style={{
+                background: openIdx === i ? "rgba(238,233,255,0.3)" : "rgba(255,255,255,0.8)",
+                border: `1px solid ${openIdx === i ? COLORS.violet + "20" : COLORS.line}`,
+                boxShadow: openIdx === i ? "0 4px 16px rgba(90,49,244,0.06)" : "none",
+              }}
+            >
               <button
                 onClick={() => setOpenIdx(openIdx === i ? -1 : i)}
                 className="w-full flex items-center justify-between p-5 text-left"
               >
                 <span className="text-[15px] font-semibold" style={{ color: COLORS.ink }}>{faq.q}</span>
-                <span className="text-lg font-bold ml-4" style={{ color: COLORS.ink2 }}>{openIdx === i ? "−" : "+"}</span>
+                <span className="text-lg font-bold ml-4 transition-transform duration-300" style={{ color: COLORS.violet, transform: openIdx === i ? "rotate(0)" : "rotate(0)" }}>{openIdx === i ? "−" : "+"}</span>
               </button>
               {openIdx === i && (
                 <div className="px-5 pb-5">
@@ -667,15 +691,19 @@ function FAQSection() {
 function FinalCTA() {
   const fade = useFadeIn();
   return (
-    <section className="py-16 md:py-24" style={{ background: COLORS.ink }}>
-      <div ref={fade.ref} className={`max-w-[800px] mx-auto px-6 md:px-12 text-center ${fade.className}`}>
+    <section className="py-16 md:py-24 relative overflow-hidden" style={{ background: COLORS.ink }}>
+      {/* Ambient glow orbs */}
+      <div className="absolute top-[-20%] left-[20%] w-[400px] h-[400px] rounded-full opacity-20 blur-[100px]" style={{ background: COLORS.violet }} />
+      <div className="absolute bottom-[-20%] right-[20%] w-[300px] h-[300px] rounded-full opacity-15 blur-[80px]" style={{ background: "#7C3AED" }} />
+
+      <div ref={fade.ref} className={`relative max-w-[800px] mx-auto px-6 md:px-12 text-center ${fade.className}`}>
         <h2 className="text-[28px] md:text-[40px] font-extrabold tracking-[-0.01em] text-white mb-4">Ready to run smarter campaigns?</h2>
         <p className="text-lg mb-8 text-white/70">Start discovering creators today — from your first brief to your first payout.</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href={PLATFORM_URL} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-base text-black hover:scale-[1.02] transition-transform" style={{ background: COLORS.yellow }}>
+          <a href={PLATFORM_URL} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-base text-black transition-all duration-300 hover:scale-[1.02] shadow-lg shadow-yellow-500/30" style={{ background: `linear-gradient(135deg, ${COLORS.yellow}, #FFC107)` }}>
             Start discovering <ArrowRight size={18} />
           </a>
-          <a href={PLATFORM_URL} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-base text-white border border-white/30 hover:bg-white/10 transition">
+          <a href={PLATFORM_URL} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-base text-white border border-white/20 hover:bg-white/10 hover:border-white/40 transition-all duration-300 backdrop-blur-sm">
             Book a demo
           </a>
         </div>
