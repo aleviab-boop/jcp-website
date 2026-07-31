@@ -219,7 +219,7 @@ export default function OrderManagement() {
         quote="JioCommerce OMS transformed our fulfillment operations. We went from 48-hour average dispatch to same-day shipping for 80% of orders, and our WISMO tickets dropped by 60%. The AI routing alone saved us ₹2.3 crore in shipping costs last quarter."
         showPersonnel
         showDesignation
-        personName="Vikram Mehta"
+        personName="Enterprise Client"
         designation="VP Operations, Leading Fashion Retailer"
       />
 

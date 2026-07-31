@@ -247,8 +247,8 @@ export default function EcommerceSolutions() {
         quote="Jio Commerce Platform helped us scale from 0 to 10 million monthly orders in under 18 months. The platform's reliability during peak sale events is unmatched — it simply never goes down."
         showPersonnel
         showDesignation
-        personName="Rahul Sharma"
-        designation="VP Engineering, JioMart"
+        personName="Enterprise Client"
+        designation="VP Engineering, Leading Retail Platform"
       />
 
       {/* ─── Use Cases ─── */}

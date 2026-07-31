@@ -169,7 +169,7 @@ export default function CatalogManagement() {
         quote="JioCommerce's AI cataloging transformed our operations. What used to take our team of 50 people three weeks now happens in two days with a team of 8. The data quality is actually better because the AI is more consistent than manual entry."
         showPersonnel
         showDesignation
-        personName="Priya Sharma"
+        personName="Enterprise Client"
         designation="VP of Catalog Operations, Leading Fashion Retailer"
       />
 

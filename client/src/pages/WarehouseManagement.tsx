@@ -176,7 +176,7 @@ export default function WarehouseManagement() {
       {/* 9. Testimonial — Large quote */}
       <Quote
         quote="Switching to JioCommerce WMS transformed our fulfillment. We went from 5,000 orders per day to 25,000+ during peak season with the same team — the automation and pick optimization are game-changers for our operations."
-        personName="Rajesh Mehta"
+        personName="Enterprise Client"
         designation="VP Operations, Leading D2C Fashion Brand"
         showPersonnel={true}
         showDesignation={true}

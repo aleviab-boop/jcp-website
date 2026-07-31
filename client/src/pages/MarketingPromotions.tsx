@@ -198,8 +198,8 @@ export default function MarketingPromotions() {
         quote="JioCommerce Marketing helped us achieve a 3.5x ROAS within 90 days. The unified dashboard for email, SMS, and social campaigns saved our team 20 hours per week. Cart recovery alone added ₹12 lakhs in monthly revenue."
         showPersonnel
         showDesignation
-        personName="Priya Sharma"
-        designation="Head of Growth, StyleBazaar"
+        personName="Enterprise Client"
+        designation="Head of Growth, Leading E-Commerce Brand"
       />
 
       {/* ─── Comparison Table ─── */}

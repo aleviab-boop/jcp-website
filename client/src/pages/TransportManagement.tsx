@@ -228,7 +228,7 @@ export default function TransportManagement() {
       {/* 11. Dark Testimonial (like Shopify International's dark quote section) */}
       <Quote
         quote="JioCommerce TMS reduced our freight costs by 22% in the first quarter itself. The automated carrier selection and route optimization are brilliant — we're delivering faster while spending less. It's genuinely one of the best logistics platforms we've used."
-        personName="Anita Sharma"
+        personName="Enterprise Client"
         designation="Head of Supply Chain, Leading Fashion Retailer"
         showPersonnel={true}
         showDesignation={true}

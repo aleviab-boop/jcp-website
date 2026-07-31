@@ -335,7 +335,7 @@ export default function AIForCommerce() {
         showDesignation={true}
         showImage={true}
         quote="JioCommerce AI transformed our business. The demand forecasting alone reduced our stockouts by 70%, and the personalization engine increased our average order value by 35%. It's like having a team of data scientists working 24/7."
-        personName="Priya Sharma"
+        personName="Enterprise Client"
         designation="Head of E-Commerce, Leading Fashion Brand"
         avatarSrc={IMAGES.testimonialPortrait}
       />

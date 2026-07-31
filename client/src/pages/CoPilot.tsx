@@ -276,8 +276,8 @@ export default function CoPilot() {
         showDesignation={true}
         showImage={true}
         quote="Co-Pilot has completely transformed how we run our D2C brand. What used to take our team 3 hours of dashboard navigation and report building now happens in a 30-second conversation. It's like having a brilliant operations manager who never sleeps and knows everything about our business."
-        personName="Vikram Mehta"
-        designation="Founder & CEO, UrbanCraft India"
+        personName="Enterprise Client"
+        designation="Founder & CEO, Leading D2C Brand"
         avatarSrc={IMAGES.testimonial}
       />
 

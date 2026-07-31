@@ -130,8 +130,8 @@ export default function SectionShowcase() {
       {/* 6. Quote — quote/personName/designation */}
       <Quote
         quote="JioCommerce transformed our entire retail operation. We went from managing 5 separate systems to one unified platform — our team's productivity doubled in the first quarter."
-        personName="Ankit Sharma"
-        designation="CTO, Reliance Retail"
+        personName="Enterprise Client"
+        designation="CTO, Leading Retail Enterprise"
       />
 
       {/* 7. CaseStudyAndSuccessStories — cards[].label/quote/metrics */}
