@@ -3544,3 +3544,9 @@
 - [x] Replace repeated IMAGES.contentIdeas (used 2x) - keep in Platform Overview, replace in HowItWorks
 - [x] Replace repeated IMAGES.trending (used 2x) - keep in Trending section, replace in HowItWorks
 - [x] Use real-life people/influencer images for Hero and HowItWorks sections
+
+## Influencer Intel - Remove Watermarked Images
+- [x] Replace watermarked hero lifestyle image with a clean, watermark-free alternative
+- [x] Replace any watermarked How It Works slideshow images with clean, watermark-free alternatives
+- [x] Verify that all lifestyle/people imagery on the page is free of visible stock watermarks
+- [x] Re-check the live page after replacements are applied

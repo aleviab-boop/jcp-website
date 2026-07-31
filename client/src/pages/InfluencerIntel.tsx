@@ -26,12 +26,12 @@ const IMAGES = {
   contentIdeas: "/manus-storage/ii-actual-content_c4ef6299.webp",
   trending: "/manus-storage/ii-actual-trending_0f441161.webp",
   // Real-life people images
-  heroInfluencer: "/manus-storage/ii-hero-influencer_46fe5599.jpg",
+  heroInfluencer: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-hero-clean-8puZ97pKxPsGDv7gEvC7aS.webp",
   brandCollab: "/manus-storage/ii-brand-collab_2dacf15a.jpg",
-  contentCreator: "/manus-storage/ii-content-creator_17fa6dd4.jpg",
+  contentCreator: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-creator-studio-clean-2yYD8diwnpFhbQthSVGK9h.webp",
   marketingTeam: "/manus-storage/ii-marketing-team_bca016bc.jpg",
-  socialTrends: "/manus-storage/ii-social-trends_1a096800.jpg",
-  beautyCreator: "/manus-storage/ii-beauty-creator_cae6dd37.jpg",
+  socialTrends: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-analytics-clean-nNo2VAQVyKVugS84nZDJ3g.webp",
+  beautyCreator: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-beauty-clean-aQCoDuWijAMGMPprVLcCnJ.webp",
 };
 
 const PLATFORM_URL = "https://influencer-intel-platform.vercel.app";
