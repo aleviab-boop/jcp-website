@@ -66,70 +66,90 @@ function useFadeIn() {
 
 // ─── Hero Section ────────────────────────────────────────────────────────────
 function HeroSection() {
-  const [placeholderIdx, setPlaceholderIdx] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isTyping, setIsTyping] = useState(true);
-
-  useEffect(() => {
-    const currentText = SEARCH_PLACEHOLDERS[placeholderIdx];
-    if (isTyping) {
-      if (displayText.length < currentText.length) {
-        const timeout = setTimeout(() => setDisplayText(currentText.slice(0, displayText.length + 1)), 50);
-        return () => clearTimeout(timeout);
-      } else {
-        const timeout = setTimeout(() => setIsTyping(false), 2000);
-        return () => clearTimeout(timeout);
-      }
-    } else {
-      if (displayText.length > 0) {
-        const timeout = setTimeout(() => setDisplayText(displayText.slice(0, -1)), 30);
-        return () => clearTimeout(timeout);
-      } else {
-        setPlaceholderIdx((prev) => (prev + 1) % SEARCH_PLACEHOLDERS.length);
-        setIsTyping(true);
-      }
-    }
-  }, [displayText, isTyping, placeholderIdx]);
-
   return (
-    <section className="pt-12 md:pt-20 pb-8 md:pb-12" style={{ background: COLORS.bgGradient }}>
-      <div className="max-w-[900px] mx-auto px-6 md:px-12 text-center">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-8" style={{ background: COLORS.violetLight, color: COLORS.violet }}>
-          India's AI-native InfluencerOS
-        </div>
-
-        {/* Headline */}
-        <h1 className="text-[36px] md:text-[56px] font-extrabold leading-[1.1] tracking-[-0.02em] mb-6" style={{ color: COLORS.ink }}>
-          The smart way to run{" "}
-          <span style={{ color: COLORS.violet }}>influencer campaigns</span>
-        </h1>
-
-        {/* Subtext */}
-        <p className="text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto" style={{ color: COLORS.ink2 }}>
-          Get instant influencer-marketing impact — find creators, run campaigns, manage contracts, and handle payouts, all in one place.
-        </p>
-
-        {/* Animated Search Bar */}
-        <div className="max-w-xl mx-auto mb-8">
-          <div className="relative flex items-center rounded-2xl border-2 border-dashed p-1.5" style={{ borderColor: COLORS.violet + "60", background: "white" }}>
-            <div className="flex-1 px-4 py-3 text-left text-base" style={{ color: COLORS.ink2 }}>
-              <span className="opacity-70">{displayText}</span>
-              <span className="animate-pulse text-violet-500">|</span>
+    <section className="pt-16 md:pt-24 pb-12 md:pb-16" style={{ background: COLORS.bgGradient }}>
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
+          {/* Left: Text Content */}
+          <div>
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-6" style={{ background: COLORS.violetLight, color: COLORS.violet }}>
+              India's AI-native InfluencerOS
             </div>
-            <a href={PLATFORM_URL} target="_blank" rel="noopener" className="flex items-center gap-2 px-5 py-3 rounded-xl text-white font-semibold text-sm hover:scale-[1.02] transition-transform" style={{ background: COLORS.violet }}>
-              <Search size={16} /> Search
-            </a>
-          </div>
-        </div>
 
-        {/* Category Chips */}
-        <div className="flex flex-wrap justify-center gap-2 mb-6">
-          {CATEGORY_CHIPS.map((chip) => (
-            <span key={chip} className="px-3 py-1.5 rounded-full text-xs font-medium border cursor-pointer hover:shadow-sm transition" style={{ borderColor: COLORS.line, color: COLORS.ink2, background: "white" }}>
-              {chip}
-            </span>
-          ))}
+            {/* Headline */}
+            <h1 className="text-[32px] md:text-[48px] font-extrabold leading-[1.1] tracking-[-0.02em] mb-5" style={{ color: COLORS.ink }}>
+              The smart way to run{" "}
+              <span style={{ color: COLORS.violet }}>influencer campaigns</span>
+            </h1>
+
+            {/* Subtext */}
+            <p className="text-base md:text-lg leading-relaxed mb-8" style={{ color: COLORS.ink2 }}>
+              Get instant influencer-marketing impact — find creators, run campaigns, manage contracts, and handle payouts, all in one place.
+            </p>
+
+            {/* CTAs */}
+            <div className="flex flex-wrap gap-4 mb-8">
+              <a
+                href={PLATFORM_URL}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-white font-semibold text-sm hover:scale-[1.02] transition-transform shadow-lg"
+                style={{ background: COLORS.violet }}
+              >
+                Start discovering <ArrowRight size={16} />
+              </a>
+              <a
+                href={PLATFORM_URL}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm border-2 hover:shadow-md transition"
+                style={{ borderColor: COLORS.violet, color: COLORS.violet }}
+              >
+                Book a demo
+              </a>
+            </div>
+
+            {/* Stats row */}
+            <div className="flex gap-8">
+              <div>
+                <div className="text-2xl font-bold" style={{ color: COLORS.ink }}>8,500+</div>
+                <div className="text-xs" style={{ color: COLORS.ink2 }}>Verified creators</div>
+              </div>
+              <div>
+                <div className="text-2xl font-bold" style={{ color: COLORS.ink }}>14+</div>
+                <div className="text-xs" style={{ color: COLORS.ink2 }}>Categories</div>
+              </div>
+              <div>
+                <div className="text-2xl font-bold" style={{ color: COLORS.ink }}>500+</div>
+                <div className="text-xs" style={{ color: COLORS.ink2 }}>Brands trust us</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Platform Screenshot */}
+          <div className="relative">
+            <div className="rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: COLORS.line }}>
+              <img
+                src={IMAGES.discover}
+                alt="Influencer Intel platform — Creator database with AI-powered search"
+                className="w-full h-auto"
+                loading="eager"
+              />
+            </div>
+            {/* Floating accent card */}
+            <div className="absolute -bottom-4 -left-4 bg-white rounded-xl shadow-xl p-3 border" style={{ borderColor: COLORS.line }}>
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: COLORS.violetLight }}>
+                  <Search size={14} style={{ color: COLORS.violet }} />
+                </div>
+                <div>
+                  <div className="text-xs font-bold" style={{ color: COLORS.ink }}>AI-Powered Match</div>
+                  <div className="text-[10px]" style={{ color: COLORS.ink2 }}>96% relevance score</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

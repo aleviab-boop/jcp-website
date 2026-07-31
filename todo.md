@@ -3526,3 +3526,8 @@
 - [x] Add animated slideshow that cycles through actual platform screenshots
 - [x] Autoplay with smooth crossfade transitions between screens
 - [x] Include step labels/captions for each screen
+
+## Influencer Intel - Hero Section 50:50 Split
+- [x] Redesign hero to 50:50 layout (text left, real platform screenshot right)
+- [x] Remove the animated search bar and tag pills from hero
+- [x] Use actual platform screenshot as the right-side graphic
