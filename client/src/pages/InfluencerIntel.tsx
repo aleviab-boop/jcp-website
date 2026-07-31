@@ -1,29 +1,50 @@
 import { useEffect, useRef, useState } from "react";
-import { Search, TrendingUp, BarChart3, Users, Zap, Shield, FileText, CreditCard, Eye, Layers, Globe, Lock, UserCheck, MessageSquare, Star, ArrowRight, CheckCircle2, Menu, X } from "lucide-react";
+import { Search, TrendingUp, BarChart3, Users, Zap, Shield, FileText, CreditCard, Eye, MessageSquare, Star, ArrowRight, Sparkles, Menu, X } from "lucide-react";
 
-// ─── Image Assets ─────────────────────────────────────────────────────────────
+// ─── Design Tokens (matching live lander) ────────────────────────────────────
+const COLORS = {
+  violet: "#5A31F4",
+  violetLight: "#EEE9FF",
+  yellow: "#FFE600",
+  yellowLight: "#FFF9C4",
+  green: "#00C853",
+  ink: "#1A1A2E",
+  ink2: "#5B6167",
+  bg: "#FFFFFF",
+  bgGradient: "linear-gradient(135deg, #faf8ff 0%, #fff9f0 50%, #f0f8ff 100%)",
+  line: "#E8E8EC",
+  coral: "#FF5252",
+};
+
+// ─── Image Assets ────────────────────────────────────────────────────────────
 const IMAGES = {
   heroDashboard: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-hero-dashboard-7GHg5hec3uq5Sy3ontAZR5.webp",
   discover: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-discover-search-mHJdyJU6wrxZySQD5Vzf8W.webp",
   predict: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-predict-engine-DoKGPBLTuKmm4pgKBR524S.webp",
   campaign: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-campaign-dashboard-3J4dChPXFPeGJuHw7b8ahg.webp",
-  workflow: "/manus-storage/influencer-intel-workflow_55bbc2bb.webp",
+  workflow: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/influencer-intel-workflow-v2_1_-4eqQMJDMtmXCGxPjnJmQYW.webp",
 };
 
-// ─── Design Tokens ────────────────────────────────────────────────────────────
-const COLORS = {
-  ink: "#0A0A0A",
-  ink2: "#5B6167",
-  bg: "#FFFFFF",
-  bgAlt: "#F6F6F7",
-  line: "#E3E3E3",
-  accent: "#5A31F4",
-  accentHover: "#4A28C9",
-  accentSoft: "#EEE9FF",
-  positive: "#008060",
-};
+const PLATFORM_URL = "https://influencer-intel-platform.vercel.app";
 
-// ─── Fade-in Animation Hook ───────────────────────────────────────────────────
+// ─── Brand Logos ─────────────────────────────────────────────────────────────
+const BRAND_LOGOS_ROW1 = ["GUESS", "Heineken", "H&M", "L'ORÉAL", "OPPO", "Nykaa", "PHILIPS", "Myntra", "Unilever", "Puma"];
+const BRAND_LOGOS_ROW2 = ["Nike", "adidas", "Samsung", "Spotify", "Netflix", "SONY", "NIVEA", "ZARA", "boAt", "Mamaearth"];
+
+// ─── Animated Search Placeholders ────────────────────────────────────────────
+const SEARCH_PLACEHOLDERS = [
+  "Vegan food bloggers in Mumbai",
+  "Festive Diwali ethnic-wear creators who post in Hindi",
+  "Summer Goa lookbook",
+  "Fitness micro-influencers under 50K followers",
+  "Tech reviewers in Bangalore with high engagement",
+  "Beauty creators for skincare brand collaboration",
+];
+
+// ─── Category Chips ──────────────────────────────────────────────────────────
+const CATEGORY_CHIPS = ["AI creators", "Micro influencer", "UGC creators", "Barter ready", "Cricket lover", "Podcast", "Beauty", "Gym freak", "Fashion", "Trading", "Education", "Food blogger"];
+
+// ─── Fade-in Animation Hook ──────────────────────────────────────────────────
 function useFadeIn() {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -38,17 +59,7 @@ function useFadeIn() {
   return { ref, className: `transition-all duration-700 ease-out ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}` };
 }
 
-// ─── Section Wrapper ──────────────────────────────────────────────────────────
-function Section({ children, bg = "white", className = "", id }: { children: React.ReactNode; bg?: "white" | "alt" | "dark"; className?: string; id?: string }) {
-  const bgClass = bg === "alt" ? "bg-[#F6F6F7]" : bg === "dark" ? "bg-[#0A0A0A] text-white" : "bg-white";
-  return (
-    <section id={id} className={`py-16 md:py-28 ${bgClass} ${className}`}>
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12">{children}</div>
-    </section>
-  );
-}
-
-// ─── Navigation ───────────────────────────────────────────────────────────────
+// ─── Navigation ──────────────────────────────────────────────────────────────
 function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -60,21 +71,20 @@ function Navigation() {
   }, []);
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${scrolled ? "bg-white/95 backdrop-blur-md shadow-sm" : "bg-white"}`} style={{ borderBottom: `1px solid ${COLORS.line}` }}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${scrolled ? "bg-white/95 backdrop-blur-md shadow-sm" : "bg-white/80 backdrop-blur-sm"}`} style={{ borderBottom: `1px solid ${COLORS.line}` }}>
       <div className="max-w-[1200px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <span className="text-xl font-extrabold tracking-tight" style={{ color: COLORS.ink }}>Influencer Intel</span>
-          <span className="hidden md:inline-flex text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: COLORS.accentSoft, color: COLORS.accent }}>New · Predict Engine</span>
         </div>
         <div className="hidden md:flex items-center gap-8">
-          <a href="#features" className="text-sm font-medium hover:opacity-70 transition" style={{ color: COLORS.ink2 }}>Platform</a>
-          <a href="#teams" className="text-sm font-medium hover:opacity-70 transition" style={{ color: COLORS.ink2 }}>Solutions</a>
-          <a href="#pricing" className="text-sm font-medium hover:opacity-70 transition" style={{ color: COLORS.ink2 }}>Pricing</a>
-          <a href="#how-it-works" className="text-sm font-medium hover:opacity-70 transition" style={{ color: COLORS.ink2 }}>Resources</a>
+          <a href="#features" className="text-sm font-medium hover:opacity-70 transition" style={{ color: COLORS.ink2 }}>Features</a>
+          <a href="#database" className="text-sm font-medium hover:opacity-70 transition" style={{ color: COLORS.ink2 }}>Database</a>
+          <a href="#how-it-works" className="text-sm font-medium hover:opacity-70 transition" style={{ color: COLORS.ink2 }}>How it works</a>
+          <a href={`${PLATFORM_URL}/pricing`} target="_blank" rel="noopener" className="text-sm font-medium hover:opacity-70 transition" style={{ color: COLORS.ink2 }}>Pricing</a>
         </div>
-        <div className="hidden md:flex items-center gap-4">
-          <a href="https://influencer-intel-platform.vercel.app/" target="_blank" rel="noopener" className="text-sm font-medium hover:underline" style={{ color: COLORS.ink }}>Log in</a>
-          <a href="https://influencer-intel-platform.vercel.app/" target="_blank" rel="noopener" className="text-sm font-semibold px-5 py-2.5 rounded-[10px] text-white hover:scale-[1.02] transition-transform" style={{ background: COLORS.ink }}>Start free</a>
+        <div className="hidden md:flex items-center gap-3">
+          <a href={PLATFORM_URL} target="_blank" rel="noopener" className="text-sm font-medium px-4 py-2 rounded-full hover:bg-gray-100 transition" style={{ color: COLORS.ink }}>Log in</a>
+          <a href={PLATFORM_URL} target="_blank" rel="noopener" className="text-sm font-semibold px-5 py-2.5 rounded-full text-black hover:scale-[1.02] transition-transform" style={{ background: COLORS.yellow }}>Book a demo</a>
         </div>
         <button className="md:hidden p-2" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu">
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -82,337 +92,497 @@ function Navigation() {
       </div>
       {mobileOpen && (
         <div className="md:hidden bg-white border-t px-6 py-4 space-y-3" style={{ borderColor: COLORS.line }}>
-          <a href="#features" className="block text-sm font-medium py-2" style={{ color: COLORS.ink2 }}>Platform</a>
-          <a href="#teams" className="block text-sm font-medium py-2" style={{ color: COLORS.ink2 }}>Solutions</a>
-          <a href="#pricing" className="block text-sm font-medium py-2" style={{ color: COLORS.ink2 }}>Pricing</a>
-          <a href="#how-it-works" className="block text-sm font-medium py-2" style={{ color: COLORS.ink2 }}>Resources</a>
+          <a href="#features" className="block text-sm font-medium py-2" style={{ color: COLORS.ink2 }}>Features</a>
+          <a href="#database" className="block text-sm font-medium py-2" style={{ color: COLORS.ink2 }}>Database</a>
+          <a href="#how-it-works" className="block text-sm font-medium py-2" style={{ color: COLORS.ink2 }}>How it works</a>
+          <a href={`${PLATFORM_URL}/pricing`} target="_blank" rel="noopener" className="block text-sm font-medium py-2" style={{ color: COLORS.ink2 }}>Pricing</a>
           <hr style={{ borderColor: COLORS.line }} />
-          <a href="https://influencer-intel-platform.vercel.app/" target="_blank" rel="noopener" className="block text-sm font-medium py-2" style={{ color: COLORS.ink }}>Log in</a>
-          <a href="https://influencer-intel-platform.vercel.app/" target="_blank" rel="noopener" className="block text-sm font-semibold text-center py-3 rounded-[10px] text-white" style={{ background: COLORS.ink }}>Start free</a>
+          <a href={PLATFORM_URL} target="_blank" rel="noopener" className="block text-sm font-semibold text-center py-3 rounded-full text-black" style={{ background: COLORS.yellow }}>Book a demo</a>
         </div>
       )}
     </nav>
   );
 }
 
-// ─── Hero Section ─────────────────────────────────────────────────────────────
+// ─── Hero Section ────────────────────────────────────────────────────────────
 function HeroSection() {
-  const fade = useFadeIn();
-  return (
-    <section className="pt-28 md:pt-36 pb-16 md:pb-24 bg-white">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-        <div ref={fade.ref} className={`grid md:grid-cols-2 gap-12 md:gap-16 items-center ${fade.className}`}>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] mb-4" style={{ color: COLORS.accent }}>INFLUENCER INTEL</p>
-            <h1 className="text-[38px] md:text-[64px] font-extrabold leading-[1.05] tracking-[-0.02em] mb-6" style={{ color: COLORS.ink }}>
-              Run smarter influencer campaigns
-            </h1>
-            <p className="text-lg leading-relaxed mb-8" style={{ color: COLORS.ink2 }}>
-              Discover, recruit, and pay creators — all in one place. Find the right influencer, predict their next hit, and monitor every campaign from a single dashboard.
-            </p>
-            <div className="flex flex-wrap gap-4 mb-8">
-              <a href="https://influencer-intel-platform.vercel.app/" target="_blank" rel="noopener" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[10px] text-white font-semibold text-base hover:scale-[1.02] hover:shadow-lg transition-all" style={{ background: COLORS.ink }}>
-                Start free <ArrowRight size={18} />
-              </a>
-              <a href="https://influencer-intel-platform.vercel.app/" target="_blank" rel="noopener" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[10px] font-semibold text-base border hover:bg-gray-50 transition" style={{ color: COLORS.ink, borderColor: COLORS.ink }}>
-                Book a demo
-              </a>
-            </div>
-            <p className="text-sm" style={{ color: COLORS.ink2 }}>No credit card required.</p>
-            {/* Stats Row */}
-            <div className="flex flex-wrap gap-8 mt-10 pt-8 border-t" style={{ borderColor: COLORS.line }}>
-              <div>
-                <p className="text-[44px] md:text-[60px] font-extrabold leading-none" style={{ color: COLORS.ink }}>12K+</p>
-                <p className="text-sm mt-1" style={{ color: COLORS.ink2 }}>Creators discovered</p>
-              </div>
-              <div>
-                <p className="text-[44px] md:text-[60px] font-extrabold leading-none" style={{ color: COLORS.ink }}>500+</p>
-                <p className="text-sm mt-1" style={{ color: COLORS.ink2 }}>Brands & agencies</p>
-              </div>
-              <div>
-                <p className="text-[44px] md:text-[60px] font-extrabold leading-none" style={{ color: COLORS.ink }}>3‑in‑1</p>
-                <p className="text-sm mt-1" style={{ color: COLORS.ink2 }}>Discover · Predict · Monitor</p>
-              </div>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="rounded-xl overflow-hidden shadow-2xl border" style={{ borderColor: COLORS.line }}>
-              <img src={IMAGES.heroDashboard} alt="Influencer Intel Dashboard — Creator search with relevance scores" className="w-full h-auto" loading="eager" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+  const [placeholderIdx, setPlaceholderIdx] = useState(0);
+  const [displayText, setDisplayText] = useState("");
+  const [isTyping, setIsTyping] = useState(true);
 
-// ─── Trust Bar ────────────────────────────────────────────────────────────────
-function TrustBar() {
-  const fade = useFadeIn();
+  useEffect(() => {
+    const currentText = SEARCH_PLACEHOLDERS[placeholderIdx];
+    if (isTyping) {
+      if (displayText.length < currentText.length) {
+        const timeout = setTimeout(() => setDisplayText(currentText.slice(0, displayText.length + 1)), 50);
+        return () => clearTimeout(timeout);
+      } else {
+        const timeout = setTimeout(() => setIsTyping(false), 2000);
+        return () => clearTimeout(timeout);
+      }
+    } else {
+      if (displayText.length > 0) {
+        const timeout = setTimeout(() => setDisplayText(displayText.slice(0, -1)), 30);
+        return () => clearTimeout(timeout);
+      } else {
+        setPlaceholderIdx((prev) => (prev + 1) % SEARCH_PLACEHOLDERS.length);
+        setIsTyping(true);
+      }
+    }
+  }, [displayText, isTyping, placeholderIdx]);
+
   return (
-    <section className="py-10 border-y" style={{ borderColor: COLORS.line, background: COLORS.bgAlt }}>
-      <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 text-center ${fade.className}`}>
-        <p className="text-sm font-medium" style={{ color: COLORS.ink2 }}>
-          Trusted by <strong style={{ color: COLORS.ink }}>12,000+ creators</strong> and <strong style={{ color: COLORS.ink }}>500+ brands and agencies</strong> across India
+    <section className="pt-24 md:pt-32 pb-8 md:pb-12" style={{ background: COLORS.bgGradient }}>
+      <div className="max-w-[900px] mx-auto px-6 md:px-12 text-center">
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-8" style={{ background: COLORS.violetLight, color: COLORS.violet }}>
+          India's AI-native InfluencerOS
+        </div>
+
+        {/* Headline */}
+        <h1 className="text-[36px] md:text-[56px] font-extrabold leading-[1.1] tracking-[-0.02em] mb-6" style={{ color: COLORS.ink }}>
+          The smart way to run{" "}
+          <span style={{ color: COLORS.violet }}>influencer campaigns</span>
+        </h1>
+
+        {/* Subtext */}
+        <p className="text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto" style={{ color: COLORS.ink2 }}>
+          Get instant influencer-marketing impact — find creators, run campaigns, manage contracts, and handle payouts, all in one place.
         </p>
+
+        {/* Animated Search Bar */}
+        <div className="max-w-xl mx-auto mb-8">
+          <div className="relative flex items-center rounded-2xl border-2 border-dashed p-1.5" style={{ borderColor: COLORS.violet + "60", background: "white" }}>
+            <div className="flex-1 px-4 py-3 text-left text-base" style={{ color: COLORS.ink2 }}>
+              <span className="opacity-70">{displayText}</span>
+              <span className="animate-pulse text-violet-500">|</span>
+            </div>
+            <a href={PLATFORM_URL} target="_blank" rel="noopener" className="flex items-center gap-2 px-5 py-3 rounded-xl text-white font-semibold text-sm hover:scale-[1.02] transition-transform" style={{ background: COLORS.violet }}>
+              <Search size={16} /> Search
+            </a>
+          </div>
+        </div>
+
+        {/* Category Chips */}
+        <div className="flex flex-wrap justify-center gap-2 mb-6">
+          {CATEGORY_CHIPS.map((chip) => (
+            <span key={chip} className="px-3 py-1.5 rounded-full text-xs font-medium border cursor-pointer hover:shadow-sm transition" style={{ borderColor: COLORS.line, color: COLORS.ink2, background: "white" }}>
+              {chip}
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-// ─── Feature Pillars ──────────────────────────────────────────────────────────
-function FeaturePillars() {
-  const fade = useFadeIn();
-  const pillars = [
-    {
-      icon: <Search size={24} />,
-      title: "Find the right creators in minutes",
-      lead: "Describe your campaign in plain English and let Influencer Intel do the searching.",
-      bullets: ["Find creators with a plain-English brief", "Live Instagram search, ranked by relevance", "Filter by niche, audience, location, and engagement"],
-      image: IMAGES.discover,
-      alt: "Influencer Intel — Discover creators with plain-English search",
-    },
-    {
-      icon: <TrendingUp size={24} />,
-      title: "Predict their next hit",
-      lead: "Back winners before the numbers come in.",
-      bullets: ["Forecast projected reach, engagement, and brand fit", "Spot fake followers and inflated engagement", "Compare creators side by side on expected impact"],
-      image: IMAGES.predict,
-      alt: "Influencer Intel — AI Prediction Engine for creator performance",
-    },
-    {
-      icon: <BarChart3 size={24} />,
-      title: "From brief to payout, in one flow",
-      lead: "Run the whole campaign without leaving the platform.",
-      bullets: ["Send briefs and sign contracts in-app", "Pay creators directly — no spreadsheets", "Track every campaign live on one dashboard"],
-      image: IMAGES.campaign,
-      alt: "Influencer Intel — Campaign management dashboard",
-    },
-  ];
-
+// ─── Trust Bar (Brand Marquee) ───────────────────────────────────────────────
+function TrustBar() {
   return (
-    <Section id="features">
-      <div ref={fade.ref} className={fade.className}>
-        <div className="text-center mb-16">
-          <h2 className="text-[28px] md:text-[40px] font-bold tracking-[-0.01em] mb-4" style={{ color: COLORS.ink }}>Everything you need to run influencer campaigns</h2>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: COLORS.ink2 }}>From the first brief to the final payout, Influencer Intel replaces the spreadsheets, DMs, and guesswork with one connected workflow.</p>
-        </div>
-        <div className="space-y-20">
-          {pillars.map((p, i) => (
-            <div key={i} className={`grid md:grid-cols-2 gap-12 items-center ${i % 2 === 1 ? "md:[direction:rtl]" : ""}`}>
-              <div className={i % 2 === 1 ? "md:[direction:ltr]" : ""}>
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: COLORS.accentSoft, color: COLORS.accent }}>{p.icon}</div>
-                <h3 className="text-[22px] font-semibold mb-3" style={{ color: COLORS.ink }}>{p.title}</h3>
-                <p className="text-base mb-5" style={{ color: COLORS.ink2 }}>{p.lead}</p>
-                <ul className="space-y-3">
-                  {p.bullets.map((b, j) => (
-                    <li key={j} className="flex items-start gap-3 text-base" style={{ color: COLORS.ink2 }}>
-                      <CheckCircle2 size={18} className="mt-0.5 shrink-0" style={{ color: COLORS.positive }} />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className={i % 2 === 1 ? "md:[direction:ltr]" : ""}>
-                <div className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
-                  <img src={p.image} alt={p.alt} className="w-full h-auto" loading="lazy" />
-                </div>
-              </div>
-            </div>
+    <section className="py-10 border-y overflow-hidden" style={{ borderColor: COLORS.line, background: "white" }}>
+      <p className="text-center text-sm font-semibold mb-6" style={{ color: COLORS.ink2 }}>
+        Trusted by <strong style={{ color: COLORS.ink }}>500+ brands</strong>
+      </p>
+      {/* Row 1 - scrolling left */}
+      <div className="relative mb-4">
+        <div className="flex animate-[scroll-left_30s_linear_infinite] gap-12 items-center">
+          {[...BRAND_LOGOS_ROW1, ...BRAND_LOGOS_ROW1].map((brand, i) => (
+            <span key={i} className="text-sm font-bold whitespace-nowrap opacity-40 hover:opacity-80 transition" style={{ color: COLORS.ink }}>{brand}</span>
           ))}
         </div>
       </div>
-    </Section>
-  );
-}
-
-// ─── Spotlight — Predict Engine ───────────────────────────────────────────────
-function Spotlight() {
-  const fade = useFadeIn();
-  return (
-    <Section bg="alt">
-      <div ref={fade.ref} className={fade.className}>
-        <div className="text-center mb-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] mb-4" style={{ color: COLORS.accent }}>THE PREDICT ENGINE</p>
-          <h2 className="text-[28px] md:text-[40px] font-bold tracking-[-0.01em] mb-4" style={{ color: COLORS.ink }}>Find the right influencer. Predict their next hit.</h2>
-          <p className="text-lg max-w-3xl mx-auto" style={{ color: COLORS.ink2 }}>Influencer Intel scores every creator on projected reach, engagement, and brand fit, then ranks live Instagram results by how well they match your brief — so your budget goes to the creators most likely to perform.</p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-8 mb-12">
-          {[
-            { stat: "Relevance-ranked", label: "Live Instagram results sorted by fit" },
-            { stat: "Predictive", label: "Performance forecasts for every creator" },
-            { stat: "3× faster", label: "Sourcing vs. manual outreach" },
-          ].map((s, i) => (
-            <div key={i} className="text-center p-6 rounded-2xl bg-white border" style={{ borderColor: COLORS.line }}>
-              <p className="text-2xl md:text-3xl font-extrabold mb-2" style={{ color: COLORS.ink }}>{s.stat}</p>
-              <p className="text-sm" style={{ color: COLORS.ink2 }}>{s.label}</p>
-            </div>
+      {/* Row 2 - scrolling right */}
+      <div className="relative">
+        <div className="flex animate-[scroll-right_35s_linear_infinite] gap-12 items-center">
+          {[...BRAND_LOGOS_ROW2, ...BRAND_LOGOS_ROW2].map((brand, i) => (
+            <span key={i} className="text-sm font-bold whitespace-nowrap opacity-40 hover:opacity-80 transition" style={{ color: COLORS.ink }}>{brand}</span>
           ))}
         </div>
-        <div className="rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: COLORS.line }}>
-          <img src={IMAGES.predict} alt="Influencer Intel Predict Engine — Creator performance forecasting" className="w-full h-auto" loading="lazy" />
-        </div>
       </div>
-    </Section>
+      <style>{`
+        @keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes scroll-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+      `}</style>
+    </section>
   );
 }
 
-// ─── How It Works ─────────────────────────────────────────────────────────────
-function HowItWorks() {
+// ─── Platform Overview (Tabbed Section) ──────────────────────────────────────
+function PlatformOverview() {
+  const [activeTab, setActiveTab] = useState(0);
   const fade = useFadeIn();
-  const steps = [
-    { num: "1", title: "Write a brief", desc: "Describe your campaign in plain English." },
-    { num: "2", title: "Discover & shortlist", desc: "Get relevance-ranked creators and save your favorites." },
-    { num: "3", title: "Recruit & contract", desc: "Send briefs and sign contracts in-app." },
-    { num: "4", title: "Pay & monitor", desc: "Pay creators directly and track performance live." },
+
+  const tabs = [
+    {
+      title: "Largest Influencer Database",
+      desc: "India's largest verified creator network — AI-powered filters, deep insights and smart discovery across Instagram & YouTube.",
+      icon: <Users size={20} />,
+    },
+    {
+      title: "Campaign Management",
+      desc: "Automate and manage high-volume creator campaigns — from outreach to approvals — in one dashboard.",
+      icon: <BarChart3 size={20} />,
+    },
+    {
+      title: "Competitor Analysis",
+      desc: "Uncover competitors' creators, share of voice and influencer overlaps — benchmarked by size, category and location.",
+      icon: <Eye size={20} />,
+    },
+    {
+      title: "AI Content Idea Generator",
+      desc: "Drop a few tokens and get a full scene-by-scene reel script, alternative concepts, a caption — downloadable as a PDF to hand to creators.",
+      icon: <Sparkles size={20} />,
+    },
   ];
+
+  const tabContent = [
+    // Database tab
+    <div key={0} className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
+      <img src={IMAGES.discover} alt="Influencer Intel — Creator database with AI-powered search" className="w-full h-auto" loading="lazy" />
+    </div>,
+    // Campaign tab
+    <div key={1} className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
+      <img src={IMAGES.campaign} alt="Influencer Intel — Campaign management dashboard" className="w-full h-auto" loading="lazy" />
+    </div>,
+    // Competitor tab
+    <div key={2} className="rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
+      <img src={IMAGES.predict} alt="Influencer Intel — Competitor analysis and benchmarking" className="w-full h-auto" loading="lazy" />
+    </div>,
+    // Content Idea Generator tab
+    <div key={3} className="p-8 rounded-2xl border bg-white" style={{ borderColor: COLORS.line }}>
+      <div className="flex items-center gap-2 mb-4">
+        <Sparkles size={18} style={{ color: COLORS.violet }} />
+        <span className="text-sm font-semibold" style={{ color: COLORS.ink }}>Content idea generator</span>
+      </div>
+      <div className="mb-4 p-3 rounded-xl border-2 border-dashed" style={{ borderColor: COLORS.violet + "40" }}>
+        <p className="text-xs font-medium mb-1" style={{ color: COLORS.ink2 }}>Prompt</p>
+        <p className="text-sm" style={{ color: COLORS.ink }}>Festive Diwali reel for a ghee skincare line, metro women 25–34</p>
+      </div>
+      <div className="space-y-3">
+        <div className="flex items-start gap-2">
+          <span className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ background: COLORS.violet }}></span>
+          <p className="text-sm" style={{ color: COLORS.ink }}>Hook: "3 things nobody tells you about festive skin…"</p>
+        </div>
+        <div className="flex items-start gap-2">
+          <span className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ background: COLORS.violet }}></span>
+          <p className="text-sm" style={{ color: COLORS.ink }}>Format: 15s reel · trending audio</p>
+        </div>
+        <div className="flex items-start gap-2">
+          <span className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ background: COLORS.violet }}></span>
+          <p className="text-sm" style={{ color: COLORS.ink }}>CTA: comment "GLOW" for the routine</p>
+        </div>
+        <div className="flex items-start gap-2">
+          <span className="w-2 h-2 rounded-full mt-1.5 shrink-0" style={{ background: COLORS.violet }}></span>
+          <p className="text-sm" style={{ color: COLORS.ink }}>Best window: Thu 7–9pm</p>
+        </div>
+      </div>
+      <div className="mt-4 flex items-center justify-between">
+        <span className="text-xs" style={{ color: COLORS.ink2 }}>Generated in 1.2s</span>
+        <span className="text-xs font-semibold px-3 py-1.5 rounded-full" style={{ background: COLORS.yellowLight, color: COLORS.ink }}>Full script + PDF →</span>
+      </div>
+    </div>,
+  ];
+
   return (
-    <Section id="how-it-works">
-      <div ref={fade.ref} className={fade.className}>
+    <section className="py-16 md:py-24" style={{ background: "white" }}>
+      <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
         <div className="text-center mb-14">
-          <h2 className="text-[28px] md:text-[40px] font-bold tracking-[-0.01em] mb-4" style={{ color: COLORS.ink }}>One workflow, from brief to payout</h2>
+          <h2 className="text-[28px] md:text-[40px] font-extrabold tracking-[-0.01em] mb-4" style={{ color: COLORS.ink }}>
+            India's influencer marketing platform — find creators, run campaigns, pay creators
+          </h2>
+          <p className="text-lg max-w-3xl mx-auto" style={{ color: COLORS.ink2 }}>
+            A unified AI-powered platform to discover creators, automate engagement, analyze competitors and scale campaigns faster.
+          </p>
         </div>
-        <div className="grid md:grid-cols-4 gap-6">
-          {steps.map((s) => (
-            <div key={s.num} className="relative p-6 rounded-2xl bg-white border text-center" style={{ borderColor: COLORS.line }}>
-              <div className="w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-sm" style={{ background: COLORS.accent }}>{s.num}</div>
-              <h3 className="text-lg font-semibold mb-2" style={{ color: COLORS.ink }}>{s.title}</h3>
-              <p className="text-sm" style={{ color: COLORS.ink2 }}>{s.desc}</p>
-            </div>
-          ))}
-        </div>
-        {/* Workflow Diagram */}
-        <div className="mt-14 rounded-2xl overflow-hidden shadow-xl border" style={{ borderColor: COLORS.line }}>
-          <img src={IMAGES.workflow} alt="Influencer Intel — End-to-end workflow: Discovery Engine + Live Search" className="w-full h-auto" loading="lazy" />
+
+        <div className="grid md:grid-cols-[350px_1fr] gap-8">
+          {/* Left: Tabs */}
+          <div className="space-y-3">
+            {tabs.map((tab, i) => (
+              <button
+                key={i}
+                onClick={() => setActiveTab(i)}
+                className={`w-full text-left p-4 rounded-xl border-2 transition-all ${activeTab === i ? "border-dashed shadow-md" : "border-transparent hover:bg-gray-50"}`}
+                style={{ borderColor: activeTab === i ? COLORS.yellow : "transparent", background: activeTab === i ? COLORS.yellowLight + "40" : undefined }}
+              >
+                <div className="flex items-center gap-3 mb-1">
+                  <span style={{ color: activeTab === i ? COLORS.violet : COLORS.ink2 }}>{tab.icon}</span>
+                  <span className="text-sm font-semibold" style={{ color: COLORS.ink }}>{tab.title}</span>
+                </div>
+                {activeTab === i && (
+                  <p className="text-xs mt-2 pl-8" style={{ color: COLORS.ink2 }}>{tab.desc}</p>
+                )}
+              </button>
+            ))}
+          </div>
+
+          {/* Right: Content */}
+          <div className="flex items-center">
+            {tabContent[activeTab]}
+          </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
-// ─── Built for Every Team ─────────────────────────────────────────────────────
-function BuiltForTeams() {
+// ─── Database Section ────────────────────────────────────────────────────────
+function DatabaseSection() {
   const fade = useFadeIn();
-  const roles = [
-    { icon: <Users size={24} />, title: "Agencies", desc: "Manage multiple clients and campaigns from one place." },
-    { icon: <Zap size={24} />, title: "Brands & marketers", desc: "Run influencer campaigns in-house, end to end." },
-    { icon: <Star size={24} />, title: "Creators", desc: "Get discovered, receive briefs, and get paid on time." },
-    { icon: <Shield size={24} />, title: "Admins & super admins", desc: "Full oversight, roles, and controls across the platform." },
+  const cities = ["MUM", "DL", "BLR", "HYD", "CHN", "KOL", "PUN", "JAI", "AHM", "LKO"];
+  const creators = [
+    { name: "Aisha Kapoor", city: "Mumbai", followers: "248K", er: "4.8%", match: 96 },
+    { name: "Rohan Mehta", city: "Delhi", followers: "512K", er: "3.1%", match: 92 },
+    { name: "Neha Sharma", city: "Bangalore", followers: "89K", er: "6.2%", match: 90 },
+    { name: "Arjun Rao", city: "Hyderabad", followers: "1.2M", er: "2.4%", match: 88 },
   ];
+
   return (
-    <Section bg="alt" id="teams">
-      <div ref={fade.ref} className={fade.className}>
-        <div className="text-center mb-12">
-          <h2 className="text-[28px] md:text-[40px] font-bold tracking-[-0.01em]" style={{ color: COLORS.ink }}>Built for agencies, brands, and creators</h2>
-        </div>
-        <div className="grid md:grid-cols-4 gap-6">
-          {roles.map((r, i) => (
-            <div key={i} className="p-7 rounded-2xl bg-white border hover:shadow-lg transition-shadow" style={{ borderColor: COLORS.line }}>
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: COLORS.accentSoft, color: COLORS.accent }}>{r.icon}</div>
-              <h3 className="text-lg font-semibold mb-2" style={{ color: COLORS.ink }}>{r.title}</h3>
-              <p className="text-sm" style={{ color: COLORS.ink2 }}>{r.desc}</p>
+    <section id="database" className="py-16 md:py-24" style={{ background: COLORS.bgGradient }}>
+      <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          {/* Left */}
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] mb-3" style={{ color: COLORS.coral }}>The largest influencer database</p>
+            <h2 className="text-[32px] md:text-[48px] font-extrabold leading-[1.1] tracking-[-0.02em] mb-5" style={{ color: COLORS.ink, fontStyle: "italic" }}>
+              8,520 creators, indexed and scored
+            </h2>
+            <p className="text-base mb-6" style={{ color: COLORS.ink2 }}>
+              Search across India with 12+ data metrics, 14+ categories and 10+ languages. Every creator is credibility-scored with live engagement data and an AI match to your brief.
+            </p>
+            {/* City tags */}
+            <div className="flex flex-wrap gap-2 mb-6">
+              {cities.map((city) => (
+                <span key={city} className="px-3 py-1 rounded-full text-xs font-semibold border" style={{ borderColor: COLORS.line, color: COLORS.ink2 }}>{city}</span>
+              ))}
             </div>
-          ))}
+            <a href={PLATFORM_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold text-sm hover:scale-[1.02] transition-transform" style={{ background: COLORS.coral }}>
+              Explore the database <ArrowRight size={16} />
+            </a>
+          </div>
+
+          {/* Right: Creator Cards */}
+          <div className="p-6 rounded-2xl border bg-white/80 backdrop-blur-sm" style={{ borderColor: COLORS.line }}>
+            <div className="flex items-center gap-2 mb-4">
+              <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: COLORS.green }}></span>
+              <span className="text-xs" style={{ color: COLORS.ink2 }}>Live search · summer Goa lookbook</span>
+              <span className="ml-auto text-xs" style={{ color: COLORS.ink2 }}>updated just now</span>
+            </div>
+            <div className="space-y-3">
+              {creators.map((c, i) => (
+                <div key={i} className="flex items-center gap-4 p-3 rounded-xl border hover:shadow-sm transition" style={{ borderColor: COLORS.line }}>
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white" style={{ background: COLORS.violet }}>
+                    {c.name.split(" ").map(n => n[0]).join("")}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold truncate" style={{ color: COLORS.ink }}>{c.name}</p>
+                    <p className="text-xs" style={{ color: COLORS.ink2 }}>{c.city} · {c.followers} · {c.er} ER</p>
+                  </div>
+                  <span className="text-xs font-bold px-2 py-1 rounded-full" style={{ background: COLORS.violetLight, color: COLORS.violet }}>{c.match}% match</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
-// ─── Full Feature Grid ────────────────────────────────────────────────────────
+// ─── Feature Grid (8 cards) ──────────────────────────────────────────────────
 function FeatureGrid() {
   const fade = useFadeIn();
   const features = [
-    { icon: <MessageSquare size={20} />, title: "Plain-English briefs", desc: "Search by describing the campaign, not filling forms." },
-    { icon: <Globe size={20} />, title: "Live Instagram discovery", desc: "Pull real, current creator data." },
-    { icon: <TrendingUp size={20} />, title: "Relevance ranking", desc: "Results sorted by fit to your brief." },
-    { icon: <Zap size={20} />, title: "Next-hit prediction", desc: "Forecast a creator's upcoming performance." },
-    { icon: <Shield size={20} />, title: "Fake-follower detection", desc: "Flag inflated or bot-driven audiences." },
-    { icon: <Search size={20} />, title: "Audience & niche filters", desc: "Narrow by category, location, and size." },
-    { icon: <Star size={20} />, title: "Creator shortlists", desc: "Save, tag, and compare candidates." },
-    { icon: <FileText size={20} />, title: "In-app briefs", desc: "Send campaign details without email chains." },
-    { icon: <Lock size={20} />, title: "Digital contracts", desc: "Agree terms and sign in-platform." },
-    { icon: <CreditCard size={20} />, title: "Creator payouts", desc: "Pay talent directly, no spreadsheets." },
-    { icon: <Eye size={20} />, title: "Campaign dashboard", desc: "See every campaign in one view." },
-    { icon: <BarChart3 size={20} />, title: "Live performance tracking", desc: "Monitor results as they land." },
-    { icon: <Layers size={20} />, title: "Multi-client management", desc: "Built for agency workflows." },
-    { icon: <UserCheck size={20} />, title: "Role-based access", desc: "Agency, brand, creator, admin, super admin." },
-    { icon: <Users size={20} />, title: "Creator profiles & history", desc: "Full context on every collaborator." },
-    { icon: <Globe size={20} />, title: "Team collaboration", desc: "Bring your whole team into the workflow." },
+    { action: "Run campaign", title: "Campaign Management", desc: "Automate outreach, approvals, and recruitment pipelines end-to-end.", icon: <BarChart3 size={18} /> },
+    { action: "Search creators", title: "Influencer Discovery", desc: "Type a brief in plain English, get a credibility-scored shortlist in minutes.", icon: <Search size={18} /> },
+    { action: "Generate brief", title: "AI Campaign Intelligence", desc: "Auto-generate content briefs and reel concepts tailored to each creator.", icon: <Sparkles size={18} /> },
+    { action: "View report", title: "AI Analytics Dashboard", desc: "Predicted vs. real likes & views, with confidence and trend signals.", icon: <TrendingUp size={18} /> },
+    { action: "Benchmark", title: "Competitor Analysis", desc: "Track creator overlaps and share of voice against your competitors.", icon: <Eye size={18} /> },
+    { action: "Auto-reply", title: "Comment to DM", desc: "Turn comments into personalized conversations, automatically.", icon: <MessageSquare size={18} /> },
+    { action: "Send payout", title: "Contracts & Payments", desc: "Streamlined agreements and creator payouts in one flow.", icon: <CreditCard size={18} /> },
+    { action: "Run check", title: "Quality & Fraud", desc: "Fake-follower detection and a 0–100 quality gate on every creator.", icon: <Shield size={18} /> },
   ];
+
   return (
-    <Section id="pricing">
-      <div ref={fade.ref} className={fade.className}>
-        <div className="text-center mb-12">
-          <h2 className="text-[28px] md:text-[40px] font-bold tracking-[-0.01em]" style={{ color: COLORS.ink }}>Everything inside Influencer Intel</h2>
+    <section id="features" className="py-16 md:py-24" style={{ background: "white" }}>
+      <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
+        <div className="text-center mb-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.08em] mb-3" style={{ color: COLORS.ink2 }}>Everything in one place</p>
+          <h2 className="text-[28px] md:text-[40px] font-extrabold tracking-[-0.01em] mb-4" style={{ color: COLORS.ink }}>Quality content at scale</h2>
+          <p className="text-base max-w-2xl mx-auto" style={{ color: COLORS.ink2 }}>One platform to discover, recruit, brief, run, and measure — the full influencer lifecycle.</p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
           {features.map((f, i) => (
-            <div key={i} className="p-5 rounded-2xl border hover:shadow-md transition-shadow" style={{ borderColor: COLORS.line }}>
-              <div className="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style={{ background: COLORS.accentSoft, color: COLORS.accent }}>{f.icon}</div>
-              <h3 className="text-[15px] font-semibold mb-1" style={{ color: COLORS.ink }}>{f.title}</h3>
-              <p className="text-sm" style={{ color: COLORS.ink2 }}>{f.desc}</p>
+            <a key={i} href={PLATFORM_URL} target="_blank" rel="noopener" className="group p-5 rounded-2xl border hover:shadow-lg hover:border-violet-200 transition-all" style={{ borderColor: COLORS.line }}>
+              <div className="flex items-center gap-2 mb-3">
+                <Sparkles size={14} style={{ color: COLORS.violet }} />
+                <span className="text-xs font-medium" style={{ color: COLORS.violet }}>{f.action}</span>
+              </div>
+              <h3 className="text-[15px] font-bold mb-2 group-hover:text-violet-600 transition" style={{ color: COLORS.ink }}>{f.title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: COLORS.ink2 }}>{f.desc}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── How It Works (Workflow) ─────────────────────────────────────────────────
+function HowItWorks() {
+  const fade = useFadeIn();
+  return (
+    <section id="how-it-works" className="py-16 md:py-24" style={{ background: COLORS.bgGradient }}>
+      <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
+        <div className="text-center mb-12">
+          <h2 className="text-[28px] md:text-[40px] font-extrabold tracking-[-0.01em] mb-4" style={{ color: COLORS.ink }}>How the platform works</h2>
+          <p className="text-base max-w-2xl mx-auto" style={{ color: COLORS.ink2 }}>Discovery engine + live search, end to end</p>
+        </div>
+        <div className="rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: COLORS.line }}>
+          <img src={IMAGES.workflow} alt="Influencer Intel — End-to-end workflow: Discovery Engine + Live Search" className="w-full h-auto" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Built for Teams ─────────────────────────────────────────────────────────
+function BuiltForTeams() {
+  const fade = useFadeIn();
+  const roles = [
+    { icon: <Users size={24} />, title: "Agencies", desc: "Manage multiple clients and campaigns from one place. Multi-brand dashboards, team roles, and bulk operations.", color: COLORS.violet },
+    { icon: <Zap size={24} />, title: "Brands & Marketers", desc: "Run influencer campaigns in-house, end to end. From discovery to payout without agency fees.", color: COLORS.green },
+    { icon: <Star size={24} />, title: "Creators", desc: "Get discovered, receive briefs, and get paid on time. Build your portfolio and track your growth.", color: COLORS.coral },
+    { icon: <Shield size={24} />, title: "Super Admins", desc: "Full oversight, roles, and controls across the platform. Manage accounts, billing, and permissions.", color: COLORS.yellow },
+  ];
+
+  return (
+    <section className="py-16 md:py-24" style={{ background: "white" }}>
+      <div ref={fade.ref} className={`max-w-[1200px] mx-auto px-6 md:px-12 ${fade.className}`}>
+        <div className="text-center mb-12">
+          <h2 className="text-[28px] md:text-[40px] font-extrabold tracking-[-0.01em]" style={{ color: COLORS.ink }}>Built for agencies, brands, and creators</h2>
+        </div>
+        <div className="grid md:grid-cols-4 gap-5">
+          {roles.map((r, i) => (
+            <div key={i} className="p-6 rounded-2xl border hover:shadow-lg transition-shadow" style={{ borderColor: COLORS.line }}>
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: r.color + "15", color: r.color }}>{r.icon}</div>
+              <h3 className="text-lg font-bold mb-2" style={{ color: COLORS.ink }}>{r.title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: COLORS.ink2 }}>{r.desc}</p>
             </div>
           ))}
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
-// ─── Final CTA ────────────────────────────────────────────────────────────────
+// ─── FAQ Section ─────────────────────────────────────────────────────────────
+function FAQSection() {
+  const [openIdx, setOpenIdx] = useState(0);
+  const fade = useFadeIn();
+
+  const faqs = [
+    { q: "What is Influencer Intel?", a: "Influencer Intel is India's AI-native influencer marketing platform. It combines creator discovery, campaign management, competitor analysis, and AI-powered content generation in one unified dashboard — helping brands and agencies run smarter influencer campaigns." },
+    { q: "How does discovery work?", a: "Type a campaign brief in plain English (e.g., 'vegan food bloggers in Mumbai'). Our AI searches live Instagram data, matches creators by niche, engagement, and audience quality, then ranks them by relevance to your brief." },
+    { q: "How many influencers are in the database?", a: "Over 8,520 creators are indexed and scored across 14+ categories, 10+ languages, and all major Indian cities. The database grows daily through our always-on discovery engine." },
+    { q: "Can I manage full campaigns?", a: "Yes. From outreach and approvals to contracts, content briefs, and payouts — everything happens in one dashboard. No more spreadsheets or email chains." },
+    { q: "Do you offer UGC?", a: "Yes. You can discover UGC creators, send briefs, manage content approvals, and handle payouts — all within the platform. Filter specifically for 'UGC creators' or 'Barter ready' creators." },
+    { q: "How do you ensure influencer quality?", a: "Every creator gets a 0–100 quality score based on fake-follower detection, engagement authenticity, audience demographics, and content consistency. We flag inflated or bot-driven accounts automatically." },
+    { q: "How is pricing structured?", a: "We offer flexible plans for agencies, brands, and individual marketers. Visit our pricing page or book a demo to get a custom quote based on your team size and campaign volume." },
+    { q: "How do I get started?", a: "Sign up for free, describe your first campaign, and start discovering creators immediately. No credit card required. Agency demo available at agency@gmail.com / agency." },
+  ];
+
+  return (
+    <section className="py-16 md:py-24" style={{ background: COLORS.bgGradient }}>
+      <div ref={fade.ref} className={`max-w-[800px] mx-auto px-6 md:px-12 ${fade.className}`}>
+        <div className="text-center mb-12">
+          <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.01em]" style={{ color: COLORS.ink }}>Frequently asked questions</h2>
+        </div>
+        <div className="space-y-3">
+          {faqs.map((faq, i) => (
+            <div key={i} className="rounded-xl border overflow-hidden" style={{ borderColor: COLORS.line, background: "white" }}>
+              <button
+                onClick={() => setOpenIdx(openIdx === i ? -1 : i)}
+                className="w-full flex items-center justify-between p-5 text-left"
+              >
+                <span className="text-[15px] font-semibold" style={{ color: COLORS.ink }}>{faq.q}</span>
+                <span className="text-lg font-bold ml-4" style={{ color: COLORS.ink2 }}>{openIdx === i ? "−" : "+"}</span>
+              </button>
+              {openIdx === i && (
+                <div className="px-5 pb-5">
+                  <p className="text-sm leading-relaxed" style={{ color: COLORS.ink2 }}>{faq.a}</p>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Final CTA ───────────────────────────────────────────────────────────────
 function FinalCTA() {
   const fade = useFadeIn();
   return (
-    <Section bg="dark">
-      <div ref={fade.ref} className={`text-center ${fade.className}`}>
-        <h2 className="text-[28px] md:text-[40px] font-bold tracking-[-0.01em] text-white mb-4">Ready to run smarter campaigns?</h2>
-        <p className="text-lg mb-8 opacity-70">Start discovering creators today — from your first brief to your first payout.</p>
-        <div className="max-w-md mx-auto flex flex-col sm:flex-row gap-3 mb-4">
-          <input type="email" placeholder="Enter your work email" className="flex-1 px-5 py-3.5 rounded-[10px] text-base bg-white text-[#0A0A0A] border-0 outline-none" />
-          <a href="https://influencer-intel-platform.vercel.app/" target="_blank" rel="noopener" className="px-6 py-3.5 rounded-[10px] font-semibold text-white text-base hover:scale-[1.02] transition-transform whitespace-nowrap" style={{ background: COLORS.accent }}>Start free</a>
+    <section className="py-16 md:py-24" style={{ background: COLORS.ink }}>
+      <div ref={fade.ref} className={`max-w-[800px] mx-auto px-6 md:px-12 text-center ${fade.className}`}>
+        <h2 className="text-[28px] md:text-[40px] font-extrabold tracking-[-0.01em] text-white mb-4">Ready to run smarter campaigns?</h2>
+        <p className="text-lg mb-8 text-white/70">Start discovering creators today — from your first brief to your first payout.</p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href={PLATFORM_URL} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-base text-black hover:scale-[1.02] transition-transform" style={{ background: COLORS.yellow }}>
+            Start discovering <ArrowRight size={18} />
+          </a>
+          <a href={PLATFORM_URL} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-base text-white border border-white/30 hover:bg-white/10 transition">
+            Book a demo
+          </a>
         </div>
-        <p className="text-xs opacity-50 mb-6">You agree to receive Influencer Intel product emails.</p>
-        <a href="https://influencer-intel-platform.vercel.app/" target="_blank" rel="noopener" className="text-sm font-medium underline opacity-70 hover:opacity-100 transition">Book a demo</a>
-        <p className="text-xs opacity-40 mt-4">Want to look around first? Agency demo: agency@gmail.com / agency</p>
+        <p className="text-xs text-white/40 mt-6">No credit card required. Free plan available.</p>
       </div>
-    </Section>
+    </section>
   );
 }
 
-// ─── Footer ───────────────────────────────────────────────────────────────────
+// ─── Footer ──────────────────────────────────────────────────────────────────
 function Footer() {
-  const columns = [
-    { title: "Product", links: ["Discover", "Predict", "Monitor", "Pricing", "What's new"] },
-    { title: "Solutions", links: ["For agencies", "For brands", "For creators", "Enterprise"] },
-    { title: "Resources", links: ["Blog", "Guides", "Help center", "Case studies"] },
-    { title: "Company", links: ["About", "Careers", "Contact", "Status"] },
-  ];
+  const productLinks = ["Influencer Database", "Campaign Management", "Comment to DM", "Competitor Analysis", "Search", "Payouts", "Authenticity Score", "ER Calculator"];
+  const companyLinks = ["Influencer directories", "Case studies", "Team", "Contact", "Privacy Policy", "Terms"];
+
   return (
-    <footer className="border-t py-14" style={{ borderColor: COLORS.line, background: COLORS.bgAlt }}>
+    <footer className="border-t py-12" style={{ borderColor: COLORS.line, background: "white" }}>
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-10">
-          <div className="col-span-2 md:col-span-1">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+          <div>
             <p className="text-lg font-extrabold mb-3" style={{ color: COLORS.ink }}>Influencer Intel</p>
-            <p className="text-sm" style={{ color: COLORS.ink2 }}>Discover, Predict, Monitor.</p>
-          </div>
-          {columns.map((col) => (
-            <div key={col.title}>
-              <p className="text-sm font-semibold mb-3" style={{ color: COLORS.ink }}>{col.title}</p>
-              <ul className="space-y-2">
-                {col.links.map((link) => (
-                  <li key={link}><a href="#" className="text-sm hover:underline" style={{ color: COLORS.ink2 }}>{link}</a></li>
-                ))}
-              </ul>
+            <p className="text-sm mb-4" style={{ color: COLORS.ink2 }}>India's AI-native InfluencerOS. Discover, Predict, Monitor.</p>
+            <div className="flex gap-4">
+              <a href="#" className="text-sm hover:underline" style={{ color: COLORS.ink2 }}>Instagram</a>
+              <a href="#" className="text-sm hover:underline" style={{ color: COLORS.ink2 }}>LinkedIn</a>
             </div>
-          ))}
+          </div>
+          <div>
+            <p className="text-sm font-semibold mb-3" style={{ color: COLORS.ink }}>Product</p>
+            <ul className="space-y-2">
+              {productLinks.map((link) => (
+                <li key={link}><a href={PLATFORM_URL} target="_blank" rel="noopener" className="text-sm hover:underline" style={{ color: COLORS.ink2 }}>{link}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-sm font-semibold mb-3" style={{ color: COLORS.ink }}>Company</p>
+            <ul className="space-y-2">
+              {companyLinks.map((link) => (
+                <li key={link}><a href={PLATFORM_URL} target="_blank" rel="noopener" className="text-sm hover:underline" style={{ color: COLORS.ink2 }}>{link}</a></li>
+              ))}
+            </ul>
+          </div>
         </div>
         <div className="border-t pt-6 flex flex-col md:flex-row justify-between items-center gap-4" style={{ borderColor: COLORS.line }}>
           <p className="text-xs" style={{ color: COLORS.ink2 }}>&copy; 2026 Influencer Intel. All rights reserved.</p>
           <div className="flex gap-4 text-xs" style={{ color: COLORS.ink2 }}>
             <a href="#" className="hover:underline">Terms of Service</a>
             <a href="#" className="hover:underline">Privacy Policy</a>
-            <a href="#" className="hover:underline">Cookie preferences</a>
           </div>
         </div>
       </div>
@@ -420,18 +590,19 @@ function Footer() {
   );
 }
 
-// ─── Main Page ────────────────────────────────────────────────────────────────
+// ─── Main Page ───────────────────────────────────────────────────────────────
 export default function InfluencerIntel() {
   return (
     <div className="min-h-screen bg-white" style={{ fontFamily: "'Inter', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" }}>
       <Navigation />
       <HeroSection />
       <TrustBar />
-      <FeaturePillars />
-      <Spotlight />
+      <PlatformOverview />
+      <DatabaseSection />
+      <FeatureGrid />
       <HowItWorks />
       <BuiltForTeams />
-      <FeatureGrid />
+      <FAQSection />
       <FinalCTA />
       <Footer />
     </div>
