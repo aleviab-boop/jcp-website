@@ -324,14 +324,14 @@ function DatabaseSection() {
 function FeatureGrid() {
   const fade = useFadeIn();
   const features = [
-    { action: "Run campaign", title: "Campaign Management", desc: "Automate outreach, approvals, and recruitment pipelines end-to-end.", icon: <BarChart3 size={18} /> },
-    { action: "Search creators", title: "Influencer Discovery", desc: "Type a brief in plain English, get a credibility-scored shortlist in minutes.", icon: <Search size={18} /> },
-    { action: "Generate brief", title: "AI Campaign Intelligence", desc: "Auto-generate content briefs and reel concepts tailored to each creator.", icon: <Sparkles size={18} /> },
-    { action: "View report", title: "AI Analytics Dashboard", desc: "Predicted vs. real likes & views, with confidence and trend signals.", icon: <TrendingUp size={18} /> },
-    { action: "Benchmark", title: "Competitor Analysis", desc: "Track creator overlaps and share of voice against your competitors.", icon: <Eye size={18} /> },
-    { action: "Auto-reply", title: "Comment to DM", desc: "Turn comments into personalized conversations, automatically.", icon: <MessageSquare size={18} /> },
-    { action: "Send payout", title: "Contracts & Payments", desc: "Streamlined agreements and creator payouts in one flow.", icon: <CreditCard size={18} /> },
-    { action: "Run check", title: "Quality & Fraud", desc: "Fake-follower detection and a 0–100 quality gate on every creator.", icon: <Shield size={18} /> },
+    { action: "Run campaign", title: "Campaign Management", desc: "Automate outreach, approvals, and recruitment pipelines end-to-end.", detail: "Send personalized invitations at scale, track acceptances, manage multi-stage content review pipelines, and process creator payouts — all from a single unified dashboard.", icon: <BarChart3 size={18} /> },
+    { action: "Search creators", title: "Influencer Discovery", desc: "Type a brief in plain English, get a credibility-scored shortlist in minutes.", detail: "AI matches creators against your brief using 12+ data metrics including engagement rate, audience demographics, credibility score, and content style across 14+ categories.", icon: <Search size={18} /> },
+    { action: "Generate brief", title: "AI Campaign Intelligence", desc: "Auto-generate content briefs and reel concepts tailored to each creator.", detail: "Get scene-by-scene reel scripts, alternative creative concepts, caption variations, and downloadable PDF briefs — ready to hand directly to creators for production.", icon: <Sparkles size={18} /> },
+    { action: "View report", title: "AI Analytics Dashboard", desc: "Predicted vs. real likes & views, with confidence and trend signals.", detail: "Compare forecasted engagement against actual performance with confidence intervals. Track trend signals, audience growth patterns, and ROI metrics over time.", icon: <TrendingUp size={18} /> },
+    { action: "Benchmark", title: "Competitor Analysis", desc: "Track creator overlaps and share of voice against your competitors.", detail: "Uncover which creators mention competing brands, analyze share of voice by category and geography, and identify untapped creator segments in your market.", icon: <Eye size={18} /> },
+    { action: "Auto-reply", title: "Comment to DM", desc: "Turn comments into personalized conversations, automatically.", detail: "Set trigger keywords on your posts. When users comment, the system sends a personalized DM with your campaign link, product info, or custom message — zero manual effort.", icon: <MessageSquare size={18} /> },
+    { action: "Send payout", title: "Contracts & Payments", desc: "Streamlined agreements and creator payouts in one flow.", detail: "Generate creator agreements with customizable templates, track deliverable milestones, and process bulk payouts with automated invoicing and tax documentation.", icon: <CreditCard size={18} /> },
+    { action: "Run check", title: "Quality & Fraud", desc: "Fake-follower detection and a 0\u2013100 quality gate on every creator.", detail: "Detect fake followers, engagement pods, and bot activity using ML analysis. Every creator receives a credibility score before you invest — protecting your campaign budget.", icon: <Shield size={18} /> },
   ];
 
   return (
@@ -345,13 +345,44 @@ function FeatureGrid() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
           {features.map((f, i) => (
-            <a key={i} href={PLATFORM_URL} target="_blank" rel="noopener" className="group p-5 rounded-2xl border hover:shadow-lg hover:border-violet-200 transition-all" style={{ borderColor: COLORS.line }}>
-              <div className="flex items-center gap-2 mb-3">
-                <Sparkles size={14} style={{ color: COLORS.violet }} />
-                <span className="text-xs font-medium" style={{ color: COLORS.violet }}>{f.action}</span>
+            <a
+              key={i}
+              href={PLATFORM_URL}
+              target="_blank"
+              rel="noopener"
+              className="group relative p-5 rounded-2xl border overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-violet-300 hover:-translate-y-1"
+              style={{ borderColor: COLORS.line }}
+            >
+              {/* Default state */}
+              <div className="transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-[-8px]">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-300" style={{ background: COLORS.violetLight, color: COLORS.violet }}>
+                    {f.icon}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 mb-2">
+                  <Sparkles size={12} style={{ color: COLORS.violet }} />
+                  <span className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: COLORS.violet }}>{f.action}</span>
+                </div>
+                <h3 className="text-[15px] font-bold mb-2" style={{ color: COLORS.ink }}>{f.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: COLORS.ink2 }}>{f.desc}</p>
               </div>
-              <h3 className="text-[15px] font-bold mb-2 group-hover:text-violet-600 transition" style={{ color: COLORS.ink }}>{f.title}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: COLORS.ink2 }}>{f.desc}</p>
+
+              {/* Hover reveal state */}
+              <div className="absolute inset-0 p-5 flex flex-col justify-center opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 rounded-2xl" style={{ background: `linear-gradient(135deg, ${COLORS.violet}, #7C3AED)` }}>
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/20 text-white">
+                    {f.icon}
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-wide text-white/80">{f.action}</span>
+                </div>
+                <h3 className="text-[15px] font-bold mb-3 text-white">{f.title}</h3>
+                <p className="text-[13px] leading-relaxed text-white/90">{f.detail}</p>
+                <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-white/80">
+                  <span>Learn more</span>
+                  <ArrowRight size={12} />
+                </div>
+              </div>
             </a>
           ))}
         </div>
