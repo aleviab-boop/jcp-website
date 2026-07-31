@@ -79,8 +79,8 @@ function HeroSection() {
 
             {/* Headline */}
             <h1 className="text-[32px] md:text-[48px] font-extrabold leading-[1.1] tracking-[-0.02em] mb-5" style={{ color: COLORS.ink }}>
-              The smart way to run{" "}
-              <span style={{ color: COLORS.violet }}>influencer campaigns</span>
+              Scale creator marketing{" "}
+              <span style={{ color: COLORS.violet }}>effortlessly</span>
             </h1>
 
             {/* Subtext */}
