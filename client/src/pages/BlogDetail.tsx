@@ -314,7 +314,7 @@ export default function BlogDetail() {
   return (
     <SiteLayout>
       {/* ── Hero Header ──────────────────────────────────────────────────── */}
-      <section className="bg-[#F1F3FE] pt-12 pb-0 md:pt-16">
+      <section className="bg-[#F1F3FE] pt-16 pb-6 md:pt-24 md:pb-8">
         <div className="container">
           <Link
             href="/blog"
@@ -331,11 +331,11 @@ export default function BlogDetail() {
                 </span>
               )}
             </div>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#141414] leading-tight mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#141414] leading-tight mb-6">
               {post.title}
             </h1>
             {post.excerpt && (
-              <p className="text-lg text-[#555] leading-relaxed max-w-3xl">{post.excerpt}</p>
+              <p className="text-lg md:text-xl text-[#555] leading-relaxed max-w-3xl mt-4">{post.excerpt}</p>
             )}
           </div>
         </div>
@@ -343,7 +343,7 @@ export default function BlogDetail() {
 
       {/* ── Featured Image ────────────────────────────────────────────────── */}
       {post.featuredImageUrl && (
-        <section className="bg-[#F1F3FE] pt-8 pb-0">
+        <section className="bg-[#F1F3FE] pt-10 pb-12 md:pt-12 md:pb-16">
           <div className="container">
             <div className="max-w-4xl">
               <img
@@ -357,7 +357,7 @@ export default function BlogDetail() {
       )}
 
       {/* ── Two-Column Article Layout ─────────────────────────────────────── */}
-      <section className="py-12 bg-background">
+      <section className="py-16 md:py-20 bg-background">
         <div className="container">
           <div className="flex gap-12 items-start">
             {/* Left Sidebar */}
