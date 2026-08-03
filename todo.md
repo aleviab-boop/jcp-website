@@ -3563,3 +3563,14 @@
 ## Blog Post - Add Bullet Points for Readability
 - [x] Add bullet points to the blog post content where appropriate (feature lists, key takeaways, comparisons)
 - [x] Ensure content is easier to scan and read through
+
+- [x] Abandoned Cart page revamp - Hero section with 50:50 split layout
+- [x] Abandoned Cart page revamp - Dark feature block with recovery stats
+- [x] Abandoned Cart page revamp - Workflow grid with feature cards
+- [x] Abandoned Cart page revamp - Alternating 50:50 feature rows with real-life Indian images
+- [x] Abandoned Cart page revamp - Metrics bar section
+- [x] Abandoned Cart page revamp - FAQ section (AEO-optimized)
+- [x] Abandoned Cart page revamp - Dark bottom CTA banner
+- [x] Abandoned Cart page revamp - SEO/AEO/GEO optimization throughout
+- [x] Abandoned Cart page revamp - Real-life Indian character images (no repetition)
+- [x] Abandoned Cart page revamp - Glossy/shimmer Shopify-style finish
