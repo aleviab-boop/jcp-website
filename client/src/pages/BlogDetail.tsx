@@ -397,22 +397,22 @@ export default function BlogDetail() {
               <div
                 ref={contentRef}
                 className="
-                  prose prose-xl max-w-none
+                  prose prose-lg max-w-none
                   prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-[#141414]
-                  [&_h2]:text-[2rem] [&_h2]:md:text-[2.25rem] [&_h2]:mt-16 [&_h2]:mb-5 [&_h2]:leading-[1.2] [&_h2]:pb-2
-                  [&_h3]:text-[1.5rem] [&_h3]:md:text-[1.625rem] [&_h3]:mt-12 [&_h3]:mb-4 [&_h3]:leading-[1.3] [&_h3]:pb-1
-                  [&_h4]:text-xl [&_h4]:mt-10 [&_h4]:mb-3 [&_h4]:pb-1
-                  prose-p:text-[#3c3c3c] prose-p:text-[1.125rem] prose-p:leading-[1.9] prose-p:mb-6
+                  [&_h2]:text-[1.75rem] [&_h2]:md:text-[2rem] [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:leading-[1.3]
+                  [&_h3]:text-[1.375rem] [&_h3]:md:text-[1.5rem] [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:leading-[1.35]
+                  [&_h4]:text-lg [&_h4]:mt-6 [&_h4]:mb-2
+                  prose-p:text-[#3c3c3c] prose-p:text-[1.063rem] prose-p:leading-[1.8] prose-p:mb-4
                   prose-strong:text-[#141414] prose-strong:font-semibold
-                  prose-li:text-[#3c3c3c] prose-li:text-[1.125rem] prose-li:leading-[1.9] prose-li:mb-4 prose-li:pl-2
-                  prose-ul:my-6 prose-ol:my-6 prose-ul:pl-8 prose-ol:pl-8
-                  [&_ul]:list-disc [&_ol]:list-decimal [&_ul_li::marker]:text-[#3c3c3c] [&_ul_li::marker]:text-lg
-                  [&_h2+figure]:mt-6 [&_h2+p]:mt-4 [&_h3+p]:mt-3 [&_h3+figure]:mt-5 [&_h3+ul]:mt-4 [&_h3+ol]:mt-4 [&_h2+ul]:mt-5 [&_h2+ol]:mt-5
-                  [&_figure+p]:mt-8 [&_figure+h2]:mt-14 [&_figure+h3]:mt-10 [&_figure+ul]:mt-6 [&_figure+ol]:mt-6
-                  [&_img+p]:mt-8 [&_img+h2]:mt-14 [&_img+h3]:mt-10 [&_img+ul]:mt-6 [&_img+ol]:mt-6
-                  [&_figure]:my-8 [&_figure_img]:rounded-xl [&_figure_img]:shadow-md [&_figure_img]:max-h-[420px] [&_figure_img]:object-cover [&_figure_img]:mx-auto [&_figure_img]:w-full
-                  prose-blockquote:border-l-4 prose-blockquote:border-[#0057FF] prose-blockquote:bg-[#f8f9ff] prose-blockquote:px-8 prose-blockquote:py-5 prose-blockquote:my-8 prose-blockquote:rounded-r-lg prose-blockquote:text-[#3c3c3c] prose-blockquote:not-italic prose-blockquote:text-[1.063rem] prose-blockquote:leading-[1.8]
-                  prose-img:rounded-xl prose-img:shadow-md prose-img:my-8 prose-img:max-h-[420px] prose-img:object-cover prose-img:mx-auto prose-img:w-full
+                  prose-li:text-[#3c3c3c] prose-li:text-[1.063rem] prose-li:leading-[1.8] prose-li:mb-2.5 prose-li:pl-1
+                  prose-ul:my-4 prose-ol:my-4 prose-ul:pl-6 prose-ol:pl-6
+                  [&_ul]:list-disc [&_ol]:list-decimal [&_ul_li::marker]:text-[#3c3c3c] [&_ul_li::marker]:text-base
+                  [&_h2+figure]:mt-4 [&_h2+p]:mt-3 [&_h3+p]:mt-2 [&_h3+figure]:mt-3 [&_h3+ul]:mt-3 [&_h3+ol]:mt-3 [&_h2+ul]:mt-3 [&_h2+ol]:mt-3
+                  [&_figure+p]:mt-5 [&_figure+h2]:mt-10 [&_figure+h3]:mt-8 [&_figure+ul]:mt-4 [&_figure+ol]:mt-4
+                  [&_img+p]:mt-5 [&_img+h2]:mt-10 [&_img+h3]:mt-8 [&_img+ul]:mt-4 [&_img+ol]:mt-4
+                  [&_figure]:my-6 [&_figure_img]:rounded-xl [&_figure_img]:shadow-md [&_figure_img]:max-h-[420px] [&_figure_img]:object-cover [&_figure_img]:mx-auto [&_figure_img]:w-full
+                  prose-blockquote:border-l-4 prose-blockquote:border-[#0057FF] prose-blockquote:bg-[#f8f9ff] prose-blockquote:px-6 prose-blockquote:py-4 prose-blockquote:my-6 prose-blockquote:rounded-r-lg prose-blockquote:text-[#3c3c3c] prose-blockquote:not-italic prose-blockquote:text-base prose-blockquote:leading-[1.7]
+                  prose-img:rounded-xl prose-img:shadow-md prose-img:my-6 prose-img:max-h-[420px] prose-img:object-cover prose-img:mx-auto prose-img:w-full
                   prose-code:bg-[#f5f5f5] prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:text-sm prose-code:text-[#333]
                   prose-a:text-[#0057FF] prose-a:no-underline hover:prose-a:underline
                 "
