@@ -313,29 +313,51 @@ export default function BlogDetail() {
 
   return (
     <SiteLayout>
-      {/* ── Hero Header ──────────────────────────────────────────────────── */}
-      <section className="bg-[#F1F3FE] pt-16 pb-6 md:pt-24 md:pb-8">
-        <div className="container">
+      {/* ── Hero Header (WooCommerce-style: white bg, generous spacing) ──── */}
+      <section className="bg-white pt-28 pb-10 md:pt-36 md:pb-14">
+        <div className="max-w-[720px] mx-auto px-6">
           <Link
             href="/blog"
-            className="inline-flex items-center text-sm text-[#555] hover:text-[#0057FF] mb-6 gap-1"
+            className="inline-flex items-center text-sm text-muted-foreground hover:text-[#0057FF] mb-8 gap-1.5 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Blog
           </Link>
 
-          <div className="max-w-4xl">
-            <div className="flex items-center gap-3 mb-4 flex-wrap">
-              {post.category && (
-                <span className="text-xs font-medium text-[#0057FF] bg-white/90 px-3 py-1 rounded-full border border-[#0057FF]/20">
-                  {post.category}
-                </span>
-              )}
+          {post.category && (
+            <div className="mb-6">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#0057FF]">
+                {post.category}
+              </span>
             </div>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#141414] leading-tight mb-6">
-              {post.title}
-            </h1>
-            {post.excerpt && (
-              <p className="text-lg md:text-xl text-[#555] leading-relaxed max-w-3xl mt-4">{post.excerpt}</p>
+          )}
+
+          <h1 className="text-[2.5rem] md:text-[3.25rem] lg:text-[3.75rem] font-extrabold tracking-tight text-[#141414] leading-[1.1] mb-8">
+            {post.title}
+          </h1>
+
+          {post.excerpt && (
+            <p className="text-xl md:text-[1.375rem] text-[#555] leading-[1.7] mb-10">{post.excerpt}</p>
+          )}
+
+          {/* Author + meta row */}
+          <div className="flex items-center gap-4 flex-wrap text-sm text-muted-foreground border-t border-border/30 pt-6">
+            <div className="flex items-center gap-2">
+              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0057FF] to-[#7C3AED] flex items-center justify-center text-white text-xs font-bold">
+                {(post.author || "JC").slice(0, 2).toUpperCase()}
+              </div>
+              <span className="font-medium text-foreground">{post.author || "JioCommerce Team"}</span>
+            </div>
+            {post.publishedAt && (
+              <span>
+                {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+              </span>
+            )}
+            {post.readTimeMinutes && (
+              <span>{post.readTimeMinutes} min read</span>
             )}
           </div>
         </div>
@@ -343,92 +365,64 @@ export default function BlogDetail() {
 
       {/* ── Featured Image ────────────────────────────────────────────────── */}
       {post.featuredImageUrl && (
-        <section className="bg-[#F1F3FE] pt-10 pb-12 md:pt-12 md:pb-16">
-          <div className="container">
-            <div className="max-w-4xl">
-              <img
-                src={post.featuredImageUrl}
-                alt={post.title}
-                className="w-full h-auto rounded-2xl shadow-xl border border-border/30 block"
-              />
-            </div>
+        <section className="bg-white pb-16 md:pb-20">
+          <div className="max-w-[720px] mx-auto px-6">
+            <img
+              src={post.featuredImageUrl}
+              alt={post.title}
+              className="w-full h-auto rounded-xl shadow-lg block"
+            />
           </div>
         </section>
       )}
 
-      {/* ── Two-Column Article Layout ─────────────────────────────────────── */}
-      <section className="py-16 md:py-20 bg-background">
-        <div className="container">
-          <div className="flex gap-12 items-start">
+      {/* ── Two-Column Article Layout (WooCommerce-style spacing) ─────────── */}
+      <section className="py-12 md:py-16 bg-white">
+        <div className="max-w-[1100px] mx-auto px-6">
+          <div className="flex gap-16 items-start">
             {/* Left Sidebar */}
             <ArticleSidebar toc={toc} post={post} activeId={activeId} />
 
             {/* Article Content */}
-            <div className="flex-1 min-w-0">
-              {/* Mobile meta */}
-              <div className="flex items-center gap-4 flex-wrap mb-8 lg:hidden">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <User className="w-4 h-4" />
-                  <span>{post.author || "JioCommerce Team"}</span>
-                </div>
-                {post.publishedAt && (
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Calendar className="w-4 h-4" />
-                    <span>
-                      {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                        month: "long",
-                        day: "numeric",
-                        year: "numeric",
-                      })}
-                    </span>
-                  </div>
-                )}
-                {post.readTimeMinutes && (
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Clock className="w-4 h-4" />
-                    <span>{post.readTimeMinutes} min read</span>
-                  </div>
-                )}
-              </div>
-
+            <div className="flex-1 min-w-0 max-w-[680px]">
               {/* Image generation status */}
               {imagesGenerating && (
-                <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6 bg-secondary/50 px-4 py-2 rounded-lg">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground mb-10 bg-secondary/50 px-4 py-3 rounded-lg">
                   <ImageIcon className="w-4 h-4 animate-pulse text-[#0057FF]" />
                   <span>Generating section illustrations… this may take a moment.</span>
                 </div>
               )}
 
-              {/* Article body */}
+              {/* Article body — WooCommerce-style generous spacing */}
               <div
                 ref={contentRef}
                 className="
                   prose prose-lg max-w-none
-                  prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-foreground
-                  prose-h1:text-3xl prose-h1:mt-14 prose-h1:mb-6
-                  prose-h2:text-2xl prose-h2:mt-14 prose-h2:mb-5 prose-h2:pb-3 prose-h2:border-b prose-h2:border-border/30
-                  prose-h3:text-xl prose-h3:mt-10 prose-h3:mb-4
-                  prose-h4:text-lg prose-h4:mt-8 prose-h4:mb-3
-                  prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:mb-6
-                  prose-strong:text-foreground prose-strong:font-semibold
-                  prose-li:text-muted-foreground prose-li:leading-relaxed prose-li:mb-2
-                  prose-ul:my-5 prose-ol:my-5
-                  prose-blockquote:border-l-4 prose-blockquote:border-[#0057FF] prose-blockquote:bg-[#0057FF]/5 prose-blockquote:px-4 prose-blockquote:py-2 prose-blockquote:rounded-r-lg prose-blockquote:text-muted-foreground prose-blockquote:not-italic
-                  prose-img:rounded-xl prose-img:shadow-md prose-img:my-6 prose-img:max-h-[360px] prose-img:object-cover prose-img:mx-auto
-                  prose-code:bg-secondary prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
+                  prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-[#141414]
+                  prose-h2:text-[1.875rem] prose-h2:md:text-[2.125rem] prose-h2:mt-20 prose-h2:mb-6 prose-h2:leading-[1.2]
+                  prose-h3:text-[1.375rem] prose-h3:md:text-[1.5rem] prose-h3:mt-14 prose-h3:mb-5 prose-h3:leading-[1.3]
+                  prose-h4:text-lg prose-h4:mt-10 prose-h4:mb-4
+                  prose-p:text-[#3c3c3c] prose-p:text-[1.125rem] prose-p:leading-[1.8] prose-p:mb-7
+                  prose-strong:text-[#141414] prose-strong:font-semibold
+                  prose-li:text-[#3c3c3c] prose-li:text-[1.125rem] prose-li:leading-[1.8] prose-li:mb-3
+                  prose-ul:my-7 prose-ol:my-7 prose-ul:pl-6 prose-ol:pl-6
+                  prose-blockquote:border-l-4 prose-blockquote:border-[#0057FF] prose-blockquote:bg-[#f8f9ff] prose-blockquote:px-6 prose-blockquote:py-4 prose-blockquote:my-10 prose-blockquote:rounded-r-lg prose-blockquote:text-[#3c3c3c] prose-blockquote:not-italic prose-blockquote:text-[1.0625rem] prose-blockquote:leading-[1.7]
+                  prose-img:rounded-xl prose-img:shadow-md prose-img:my-10 prose-img:max-h-[420px] prose-img:object-cover prose-img:mx-auto prose-img:w-full
+                  prose-code:bg-[#f5f5f5] prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:text-sm prose-code:text-[#333]
+                  prose-a:text-[#0057FF] prose-a:no-underline hover:prose-a:underline
                 "
                 dangerouslySetInnerHTML={{ __html: finalHtml() }}
               />
 
               {/* Tags */}
               {tags.length > 0 && (
-                <div className="mt-10 pt-6 border-t border-border/50">
-                  <div className="flex items-center gap-2 flex-wrap">
+                <div className="mt-16 pt-8 border-t border-border/40">
+                  <div className="flex items-center gap-3 flex-wrap">
                     <Tag className="w-4 h-4 text-muted-foreground" />
                     {tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-xs bg-secondary px-3 py-1 rounded-full text-muted-foreground hover:bg-secondary/80 transition-colors"
+                        className="text-sm bg-[#f5f5f5] px-4 py-1.5 rounded-full text-[#555] hover:bg-[#eee] transition-colors"
                       >
                         {String(tag)}
                       </span>
@@ -438,7 +432,7 @@ export default function BlogDetail() {
               )}
 
               {/* Mobile share */}
-              <div className="mt-6 pt-6 border-t border-border/50 lg:hidden">
+              <div className="mt-8 pt-8 border-t border-border/40 lg:hidden">
                 <ShareButtons title={post.title} />
               </div>
             </div>
@@ -447,16 +441,16 @@ export default function BlogDetail() {
       </section>
 
       {/* ── CTA ──────────────────────────────────────────────────────────── */}
-      <section className="py-16 md:py-20 bg-[#0057FF]">
-        <div className="container text-center">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">
+      <section className="py-20 md:py-28 bg-[#f8f9ff] border-t border-border/20">
+        <div className="max-w-[680px] mx-auto px-6 text-center">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#141414] mb-4">
             Want More Insights?
           </h2>
-          <p className="text-base leading-relaxed text-white/80 mb-8 max-w-2xl mx-auto">
+          <p className="text-lg leading-relaxed text-[#555] mb-10">
             Explore our full library of commerce insights, technology deep-dives, and industry analysis.
           </p>
           <Link href="/blog">
-            <Button className="bg-white text-[#0057FF] hover:bg-white/90 gap-2">
+            <Button className="bg-[#0057FF] text-white hover:bg-[#0046cc] gap-2 px-8 py-3 text-base rounded-full">
               Browse All Articles <ArrowLeft className="w-4 h-4 rotate-180" />
             </Button>
           </Link>
