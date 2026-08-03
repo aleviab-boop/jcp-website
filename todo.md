@@ -3559,3 +3559,7 @@
 - [x] Add blog post to JCP website blog section
 - [x] Include actual platform screenshots in the blog
 - [x] Verify blog renders correctly
+
+## Blog Post - Add Bullet Points for Readability
+- [x] Add bullet points to the blog post content where appropriate (feature lists, key takeaways, comparisons)
+- [x] Ensure content is easier to scan and read through
