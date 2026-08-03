@@ -173,7 +173,44 @@ function FlipProductCard({ card, index, visible }: { card: any; index: number; v
   );
 }
 
-export function ProductCards({ breakpoint='desktop', grid='3-grid', showHeader=true, showSelectorTab=false, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, tabs=[], cards }: ProductCardsProps) {
+/* Static (non-flip) card for type='stacked' */
+function StaticProductCard({ card, index, visible }: { card: any; index: number; visible: boolean }) {
+  const fromLeft = index % 2 === 0;
+  const xOffset = fromLeft ? -80 : 80;
+  const rotation = fromLeft ? -4 : 4;
+  const enterStyle: React.CSSProperties = {
+    opacity: visible ? 1 : 0,
+    transform: visible
+      ? 'translateX(0) translateY(0) rotate(0deg) scale(1)'
+      : `translateX(${xOffset}px) translateY(30px) rotate(${rotation}deg) scale(0.85)`,
+    transition: `opacity 0.8s cubic-bezier(0.16,1,0.3,1) ${0.15 + index * 0.12}s, transform 0.9s cubic-bezier(0.16,1,0.3,1) ${0.15 + index * 0.12}s`,
+  };
+  return (
+    <div style={enterStyle}>
+      <div className="glass-card glass-shimmer" style={{ borderRadius: 20, overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }}>
+        {card.showImage !== false && card.image && (
+          <div className="w-full overflow-hidden" style={{ height: 200, background: 'var(--jio-color-bg-soft)', borderRadius: '16px 16px 0 0' }}>
+            <img src={card.image} alt={card.title} className="w-full h-full object-cover" />
+          </div>
+        )}
+        <div className="flex flex-col gap-3 p-6 flex-1">
+          <h3 style={{ fontFamily: F, fontSize: '1.0625rem', fontWeight: 600, lineHeight: 1.35, letterSpacing: '-0.01em', color: 'var(--jio-color-heading)', margin: 0 }}>{card.title}</h3>
+          <p style={{ fontFamily: F, fontSize: '0.875rem', lineHeight: 1.6, color: 'var(--jio-color-body)', margin: 0 }}>{card.body}</p>
+          {card.cta && (
+            <div className="mt-auto pt-2">
+              <a href={card.cta.href || '#'} className="inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: 'var(--jio-color-primary)', textDecoration: 'none' }}>
+                {card.cta.label}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ProductCards({ breakpoint='desktop', type='wrap', grid='3-grid', showHeader=true, showSelectorTab=false, showTopPadding=true, showBottomPadding=true, label, title, subtext, primaryCta, secondaryCta, tabs=[], cards }: ProductCardsProps) {
   const [activeTab, setActiveTab] = useState(tabs.findIndex(t=>t.active)>=0?tabs.findIndex(t=>t.active):0);
   const vp = breakpoint==='mobile'?40:80;
   const colClass = grid==='2-grid'?'grid-cols-1 sm:grid-cols-2':'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
@@ -203,7 +240,9 @@ export function ProductCards({ breakpoint='desktop', grid='3-grid', showHeader=t
         {showSelectorTab&&tabs.length>0&&<div className="flex flex-wrap justify-center gap-2 mb-8">{tabs.map((t,i)=><button key={i} type="button" onClick={()=>setActiveTab(i)} className="px-4 py-2 rounded-full text-sm font-medium transition-all" style={{background:activeTab===i?'var(--jio-color-primary)':'var(--jio-color-bg-soft)',color:activeTab===i?'#fff':'var(--jio-color-body)',border:'none',cursor:'pointer'}}>{t.label}</button>)}</div>}
         <div className={`grid ${colClass} gap-6`}>
           {cards.map((card,i)=>(
-            <FlipProductCard key={i} card={card} index={i} visible={visible} />
+            type === 'stacked'
+              ? <StaticProductCard key={i} card={card} index={i} visible={visible} />
+              : <FlipProductCard key={i} card={card} index={i} visible={visible} />
           ))}
         </div>
       </div>

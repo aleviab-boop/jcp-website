@@ -106,6 +106,7 @@ export default function AbandonedCart() {
 
       {/* ─── Section 7: ProductCards — Use Cases ─── */}
       <ProductCards
+        type="stacked"
         grid="3-grid"
         showHeader={true}
         label="USE CASES"
