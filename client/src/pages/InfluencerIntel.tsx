@@ -188,14 +188,14 @@ function TrustBar() {
       <div className="relative mb-4">
         <div className="flex animate-[scroll-left_30s_linear_infinite] gap-12 items-center">
           {[...BRAND_LOGOS_ROW1, ...BRAND_LOGOS_ROW1].map((brand, i) => (
-            <img key={i} src={brand.src} alt={brand.name} className="h-7 w-auto object-contain opacity-60 hover:opacity-100 transition grayscale hover:grayscale-0" />
+            <img key={i} src={brand.src} alt={brand.name} className="h-7 w-auto object-contain opacity-80 hover:opacity-100 transition" />
           ))}
         </div>
       </div>
       <div className="relative">
         <div className="flex animate-[scroll-right_35s_linear_infinite] gap-12 items-center">
           {[...BRAND_LOGOS_ROW2, ...BRAND_LOGOS_ROW2].map((brand, i) => (
-            <img key={i} src={brand.src} alt={brand.name} className="h-7 w-auto object-contain opacity-60 hover:opacity-100 transition grayscale hover:grayscale-0" />
+            <img key={i} src={brand.src} alt={brand.name} className="h-7 w-auto object-contain opacity-80 hover:opacity-100 transition" />
           ))}
         </div>
       </div>
