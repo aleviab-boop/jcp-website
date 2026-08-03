@@ -397,17 +397,18 @@ export default function BlogDetail() {
               <div
                 ref={contentRef}
                 className="
-                  prose prose-lg max-w-none
+                  prose prose-xl max-w-none
                   prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-[#141414]
-                  prose-h2:text-[1.875rem] prose-h2:md:text-[2.125rem] prose-h2:mt-20 prose-h2:mb-6 prose-h2:leading-[1.2]
-                  prose-h3:text-[1.375rem] prose-h3:md:text-[1.5rem] prose-h3:mt-14 prose-h3:mb-5 prose-h3:leading-[1.3]
-                  prose-h4:text-lg prose-h4:mt-10 prose-h4:mb-4
-                  prose-p:text-[#3c3c3c] prose-p:text-[1.125rem] prose-p:leading-[1.8] prose-p:mb-7
+                  prose-h2:text-[2rem] prose-h2:md:text-[2.25rem] prose-h2:mt-24 prose-h2:mb-8 prose-h2:leading-[1.2]
+                  prose-h3:text-[1.5rem] prose-h3:md:text-[1.625rem] prose-h3:mt-16 prose-h3:mb-6 prose-h3:leading-[1.3]
+                  prose-h4:text-xl prose-h4:mt-12 prose-h4:mb-5
+                  prose-p:text-[#3c3c3c] prose-p:text-[1.25rem] prose-p:leading-[2] prose-p:mb-10
                   prose-strong:text-[#141414] prose-strong:font-semibold
-                  prose-li:text-[#3c3c3c] prose-li:text-[1.125rem] prose-li:leading-[1.8] prose-li:mb-3
-                  prose-ul:my-7 prose-ol:my-7 prose-ul:pl-6 prose-ol:pl-6
-                  prose-blockquote:border-l-4 prose-blockquote:border-[#0057FF] prose-blockquote:bg-[#f8f9ff] prose-blockquote:px-6 prose-blockquote:py-4 prose-blockquote:my-10 prose-blockquote:rounded-r-lg prose-blockquote:text-[#3c3c3c] prose-blockquote:not-italic prose-blockquote:text-[1.0625rem] prose-blockquote:leading-[1.7]
-                  prose-img:rounded-xl prose-img:shadow-md prose-img:my-10 prose-img:max-h-[420px] prose-img:object-cover prose-img:mx-auto prose-img:w-full
+                  prose-li:text-[#3c3c3c] prose-li:text-[1.25rem] prose-li:leading-[2] prose-li:mb-8 prose-li:pl-2
+                  prose-ul:my-12 prose-ol:my-12 prose-ul:pl-8 prose-ol:pl-8
+                  [&_ul]:list-disc [&_ol]:list-decimal [&_ul_li::marker]:text-[#3c3c3c] [&_ul_li::marker]:text-xl
+                  prose-blockquote:border-l-4 prose-blockquote:border-[#0057FF] prose-blockquote:bg-[#f8f9ff] prose-blockquote:px-8 prose-blockquote:py-6 prose-blockquote:my-14 prose-blockquote:rounded-r-lg prose-blockquote:text-[#3c3c3c] prose-blockquote:not-italic prose-blockquote:text-[1.125rem] prose-blockquote:leading-[1.8]
+                  prose-img:rounded-xl prose-img:shadow-md prose-img:my-14 prose-img:max-h-[420px] prose-img:object-cover prose-img:mx-auto prose-img:w-full
                   prose-code:bg-[#f5f5f5] prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:text-sm prose-code:text-[#333]
                   prose-a:text-[#0057FF] prose-a:no-underline hover:prose-a:underline
                 "
