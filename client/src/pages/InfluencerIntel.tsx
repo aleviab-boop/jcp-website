@@ -37,8 +37,32 @@ const IMAGES = {
 const PLATFORM_URL = "https://influencer-intel-platform.vercel.app";
 
 // ─── Brand Logos ─────────────────────────────────────────────────────────────
-const BRAND_LOGOS_ROW1 = ["GUESS", "Heineken", "H&M", "L'ORÉAL", "OPPO", "Nykaa", "PHILIPS", "Myntra", "Unilever", "Puma"];
-const BRAND_LOGOS_ROW2 = ["Nike", "adidas", "Samsung", "Spotify", "Netflix", "SONY", "NIVEA", "ZARA", "boAt", "Mamaearth"];
+const BRAND_LOGOS_ROW1 = [
+  { name: "GUESS", src: "/manus-storage/guess_92841050.png" },
+  { name: "Heineken", src: "/manus-storage/heineken_5ec8ccdf.png" },
+  { name: "H&M", src: "/manus-storage/hm_e2704bd5.png" },
+  { name: "L'ORÉAL", src: "/manus-storage/loreal_21b60345.png" },
+  { name: "OPPO", src: "/manus-storage/oppo_cda16cbb.png" },
+  { name: "Love Beauty and Planet", src: "/manus-storage/lovebeautyplanet_9bfb285d.png" },
+  { name: "Nykaa", src: "/manus-storage/nykaa_8b6108d2.png" },
+  { name: "PHILIPS", src: "/manus-storage/philips_304f46c0.png" },
+  { name: "Myntra", src: "/manus-storage/myntra_39364252.png" },
+  { name: "Unilever", src: "/manus-storage/unilever_735b5a70.png" },
+];
+const BRAND_LOGOS_ROW2 = [
+  { name: "Nike", src: "/manus-storage/nike_e5ffd97c.png" },
+  { name: "adidas", src: "/manus-storage/adidas_838d8fc9.png" },
+  { name: "Samsung", src: "/manus-storage/samsung_8d2b7470.png" },
+  { name: "Spotify", src: "/manus-storage/spotify_681af070.png" },
+  { name: "Netflix", src: "/manus-storage/netflix_5b255ce2.png" },
+  { name: "SONY", src: "/manus-storage/sony_31d1f917.png" },
+  { name: "NIVEA", src: "/manus-storage/nivea_962e0f23.png" },
+  { name: "PUMA", src: "/manus-storage/puma_656b1e8b.png" },
+  { name: "ZARA", src: "/manus-storage/zara_7d8f70ce.png" },
+  { name: "boAt", src: "/manus-storage/boat_d9b5ac0c.png" },
+  { name: "Mamaearth", src: "/manus-storage/mamaearth_37be2282.png" },
+  { name: "Noise", src: "/manus-storage/noise_cefd5333.png" },
+];
 
 // ─── Fade-in Animation Hook ─────────────────────────────────────────────────
 function useFadeIn() {
@@ -164,14 +188,14 @@ function TrustBar() {
       <div className="relative mb-4">
         <div className="flex animate-[scroll-left_30s_linear_infinite] gap-12 items-center">
           {[...BRAND_LOGOS_ROW1, ...BRAND_LOGOS_ROW1].map((brand, i) => (
-            <span key={i} className="text-sm font-bold whitespace-nowrap opacity-40 hover:opacity-80 transition" style={{ color: COLORS.ink }}>{brand}</span>
+            <img key={i} src={brand.src} alt={brand.name} className="h-7 w-auto object-contain opacity-60 hover:opacity-100 transition grayscale hover:grayscale-0" />
           ))}
         </div>
       </div>
       <div className="relative">
         <div className="flex animate-[scroll-right_35s_linear_infinite] gap-12 items-center">
           {[...BRAND_LOGOS_ROW2, ...BRAND_LOGOS_ROW2].map((brand, i) => (
-            <span key={i} className="text-sm font-bold whitespace-nowrap opacity-40 hover:opacity-80 transition" style={{ color: COLORS.ink }}>{brand}</span>
+            <img key={i} src={brand.src} alt={brand.name} className="h-7 w-auto object-contain opacity-60 hover:opacity-100 transition grayscale hover:grayscale-0" />
           ))}
         </div>
       </div>
