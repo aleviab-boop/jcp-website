@@ -9,6 +9,8 @@ const IMAGES = {
   notification: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-notification-dyy7pkKybgzXUshMHwxJrV.webp",
   automation: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-automation-Ck9dBgo497xuvy4sWTqvPM.webp",
   recovery: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-recovery-QKAqshv4nPMnkMGtR7GyN7.webp",
+  electronics: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-electronics-FuvgdGQ4uAhSowsZxux2LT.webp",
+  beauty: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-beauty-BPrHV62SfhA5sDuUhwpb4S.webp",
 };
 
 export default function AbandonedCart() {
@@ -117,14 +119,16 @@ export default function AbandonedCart() {
             showImage: true,
           },
           {
+            image: IMAGES.electronics,
             title: "Electronics & Gadgets",
             body: "High-value electronics carts need trust signals. Recovery campaigns include EMI options, warranty highlights, price-match guarantees, and social proof from verified Indian buyers.",
-            showImage: false,
+            showImage: true,
           },
           {
+            image: IMAGES.beauty,
             title: "Beauty & Personal Care",
             body: "Replenishment reminders, bundle offers, and ingredient education emails recover beauty carts at 32% — the highest rate across all verticals in Indian e-commerce.",
-            showImage: false,
+            showImage: true,
           },
         ]}
       />

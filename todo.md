@@ -3574,3 +3574,8 @@
 - [x] Abandoned Cart page revamp - SEO/AEO/GEO optimization throughout
 - [x] Abandoned Cart page revamp - Real-life Indian character images (no repetition)
 - [x] Abandoned Cart page revamp - Glossy/shimmer Shopify-style finish
+
+## Abandoned Cart - Missing Product Card Images
+- [x] Generate image for Electronics & Gadgets product card (Indian context)
+- [x] Generate image for Beauty & Personal Care product card (Indian context)
+- [x] Update AbandonedCart.tsx to include images in all 3 ProductCards
