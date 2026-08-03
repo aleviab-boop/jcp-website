@@ -399,16 +399,20 @@ export default function BlogDetail() {
                 className="
                   prose prose-xl max-w-none
                   prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-[#141414]
-                  prose-h2:text-[2rem] prose-h2:md:text-[2.25rem] prose-h2:mt-24 prose-h2:mb-8 prose-h2:leading-[1.2]
-                  prose-h3:text-[1.5rem] prose-h3:md:text-[1.625rem] prose-h3:mt-16 prose-h3:mb-6 prose-h3:leading-[1.3]
-                  prose-h4:text-xl prose-h4:mt-12 prose-h4:mb-5
+                  [&_h2]:text-[2rem] [&_h2]:md:text-[2.25rem] [&_h2]:mt-28 [&_h2]:mb-8 [&_h2]:leading-[1.2] [&_h2]:pb-4
+                  [&_h3]:text-[1.5rem] [&_h3]:md:text-[1.625rem] [&_h3]:mt-20 [&_h3]:mb-6 [&_h3]:leading-[1.3] [&_h3]:pb-3
+                  [&_h4]:text-xl [&_h4]:mt-14 [&_h4]:mb-5 [&_h4]:pb-2
                   prose-p:text-[#3c3c3c] prose-p:text-[1.25rem] prose-p:leading-[2] prose-p:mb-10
                   prose-strong:text-[#141414] prose-strong:font-semibold
                   prose-li:text-[#3c3c3c] prose-li:text-[1.25rem] prose-li:leading-[2] prose-li:mb-8 prose-li:pl-2
                   prose-ul:my-12 prose-ol:my-12 prose-ul:pl-8 prose-ol:pl-8
                   [&_ul]:list-disc [&_ol]:list-decimal [&_ul_li::marker]:text-[#3c3c3c] [&_ul_li::marker]:text-xl
+                  [&_h2+figure]:mt-10 [&_h2+p]:mt-8 [&_h3+p]:mt-6 [&_h3+figure]:mt-8 [&_h3+ul]:mt-6 [&_h3+ol]:mt-6 [&_h2+ul]:mt-8 [&_h2+ol]:mt-8
+                  [&_figure+p]:mt-12 [&_figure+h2]:mt-20 [&_figure+h3]:mt-16 [&_figure+ul]:mt-10 [&_figure+ol]:mt-10
+                  [&_img+p]:mt-12 [&_img+h2]:mt-20 [&_img+h3]:mt-16 [&_img+ul]:mt-10 [&_img+ol]:mt-10
+                  [&_figure]:my-10 [&_figure_img]:rounded-xl [&_figure_img]:shadow-md [&_figure_img]:max-h-[420px] [&_figure_img]:object-cover [&_figure_img]:mx-auto [&_figure_img]:w-full
                   prose-blockquote:border-l-4 prose-blockquote:border-[#0057FF] prose-blockquote:bg-[#f8f9ff] prose-blockquote:px-8 prose-blockquote:py-6 prose-blockquote:my-14 prose-blockquote:rounded-r-lg prose-blockquote:text-[#3c3c3c] prose-blockquote:not-italic prose-blockquote:text-[1.125rem] prose-blockquote:leading-[1.8]
-                  prose-img:rounded-xl prose-img:shadow-md prose-img:my-14 prose-img:max-h-[420px] prose-img:object-cover prose-img:mx-auto prose-img:w-full
+                  prose-img:rounded-xl prose-img:shadow-md prose-img:my-10 prose-img:max-h-[420px] prose-img:object-cover prose-img:mx-auto prose-img:w-full
                   prose-code:bg-[#f5f5f5] prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:text-sm prose-code:text-[#333]
                   prose-a:text-[#0057FF] prose-a:no-underline hover:prose-a:underline
                 "
