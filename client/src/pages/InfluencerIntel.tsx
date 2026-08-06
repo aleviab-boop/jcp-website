@@ -19,12 +19,17 @@ const COLORS = {
 
 // ─── Image Assets (Actual Platform Screenshots) ─────────────────────────────
 const IMAGES = {
-  heroDashboard: "/manus-storage/ii-actual-search_556d6d4f.webp",
-  discover: "/manus-storage/ii-actual-database_f42d7c94.webp",
-  campaign: "/manus-storage/ii-actual-campaign_d9b5823a.webp",
-  competitor: "/manus-storage/ii-actual-competitor_08c6343e.webp",
-  contentIdeas: "/manus-storage/ii-actual-content_c4ef6299.webp",
-  trending: "/manus-storage/ii-actual-trending_0f441161.webp",
+  heroDashboard: "/manus-storage/pasted_file_XuXMPT_Screenshot2026-08-03at6.06.27PM_265e3c76.webp",
+  discover: "/manus-storage/pasted_file_08OfqG_Screenshot2026-08-03at5.52.52PM_cfa53b68.webp",
+  campaign: "/manus-storage/pasted_file_OFxWWr_Screenshot2026-08-03at6.03.01PM_6c26aad3.webp",
+  competitor: "/manus-storage/pasted_file_ddZGlu_Screenshot2026-08-03at5.53.17PM_baa24a4f.webp",
+  contentIdeas: "/manus-storage/pasted_file_Lsx1sC_Screenshot2026-08-03at6.02.52PM_5b596ce7.webp",
+  trending: "/manus-storage/pasted_file_YZVoqq_Screenshot2026-08-03at5.53.51PM_83beeccb.webp",
+  replyAssistant: "/manus-storage/pasted_file_mQeNaQ_Screenshot2026-08-03at6.03.46PM_26de60f8.webp",
+  workflow: "/manus-storage/pasted_file_DIsULY_influencer-intel-workflow-v2_886be83e.webp",
+  searchResults: "/manus-storage/pasted_file_PDxNkp_Screenshot2026-08-03at5.53.03PM_248b0355.webp",
+  creatorDetail: "/manus-storage/pasted_file_Mcz6th_Screenshot2026-08-03at5.53.34PM_f5c23b22.webp",
+  platformLander: "/manus-storage/pasted_file_XuXMPT_Screenshot2026-08-03at6.06.27PM_265e3c76.webp",
   // Real-life people images
   heroInfluencer: "/manus-storage/ii-hero-new_f83b1ed9.png",
   brandCollab: "/manus-storage/ii-brand-collab_2dacf15a.jpg",
@@ -486,11 +491,11 @@ function HowItWorks() {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const slides = [
-    { image: IMAGES.brandCollab, label: "Step 1", title: "Discover Creators", description: "Search 10,000+ scored creators with AI-powered filters" },
-    { image: IMAGES.marketingTeam, label: "Step 2", title: "Run Campaigns", description: "Automate outreach, approvals, and recruitment pipelines" },
-    { image: IMAGES.contentCreator, label: "Step 3", title: "Generate Content Briefs", description: "AI creates scene-by-scene scripts tailored to each creator" },
-    { image: IMAGES.socialTrends, label: "Step 4", title: "Analyze Competition", description: "Track creator overlaps and share of voice vs competitors" },
-    { image: IMAGES.beautyCreator, label: "Step 5", title: "Monitor Trends", description: "Stay ahead with real-time trending topics and viral moments" },
+    { image: IMAGES.discover, label: "Step 1", title: "Discover Creators", description: "Search 10,000+ scored creators with AI-powered filters" },
+    { image: IMAGES.campaign, label: "Step 2", title: "Run Campaigns", description: "Automate outreach, approvals, and recruitment pipelines" },
+    { image: IMAGES.contentIdeas, label: "Step 3", title: "Generate Content Briefs", description: "AI creates scene-by-scene scripts tailored to each creator" },
+    { image: IMAGES.competitor, label: "Step 4", title: "Analyze Competition", description: "Track creator overlaps and share of voice vs competitors" },
+    { image: IMAGES.trending, label: "Step 5", title: "Monitor Trends", description: "Stay ahead with real-time trending topics and viral moments" },
   ];
 
   useEffect(() => {

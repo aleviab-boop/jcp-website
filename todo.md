@@ -3585,3 +3585,14 @@
 - [x] Change hero image to a new one
 - [x] Remove Google Trends prediction line from TrendingSection
 - [x] Add YouTube video embed (https://www.youtube.com/watch?v=w4NMZDn1fNc) at the end of the page
+
+## Influencer Intel - Replace Screenshots with Real Platform Images
+- [x] Upload 11 real platform screenshots to CDN
+- [x] Replace discover image with actual search results screenshot
+- [x] Replace campaign image with campaign management dashboard
+- [x] Replace competitor image with creator profile (campaign fit + authenticity)
+- [x] Replace contentIdeas image with AI content refine tool screenshot
+- [x] Replace trending image with live trending page screenshot
+- [x] Replace heroDashboard with platform lander screenshot
+- [x] Update HowItWorks slides to use real platform screenshots instead of stock photos
+- [x] Add new image keys: replyAssistant, workflow, searchResults, creatorDetail, platformLander
