@@ -26,7 +26,7 @@ const IMAGES = {
   contentIdeas: "/manus-storage/ii-actual-content_c4ef6299.webp",
   trending: "/manus-storage/ii-actual-trending_0f441161.webp",
   // Real-life people images
-  heroInfluencer: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-hero-clean-8puZ97pKxPsGDv7gEvC7aS.webp",
+  heroInfluencer: "/manus-storage/ii-hero-new_f83b1ed9.png",
   brandCollab: "/manus-storage/ii-brand-collab_2dacf15a.jpg",
   contentCreator: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-creator-studio-clean-2yYD8diwnpFhbQthSVGK9h.webp",
   marketingTeam: "/manus-storage/ii-marketing-team_bca016bc.jpg",
@@ -129,7 +129,7 @@ function HeroSection() {
 
             <div className="flex gap-8">
               <div>
-                <div className="text-2xl font-bold" style={{ color: COLORS.ink }}>8,500+</div>
+                <div className="text-2xl font-bold" style={{ color: COLORS.ink }}>10,000+</div>
                 <div className="text-xs" style={{ color: COLORS.ink2 }}>Verified creators</div>
               </div>
               <div>
@@ -312,7 +312,7 @@ function DatabaseSection() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.08em] mb-3" style={{ color: COLORS.coral }}>The largest influencer database</p>
             <h2 className="text-[32px] md:text-[48px] font-extrabold leading-[1.1] tracking-[-0.02em] mb-5" style={{ color: COLORS.ink, fontStyle: "italic" }}>
-              8,520 creators, indexed and scored
+              10,000+ creators, indexed and scored
             </h2>
             <p className="text-base mb-6" style={{ color: COLORS.ink2 }}>
               Search across India with 12+ data metrics, 14+ categories and 10+ languages. Every creator is credibility-scored with live engagement data and an AI match to your brief.
@@ -449,10 +449,10 @@ function TrendingSection() {
               Stay ahead with trending topics
             </h2>
             <p className="text-base mb-6" style={{ color: COLORS.ink2 }}>
-              Monitor live Google Trends, breaking news, and viral moments across India. Get instant alerts when topics relevant to your brand start trending — so you can activate creators before competitors.
+              Monitor breaking news and viral moments across India. Get instant alerts when topics relevant to your brand start trending — so you can activate creators before competitors.
             </p>
             <ul className="space-y-3 mb-6">
-              {["Live Google Trends integration", "Breaking news & viral moment alerts", "Category-specific trend tracking"].map((item, i) => (
+              {["Breaking news & viral moment alerts", "Category-specific trend tracking", "Real-time social listening"].map((item, i) => (
                 <li key={i} className="flex items-center gap-3">
                   <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white shadow-sm" style={{ background: `linear-gradient(135deg, ${COLORS.green}, #4CAF50)` }}>✓</span>
                   <span className="text-sm" style={{ color: COLORS.ink }}>{item}</span>
@@ -468,7 +468,7 @@ function TrendingSection() {
           <div className="relative">
             <div className="absolute inset-4 rounded-3xl blur-2xl opacity-20" style={{ background: `linear-gradient(135deg, ${COLORS.green}40, #4CAF5030)` }} />
             <div className="relative rounded-2xl overflow-hidden" style={{ boxShadow: "0 25px 60px -12px rgba(0,200,83,0.1), 0 0 0 1px rgba(0,200,83,0.06)" }}>
-              <img src={IMAGES.trending} alt="Trending topics with live Google Trends and news" className="w-full h-auto" loading="lazy" />
+              <img src={IMAGES.trending} alt="Trending topics and viral moments dashboard" className="w-full h-auto" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-transparent pointer-events-none" />
             </div>
           </div>
@@ -486,11 +486,11 @@ function HowItWorks() {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const slides = [
-    { image: IMAGES.brandCollab, label: "Step 1", title: "Discover Creators", description: "Search 8,500+ scored creators with AI-powered filters" },
+    { image: IMAGES.brandCollab, label: "Step 1", title: "Discover Creators", description: "Search 10,000+ scored creators with AI-powered filters" },
     { image: IMAGES.marketingTeam, label: "Step 2", title: "Run Campaigns", description: "Automate outreach, approvals, and recruitment pipelines" },
     { image: IMAGES.contentCreator, label: "Step 3", title: "Generate Content Briefs", description: "AI creates scene-by-scene scripts tailored to each creator" },
     { image: IMAGES.socialTrends, label: "Step 4", title: "Analyze Competition", description: "Track creator overlaps and share of voice vs competitors" },
-    { image: IMAGES.beautyCreator, label: "Step 5", title: "Monitor Trends", description: "Stay ahead with real-time Google Trends and viral moments" },
+    { image: IMAGES.beautyCreator, label: "Step 5", title: "Monitor Trends", description: "Stay ahead with real-time trending topics and viral moments" },
   ];
 
   useEffect(() => {
@@ -672,7 +672,7 @@ function FAQSection() {
   const faqs = [
     { q: "What is Influencer Intel?", a: "Influencer Intel is India's AI-native influencer marketing platform. It combines creator discovery, campaign management, competitor analysis, and AI-powered content generation in one unified dashboard — helping brands and agencies run smarter influencer campaigns." },
     { q: "How does discovery work?", a: "Type a campaign brief in plain English (e.g., 'vegan food bloggers in Mumbai'). Our AI searches live Instagram data, matches creators by niche, engagement, and audience quality, then ranks them by relevance to your brief." },
-    { q: "How many influencers are in the database?", a: "Over 8,520 creators are indexed and scored across 14+ categories, 10+ languages, and all major Indian cities. The database grows daily through our always-on discovery engine." },
+    { q: "How many influencers are in the database?", a: "Over 10,000 creators are indexed and scored across 14+ categories, 10+ languages, and all major Indian cities. The database grows daily through our always-on discovery engine." },
     { q: "Can I manage full campaigns?", a: "Yes. From outreach and approvals to contracts, content briefs, and payouts — everything happens in one dashboard. No more spreadsheets or email chains." },
     { q: "Do you offer UGC?", a: "Yes. You can discover UGC creators, send briefs, manage content approvals, and handle payouts — all within the platform. Filter specifically for 'UGC creators' or 'Barter ready' creators." },
     { q: "How do you ensure influencer quality?", a: "Every creator gets a 0–100 quality score based on fake-follower detection, engagement authenticity, audience demographics, and content consistency. We flag inflated or bot-driven accounts automatically." },
@@ -713,6 +713,44 @@ function FAQSection() {
               )}
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Platform Video Section ────────────────────────────────────────────────
+function PlatformVideo() {
+  const fade = useFadeIn();
+  return (
+    <section className="py-16 md:py-24 relative overflow-hidden" style={{ background: COLORS.bgGradient }}>
+      <div className="absolute top-[30%] left-[-5%] w-[300px] h-[300px] rounded-full opacity-10 blur-[80px]" style={{ background: COLORS.violet }} />
+
+      <div ref={fade.ref} className={`relative max-w-[1000px] mx-auto px-6 md:px-12 ${fade.className}`}>
+        <div className="text-center mb-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.08em] mb-3" style={{ color: COLORS.violet }}>See it in action</p>
+          <h2 className="text-[28px] md:text-[40px] font-extrabold tracking-[-0.01em] mb-4" style={{ color: COLORS.ink }}>
+            Watch the platform walkthrough
+          </h2>
+          <p className="text-base max-w-2xl mx-auto" style={{ color: COLORS.ink2 }}>
+            See how brands and agencies use Influencer Intel to discover creators, run campaigns, and scale influencer marketing.
+          </p>
+        </div>
+
+        {/* YouTube Embed with glossy frame */}
+        <div className="relative rounded-2xl overflow-hidden" style={{ boxShadow: "0 30px 60px -12px rgba(90,49,244,0.12), 0 0 0 1px rgba(90,49,244,0.06)" }}>
+          <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+            <iframe
+              className="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/w4NMZDn1fNc"
+              title="Influencer Intel Platform Walkthrough"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              style={{ border: "none" }}
+            />
+          </div>
+          {/* Glossy top reflection */}
+          <div className="absolute top-0 left-0 right-0 h-12 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
         </div>
       </div>
     </section>
@@ -761,6 +799,7 @@ export default function InfluencerIntel() {
         <HowItWorks />
         <BuiltForTeams />
         <FAQSection />
+        <PlatformVideo />
         <FinalCTA />
       </div>
     </SiteLayout>

@@ -3579,3 +3579,9 @@
 - [x] Generate image for Electronics & Gadgets product card (Indian context)
 - [x] Generate image for Beauty & Personal Care product card (Indian context)
 - [x] Update AbandonedCart.tsx to include images in all 3 ProductCards
+
+## Influencer Intel Landing Page Updates
+- [x] Change 8k/8,500/8,520 creators to 10,000+ creators throughout the page
+- [x] Change hero image to a new one
+- [x] Remove Google Trends prediction line from TrendingSection
+- [x] Add YouTube video embed (https://www.youtube.com/watch?v=w4NMZDn1fNc) at the end of the page
