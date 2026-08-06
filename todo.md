@@ -3596,3 +3596,12 @@
 - [x] Replace heroDashboard with platform lander screenshot
 - [x] Update HowItWorks slides to use real platform screenshots instead of stock photos
 - [x] Add new image keys: replyAssistant, workflow, searchResults, creatorDetail, platformLander
+
+## Influencer Intel - In-depth Feature Descriptions & Image Updates
+- [x] Remove "Durga Puja" campaign mode reference from the page
+- [x] Update Platform Overview tabs with more in-depth feature descriptions from the document
+- [x] Update Feature Grid with detailed descriptions from the document
+- [x] Update Database Section with self-growing database concept from the document
+- [x] Add "Three Discovery Engines" concept (AI web search + live crawl + database)
+- [x] Update FAQ with more detailed answers from the document
+- [x] Ensure all images are correctly mapped to their respective sections

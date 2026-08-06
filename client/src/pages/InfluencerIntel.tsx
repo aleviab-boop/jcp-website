@@ -220,27 +220,32 @@ function PlatformOverview() {
   const tabs = [
     {
       title: "Largest Influencer Database",
-      desc: "India's largest verified creator network — AI-powered filters, deep insights and smart discovery across Instagram & YouTube.",
+      desc: "A private, self-growing library of every creator the platform has ever seen. Three discovery engines — AI web search, live profile crawl, and the growing internal database — run in parallel on every brief, then results are merged, deduplicated and ranked.",
       icon: <Users size={20} />,
     },
     {
       title: "Campaign Management",
-      desc: "Automate and manage high-volume creator campaigns — from outreach to approvals — in one dashboard.",
+      desc: "Plan and run campaigns end-to-end — recruits, briefs, deliverables, status, budgets and creator payouts in one place. Track performance across creators with reach, engagement and outcomes — not guesswork.",
       icon: <BarChart3 size={20} />,
     },
     {
       title: "Competitor Analysis",
-      desc: "Uncover competitors' creators, share of voice and influencer overlaps — benchmarked by size, category and location.",
+      desc: "See which creators competitor brands are already working with — mine rivals' rosters for talent. Every creator gets a campaign fit score, authenticity check, and engagement breakdown before you spend.",
       icon: <Eye size={20} />,
     },
     {
       title: "AI Content Idea Generator",
-      desc: "Drop a few tokens and get a full scene-by-scene reel script, alternative concepts, a caption — downloadable as a PDF to hand to creators.",
+      desc: "Generates campaign content ideas, hooks and full scene-by-scene reel scripts tailored to the brand and creator. Refine with AI — ask for a punchier hook, different music, or a shorter caption. Download as PDF to hand to creators.",
       icon: <Sparkles size={20} />,
+    },
+    {
+      title: "Reply Assistant",
+      desc: "Paste a creator's message and get three ready-to-send responses, each with a different angle — enthusiastic, negotiation, or polite decline. Outreach and negotiation stay fast and on-brand without leaving the tool.",
+      icon: <MessageSquare size={20} />,
     },
   ];
 
-  const tabImages = [IMAGES.discover, IMAGES.campaign, IMAGES.competitor, IMAGES.contentIdeas];
+  const tabImages = [IMAGES.discover, IMAGES.campaign, IMAGES.competitor, IMAGES.contentIdeas, IMAGES.replyAssistant];
 
   return (
     <section className="py-16 md:py-24 relative overflow-hidden" style={{ background: "white" }}>
@@ -320,7 +325,7 @@ function DatabaseSection() {
               10,000+ creators, indexed and scored
             </h2>
             <p className="text-base mb-6" style={{ color: COLORS.ink2 }}>
-              Search across India with 12+ data metrics, 14+ categories and 10+ languages. Every creator is credibility-scored with live engagement data and an AI match to your brief.
+              A self-growing database that gets sharper with every search. Three discovery engines — AI web search, live public profile crawl, and the internal database — run in parallel on every brief. Results are merged, deduplicated and ranked. Vernacular creators, regional stars and festival-driven campaigns that global tools miss are indexed here.
             </p>
             <div className="flex flex-wrap gap-2 mb-6">
               {cities.map((city) => (
@@ -332,26 +337,12 @@ function DatabaseSection() {
             </a>
           </div>
 
-          {/* Right: Creator Cards with glass effect */}
-          <div className="p-6 rounded-2xl backdrop-blur-md border border-white/60" style={{ background: "rgba(255,255,255,0.75)", boxShadow: "0 16px 48px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9)" }}>
-            <div className="flex items-center gap-2 mb-4">
-              <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: COLORS.green }}></span>
-              <span className="text-xs" style={{ color: COLORS.ink2 }}>Live search · summer Goa lookbook</span>
-              <span className="ml-auto text-xs" style={{ color: COLORS.ink2 }}>updated just now</span>
-            </div>
-            <div className="space-y-3">
-              {creators.map((c, i) => (
-                <div key={i} className="flex items-center gap-4 p-3 rounded-xl border border-white/60 hover:shadow-md transition-all duration-300" style={{ background: "rgba(255,255,255,0.6)" }}>
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white shadow-md" style={{ background: `linear-gradient(135deg, ${COLORS.violet}, #7C3AED)` }}>
-                    {c.name.split(" ").map(n => n[0]).join("")}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold truncate" style={{ color: COLORS.ink }}>{c.name}</p>
-                    <p className="text-xs" style={{ color: COLORS.ink2 }}>{c.city} · {c.followers} · {c.er} ER</p>
-                  </div>
-                  <span className="text-xs font-bold px-2 py-1 rounded-full" style={{ background: COLORS.violetLight, color: COLORS.violet }}>{c.match}% match</span>
-                </div>
-              ))}
+          {/* Right: Platform Screenshot */}
+          <div className="relative">
+            <div className="absolute inset-4 rounded-3xl blur-2xl opacity-20" style={{ background: `linear-gradient(135deg, ${COLORS.coral}40, #FF704330)` }} />
+            <div className="relative rounded-2xl overflow-hidden" style={{ boxShadow: "0 25px 60px -12px rgba(255,82,82,0.1), 0 0 0 1px rgba(255,82,82,0.06)" }}>
+              <img src={IMAGES.searchResults} alt="Creator search results for food creators in Bangalore" className="w-full h-auto" loading="lazy" />
+              <div className="absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-transparent pointer-events-none" />
             </div>
           </div>
         </div>
@@ -364,14 +355,14 @@ function DatabaseSection() {
 function FeatureGrid() {
   const fade = useFadeIn();
   const features = [
-    { action: "RUN CAMPAIGN", title: "Campaign Management", desc: "Automate outreach, approvals, and recruitment pipelines end-to-end.", icon: <BarChart3 size={20} />, color: COLORS.violet },
-    { action: "SEARCH CREATORS", title: "Influencer Discovery", desc: "Type a brief in plain English, get a credibility-scored shortlist in minutes.", icon: <Search size={20} />, color: "#3B82F6" },
-    { action: "GENERATE BRIEF", title: "AI Content Intelligence", desc: "Auto-generate content briefs and reel concepts tailored to each creator.", icon: <Sparkles size={20} />, color: "#8B5CF6" },
-    { action: "VIEW REPORT", title: "AI Analytics Dashboard", desc: "Predicted vs. real engagement, with confidence and trend signals.", icon: <TrendingUp size={20} />, color: COLORS.green },
-    { action: "BENCHMARK", title: "Competitor Analysis", desc: "Track creator overlaps and share of voice against your competitors.", icon: <Eye size={20} />, color: "#F59E0B" },
-    { action: "AUTO-REPLY", title: "Comment to DM", desc: "Turn comments into personalized conversations, automatically.", icon: <MessageSquare size={20} />, color: "#EC4899" },
-    { action: "SEND PAYOUT", title: "Contracts & Payments", desc: "Streamlined agreements and creator payouts in one flow.", icon: <CreditCard size={20} />, color: "#14B8A6" },
-    { action: "RUN CHECK", title: "Quality & Fraud", desc: "Fake-follower detection and a 0–100 quality gate on every creator.", icon: <Shield size={20} />, color: COLORS.coral },
+    { action: "RUN CAMPAIGN", title: "Campaign Management", desc: "Plan and run campaigns end-to-end — recruits, briefs, deliverables, budgets and creator payouts. Track performance with reach, engagement and outcomes in one dashboard.", icon: <BarChart3 size={20} />, color: COLORS.violet },
+    { action: "SEARCH CREATORS", title: "Influencer Discovery", desc: "Type a campaign brief in plain English — the AI reads intent (niche, city, follower range, platform) and returns matching creators ranked by relevance. No filter grids, no lists to buy.", icon: <Search size={20} />, color: "#3B82F6" },
+    { action: "GENERATE BRIEF", title: "AI Content Intelligence", desc: "Generate full scene-by-scene reel scripts, hooks and post concepts tailored to brand and creator. Refine with AI — ask for a punchier hook, different music, or a shorter caption.", icon: <Sparkles size={20} />, color: "#8B5CF6" },
+    { action: "VIEW REPORT", title: "AI Analytics Dashboard", desc: "Track performance across creators and campaigns — reach, engagement and outcomes. Reel performance forecasts predict views before you publish.", icon: <TrendingUp size={20} />, color: COLORS.green },
+    { action: "BENCHMARK", title: "Competitor Analysis", desc: "See which creators competitor brands are already working with — mine rivals' rosters for talent and benchmark share of voice by size, category and location.", icon: <Eye size={20} />, color: "#F59E0B" },
+    { action: "DRAFT REPLY", title: "Reply Assistant", desc: "Drafts and suggests replies to creator conversations, so outreach and negotiation stay fast and on-brand. Turns comments on posts into DM conversations automatically.", icon: <MessageSquare size={20} />, color: "#EC4899" },
+    { action: "SEND PAYOUT", title: "Contracts & Payments", desc: "Track budgets, spend and creator payments per campaign. Finance and marketing stay in sync with streamlined agreements and one-click payouts.", icon: <CreditCard size={20} />, color: "#14B8A6" },
+    { action: "RUN CHECK", title: "Quality & Fraud", desc: "Every creator gets a 0–100 authenticity score — fake-follower detection, engagement authenticity, audience demographics and content consistency. Bot-driven accounts flagged automatically.", icon: <Shield size={20} />, color: COLORS.coral },
   ];
 
   return (
@@ -675,9 +666,9 @@ function FAQSection() {
   const fade = useFadeIn();
 
   const faqs = [
-    { q: "What is Influencer Intel?", a: "Influencer Intel is India's AI-native influencer marketing platform. It combines creator discovery, campaign management, competitor analysis, and AI-powered content generation in one unified dashboard — helping brands and agencies run smarter influencer campaigns." },
-    { q: "How does discovery work?", a: "Type a campaign brief in plain English (e.g., 'vegan food bloggers in Mumbai'). Our AI searches live Instagram data, matches creators by niche, engagement, and audience quality, then ranks them by relevance to your brief." },
-    { q: "How many influencers are in the database?", a: "Over 10,000 creators are indexed and scored across 14+ categories, 10+ languages, and all major Indian cities. The database grows daily through our always-on discovery engine." },
+    { q: "What is Influencer Intel?", a: "Influencer Intel is India's AI-native influencer marketing platform — a search engine for creators. Type a campaign brief in plain English and get ranked, real influencers with live profile data, ready to reach out to. It combines discovery, campaign management, competitor analysis, AI content generation, reply assistance and payouts in one unified platform." },
+    { q: "How does discovery work?", a: "Three discovery engines run in parallel: an AI web search pass, a live public profile crawl, and the growing internal database. Type a brief in plain English — the AI reads intent (niche, city, follower range, platform) — and returns matching creators merged, deduplicated and ranked. No filters to fight, no lists to buy." },
+    { q: "How many influencers are in the database?", a: "Over 10,000 creators are indexed and scored across 14+ categories, 10+ languages, and all major Indian cities. The database is self-growing — every search enriches it. Vernacular creators, regional stars and festival-driven campaigns that global tools miss are all indexed here." },
     { q: "Can I manage full campaigns?", a: "Yes. From outreach and approvals to contracts, content briefs, and payouts — everything happens in one dashboard. No more spreadsheets or email chains." },
     { q: "Do you offer UGC?", a: "Yes. You can discover UGC creators, send briefs, manage content approvals, and handle payouts — all within the platform. Filter specifically for 'UGC creators' or 'Barter ready' creators." },
     { q: "How do you ensure influencer quality?", a: "Every creator gets a 0–100 quality score based on fake-follower detection, engagement authenticity, audience demographics, and content consistency. We flag inflated or bot-driven accounts automatically." },
