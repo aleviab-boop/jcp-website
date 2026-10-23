@@ -1,0 +1,36 @@
+{
+  "recoveredAt": "2026-10-23",
+  "pages": [
+    "/editions/2024",
+    "/editions/2025",
+    "/editions/2025/build-and-scale",
+    "/editions/2025/create-without-limits",
+    "/editions/2025/gen-ai",
+    "/editions/2025/market-smarter",
+    "/editions/2025/move-efficiently",
+    "/editions/2025/sell-everywhere",
+    "/editions/2026"
+  ],
+  "sources": {
+    "/editions/2024": "https://web.archive.org/web/20260121185617id_/https://www.jiocommerce.io/editions/2024",
+    "/editions/2025": "https://web.archive.org/web/20260519162349id_/https://jiocommerce.io/editions/2025",
+    "/editions/2025/build-and-scale": "https://web.archive.org/web/20260214155206id_/https://www.jiocommerce.io/editions/2025/build-and-scale",
+    "/editions/2025/create-without-limits": "https://web.archive.org/web/20260519160131id_/https://jiocommerce.io/editions/2025/create-without-limits",
+    "/editions/2025/gen-ai": "https://web.archive.org/web/20260121181612id_/https://www.jiocommerce.io/editions/2025/gen-ai",
+    "/editions/2025/market-smarter": "https://web.archive.org/web/20260511092220id_/https://jiocommerce.io/editions/2025/market-smarter",
+    "/editions/2025/move-efficiently": "https://web.archive.org/web/20260411211828id_/https://www.jiocommerce.io/editions/2025/move-efficiently",
+    "/editions/2025/sell-everywhere": "https://web.archive.org/web/20260309053254id_/https://www.jiocommerce.io/editions/2025/sell-everywhere",
+    "/editions/2026": "https://web.archive.org/web/20260614155554id_/https://jiocommerce.io/api/editions-proxy/2026"
+  },
+  "documentHashes": {
+    "/editions/2024": "d06555d15946239eefc977d63fc3493feba4c16af97a1c4cb3d9871ab0cf2a6d",
+    "/editions/2025": "2541ba98a2c50bd15b70f1c46b75852a67a2f3a1adeb92a39e75b95b01a996f5",
+    "/editions/2025/build-and-scale": "f403890d155fbb075db9cc5032ec75e83d8aac770acdb9e726d4750e30167a43",
+    "/editions/2025/create-without-limits": "74248f7ef47a4dcde33342203ae022a08f4b4e191b72df4be807aafe5537f52c",
+    "/editions/2025/gen-ai": "3da399f827eca8f21232eb3694c26fff5a9420cdf9aee63aaad1f289b8cb91ec",
+    "/editions/2025/market-smarter": "6edbbe156b8ff3759876e67b20b6a3b4b7ec027c4f826401d9c433c1de286c0f",
+    "/editions/2025/move-efficiently": "c9015ca5c851a43edf532ff78f96b676fce4c909a95af3607ccdb1f1a42db89c",
+    "/editions/2025/sell-everywhere": "9afc44b2c3b0d002f18fafceae983829eb2395cc2ccbdea430501c93a2a42dd8",
+    "/editions/2026": "23f50a1640f8ecc969190acccaea62e4f8a81efc4b46029e1fea149751a5e96e"
+  }
+}

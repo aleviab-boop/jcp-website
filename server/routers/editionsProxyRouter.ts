@@ -1,4 +1,5 @@
 import { Router, Request, Response } from "express";
+import { getEditionArchive, getEditionRuntimeAsset, hasEditionArchive, restoredEditionPaths } from "../services/editionsArchive";
 
 /**
  * Server-side proxy for Webflow Editions pages.
@@ -105,21 +106,16 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, year
     return cached.html;
   }
 
-  const response = await fetch(url, {
-    headers: {
-      "User-Agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-      Accept:
-        "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-      "Accept-Language": "en-US,en;q=0.5",
-    },
-  });
+  let html = getEditionArchive(webflowPath, requestOrigin);
+  if (!html) throw new Error("Edition archive not found");
 
-  if (!response.ok) {
-    throw new Error(`Webflow returned ${response.status}`);
+  // The recovered 2026 document is the actual previously published proxy output,
+  // including all approved fixes. Do not inject those scripts twice.
+  if (is2026) {
+    html = rewriteInternalLinks(html, requestOrigin);
+    cache[cacheKey] = { html, timestamp: Date.now() };
+    return html;
   }
-
-  let html = await response.text();
 
   // Remove Webflow badge/branding elements
   html = html.replace(
@@ -3978,22 +3974,12 @@ function getRequestOrigin(req: Request): string {
  */
 export function warmEditionsCache() {
   const origins = ["https://jiocommerce.io", "https://jiocommerce-weqayzpd.manus.space"];
-  const years = Object.keys(EDITION_MAP);
-  let delay = 1000; // Start 1s after boot
-
   for (const origin of origins) {
-    for (const year of years) {
-      const webflowPath = EDITION_MAP[year];
-      if (!webflowPath) continue;
-      setTimeout(async () => {
-        try {
-          await fetchWebflowPage(webflowPath, origin, year);
-          console.log(`[CacheWarm] Warmed ${year} for ${origin}`);
-        } catch (e: any) {
-          console.warn(`[CacheWarm] Failed ${year} for ${origin}: ${e.message}`);
-        }
-      }, delay);
-      delay += 3000; // Stagger 3s apart to avoid overwhelming Webflow
+    for (const pagePath of restoredEditionPaths) {
+      const year = pagePath.split("/")[2];
+      void fetchWebflowPage(pagePath, origin, year).catch((error: Error) => {
+        console.warn(`[EditionsArchive] Unable to warm ${pagePath}: ${error.message}`);
+      });
     }
   }
 }
@@ -4006,6 +3992,19 @@ export function flushEditionsCache() {
 }
 
 export function registerEditionsProxyRoutes(app: Router) {
+  // Preserve the original interactive implementation in the application bundle.
+  app.get("/api/editions-runtime/:asset", (req: Request, res: Response) => {
+    const asset = getEditionRuntimeAsset(req.params.asset);
+    if (!asset) return res.status(404).json({ error: "Edition asset not found" });
+    res.setHeader("Content-Type", asset.contentType);
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    res.send(asset.content);
+  });
+
+  app.get(["/editions/playground", "/editions/edition-2026"], (_req: Request, res: Response) => {
+    res.redirect(302, "/editions/2026");
+  });
+
   // ─── Cache flush endpoint ─────────────────────────────────────────────────────
   // POST /api/editions-proxy/flush-cache to clear the server-side cache
   // so the next visitor gets fresh content from Webflow
@@ -4022,7 +4021,7 @@ export function registerEditionsProxyRoutes(app: Router) {
     const { year } = req.params;
     const webflowPath = resolveWebflowPath(year);
 
-    if (!webflowPath) {
+    if (!webflowPath || !hasEditionArchive(webflowPath)) {
       // Not a valid edition year — let the SPA handle it (404 page)
       return next();
     }
@@ -4048,7 +4047,7 @@ export function registerEditionsProxyRoutes(app: Router) {
     const { year, subpage } = req.params;
     const webflowPath = resolveWebflowPath(year, subpage as string);
 
-    if (!webflowPath) {
+    if (!webflowPath || !hasEditionArchive(webflowPath)) {
       return next();
     }
 
@@ -4072,7 +4071,7 @@ export function registerEditionsProxyRoutes(app: Router) {
     const { year } = req.params;
     const webflowPath = resolveWebflowPath(year);
 
-    if (!webflowPath) {
+    if (!webflowPath || !hasEditionArchive(webflowPath)) {
       res.status(404).json({ error: "Edition not found" });
       return;
     }
@@ -4098,7 +4097,7 @@ export function registerEditionsProxyRoutes(app: Router) {
     const { year, subpage } = req.params;
     const webflowPath = resolveWebflowPath(year, subpage as string);
 
-    if (!webflowPath) {
+    if (!webflowPath || !hasEditionArchive(webflowPath)) {
       res.status(404).json({ error: "Edition not found" });
       return;
     }
