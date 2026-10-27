@@ -218,6 +218,11 @@ export function AnimatedCounter({
     return () => mq.removeEventListener("change", handler);
   }, []);
 
+  // Capability labels use the same metric layout without a fabricated numeric prefix.
+  if (!/^([₹$€£¥]?\s*)?-?[\d,]*\.?\d+/.test(value.trim())) {
+    return <span ref={ref} className={className} style={style}>{value}</span>;
+  }
+
   if (prefersReducedMotion) {
     return (
       <span ref={ref} className={className} style={style}>

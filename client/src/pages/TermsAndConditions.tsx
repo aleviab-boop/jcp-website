@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import SiteLayout from "@/components/SiteLayout";
 
 // ─── Section component ────────────────────────────────────────────────────────
@@ -25,10 +24,6 @@ function Section({
 
 // ─── Main page ────────────────────────────────────────────────────────────────
 export default function TermsAndConditions() {
-  useEffect(() => {
-    document.title = "Terms of Service | JCP – Jio Commerce Platform";
-  }, []);
-
   return (
     <SiteLayout>
       <div className="min-h-screen bg-[#0a0a0a] text-white">

@@ -1,83 +1,312 @@
-import SiteLayout from "@/components/SiteLayout";
+import { useId, useState } from "react";
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, ShoppingCart, Store, Package, Truck, RefreshCw, Globe, BarChart3, Megaphone, Zap, Layers } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronRight,
+} from "lucide-react";
+import SiteLayout from "@/components/SiteLayout";
+import { solutionNavigation } from "@/content/navigationMenus";
+import { solutionJourneys } from "@/content/solutionJourneys";
 
-const solutions = [
-  { icon: ShoppingCart, title: "eCommerce Solutions", description: "Launch and scale your online store with a unified commerce platform built for enterprise.", href: "/ecommerce-solutions", color: "text-[#0057FF]" },
-  { icon: Store, title: "In-Store Commerce", description: "Bridge online and offline retail with smart POS, endless aisle, and unified inventory.", href: "/in-store-commerce", color: "text-[#6464FF]" },
-  { icon: Package, title: "Order Management", description: "Intelligent order routing, fulfillment orchestration, and real-time tracking.", href: "/order-management-system", color: "text-[#0057FF]" },
-  { icon: Truck, title: "Warehouse Management", description: "Optimize warehouse operations with AI-powered slotting, picking, and automation.", href: "/warehouse-management", color: "text-[#6464FF]" },
-  { icon: Truck, title: "Transport Management", description: "End-to-end freight management with carrier integration and route optimization.", href: "/transport-management", color: "text-yellow-500" },
-  { icon: RefreshCw, title: "Returns & Refunds", description: "Turn returns into loyalty with automated reverse logistics and instant refunds.", href: "/returns-and-refunds", color: "text-[#0057FF]" },
-  { icon: Globe, title: "Global Commerce", description: "Multi-currency, multi-language cross-border commerce for international expansion.", href: "/global-commerce", color: "text-[#6464FF]" },
-  { icon: Layers, title: "Supply Chain & Logistics", description: "End-to-end supply chain visibility from supplier to customer.", href: "/supply-chain-logistics", color: "text-[#0057FF]" },
-  { icon: Megaphone, title: "Marketing & Promotions", description: "Drive growth with targeted campaigns, loyalty programs, and abandoned cart recovery.", href: "/marketing-and-promotions", color: "text-yellow-500" },
-  { icon: Zap, title: "AI for Commerce", description: "ML-powered recommendations, search, pricing, and demand forecasting.", href: "/ai-for-commerce", color: "text-[#0057FF]" },
-  { icon: BarChart3, title: "Inventory Aggregation", description: "Unified inventory visibility across all channels, warehouses, and stores.", href: "/inventory-aggregation", color: "text-[#6464FF]" },
-  { icon: Package, title: "Fulfillment Optimization", description: "Optimize fulfillment costs and speed with intelligent node selection.", href: "/fulfillment-optimization", color: "text-[#0057FF]" },
-];
+const industries = solutionNavigation.groups.find(
+  group => group.id === "industries"
+)!;
+const platform = solutionNavigation.groups.find(
+  group => group.id === "platform-integrations"
+)!;
 
 export default function Solutions() {
-  return (
-    <SiteLayout>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0057FF] via-[#0057FF]/90 to-[#0057FF]/20 text-white py-20 px-6">
-      {/* Hero image background */}
-      <div
-        className="absolute inset-0 bg-cover bg-right bg-no-repeat"
-        style={{ backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-solutions_d771bbfc.webp)` }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-0"
-        style={{ background: "linear-gradient(to right, rgba(10,15,40,0.97) 0%, rgba(10,15,40,0.88) 38%, rgba(10,15,40,0.55) 60%, rgba(10,15,40,0.15) 100%)" }}
-        aria-hidden="true"
-      />
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Commerce Solutions</h1>
-          <p className="text-xl text-white/70 max-w-2xl mx-auto">
-            Comprehensive solutions for every aspect of modern retail—from online storefronts to in-store experiences, supply chain to last-mile delivery.
-          </p>
-        </div>
-      </section>
+  const [selectedId, setSelectedId] = useState(solutionJourneys[0].id);
+  const selected =
+    solutionJourneys.find(journey => journey.id === selectedId) ??
+    solutionJourneys[0];
+  const instanceId = useId();
+  const resultId = `${instanceId}-result`;
 
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {solutions.map((solution) => {
-              const Icon = solution.icon;
-              return (
-                <Link key={solution.title} href={solution.href}>
-                  <Card className="h-full hover:shadow-lg transition-shadow cursor-pointer group">
-                    <CardContent className="p-6">
-                      <div className={`w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform ${solution.color}`}>
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <h3 className="font-semibold mb-2">{solution.title}</h3>
-                      <p className="text-muted-foreground text-sm mb-4">{solution.description}</p>
-                      <span className={`text-sm font-medium flex items-center gap-1 ${solution.color}`}>
-                        Learn more <ArrowRight className="w-3 h-3" />
-                      </span>
-                    </CardContent>
-                  </Card>
-                </Link>
-              );
-            })}
+  return (
+    <SiteLayout className="jcp-solutions-hub">
+      <section className="sh-hero">
+        <div className="sh-hero-image" aria-hidden="true" />
+        <div className="sh-container sh-hero-content">
+          <nav className="sh-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <ChevronRight size={13} aria-hidden="true" />
+            <span aria-current="page">Solutions</span>
+          </nav>
+          <div className="sh-hero-copy">
+            <p className="sh-eyebrow">Commerce, shaped around your business</p>
+            <h1>
+              Start with the
+              <br />
+              way you sell.
+            </h1>
+            <p className="sh-hero-description">
+              Your customers, channels and operating model define the work. Find
+              a connected starting point for the commerce experience you want to
+              build.
+            </p>
+            <a className="sh-button sh-button-white" href="#solution-finder">
+              Find your starting point{" "}
+              <ArrowDown size={18} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="sh-hero-bottom">
+            <p>
+              From the buying journey
+              <br />
+              <strong>to the work behind it.</strong>
+            </p>
+            <div className="sh-hero-shortcuts">
+              <a href="#solution-industries">
+                Explore by industry{" "}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a href="#solution-platform">
+                Plan your platform <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-16 px-6 bg-gradient-to-r from-[#0057FF] to-[#6464FF] text-white text-center">
-        <h2 className="text-3xl font-bold mb-4">Not Sure Where to Start?</h2>
-        <p className="text-white/80 mb-8 max-w-xl mx-auto">
-          Our commerce experts will help you identify the right solutions for your specific business needs.
-        </p>
-        <Link href="/contact-us">
-          <Button className="bg-white text-[#0057FF] hover:bg-white/90">
-            Talk to an Expert <ArrowRight className="w-4 h-4 ml-2" />
-          </Button>
-        </Link>
+      <section
+        id="solution-finder"
+        className="sh-finder"
+        aria-labelledby="solution-finder-title"
+      >
+        <div className="sh-container">
+          <div className="sh-section-heading">
+            <div>
+              <p className="sh-eyebrow">A practical place to begin</p>
+              <h2 id="solution-finder-title">
+                What comes next
+                <br />
+                for your business?
+              </h2>
+            </div>
+            <p>
+              Choose a goal to explore a suggested workflow and the capabilities
+              behind it. Use the questions to shape your own requirements.
+            </p>
+          </div>
+          <div className="sh-finder-layout">
+            <div className="sh-goals" aria-label="Choose a business goal">
+              {solutionJourneys.map((journey, index) => (
+                <button
+                  key={journey.id}
+                  id={`${instanceId}-goal-${journey.id}`}
+                  type="button"
+                  data-solution-id={journey.id}
+                  aria-pressed={selected.id === journey.id}
+                  aria-controls={resultId}
+                  onClick={() => setSelectedId(journey.id)}
+                >
+                  <span className="sh-goal-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{journey.label}</span>
+                  <ArrowRight size={17} aria-hidden="true" />
+                </button>
+              ))}
+              <p className="sh-finder-note">
+                More than one goal in mind? Start with one journey, then explore
+                the connections around it.
+              </p>
+            </div>
+            <section
+              className="sh-result"
+              id={resultId}
+              aria-labelledby={`${instanceId}-result-title`}
+            >
+              <p className="sr-only" role="status">
+                Showing the suggested starting point for {selected.label}.
+              </p>
+              <div className="sh-result-intro">
+                <p className="sh-eyebrow">Suggested starting point</p>
+                <h3 id={`${instanceId}-result-title`}>{selected.headline}</h3>
+                <p className="sh-result-description">{selected.description}</p>
+              </div>
+              <div className="sh-workflow">
+                <p className="sh-small-heading">An illustrative journey</p>
+                <ol>
+                  {selected.steps.map((step, index) => (
+                    <li key={step}>
+                      <span aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <p>{step}</p>
+                      {index < selected.steps.length - 1 && (
+                        <ArrowRight size={16} aria-hidden="true" />
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="sh-result-details">
+                <div className="sh-products">
+                  <h4 className="sh-small-heading">Capabilities to explore</h4>
+                  <ul>
+                    {selected.products.map(product => (
+                      <li key={product.href}>
+                        <Link href={product.href} className="sh-product-link">
+                          <span>
+                            <strong>{product.label}</strong>
+                            <span>{product.description}</span>
+                          </span>
+                          <ArrowUpRight size={18} aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <aside
+                  className="sh-considerations"
+                  aria-labelledby={`${instanceId}-questions`}
+                >
+                  <h4
+                    id={`${instanceId}-questions`}
+                    className="sh-small-heading"
+                  >
+                    Questions for your evaluation
+                  </h4>
+                  <ul>
+                    {selected.considerations.map(question => (
+                      <li key={question}>
+                        <Check size={15} aria-hidden="true" />
+                        <span>{question}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              </div>
+              <div className="sh-result-footer">
+                <Link href={selected.href} className="sh-button sh-button-blue">
+                  Explore this solution{" "}
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+                <span>Build from your requirements.</span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="solution-industries"
+        className="sh-industries"
+        aria-labelledby="solution-industries-title"
+      >
+        <div className="sh-container">
+          <div className="sh-section-heading">
+            <div>
+              <p className="sh-eyebrow">The detail depends on your category</p>
+              <h2 id="solution-industries-title">
+                Different products.
+                <br />
+                Different priorities.
+              </h2>
+            </div>
+            <p>
+              Collections, ingredients, freshness and specifications create
+              different demands. Explore the workflows that matter in your
+              industry.
+            </p>
+          </div>
+          <div className="sh-industry-grid">
+            {industries.links.map((industry, index) => (
+              <Link
+                key={industry.href}
+                href={industry.href}
+                className="sh-industry-link"
+              >
+                <span className="sh-industry-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{industry.label}</h3>
+                  <p>{industry.description}</p>
+                  <span className="sh-text-link">
+                    Explore the industry{" "}
+                    <ArrowUpRight size={17} aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="solution-platform"
+        className="sh-platform"
+        aria-labelledby="solution-platform-title"
+      >
+        <div className="sh-container sh-platform-layout">
+          <div className="sh-platform-intro">
+            <p className="sh-eyebrow">The foundation behind the experience</p>
+            <h2 id="solution-platform-title">
+              Make the
+              <br />
+              connections count.
+            </h2>
+            <p>
+              Bring the customer journey and your operating systems into the
+              same conversation. Plan the architecture, data handoffs and
+              implementation around the work.
+            </p>
+            <Link href="/architecture" className="sh-text-link">
+              Explore the architecture{" "}
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="sh-platform-links">
+            {platform.links.map(link => (
+              <Link key={link.href} href={link.href}>
+                <span>
+                  <h3>{link.label}</h3>
+                  <p>{link.description}</p>
+                </span>
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="sh-evaluation"
+        aria-labelledby="solution-evaluation-title"
+      >
+        <div className="sh-container sh-evaluation-layout">
+          <div>
+            <p className="sh-eyebrow">Turn exploration into a plan</p>
+            <h2 id="solution-evaluation-title">
+              Bring your real
+              <br />
+              workflows to the table.
+            </h2>
+            <p>
+              Define the scenarios, integrations and acceptance criteria that
+              matter to your teams. Then evaluate the platform against them.
+            </p>
+          </div>
+          <div className="sh-evaluation-actions">
+            <Link
+              href="/resources/commerce-platform-evaluation"
+              className="sh-button sh-button-blue"
+            >
+              Read the evaluation guide{" "}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+            <Link href="/contact-us" className="sh-text-link">
+              Talk through your requirements{" "}
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
       </section>
     </SiteLayout>
   );

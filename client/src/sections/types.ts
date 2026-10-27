@@ -3,20 +3,20 @@
  * Source of truth: SECTION_AUDIT.md (Figma file xpffRxSt7A07MhcYkngBMb)
  * All prop interfaces mirror the Figma component sets exactly.
  */
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 // ─── Shared primitives ────────────────────────────────────────────────────────
 export interface CtaButton {
   label: string;
   href?: string;
-  type?: 'primary' | 'secondary';
+  type?: "primary" | "secondary";
   onClick?: () => void;
 }
 
 // ─── Section 1 — RichIconSection ─────────────────────────────────────────────
 export interface RichIconSectionProps {
-  type?: 'stacked';
-  device?: 'desktop' | 'mobile';
+  type?: "stacked";
+  device?: "desktop" | "mobile";
   columnsPerRow?: 2 | 3;
   showTopPadding?: boolean;
   showBottomPadding?: boolean;
@@ -46,8 +46,8 @@ export interface RichIconSectionProps {
 
 // ─── Section 2 — SelectorTab ─────────────────────────────────────────────────
 export interface SelectorTabProps {
-  types?: 'default' | 'only-text' | 'only-icon';
-  device?: 'web' | 'mobile';
+  types?: "default" | "only-text" | "only-icon";
+  device?: "web" | "mobile";
   onDarkBg?: boolean;
   tabs: {
     id: string;
@@ -61,8 +61,8 @@ export interface SelectorTabProps {
 
 // ─── Section 3 — FullWidthText ───────────────────────────────────────────────
 export interface FullWidthTextProps {
-  alignment?: 'center' | 'left';
-  device?: 'desktop' | 'mobile';
+  alignment?: "center" | "left";
+  device?: "desktop" | "mobile";
   onDarkBg?: boolean;
   showLabel?: boolean;
   showSubtext?: boolean;
@@ -76,8 +76,8 @@ export interface FullWidthTextProps {
 
 // ─── Section 4 — FullWidthMedia ──────────────────────────────────────────────
 export interface FullWidthMediaProps {
-  type?: 'feature' | 'text' | 'cards';
-  device?: 'desktop' | 'mobile';
+  type?: "feature" | "text" | "cards";
+  device?: "desktop" | "mobile";
   showHeader?: boolean;
   showFeatures?: boolean;
   showBannerSupportText?: boolean;
@@ -97,7 +97,7 @@ export interface FullWidthMediaProps {
 
 // ─── Section 5 — Quote ───────────────────────────────────────────────────────
 export interface QuoteProps {
-  device?: 'desktop' | 'mobile';
+  device?: "desktop" | "mobile";
   showTopPadding?: boolean;
   showBottomPadding?: boolean;
   showSubtext?: boolean;
@@ -113,9 +113,9 @@ export interface QuoteProps {
 
 // ─── Section 6 — FiftyFifty ──────────────────────────────────────────────────
 export interface FiftyFiftyProps {
-  imagePosition?: 'left' | 'right';
-  breakpoint?: 'desktop' | 'mobile';
-  device?: 'desktop' | 'mobile';
+  imagePosition?: "left" | "right";
+  breakpoint?: "desktop" | "mobile";
+  device?: "desktop" | "mobile";
   showHeader?: boolean;
   showSectionTitle?: boolean;
   showSelectorTab?: boolean;
@@ -138,8 +138,8 @@ export interface FiftyFiftyProps {
 
 // ─── Section 7 — IndexFiftyFifty ─────────────────────────────────────────────
 export interface IndexFiftyFiftyProps {
-  device?: 'desktop' | 'mobile';
-  type?: 'stack' | 'wrap';
+  device?: "desktop" | "mobile";
+  type?: "stack" | "wrap";
   showHeader?: boolean;
   showTopPadding?: boolean;
   showBottomPadding?: boolean;
@@ -161,9 +161,9 @@ export interface IndexFiftyFiftyProps {
 
 // ─── Section 8 — Banner ──────────────────────────────────────────────────────
 export interface BannerProps {
-  imagePosition?: 'right' | 'bottom' | 'none';
-  textAlign?: 'left' | 'center';
-  device?: 'desktop' | 'mobile';
+  imagePosition?: "right" | "bottom" | "none";
+  textAlign?: "left" | "center";
+  device?: "desktop" | "mobile";
   bgColor?: string;
   showImage?: boolean;
   showPrimaryCta?: boolean;
@@ -182,8 +182,8 @@ export interface BannerProps {
 
 // ─── Section 9 — IconBanners ─────────────────────────────────────────────────
 export interface IconBannersProps {
-  property?: 'with-icons' | 'only-content' | 'with-pointers';
-  device?: 'desktop' | 'mobile';
+  property?: "with-icons" | "only-content" | "with-pointers";
+  device?: "desktop" | "mobile";
   showHeader?: boolean;
   showLabelAndButton?: boolean;
   showInlineLabel?: boolean;
@@ -207,8 +207,8 @@ export interface IconBannersProps {
 
 // ─── Section 10 — Accordion ──────────────────────────────────────────────────
 export interface AccordionProps {
-  device?: 'desktop' | 'mobile';
-  imagePosition?: 'left' | 'none';
+  device?: "desktop" | "mobile";
+  imagePosition?: "left" | "none";
   showHeader?: boolean;
   showSubsectionTitle?: boolean;
   showButton?: boolean;
@@ -231,8 +231,8 @@ export interface AccordionProps {
 
 // ─── Section 11 — FeatureSplitSection ────────────────────────────────────────
 export interface FeatureSplitSectionProps {
-  device?: 'desktop' | 'mobile';
-  imagePosition?: 'left' | 'none';
+  device?: "desktop" | "mobile";
+  imagePosition?: "left" | "none";
   onDarkBg?: boolean;
   showHeader?: boolean;
   showSubsectionTitle?: boolean;
@@ -261,9 +261,9 @@ export interface FeatureSplitSectionProps {
 
 // ─── Section 12 — Hero ───────────────────────────────────────────────────────
 export interface HeroProps {
-  breakpoint?: 'desktop' | 'mobile';
-  imagePosition?: 'left' | 'right';
-  titleSize?: 'heading-s' | 'heading-m';
+  breakpoint?: "desktop" | "mobile";
+  imagePosition?: "left" | "right";
+  titleSize?: "heading-s" | "heading-m";
   showLabel?: boolean;
   showSubtext?: boolean;
   showButton?: boolean;
@@ -286,8 +286,8 @@ export interface HeroProps {
 
 // ─── Section 13 — Bento ──────────────────────────────────────────────────────
 export interface BentoProps {
-  device?: 'desktop' | 'mobile';
-  grid?: 'assymetric-horizontal' | 'assymetric-vertical' | 'symmetric';
+  device?: "desktop" | "mobile";
+  grid?: "assymetric-horizontal" | "assymetric-vertical" | "symmetric";
   showHeader?: boolean;
   showTopPadding?: boolean;
   showBottomPadding?: boolean;
@@ -297,7 +297,7 @@ export interface BentoProps {
   primaryCta?: CtaButton;
   secondaryCta?: CtaButton;
   cards: {
-    imageSize?: 'wide' | 'square' | 'small' | 'portrait';
+    imageSize?: "wide" | "square" | "small" | "portrait";
     image?: string;
     subtitle: string;
     body: string;
@@ -307,9 +307,9 @@ export interface BentoProps {
 
 // ─── Section 14 — ProductCards ───────────────────────────────────────────────
 export interface ProductCardsProps {
-  breakpoint?: 'desktop' | 'mobile';
-  type?: 'stacked' | 'wrap';
-  grid?: '2-grid' | '3-grid';
+  breakpoint?: "desktop" | "mobile";
+  type?: "stacked" | "wrap";
+  grid?: "2-grid" | "3-grid";
   showHeader?: boolean;
   showSelectorTab?: boolean;
   showTopPadding?: boolean;
@@ -333,8 +333,8 @@ export interface ProductCardsProps {
 
 // ─── Section 15 — Metrics ────────────────────────────────────────────────────
 export interface MetricsProps {
-  device?: 'desktop' | 'mobile';
-  type?: 'full-bleed' | 'partial' | 'partial-banner';
+  device?: "desktop" | "mobile";
+  type?: "full-bleed" | "partial" | "partial-banner";
   heading?: string;
   subheading?: string;
   showHeader?: boolean;
@@ -357,10 +357,14 @@ export interface MetricsProps {
 }
 
 // ─── Section 16 — Footer ─────────────────────────────────────────────────────
-export type FooterLinkGroup = { heading?: string; title?: string; links: { label: string; href: string; external?: boolean }[] };
+export type FooterLinkGroup = {
+  heading?: string;
+  title?: string;
+  links: { label: string; href: string; external?: boolean }[];
+};
 
 export interface FooterProps {
-  device?: 'desktop' | 'mobile';
+  device?: "desktop" | "mobile";
   showTopPadding?: boolean;
   showBottomPadding?: boolean;
   logo?: { src: string; alt: string } | ReactNode;
@@ -388,11 +392,21 @@ export type NavItem = {
   description?: string;
   icon?: ReactNode;
   children?: NavItem[];
+  renderPanel?: (options: {
+    mobile: boolean;
+    onNavigate: () => void;
+  }) => ReactNode;
 };
 
 export interface NavigationProps {
-  device?: 'desktop' | 'mobile';
-  activeModule?: 'platform' | 'solutions' | 'resources' | 'developers' | 'edition' | null;
+  device?: "desktop" | "mobile";
+  activeModule?:
+    | "platform"
+    | "solutions"
+    | "resources"
+    | "developers"
+    | "edition"
+    | null;
   activeDomain?: string | null;
   logo?: { src: string; alt: string } | ReactNode;
   darkLogo?: ReactNode;
@@ -414,22 +428,23 @@ export interface NavigationProps {
 
 // ─── Section 18 — CaseStudyAndSuccessStories ─────────────────────────────────
 export interface CaseStudyCardItem {
+  editorial?: boolean; // A product example, not an attributed customer quotation.
   label?: string;
-  logo?: string;        // CDN URL for brand logo (white/transparent version for dark bg)
-  logoColor?: string;   // CDN URL for brand logo (color version for light bg)
-  logoHeight?: number;  // height in px for the logo image
+  logo?: string; // CDN URL for brand logo (white/transparent version for dark bg)
+  logoColor?: string; // CDN URL for brand logo (color version for light bg)
+  logoHeight?: number; // height in px for the logo image
   company?: string;
   industry?: string;
   quote: string;
-  metrics: { value: string; label: string; type?: 'profit' | 'loss' }[];
+  metrics: { value: string; label: string; type?: "profit" | "loss" }[];
 }
 
 // CaseStudyProps alias
 export type CaseStudyProps = CaseStudyAndSuccessStoriesProps;
 
 export interface CaseStudyAndSuccessStoriesProps {
-  device?: 'desktop' | 'mobile';
-  cardType?: 'case-study' | 'customer-stories';
+  device?: "desktop" | "mobile";
+  cardType?: "case-study" | "customer-stories";
   showHeader?: boolean;
   showTopPadding?: boolean;
   showBottomPadding?: boolean;
@@ -443,7 +458,7 @@ export interface CaseStudyAndSuccessStoriesProps {
 
 // ─── Section 19 — Comparison ─────────────────────────────────────────────────
 export interface ComparisonProps {
-  breakpoint?: 'desktop' | 'mobile';
+  breakpoint?: "desktop" | "mobile";
   columnCount?: 2 | 3 | 4;
   showLabel?: boolean;
   showSubtext?: boolean;
@@ -467,7 +482,7 @@ export interface ComparisonProps {
 
 // ─── Section 20 — FAQ ────────────────────────────────────────────────────────
 export interface FAQProps {
-  device?: 'desktop' | 'mobile';
+  device?: "desktop" | "mobile";
   showSubtext?: boolean;
   title: string;
   subtext?: string;
@@ -480,8 +495,8 @@ export interface FAQProps {
 
 // ─── Section 21 — ContactUs ──────────────────────────────────────────────────
 export interface ContactUsProps {
-  type?: 'trusted' | 'guided' | 'thankyou';
-  device?: 'desktop' | 'mobile';
+  type?: "trusted" | "guided" | "thankyou";
+  device?: "desktop" | "mobile";
   image?: string;
   partnerLogos?: string[];
   overlayTitle?: string;

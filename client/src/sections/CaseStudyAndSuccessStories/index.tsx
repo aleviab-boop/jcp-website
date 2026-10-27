@@ -407,6 +407,7 @@ export function CaseStudyAndSuccessStories({ device='desktop', cardType='case-st
 
 /* ── Card Content Sub-component ── */
 function FlipCardContent({ card, device, activeIdx, F }: { card: any; device: string; activeIdx: number; F: string }) {
+  const Statement = card.editorial ? 'p' : 'blockquote';
   const [contentKey, setContentKey] = useState(0);
   useEffect(() => { setContentKey(k => k + 1); }, [activeIdx]);
 
@@ -431,7 +432,7 @@ function FlipCardContent({ card, device, activeIdx, F }: { card: any; device: st
       ) : null}
 
       {/* Large quote mark with 3D flip drop */}
-      <div key={`qm-${contentKey}`} style={{
+      {!card.editorial && <div key={`qm-${contentKey}`} style={{
         fontSize: '4rem',
         lineHeight: 1,
         fontWeight: 700,
@@ -442,10 +443,10 @@ function FlipCardContent({ card, device, activeIdx, F }: { card: any; device: st
         filter: 'drop-shadow(0 0 10px rgba(245,169,32,0.5))',
         marginBottom: -12,
         animation: 'flipCardQuoteDrop 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards',
-      }}>"</div>
+      }}>"</div>}
 
       {/* Quote text with blur-slide */}
-      <blockquote key={`q-${contentKey}`} style={{
+      <Statement key={`q-${contentKey}`} style={{
         fontFamily:F,
         fontSize:device==='mobile'?'1.25rem':'clamp(1.5rem,2.5vw,2rem)',
         fontWeight:500,
@@ -454,7 +455,7 @@ function FlipCardContent({ card, device, activeIdx, F }: { card: any; device: st
         color:'#fff',
         margin:'0 0 32px',
         animation: 'flipCardQuoteSlide 0.8s cubic-bezier(0.16,1,0.3,1) 0.1s both',
-      }}>"{card.quote}"</blockquote>
+      }}>{card.editorial ? card.quote : `"${card.quote}"`}</Statement>
 
       {/* Author info */}
       {(card as any).author && (

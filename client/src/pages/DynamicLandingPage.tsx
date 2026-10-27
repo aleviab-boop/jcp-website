@@ -190,7 +190,7 @@ export default function DynamicLandingPage() {
   const heroGradient = gradientMap[(page.heroGradient as string) || "blue"] || gradientMap.blue;
 
   return (
-    <SiteLayout>
+    <SiteLayout relatedContent={{ title: page.title, description: page.heroSubtitle }}>
       {/* Hero Section */}
       <section className={`bg-gradient-to-br ${heroGradient} text-white py-16 md:py-24 relative overflow-hidden`}>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.08),transparent_60%)]" />

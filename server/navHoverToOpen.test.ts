@@ -7,7 +7,9 @@ const navSource = readFileSync(
   'utf-8'
 );
 
-describe('Navigation hover-to-open implementation', () => {
+const desktopNav = navSource.slice(navSource.indexOf('Desktop nav'), navSource.indexOf('CTA slot'));
+
+describe('Navigation disclosure opening and dismissal', () => {
   it('should have useRef and useCallback imports for timer management', () => {
     expect(navSource).toContain('useRef');
     expect(navSource).toContain('useCallback');
@@ -29,15 +31,12 @@ describe('Navigation hover-to-open implementation', () => {
     expect(navSource).toMatch(/setTimeout\(\(\)\s*=>\s*\{[^}]*setOpenLabel\(null\)/s);
   });
 
-  it('should have onMouseEnter on desktop nav buttons that opens dropdown', () => {
-    // The nav button should have onMouseEnter handler
-    expect(navSource).toMatch(/onMouseEnter=\{.*cancelCloseTimer/s);
-    // Should set openLabel on hover
-    expect(navSource).toMatch(/onMouseEnter=\{.*setOpenLabel\(item\.label\)/s);
+  it('should preserve an open dropdown on hover without opening another one', () => {
+    expect(desktopNav).toMatch(/onMouseEnter=\{\s*cancelCloseTimer\s*\}/);
   });
 
-  it('should have onMouseLeave on desktop nav buttons that starts close timer', () => {
-    expect(navSource).toMatch(/onMouseLeave=\{.*startCloseTimer/s);
+  it('should keep a clicked disclosure open when leaving its trigger', () => {
+    expect(desktopNav).not.toContain('onMouseLeave');
   });
 
   it('should have onMouseEnter on mega-menu panel that cancels close timer', () => {
@@ -51,19 +50,17 @@ describe('Navigation hover-to-open implementation', () => {
     expect(megaMenuSection).toContain('startCloseTimer');
   });
 
-  it('should reset activeDomain when switching between nav items on hover', () => {
-    // When hovering a different item, activeDomain should be reset to null
-    expect(navSource).toMatch(/onMouseEnter=\{.*setActiveDomain\(null\)/s);
+  it('should reset activeDomain when opening a disclosure by click', () => {
+    expect(desktopNav).toMatch(/onClick=\{[\s\S]*setActiveDomain\(null\);\s*setOpenLabel\(item\.label\)/);
   });
 
-  it('should still have click handlers as fallback for accessibility', () => {
-    // onClick should still exist on nav buttons
-    expect(navSource).toMatch(/onClick=\{.*setOpenLabel/s);
+  it('should open and close disclosures through click handlers', () => {
+    expect(desktopNav).toMatch(/onClick=\{[\s\S]*setOpenLabel\(null\)[\s\S]*setOpenLabel\(item\.label\)/);
   });
 
   it('should cleanup timer on unmount', () => {
     // Should have a cleanup effect
-    expect(navSource).toContain('return () => { cancelCloseTimer(); }');
+    expect(navSource).toMatch(/return\s*\(\)\s*=>\s*\{\s*cancelCloseTimer\(\);?\s*\}/);
   });
 
   it('should not have hover-to-open on mobile menu (mobile uses tap only)', () => {

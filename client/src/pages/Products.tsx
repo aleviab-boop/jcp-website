@@ -1,96 +1,253 @@
-import SiteLayout from "@/components/SiteLayout";
+import { useMemo, useState } from "react";
 import { Link } from "wouter";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, ShoppingCart, Store, Package, BarChart3, Zap, Globe, Layers, Megaphone, Code } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Search,
+  X,
+  BarChart3,
+  Layers,
+  Truck,
+  ShoppingBag,
+  Network,
+} from "lucide-react";
+import SiteLayout from "@/components/SiteLayout";
+import { portfolioHub } from "@/content/commerceResources";
 
-const products = [
+const icons = [BarChart3, Layers, Truck, ShoppingBag, Network];
+const stageName = (id: string, title: string) =>
+  id === "shared-capabilities" ? "Shared capabilities" : title;
+const foundationLinks = [
   {
-    category: "Commerce Core",
-    items: [
-      { icon: ShoppingCart, title: "eCommerce Platform", description: "End-to-end online commerce with catalog, cart, checkout, and payments.", href: "/ecommerce-solutions" },
-      { icon: Store, title: "In-Store Commerce", description: "Smart POS, endless aisle, and unified in-store experiences.", href: "/in-store-commerce" },
-      { icon: Package, title: "Order Management", description: "Intelligent order routing and fulfillment orchestration.", href: "/order-management-system" },
-    ],
+    title: "Composable architecture",
+    href: "/platform/composable-commerce",
+    text: "Connect the capabilities your business needs.",
   },
   {
-    category: "Supply Chain",
-    items: [
-      { icon: Layers, title: "Warehouse Management", description: "AI-powered warehouse operations and inventory management.", href: "/warehouse-management" },
-      { icon: Package, title: "Transport Management", description: "End-to-end freight management and carrier integration.", href: "/transport-management" },
-      { icon: Globe, title: "Supply Chain & Logistics", description: "End-to-end supply chain visibility and optimization.", href: "/supply-chain-logistics" },
-    ],
+    title: "APIs & integrations",
+    href: "/modular-api",
+    text: "Plan the connections with your existing systems.",
   },
   {
-    category: "Growth & Marketing",
-    items: [
-      { icon: Megaphone, title: "Marketing & Promotions", description: "Targeted campaigns, loyalty programs, and cart recovery.", href: "/marketing-and-promotions" },
-      { icon: Zap, title: "AI for Commerce", description: "ML-powered recommendations, search, and pricing.", href: "/ai-for-commerce" },
-      { icon: BarChart3, title: "Analytics & Insights", description: "Real-time commerce analytics and business intelligence.", href: "/ai-for-commerce" },
-    ],
+    title: "Extensions",
+    href: "/extension-ecosystem",
+    text: "Extend the workflows around your commerce platform.",
   },
   {
-    category: "Platform",
-    items: [
-      { icon: Code, title: "Modular APIs", description: "Comprehensive REST and GraphQL APIs for custom integrations.", href: "/modular-api" },
-      { icon: Layers, title: "Extension Ecosystem", description: "100+ pre-built integrations and marketplace extensions.", href: "/extension-ecosystem" },
-      { icon: Globe, title: "Multi-Storefront", description: "Manage multiple brands and markets from one platform.", href: "/multi-storefront" },
-    ],
+    title: "Implementation services",
+    href: "/professional-services",
+    text: "Bring the rollout from requirements to operation.",
   },
 ];
 
 export default function Products() {
+  const [query, setQuery] = useState("");
+  const [stage, setStage] = useState("all");
+  const groups = useMemo(
+    () =>
+      portfolioHub.groups
+        .map(group => ({
+          ...group,
+          items: group.items.filter(
+            item =>
+              (stage === "all" || group.id === stage) &&
+              `${item.title} ${item.description} ${group.title}`
+                .toLowerCase()
+                .includes(query.trim().toLowerCase())
+          ),
+        }))
+        .filter(group => group.items.length),
+    [query, stage]
+  );
+  const count = groups.reduce((sum, group) => sum + group.items.length, 0);
+  const reset = () => {
+    setQuery("");
+    setStage("all");
+  };
+
   return (
-    <SiteLayout>
-      <section className="bg-gradient-to-br from-[#0057FF] via-[#0057FF]/90 to-[#0057FF]/20 text-white py-20 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">JioCommerce Products</h1>
-          <p className="text-xl text-white/70 max-w-2xl mx-auto">
-            A complete suite of commerce products for every aspect of modern retail—from storefront to supply chain.
-          </p>
+    <SiteLayout className="jcp-product-directory">
+      <section className="dir-hero">
+        <div className="dir-container dir-hero-grid">
+          <div>
+            <p className="dir-eyebrow">The JCP product directory</p>
+            <h1>
+              One portfolio.
+              <br />
+              <span>More possibilities.</span>
+            </h1>
+            <p className="dir-lead">
+              Find the tools behind your next retail move. From understanding
+              customers to creating products, running stores and connecting
+              operations.
+            </p>
+            <a className="dir-primary" href="#product-directory">
+              Find your product <ArrowRight size={18} aria-hidden="true" />
+            </a>
+          </div>
+          <nav className="dir-stage-map" aria-label="Explore portfolio stages">
+            {portfolioHub.groups.map((group, index) => {
+              const Icon = icons[index];
+              return (
+                <Link key={group.id} href={`/portfolio/${group.id}`}>
+                  <span className="dir-map-number">0{index + 1}</span>
+                  <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
+                  <div>
+                    <strong>{stageName(group.id, group.title)}</strong>
+                    <span>{group.description}</span>
+                  </div>
+                  <ArrowUpRight size={19} aria-hidden="true" />
+                </Link>
+              );
+            })}
+          </nav>
         </div>
       </section>
-
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-6xl mx-auto space-y-12">
-          {products.map((category) => (
-            <div key={category.category}>
-              <h2 className="text-xl font-bold mb-6 text-[#141414]">{category.category}</h2>
-              <div className="grid md:grid-cols-3 gap-6">
-                {category.items.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link key={item.title} href={item.href}>
-                      <Card className="h-full hover:shadow-lg transition-shadow cursor-pointer group">
-                        <CardContent className="p-6">
-                          <div className="w-10 h-10 rounded-lg bg-[#0057FF]/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                            <Icon className="w-5 h-5 text-[#0057FF]" />
-                          </div>
-                          <h3 className="font-semibold mb-2">{item.title}</h3>
-                          <p className="text-muted-foreground text-sm mb-4">{item.description}</p>
-                          <span className="text-sm font-medium text-[#0057FF] flex items-center gap-1">
-                            Learn more <ArrowRight className="w-3 h-3" />
-                          </span>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
+      <section
+        id="product-directory"
+        className="dir-directory dir-container"
+        aria-labelledby="directory-heading"
+      >
+        <div className="dir-toolbar-heading">
+          <div>
+            <p className="dir-eyebrow">Explore the full lineup</p>
+            <h2 id="directory-heading">Built around the work you do.</h2>
+          </div>
+          <Link href="/portfolio">
+            See how it all connects{" "}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="dir-search-wrap">
+          <Search size={21} aria-hidden="true" />
+          <label className="sr-only" htmlFor="product-search">
+            Search JCP products
+          </label>
+          <input
+            id="product-search"
+            type="search"
+            placeholder="Search products or capabilities"
+            value={query}
+            onChange={event => setQuery(event.target.value)}
+            aria-controls="product-results"
+          />
+          {query && (
+            <button
+              type="button"
+              aria-label="Clear product search"
+              onClick={() => setQuery("")}
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+        <div
+          className="dir-filters"
+          role="group"
+          aria-label="Filter products by retail stage"
+        >
+          <button
+            type="button"
+            aria-pressed={stage === "all"}
+            onClick={() => setStage("all")}
+          >
+            All products
+          </button>
+          {portfolioHub.groups.map(group => (
+            <button
+              type="button"
+              key={group.id}
+              aria-pressed={stage === group.id}
+              onClick={() => setStage(group.id)}
+            >
+              {stageName(group.id, group.title)}
+            </button>
           ))}
         </div>
-      </section>
-
-      <section className="py-16 px-6 bg-gradient-to-r from-[#0057FF] to-[#6464FF] text-white text-center">
-        <h2 className="text-3xl font-bold mb-4">See the Full Platform in Action</h2>
-        <p className="text-white/80 mb-8 max-w-xl mx-auto">
-          Get a personalized demo tailored to your specific commerce challenges.
+        <p className="dir-result-count" role="status" aria-live="polite">
+          {count} {count === 1 ? "product" : "products"}
+          {query.trim() ? ` matching “${query.trim()}”` : " to explore"}
         </p>
-        <Link href="/contact-us">
-          <Button className="bg-white text-[#0057FF] hover:bg-white/90">
-            Request a Demo <ArrowRight className="w-4 h-4 ml-2" />
-          </Button>
+        <div id="product-results">
+          {groups.map(group => (
+            <section
+              className="dir-group"
+              key={group.id}
+              aria-labelledby={`directory-${group.id}`}
+            >
+              <div className="dir-group-heading">
+                <div>
+                  <h3 id={`directory-${group.id}`}>
+                    {stageName(group.id, group.title)}
+                  </h3>
+                  <p>{group.description}</p>
+                </div>
+                <Link href={`/portfolio/${group.id}`}>
+                  Explore this stage <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="dir-product-grid">
+                {group.items.map(item => (
+                  <Link
+                    className="dir-product"
+                    key={item.title}
+                    href={item.href}
+                  >
+                    <div className="dir-product-top">
+                      <span>{stageName(group.id, group.title)}</span>
+                      <ArrowUpRight size={21} aria-hidden="true" />
+                    </div>
+                    <h4>{item.title}</h4>
+                    <p>{item.description}</p>
+                    <span className="dir-product-action">
+                      {item.linkLabel}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ))}
+          {!count && (
+            <div className="dir-empty">
+              <h3>No products match those filters.</h3>
+              <p>
+                Try a product name such as Horizon, or a capability such as
+                automation.
+              </p>
+              <button type="button" onClick={reset}>
+                Show all products <ArrowRight size={17} aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+      <section className="dir-foundations">
+        <div className="dir-container">
+          <p className="dir-eyebrow">Make the connections</p>
+          <h2>The foundation behind your portfolio.</h2>
+          <div className="dir-foundation-grid">
+            {foundationLinks.map(link => (
+              <Link key={link.href} href={link.href}>
+                <ArrowUpRight size={22} aria-hidden="true" />
+                <h3>{link.title}</h3>
+                <p>{link.text}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="dir-help dir-container">
+        <div>
+          <p className="dir-eyebrow">Start with your business</p>
+          <h2>Find the right combination.</h2>
+          <p>
+            Explore a workflow with our team and connect the products that fit
+            your operation.
+          </p>
+        </div>
+        <Link className="dir-primary" href="/contact-us">
+          Talk to our team <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </section>
     </SiteLayout>

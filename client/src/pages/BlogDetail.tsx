@@ -312,7 +312,7 @@ export default function BlogDetail() {
   }
 
   return (
-    <SiteLayout>
+    <SiteLayout relatedContent={{ title: post.title, description: post.excerpt }}>
       {/* ── Hero Header (WooCommerce-style: white bg, generous spacing) ──── */}
       <section className="bg-white pt-28 pb-10 md:pt-36 md:pb-14">
         <div className="max-w-[720px] mx-auto px-6">

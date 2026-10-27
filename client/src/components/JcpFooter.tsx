@@ -19,6 +19,7 @@ const LINK_GROUPS: FooterLinkGroup[] = [
   {
     title: "Products",
     links: [
+      { label: "Full JCP Portfolio", href: "/portfolio" },
       { label: "E-Commerce Solutions", href: "/ecommerce-solutions" },
       { label: "In-Store Commerce", href: "/in-store-commerce" },
       { label: "OmniPOS", href: "/omni-pos" },
@@ -45,6 +46,7 @@ const LINK_GROUPS: FooterLinkGroup[] = [
   {
     title: "Resources",
     links: [
+      { label: "Buyer Guides & Industries", href: "/resources" },
       { label: "Blog", href: "/blog" },
       { label: "Case Studies", href: "/case-studies" },
       { label: "Update Log", href: "/update-log" },
@@ -72,7 +74,7 @@ export default function JcpFooter() {
   return (
     <Footer
       logo={<JcpIconLogo />}
-      tagline="The enterprise commerce platform powering India's fastest-growing retail brands. AI-driven, omnichannel, and built for scale."
+      tagline="Connect storefronts, stores, orders and retail operations with JCP commerce software, AI and automation."
       linkGroups={LINK_GROUPS}
       legalLinks={[
         { label: "Privacy Policy", href: "/privacy-policy" },

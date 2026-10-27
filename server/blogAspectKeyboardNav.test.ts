@@ -42,9 +42,9 @@ describe('Blog tile aspect ratio improvements', () => {
 });
 
 describe('Keyboard navigation for navbar dropdowns', () => {
-  it('should have navButtonsRef for tracking nav button elements', () => {
+  it('should track both disclosure buttons and direct navigation links', () => {
     expect(navSrc).toContain('navButtonsRef');
-    expect(navSrc).toContain('useRef<(HTMLButtonElement | null)[]>([])');
+    expect(navSrc).toMatch(/useRef<\s*\(HTMLButtonElement\s*\|\s*HTMLAnchorElement\s*\|\s*null\)\[\]\s*>\(\[\]\)/);
   });
 
   it('should have megaMenuRef for the dropdown panel', () => {
@@ -56,23 +56,25 @@ describe('Keyboard navigation for navbar dropdowns', () => {
   });
 
   it('should handle ArrowRight key to move to next nav item', () => {
-    expect(navSrc).toContain("case 'ArrowRight'");
+    expect(navSrc).toMatch(/case\s+["']ArrowRight["']\s*:/);
     expect(navSrc).toMatch(/ArrowRight.*nextIndex.*focus/s);
   });
 
   it('should handle ArrowLeft key to move to previous nav item', () => {
-    expect(navSrc).toContain("case 'ArrowLeft'");
+    expect(navSrc).toMatch(/case\s+["']ArrowLeft["']\s*:/);
     expect(navSrc).toMatch(/ArrowLeft.*prevIndex.*focus/s);
   });
 
-  it('should handle ArrowDown/Enter/Space to open dropdown', () => {
-    expect(navSrc).toContain("case 'ArrowDown'");
-    expect(navSrc).toContain("case 'Enter'");
-    expect(navSrc).toContain("case ' '");
+  it('should use ArrowDown to focus the dropdown and native button activation for Enter/Space', () => {
+    const topLevelHandler = navSrc.slice(navSrc.indexOf('const handleNavKeyDown'), navSrc.indexOf('const handleMegaMenuKeyDown'));
+    expect(navSrc).toMatch(/case\s+["']ArrowDown["']\s*:/);
+    expect(topLevelHandler).not.toMatch(/case\s+["']Enter["']\s*:/);
+    expect(topLevelHandler).not.toMatch(/case\s+["'] ["']\s*:/);
+    expect(navSrc).toMatch(/<button\b[^>]*type="button"/);
   });
 
   it('should handle Escape key to close dropdown', () => {
-    expect(navSrc).toContain("case 'Escape'");
+    expect(navSrc).toMatch(/case\s+["']Escape["']\s*:/);
   });
 
   it('should have handleMegaMenuKeyDown for keyboard nav inside the dropdown', () => {
@@ -84,23 +86,25 @@ describe('Keyboard navigation for navbar dropdowns', () => {
     expect(navSrc).toMatch(/megaMenuRef\.current\?\.querySelector/);
   });
 
-  it('should have ARIA attributes on nav buttons', () => {
-    expect(navSrc).toContain('role="menuitem"');
-    expect(navSrc).toContain('aria-haspopup');
+  it('should expose disclosure controls and expanded state on nav buttons', () => {
+    expect(navSrc).toContain('aria-controls');
     expect(navSrc).toContain('aria-expanded');
+    expect(navSrc).not.toMatch(/role=["']menuitem["']/);
   });
 
-  it('should have role="menubar" on the nav element', () => {
-    expect(navSrc).toContain('role="menubar"');
+  it('should use a labelled navigation landmark rather than an application menubar', () => {
+    expect(navSrc).toMatch(/<nav\b[^>]*aria-label=["']Main navigation["']/);
+    expect(navSrc).not.toMatch(/role=["']menubar["']/);
   });
 
-  it('should have role="menu" on the mega-menu panel', () => {
-    expect(navSrc).toContain('role="menu"');
+  it('should expose the disclosure panel as a labelled region', () => {
+    expect(navSrc).toMatch(/role=["']region["']/);
     expect(navSrc).toContain('aria-label={`${openLabel} submenu`}');
+    expect(navSrc).not.toMatch(/role=["']menu["']/);
   });
 
   it('should bind onKeyDown to nav buttons', () => {
-    expect(navSrc).toContain('onKeyDown={(e) => handleNavKeyDown(e, index, item)}');
+    expect(navSrc).toMatch(/onKeyDown=\{\s*\(?e\)?\s*=>\s*handleNavKeyDown\(e,\s*index,\s*item\)\s*\}/);
   });
 
   it('should bind onKeyDown to mega-menu panel', () => {
@@ -109,13 +113,13 @@ describe('Keyboard navigation for navbar dropdowns', () => {
 
   it('should support ArrowUp/ArrowDown inside mega-menu to cycle through focusable items', () => {
     // The mega-menu handler should query focusable elements
-    expect(navSrc).toMatch(/megaMenuRef\.current\?\.querySelectorAll.*a\[href\].*button/);
+    expect(navSrc).toMatch(/megaMenuRef\.current\?\.querySelectorAll(?:<[^>]+>)?\(\s*["']a\[href\],\s*button/);
   });
 
   it('should support ArrowLeft/ArrowRight inside mega-menu to switch between dropdowns', () => {
     // The mega-menu handler should handle left/right to switch top-level items
     const megaMenuHandler = navSrc.substring(navSrc.indexOf('handleMegaMenuKeyDown'));
-    expect(megaMenuHandler).toContain("'ArrowRight'");
-    expect(megaMenuHandler).toContain("'ArrowLeft'");
+    expect(megaMenuHandler).toMatch(/["']ArrowRight["']/);
+    expect(megaMenuHandler).toMatch(/["']ArrowLeft["']/);
   });
 });

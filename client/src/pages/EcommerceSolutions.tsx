@@ -16,13 +16,13 @@ export default function EcommerceSolutions() {
     <SiteLayout>
       {/* ─── Hero ─── */}
       <Hero
-        label="India's Leading eCommerce Platform"
-        title="Build, Launch & Scale"
+        label="Ecommerce platform"
+        title="Connect Your Catalog to"
         accentText="Your Online Store"
-        subtext="One of the best unified commerce platforms powering India's largest retail brands. From storefront design to checkout optimization, Jio Commerce Platform delivers everything you need to sell online — faster, smarter, and at scale."
+        subtext="JCP connects storefronts, product catalogs, carts, checkout and payments with order operations. Build an online shopping journey around your brand, then manage fulfillment through the same commerce platform."
         cta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "Explore Pricing", href: "/pricing" }}
-        trustBadges={["100+ Enterprise Brands", "50M+ Monthly Transactions", "99.9% Uptime Guarantee"]}
+        trustBadges={["Storefront & Catalog", "Cart & Checkout", "Payments & Orders"]}
         imageUrl={IMAGES.hero}
         imagePosition="right"
       />
@@ -32,10 +32,10 @@ export default function EcommerceSolutions() {
         type="full-bleed"
         title="Built Into Every Store"
         metrics={[
-          { value: "99.9%", bodyCopy: "Platform Uptime SLA", showProfit: true },
-          { value: "15%", bodyCopy: "Higher Conversion Rate", showProfit: true },
-          { value: "<200ms", bodyCopy: "Average Page Load", showProfit: true },
-          { value: "50M+", bodyCopy: "Monthly Transactions Processed", showProfit: true },
+          { value: "Catalog", bodyCopy: "Organize products and variants" },
+          { value: "Storefront", bodyCopy: "Build the shopping experience" },
+          { value: "Checkout", bodyCopy: "Connect cart and payment flows" },
+          { value: "Orders", bodyCopy: "Coordinate fulfillment" },
         ]}
       />
 
@@ -44,14 +44,14 @@ export default function EcommerceSolutions() {
         imagePosition="right"
         label="Storefront Builder"
         title="Design your store exactly the way you envision it"
-        subtext="Choose from 200+ professionally designed themes or build completely custom with headless APIs. Jio Commerce Platform gives you the creative freedom to bring your brand to life — no coding required."
+        subtext="Start with a storefront theme or use headless APIs for a custom experience. Organize product discovery, merchandising and checkout around your brand and implementation needs."
         image={IMAGES.storefront}
         showPointer
         pointers={[
-          { title: "200+ Premium Themes", subtext: "Start with a professionally designed template and customize every element to match your brand identity." },
+          { title: "Storefront Themes", subtext: "Start with a professionally designed template and customize every element to match your brand identity." },
           { title: "Drag-and-Drop Visual Editor", subtext: "Add sections, rearrange layouts, and preview changes in real-time without touching a single line of code." },
-          { title: "AI-Powered Design Generation", subtext: "Describe your vision in plain language and let AI generate custom content blocks, banners, and page layouts instantly." },
-          { title: "Mobile-Optimized by Default", subtext: "Every theme is responsive and optimized for mobile-first shopping experiences across all devices." },
+          { title: "Content and Merchandising", subtext: "Prepare product content and merchandising assets for review before publishing them to your storefront." },
+          { title: "Responsive Storefront Layouts", subtext: "Review responsive layouts on the phones, tablets and desktop devices used by your customers." },
         ]}
         primaryCta={{ label: "Explore Themes", href: "/contact-us" }}
       />
@@ -60,15 +60,15 @@ export default function EcommerceSolutions() {
       <FiftyFifty
         imagePosition="left"
         label="AI-Powered Search"
-        title="Help shoppers find exactly what they want — instantly"
-        subtext="Our leading AI search engine understands natural language queries, visual similarity, and shopper intent. It learns from every interaction to deliver increasingly relevant results that drive conversions."
+        title="Help Shoppers Discover Relevant Products"
+        subtext="Use AI search and recommendations to connect shopper intent with your catalog. Review product relevance alongside availability, merchandising priorities and customer needs."
         image={IMAGES.aiSearch}
         showPointer
         pointers={[
           { title: "Semantic Understanding", subtext: "Goes beyond keyword matching — understands context, synonyms, and shopper intent to surface the most relevant products." },
           { title: "Visual Search", subtext: "Let customers upload a photo and find visually similar products in your catalog instantly using computer vision." },
           { title: "Personalized Ranking", subtext: "Results are dynamically reordered based on each shopper's browsing history, preferences, and purchase patterns." },
-          { title: "Typo Tolerance & Autocomplete", subtext: "Smart suggestions and fuzzy matching ensure shoppers always find what they need, even with misspellings." },
+          { title: "Typo Tolerance & Autocomplete", subtext: "Autocomplete and typo handling help shoppers refine their searches and discover relevant catalog items." },
         ]}
         primaryCta={{ label: "See AI Search in Action", href: "/contact-us" }}
       />
@@ -77,15 +77,15 @@ export default function EcommerceSolutions() {
       <FiftyFifty
         imagePosition="right"
         label="Checkout Optimization"
-        title="The highest-converting checkout in Indian eCommerce"
-        subtext="Our checkout flow is engineered to convert. With one-page checkout, express payment options, and intelligent address autofill, brands using Jio Commerce Platform see up to 15% higher conversion rates compared to industry averages."
+        title="Connect Cart, Checkout and Payments"
+        subtext="Bring cart review, customer details and payment selection into a connected checkout flow. Configure the journey for your storefront and test the payment methods enabled for your business."
         image={IMAGES.checkout}
         showPointer
         pointers={[
           { title: "One-Page Express Checkout", subtext: "Reduce friction with a streamlined single-page flow that adapts to returning customers with saved preferences." },
-          { title: "50+ Payment Methods", subtext: "UPI, credit/debit cards, net banking, wallets, BNPL, EMI options, and international gateways — all from one integration." },
-          { title: "Smart Address Autofill", subtext: "Pincode-based city/state detection, saved addresses, and Google Maps integration for faster form completion." },
-          { title: "Cart Recovery Intelligence", subtext: "Automated abandoned cart workflows with personalized reminders via email, SMS, WhatsApp, and push notifications." },
+          { title: "Payment Configuration", subtext: "Configure the payment methods and providers agreed for your deployment, and test success, failure and refund flows." },
+          { title: "Smart Address Autofill", subtext: "Collect delivery addresses, check serviceability and let returning customers reuse saved details where enabled." },
+          { title: "Cart Recovery Intelligence", subtext: "Configure cart-recovery messages through the channels enabled for your deployment, with consent and eligibility rules applied." },
         ]}
         primaryCta={{ label: "Boost Your Conversions", href: "/contact-us" }}
       />
@@ -99,10 +99,10 @@ export default function EcommerceSolutions() {
         image={IMAGES.omnichannel}
         showPointer
         pointers={[
-          { title: "Unified Inventory Sync", subtext: "Real-time stock synchronization across all channels, warehouses, and fulfillment nodes — no overselling, ever." },
-          { title: "Centralized Order Management", subtext: "Every order from every channel flows into a single queue with intelligent routing and automated fulfillment." },
-          { title: "Social Commerce Integration", subtext: "Sell directly on Instagram, Facebook, WhatsApp, and other social platforms with native checkout experiences." },
-          { title: "Marketplace Connectors", subtext: "List and manage products on Amazon, Flipkart, Myntra, and 20+ marketplaces from one catalog." },
+          { title: "Unified Inventory Sync", subtext: "Share availability across connected channels and fulfillment locations, with reconciliation for failed or delayed updates." },
+          { title: "Centralized Order Management", subtext: "Bring orders from connected channels into a shared queue, with routing rules and fulfillment responsibilities defined." },
+          { title: "Social Commerce Integration", subtext: "Connect supported sales channels to catalog and order workflows; confirm each channel’s setup and checkout requirements." },
+          { title: "Marketplace Connectors", subtext: "Map product information to connected marketplaces and review their category, content and availability requirements." },
         ]}
         primaryCta={{ label: "Explore Channels", href: "/contact-us" }}
       />
@@ -112,14 +112,14 @@ export default function EcommerceSolutions() {
         imagePosition="right"
         label="Commerce Analytics"
         title="Data-driven decisions that accelerate growth"
-        subtext="Get a complete picture of your business performance with real-time analytics that cover every aspect of your commerce operations — from traffic sources to customer lifetime value."
+        subtext="Review orders, revenue and product performance across connected commerce workflows. Agree the events and reporting definitions that your team needs before launch."
         image={IMAGES.analytics}
         showPointer
         pointers={[
           { title: "Real-Time Sales Dashboard", subtext: "Monitor revenue, orders, AOV, and conversion rates as they happen — across all channels simultaneously." },
-          { title: "Customer Behavior Insights", subtext: "Understand how shoppers browse, search, and buy with heatmaps, session recordings, and funnel analysis." },
-          { title: "Marketing Attribution", subtext: "Track ROI across paid ads, organic search, social media, email, and affiliate channels with multi-touch attribution." },
-          { title: "Predictive Analytics", subtext: "AI-powered forecasting for demand planning, inventory optimization, and revenue projections." },
+          { title: "Customer Behavior Insights", subtext: "Review product views, searches and checkout events using the analytics tools configured for your storefront." },
+          { title: "Marketing Attribution", subtext: "Connect campaign and order data using agreed tracking and attribution definitions; review gaps before comparing channel performance." },
+          { title: "Predictive Analytics", subtext: "Use historical order and product data to inform demand and inventory planning." },
         ]}
         primaryCta={{ label: "See Analytics Demo", href: "/contact-us" }}
       />
@@ -129,14 +129,14 @@ export default function EcommerceSolutions() {
         imagePosition="left"
         label="Headless Commerce"
         title="Build any experience on any device — with full control"
-        subtext="For brands that demand complete creative freedom, our headless commerce APIs provide the most flexible foundation in the industry. Use any frontend framework, deploy on any infrastructure, and still leverage the full power of our commerce backend."
+        subtext="Separate the storefront experience from commerce services with headless APIs. Define the frontend, hosting and integration responsibilities around your catalog, cart, checkout and order workflows."
         image={IMAGES.headless}
         showPointer
         pointers={[
-          { title: "Battle-Tested APIs", subtext: "GraphQL and REST APIs serving millions of queries daily, deployed globally at the edge with no rate limits." },
-          { title: "Framework Agnostic", subtext: "Works with React, Next.js, Vue, Angular, Flutter, or any framework — pre-built SDKs for faster development." },
-          { title: "Commerce Components", subtext: "Pre-built cart, checkout, product display, and search components that work in any frontend stack." },
-          { title: "Global Edge Deployment", subtext: "CDN-optimized API responses with 300+ points of presence for sub-100ms response times worldwide." },
+          { title: "Commerce APIs", subtext: "Connect commerce workflows through documented APIs, with authentication, usage limits and error handling reviewed during implementation." },
+          { title: "Framework Agnostic", subtext: "Choose a frontend stack and validate its integration with the commerce APIs required for your shopping journey." },
+          { title: "Commerce Components", subtext: "Build product, cart and checkout experiences against shared commerce services." },
+          { title: "Delivery and Performance Planning", subtext: "Plan caching, asset delivery and performance testing for your expected traffic and customer regions." },
         ]}
         primaryCta={{ label: "View API Documentation", href: "/modular-api" }}
       />
@@ -144,8 +144,8 @@ export default function EcommerceSolutions() {
       {/* ─── How It Works ─── */}
       <IndexFiftyFifty
         label="How It Works"
-        title="From zero to live store in weeks, not months"
-        subtext="Our guided onboarding and pre-built commerce infrastructure means you can launch faster than any other enterprise platform — without sacrificing flexibility or scalability."
+        title="Plan Your Storefront Launch"
+        subtext="Scope catalog readiness, storefront design, payments and fulfillment together. Validate the complete order journey before opening the store to customers."
         sections={[
           {
             id: "design",
@@ -153,7 +153,7 @@ export default function EcommerceSolutions() {
             image: IMAGES.storefront,
             sectionTitle: "Design Your Storefront",
             pointers: [
-              { title: "Choose a theme or go headless", subtext: "Pick from 200+ themes or use our APIs to build a fully custom frontend with your preferred stack." },
+              { title: "Choose a theme or go headless", subtext: "Select a theme or build a custom frontend against the commerce APIs." },
               { title: "Customize with visual editor", subtext: "Drag-and-drop sections, change colors, fonts, and layouts without any code." },
             ],
             cta: { label: "View Themes", href: "/contact-us" },
@@ -164,8 +164,8 @@ export default function EcommerceSolutions() {
             image: IMAGES.aiSearch,
             sectionTitle: "Set Up Your Catalog",
             pointers: [
-              { title: "Bulk import products", subtext: "Import millions of SKUs via CSV, API, or direct integrations with existing ERP/PIM systems." },
-              { title: "AI-powered enrichment", subtext: "Auto-generate product descriptions, tags, and SEO metadata using built-in AI." },
+              { title: "Bulk import products", subtext: "Map and import product records from files or connected product systems, then validate required fields and variants." },
+              { title: "AI-powered enrichment", subtext: "Prepare descriptions, attributes and metadata, with review before publication." },
             ],
             cta: { label: "Learn About Catalog", href: "/catalog-management" },
           },
@@ -175,7 +175,7 @@ export default function EcommerceSolutions() {
             image: IMAGES.checkout,
             sectionTitle: "Configure Payments & Shipping",
             pointers: [
-              { title: "One-click payment setup", subtext: "Activate UPI, cards, wallets, BNPL, and international gateways in minutes." },
+              { title: "Validate Payment Setup", subtext: "Configure agreed payment providers and test their checkout, failure and refund responses." },
               { title: "Smart shipping rules", subtext: "Set zone-based rates, free shipping thresholds, and real-time carrier integrations." },
             ],
             cta: { label: "Payment Options", href: "/contact-us" },
@@ -186,8 +186,8 @@ export default function EcommerceSolutions() {
             image: IMAGES.analytics,
             sectionTitle: "Launch & Scale",
             pointers: [
-              { title: "Go live with confidence", subtext: "Pre-launch checklist, load testing, and 24/7 monitoring ensure a smooth launch day." },
-              { title: "Scale without limits", subtext: "Auto-scaling infrastructure handles flash sales, seasonal spikes, and rapid growth effortlessly." },
+              { title: "Go live with confidence", subtext: "Complete a launch checklist covering checkout, orders, fulfillment, monitoring and support ownership." },
+              { title: "Plan for Peak Demand", subtext: "Validate capacity and operational readiness against expected traffic and order volumes before peak events." },
             ],
             cta: { label: "Get Started", href: "/contact-us" },
           },
@@ -197,14 +197,14 @@ export default function EcommerceSolutions() {
       {/* ─── Additional Capabilities Bento ─── */}
       <Bento
         label="More Built-In"
-        title="Enterprise capabilities that come standard"
-        subtext="No plugins to install, no third-party integrations to maintain. Every feature is built-in, tested, and optimized for performance."
+        title="Connect the Capabilities Your Store Needs"
+        subtext="Plan the storefront, catalog, inventory and order workflows together, including the integrations and configuration needed for your deployment."
         grid="assymetric-horizontal"
         cards={[
-          { imageSize: "wide", image: IMAGES.omnichannel, subtitle: "Multi-Market & Multi-Currency", body: "Sell globally with localized storefronts, multi-currency pricing, regional tax compliance, and language-specific content for every market." },
-          { imageSize: "square", subtitle: "SEO & Marketing Tools", body: "Built-in SEO optimization, meta tag management, structured data, sitemaps, and marketing automation tools that drive organic traffic." },
-          { imageSize: "small", subtitle: "Product Recommendations", body: "AI-driven personalized recommendations that increase average order value by up to 35% through cross-sell and upsell." },
-          { imageSize: "small", subtitle: "Enterprise Security", body: "PCI DSS Level 1 certified, SOC 2 compliant, with end-to-end encryption, DDoS protection, and automated fraud detection." },
+          { imageSize: "wide", image: IMAGES.omnichannel, subtitle: "Multi-Market & Multi-Currency", body: "Plan localized storefront content, pricing and payment requirements for each market you intend to serve." },
+          { imageSize: "square", subtitle: "SEO & Marketing Tools", body: "Manage clear product descriptions and metadata, and validate crawlability and analytics as part of your storefront launch." },
+          { imageSize: "small", subtitle: "Product Recommendations", body: "Use product recommendations to surface related items and relevant alternatives within the shopping journey." },
+          { imageSize: "small", subtitle: "Enterprise Security", body: "Review access controls, payment responsibilities and deployment security requirements with your implementation team." },
           { imageSize: "square", subtitle: "Inventory Management", body: "Real-time stock tracking across all locations, automated reorder points, and multi-warehouse support with intelligent allocation." },
           { imageSize: "wide", image: IMAGES.analytics, subtitle: "Order Management System", body: "Intelligent order routing, split shipment handling, fulfillment orchestration, and real-time tracking across all channels." },
         ]}
@@ -212,67 +212,67 @@ export default function EcommerceSolutions() {
 
       {/* ─── Comparison Table ─── */}
       <Comparison
-        label="Platform Comparison"
-        title="See how Jio Commerce Platform compares"
-        subtext="Leading enterprise brands choose Jio Commerce Platform for its unmatched combination of features, performance, and total cost of ownership."
+        label="Implementation checklist"
+        title="Plan Your Ecommerce Implementation"
+        subtext="Use this checklist to configure, test and review the workflow with your implementation team."
         columnCount={4}
         featureGroups={[
           {
             title: "Storefront & Design",
-            features: ["Visual drag-and-drop editor", "200+ premium themes", "Headless commerce APIs", "AI-powered design generation", "Mobile-first responsive design"],
+            features: ["Storefront layout", "Theme configuration", "Headless API integration", "Merchandising content", "Responsive shopping journey"],
           },
           {
             title: "Commerce Operations",
-            features: ["Unified order management", "Multi-warehouse fulfillment", "50+ payment gateways", "Automated tax calculation", "Real-time inventory sync"],
+            features: ["Order management", "Fulfillment locations", "Payment configuration", "Tax requirements", "Inventory availability"],
           },
           {
             title: "Growth & Scale",
-            features: ["AI-powered search & discovery", "Built-in SEO tools", "Marketing automation", "Multi-market & multi-currency", "Unlimited scalability"],
+            features: ["Search and discovery", "Product metadata", "Promotion rules", "Market requirements", "Peak-event readiness"],
           },
           {
             title: "Enterprise & Security",
-            features: ["PCI DSS Level 1 certified", "99.9% uptime SLA", "Dedicated account manager", "Custom integrations", "24/7 priority support"],
+            features: ["Access controls", "Service requirements", "Support ownership", "Integration mapping", "Launch monitoring"],
           },
         ]}
         columns={[
-          { name: "Jio Commerce", values: [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true] },
-          { name: "Shopify Plus", values: [true, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true, true, false, true, true] },
-          { name: "Magento", values: [false, true, true, false, true, true, true, false, true, true, true, true, false, true, false, false, true, false, true, false] },
+          { name: "Configure", values: [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true] },
+          { name: "Validate", values: [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true] },
+          { name: "Review", values: [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true] },
         ]}
         highlightColumn={0}
       />
 
       {/* ─── Customer Quote ─── */}
       <Quote
-        quote="Jio Commerce Platform helped us scale from 0 to 10 million monthly orders in under 18 months. The platform's reliability during peak sale events is unmatched — it simply never goes down."
+        quote="Start with a clear catalog, test the complete checkout journey, and agree how each order moves from payment to fulfillment."
         showPersonnel
         showDesignation
-        personName="Enterprise Client"
-        designation="VP Engineering, Leading Retail Platform"
+        personName="Illustrative workflow"
+        designation="Planning example — not a customer testimonial"
       />
 
       {/* ─── Use Cases ─── */}
       <ProductCards
         label="Built For Every Business"
-        title="One platform, endless possibilities"
+        title="Commerce Workflows for Your Business"
         subtext="Whether you're a D2C brand, enterprise retailer, or marketplace operator — Jio Commerce Platform adapts to your business model."
         grid="3-grid"
         cards={[
           {
             title: "Direct-to-Consumer Brands",
-            body: "Launch your branded storefront, build customer relationships, and own your data. Perfect for fashion, beauty, electronics, and lifestyle brands looking to scale.",
+            body: "Connect a branded storefront with product discovery, checkout and customer engagement workflows.",
             pointers: [{ text: "Custom branded storefronts" }, { text: "Customer loyalty programs" }, { text: "Subscription commerce" }, { text: "Social commerce integration" }],
             cta: { label: "Learn More", href: "/contact-us" },
           },
           {
             title: "Enterprise Retailers",
-            body: "Manage millions of SKUs, hundreds of stores, and complex fulfillment networks from a single platform. Built for the scale and complexity of India's largest retailers.",
+            body: "Coordinate product information, stores and fulfillment locations within a shared commerce operation.",
             pointers: [{ text: "Multi-brand management" }, { text: "Complex pricing rules" }, { text: "ERP & PIM integration" }, { text: "Role-based access control" }],
             cta: { label: "Enterprise Solutions", href: "/contact-us" },
           },
           {
             title: "Marketplace Operators",
-            body: "Build and operate your own marketplace with multi-vendor management, commission structures, and automated payouts — all on a proven, scalable infrastructure.",
+            body: "Plan seller onboarding, product information and order responsibilities for a marketplace business model.",
             pointers: [{ text: "Multi-vendor onboarding" }, { text: "Automated commission splits" }, { text: "Vendor analytics dashboard" }, { text: "Dispute resolution tools" }],
             cta: { label: "Marketplace Platform", href: "/contact-us" },
           },
@@ -281,38 +281,41 @@ export default function EcommerceSolutions() {
 
       {/* ─── Case Studies ─── */}
       <CaseStudyAndSuccessStories
-        label="Customer Success Stories"
-        title="Brands growing with Jio Commerce Platform"
+        label="Illustrative Retail Workflows"
+        title="Plan Around Your Retail Category"
         cardType="case-study"
         cards={[
           {
-            company: "JioMart",
+            company: "Grocery retail example",
+            editorial: true,
             industry: "Grocery & FMCG",
-            quote: "We scaled to 10M+ monthly orders with zero downtime during peak sale events. The platform's reliability is unmatched.",
+            quote: "Coordinate catalog availability, checkout and fulfillment for a grocery shopping journey.",
             metrics: [
-              { value: "10M+", label: "Monthly Orders" },
-              { value: "99.99%", label: "Uptime" },
-              { value: "3×", label: "Faster Checkout" },
+              { value: "Catalog", label: "Product availability" },
+              { value: "Checkout", label: "Checkout flow" },
+              { value: "Orders", label: "Fulfillment handoff" },
             ],
           },
           {
-            company: "Tira Beauty",
+            company: "Beauty retail example",
+            editorial: true,
             industry: "Beauty & Wellness",
-            quote: "Our conversion rate improved by 40% after switching to Jio Commerce Platform's optimized checkout and AI-powered recommendations.",
+            quote: "Connect product discovery, recommendations and checkout for a beauty storefront.",
             metrics: [
-              { value: "40%", label: "Higher Conversion" },
-              { value: "2×", label: "Revenue Growth" },
-              { value: "60%", label: "Faster Launch" },
+              { value: "Discovery", label: "Product discovery" },
+              { value: "Offers", label: "Promotion rules" },
+              { value: "Checkout", label: "Payment flow" },
             ],
           },
           {
-            company: "Ajio",
+            company: "Fashion retail example",
+            editorial: true,
             industry: "Fashion & Apparel",
-            quote: "Managing 5M+ SKUs across 200+ brands became effortless with the unified catalog and intelligent search capabilities.",
+            quote: "Organize fashion products, variants and category discovery across a shared catalog.",
             metrics: [
-              { value: "5M+", label: "SKUs Managed" },
-              { value: "200+", label: "Brands" },
-              { value: "50%", label: "Ops Cost Saved" },
+              { value: "Products", label: "Product records" },
+              { value: "Variants", label: "Variant structure" },
+              { value: "Search", label: "Catalog discovery" },
             ],
           },
         ]}
@@ -322,14 +325,14 @@ export default function EcommerceSolutions() {
       <FAQ
         title="Frequently Asked Questions"
         items={[
-          { question: "How quickly can I launch my online store with Jio Commerce Platform?", answer: "Most brands launch within 4-6 weeks using our pre-built templates and guided setup process. Complex enterprise implementations with custom integrations typically take 8-12 weeks with our dedicated professional services team. Our onboarding specialists work with you every step of the way." },
-          { question: "Can I migrate from my existing eCommerce platform?", answer: "Yes, we provide comprehensive migration tools and dedicated support for migrating from Shopify, Magento, WooCommerce, SAP Commerce, and other platforms. Your product catalog, customer data, order history, and SEO rankings are preserved during the migration with zero downtime." },
-          { question: "What payment gateways and methods are supported?", answer: "We support 50+ payment methods including all major UPI apps (GPay, PhonePe, Paytm), credit/debit cards (Visa, Mastercard, RuPay), net banking, digital wallets, Buy Now Pay Later (Zest, Simpl, LazyPay), EMI options, and international gateways (Stripe, PayPal). Multi-currency support is available for cross-border transactions." },
-          { question: "Is there a limit on the number of products or traffic?", answer: "No limits whatsoever. Our platform supports unlimited SKUs with efficient catalog management tools. We currently power stores with millions of products and handle 50M+ monthly transactions. The auto-scaling infrastructure ensures consistent performance regardless of traffic volume." },
-          { question: "Do you offer headless commerce capabilities?", answer: "Yes, our headless commerce APIs (both REST and GraphQL) allow you to build custom frontends using any technology stack — React, Next.js, Vue, Angular, Flutter, or native mobile. Pre-built SDKs and commerce components accelerate development while our backend handles all commerce logic." },
-          { question: "What kind of support is available?", answer: "All plans include 24/7 technical support via chat, email, and phone. Enterprise customers get a dedicated account manager, priority support queue, custom SLAs, and access to our professional services team for custom development and strategic consulting." },
-          { question: "How does Jio Commerce Platform handle peak traffic and flash sales?", answer: "Our infrastructure is built on auto-scaling cloud architecture with 300+ global CDN points of presence. During peak events, the platform automatically scales compute, database, and caching layers to handle 100x normal traffic without any manual intervention or performance degradation." },
-          { question: "Is the platform suitable for international selling?", answer: "Absolutely. Jio Commerce Platform supports multi-market selling with localized storefronts, multi-currency pricing, regional tax compliance, language-specific content, and international shipping integrations. You can manage all markets from a single dashboard." },
+          { question: "How quickly can I launch my online store with Jio Commerce Platform?", answer: "Launch timing depends on catalog readiness, design, payment onboarding and fulfillment integrations. Agree milestones after those dependencies are reviewed; test the complete shopping journey before launch." },
+          { question: "Can I migrate from my existing eCommerce platform?", answer: "Plan migration around product data, customers, orders, integrations and URL redirects. Validate what can be transferred from your current platform and rehearse the cutover before committing to a date." },
+          { question: "What payment gateways and methods are supported?", answer: "Payment options depend on the providers and markets enabled for your implementation. Review required methods and test authorization, failure, refund and reconciliation flows with the team." },
+          { question: "Is there a limit on the number of products or traffic?", answer: "Capacity should be scoped against catalog size, traffic and order volume. Review usage limits and peak-load requirements during solution design rather than assuming unlimited resources." },
+          { question: "Do you offer headless commerce capabilities?", answer: "Yes. JCP supports headless commerce through APIs so a custom storefront can use shared product, cart, checkout and order services. Confirm the API coverage needed for your frontend." },
+          { question: "What kind of support is available?", answer: "Agree onboarding, operational support, escalation paths and service commitments as part of your implementation scope and commercial terms." },
+          { question: "How does Jio Commerce Platform handle peak traffic and flash sales?", answer: "Plan expected demand, run load tests and review the readiness of payments, inventory and fulfillment systems. Peak-event preparation includes monitoring and operational escalation ownership." },
+          { question: "Is the platform suitable for international selling?", answer: "International launches require a market-specific review of catalog, currency, payment, tax, delivery and language requirements. Confirm the supported configuration for each target market." },
         ]}
       />
 
@@ -337,7 +340,7 @@ export default function EcommerceSolutions() {
       <Banner
         type="purple"
         title="Ready to Build Your Online Store?"
-        subtext="Join 100+ leading brands already growing with India's best eCommerce platform. Get a personalized demo and see how Jio Commerce Platform can transform your online business."
+        subtext="Discuss your catalog, checkout and fulfillment requirements in a guided JCP demo."
         cta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "View Pricing", href: "/pricing" }}
       />

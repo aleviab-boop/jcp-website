@@ -1,12 +1,20 @@
+// The production preload shim skips lazy CSS; keep these page-scoped styles in the root bundle.
+import "./pages/Portfolio.css";
+import "./pages/PortfolioSection.css";
+import "./pages/ProductDetail.css";
+import "./pages/ProductsDirectory.css";
+import "./pages/SolutionsHub.css";
+import "./components/PortfolioMegaMenu.css";
 import { trpc } from "@/lib/trpc";
-import { UNAUTHED_ERR_MSG } from '@shared/const';
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { UNAUTHED_ERR_MSG } from "@shared/const";
+import { QueryClient } from "@tanstack/react-query";
 import { httpBatchLink, TRPCClientError } from "@trpc/client";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import superjson from "superjson";
-import App from "./App";
+import { AppRoot } from "./AppRoot";
 import { getLoginUrl } from "./const";
 import "./index.css";
+import "./components/SiteAccessibility.css";
 
 const queryClient = new QueryClient();
 
@@ -52,10 +60,10 @@ const trpcClient = trpc.createClient({
   ],
 });
 
-createRoot(document.getElementById("root")!).render(
-  <trpc.Provider client={trpcClient} queryClient={queryClient}>
-    <QueryClientProvider client={queryClient}>
-      <App />
-    </QueryClientProvider>
-  </trpc.Provider>
-);
+const rootElement = document.getElementById("root")!;
+const app = <AppRoot queryClient={queryClient} trpcClient={trpcClient} />;
+if (rootElement.dataset.ssr === "true") {
+  hydrateRoot(rootElement, app);
+} else {
+  createRoot(rootElement).render(app);
+}

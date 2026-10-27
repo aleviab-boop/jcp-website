@@ -8,25 +8,25 @@ export default function InStoreCommerce() {
       {/* Hero Section */}
       <Hero
         label="In-Store Commerce"
-        title="India's Leading In-Store Commerce Platform for"
-        accentText="Future-Ready Retail"
-        subtext="Transform physical stores into intelligent retail hubs. JCP's in-store commerce suite powers smart checkout, clienteling, BOPIS, and endless aisle — delivering one of the best omnichannel experiences trusted by India's top retail brands."
+        title="Connect Store Operations with"
+        accentText="Digital Commerce"
+        subtext="JCP connects Smart POS, Scan & Go and Endless Aisle with catalog, inventory and order workflows. Give store teams the tools to assist shoppers, complete purchases and coordinate collection or delivery."
         cta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "Explore Features", href: "#smart-checkout" }}
-        trustBadges={["40% Faster Checkouts", "35% Higher Satisfaction", "25% Revenue Uplift"]}
+        trustBadges={["Smart POS", "Scan & Go", "Endless Aisle"]}
         imageUrl={heroImages["instore-commerce"]}
         imagePosition="right"
       />
 
       {/* Metrics Strip */}
       <Metrics
-        title="Proven Impact Across 500+ Stores"
-        subheading="Leading retailers trust JCP to deliver measurable results from day one."
+        title="Connected Store Workflows"
+        subheading="Bring checkout, product availability and order handling into the store team’s daily workflow."
         metrics={[
-          { value: "40%", bodyCopy: "Reduction in Checkout Time" },
-          { value: "35%", bodyCopy: "Increase in Customer Satisfaction" },
-          { value: "25%", bodyCopy: "Revenue Uplift per Store" },
-          { value: "99.9%", bodyCopy: "Uptime SLA Guarantee" },
+          { value: "Checkout", bodyCopy: "Assisted and self-service journeys" },
+          { value: "Catalog", bodyCopy: "Products beyond the store shelf" },
+          { value: "Pickup", bodyCopy: "Online-to-store order handoff" },
+          { value: "Inventory", bodyCopy: "Availability across locations" },
         ]}
       />
 
@@ -34,16 +34,16 @@ export default function InStoreCommerce() {
       <div id="smart-checkout">
         <FiftyFifty
           label="Smart Checkout"
-          title="One of the Best Self-Checkout Experiences in Indian Retail"
-          subtext="JCP's smart checkout eliminates long queues and transforms the payment experience. Customers scan items with their phone, review their cart on a touchscreen kiosk, and pay via UPI, card tap, or digital wallet — all in under 60 seconds."
+          title="Support Assisted and Self-Service Checkout"
+          subtext="Build checkout flows around scanning, cart review and payment. Validate the devices, supported payment methods and store procedures required for each rollout."
           image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-smart-checkout-YDBJUETskLsvg2v38XbtKc.webp"
           imagePosition="right"
           pointers={[
-            { title: "Scan-and-go with barcode, QR code, and RFID support" },
-            { title: "Self-checkout kiosks with UPI, card tap, and wallet payments" },
+            { title: "Scan & Go for product scanning and cart review" },
+            { title: "Self-service checkout with configured payment methods" },
             { title: "Mobile POS for queue-busting during peak hours" },
-            { title: "Real-time inventory validation prevents overselling" },
-            { title: "Offline-capable — transactions sync when connectivity resumes" }
+            { title: "Check product availability during the shopping journey" },
+            { title: "Define offline behavior and reconciliation for the selected POS setup" }
           ]}
         />
       </div>
@@ -51,15 +51,15 @@ export default function InStoreCommerce() {
       {/* BOPIS & Click-and-Collect */}
       <FiftyFifty
         label="BOPIS & Click-and-Collect"
-        title="Seamless Buy Online, Pick Up In Store — Leading the Omnichannel Shift"
-        subtext="JCP powers one of the most reliable BOPIS implementations in Indian retail. Customers place orders online and collect them at their nearest store within hours — not days."
+        title="Connect Online Orders with Store Collection"
+        subtext="Let customers choose collection from eligible stores. Coordinate availability, associate preparation and handover so the team can track each pickup order."
         image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-bopis-h4yEa5W8Me4ZjBARmvwQ7v.webp"
         imagePosition="left"
         pointers={[
           { title: "Real-time inventory visibility across all store locations" },
-          { title: "Automated ready-for-pickup notifications via SMS, WhatsApp, and push" },
-          { title: "In-app store navigation to the pickup counter" },
-          { title: "65% faster order preparation with associate pick-pack workflows" },
+          { title: "Ready-for-pickup updates through configured communication channels" },
+          { title: "Store and collection instructions for customers" },
+          { title: "Associate pick-and-pack workflows for collection orders" },
           { title: "Curbside pickup option for contactless collection" }
         ]}
       />
@@ -67,8 +67,8 @@ export default function InStoreCommerce() {
       {/* Mobile Store Associate / Clienteling */}
       <FiftyFifty
         label="Clienteling & Mobile Associate"
-        title="Empower Every Associate with AI-Driven Customer Intelligence"
-        subtext="JCP's mobile clienteling platform turns every store associate into a personal shopping expert. When a loyalty member enters the store, associates instantly see their purchase history, style preferences, and personalized recommendations."
+        title="Give Associates Product and Customer Context"
+        subtext="Help associates review customer preferences where consent and access allow, find relevant products and check availability across connected locations."
         image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-mobile-associate-Uhfa6xg5XbuNcQvoQRTNFJ.webp"
         imagePosition="right"
         pointers={[
@@ -83,7 +83,7 @@ export default function InStoreCommerce() {
       {/* Endless Aisle */}
       <FiftyFifty
         label="Endless Aisle"
-        title="Never Lose a Sale — Access Your Entire Catalog In-Store"
+        title="Bring the Wider Catalog onto the Store Floor"
         subtext="Physical stores are limited by shelf space, but customer expectations are not. JCP's Endless Aisle solution places your complete digital catalog inside every store through interactive kiosks and associate tablets."
         image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-endless-aisle-UavjX8T7aScq27XsD465Ms.webp"
         imagePosition="left"
@@ -92,7 +92,7 @@ export default function InStoreCommerce() {
           { title: "Ship-to-home and ship-to-store options for out-of-stock items" },
           { title: "Rich product detail pages with zoom, video, and size guides" },
           { title: "Cross-sell and upsell recommendations powered by AI" },
-          { title: "15% average recovery of otherwise lost sales" }
+          { title: "Offer alternatives when a requested item is unavailable locally" }
         ]}
       />
 
@@ -100,22 +100,22 @@ export default function InStoreCommerce() {
       <FiftyFifty
         label="Store Intelligence"
         title="Data-Driven Retail Operations with Real-Time Store Analytics"
-        subtext="JCP's store analytics platform provides one of the most comprehensive views into physical retail performance. Track foot traffic patterns with heatmaps, measure conversion rates by zone, and identify peak hours."
+        subtext="Review sales, orders and inventory activity across stores. Agree the operational measures and source systems needed to understand demand and staffing requirements."
         image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-analytics-ZwTF2phJ8Ss2kAnVQMRFNf.webp"
         imagePosition="right"
         pointers={[
-          { title: "Store floor heatmaps showing real-time customer movement" },
-          { title: "Zone-level conversion rate tracking and optimization" },
+          { title: "Store-level sales and order activity" },
+          { title: "Review product and category performance" },
           { title: "Associate performance leaderboards and coaching insights" },
-          { title: "Peak hour prediction for optimal staff scheduling" },
-          { title: "Integration with cameras, POS, and IoT sensors" }
+          { title: "Use transaction patterns to inform staff scheduling" },
+          { title: "Connect relevant POS and inventory data sources" }
         ]}
       />
 
       {/* How It Works */}
       <IndexFiftyFifty
         title="How JCP In-Store Commerce Works"
-        subtext="From pilot to full rollout in weeks — not months. Our modular approach lets you start with one capability and expand as you grow."
+        subtext="Start with a scoped pilot, validate store workflows and expand once the operating model is ready."
         sections={[
           {
             id: "assess",
@@ -129,21 +129,21 @@ export default function InStoreCommerce() {
             indexLabel: "02",
             image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-smart-checkout-YDBJUETskLsvg2v38XbtKc.webp",
             sectionTitle: "Configure & Integrate",
-            pointers: [{ title: "JCP connects with your existing POS, ERP, inventory, and CRM systems through pre-built connectors. No rip-and-replace — we layer intelligence on top of your current stack." }],
+            pointers: [{ title: "Map the required POS, inventory and customer-system integrations. Confirm supported interfaces, reconciliation and operational ownership before rollout." }],
           },
           {
             id: "pilot",
             indexLabel: "03",
             image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-bopis-h4yEa5W8Me4ZjBARmvwQ7v.webp",
             sectionTitle: "Pilot & Validate",
-            pointers: [{ title: "Launch in 2-3 flagship stores with full training and support. Measure KPIs against baseline metrics and refine the experience based on real customer and associate feedback." }],
+            pointers: [{ title: "Pilot in selected stores with staff training. Compare performance with the existing process and incorporate customer and associate feedback." }],
           },
           {
             id: "scale",
             indexLabel: "04",
             image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-analytics-ZwTF2phJ8Ss2kAnVQMRFNf.webp",
             sectionTitle: "Scale & Optimize",
-            pointers: [{ title: "Roll out across your entire store network with centralized management. AI continuously optimizes recommendations, layouts, and workflows based on performance data." }],
+            pointers: [{ title: "Expand to additional stores with centralized configuration, training and a review of local operating requirements." }],
           },
         ]}
       />
@@ -154,59 +154,48 @@ export default function InStoreCommerce() {
         title="Everything You Need for Modern Physical Retail"
         subtext="Beyond checkout and BOPIS — JCP delivers a comprehensive in-store commerce platform."
         cards={[
-          { subtitle: "Offline-First Architecture", body: "Process transactions, look up inventory, and serve customers even without internet. All data syncs automatically when connectivity resumes — zero revenue lost to outages." },
-          { subtitle: "Queue Management", body: "Virtual queuing, appointment scheduling, and real-time wait-time displays reduce perceived wait times by 50% and improve customer satisfaction scores." },
+          { subtitle: "Offline-First Architecture", body: "Document the transactions and data available offline, then test recovery and reconciliation before deploying to stores." },
+          { subtitle: "Queue Management", body: "Plan assisted and self-service checkout capacity around customer demand and store operations." },
           { subtitle: "Digital Signage", body: "Centrally manage in-store displays, promotional content, and pricing across all locations. Update messaging in real-time based on inventory levels and campaigns." },
           { subtitle: "Loyalty Integration", body: "Recognize loyalty members at checkout, apply personalized offers automatically, and track points earned and redeemed across online and offline channels." },
-          { subtitle: "Returns & Exchanges", body: "Process omnichannel returns at any store regardless of purchase channel. Automated refund routing and instant exchange capabilities keep customers happy." },
-          { subtitle: "Staff Scheduling", body: "AI-powered workforce management predicts traffic patterns and recommends optimal staffing levels by hour, reducing labor costs while maintaining service quality." },
+          { subtitle: "Returns & Exchanges", body: "Apply the return and exchange policies configured for eligible stores and sales channels, with appropriate refund and inventory handoffs." },
+          { subtitle: "Staff Scheduling", body: "Use store activity and service requirements to inform staffing plans and review workload across shifts." },
         ]}
       />
 
       {/* Comparison Table */}
       <Comparison
-        title="Why Leading Retailers Choose JCP Over Legacy POS"
+        title="Prepare Your In-Store Rollout"
         featureGroups={[
           {
             title: "In-Store Capabilities",
-            features: [
-              "Self-Checkout & Scan-and-Go",
-              "BOPIS with Real-Time Inventory",
-              "Mobile Clienteling with AI",
-              "Endless Aisle (Full Catalog In-Store)",
-              "Offline-First Architecture",
-              "Store Floor Heatmaps & Analytics",
-              "Omnichannel Returns at Any Store",
-              "Unified Online + Offline Inventory",
-              "AI-Powered Staff Scheduling",
-              "Implementation in Weeks (Not Months)",
-            ],
+            features: ["Scan & Go workflow", "Store pickup eligibility", "Associate product lookup", "Endless Aisle catalog", "Offline operating rules", "Store performance reporting", "Return and exchange policy", "Inventory reconciliation", "Staff training", "Pilot acceptance criteria"],
           },
         ]}
         columns={[
-          { name: "JCP", values: [true, true, true, true, true, true, true, true, true, true] },
-          { name: "Legacy POS", values: [false, false, false, false, false, false, true, false, false, false] },
+          { name: "Configure", values: [true, true, true, true, true, true, true, true, true, true] },
+          { name: "Validate", values: [true, true, true, true, true, true, true, true, true, true] },
         ]}
         highlightColumn={0}
       />
 
       {/* Quote / Testimonial */}
       <Quote
-        quote="JCP's in-store commerce platform transformed our 200+ stores into intelligent retail hubs. Checkout times dropped 40%, BOPIS adoption grew 3x in six months, and our associates now have the tools to deliver truly personalized experiences."
-        personName="VP of Retail Operations"
-        designation="Leading Fashion Retail Chain"
+        quote="A store pilot should test the full journey: find a product, check availability, complete payment and handle collection or returns."
+        personName="Illustrative workflow"
+        designation="Planning example — not a customer testimonial"
       />
 
       {/* FAQ */}
       <FAQ
         title="Frequently Asked Questions"
         items={[
-          { question: "What hardware is required for JCP in-store commerce?", answer: "JCP is device-agnostic and runs on standard tablets, smartphones, and browsers. No proprietary hardware is needed. We integrate with existing barcode scanners, receipt printers, payment terminals, and self-checkout kiosks from all major manufacturers." },
-          { question: "How does offline mode ensure zero revenue loss?", answer: "JCP's offline-first architecture stores all critical data locally on the device. When connectivity drops, transactions, inventory lookups, and customer interactions continue seamlessly. All data is encrypted and syncs automatically when the connection resumes — with conflict resolution built in." },
-          { question: "Can JCP integrate with our existing POS and ERP systems?", answer: "Yes. JCP offers pre-built connectors for all major POS systems (Oracle Retail, SAP, Microsoft Dynamics) and ERPs. Our API-first architecture also supports custom integrations for legacy systems, typically completed within 2-3 weeks during implementation." },
-          { question: "How quickly can we go live with in-store commerce?", answer: "A single-store pilot is typically live within 2-3 weeks including integration, configuration, and staff training. Multi-store rollouts are phased over 4-8 weeks depending on the number of locations and customization requirements." },
-          { question: "Is staff training included in the implementation?", answer: "Yes. JCP provides comprehensive onboarding including on-site training sessions, video tutorials, interactive guides, and ongoing support. Most associates achieve full productivity within 2-3 days. We also provide train-the-trainer programs for large-scale rollouts." },
-          { question: "How does JCP handle multi-store inventory visibility?", answer: "JCP maintains a real-time unified inventory view across all stores and warehouses. When a customer searches for a product, the system checks availability across your entire network and can facilitate store-to-store transfers, ship-from-store, or ship-to-store fulfillment." },
+          { question: "What hardware is required for JCP in-store commerce?", answer: "Review the intended checkout and associate workflows, then confirm compatible tablets, scanners, printers and payment devices. Test the chosen hardware before the store pilot." },
+          { question: "What should we validate for offline operation?", answer: "Confirm which transactions and data remain available without connectivity, how payments behave, and how records reconcile after recovery. Offline scope depends on the selected deployment." },
+          { question: "Can JCP integrate with our existing POS and ERP systems?", answer: "JCP uses an API-led integration approach. Review your existing POS and ERP interfaces, required data exchanges and ownership of inventory, payments and customer records." },
+          { question: "How quickly can we go live with in-store commerce?", answer: "A rollout plan depends on integrations, devices, store procedures and training. Agree a pilot scope and acceptance criteria before setting deployment dates." },
+          { question: "Is staff training included in the implementation?", answer: "Include associate training, operating guides and escalation ownership in the rollout plan. Validate everyday checkout, pickup and return scenarios during the pilot." },
+          { question: "How does JCP handle multi-store inventory visibility?", answer: "Connected inventory supports availability lookup across stores and warehouses. Define update ownership and the eligibility rules for reservation, collection and delivery." },
         ]}
       />
 
@@ -214,7 +203,7 @@ export default function InStoreCommerce() {
       <Banner
         type="purple"
         title="Ready to Transform Your Stores?"
-        subtext="Join India's leading retailers who trust JCP to power their in-store commerce. Schedule a personalized demo and see the platform in action."
+        subtext="Explore how JCP can connect your store checkout, catalog and order workflows in a tailored demo."
         cta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "Download Brochure", href: "/contact-us" }}
       />

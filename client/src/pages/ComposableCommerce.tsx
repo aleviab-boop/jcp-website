@@ -485,7 +485,7 @@ export default function ComposableCommerce() {
                   </Button>
                 </motion.div>
               </Link>
-              <Link href="/platform/modular-api">
+              <Link href="/modular-api">
                 <motion.div whileHover={{ scale: 1.06, y: -3 }} whileTap={{ scale: 0.96 }}>
                   <Button variant="outline" className="border-white/40 text-white hover:bg-white/10 font-semibold px-10 h-14 rounded-xl text-base">
                     Explore APIs <ChevronRight className="ml-2 w-5 h-5" />
