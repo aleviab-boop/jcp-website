@@ -39,11 +39,11 @@ export default function MarketingPromotions() {
       {/* ─── Hero ─── */}
       <Hero
         label="MARKETING & PROMOTIONS"
-        title="Reach every customer where they scroll, search, and shop"
-        subtext="India's most comprehensive omnichannel marketing platform for e-commerce. Run campaigns across social media, email, SMS, push notifications, and search — all from one unified dashboard with built-in AI optimization."
+        title="Connect Promotions to the Shopping Journey"
+        subtext="JCP connects promotion rules, loyalty, offer eligibility and cart recovery with your commerce workflow. Define who can receive an offer, where it applies and how its performance is reviewed."
         imageUrl={IMAGES.hero}
         imagePosition="right"
-        trustBadges={["Omnichannel Campaigns", "AI-Powered Targeting", "Real-Time Analytics", "Built for Indian Commerce"]}
+        trustBadges={["Promotion Rules", "Offer Eligibility", "Loyalty & Rewards", "Cart Recovery"]}
         primaryCta={{ label: "Launch Your First Campaign", href: "/contact-us" }}
         secondaryCta={{ label: "See Marketing Plans", href: "/pricing" }}
         background="light"
@@ -53,12 +53,12 @@ export default function MarketingPromotions() {
       <IconBanners
         property="with-icons"
         showHeader
-        title="Every channel. One platform."
+        title="Connect Campaigns to Commerce."
         subtext="Reach customers wherever they are — from social feeds to search results to their inbox."
         cards={[
-          { icon: <Share2 size={28} />, heading: "Social Commerce", body: "Sell directly on Instagram, Facebook, WhatsApp, and YouTube with shoppable posts and stories." },
-          { icon: <Mail size={28} />, heading: "Email & SMS", body: "Automated campaigns with AI-optimized send times, personalized content, and revenue tracking." },
-          { icon: <Search size={28} />, heading: "Search & SEO", body: "Get found on Google Shopping, organic search, and paid ads with built-in SEO tools." },
+          { icon: <Share2 size={28} />, heading: "Social Commerce", body: "Prepare product-led campaigns for the social channels in your marketing plan." },
+          { icon: <Mail size={28} />, heading: "Email & SMS", body: "Coordinate consented customer messages with relevant offers and campaign reporting." },
+          { icon: <Search size={28} />, heading: "Search & SEO", body: "Prepare clear product information and campaign destinations for search discovery." },
           { icon: <Bell size={28} />, heading: "Push & In-App", body: "Re-engage customers with timely push notifications, in-app messages, and browser alerts." },
         ]}
       />
@@ -69,12 +69,12 @@ export default function MarketingPromotions() {
         showHeader
         label="SOCIAL COMMERCE"
         title="Turn followers into customers"
-        subtext="Sell on India's most popular social platforms, build brand loyalty, and manage all your social commerce from JioCommerce."
+        subtext="Connect social campaign destinations with product information, availability and a clear path to checkout."
         image={IMAGES.socialCommerce}
         cards={[
-          { image: IMAGES.instagramShopping, heading: "Instagram Shopping", body: "Tag products in posts, stories, and reels. Let customers buy without leaving the app." },
-          { image: IMAGES.whatsappCommerce, heading: "WhatsApp Commerce", body: "Send catalogs, process orders, and provide support — all within India's favorite messaging app." },
-          { image: IMAGES.facebookStorefront, heading: "Facebook Shops", body: "Create a full storefront on Facebook with synchronized inventory and automated order management." },
+          { image: IMAGES.instagramShopping, heading: "Social Product Discovery", body: "Link product-led social content to the appropriate shopping destination, subject to each channel’s requirements." },
+          { image: IMAGES.whatsappCommerce, heading: "Messaging Journeys", body: "Plan product conversations, customer consent and order handoffs for supported messaging channels." },
+          { image: IMAGES.facebookStorefront, heading: "Connected Storefronts", body: "Keep the product information used in channel campaigns consistent with the storefront and order workflow." },
         ]}
       />
 
@@ -82,14 +82,14 @@ export default function MarketingPromotions() {
       <FiftyFifty
         imagePosition="right"
         label="UNIFIED SOCIAL DASHBOARD"
-        title="All your social channels in one place"
-        subtext="Manage product catalogs, track engagement, fulfill orders, and measure channel performance across every social platform from a single JioCommerce dashboard. No switching between apps."
+        title="Coordinate Product Data Across Campaign Channels"
+        subtext="Use shared product and order information to connect marketing campaigns with commerce operations. Confirm the integrations and reporting available for each channel."
         image={IMAGES.socialDashboard}
         showPointer
         pointers={[
-          { title: "One-click product sync", subtext: "Push your entire catalog to Instagram, Facebook, and WhatsApp simultaneously." },
-          { title: "Social-first creatives", subtext: "AI generates platform-optimized images and copy for each channel automatically." },
-          { title: "Unified inbox", subtext: "Reply to customer queries from all platforms in one conversation thread." },
+          { title: "Product Feed Mapping", subtext: "Map approved product records to the feeds and destinations used by your campaigns." },
+          { title: "Social-first creatives", subtext: "Prepare channel-specific images and copy, with brand and factual review before publication." },
+          { title: "Customer Conversation Handoffs", subtext: "Define how customer queries move from campaign channels to the team responsible for support." },
         ]}
         primaryCta={{ label: "Connect Your Channels", href: "/contact-us" }}
       />
@@ -100,12 +100,12 @@ export default function MarketingPromotions() {
         showHeader
         label="EMAIL & AUTOMATION"
         title="From browse to buy — automatically"
-        subtext="Set up intelligent automation workflows that nurture leads, recover abandoned carts, and drive repeat purchases without manual effort."
+        subtext="Define welcome, cart-recovery and repeat-purchase journeys using customer eligibility, consent and the communication channels in scope."
         image={IMAGES.emailAutomation}
         cards={[
-          { image: IMAGES.cartRecovery, heading: "Cart Recovery", body: "Automated multi-step sequences via email, SMS, and WhatsApp recover up to 45% of abandoned carts." },
+          { image: IMAGES.cartRecovery, heading: "Cart Recovery", body: "Follow up eligible abandoned carts through configured channels, with opt-out handling and clear offer rules." },
           { image: IMAGES.welcomeSeries, heading: "Welcome Series", body: "Convert first-time visitors into loyal customers with personalized onboarding journeys." },
-          { image: IMAGES.winbackCampaign, heading: "Win-Back Campaigns", body: "Re-engage dormant customers with AI-timed offers based on their purchase history and preferences." },
+          { image: IMAGES.winbackCampaign, heading: "Win-Back Campaigns", body: "Plan relevant offers for inactive customers using purchase context and agreed eligibility rules." },
         ]}
       />
 
@@ -114,13 +114,13 @@ export default function MarketingPromotions() {
         imagePosition="left"
         label="CAMPAIGN BUILDER"
         title="Build campaigns that convert, not just send"
-        subtext="Our drag-and-drop campaign builder lets you create multi-channel journeys in minutes — email, SMS, push, and in-app — with built-in A/B testing and real-time analytics."
+        subtext="Define campaign audiences, triggers, messages and offers before activation. Review the configured channels, testing approach and reporting with the team."
         image={IMAGES.campaignAutomation}
         showPointer
         pointers={[
           { title: "Drag-and-drop journey builder", subtext: "Design complex automation flows without writing a single line of code." },
-          { title: "AI-powered send-time optimization", subtext: "Messages delivered at the exact moment each customer is most likely to engage." },
-          { title: "Real-time revenue attribution", subtext: "Know exactly which campaigns are driving orders and revenue." },
+          { title: "Message Timing and Frequency", subtext: "Choose message timing and frequency, then evaluate engagement without assuming a guaranteed best send time." },
+          { title: "Real-time revenue attribution", subtext: "Connect campaign activity with order outcomes using an agreed attribution model." },
         ]}
         primaryCta={{ label: "Start a Campaign", href: "/contact-us" }}
       />
@@ -131,12 +131,12 @@ export default function MarketingPromotions() {
         showHeader
         label="SEARCH & DISCOVERY"
         title="Help customers find your products everywhere online"
-        subtext="Optimize your product listings for Google Shopping, organic search, and paid campaigns. Built-in SEO tools ensure your products rank higher and convert better."
+        subtext="Prepare descriptive product information, accurate metadata and relevant campaign destinations. Search visibility depends on content quality, crawlability and the systems serving each channel."
         image={IMAGES.seo}
         features={[
-          { title: "Google Shopping Sync", subtext: "Automatically push optimized product feeds to Google Merchant Center." },
-          { title: "SEO Auto-Optimization", subtext: "AI-generated meta titles, descriptions, and structured data for every product page." },
-          { title: "Paid Campaign Manager", subtext: "Create and manage Google Ads and Meta Ads directly from your JioCommerce dashboard." },
+          { title: "Product Feed Preparation", subtext: "Prepare product feeds and validate them against the requirements of the channels you use." },
+          { title: "Product Metadata Review", subtext: "Review product titles, descriptions and structured information for accuracy before publication." },
+          { title: "Campaign-to-Commerce Handoffs", subtext: "Connect campaign destinations, offer rules and measurement with the commerce journey." },
         ]}
         primaryCta={{ label: "Boost Your Visibility", href: "/contact-us" }}
       />
@@ -147,8 +147,8 @@ export default function MarketingPromotions() {
         grid="3-grid"
         showHeader
         label="PROMOTIONS ENGINE"
-        title="Every type of offer. One powerful engine."
-        subtext="From flash sales to loyalty rewards — create promotions that drive urgency, increase AOV, and keep customers coming back."
+        title="Configure Offers with Clear Eligibility Rules"
+        subtext="Set promotion conditions, usage limits and validity windows. Connect the offer to checkout and review its redemption behavior before activation."
         cards={[
           {
             title: "Discount Codes & Coupons",
@@ -182,67 +182,52 @@ export default function MarketingPromotions() {
         imagePosition="right"
         label="MARKETING ANALYTICS"
         title="Measure what matters. Optimize what works."
-        subtext="Full-funnel analytics with revenue attribution across every channel. Know exactly which campaigns, creatives, and audiences are driving your growth — and double down on what works."
+        subtext="Review campaign engagement, offer redemption and resulting orders using agreed measurement definitions. Identify gaps in tracking before drawing conclusions about performance."
         image={IMAGES.roiAnalytics}
         showPointer
         pointers={[
           { title: "Multi-touch attribution", subtext: "Understand the full customer journey across channels, not just last-click." },
           { title: "Real-time dashboards", subtext: "Live campaign performance with revenue, ROAS, and customer acquisition cost." },
-          { title: "AI recommendations", subtext: "Get actionable suggestions to improve underperforming campaigns automatically." },
+          { title: "AI recommendations", subtext: "Review campaign results and identify tests for audiences, messages and offer eligibility." },
         ]}
         primaryCta={{ label: "See Your Analytics", href: "/contact-us" }}
       />
 
       {/* ─── Testimonial (like Shopify's green/brand testimonial carousel) ─── */}
       <Quote
-        quote="JioCommerce Marketing helped us achieve a 3.5x ROAS within 90 days. The unified dashboard for email, SMS, and social campaigns saved our team 20 hours per week. Cart recovery alone added ₹12 lakhs in monthly revenue."
+        quote="A useful promotion has a clear audience, explicit eligibility rules and a checkout experience that applies the offer as intended."
         showPersonnel
         showDesignation
-        personName="Enterprise Client"
-        designation="Head of Growth, Leading E-Commerce Brand"
+        personName="Illustrative workflow"
+        designation="Planning example — not a customer testimonial"
       />
 
       {/* ─── Comparison Table ─── */}
       <Comparison
         showLabel
         showSubtext
-        label="WHY JIOCOMMERCE"
-        title="JioCommerce Marketing vs. alternatives"
-        subtext="See how our integrated marketing platform compares to standalone tools and basic e-commerce marketing."
+        label="Implementation checklist"
+        title="Plan Your Marketing Workflow"
+        subtext="Use this checklist to configure, test and review the workflow with your implementation team."
         columnCount={3}
         featureGroups={[
           {
             title: "Channels & Reach",
-            features: [
-              "Omnichannel campaigns (Email + SMS + Push + Social)",
-              "WhatsApp Commerce integration",
-              "Instagram & Facebook Shopping sync",
-              "Google Shopping & SEO tools",
-            ],
+            features: ["Channel and audience scope", "Messaging consent", "Product feed mapping", "Campaign destination review"],
           },
           {
             title: "Automation & AI",
-            features: [
-              "AI-powered send-time optimization",
-              "Automated cart recovery sequences",
-              "Predictive customer segmentation",
-              "AI-generated creatives & copy",
-            ],
+            features: ["Message scheduling", "Cart recovery eligibility", "Customer segments", "Content approval"],
           },
           {
             title: "Analytics & ROI",
-            features: [
-              "Multi-touch revenue attribution",
-              "Real-time campaign dashboards",
-              "Customer lifetime value tracking",
-              "A/B testing with auto-winner selection",
-            ],
+            features: ["Attribution definitions", "Campaign reporting", "Repeat-purchase analysis", "Test and review process"],
           },
         ]}
         columns={[
-          { name: "JioCommerce", values: [true, true, true, true, true, true, true, true, true, true, true, true] },
-          { name: "Standalone Tools", values: [false, false, true, false, true, true, false, false, false, true, false, false] },
-          { name: "Basic Platforms", values: [false, false, false, false, false, false, false, false, false, false, false, false] },
+          { name: "Configure", values: [true, true, true, true, true, true, true, true, true, true, true, true] },
+          { name: "Validate", values: [true, true, true, true, true, true, true, true, true, true, true, true] },
+          { name: "Review", values: [true, true, true, true, true, true, true, true, true, true, true, true] },
         ]}
         highlightColumn={0}
       />
@@ -253,36 +238,36 @@ export default function MarketingPromotions() {
         items={[
           {
             question: "What marketing channels does JioCommerce support?",
-            answer: "JioCommerce supports email, SMS, WhatsApp, push notifications, in-app messages, Instagram Shopping, Facebook Shops, Google Shopping, Google Ads, Meta Ads, and affiliate marketing — all managed from one unified dashboard.",
+            answer: "JCP connects promotions, loyalty and cart-recovery workflows with commerce. Review the messaging and acquisition channels needed for your deployment, including provider requirements and consent handling.",
             defaultOpen: true,
           },
           {
             question: "How does the AI-powered campaign optimization work?",
-            answer: "Our AI analyzes customer behavior patterns, purchase history, and engagement data to optimize send times, personalize content, segment audiences, and recommend budget allocation across channels for maximum ROAS.",
+            answer: "Use campaign and order data to review audiences, message timing and offer relevance. Agree how recommendations are evaluated and approved before changing live campaigns.",
           },
           {
             question: "Can I recover abandoned carts automatically?",
-            answer: "Yes. Our multi-step cart recovery system sends automated sequences via email, SMS, and WhatsApp with personalized product reminders, urgency triggers, and dynamic discount offers. Brands typically recover 35-45% of abandoned carts.",
+            answer: "Cart recovery follows eligible abandoned carts through configured communication channels. Define timing, consent, offer rules and exclusions, then measure results against a clear baseline.",
           },
           {
             question: "Is JioCommerce Marketing suitable for small businesses?",
-            answer: "Absolutely. Our platform scales from startups sending their first campaign to enterprise brands managing millions of customer touchpoints. Pricing is based on contacts and messages sent, so you only pay for what you use.",
+            answer: "Fit depends on your promotion rules, customer data, channels and operating needs. Review the implementation scope and commercial terms with the team.",
           },
           {
             question: "How does social commerce integration work?",
-            answer: "Connect your Instagram, Facebook, and WhatsApp Business accounts to JioCommerce. Products sync automatically, orders flow into your unified dashboard, and you can manage inventory, fulfillment, and customer communication from one place.",
+            answer: "Map product information and campaign destinations for each supported social channel. Confirm account requirements, checkout behavior and order handoffs before activation.",
           },
           {
             question: "What kind of promotions can I create?",
-            answer: "Percentage discounts, flat amount off, BOGO, free shipping, minimum order thresholds, first-purchase offers, loyalty points, referral bonuses, flash sales with countdown timers, bundle deals, and tiered pricing — all with advanced targeting rules.",
+            answer: "Configure offer eligibility around products, cart conditions, customers and validity windows. Review the discount and loyalty mechanics required for your business with the team.",
           },
           {
             question: "How do I measure marketing ROI?",
-            answer: "Our analytics dashboard provides multi-touch attribution, showing exactly which campaigns, channels, and touchpoints contributed to each sale. Track ROAS, CAC, LTV, and revenue attribution in real-time across all channels.",
+            answer: "Agree the conversion events, campaign costs and attribution model used in reporting. Compare offer redemption and order outcomes while accounting for incomplete tracking.",
           },
           {
             question: "Can I integrate with my existing marketing tools?",
-            answer: "Yes. JioCommerce integrates with Google Analytics, Meta Pixel, Klaviyo, Mailchimp, HubSpot, and 50+ other marketing tools. Our open API also allows custom integrations with any platform.",
+            answer: "Review the interfaces required by your analytics, messaging and marketing tools. Confirm supported data exchanges and custom integration scope rather than assuming every provider is preconnected.",
           },
         ]}
       />
@@ -291,12 +276,12 @@ export default function MarketingPromotions() {
       <Banner
         title="Ready to grow your brand?"
         heading="Start marketing smarter today"
-        body="Join thousands of Indian brands using JioCommerce to reach more customers, drive more sales, and build lasting relationships — all from one platform."
+        body="Bring your promotion, loyalty and cart-recovery requirements to a guided JCP demo."
         textAlign="center"
         imagePosition="none"
         showPrimaryCta
         showSecondaryCta
-        cta={{ label: "Start Free Trial", href: "/contact-us" }}
+        cta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "Talk to Marketing Expert", href: "/contact-us" }}
       />
     </SiteLayout>

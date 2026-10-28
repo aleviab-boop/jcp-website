@@ -14,13 +14,13 @@ const plans = [
     color: "text-[#6464FF]",
     borderColor: "border-[#6464FF]/30",
     features: [
-      "Up to 3 storefronts",
+      "Storefront scope agreed in your proposal",
       "eCommerce & catalog management",
       "Order management system",
       "Basic analytics & reporting",
       "Email & chat support",
-      "Standard integrations (50+)",
-      "99.9% uptime SLA",
+      "Integration requirements reviewed",
+      "Service levels agreed in your contract",
       "Mobile-first storefronts",
     ],
     cta: "Get Started",
@@ -35,15 +35,15 @@ const plans = [
     color: "text-[#0057FF]",
     borderColor: "border-[#0057FF]/50",
     features: [
-      "Unlimited storefronts",
+      "Multi-storefront requirements",
       "Full omnichannel suite",
       "In-store & OmniPOS",
       "AI-powered recommendations",
       "Advanced analytics & BI",
       "Dedicated success manager",
-      "24/7 priority support",
+      "Support coverage agreed in your contract",
       "Custom integrations",
-      "SLA guarantees",
+      "Service-level requirements",
       "Approval workflows",
     ],
     cta: "Request a Demo",
@@ -58,11 +58,11 @@ const plans = [
     color: "text-yellow-500",
     borderColor: "border-yellow-400/30",
     features: [
-      "Everything in Enterprise",
+      "Enterprise requirements review",
       "Multi-currency & multi-language",
-      "Cross-border compliance",
+      "Market-specific requirements review",
       "Global logistics network",
-      "Regional data residency",
+      "Data-residency requirements review",
       "Dedicated infrastructure",
       "White-glove onboarding",
       "Executive business reviews",
@@ -76,7 +76,7 @@ const plans = [
 export default function Pricing() {
   useSEO({
     title: "JCP Pricing — Commerce Platform Plans & Enterprise",
-    description: "Explore JCP's flexible pricing plans for omnichannel commerce — from growth-stage brands to enterprise retailers. Transparent tiers, custom enterprise packages, and a free trial.",
+    description: "Discuss JCP commerce platform pricing, deployment scope, integration requirements and a guided evaluation for your retail business.",
     keywords: "JCP pricing, commerce platform pricing, omnichannel retail plans, enterprise commerce pricing, order management cost, JCP plans, India commerce platform",
   });
 
@@ -95,16 +95,17 @@ export default function Pricing() {
         style={{ background: "linear-gradient(to right, rgba(10,15,40,0.97) 0%, rgba(10,15,40,0.88) 38%, rgba(10,15,40,0.55) 60%, rgba(10,15,40,0.15) 100%)" }}
         aria-hidden="true"
       />
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="absolute inset-0 bg-[#0a0f28]/60 md:hidden" aria-hidden="true" />
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm mb-6">
             <Zap className="w-4 h-4 text-yellow-500" />
             <span>Flexible Pricing for Every Scale</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">
             Commerce Platform Pricing
           </h1>
           <p className="text-xl text-white/70 max-w-2xl mx-auto">
-            All plans include core commerce capabilities. Pricing is tailored to your GMV, number of storefronts, and feature requirements.
+            Build a proposal around your commerce workflows, channels, integrations and operating scale. Confirm included modules and service commitments with our team.
           </p>
         </div>
       </section>
@@ -171,9 +172,9 @@ export default function Pricing() {
           <div className="space-y-6">
             {[
               { q: "How is pricing calculated?", a: "Pricing is based on your annual GMV (Gross Merchandise Value), number of storefronts, and the specific modules you need. We work with you to build a package that fits your business." },
-              { q: "Is there a free trial?", a: "We offer a guided proof-of-concept engagement for qualified enterprise prospects. Contact our sales team to discuss a tailored evaluation." },
-              { q: "What's included in support?", a: "All plans include access to our documentation, community forums, and email support. Enterprise and Global plans include dedicated success managers and 24/7 priority support." },
-              { q: "Can I start small and scale up?", a: "Absolutely. Many of our customers start with the Growth plan and expand to Enterprise as their business scales. Upgrades are seamless with no data migration required." },
+              { q: "Can we evaluate JCP before committing?", a: "We offer a guided proof-of-concept engagement for qualified enterprise prospects. Contact our sales team to discuss a tailored evaluation." },
+              { q: "What's included in support?", a: "All plans include access to our documentation, community forums, and email support. Enterprise and Global plans include dedicated success managers and Support coverage agreed in your contract." },
+              { q: "Can I start small and scale up?", a: "A phased deployment can start with a defined workflow or channel. Plan later modules, integrations and any data changes with the team before expanding." },
             ].map((item) => (
               <div key={item.q} className="border-b pb-6">
                 <h3 className="font-semibold mb-2">{item.q}</h3>
@@ -186,7 +187,7 @@ export default function Pricing() {
 
       {/* CTA */}
       <section className="py-16 px-6 bg-gradient-to-r from-[#0057FF] to-[#6464FF] text-white text-center">
-        <h2 className="text-3xl font-bold mb-4">Ready to Get Started?</h2>
+        <h2 className="text-3xl font-bold mb-4 text-white">Ready to Get Started?</h2>
         <p className="text-white/80 mb-8 max-w-xl mx-auto">
           Talk to our commerce experts to find the right plan for your business.
         </p>

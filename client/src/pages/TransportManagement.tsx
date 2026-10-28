@@ -17,25 +17,25 @@ export default function TransportManagement() {
       {/* 1. Hero — Shopify International style: label + bold headline + subtext + CTA */}
       <Hero
         label="TRANSPORT MANAGEMENT"
-        title="Ship Everywhere."
-        accentText="Spend Less. Deliver Faster."
-        subtext="One platform to manage your entire logistics network — from first-mile pickup to last-mile delivery across India and beyond. Trusted by leading retailers and D2C brands to reduce freight costs by 25% while achieving 98% on-time delivery."
-        cta={{ label: "Start Free Trial", href: "/contact-us" }}
+        title="Coordinate Your Shipments."
+        accentText="From Allocation to Delivery."
+        subtext="JCP TMS connects freight planning, carrier allocation, serviceability and shipment visibility. Review delivery requirements and contracted services in a shared transport workflow."
+        cta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "See How It Works", href: "#how-it-works" }}
         imageUrl={TMS_IMAGES.hero}
         imagePosition="right"
-        trustBadges={["98% On-Time Delivery", "50+ Carriers", "25% Cost Savings"]}
+        trustBadges={["Carrier Allocation", "Serviceability", "Freight Visibility"]}
       />
 
       {/* 2. Metrics — Immediate social proof (like Shopify's brand logos strip) */}
       <Metrics
-        title="Trusted by India's Fastest-Growing Brands"
-        subheading="Real results from real logistics operations running on JioCommerce TMS."
+        title="A Shared Transport Workflow"
+        subheading="Bring serviceability, shipment planning, tracking and freight review into one operating view."
         metrics={[
-          { value: '10M+', bodyCopy: 'Shipments managed every month' },
-          { value: '98%', bodyCopy: 'On-time delivery rate' },
-          { value: '25%', bodyCopy: 'Average freight cost reduction' },
-          { value: '2 Weeks', bodyCopy: 'Average go-live time' },
+          { value: "Plan", bodyCopy: "Review shipment requirements" },
+          { value: "Allocate", bodyCopy: "Select eligible carrier services" },
+          { value: "Track", bodyCopy: "Follow delivery milestones" },
+          { value: "Audit", bodyCopy: "Review freight charges" },
         ]}
       />
 
@@ -43,14 +43,14 @@ export default function TransportManagement() {
       <Bento
         grid="assymetric-horizontal"
         label="CARRIER ECOSYSTEM"
-        title="50+ Carriers. One Click. Best Rate."
-        subtext="Automatically compare rates, select the optimal carrier, and book shipments across India's largest carrier network — all from a single dashboard."
+        title="Match Shipments to Eligible Carrier Services"
+        subtext="Review configured carrier services, contracted rates and destination coverage before allocating a shipment."
         cards={[
           {
             imageSize: 'wide',
             image: TMS_IMAGES.carrierManagement,
             subtitle: 'Automated Rate Shopping',
-            body: 'Compare rates across 50+ carriers in real-time. The system selects the best carrier for each shipment based on cost, speed, reliability, and serviceability — saving 15-25% on every shipment.',
+            body: "Compare configured carrier rates and serviceability for the shipment. Apply the cost and delivery-priority rules agreed by your logistics team.",
             cta: { label: 'See carriers', href: '/contact-us' },
           },
           {
@@ -63,7 +63,7 @@ export default function TransportManagement() {
             imageSize: 'small',
             image: TMS_IMAGES.tracking,
             subtitle: 'Unified Tracking',
-            body: 'See all shipments across all carriers in one place — with real-time status, location, and ETA updates.',
+            body: "Consolidate available status, location and delivery estimates from the carriers connected to your operation.",
           },
         ]}
         primaryCta={{ label: 'Explore Carrier Hub', href: '/contact-us' }}
@@ -74,13 +74,13 @@ export default function TransportManagement() {
         property="with-icons"
         showHeader={true}
         label="CAPABILITIES"
-        title="Everything Your Logistics Team Needs"
-        subtext="Built-in features that cover every aspect of transport management — from route planning to delivery confirmation."
+        title="Connect Your Transport Workflows"
+        subtext="Coordinate route planning, carrier allocation, shipment tracking and freight review."
         cards={[
-          { icon: <MapPin className="w-5 h-5" />, heading: "AI Route Optimization", body: "Machine learning generates optimal delivery routes considering traffic, weather, time windows, and vehicle capacity — reducing distances by 30%." },
-          { icon: <Truck className="w-5 h-5" />, heading: "Multi-Carrier Management", body: "Manage 50+ carriers from one interface. Auto-select the best carrier for each shipment based on cost, speed, and serviceability." },
-          { icon: <Globe className="w-5 h-5" />, heading: "Cross-Border Shipping", body: "Automated customs documentation, duty calculations, and HS code mapping for international shipments to 50+ countries." },
-          { icon: <Shield className="w-5 h-5" />, heading: "Freight Audit & Reconciliation", body: "Every invoice validated against contracted rates automatically. Detect billing errors and recover 3-5% of freight spend." },
+          { icon: <MapPin className="w-5 h-5" />, heading: "AI Route Optimization", body: "Plan delivery routes around location, vehicle capacity and service windows, then review exceptions as operating conditions change." },
+          { icon: <Truck className="w-5 h-5" />, heading: "Multi-Carrier Management", body: "Manage connected carriers and apply allocation rules based on serviceability, cost and delivery requirements." },
+          { icon: <Globe className="w-5 h-5" />, heading: "Cross-Border Shipping", body: "Review documentation and customs requirements for the international services included in your shipping operation." },
+          { icon: <Shield className="w-5 h-5" />, heading: "Freight Audit & Reconciliation", body: "Compare freight charges with contracted rates and shipment records; flag discrepancies for review." },
           { icon: <Zap className="w-5 h-5" />, heading: "Proactive Exception Handling", body: "Detect delays, route deviations, and delivery failures before they escalate. Automated escalation workflows keep operations smooth." },
           { icon: <BarChart3 className="w-5 h-5" />, heading: "Predictive Analytics", body: "Forecast shipment volumes by zone and time period. Pre-negotiate capacity and avoid peak-season bottlenecks with AI-driven insights." },
         ]}
@@ -90,23 +90,23 @@ export default function TransportManagement() {
       <FiftyFifty
         imagePosition="left"
         label="ROUTE INTELLIGENCE"
-        title="Deliver Faster with AI-Optimized Routes"
-        subtext="India's leading route optimization engine — powered by machine learning that gets smarter with every delivery. Reduce distances, cut fuel costs, and hit tighter delivery windows consistently."
+        title="Plan Routes Around Delivery Requirements"
+        subtext="Use shipment locations and delivery constraints to plan transport work. Review route performance and exceptions as operations change."
         image={TMS_IMAGES.routeOptimization}
         primaryCta={{ label: "See Route Optimization", href: "/contact-us" }}
         pointers={[
-          { title: "Dynamic Route Planning", subtext: "AI considers real-time traffic, weather, vehicle capacity, and delivery time windows to generate the most efficient routes — recalculating dynamically as conditions change." },
-          { title: "Geographic Clustering", subtext: "Automatically group deliveries by proximity and sequence them optimally. Reduce empty miles by up to 35% while meeting every delivery window." },
-          { title: "Multi-Stop Optimization", subtext: "Handle complex routes with 50+ stops per vehicle. Balance load capacity, time constraints, and priority levels to maximize deliveries per trip." },
+          { title: "Dynamic Route Planning", subtext: "Use shipment locations, vehicle capacity and service windows to plan routes. Review updates as operating conditions change." },
+          { title: "Geographic Clustering", subtext: "Group deliveries by location and review sequencing against vehicle capacity and service windows." },
+          { title: "Multi-Stop Optimization", subtext: "Plan multi-stop journeys around load capacity, time constraints and shipment priority." },
         ]}
       />
 
       {/* 6. Dark FullWidthText — Pricing/Value statement (like Shopify's pricing banner) */}
       <FullWidthText
         onDarkBg={true}
-        label="COST SAVINGS"
-        title="Keep More of What You Earn"
-        subtext="Brands using JioCommerce TMS save an average of 25% on freight costs through automated rate shopping, route optimization, and freight audit. No upfront costs, no long-term contracts — pay only for what you ship."
+        label="FREIGHT CONTROL"
+        title="Understand Your Freight Costs"
+        subtext="Review carrier rates, shipment charges and invoice discrepancies together. Use the evidence to inform allocation decisions and contract discussions."
         primaryCta={{ label: "See Pricing", href: "/contact-us" }}
         showButtons={true}
       />
@@ -115,22 +115,22 @@ export default function TransportManagement() {
       <FiftyFifty
         imagePosition="right"
         label="LIVE VISIBILITY"
-        title="Track Every Shipment. Every Mile. Every Carrier."
-        subtext="Give your operations team and customers real-time visibility into every shipment. Our unified tracking engine consolidates data from 50+ carriers into a single, actionable view with proactive exception management."
+        title="Follow Shipments Across Connected Carriers"
+        subtext="Consolidate available shipment updates from connected carriers. Surface delivery progress and exceptions so operations teams can coordinate the next action."
         image={TMS_IMAGES.tracking}
         primaryCta={{ label: "See Live Tracking", href: "/contact-us" }}
         pointers={[
-          { title: "Unified Dashboard", subtext: "All shipments across all carriers in one place — with status, location, ETA, and exception flags updated in real-time." },
+          { title: "Unified Dashboard", subtext: "Review available shipment status, location and delivery estimates from connected carrier services, with exceptions flagged for follow-up." },
           { title: "Proactive Alerts", subtext: "Get notified before problems escalate. Detect delays, route deviations, and delivery failures with automated escalation workflows." },
-          { title: "Customer Notifications", subtext: "Automated SMS, WhatsApp, and email updates keep customers informed at every milestone — reducing WISMO calls by 40%." },
+          { title: "Customer Notifications", subtext: "Send shipment milestone updates through the communication channels configured for your customer journey." },
         ]}
       />
 
       {/* 8. IndexFiftyFifty — How It Works (Shopify-style stepped onboarding) */}
       <IndexFiftyFifty
         label="HOW IT WORKS"
-        title="Go Live in 2 Weeks — Not Months"
-        subtext="A streamlined onboarding process that gets your transport operations running on the platform quickly, with zero disruption."
+        title="Plan Your Transport Rollout"
+        subtext="Map carrier services, allocation rules, shipment events and operational ownership before piloting the workflow."
         sections={[
           {
             id: 'connect',
@@ -138,8 +138,8 @@ export default function TransportManagement() {
             image: TMS_IMAGES.carrierManagement,
             sectionTitle: 'Connect Your Carriers',
             pointers: [
-              { title: 'Pre-built integrations', subtext: 'Activate 50+ carrier connections with API keys — BlueDart, Delhivery, DTDC, FedEx, DHL, and more.' },
-              { title: 'Custom carrier onboarding', subtext: 'For regional or specialized carriers, our team builds custom integrations within 48 hours.' },
+              { title: "Carrier interface review", subtext: "Confirm the carrier interfaces, service regions and credentials required for the providers in your scope." },
+              { title: 'Custom carrier onboarding', subtext: "Review the interfaces and operational requirements of regional or specialist carriers before agreeing an integration plan." },
             ],
             cta: { label: 'See Integrations', href: '/contact-us' },
           },
@@ -160,8 +160,8 @@ export default function TransportManagement() {
             image: TMS_IMAGES.analytics,
             sectionTitle: 'Optimize & Scale',
             pointers: [
-              { title: 'AI learns your patterns', subtext: 'The system continuously learns from delivery data to improve route suggestions and carrier recommendations.' },
-              { title: 'Scale without limits', subtext: 'Add new carriers, zones, and warehouses as you grow — the platform scales with your business.' },
+              { title: "Review delivery patterns", subtext: "Use delivery history to review routing and carrier-selection rules with your operations team." },
+              { title: "Expand the Operating Scope", subtext: 'Add new carriers, zones, and warehouses as you grow — the platform scales with your business.' },
             ],
             cta: { label: 'See Analytics', href: '/contact-us' },
           },
@@ -173,63 +173,48 @@ export default function TransportManagement() {
         imagePosition="left"
         label="REVERSE LOGISTICS"
         title="Turn Returns Into a Competitive Advantage"
-        subtext="India's most efficient reverse logistics engine — automate return pickups, route items to the nearest processing center, and get products back on shelf faster. Reduce return-to-restock time by up to 60%."
+        subtext="Coordinate return pickup, receiving and disposition through the configured reverse-logistics workflow. Track exceptions and the status of goods awaiting processing."
         image={TMS_IMAGES.returns}
         primaryCta={{ label: "Explore Returns", href: "/contact-us" }}
         pointers={[
-          { title: "Automated Return Scheduling", subtext: "Customers initiate returns and the system auto-schedules pickup with the nearest available carrier — no manual intervention needed." },
-          { title: "Smart Disposition Routing", subtext: "AI categorizes returns and routes them to the optimal destination — warehouse, refurbishment center, or liquidation partner." },
-          { title: "Cost Recovery Analytics", subtext: "Track return costs per category, carrier, and reason code. Identify patterns to reduce return rates and recover maximum value." },
+          { title: "Automated Return Scheduling", subtext: "Collect return requests and coordinate pickup through eligible carrier services, with manual review for exceptions." },
+          { title: "Smart Disposition Routing", subtext: "Apply return disposition rules to route goods for inspection, restocking or further processing." },
+          { title: "Cost Recovery Analytics", subtext: "Track return costs by category, carrier and reason code to identify recurring issues and inform operational changes." },
         ]}
       />
 
       {/* 10. Comparison Table */}
       <Comparison
-        label="WHY SWITCH"
-        title="JioCommerce TMS vs. Legacy Solutions"
-        subtext="See how India's most trusted transport management system compares to legacy tools and basic shipping platforms."
+        label="Implementation checklist"
+        title="Prepare Your Transport Operations"
+        subtext="Use this checklist to configure, test and review the workflow with your implementation team."
         featureGroups={[
           {
             title: 'Carrier Management',
-            features: [
-              '50+ pre-built carrier integrations',
-              'Automated carrier selection engine',
-              'Performance scorecards & SLA tracking',
-              'Rate contract management',
-            ],
+            features: ["Carrier service setup", "Allocation rules", "Service targets and reporting", "Rate contract management"],
           },
           {
             title: 'Intelligence & Optimization',
-            features: [
-              'AI-powered route optimization',
-              'Predictive ETA calculations',
-              'Dynamic re-routing on exceptions',
-              'Demand forecasting',
-            ],
+            features: ["Route planning", "Delivery estimates", "Exception routing", "Shipment volume planning"],
           },
           {
             title: 'Visibility & Control',
-            features: [
-              'Unified multi-carrier tracking',
-              'Proactive exception management',
-              'Customer notification automation',
-              'Freight audit & reconciliation',
-            ],
+            features: ["Shipment tracking", "Exception ownership", "Customer notifications", "Freight reconciliation"],
           },
         ]}
         columns={[
-          { name: 'JioCommerce TMS', values: [true, true, true, true, true, true, true, true, true, true, true, true] },
-          { name: 'Legacy TMS', values: [true, false, true, true, false, false, false, false, true, false, false, true] },
-          { name: 'Basic Shipping', values: [true, false, false, false, false, false, false, false, false, false, true, false] },
+          { name: "Configure", values: [true, true, true, true, true, true, true, true, true, true, true, true] },
+          { name: "Validate", values: [true, true, true, true, true, true, true, true, true, true, true, true] },
+          { name: "Review", values: [true, true, true, true, true, true, true, true, true, true, true, true] },
         ]}
         highlightColumn={0}
       />
 
       {/* 11. Dark Testimonial (like Shopify International's dark quote section) */}
       <Quote
-        quote="JioCommerce TMS reduced our freight costs by 22% in the first quarter itself. The automated carrier selection and route optimization are brilliant — we're delivering faster while spending less. It's genuinely one of the best logistics platforms we've used."
-        personName="Enterprise Client"
-        designation="Head of Supply Chain, Leading Fashion Retailer"
+        quote="Start with serviceability and carrier terms, then connect shipment events to the team responsible for each delivery exception."
+        personName="Illustrative workflow"
+        designation="Planning example — not a customer testimonial"
         showPersonnel={true}
         showDesignation={true}
       />
@@ -241,35 +226,35 @@ export default function TransportManagement() {
         items={[
           {
             question: 'Which carriers does JioCommerce TMS support?',
-            answer: 'We support 50+ carriers including BlueDart, Delhivery, DTDC, Ecom Express, Shadowfax, Xpressbees, FedEx, DHL, Aramex, and all major Indian and international logistics providers. New carrier integrations can be activated within 48 hours.',
+            answer: "Carrier coverage depends on the providers, service regions and shipment types in your implementation. Confirm required shipment, tracking and return interfaces with the team.",
           },
           {
             question: 'How does the AI route optimization work?',
-            answer: 'Our machine learning engine analyzes historical delivery data, real-time traffic conditions, weather patterns, and geographic clustering to generate optimal delivery routes. It considers vehicle capacity, time windows, and priority levels — and recalculates dynamically when conditions change.',
+            answer: "Route planning uses locations, service windows and operating constraints to organize deliveries. Validate the available inputs and exception handling for your delivery model.",
           },
           {
             question: 'Can it handle both B2B freight and B2C parcel delivery?',
-            answer: 'Yes. Our TMS manages both B2B freight operations (pallets, LTL, FTL, container shipments) and B2C last-mile delivery with separate workflows, SLA configurations, and carrier preferences for each mode.',
+            answer: "Review your freight and parcel requirements separately, including load types, service regions, carrier contracts and documentation. Confirm the modes and workflows supported in your implementation.",
           },
           {
             question: 'How does freight audit and reconciliation work?',
-            answer: 'Every carrier invoice is automatically validated against contracted rates, actual shipment dimensions/weight, zone mappings, and applicable surcharges. Discrepancies are flagged for review before payment — typically saving 3-5% on total freight spend through error detection alone.',
+            answer: "Compare invoices with contracted rates, shipment details and applicable charges. Flag differences for review before approving freight costs.",
           },
           {
             question: 'What is the implementation timeline?',
-            answer: 'Most businesses go live within 2 weeks. Our implementation team handles carrier API activation, rule configuration, team training, and parallel running to ensure zero disruption to your existing shipping operations.',
+            answer: "Timing depends on carrier interfaces, rate configuration, serviceability data and operating procedures. Agree a pilot plan and acceptance checks before setting a rollout date.",
           },
           {
             question: 'Is there a minimum shipment volume requirement?',
-            answer: 'No. Our TMS scales from startups shipping 100 orders per day to enterprise operations managing 500,000+ daily shipments. Pricing is flexible and grows with your business volume.',
+            answer: "Commercial scope depends on shipment volumes, providers and workflows. Review the expected workload and terms with the team rather than assuming a minimum or unlimited capacity.",
           },
           {
             question: 'How does it integrate with existing OMS/WMS systems?',
-            answer: 'We offer pre-built integrations with all major OMS and WMS platforms including Unicommerce, Vinculum, SAP, Oracle, and our own JioCommerce suite. Custom API integrations are also supported for proprietary systems.',
+            answer: "Connect shipment and status handoffs with your OMS and WMS through agreed interfaces. Define the source of truth for orders, packages, dispatch and delivery events.",
           },
           {
             question: 'What about international and cross-border shipping?',
-            answer: 'Our TMS handles cross-border logistics with automated customs documentation, duty calculations, HS code mapping, and compliance checks for 50+ countries. Supports both commercial and personal shipments with carrier-specific international rate management.',
+            answer: "Cross-border shipping needs a review of carrier coverage, documentation, customs and destination requirements. Confirm the supported services and responsibilities for each market.",
           },
         ]}
       />
@@ -278,8 +263,8 @@ export default function TransportManagement() {
       <Banner
         type="purple"
         title="Ready to Ship Smarter?"
-        subtext="Join India's leading brands who trust JioCommerce TMS to deliver faster, cheaper, and smarter. Start your free trial today."
-        cta={{ label: "Start Free Trial", href: "/contact-us" }}
+        subtext="Review your freight, carrier and serviceability requirements in a JCP transport demo."
+        cta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "Talk to a Logistics Expert", href: "/contact-us" }}
         imagePosition="none"
         textAlign="center"

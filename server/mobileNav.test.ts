@@ -17,8 +17,8 @@ describe('Mobile Navigation - Navigation component', () => {
   const source = fs.readFileSync(NAV_FILE, 'utf-8');
 
   it('contains a mobile hamburger button with correct aria-labels', () => {
-    expect(source).toContain("'Open menu'");
-    expect(source).toContain("'Close menu'");
+    expect(source).toMatch(/["']Open menu["']/);
+    expect(source).toMatch(/["']Close menu["']/);
     expect(source).toContain('aria-label=');
   });
 
@@ -37,8 +37,8 @@ describe('Mobile Navigation - Navigation component', () => {
   });
 
   it('locks body scroll when mobile menu is open', () => {
-    expect(source).toContain("document.body.style.overflow = 'hidden'");
-    expect(source).toContain("document.body.style.overflow = ''");
+    expect(source).toMatch(/document\.body\.style\.overflow\s*=\s*["']hidden["']/);
+    expect(source).toMatch(/document\.body\.style\.overflow\s*=\s*(["'])\1/);
   });
 
   it('has accordion toggle state for mobile nav sections', () => {

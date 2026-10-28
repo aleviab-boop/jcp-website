@@ -1,5 +1,7 @@
 import { Router, Request, Response } from "express";
 import { getEditionArchive, getEditionRuntimeAsset, hasEditionArchive, restoredEditionPaths } from "../services/editionsArchive";
+import { injectEditionAnalytics } from "../services/editionsAnalytics";
+import { injectEditionDiscovery } from "../services/editionDiscovery";
 
 /**
  * Server-side proxy for Webflow Editions pages.
@@ -4034,7 +4036,7 @@ export function registerEditionsProxyRoutes(app: Router) {
       res.setHeader("Pragma", "no-cache");
       res.setHeader("Expires", "0");
       res.setHeader("Surrogate-Control", "no-store");
-      res.send(html);
+      res.send(injectEditionAnalytics(injectEditionDiscovery(html, `/editions/${year}`, origin), origin));
     } catch (error: any) {
       console.error(`[EditionsDirect] Error fetching ${year}:`, error.message);
       res.status(502).json({ error: "Failed to load edition page" });
@@ -4059,7 +4061,7 @@ export function registerEditionsProxyRoutes(app: Router) {
       res.setHeader("Pragma", "no-cache");
       res.setHeader("Expires", "0");
       res.setHeader("Surrogate-Control", "no-store");
-      res.send(html);
+      res.send(injectEditionAnalytics(injectEditionDiscovery(html, `/editions/${year}/${subpage}`, origin), origin));
     } catch (error: any) {
       console.error(`[EditionsDirect] Error fetching ${year}/${subpage}:`, error.message);
       res.status(502).json({ error: "Failed to load edition subpage" });
@@ -4085,7 +4087,7 @@ export function registerEditionsProxyRoutes(app: Router) {
       res.setHeader("Expires", "0");
       res.setHeader("Surrogate-Control", "no-store");
       res.removeHeader("X-Frame-Options");
-      res.send(html);
+      res.send(injectEditionAnalytics(injectEditionDiscovery(html, `/editions/${year}`, origin), origin));
     } catch (error: any) {
       console.error(`[EditionsProxy] Error fetching ${year}:`, error.message);
       res.status(502).json({ error: "Failed to load edition page" });
@@ -4111,7 +4113,7 @@ export function registerEditionsProxyRoutes(app: Router) {
       res.setHeader("Expires", "0");
       res.setHeader("Surrogate-Control", "no-store");
       res.removeHeader("X-Frame-Options");
-      res.send(html);
+      res.send(injectEditionAnalytics(injectEditionDiscovery(html, `/editions/${year}/${subpage}`, origin), origin));
     } catch (error: any) {
       console.error(`[EditionsProxy] Error fetching ${year}/${subpage}:`, error.message);
       res.status(502).json({ error: "Failed to load edition subpage" });

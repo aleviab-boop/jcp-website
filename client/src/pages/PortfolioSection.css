@@ -1,0 +1,347 @@
+.ps-breadcrumbs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-top: 28px;
+  color: #c6d3ee;
+  font-size: 12px;
+}
+.ps-breadcrumbs a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.ps-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  padding-block: 60px 84px;
+}
+.jcp-portfolio .ps-hero h1 {
+  font-size: clamp(40px, 4.5vw, 65px);
+  max-width: 650px;
+  text-wrap: balance;
+}
+.ps-hero-visual {
+  margin: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #ffffff24;
+  background: #192950;
+  transform: rotate(1.5deg);
+  box-shadow: 0 25px 80px #00000030;
+}
+.ps-hero-visual img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.38;
+  object-fit: cover;
+}
+.ps-hero-visual figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  color: #becded;
+  font-size: 12px;
+}
+.ps-hero-visual strong {
+  color: white;
+  font-size: 21px;
+}
+.ps-page-nav a[aria-current="page"] {
+  color: #fff;
+  background: #0057ff;
+}
+.ps-page-nav .ps-all-link {
+  margin-right: auto;
+  color: #0057ff;
+}
+.ps-workflow,
+.ps-planning,
+.ps-faq {
+  padding-block: 88px;
+}
+.ps-section-heading {
+  max-width: 750px;
+  margin-bottom: 44px;
+}
+.jcp-portfolio-section h2 {
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.jcp-portfolio-section .ps-section-heading h2,
+.jcp-portfolio-section .ps-planning h2 {
+  margin-top: 20px;
+}
+.jcp-portfolio-section .ps-section-heading > p:last-child:not(.pf-eyebrow),
+.jcp-portfolio-section .ps-planning-copy > p:not(.pf-eyebrow) {
+  color: #56617b;
+  line-height: 1.75;
+  font-size: 17px;
+  margin-top: 22px;
+  max-width: 640px;
+}
+.ps-workflow-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #ccd3e6;
+}
+.ps-workflow-list li {
+  display: grid;
+  grid-template-columns: 90px 1fr 30px;
+  gap: 30px;
+  padding: 32px 0;
+  border-bottom: 1px solid #ccd3e6;
+  align-items: start;
+}
+.ps-step-number {
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #0057ff;
+}
+.jcp-portfolio-section h3 {
+  font-size: 23px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+.jcp-portfolio-section .ps-workflow-list p {
+  max-width: 770px;
+  font-size: 16px;
+  color: #56617b;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+.ps-workflow-list svg {
+  color: #0057ff;
+  margin-top: 5px;
+}
+.ps-capabilities {
+  background: #e8ebf6;
+  padding-block: 85px;
+  scroll-margin-top: 155px;
+}
+.ps-capability-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.ps-capability {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  min-width: 0;
+  border-radius: 18px;
+  border: 1px solid #d2d8e9;
+  background: #f9faff;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.ps-capability:hover {
+  background: #fff;
+  border-color: #0057ff;
+}
+.ps-capability-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  color: #0057ff;
+  font-size: 13px;
+}
+.jcp-portfolio-section .ps-capability p {
+  margin-top: 14px;
+  margin-bottom: 28px;
+  color: #56617b;
+  line-height: 1.7;
+  font-size: 16px;
+  max-width: 480px;
+}
+.ps-capability-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  color: #0057ff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ps-planning {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.ps-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #0057ff;
+  margin-top: 26px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.ps-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ps-checklist li {
+  display: flex;
+  gap: 18px;
+  padding: 24px 0;
+  border-bottom: 1px solid #ccd3e6;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #283553;
+}
+.ps-checklist li:first-child {
+  padding-top: 0;
+}
+.ps-checklist svg {
+  color: #0057ff;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.ps-faq {
+  border-top: 1px solid #ccd3e6;
+}
+.ps-faq-list article {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 65px;
+  border-top: 1px solid #ccd3e6;
+  padding: 30px 0;
+}
+.jcp-portfolio-section .ps-faq-list h3 {
+  font-size: 20px;
+}
+.jcp-portfolio-section .ps-faq-list p {
+  font-size: 16px;
+  color: #56617b;
+  line-height: 1.75;
+}
+.ps-guides {
+  padding-block: 70px;
+  background: #e8ebf6;
+}
+.jcp-portfolio-section .ps-guides h2 {
+  margin-top: 18px;
+}
+.ps-guide-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 38px;
+}
+.ps-guide-links a {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid #bac6e2;
+  padding-top: 22px;
+  color: #14254c;
+  font-size: 22px;
+  font-weight: 700;
+}
+.ps-guide-links svg {
+  flex-shrink: 0;
+  color: #0057ff;
+}
+.pf-section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #0057ff;
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 25px;
+}
+.pf-section-link:hover {
+  text-decoration: underline;
+}
+.pf-shared > .pf-container > .pf-section-link {
+  color: #c4d9ff;
+  margin-block: 30px 8px;
+}
+@media (max-width: 1000px) {
+  .ps-hero-grid {
+    gap: 35px;
+  }
+  .ps-planning {
+    gap: 40px;
+  }
+  .ps-page-nav .pf-stage-nav-inner {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 760px) {
+  .ps-hero-grid {
+    grid-template-columns: 1fr;
+    padding-block: 38px 55px;
+    gap: 42px;
+  }
+  .ps-hero-visual {
+    transform: none;
+  }
+  .ps-hero-visual img {
+    aspect-ratio: 1.7;
+  }
+  .ps-workflow,
+  .ps-planning,
+  .ps-faq {
+    padding-block: 55px;
+  }
+  .ps-workflow-list li {
+    grid-template-columns: 40px 1fr;
+    gap: 18px;
+    padding-block: 26px;
+  }
+  .ps-workflow-list li > svg {
+    display: none;
+  }
+  .ps-step-number {
+    font-size: 24px;
+  }
+  .ps-capabilities {
+    padding-block: 55px;
+  }
+  .ps-capability-grid,
+  .ps-planning,
+  .ps-faq-list article,
+  .ps-guide-links {
+    grid-template-columns: 1fr;
+  }
+  .ps-capability {
+    padding: 25px;
+  }
+  .ps-capability-top {
+    margin-bottom: 22px;
+  }
+  .ps-faq-list article {
+    gap: 16px;
+  }
+  .ps-section-heading {
+    margin-bottom: 30px;
+  }
+  .ps-guides {
+    padding-block: 50px;
+  }
+  .ps-guide-links {
+    gap: 28px;
+  }
+  .jcp-portfolio-section h3 {
+    font-size: 21px;
+  }
+}

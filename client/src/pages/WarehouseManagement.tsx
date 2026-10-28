@@ -16,14 +16,14 @@ export default function WarehouseManagement() {
       {/* 1. Hero — Bold headline, left-aligned text + image right (like Flow) */}
       <Hero
         label="WAREHOUSE MANAGEMENT"
-        title="Automate Your Warehouse."
-        accentText="Accelerate Every Shipment."
-        subtext="India's leading cloud-based Warehouse Management System that eliminates manual errors, optimizes space utilization, and delivers orders faster — trusted by top retail and D2C brands processing millions of shipments monthly."
+        title="Coordinate Your Warehouse."
+        accentText="From Receiving to Dispatch."
+        subtext="JCP WMS connects receiving, putaway, inventory, picking, packing and dispatch. Give warehouse teams a shared view of stock and work queues, with checks at each operational handoff."
         cta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "Watch How It Works", href: "#how-it-works" }}
         imageUrl={WMS_IMAGES.hero}
         imagePosition="right"
-        trustBadges={["99.9% Accuracy", "40% Faster Picking", "4-Week Go-Live"]}
+        trustBadges={["Receiving & Putaway", "Pick & Pack", "Inventory Visibility"]}
       />
 
       {/* 2. Use-Case Cards (2x2 grid) — Like Shopify Flow's "Tailored solutions" */}
@@ -32,26 +32,26 @@ export default function WarehouseManagement() {
         grid="2-grid"
         showHeader={true}
         label="USE CASES"
-        title="Tailored for Every Warehouse Operation"
+        title="Coordinate Your Warehouse Operations"
         subtext="Whether you run a single fulfillment center or a multi-node distribution network, our WMS adapts to your workflow — not the other way around."
         cards={[
           {
             title: 'Inbound & Receiving',
-            body: 'Automate purchase order matching, quality checks, and putaway with barcode-driven workflows. Reduce receiving time by up to 60% and eliminate misplaced inventory from day one.',
+            body: "Match incoming stock to purchase orders, record receipt and quality checks, and direct items to their storage locations.",
             pointers: [{ text: 'GRN automation' }, { text: 'Quality gate checks' }, { text: 'Smart putaway rules' }],
             cta: { label: 'Learn more', href: '#receiving' },
             showImage: false,
           },
           {
             title: 'Pick, Pack & Ship',
-            body: 'AI-optimized pick paths, wave planning, and automated packing verification ensure every order leaves your warehouse accurately and on time — even during peak sales events.',
+            body: "Group picking work by warehouse rules and verify items at packing before releasing shipments for dispatch.",
             pointers: [{ text: 'Wave & batch picking' }, { text: 'Zone-based routing' }, { text: 'Pack verification' }],
             cta: { label: 'Learn more', href: '#picking' },
             showImage: false,
           },
           {
             title: 'Inventory Accuracy',
-            body: 'Real-time cycle counts, automated stock reconciliation, and location-level visibility keep your inventory accurate to 99.9% — without shutting down operations for full audits.',
+            body: "Use cycle counts, location records and reconciliation to identify inventory differences while maintaining an operational stock view.",
             pointers: [{ text: 'Perpetual cycle counts' }, { text: 'ABC classification' }, { text: 'Shrinkage alerts' }],
             cta: { label: 'Learn more', href: '#inventory' },
             showImage: false,
@@ -69,19 +69,19 @@ export default function WarehouseManagement() {
       {/* 3. Feature Accordion with Image — "Create custom automations" style */}
       <FeatureSplitSection
         label="SMART RECEIVING"
-        title="From Dock to Stock in Minutes, Not Hours"
-        subtext="One of the best inbound management systems in India — our AI-powered receiving module validates shipments, assigns optimal storage locations, and updates inventory in real-time."
+        title="Track Stock from Receipt to Storage"
+        subtext="Connect shipment receipt, quantity checks, storage assignment and inventory updates within one receiving workflow."
         image={{ src: WMS_IMAGES.receiving, alt: 'Warehouse worker scanning incoming shipment' }}
         imagePosition="left"
         features={[
           {
             title: 'Automated GRN Processing',
-            description: 'Scan incoming shipments against purchase orders. The system auto-matches quantities, flags discrepancies, and generates Goods Receipt Notes instantly — no paperwork needed.',
+            description: "Compare received stock with purchase orders, record quantities and flag discrepancies when preparing Goods Receipt Notes.",
             defaultActive: true,
           },
           {
             title: 'AI-Powered Putaway',
-            description: 'Intelligent algorithms assign the optimal bin location based on product velocity, size, weight, and upcoming demand forecasts. Fast-moving SKUs stay closest to packing stations.',
+            description: "Use product dimensions, movement and storage rules to plan bin assignments and review placement exceptions.",
           },
           {
             title: 'Quality Control Gates',
@@ -94,14 +94,14 @@ export default function WarehouseManagement() {
       {/* 4. FiftyFifty — Picking & Fulfillment */}
       <FiftyFifty
         label="INTELLIGENT PICKING"
-        title="Pick Faster. Ship Sooner. Delight Customers."
-        subtext="Our leading pick optimization engine reduces walk time by up to 40% using AI-generated pick paths, batch consolidation, and zone-based wave planning — making your team one of the most efficient in the industry."
+        title="Coordinate Picking and Fulfillment."
+        subtext="Plan picking work around order priority, location and warehouse layout. Use wave and batch workflows to coordinate the team and review exceptions before packing."
         image={WMS_IMAGES.picking}
         imagePosition="right"
         pointers={[
           { title: 'Wave Planning', subtext: 'Group orders by zone, carrier, priority, or SLA deadline to maximize picker efficiency across shifts.' },
           { title: 'Multi-Modal Picking', subtext: 'Support single-order, batch, cluster, and zone picking — all configurable per warehouse layout.' },
-          { title: 'Real-Time Guidance', subtext: 'Mobile-guided picking with turn-by-turn navigation and barcode verification at each location.' },
+          { title: 'Real-Time Guidance', subtext: "Use mobile task guidance and barcode checks to verify items and locations during picking." },
         ]}
         primaryCta={{ label: 'See Picking in Action', href: '/contact-us' }}
       />
@@ -109,12 +109,12 @@ export default function WarehouseManagement() {
       {/* 5. FiftyFifty — Packing & Shipping (image left) */}
       <FiftyFifty
         label="PACK & SHIP"
-        title="Zero-Error Packing. Automated Shipping Labels."
-        subtext="Every item scanned, every box verified. Our packing stations integrate with 50+ carriers to auto-generate shipping labels, customs documentation, and tracking IDs the moment an order is packed."
+        title="Verify Items Before Dispatch."
+        subtext="Verify picked items against the order, prepare packing documents and hand shipment details to configured delivery services."
         image={WMS_IMAGES.packing}
         imagePosition="left"
         pointers={[
-          { title: 'Scan-to-Verify', subtext: 'Barcode verification at packing ensures the right items go into the right box — reducing mis-ships to near zero.' },
+          { title: 'Scan-to-Verify', subtext: "Scan items at packing to compare the contents with the order and flag mismatches before dispatch." },
           { title: 'Auto Carrier Selection', subtext: 'Rules engine selects the optimal carrier based on cost, speed, destination, and package dimensions.' },
           { title: 'Batch Label Printing', subtext: 'Print shipping labels, invoices, and manifests in bulk — supporting thermal and laser printers.' },
         ]}
@@ -125,9 +125,9 @@ export default function WarehouseManagement() {
       <div className="bg-gray-950 pt-16 pb-8">
         <FullWidthText
           onDarkBg={true}
-          label="ALWAYS RUNNING"
-          title="Always On, So Your Warehouse Never Stops"
-          subtext="Our WMS handles the pressure of flash sales, festive seasons, and daily peak hours — processing millions of operations without breaking a sweat. You focus on growth, we handle the heavy lifting."
+          label="WAREHOUSE OPERATIONS"
+          title="Keep Warehouse Work Visible"
+          subtext="Review inbound stock, pending picks, packing queues and dispatch work together. Plan capacity and escalation procedures ahead of peak demand."
           showLabel={true}
           showSubtext={true}
         />
@@ -136,10 +136,10 @@ export default function WarehouseManagement() {
         type="full-bleed"
         backgroundImage=""
         metrics={[
-          { value: '12M+', bodyCopy: 'Orders processed monthly across all warehouses' },
-          { value: '99.9%', bodyCopy: 'Inventory accuracy maintained in real-time' },
-          { value: '40%', bodyCopy: 'Reduction in pick-to-ship time on average' },
-          { value: '3x', bodyCopy: 'Faster returns processing vs. manual operations' },
+          { value: "Receive", bodyCopy: "Record and validate inbound stock" },
+          { value: "Store", bodyCopy: "Track inventory by location" },
+          { value: "Fulfill", bodyCopy: "Coordinate picking and packing" },
+          { value: "Return", bodyCopy: "Inspect and restock eligible goods" },
         ]}
       />
 
@@ -147,7 +147,7 @@ export default function WarehouseManagement() {
       <FiftyFifty
         label="WAREHOUSE ANALYTICS"
         title="Data-Driven Decisions. Real-Time Visibility."
-        subtext="One of the best warehouse analytics dashboards in India — monitor throughput, labor productivity, space utilization, and SLA compliance across every node from a single screen."
+        subtext="Review throughput, work queues, stock movements and operational targets across warehouse locations. Agree the measures your team needs for daily decisions."
         image={WMS_IMAGES.analytics}
         imagePosition="right"
         pointers={[
@@ -162,22 +162,22 @@ export default function WarehouseManagement() {
       <FiftyFifty
         label="AUTOMATION ENGINE"
         title="Automate Repetitive Tasks. Focus on Growth."
-        subtext="From auto-replenishment triggers to carrier allocation rules — our leading automation engine handles the repetitive work so your team can focus on strategic improvements and scaling operations."
+        subtext="Use rules to coordinate replenishment, allocation and operational handoffs. Keep exceptions visible so teams can review the work that needs intervention."
         image={WMS_IMAGES.automation}
         imagePosition="left"
         pointers={[
           { title: 'Rule-Based Workflows', subtext: 'Create if-then rules: auto-assign zones, trigger replenishment, escalate SLA breaches — all without code.' },
-          { title: 'ERP & OMS Integration', subtext: 'Pre-built connectors for SAP, Oracle, Unicommerce, and 30+ systems keep your WMS in sync.' },
-          { title: 'IoT & Hardware Ready', subtext: 'Connect barcode scanners, RFID readers, conveyor systems, and pick-to-light hardware seamlessly.' },
+          { title: 'ERP & OMS Integration', subtext: "Map stock, product and order exchanges between the WMS, OMS and your enterprise systems using agreed interfaces." },
+          { title: 'IoT & Hardware Ready', subtext: "Review compatibility and operating requirements for scanners, printers and warehouse automation hardware before rollout." },
         ]}
         primaryCta={{ label: 'Explore Automation', href: '/contact-us' }}
       />
 
       {/* 9. Testimonial — Large quote */}
       <Quote
-        quote="Switching to JioCommerce WMS transformed our fulfillment. We went from 5,000 orders per day to 25,000+ during peak season with the same team — the automation and pick optimization are game-changers for our operations."
-        personName="Enterprise Client"
-        designation="VP Operations, Leading D2C Fashion Brand"
+        quote="Warehouse readiness means knowing where stock is, who owns the next task and how a discrepancy is resolved before an order leaves the building."
+        personName="Illustrative workflow"
+        designation="Planning example — not a customer testimonial"
         showPersonnel={true}
         showDesignation={true}
       />
@@ -188,28 +188,28 @@ export default function WarehouseManagement() {
         items={[
           {
             question: 'What is a Warehouse Management System (WMS)?',
-            answer: 'A WMS is software that optimizes warehouse operations — from receiving and putaway to picking, packing, and shipping. It provides real-time inventory visibility, automates manual tasks, and ensures orders are fulfilled accurately and on time.',
+            answer: "A Warehouse Management System coordinates receiving, storage, inventory, picking, packing and dispatch. It gives teams a record of stock locations and operational tasks, including discrepancies that need attention.",
             defaultOpen: true,
           },
           {
             question: 'How does JioCommerce WMS differ from legacy systems?',
-            answer: 'Unlike legacy on-premise WMS solutions, our cloud-native platform requires no hardware investment, deploys in 4 weeks (not months), scales automatically during peak seasons, and integrates with 50+ carriers and marketplaces out of the box.',
+            answer: "JCP WMS connects warehouse workflows with the wider catalog and order platform. Compare your receiving, inventory and dispatch needs against the proposed configuration during solution design.",
           },
           {
             question: 'Can it handle multi-warehouse operations?',
-            answer: 'Yes. Our WMS supports unlimited warehouse nodes with centralized visibility. Manage inventory across fulfillment centers, dark stores, and micro-warehouses from a single dashboard with inter-warehouse transfer capabilities.',
+            answer: "Yes. Warehouse workflows can coordinate multiple locations. Review stock ownership, transfer rules and operational visibility for the nodes included in your implementation.",
           },
           {
             question: 'What hardware is supported?',
-            answer: 'We support all standard warehouse hardware including Zebra and Honeywell barcode scanners, RFID readers, pick-to-light systems, conveyor integrations, and both thermal and laser label printers. No proprietary hardware required.',
+            answer: "Confirm compatibility for the scanners, printers and automation equipment you intend to use. Test the chosen devices and network conditions in the warehouse pilot.",
           },
           {
             question: 'How long does implementation take?',
-            answer: 'Most warehouses go live within 4 weeks. Our implementation team handles data migration, hardware setup, staff training, and parallel running to ensure zero disruption to your existing operations.',
+            answer: "Implementation depends on data quality, warehouse layout, integrations, devices and staff training. Plan a pilot and cutover rehearsal before agreeing a go-live date.",
           },
           {
             question: 'Is there a minimum order volume requirement?',
-            answer: 'No. Our WMS scales from startups processing 50 orders per day to enterprise operations handling 100,000+ daily shipments. Pricing is flexible and grows with your business.',
+            answer: "Discuss order volume, warehouse locations and operational complexity with the team. Confirm capacity and commercial requirements for the proposed deployment.",
           },
         ]}
       />
@@ -218,7 +218,7 @@ export default function WarehouseManagement() {
       <Banner
         type="purple"
         title="Ready to Transform Your Warehouse Operations?"
-        subtext="Join India's leading retailers who trust JioCommerce WMS to power their fulfillment. Get a personalized demo and see results in weeks, not months."
+        subtext="Walk through receiving, inventory and fulfillment scenarios with the JCP team to scope your warehouse rollout."
         cta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "Talk to an Expert", href: "/contact-us" }}
         imagePosition="none"

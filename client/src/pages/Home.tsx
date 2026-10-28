@@ -4880,7 +4880,7 @@ function EnterpriseCapabilitiesSection() {  const ref = useRef<HTMLElement>(null
 function HeroLineReveal({ ready }: { ready: boolean }) {
   const LINES = [
     { text: "AI-native commerce", italic: false },
-    { text: "that runs end-to-end.", italic: false },
+    { text: "for every retail journey.", italic: false },
   ];
   return (
     <h1 className="liquis-heading-hero mb-6" style={{ color: "#141414", lineHeight: 1.1 }}>
@@ -4977,10 +4977,10 @@ function ScrollCue({ ready }: { ready: boolean }) {
 
 /* ── Stat Grid: count-up with hover inversion ─────────────────────────────── */
 const HERO_STATS = [
-  { value: 700, suffix: 'K+', label: 'Orders / Day', blurb: 'Live production load, FY26' },
-  { value: 200, suffix: 'M+', label: 'Customers FY26', blurb: 'Across 78 channels' },
-  { value: 30, suffix: 'K+', label: 'Stores Served', blurb: 'Online + in-store unified' },
-  { value: 78, suffix: '', label: 'Channels Live', blurb: '68 live · 5 pilot · 5 build' },
+  { value: 'Sell', suffix: '', label: 'Across Channels', blurb: 'Web, app and in-store journeys' },
+  { value: 'Operate', suffix: '', label: 'With Connected Data', blurb: 'Catalog, inventory and orders' },
+  { value: 'Fulfil', suffix: '', label: 'Across Your Network', blurb: 'Stores, warehouses and carriers' },
+  { value: 'Grow', suffix: '', label: 'With AI & Automation', blurb: 'Discovery, content and engagement' },
 ];
 
 function StatCountUp({ target, suffix, start }: { target: number; suffix: string; start: boolean }) {
@@ -5994,38 +5994,6 @@ export default function Home() {
   const { data: blogData } = trpc.content.getBlogPosts.useQuery({ page: 1, limit: 9 });
   const blogPosts = blogData?.posts ?? [];
 
-  // ── SEO: title, description, keywords ──────────────────────────────────────
-  useEffect(() => {
-    // Title: 52 chars — within the 30–60 char target
-    document.title = "Jio Commerce: Simplify Your E-commerce Journey with Next-generation Solutions";
-
-    const setMeta = (name: string, content: string) => {
-      let el = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute("name", name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-
-    // Description: 158 chars — within the 50–160 char target
-    setMeta(
-      "description",
-      "JCP is India's AI-native unified commerce OS — powering omnichannel retail, order management, catalog, warehouse, and quick commerce for enterprise brands."
-    );
-
-    // Keywords covering the platform's core product surface
-    setMeta(
-      "keywords",
-      "commerce platform, omnichannel retail, order management system, AI commerce, catalog management, warehouse management, quick commerce, JioMart, Tira Beauty, Ajio, Netmeds, India ecommerce, unified commerce OS"
-    );
-
-    return () => {
-      document.title = "Jio Commerce: Simplify Your E-commerce Journey with Next-generation Solutions";
-    };
-  }, []);
-
   return (
     <SiteLayout>
       {/* Page Loader removed for faster mobile load */}
@@ -6106,7 +6074,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: EASE }}
             >
-              AI-native commerce{' '}
+              Unified commerce{' '}
               <span style={{ fontWeight: 300, background: 'linear-gradient(135deg, #0057FF 0%, #3B82F6 50%, #00C6FF 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                 that runs end-to-end.
               </span>
@@ -6120,7 +6088,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.38, ease: EASE }}
             >
-              The unified commerce platform powering India's largest retail brands — from storefront to fulfilment, catalog to AI-driven growth.
+              Connect storefronts, stores, catalogs, orders and fulfilment. Bring AI and automation into the retail workflows your teams run every day.
             </motion.p>
 
             {/* CTA buttons */}
@@ -6323,83 +6291,15 @@ export default function Home() {
           CASE STUDY & CUSTOMER STORIES — Combined dark section
          ══════════════════════════════════════════════════════════════════════ */}
       <CaseStudyAndSuccessStories
-        label="Customer Success"
-        title="Powering India's commerce leaders"
-        subtext="See how enterprise brands use JCP to scale operations, improve margins, and delight customers."
+        label="Commerce in Practice"
+        title="Different retail journeys. Connected operations."
+        subtext="Explore the workflows behind product discovery, ordering and fulfilment. These are planning examples, not customer testimonials."
         primaryButtonLabel=""
         cards={[
-          {
-            label: "JioMart",
-            logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo-white_8c1be2da.png",
-            logoHeight: 30,
-            quote: "JCP scaled our operations to 200+ cities with unified commerce and AI-powered demand forecasting. The results were transformational for our supply chain.",
-            metrics: [
-              { value: "200+", label: "Cities covered" },
-              { value: "3×", label: "Order growth", type: "profit" },
-              { value: "99.9%", label: "Platform uptime" },
-              { value: "40%", label: "Faster fulfilment", type: "profit" },
-            ],
-          },
-          {
-            label: "Tira Beauty",
-            logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo-white_dbc01e2f.png",
-            logoHeight: 40,
-            quote: "Vertex Search drove a 7.4% revenue-per-search lift on Tira in 71 days of A/B testing. Zero-result queries dropped 53% and click-through rate rose 23%.",
-            metrics: [
-              { value: "+7.4%", label: "Revenue per search", type: "profit" },
-              { value: "2.5×", label: "AOV uplift", type: "profit" },
-              { value: "−53%", label: "Zero-result queries", type: "profit" },
-              { value: "97.7M", label: "Searches A/B tested" },
-            ],
-          },
-          {
-            label: "Ajio",
-            logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo-white_9d577ede.png",
-            logoHeight: 30,
-            quote: "ZIP, the AJIO Commerce Agent, delivers conversational AI shopping with 88% positive engagement across 100% of AJIO's 2.6M+ SKU catalog.",
-            metrics: [
-              { value: "12.4K", label: "Active sellers" },
-              { value: "88%", label: "Agent engagement", type: "profit" },
-              { value: "2.6M+", label: "SKUs covered" },
-              { value: "100%", label: "Catalog coverage", type: "profit" },
-            ],
-          },
-          {
-            label: "Netmeds",
-            logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo-white_415fa4b2.png",
-            logoHeight: 36,
-            quote: "Vertex Search on Netmeds drove +10.7% revenue per search in 80 days of A/B testing. Zero-result queries dropped 75% and purchase rate rose 14.5%.",
-            metrics: [
-              { value: "+10.7%", label: "Revenue per search", type: "profit" },
-              { value: "−75%", label: "Zero-result queries", type: "profit" },
-              { value: "+14.5%", label: "Purchase rate", type: "profit" },
-              { value: "3.8M", label: "Searches A/B tested" },
-            ],
-          },
-          {
-            label: "Reliance Digital",
-            logo: "/manus-storage/reliance-digital-logo_c6ba9f3b.png",
-            logoHeight: 36,
-            quote: "Web Grounding cataloging on Reliance Digital delivered 35–40% faster enrichment, 75% first-pass auto-fill, and 50–64% throughput gain on the same team size.",
-            metrics: [
-              { value: "35–40%", label: "Faster enrichment", type: "profit" },
-              { value: "75%", label: "First-pass auto-fill", type: "profit" },
-              { value: "50–64%", label: "Throughput gain", type: "profit" },
-              { value: "30K+", label: "Stores served" },
-            ],
-          },
-          {
-            label: "FreshPik",
-            logo: "/manus-storage/freshpik-logo_de445ed1.jpg",
-            logoHeight: 36,
-            quote: "FreshPik runs fresh-food commerce on JCP with real-time inventory, dark-store fulfilment, and same-day delivery — all on the same unified platform as 77 other brands.",
-            metrics: [
-              { value: "700K+", label: "Platform orders/day" },
-              { value: "1 stack", label: "For 78 channels", type: "profit" },
-              { value: "200M+", label: "Customers FY26" },
-              { value: "30K+", label: "Stores on platform" },
-            ],
-          },
+          { editorial: true, label: "Fashion & Apparel", quote: "Connect size and colour variants with stock across stores and warehouses. Help shoppers discover the right product, then coordinate the order and return journey.", metrics: [{ value: "Catalog", label: "Product and variant data" }, { value: "Stock", label: "Availability across locations" }, { value: "Orders", label: "Fulfilment coordination" }, { value: "Returns", label: "Post-purchase workflows" }] },
+          { editorial: true, label: "Beauty & Personal Care", quote: "Bring product attributes, discovery and promotions together. Give shoppers useful product information while commerce teams coordinate catalogs, inventory and orders.", metrics: [{ value: "Content", label: "Consistent product information" }, { value: "Search", label: "Product discovery" }, { value: "Offers", label: "Promotion eligibility" }, { value: "Stores", label: "Connected selling" }] },
+          { editorial: true, label: "Grocery", quote: "Plan the path from local availability to a fulfilled basket. Define service areas, picking processes and exception handling around the promise made to the shopper.", metrics: [{ value: "Local", label: "Serviceability planning" }, { value: "Basket", label: "Cart and checkout" }, { value: "Pick", label: "Fulfilment operations" }, { value: "Deliver", label: "Carrier coordination" }] },
+          { editorial: true, label: "Electronics", quote: "Help shoppers compare detailed product information and move between online discovery and store assistance. Connect the purchase journey with inventory, delivery and support processes.", metrics: [{ value: "Data", label: "Product specifications" }, { value: "Assist", label: "Store selling workflows" }, { value: "Route", label: "Order allocation" }, { value: "Support", label: "After-purchase journeys" }] },
         ]}
       />
 
@@ -6416,23 +6316,23 @@ export default function Home() {
         items={[
           {
             title: "How long does it take to go live with JCP?",
-            body: "Most enterprise implementations go live within 8–12 weeks, depending on the scope of integrations and customisations. Our structured onboarding programme includes dedicated project management, pre-built connectors, and a sandbox environment for testing.",
+            body: "Implementation timing depends on your catalog, integrations, channels and operating model. Start by defining a pilot scope, data-migration plan and acceptance criteria with the JCP team.",
           },
           {
             title: "Can JCP integrate with our existing ERP and CRM systems?",
-            body: "Yes. JCP offers pre-built connectors for SAP, Oracle, Salesforce, Microsoft Dynamics, and 300+ other enterprise systems. Our API-first architecture also supports custom integrations for proprietary systems.",
+            body: "JCP supports an API-led integration approach. Map the systems that own product, stock, customer and financial data, then confirm connector availability, data flows and implementation effort for your environment.",
           },
           {
             title: "How does JCP handle peak traffic like sale events?",
-            body: "JCP's microservices architecture auto-scales horizontally to handle any traffic surge. We have successfully managed flash sales with 10× normal traffic for brands like JioMart and Ajio with zero downtime.",
+            body: "Peak readiness should be validated against your expected traffic, catalog, checkout and fulfillment workloads. Agree load-test scenarios, monitoring, recovery procedures and support ownership before a major sale.",
           },
           {
             title: "What support is included for enterprise accounts?",
-            body: "Enterprise accounts receive a named Customer Success Manager, 24/7 priority support with a 1-hour SLA for critical issues, quarterly business reviews, and access to our early-access programme for new features.",
+            body: "Support coverage, escalation paths and response commitments depend on your agreement. Discuss implementation assistance, training and ongoing operational support when scoping your deployment.",
           },
           {
-            title: "Is JCP compliant with Indian data localisation requirements?",
-            body: "Yes. JCP is fully compliant with India's data localisation requirements, DPDP Act, and RBI payment regulations. All customer data is stored in India-based data centres with SOC 2 Type II and ISO 27001 certifications.",
+            title: "How do we assess security and data requirements?",
+            body: "Share your data-residency, access-control, payment and security-review requirements with the JCP team. Request the current documentation relevant to your deployment and validate the scope before contracting.",
           },
         ]}
       />

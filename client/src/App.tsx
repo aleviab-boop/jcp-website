@@ -21,6 +21,7 @@ const CaseStudies = lazy(() => import("./pages/CaseStudies"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Solutions = lazy(() => import("./pages/Solutions"));
 const Products = lazy(() => import("./pages/Products"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const Status = lazy(() => import("./pages/Status"));
 const UpdateLog = lazy(() => import("./pages/UpdateLog"));
 const DesignSystem = lazy(() => import("./pages/DesignSystem"));
@@ -56,6 +57,9 @@ const EndlessAisle = lazy(() => import("./pages/EndlessAisle"));
 const CoPilot = lazy(() => import("./pages/CoPilot"));
 
 // Resources
+const Portfolio = lazy(() => import("./pages/Portfolio"));
+const PortfolioSection = lazy(() => import("./pages/PortfolioSection"));
+const CommerceResource = lazy(() => import("./pages/CommerceResource"));
 const Editions2026 = lazy(() => import("./pages/Editions2026"));
 const Editions2025 = lazy(() => import("./pages/Editions2025"));
 const Editions2024 = lazy(() => import("./pages/Editions2024"));
@@ -239,6 +243,7 @@ function Router() {
           <Route path="/pricing" component={Pricing} />
           <Route path="/solutions" component={Solutions} />
           <Route path="/products" component={Products} />
+          <Route path="/products/:slug" component={ProductDetail} />
           <Route path="/status" component={Status} />
           <Route path="/update-log" component={UpdateLog} />
           <Route path="/design-system" component={DesignSystem} />
@@ -273,6 +278,20 @@ function Router() {
           <Route path="/co-pilot" component={CoPilot} />
 
           {/* Resources */}
+          <Route path="/portfolio" component={Portfolio} />
+          <Route path="/portfolio/plan" component={PortfolioSection} />
+          <Route path="/portfolio/buy-and-make" component={PortfolioSection} />
+          <Route path="/portfolio/move" component={PortfolioSection} />
+          <Route path="/portfolio/sell" component={PortfolioSection} />
+          <Route path="/portfolio/shared-capabilities" component={PortfolioSection} />
+          <Route path="/resources" component={CommerceResource} />
+          <Route path="/resources/commerce-platform-evaluation" component={CommerceResource} />
+          <Route path="/resources/commerce-migration-plan" component={CommerceResource} />
+          <Route path="/resources/commerce-integration-planning" component={CommerceResource} />
+          <Route path="/industries/fashion-apparel" component={CommerceResource} />
+          <Route path="/industries/beauty-personal-care" component={CommerceResource} />
+          <Route path="/industries/grocery" component={CommerceResource} />
+          <Route path="/industries/electronics" component={CommerceResource} />
           <Route path="/editions/2026" component={Editions2026} />
           <Route path="/editions-2026" component={Editions2026} />
           {/* Editions 2024/2025: fetch from API proxy and replace document (no iframe) */}
