@@ -1,0 +1,6 @@
+{
+  "purpose": "JCP pull-request merge and deployment verification",
+  "testId": "jcp-pr-test-2026-10-28-a",
+  "repository": "aleviab-boop/jcp-website",
+  "targetBranch": "main"
+}
