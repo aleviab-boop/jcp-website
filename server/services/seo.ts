@@ -88,7 +88,9 @@ export async function publishedSitemapEntries(): Promise<SitemapEntry[]> {
 
 export function buildSitemap(dynamicEntries: SitemapEntry[] = []): string {
   const entries = new Map<string, SitemapEntry>();
-  for (const path of [...Object.keys(publicPageSEO), ...restoredEditionPaths]) entries.set(path, { path });
+  for (const path of [...Object.keys(publicPageSEO), ...restoredEditionPaths]) {
+    if (!getStaticSEO(path)?.noindex) entries.set(path, { path });
+  }
   for (const entry of dynamicEntries) if (/^\/(blog|landing)\/[^/?#]+$/.test(entry.path)) entries.set(entry.path, entry);
   const rows = Array.from(entries.values()).map(entry => {
     const modified = isoDate(entry.updatedAt);

@@ -240,8 +240,9 @@ export const editionPageConnections: Record<string, readonly string[]> = {
   ],
 };
 
-// These pages serve task completion, account operations or legal information.
+// These pages serve task completion, private previews or legal information.
 export const discoveryExcludedPaths = new Set([
+  "/editions/2027",
   "/contact-us",
   "/demo",
   "/status",
