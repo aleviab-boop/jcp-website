@@ -308,7 +308,12 @@ export default defineConfig({
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
+        onlyExplicitManualChunks: true,
         manualChunks(id) {
+          // Only edition-specific source enters this server-protected chunk.
+          if (/\/src\/(components\/editions2027\/.*|content\/editions2027|pages\/Editions2027)\.(tsx?|jsx?)$/.test(id)) {
+            return 'editions2027-private';
+          }
           // React core — always needed. Include scheduler here to break the
           // circular dependency: react-dom needs scheduler (in vendor), vendor
           // needs React (from react-core) → circular. Putting scheduler in

@@ -11,6 +11,7 @@ import { serveStatic } from "./_core/vite";
 import { registerEditionsProxyRoutes } from "./routers/editionsProxyRouter";
 import { portfolioSections } from "../client/src/content/portfolioSections";
 import { productPages } from "../client/src/content/productPages";
+import { getPageConnections, pageConnections, editionPageConnections } from "../shared/pageConnections";
 
 const template = '<!doctype html><html><head><title>Old title</title><meta content="old" name="description"><meta property="og:title" content="old"><link href="https://wrong.example/" rel="canonical"><meta name="viewport" content="width=device-width"><style>.hero {color:blue}</style></head><body><div id="root"></div><script type="module" src="/assets/app.js"></script></body></html>';
 
@@ -53,6 +54,27 @@ describe("Shared SEO metadata", () => {
     expect(injectSEO(html, seo).match(/<title>/g)).toHaveLength(1);
   });
 
+  it("keeps the private edition resolvable without public discovery or promotional metadata", async () => {
+    const path = "/editions/2027";
+    const resolved = await resolvePageSEO(path);
+    expect(resolved.status).toBe(200);
+    expect(resolved.seo.noindex).toBe(true);
+    expect(resolved.seo.title).toBe("Private Preview | JioCommerce Editions 2027");
+    expect(resolved.seo.image).toBeUndefined();
+    expect(getPageConnections(path)).toEqual([]);
+    for (const destinations of Object.values({ ...pageConnections, ...editionPageConnections })) {
+      expect(destinations).not.toContain(path);
+    }
+    for (const source of Object.keys(publicPageSEO)) {
+      expect(getPageConnections(source).map(link => link.href)).not.toContain(path);
+    }
+    const $ = load(injectSEO(template, resolved.seo));
+    expect($('meta[name="robots"]').attr("content")).toContain("noindex");
+    expect($("#route-seo-structured-data")).toHaveLength(0);
+    expect($('meta[property="og:image"]').attr("content")).toBe(DEFAULT_IMAGE);
+    expect($('meta[name="twitter:image"]').attr("content")).toBe(DEFAULT_IMAGE);
+  });
+
   it("resolves published content metadata, rejects missing entries and distinguishes outages", async () => {
     const published = await resolvePageSEO("/blog/real-article", async () => ({ title: "Actual article", metaDescription: "Actual summary", featuredImageUrl: "/manus-storage/article.png", publishedAt: new Date("2026-01-02T00:00:00Z") }));
     expect(published.status).toBe(200);
@@ -74,6 +96,10 @@ describe("Shared SEO metadata", () => {
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toContain(SITE_URL + "/blog/actual-published-article");
     expect(urls).toContain(SITE_URL + "/editions/2025/build-and-scale");
+    expect(urls).not.toContain(SITE_URL + "/editions/2027");
+    for (const [path, seo] of Object.entries(publicPageSEO)) {
+      if (seo.noindex) expect(urls).not.toContain(SITE_URL + path);
+    }
     for (const section of portfolioSections) expect(urls).toContain(`${SITE_URL}/portfolio/${section.id}`);
     for (const product of productPages) expect(urls).toContain(`${SITE_URL}/products/${product.slug}`);
     expect(urls).not.toContain(SITE_URL + "/portfolio/unknown-stage");
@@ -200,11 +226,24 @@ describe("Initial HTTP response SEO", () => {
     }
   });
 
+  it("marks the native private edition noindex without using the archive proxy", async () => {
+    const response = await fetch(base + "/editions/2027");
+    expect(response.status).toBe(200);
+    const $ = load(await response.text());
+    expect($("title").text()).toBe(getStaticSEO("/editions/2027")?.title);
+    expect($('link[rel="canonical"]').attr("href")).toBe(SITE_URL + "/editions/2027");
+    expect($('meta[name="robots"]').attr("content")).toContain("noindex");
+    expect(response.headers.get("x-robots-tag")).toContain("noindex");
+    expect($("#root")).toHaveLength(1);
+    expect($("[data-wf-site]")).toHaveLength(0);
+    expect((await fetch(base + "/api/editions-proxy/2027")).status).toBe(404);
+  });
+
   it("returns real 404s and noindex for missing pages without disrupting assets, APIs or Editions", async () => {
     const missing = await fetch(base + "/unknown-page");
     expect(missing.status).toBe(404);
     expect(missing.headers.get("x-robots-tag")).toContain("noindex");
-    for (const path of ["/assets/missing.js", "/api/missing", "/editions/2027"]) expect((await fetch(base + path)).status).toBe(404);
+    for (const path of ["/assets/missing.js", "/api/missing", "/editions/2028", "/editions/2027/missing"]) expect((await fetch(base + path)).status).toBe(404);
     expect((await fetch(base + "/assets/app.js")).headers.get("content-type")).toContain("javascript");
     expect(await (await fetch(base + "/api/health")).json()).toEqual({ ok: true });
     const edition = await fetch(base + "/editions/2025");

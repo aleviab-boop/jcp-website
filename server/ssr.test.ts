@@ -37,6 +37,20 @@ describe("Public HTML rendering boundary", () => {
     expect(render).toHaveBeenCalledWith("/portfolio?campaign=review");
   });
 
+  it("keeps the private 2027 edition outside public static SSR", async () => {
+    expect(shouldRenderPage("/editions/2027?campaign=edition")).toBe(false);
+    render.mockClear();
+    const response = await fetch(base + "/editions/2027?campaign=edition");
+    expect(response.status).toBe(200);
+    const $ = load(await response.text());
+    expect($("#root").attr("data-ssr")).toBeUndefined();
+    expect($('link[rel="canonical"]').attr("href")).toBe("https://jiocommerce.io/editions/2027");
+    expect(render).not.toHaveBeenCalled();
+    for (const path of ["/editions/2024", "/editions/2025", "/editions/2026", "/editions/2027/missing", "/editions/2028"]) {
+      expect(shouldRenderPage(path), path).toBe(false);
+    }
+  });
+
   it("does not server-render private, unknown or database-backed pages", async () => {
     for (const path of ["/admin", "/admin/approval", "/unsubscribe", "/unknown", "/products/not-real", "/portfolio/not-real", "/blog/example", "/landing/example", "/editions/2025"]) {
       expect(shouldRenderPage(path), path).toBe(false);

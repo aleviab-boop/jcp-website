@@ -60,6 +60,7 @@ const CoPilot = lazy(() => import("./pages/CoPilot"));
 const Portfolio = lazy(() => import("./pages/Portfolio"));
 const PortfolioSection = lazy(() => import("./pages/PortfolioSection"));
 const CommerceResource = lazy(() => import("./pages/CommerceResource"));
+const Editions2027Access = lazy(() => import("./pages/Editions2027Access"));
 const Editions2026 = lazy(() => import("./pages/Editions2026"));
 const Editions2025 = lazy(() => import("./pages/Editions2025"));
 const Editions2024 = lazy(() => import("./pages/Editions2024"));
@@ -292,6 +293,7 @@ function Router() {
           <Route path="/industries/beauty-personal-care" component={CommerceResource} />
           <Route path="/industries/grocery" component={CommerceResource} />
           <Route path="/industries/electronics" component={CommerceResource} />
+          <Route path="/editions/2027" component={Editions2027Access} />
           <Route path="/editions/2026" component={Editions2026} />
           <Route path="/editions-2026" component={Editions2026} />
           {/* Editions 2024/2025: fetch from API proxy and replace document (no iframe) */}
