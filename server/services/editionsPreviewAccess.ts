@@ -6,6 +6,10 @@ import {
 } from "node:crypto";
 import { posix } from "node:path";
 import type { Express, Request } from "express";
+import {
+  editionsPreviewMedia,
+  isEditionsPreviewStorageAlias,
+} from "./editionsPreviewMedia";
 
 const PAGE = "/editions/2027";
 const ACCESS = "/api/editions/2027/access";
@@ -71,6 +75,7 @@ export function registerEditionsPreviewAccess(
     const access = pathname === ACCESS || pathname === `${ACCESS}/`;
     const asset =
       pathname.includes("/images/editions/2027/") ||
+      isEditionsPreviewStorageAlias(pathname) ||
       /^\/assets\/editions2027-private-.*\.(js|map)$/.test(pathname) ||
       /\/src\/(components\/editions2027\/.*|content\/editions2027|pages\/editions2027)\.(tsx?|jsx?)$/.test(
         pathname
@@ -127,4 +132,5 @@ export function registerEditionsPreviewAccess(
     if (page) return res.status(401).type("html").send(gate());
     return res.status(401).json({ error: "Preview access required" });
   });
+  app.use(editionsPreviewMedia);
 }
