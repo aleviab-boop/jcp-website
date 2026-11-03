@@ -5,6 +5,8 @@ import { ENV } from "../_core/env";
 
 // Server-only keys: never redirect to storage or put these in client bundles.
 const media = new Map([
+  ["/api/editions/2027/media/commerce-unfolded", "editions2027-commerce-unfolded-encrypted-e1.bin"],
+  ["/api/editions/2027/media/jiomart-splash", "editions2027-jiomart-splash-encrypted-e1.bin"],
   [
     "/images/editions/2027/commerce-unfolded.png",
     "editions2027-commerce-unfolded-encrypted-e1.bin",

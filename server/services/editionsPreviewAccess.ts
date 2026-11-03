@@ -74,6 +74,7 @@ export function registerEditionsPreviewAccess(
     const page = pathname === PAGE || pathname === `${PAGE}/`;
     const access = pathname === ACCESS || pathname === `${ACCESS}/`;
     const asset =
+      pathname.startsWith("/api/editions/2027/media/") ||
       pathname.includes("/images/editions/2027/") ||
       isEditionsPreviewStorageAlias(pathname) ||
       /^\/assets\/editions2027-private-.*\.(js|map)$/.test(pathname) ||

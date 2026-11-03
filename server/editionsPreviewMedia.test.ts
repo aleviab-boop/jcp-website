@@ -34,6 +34,8 @@ const ROUTES = [
     "editions2027-commerce-unfolded-encrypted-e1.bin",
   ],
   ["/manus-storage/editions2027-jiomart-splash-encrypted-e1.bin", "editions2027-jiomart-splash-encrypted-e1.bin"],
+  ["/api/editions/2027/media/commerce-unfolded", "editions2027-commerce-unfolded-encrypted-e1.bin"],
+  ["/api/editions/2027/media/jiomart-splash", "editions2027-jiomart-splash-encrypted-e1.bin"],
 ];
 
 function encryptedPayload(bytes = PNG) {

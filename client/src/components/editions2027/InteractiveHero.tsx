@@ -357,7 +357,7 @@ export default function InteractiveHero({
           }}
         >
           <img
-            src="/images/editions/2027/commerce-unfolded.png"
+            src="/api/editions/2027/media/commerce-unfolded"
             alt="An architectural world connecting a design studio, factory, warehouse, shop and home."
             width="1672"
             height="941"
