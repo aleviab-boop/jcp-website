@@ -43,6 +43,7 @@ describe("Editions preview HTTP access boundary", () => {
     registerEditionsPreviewAccess(app, {
       secret: SECRET,
       now: () => clock,
+      bundleDirectory: join(directory, "assets"),
       passwordVerifier: {
         salt: "test-only-salt",
         hash: scryptSync("test-preview-password", "test-only-salt", 32),

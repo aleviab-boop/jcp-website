@@ -6,6 +6,7 @@ import {
 } from "node:crypto";
 import { posix } from "node:path";
 import type { Express, Request } from "express";
+import { createEditionsPreviewBundleHandler } from "./editionsPreviewBundle";
 import {
   editionsPreviewMedia,
   isEditionsPreviewStorageAlias,
@@ -35,6 +36,7 @@ export function registerEditionsPreviewAccess(
     secret?: string;
     now?: () => number;
     passwordVerifier?: { salt: string; hash: Buffer };
+    bundleDirectory?: string;
   } = {}
 ) {
   const secret =
@@ -134,4 +136,5 @@ export function registerEditionsPreviewAccess(
     return res.status(401).json({ error: "Preview access required" });
   });
   app.use(editionsPreviewMedia);
+  app.use(createEditionsPreviewBundleHandler(options.bundleDirectory));
 }
