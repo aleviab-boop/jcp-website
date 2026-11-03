@@ -1,5 +1,5 @@
 import express from "express";
-import { createHmac } from "node:crypto";
+import { createCipheriv, createHmac, hkdfSync, randomBytes } from "node:crypto";
 import { request, type IncomingHttpHeaders, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -16,6 +16,7 @@ vi.mock("./_core/env", () => ({
 
 const NOW = 1_800_000_000_000;
 const SECRET = "test-only-media-cookie-secret";
+const STORAGE_SECRET = "test-only-media-storage-jwt-secret";
 const SIGNED_URL =
   "https://storage.example.test/private.png?signature=test-only";
 const PNG = Buffer.from(
@@ -25,15 +26,36 @@ const PNG = Buffer.from(
 const ROUTES = [
   [
     "/images/editions/2027/commerce-unfolded.png",
-    "commerce-unfolded_44d87f58.png",
+    "editions2027-commerce-unfolded-encrypted-e1.bin",
   ],
-  ["/images/editions/2027/jiomart-splash.png", "jiomart-splash_6364b967.png"],
+  ["/images/editions/2027/jiomart-splash.png", "editions2027-jiomart-splash-encrypted-e1.bin"],
   [
-    "/manus-storage/commerce-unfolded_44d87f58.png",
-    "commerce-unfolded_44d87f58.png",
+    "/manus-storage/editions2027-commerce-unfolded-encrypted-e1.bin",
+    "editions2027-commerce-unfolded-encrypted-e1.bin",
   ],
-  ["/manus-storage/jiomart-splash_6364b967.png", "jiomart-splash_6364b967.png"],
+  ["/manus-storage/editions2027-jiomart-splash-encrypted-e1.bin", "editions2027-jiomart-splash-encrypted-e1.bin"],
 ];
+
+function encryptedPayload(bytes = PNG) {
+  const key = Buffer.from(
+    hkdfSync(
+      "sha256",
+      Buffer.from(process.env.JWT_SECRET!),
+      Buffer.from("jcp-editions-2027"),
+      Buffer.from("preview-media-storage-v1"),
+      32
+    )
+  );
+  const nonce = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", key, nonce);
+  const ciphertext = Buffer.concat([cipher.update(bytes), cipher.final()]);
+  return Buffer.concat([
+    Buffer.from("JCP27M1"),
+    nonce,
+    cipher.getAuthTag(),
+    ciphertext,
+  ]);
+}
 
 function signedCookie() {
   const expiry = String(NOW + 60_000);
@@ -57,6 +79,7 @@ describe("Editions preview protected media HTTP boundary", () => {
   beforeEach(async () => {
     upstream.mockReset();
     vi.stubGlobal("fetch", upstream);
+    vi.stubEnv("JWT_SECRET", STORAGE_SECRET);
     const app = express();
     registerEditionsPreviewAccess(app, { secret: SECRET, now: () => NOW });
     // Represents both the later generic storage proxy and static/HTML fallback.
@@ -73,6 +96,7 @@ describe("Editions preview protected media HTTP boundary", () => {
       server.close(error => (error ? reject(error) : resolve()))
     );
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
     vi.restoreAllMocks();
   });
 
@@ -107,20 +131,20 @@ describe("Editions preview protected media HTTP boundary", () => {
     });
   }
 
-  function mockImage() {
+  function mockImage(payload = encryptedPayload()) {
     upstream
       .mockResolvedValueOnce(Response.json({ url: SIGNED_URL }))
-      .mockResolvedValueOnce(new Response(PNG));
+      .mockResolvedValueOnce(new Response(payload));
   }
 
   it.each([
     "/editions/2027",
     ...ROUTES.map(([path]) => path),
     "/images%2feditions%2f2027%2fcommerce-unfolded.png",
-    "/manus-storage%2fcommerce-unfolded_44d87f58.png",
-    "/MANUS-STORAGE/JIOMART-SPLASH_6364B967.PNG",
-    "/manus-storage/other/../jiomart-splash_6364b967.png",
-    "/manus-storage/%6aiomart-splash_6364b967.png?download=1",
+    "/manus-storage%2feditions2027-commerce-unfolded-encrypted-e1.bin",
+    "/MANUS-STORAGE/EDITIONS2027-JIOMART-SPLASH-ENCRYPTED-E1.BIN",
+    "/manus-storage/other/../editions2027-jiomart-splash-encrypted-e1.bin",
+    "/manus-storage/%65ditions2027-jiomart-splash-encrypted-e1.bin?download=1",
   ])("denies anonymous access without fetching: %s", async path => {
     const response = await send(path);
     expect(response.status).toBe(401);
@@ -130,7 +154,7 @@ describe("Editions preview protected media HTTP boundary", () => {
   });
 
   it.each(ROUTES)(
-    "serves exact upstream PNG bytes without redirect: %s",
+    "decrypts authenticated ciphertext to exact original PNG bytes without redirect: %s",
     async (path, key) => {
       mockImage();
       const response = await send(
@@ -141,11 +165,21 @@ describe("Editions preview protected media HTTP boundary", () => {
       expect(response.body).toEqual(PNG);
       expect(response.headers["content-type"]).toBe("image/png");
       expect(response.headers["x-content-type-options"]).toBe("nosniff");
+      expect(response.headers["x-jcp-preview-media"]).toBe("authenticated-ciphertext-v1");
       expect(response.headers.location).toBeUndefined();
       expectPrivate(response.headers);
       const clientResponse =
         JSON.stringify(response.headers) + response.body.toString("latin1");
-      for (const hidden of [SIGNED_URL, key, ENV.forgeApiKey, ENV.forgeApiUrl])
+      for (const hidden of [
+        SIGNED_URL,
+        key,
+        ENV.forgeApiKey,
+        ENV.forgeApiUrl,
+        SECRET,
+        STORAGE_SECRET,
+        signedCookie(),
+        "JCP27M1",
+      ])
         expect(clientResponse).not.toContain(hidden);
       expect(upstream).toHaveBeenCalledTimes(2);
       const [endpoint, options] = upstream.mock.calls[0];
@@ -161,6 +195,55 @@ describe("Editions preview protected media HTTP boundary", () => {
         SIGNED_URL,
         { signal: expect.any(AbortSignal), redirect: "error" },
       ]);
+    }
+  );
+
+  it.each([
+    "modified magic",
+    "modified nonce",
+    "modified tag",
+    "modified ciphertext",
+    "truncated header",
+    "truncated ciphertext",
+    "missing format",
+    "plaintext PNG",
+  ])(
+    "rejects untrusted storage payload without disclosure: %s",
+    async failure => {
+      const log = vi.spyOn(console, "error").mockImplementation(() => {});
+      let payload = encryptedPayload();
+      const offsets: Record<string, number | undefined> = {
+        "modified magic": 0,
+        "modified nonce": 7,
+        "modified tag": 19,
+        "modified ciphertext": 35,
+      };
+      const offset = offsets[failure];
+      if (offset !== undefined) payload[offset] ^= 1;
+      else if (failure === "truncated header")
+        payload = payload.subarray(0, 34);
+      else if (failure === "truncated ciphertext")
+        payload = payload.subarray(0, -1);
+      else if (failure === "missing format") payload = payload.subarray(7);
+      else payload = PNG;
+      mockImage(payload);
+      const response = await send(ROUTES[0][0], signedCookie());
+      expect(response.status).toBe(502);
+      expect(response.body.toString()).toBe("Preview media unavailable");
+      expect(response.headers.location).toBeUndefined();
+      expect(response.headers["x-content-type-options"]).toBe("nosniff");
+      expectPrivate(response.headers);
+      const clientResponse =
+        JSON.stringify(response.headers) + response.body.toString();
+      for (const hidden of [
+        SIGNED_URL,
+        ENV.forgeApiKey,
+        STORAGE_SECRET,
+        signedCookie(),
+      ])
+        expect(clientResponse).not.toContain(hidden);
+      expect(upstream).toHaveBeenCalledTimes(2);
+      expect(log).not.toHaveBeenCalled();
     }
   );
 
@@ -191,7 +274,7 @@ describe("Editions preview protected media HTTP boundary", () => {
     "/images/editions/2027/../../untrusted.png",
     "/images/editions/2027/https%3A%2F%2Funtrusted.example%2Fimage.png",
     "/manus-storage/unlisted.png",
-    "/manus-storage/commerce-unfolded_44d87f58.png.extra",
+    "/manus-storage/editions2027-commerce-unfolded-encrypted-e1.bin.extra",
     "/public.png",
   ])("passes unknown media through without fetching: %s", async path => {
     const response = await send(path, signedCookie());
@@ -247,7 +330,9 @@ describe("Editions preview protected media HTTP boundary", () => {
         );
         upstream.mockResolvedValueOnce(response);
       } else {
-        upstream.mockResolvedValueOnce(new Response(SIGNED_URL));
+        upstream.mockResolvedValueOnce(
+          new Response(encryptedPayload(Buffer.from(SIGNED_URL)))
+        );
       }
     }
     const response = await send(ROUTES[0][0], signedCookie());
@@ -261,6 +346,19 @@ describe("Editions preview protected media HTTP boundary", () => {
     );
     expect(log).not.toHaveBeenCalled();
   });
+
+  it.each([undefined, ""])(
+    "fails closed without fetching when JWT_SECRET is %s",
+    async value => {
+      vi.stubEnv("JWT_SECRET", value);
+      const response = await send(ROUTES[0][0], signedCookie());
+      expect(response.status).toBe(502);
+      expect(response.body.toString()).toBe("Preview media unavailable");
+      expect(response.headers.location).toBeUndefined();
+      expectPrivate(response.headers);
+      expect(upstream).not.toHaveBeenCalled();
+    }
+  );
 
   it("fails closed without fetching when Forge configuration is absent", async () => {
     const key = ENV.forgeApiKey;

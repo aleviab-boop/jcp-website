@@ -1,3 +1,4 @@
+import { createDecipheriv, hkdfSync } from "node:crypto";
 import { posix } from "node:path";
 import type { RequestHandler } from "express";
 import { ENV } from "../_core/env";
@@ -6,17 +7,18 @@ import { ENV } from "../_core/env";
 const media = new Map([
   [
     "/images/editions/2027/commerce-unfolded.png",
-    "commerce-unfolded_44d87f58.png",
+    "editions2027-commerce-unfolded-encrypted-e1.bin",
   ],
-  ["/images/editions/2027/jiomart-splash.png", "jiomart-splash_6364b967.png"],
+  ["/images/editions/2027/jiomart-splash.png", "editions2027-jiomart-splash-encrypted-e1.bin"],
   [
-    "/manus-storage/commerce-unfolded_44d87f58.png",
-    "commerce-unfolded_44d87f58.png",
+    "/manus-storage/editions2027-commerce-unfolded-encrypted-e1.bin",
+    "editions2027-commerce-unfolded-encrypted-e1.bin",
   ],
-  ["/manus-storage/jiomart-splash_6364b967.png", "jiomart-splash_6364b967.png"],
+  ["/manus-storage/editions2027-jiomart-splash-encrypted-e1.bin", "editions2027-jiomart-splash-encrypted-e1.bin"],
 ]);
 const TIMEOUT_MS = 10_000;
 const PNG_SIGNATURE = Buffer.from("89504e470d0a1a0a", "hex");
+const STORAGE_MAGIC = Buffer.from("JCP27M1");
 
 /** Receives the gate's decoded, normalized, lowercase pathname. */
 export function isEditionsPreviewStorageAlias(pathname: string) {
@@ -35,7 +37,17 @@ export const editionsPreviewMedia: RequestHandler = async (req, res, next) => {
   }
 
   try {
-    if (!ENV.forgeApiUrl || !ENV.forgeApiKey) throw new Error();
+    if (!process.env.JWT_SECRET || !ENV.forgeApiUrl || !ENV.forgeApiKey)
+      throw new Error();
+    const storageKey = Buffer.from(
+      hkdfSync(
+        "sha256",
+        Buffer.from(process.env.JWT_SECRET),
+        Buffer.from("jcp-editions-2027"),
+        Buffer.from("preview-media-storage-v1"),
+        32
+      )
+    );
     const endpoint = new URL(
       "v1/storage/presign/get",
       ENV.forgeApiUrl.replace(/\/+$/, "") + "/"
@@ -55,9 +67,22 @@ export const editionsPreviewMedia: RequestHandler = async (req, res, next) => {
       redirect: "error",
     });
     if (!image.ok) throw new Error();
-    const bytes = Buffer.from(await image.arrayBuffer());
+    const payload = Buffer.from(await image.arrayBuffer());
+    if (payload.length < 35 || !payload.subarray(0, 7).equals(STORAGE_MAGIC))
+      throw new Error();
+    const decipher = createDecipheriv(
+      "aes-256-gcm",
+      storageKey,
+      payload.subarray(7, 19)
+    );
+    decipher.setAuthTag(payload.subarray(19, 35));
+    const bytes = Buffer.concat([
+      decipher.update(payload.subarray(35)),
+      decipher.final(),
+    ]);
     if (!bytes.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE))
       throw new Error();
+    res.set("X-JCP-Preview-Media", "authenticated-ciphertext-v1");
     res.type("png").send(bytes);
   } catch {
     // Do not expose or log signed URLs, credentials, keys or upstream errors.
