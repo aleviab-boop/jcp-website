@@ -141,6 +141,12 @@ const NAV_ITEMS: NavItem[] = [
     label: "Editions",
     children: [
       {
+        label: "Editions 2027",
+        href: "/editions/2027",
+        description: "Explore the 2027 edition",
+        icon: <Calendar className="w-4 h-4" />,
+      },
+      {
         label: "Editions 2026",
         href: "/editions/2026",
         description: "Explore the 2026 edition playground",

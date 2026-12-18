@@ -6051,7 +6051,7 @@ export default function Home() {
           {/* Main hero content */}
           <div className="max-w-2xl flex-1 flex flex-col justify-center">
             {/* Eyebrow badge */}
-            <a href="/editions/2026">
+            <a href="/editions/2027">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -6062,7 +6062,7 @@ export default function Home() {
                 <motion.div animate={{ rotate: [0, 360] }} transition={{ repeat: Infinity, duration: 4, ease: 'linear' }}>
                   <Sparkles className="w-4 h-4" />
                 </motion.div>
-                <span className="text-sm font-semibold">Introducing JCP 2026 Edition</span>
+                <span className="text-sm font-semibold">Introducing JCP 2027 Edition</span>
               </motion.div>
             </a>
 
@@ -6111,13 +6111,13 @@ export default function Home() {
                 </motion.div>
               </MagneticButton>
               <MagneticButton strength={0.3}>
-                <a href="/editions/2026"
+                <a href="/editions/2027"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full border text-sm font-semibold transition-colors hover:bg-white/10"
                   style={{ borderColor: 'rgba(255,255,255,0.4)', color: '#FFFFFF' }}
                 >
                   <span className="flex items-center gap-2">
                     <Play className="w-4 h-4" />
-                    Explore Editions 2026
+                    Explore Editions 2027
                   </span>
                 </a>
               </MagneticButton>
