@@ -479,3 +479,31 @@ main,
     radial-gradient(ellipse at 78% 28%, rgba(248, 105, 157, .14), transparent 40%),
     linear-gradient(90deg, rgba(15, 10, 33, .46), transparent 74%) !important;
 }
+
+/* Side district panels: stronger pop-up emphasis on hover / keyboard focus. */
+html.commerce-district-mode .map-story-stage .map-story-control {
+  transition: translate .35s cubic-bezier(.2, .72, .16, 1), scale .35s cubic-bezier(.2, .72, .16, 1), box-shadow .35s ease, border-color .35s ease, filter .35s ease;
+}
+html.commerce-district-mode .map-story-stage .map-story-control:hover,
+html.commerce-district-mode .map-story-stage .map-story-control:focus-visible {
+  z-index: 5;
+  animation: none; /* lets the hover glow replace the Sell & Serve idle glow */
+  border-color: var(--district-accent);
+  filter: brightness(1.1) saturate(1.12);
+  box-shadow:
+    0 30px 64px rgba(0, 0, 0, .5),
+    0 0 0 1px var(--district-accent),
+    0 0 38px color-mix(in srgb, var(--district-accent) 55%, transparent),
+    0 0 90px color-mix(in srgb, var(--district-accent) 24%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.commerce-district-mode .map-story-stage .map-story-control:hover,
+  html.commerce-district-mode .map-story-stage .map-story-control:focus-visible {
+    translate: 0 -8px;
+    scale: 1.035;
+  }
+}
+html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-control[data-district="sell-and-serve"]:hover,
+html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-control[data-district="sell-and-serve"]:focus-visible {
+  animation: none;
+}

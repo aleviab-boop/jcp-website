@@ -99,7 +99,7 @@
     mapFrame.classList.add('map-story-globe-frame')
     const globe = el('div', 'map-story-globe')
     globe.setAttribute('role', 'group')
-    globe.setAttribute('aria-label', 'Rotating neon globe of Earth.')
+    globe.setAttribute('aria-label', 'Neon globe of Earth.')
     const globeRim = el('span', 'map-story-globe-rim')
     globeRim.setAttribute('aria-hidden', 'true')
     const globeSurface = el('div', 'map-story-globe-surface')
