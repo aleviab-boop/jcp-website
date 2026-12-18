@@ -2387,8 +2387,7 @@ html.commerce-district-mode .map-story-control { transform-style: preserve-3d; }
 .map-story-control-back {
   --fit: 1;
   position: absolute;
-  inset: 0 0 auto 0;
-  min-height: 100%;
+  inset: 0;
   z-index: 6;
   display: none;
   flex-direction: column;
@@ -2409,12 +2408,10 @@ html.commerce-district-mode .map-story-control { transform-style: preserve-3d; }
 }
 .map-story-control.is-flipped .map-story-control-back { display: flex; }
 .map-story-control.is-flipped { border-color: var(--district-accent); }
-/* A flipped card may extend past its own box, so let it show above its neighbours. */
-html.commerce-district-mode .map-story-stage .map-story-control.is-flipped { z-index: 10; overflow: visible; }
-.map-story-control.is-flipped .map-story-control-back {
-  border: 1px solid var(--district-accent);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .55);
-}
+/* When space is tight the back drops detail (see fitFlipBack in map-story.js). */
+.map-story-control-back.is-compact .map-story-back-chips,
+.map-story-control-back.is-tight .map-story-back-product-summary { display: none; }
+.map-story-control-back.is-tight .map-story-back-hint { display: none; }
 .map-story-back-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .map-story-back-eyebrow { color: var(--district-accent); font-size: calc(9px * var(--fit)); font-weight: 800; letter-spacing: .14em; line-height: 1.35; text-transform: uppercase; }
 .map-story-back-close { flex: 0 0 auto; display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid color-mix(in srgb, var(--district-accent) 60%, transparent); border-radius: 50%; color: var(--district-accent); font-size: 12px; line-height: 1; }
@@ -2427,3 +2424,8 @@ html.commerce-district-mode .map-story-stage .map-story-control.is-flipped { z-i
 .map-story-back-chips { display: flex; flex-wrap: wrap; gap: calc(4px * var(--fit)); }
 .map-story-back-chip { padding: calc(2px * var(--fit)) calc(6px * var(--fit)); border: 1px solid rgba(255, 255, 255, .28); border-radius: 4px; color: rgba(255, 255, 255, .88); font-size: calc(9.5px * var(--fit)); line-height: 1.25; }
 .map-story-back-hint { margin-top: auto; padding-top: calc(4px * var(--fit)); color: rgba(255, 255, 255, .5); font-size: 8px; font-weight: 800; letter-spacing: .18em; }
+.map-story-control-back.is-tight { padding-block: 10px; }
+.map-story-control-back.is-tight .map-story-back-head { display: none; }
+.map-story-control-back.is-tight .map-story-back-products { flex-direction: row; flex-wrap: wrap; column-gap: 0; row-gap: 2px; }
+.map-story-control-back.is-tight .map-story-back-product + .map-story-back-product::before { content: "·"; margin: 0 6px; color: var(--district-accent); }
+.map-story-control-back.is-tight .map-story-back-product { flex-direction: row; align-items: baseline; }

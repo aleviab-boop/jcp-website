@@ -40,22 +40,23 @@
     return back
   }
 
-  // Make the whole back readable at once: first shrink text a little; if it still
-  // doesn't fit, let the back extend below the card (over its neighbour) up to the
-  // bottom of the screen, shrinking text further (min 72%). Scroll only as a last resort.
+  // Keep the back exactly the size of its card and make it readable at once:
+  // shrink text a little, then drop the capability chips, then the IP summaries,
+  // shrinking text again at each step (min 72%). Scroll only as a last resort.
   function fitFlipBack(back) {
     if (!back || !back.offsetParent) return
-    const card = back.parentElement
-    const cardHeight = card.clientHeight
     let fit = 1
     const setFit = (value) => { fit = value; back.style.setProperty('--fit', String(value)) }
-    back.style.maxHeight = ''
-    setFit(1)
-    while (back.scrollHeight > cardHeight + 1 && fit > 0.86) setFit(Math.round((fit - 0.02) * 100) / 100)
-    if (back.scrollHeight <= cardHeight + 1) return
-    const available = Math.max(cardHeight, window.innerHeight - card.getBoundingClientRect().top - 12)
-    back.style.maxHeight = `${available}px`
-    while (back.scrollHeight > available + 1 && fit > 0.72) setFit(Math.round((fit - 0.02) * 100) / 100)
+    const overflows = () => back.scrollHeight > back.clientHeight + 1
+    const shrinkTo = (min) => { setFit(1); while (overflows() && fit > min) setFit(Math.round((fit - 0.02) * 100) / 100) }
+    back.classList.remove('is-compact', 'is-tight')
+    shrinkTo(0.84)
+    if (!overflows()) return
+    back.classList.add('is-compact')
+    shrinkTo(0.84)
+    if (!overflows()) return
+    back.classList.add('is-tight')
+    shrinkTo(0.72)
   }
   window.addEventListener('resize', () => {
     document.querySelectorAll('.map-story-control.is-flipped .map-story-control-back').forEach(fitFlipBack)
