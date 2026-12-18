@@ -40,6 +40,27 @@
     return back
   }
 
+  // Make the whole back readable at once: first shrink text a little; if it still
+  // doesn't fit, let the back extend below the card (over its neighbour) up to the
+  // bottom of the screen, shrinking text further (min 72%). Scroll only as a last resort.
+  function fitFlipBack(back) {
+    if (!back || !back.offsetParent) return
+    const card = back.parentElement
+    const cardHeight = card.clientHeight
+    let fit = 1
+    const setFit = (value) => { fit = value; back.style.setProperty('--fit', String(value)) }
+    back.style.maxHeight = ''
+    setFit(1)
+    while (back.scrollHeight > cardHeight + 1 && fit > 0.86) setFit(Math.round((fit - 0.02) * 100) / 100)
+    if (back.scrollHeight <= cardHeight + 1) return
+    const available = Math.max(cardHeight, window.innerHeight - card.getBoundingClientRect().top - 12)
+    back.style.maxHeight = `${available}px`
+    while (back.scrollHeight > available + 1 && fit > 0.72) setFit(Math.round((fit - 0.02) * 100) / 100)
+  }
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.map-story-control.is-flipped .map-story-control-back').forEach(fitFlipBack)
+  })
+
   function flipControl(button) {
     if (button.dataset.flipping === 'true') return
     const toBack = !button.classList.contains('is-flipped')
@@ -47,7 +68,11 @@
       button.classList.toggle('is-flipped', toBack)
       button.setAttribute('aria-pressed', String(toBack))
       button.querySelector('.map-story-control-back')?.setAttribute('aria-hidden', String(!toBack))
-      if (toBack) button.querySelector('.map-story-control-back')?.scrollTo?.(0, 0)
+      if (toBack) {
+        const back = button.querySelector('.map-story-control-back')
+        back?.scrollTo?.(0, 0)
+        fitFlipBack(back)
+      }
     }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !button.animate) return swap()
     button.dataset.flipping = 'true'
