@@ -1,0 +1,42 @@
+.closing-harbor-scene { position: relative; isolation: isolate; }
+.closing-harbor-scene > .closing-cinematic { position: absolute; z-index: 0; inset: 0; overflow: hidden; background: #0d0a22; pointer-events: none; }
+.closing-cinematic-back,
+.closing-cinematic-rain,
+.closing-cinematic-city,
+.closing-cinematic-opening,
+.closing-cinematic-shade,
+.closing-cinematic-doors { position: absolute; inset: 0; width: 100%; height: 100%; }
+.closing-cinematic-back,
+.closing-cinematic-rain,
+.closing-cinematic-city,
+.closing-cinematic-aerial,
+.closing-cinematic-tilt { object-fit: cover; object-position: center; user-select: none; }
+.closing-cinematic-back { z-index: 0; transform-origin: 50% 40%; }
+.closing-cinematic-rain { z-index: 1; opacity: 0; transition: opacity .7s linear; }
+.closing-cinematic-rain.is-active { opacity: 1; }
+.closing-cinematic-city { z-index: 2; transform-origin: 50% 45%; }
+.closing-cinematic-shade { z-index: 3; opacity: 0; background: linear-gradient(180deg, rgba(13,8,40,.48), transparent 45%); }
+.closing-cinematic-opening { z-index: 4; overflow: hidden; opacity: 0; }
+.closing-cinematic-aerial,
+.closing-cinematic-tilt { position: absolute; inset: 0; width: 100%; height: 100%; }
+.closing-cinematic-tilt { opacity: 0; }
+.closing-cinematic-doors { z-index: 6; display: flex; overflow: hidden; visibility: hidden; }
+.closing-harbor-playing .closing-cinematic-doors { visibility: visible; }
+.closing-cinematic-door { display: block; width: 50%; height: 100%; flex: 0 0 50%; background-repeat: no-repeat; background-size: 200% 100%; will-change: transform; }
+.closing-cinematic-door-left { background-position: 0 50%; }
+.closing-cinematic-door-right { background-position: 100% 50%; }
+.closing-harbor-scene > .closing-art { display: none; }
+.closing-harbor-scene:before { z-index: 2; pointer-events: none; }
+.closing-harbor-scene > .closing-inner { z-index: 8; }
+.closing-harbor-static .closing-cinematic-rain,
+.closing-harbor-static .closing-cinematic-opening,
+.closing-harbor-static .closing-cinematic-doors { display: none; }
+.closing-harbor-static .closing-cinematic-shade { opacity: .7; }
+@media (prefers-reduced-motion: reduce) {
+  .closing-harbor-scene .closing-cinematic-rain,
+  .closing-harbor-scene .closing-cinematic-opening,
+  .closing-harbor-scene .closing-cinematic-doors { display: none !important; }
+  .closing-harbor-scene .closing-cinematic-shade { opacity: .7 !important; }
+  .closing-harbor-scene .closing-cinematic-back,
+  .closing-harbor-scene .closing-cinematic-city { transform: none !important; }
+}

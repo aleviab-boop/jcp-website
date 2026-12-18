@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08091b" />
+    <meta
+      name="description"
+      content="Editions 2027 by JioCommerce — one connected retail platform across six districts and four collections."
+    />
+    <title>Editions 2027 — JioCommerce</title>
+    <link rel="preload" href="/editions-2027/pricedown-bl.otf" as="font" type="font/otf" crossorigin />
+    <script type="module" crossorigin src="/editions-2027/editions-2027-previous.js"></script>
+    <link rel="stylesheet" crossorigin href="/editions-2027/editions-2027-previous.css">
+    <link rel="stylesheet" href="/editions-2027/map-story.css">
+    <link rel="stylesheet" href="/editions-2027/ip-library.css">
+    <link rel="stylesheet" href="/editions-2027/closing-cinematic.css">
+    <link rel="stylesheet" href="/editions-2027/closing-free-roam.css">
+    <link rel="stylesheet" href="/editions-2027/neon-atmosphere.css">
+    <link rel="stylesheet" href="/editions-2027/opening-loader.css">
+    <script defer src="/editions-2027/map-story.js"></script>
+    <script defer src="/editions-2027/ip-library.js"></script>
+    <script defer src="/editions-2027/closing-cinematic.js"></script>
+    <script defer src="/editions-2027/ambient-motion.js"></script>
+    <script defer src="/editions-2027/opening-loader.js"></script>
+  </head>
+  <body>
+    <section id="city-opening-loader" class="city-opening-loader" aria-label="Welcome to Commerce World opening sequence">
+      <div class="city-opening-loader-brand" role="img" aria-label="Jio Commerce Platform">
+        <span class="city-opening-loader-brand-mark" aria-hidden="true"><img src="/editions-2027/jiocommerce-platform-mark.png" alt=""></span>
+        <span class="city-opening-loader-brand-copy" aria-hidden="true">
+          <strong>Jio Commerce</strong>
+          <span>Platform</span>
+        </span>
+      </div>
+      <div class="city-opening-loader-readout" aria-label="Loading progress">
+        <span class="city-opening-loader-label" aria-hidden="true">LOADING</span>
+        <strong id="city-opening-loader-percent" aria-hidden="true">00%</strong>
+      </div>
+      <div id="city-opening-loader-bar" class="city-opening-loader-track" role="progressbar" aria-label="Commerce World opening sequence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="city-opening-loader-fill"></span>
+      </div>
+    </section>
+    <div id="root"></div>
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.getElementById('city-opening-loader')?.remove()
+        document.getElementById('root').innerHTML = `
+          <main style="min-height:100vh;display:grid;place-content:center;padding:32px;background:#08091b;color:#f3f1ff;font-family:system-ui,sans-serif">
+            <section style="max-width:560px">
+              <p style="color:#76e4eb;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">JioCommerce · Editions 2027</p>
+              <h1 style="font-size:clamp(36px,8vw,64px);line-height:1;letter-spacing:-.06em">Open the Editions 2027 experience</h1>
+              <p>This React app needs Vite to serve it. Opening <code>index.html</code> directly will show a blank page.</p>
+              <p>In Terminal, run these commands from the project folder:</p>
+              <pre style="padding:18px;background:#151239;color:#fff;line-height:1.7;overflow:auto">npm install\nnpm run dev</pre>
+              <p>Then open <strong>http://localhost:5173</strong>.</p>
+            </section>
+          </main>
+        `
+      }
+    </script>
+  </body>
+</html>
