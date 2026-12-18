@@ -110,10 +110,10 @@ describe("Editions Internal Routing", () => {
   });
 
   describe("Route registered in App.tsx", () => {
-    it("App.tsx routes the native /editions/2027 page through preview access", () => {
+    it("App.tsx routes the native /editions/2027 page directly (no password gate)", () => {
       const content = readFile("App.tsx");
-      expect(content).toContain('lazy(() => import("./pages/Editions2027Access"))');
-      expect(content).toContain('<Route path="/editions/2027" component={Editions2027Access} />');
+      expect(content).toContain('lazy(() => import("./pages/Editions2027"))');
+      expect(content).toContain('<Route path="/editions/2027" component={Editions2027} />');
     });
 
     it("App.tsx retains the /editions/2026 React fallback route", () => {

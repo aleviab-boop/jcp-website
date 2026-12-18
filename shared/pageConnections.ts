@@ -23,6 +23,7 @@ const electronics = "/industries/electronics";
 
 /** Editorial next steps: a related capability, a retail use case and planning help. */
 export const pageConnections: Record<string, readonly string[]> = {
+  "/editions/2027": ["/editions/2026", "/products", "/resources"],
   "/": ["/portfolio", "/solutions", "/resources"],
   "/about-us": ["/", "/professional-services", "/case-studies"],
   "/products": ["/portfolio", "/solutions/omnichannel-retail", evaluation],
@@ -55,7 +56,7 @@ export const pageConnections: Record<string, readonly string[]> = {
   ],
   "/pricing": ["/products", "/professional-services", evaluation],
   "/professional-services": ["/about-us", "/pricing", migration],
-  "/editions": ["/update-log", "/portfolio", "/blog"],
+  "/editions": ["/editions/2027", "/update-log", "/blog"],
   "/update-log": ["/editions", "/extension-ecosystem", integration],
   "/blog": ["/resources", "/case-studies", "/ai-for-commerce"],
   "/resources": [evaluation, migration, integration],
@@ -242,7 +243,6 @@ export const editionPageConnections: Record<string, readonly string[]> = {
 
 // These pages serve task completion, private previews or legal information.
 export const discoveryExcludedPaths = new Set([
-  "/editions/2027",
   "/contact-us",
   "/demo",
   "/status",

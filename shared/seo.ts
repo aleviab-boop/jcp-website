@@ -76,12 +76,11 @@ const pages: Array<[string, string, string]> = [
   ["/terms", "Terms and Conditions | JioCommerce", "Read the terms and conditions governing access to and use of the JioCommerce website and its services."],
   ["/editions/2024", "JioCommerce Editions 2024 | Product Releases", "Explore JioCommerce Editions 2024 and the product capabilities showcased across commerce experiences and retail operations."],
   ["/editions/2025", "JioCommerce Editions 2025 | Product Releases", "Explore JioCommerce Editions 2025 across selling, marketing, fulfilment, platform development and generative AI."],
-  ["/editions/2027", "Private Preview | JioCommerce Editions 2027", "A private preview of JioCommerce Editions 2027."],
+  ["/editions/2027", "JioCommerce Editions 2027 | Explore the latest product releases", "Explore product releases across planning, sourcing, production, fulfilment and retail in the JioCommerce 2027 Edition."],
   ["/editions/2026", "JioCommerce Editions 2026 | Commerce Playground", "Explore the interactive JioCommerce Editions 2026 playground and product capabilities across commerce, AI and connected retail operations."],
 ];
 
 export const publicPageSEO: Record<string, PageSEO> = Object.fromEntries(pages.map(([path, title, description]) => [path, { title, description, canonical: SITE_URL + path }]));
-publicPageSEO["/editions/2027"].noindex = true;
 for (const resource of [resourceHub, portfolioHub, ...commerceResources]) {
   publicPageSEO[resource.path] = { title: resource.title, description: resource.description, canonical: SITE_URL + resource.path };
 }

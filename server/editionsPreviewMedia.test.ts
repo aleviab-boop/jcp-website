@@ -4,8 +4,10 @@ import { request, type IncomingHttpHeaders, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ENV } from "./_core/env";
-import { registerEditionsPreviewAccess } from "./services/editionsPreviewAccess";
-import { isEditionsPreviewStorageAlias } from "./services/editionsPreviewMedia";
+import {
+  editionsPreviewMedia,
+  isEditionsPreviewStorageAlias,
+} from "./services/editionsPreviewMedia";
 
 vi.mock("./_core/env", () => ({
   ENV: {
@@ -68,12 +70,10 @@ function signedCookie() {
 }
 
 function expectPrivate(headers: IncomingHttpHeaders) {
-  expect(headers["cache-control"]).toBe("private, no-store");
-  expect(headers["x-robots-tag"]).toBe("noindex, nofollow");
-  expect(headers.vary).toContain("Cookie");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
 }
 
-describe("Editions preview protected media HTTP boundary", () => {
+describe("Editions 2027 media delivery", () => {
   let server: Server;
   let port: number;
   const upstream = vi.fn<typeof fetch>();
@@ -83,7 +83,7 @@ describe("Editions preview protected media HTTP boundary", () => {
     vi.stubGlobal("fetch", upstream);
     vi.stubEnv("JWT_SECRET", STORAGE_SECRET);
     const app = express();
-    registerEditionsPreviewAccess(app, { secret: SECRET, now: () => NOW });
+    app.use(editionsPreviewMedia);
     // Represents both the later generic storage proxy and static/HTML fallback.
     app.use((_req, res) => res.status(404).send("FALLBACK"));
     server = await new Promise<Server>((resolve, reject) => {
@@ -138,22 +138,6 @@ describe("Editions preview protected media HTTP boundary", () => {
       .mockResolvedValueOnce(Response.json({ url: SIGNED_URL }))
       .mockResolvedValueOnce(new Response(payload));
   }
-
-  it.each([
-    "/editions/2027",
-    ...ROUTES.map(([path]) => path),
-    "/images%2feditions%2f2027%2fcommerce-unfolded.png",
-    "/manus-storage%2feditions2027-commerce-unfolded-encrypted-e1.bin",
-    "/MANUS-STORAGE/EDITIONS2027-JIOMART-SPLASH-ENCRYPTED-E1.BIN",
-    "/manus-storage/other/../editions2027-jiomart-splash-encrypted-e1.bin",
-    "/manus-storage/%65ditions2027-jiomart-splash-encrypted-e1.bin?download=1",
-  ])("denies anonymous access without fetching: %s", async path => {
-    const response = await send(path);
-    expect(response.status).toBe(401);
-    expect(response.headers.location).toBeUndefined();
-    expectPrivate(response.headers);
-    expect(upstream).not.toHaveBeenCalled();
-  });
 
   it.each(ROUTES)(
     "decrypts authenticated ciphertext to exact original PNG bytes without redirect: %s",

@@ -13,7 +13,7 @@ import { registerEditionsProxyRoutes, warmEditionsCache } from "../routers/editi
 import { registerStorageProxy } from "./storageProxy";
 import { registerScheduledSyncRoutes } from "../routers/scheduledSyncRouter";
 import { registerSeoRoutes } from "../services/seo";
-import { registerEditionsPreviewAccess } from "../services/editionsPreviewAccess";
+import { editionsPreviewMedia } from "../services/editionsPreviewMedia";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -42,7 +42,7 @@ async function startServer() {
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
-  registerEditionsPreviewAccess(app);
+  app.use(editionsPreviewMedia);
   // Storage proxy for /manus-storage/* paths
   registerStorageProxy(app);
   // OAuth callback under /api/oauth/callback

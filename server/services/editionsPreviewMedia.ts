@@ -27,7 +27,7 @@ export function isEditionsPreviewStorageAlias(pathname: string) {
   return pathname.startsWith("/manus-storage/") && media.has(pathname);
 }
 
-/** Register only after the preview authentication middleware. */
+/** Serves the 2027 edition images (stored encrypted in Manus storage). */
 export const editionsPreviewMedia: RequestHandler = async (req, res, next) => {
   const pathname = posix.normalize(decodeURIComponent(req.path)).toLowerCase();
   const key = media.get(pathname);
