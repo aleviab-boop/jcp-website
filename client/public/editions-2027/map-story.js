@@ -12,6 +12,57 @@
     return node
   }
 
+  // Back face of a district card: the same info the district page shows, kept in place.
+  // Uses spans only because it lives inside the card's <button>.
+  function buildFlipBack(district) {
+    const back = el('span', 'map-story-control-back')
+    back.setAttribute('aria-hidden', 'true')
+    const head = el('span', 'map-story-back-head')
+    head.append(el('span', 'map-story-back-eyebrow', `DISTRICT ${district.number}${district.region ? ` · ${district.region}` : ''}`))
+    head.append(el('span', 'map-story-back-close', '↺'))
+    back.append(head)
+    back.append(el('span', 'map-story-back-title', district.label))
+    if (district.description) back.append(el('span', 'map-story-back-description', district.description))
+    const list = el('span', 'map-story-back-products')
+    district.products.forEach((product) => {
+      const item = el('span', 'map-story-back-product')
+      item.append(el('span', 'map-story-back-product-title', product.title))
+      if (product.summary) item.append(el('span', 'map-story-back-product-summary', product.summary))
+      if (product.capabilities.length) {
+        const chips = el('span', 'map-story-back-chips')
+        product.capabilities.forEach((capability) => chips.append(el('span', 'map-story-back-chip', capability)))
+        item.append(chips)
+      }
+      list.append(item)
+    })
+    back.append(list)
+    back.append(el('span', 'map-story-back-hint', 'TAP TO FLIP BACK'))
+    return back
+  }
+
+  function flipControl(button) {
+    if (button.dataset.flipping === 'true') return
+    const toBack = !button.classList.contains('is-flipped')
+    const swap = () => {
+      button.classList.toggle('is-flipped', toBack)
+      button.setAttribute('aria-pressed', String(toBack))
+      button.querySelector('.map-story-control-back')?.setAttribute('aria-hidden', String(!toBack))
+      if (toBack) button.querySelector('.map-story-control-back')?.scrollTo?.(0, 0)
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !button.animate) return swap()
+    button.dataset.flipping = 'true'
+    const easeIn = { duration: 220, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' }
+    const easeOut = { duration: 260, easing: 'cubic-bezier(0, 0, .2, 1)' }
+    const half = button.animate([{ transform: 'perspective(1200px) rotateY(0deg)' }, { transform: 'perspective(1200px) rotateY(90deg)' }], easeIn)
+    half.onfinish = () => {
+      swap()
+      half.cancel()
+      const rest = button.animate([{ transform: 'perspective(1200px) rotateY(-90deg)' }, { transform: 'perspective(1200px) rotateY(0deg)' }], easeOut)
+      rest.onfinish = () => { delete button.dataset.flipping }
+      rest.oncancel = rest.onfinish
+    }
+  }
+
   function readEditionData(section) {
     return districts.map((district, index) => {
       const step = section.querySelector(`[data-district-step="${district.id}"]`)
@@ -235,7 +286,13 @@
       copyLabel.append(el('strong', '', district.label), el('small', '', district.region || 'Commerce district'))
       const productNames = district.products.map((product) => product.title).filter(Boolean).join(' · ')
       button.append(cardArt, el('span', 'map-story-control-number', district.number), copyLabel, el('span', 'map-story-control-products', productNames))
-      button.addEventListener('click', () => selectDistrict(index, true))
+      button.append(buildFlipBack(district))
+      button.setAttribute('aria-pressed', 'false')
+      button.addEventListener('click', () => {
+        // On the districts overview, flip the card in place instead of opening the district page.
+        if (stage.dataset.view === 'overview') flipControl(button)
+        else selectDistrict(index, true)
+      })
       controls.append(button)
     })
 
@@ -397,6 +454,11 @@
       const activeIndex = activeDistrict ? edition.findIndex((district) => district.id === activeDistrict.id) : -1
       if (!isOverview && guidedStep !== -1) setGuidedStep(-1)
       stage.dataset.view = isOverview ? 'overview' : 'district'
+      if (!isOverview) controls.querySelectorAll('.map-story-control.is-flipped').forEach((button) => {
+        button.classList.remove('is-flipped')
+        button.setAttribute('aria-pressed', 'false')
+        button.querySelector('.map-story-control-back')?.setAttribute('aria-hidden', 'true')
+      })
       stage.dataset.district = activeDistrict?.id || ''
       stage.style.setProperty('--district-accent', activeDistrict?.accent || '#8edee2')
       updateCamera(isOverview, activeDistrict)
@@ -535,6 +597,7 @@
     }
 
     const onWheel = (event) => {
+      if (event.target.closest?.('.map-story-control.is-flipped')) return
       const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1
       const delta = event.deltaY * multiplier
       if (Math.abs(delta) < 20) return
@@ -542,6 +605,7 @@
     }
     const onTouchStart = (event) => { touchStartY = event.touches[0]?.clientY ?? null }
     const onTouchEnd = (event) => {
+      if (event.target.closest?.('.map-story-control.is-flipped')) { touchStartY = null; return }
       if (touchStartY === null) return
       const delta = touchStartY - (event.changedTouches[0]?.clientY ?? touchStartY)
       touchStartY = null

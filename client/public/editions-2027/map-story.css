@@ -2380,3 +2380,41 @@ html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-co
   .map-story-scroll-cue-arrow { animation: map-scroll-cue-bob 1.3s ease-in-out infinite; }
 }
 @keyframes map-scroll-cue-bob { 50% { transform: translateY(3px); } }
+
+/* District cards flip in place on the overview to show their info on the back. */
+html.commerce-district-mode .map-story-control { transform-style: preserve-3d; }
+.map-story-control-back {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: none;
+  flex-direction: column;
+  gap: 9px;
+  padding: clamp(14px, 1.6vw, 22px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 95% 6%, color-mix(in srgb, var(--district-accent) 22%, transparent), transparent 50%),
+    linear-gradient(145deg, rgba(26, 19, 52, .98), rgba(12, 10, 34, .99));
+  color: #fff;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--district-accent) 50%, transparent) transparent;
+}
+.map-story-control.is-flipped .map-story-control-back { display: flex; }
+.map-story-control.is-flipped { border-color: var(--district-accent); }
+.map-story-back-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.map-story-back-eyebrow { color: var(--district-accent); font-size: 10px; font-weight: 800; letter-spacing: .16em; line-height: 1.4; text-transform: uppercase; }
+.map-story-back-close { flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid color-mix(in srgb, var(--district-accent) 60%, transparent); border-radius: 50%; color: var(--district-accent); font-size: 14px; line-height: 1; }
+.map-story-back-title { font-family: "Pricedown", Impact, sans-serif; font-size: clamp(24px, 2.4vw, 36px); font-weight: 400; line-height: 1; letter-spacing: .02em; }
+.map-story-back-description { color: rgba(255, 255, 255, .86); font-size: clamp(12px, .95vw, 14px); line-height: 1.45; }
+.map-story-back-products { display: flex; flex-direction: column; gap: 10px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--district-accent) 30%, rgba(255, 255, 255, .12)); }
+.map-story-back-product { display: flex; flex-direction: column; gap: 5px; }
+.map-story-back-product-title { font-family: "Pricedown", Impact, sans-serif; font-size: 15px; font-weight: 400; letter-spacing: .03em; }
+.map-story-back-product-summary { color: rgba(255, 255, 255, .72); font-size: 12px; line-height: 1.45; }
+.map-story-back-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.map-story-back-chip { padding: 3px 7px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 4px; color: rgba(255, 255, 255, .88); font-size: 10.5px; line-height: 1.3; }
+.map-story-back-hint { margin-top: auto; padding-top: 6px; color: rgba(255, 255, 255, .5); font-size: 9px; font-weight: 800; letter-spacing: .18em; }
