@@ -254,16 +254,16 @@ export const newsletterRouter = router({
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
 
     const [subCount] = await db
-      .select({ count: sql<number>`count(*)` })
+      .select({ count: sql<number>`count(*)::int` })
       .from(newsletterSubscribers)
       .where(eq(newsletterSubscribers.isActive, true));
 
     const [campCount] = await db
-      .select({ count: sql<number>`count(*)` })
+      .select({ count: sql<number>`count(*)::int` })
       .from(newsletterCampaigns);
 
     const [sentCount] = await db
-      .select({ count: sql<number>`count(*)` })
+      .select({ count: sql<number>`count(*)::int` })
       .from(newsletterCampaigns)
       .where(eq(newsletterCampaigns.status, "sent"));
 
@@ -319,7 +319,7 @@ export const newsletterRouter = router({
       const [inserted] = await db
         .insert(newsletterScheduledSends)
         .values({ campaignId: input.campaignId, scheduledFor })
-        .$returningId();
+        .returning({ id: newsletterScheduledSends.id });
 
       return { success: true, scheduleId: inserted.id, scheduledFor: scheduledFor.toISOString() };
     }),

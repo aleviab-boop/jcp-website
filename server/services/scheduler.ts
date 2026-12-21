@@ -43,8 +43,8 @@ export async function executeAutomationCycle(): Promise<AutomationCycleResult> {
     status: "running",
     startedAt: new Date(),
     scheduledFor: new Date(),
-  } as any);
-  const jobId = (jobResult as any).insertId || 0;
+  } as any).returning({ id: automationJobs.id });
+  const jobId = jobResult?.id || 0;
 
   try {
     // Get all active scraping sources
@@ -212,8 +212,8 @@ export async function logJob(params: {
       status: "running",
       startedAt: new Date(),
       details: params.details ?? null,
-    } as any);
-    return (result as any).insertId ?? 0;
+    } as any).returning({ id: automationJobs.id });
+    return result?.id ?? 0;
   } catch {
     return 0;
   }

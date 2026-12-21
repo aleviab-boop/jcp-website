@@ -36,7 +36,7 @@ export const updateLogRouter = router({
       const allEntries = await db
         .select()
         .from(updateLogEntries)
-        .where(sql`${updateLogEntries.isPublished} = 1`)
+        .where(sql`${updateLogEntries.isPublished} = true`)
         .orderBy(desc(updateLogEntries.publishedAt));
 
       // Filter in memory for simplicity (category + search)
@@ -74,7 +74,7 @@ export const updateLogRouter = router({
       const rows = await db
         .select()
         .from(updateLogEntries)
-        .where(and(eq(updateLogEntries.id, input.id), sql`${updateLogEntries.isPublished} = 1`))
+        .where(and(eq(updateLogEntries.id, input.id), sql`${updateLogEntries.isPublished} = true`))
         .limit(1);
 
       if (!rows[0]) throw new TRPCError({ code: "NOT_FOUND" });
@@ -195,7 +195,7 @@ export const updateLogRouter = router({
           description:
             "Auto-publish Slack-synced Update Log entries. When disabled, entries are saved as drafts for manual review.",
         })
-        .onDuplicateKeyUpdate({ set: { configValue: String(input.autoPublish) } });
+        .onConflictDoUpdate({ target: systemConfig.configKey, set: { configValue: String(input.autoPublish) } });
 
       return { success: true, autoPublish: input.autoPublish };
     }),
@@ -212,7 +212,7 @@ export const updateLogRouter = router({
       const rows = await db
         .select()
         .from(updateLogEntries)
-        .where(input.force ? sql`1=1` : sql`${updateLogEntries.displayTitle} IS NULL`)
+        .where(input.force ? sql`true` : sql`${updateLogEntries.displayTitle} IS NULL`)
         .orderBy(desc(updateLogEntries.publishedAt))
         .limit(50);
 

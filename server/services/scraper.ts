@@ -195,8 +195,8 @@ export async function scrapeSource(source: { id: number; baseUrl: string; name: 
     sourceId: source.id,
     status: "running",
     startedAt: new Date(),
-  });
-  const jobId = (jobResult as any).insertId || 0;
+  }).returning({ id: scrapingJobs.id });
+  const jobId = jobResult?.id || 0;
 
   try {
     // Determine which URLs to scrape for this source

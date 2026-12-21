@@ -68,7 +68,7 @@ export const contentRouter = router({
 
       if (input.search) {
         conditions.push(
-          sql`(${blogPosts.title} LIKE ${`%${input.search}%`} OR ${blogPosts.excerpt} LIKE ${`%${input.search}%`})`
+          sql`(${blogPosts.title} ILIKE ${`%${input.search}%`} OR ${blogPosts.excerpt} ILIKE ${`%${input.search}%`})`
         );
       }
 

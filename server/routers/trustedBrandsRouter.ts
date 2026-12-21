@@ -13,7 +13,7 @@ export const trustedBrandsRouter = router({
     return db
       .select()
       .from(trustedBrands)
-      .where(sql`${trustedBrands.isActive} = 1`)
+      .where(sql`${trustedBrands.isActive} = true`)
       .orderBy(asc(trustedBrands.displayOrder));
   }),
 
@@ -46,8 +46,8 @@ export const trustedBrandsRouter = router({
         await db.update(trustedBrands).set(data).where(eq(trustedBrands.id, id));
         return { id };
       } else {
-        const [result] = await db.insert(trustedBrands).values(data);
-        return { id: (result as any).insertId };
+        const [result] = await db.insert(trustedBrands).values(data).returning({ id: trustedBrands.id });
+        return { id: result.id };
       }
     }),
 

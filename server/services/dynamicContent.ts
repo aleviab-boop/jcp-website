@@ -236,7 +236,8 @@ Return JSON with these sections:
               position: entry.position,
               lastRefreshedAt: new Date(),
             })
-            .onDuplicateKeyUpdate({
+            .onConflictDoUpdate({
+              target: homepageContent.sectionKey,
               set: {
                 contentJson: entry.data,
                 lastRefreshedAt: new Date(),
@@ -262,7 +263,8 @@ Return JSON with these sections:
             position: 4,
             lastRefreshedAt: new Date(),
           })
-          .onDuplicateKeyUpdate({
+          .onConflictDoUpdate({
+              target: homepageContent.sectionKey,
             set: {
               contentJson: latestBlogs,
               lastRefreshedAt: new Date(),
@@ -505,7 +507,7 @@ export async function refreshLandingPages(): Promise<{
     .where(
       and(
         eq(dynamicPages.status, "published"),
-        sql`${dynamicPages.lastRefreshedAt} < DATE_SUB(NOW(), INTERVAL 7 DAY) OR ${dynamicPages.lastRefreshedAt} IS NULL`
+        sql`(${dynamicPages.lastRefreshedAt} < NOW() - INTERVAL '7 days' OR ${dynamicPages.lastRefreshedAt} IS NULL)`
       )
     )
     .limit(10);
@@ -517,7 +519,7 @@ export async function refreshLandingPages(): Promise<{
         .select()
         .from(contentPages)
         .where(
-          sql`${contentPages.slug} LIKE ${`%${page.slug}%`} OR ${contentPages.sourceUrl} LIKE ${`%${page.slug}%`}`
+          sql`(${contentPages.slug} ILIKE ${`%${page.slug}%`} OR ${contentPages.sourceUrl} ILIKE ${`%${page.slug}%`})`
         )
         .orderBy(desc(contentPages.lastScrapedAt))
         .limit(1);

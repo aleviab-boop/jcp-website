@@ -1,0 +1,115 @@
+// Packages the normal build (`pnpm build`) into Vercel's Build Output API v3
+// layout, so Vercel serves static assets from its CDN and runs everything else
+// (SSR pages, API, Editions proxy, admin) in one Node function.
+//
+//   .vercel/output/config.json             routes + daily cron
+//   .vercel/output/static/                 dist/public without index.html
+//   .vercel/output/functions/index.func/   bundled server + index.html + SSR
+//
+// Run with: pnpm build:vercel   (Vercel runs it as the build command)
+
+import { build } from "esbuild";
+import fs from "node:fs/promises";
+import path from "node:path";
+
+const root = path.resolve(import.meta.dirname, "..");
+const dist = path.join(root, "dist");
+const out = path.join(root, ".vercel", "output");
+const func = path.join(out, "functions", "index.func");
+
+for (const required of ["public/index.html", "ssr/entry-server.js"]) {
+  await fs.access(path.join(dist, required)).catch(() => {
+    throw new Error(`dist/${required} is missing. Run "pnpm build" first.`);
+  });
+}
+
+await fs.rm(out, { recursive: true, force: true });
+await fs.mkdir(func, { recursive: true });
+
+// 1. Static files. index.html stays out so "/" reaches the function and gets
+//    server-rendered, page-specific SEO HTML like every other route.
+await fs.cp(path.join(dist, "public"), path.join(out, "static"), {
+  recursive: true,
+  filter: src => path.relative(path.join(dist, "public"), src) !== "index.html",
+});
+
+// 2. Function code: one self-contained ESM bundle each for the server and the
+//    SSR renderer, so the function needs no node_modules.
+const shared = {
+  bundle: true,
+  platform: "node",
+  format: "esm",
+  target: "node22",
+  sourcemap: false,
+  logLevel: "warning",
+  // Some bundled CommonJS packages call require() for Node built-ins.
+  banner: {
+    js: [
+      'import { createRequire as __createRequire } from "node:module";',
+      "const require = __createRequire(import.meta.url);",
+    ].join("\n"),
+  },
+};
+await build({
+  ...shared,
+  entryPoints: [path.join(root, "server/vercel.ts")],
+  outfile: path.join(func, "index.mjs"),
+  tsconfig: path.join(root, "tsconfig.json"),
+});
+await fs.mkdir(path.join(func, "public"), { recursive: true });
+await fs.copyFile(path.join(dist, "public/index.html"), path.join(func, "public/index.html"));
+await build({
+  ...shared,
+  entryPoints: [path.join(dist, "ssr/entry-server.js")],
+  outfile: path.join(func, "ssr/entry-server.js"),
+  // The SSR build may still reference CSS/asset files; the client build owns them.
+  loader: { ".css": "empty", ".png": "empty", ".jpg": "empty", ".svg": "empty", ".webp": "empty" },
+});
+await fs.writeFile(path.join(func, "package.json"), JSON.stringify({ type: "module" }));
+await fs.writeFile(
+  path.join(func, ".vc-config.json"),
+  JSON.stringify(
+    {
+      runtime: "nodejs22.x",
+      handler: "index.mjs",
+      launcherType: "Nodejs",
+      shouldAddHelpers: false,
+      supportsResponseStreaming: true,
+      maxDuration: 300,
+    },
+    null,
+    2
+  )
+);
+
+// 3. Routing + cron. Hobby plan crons run at most once a day (timing within the hour).
+await fs.writeFile(
+  path.join(out, "config.json"),
+  JSON.stringify(
+    {
+      version: 3,
+      routes: [
+        {
+          src: "^/assets/(.*)$",
+          headers: { "cache-control": "public, max-age=31536000, immutable" },
+          continue: true,
+        },
+        { handle: "filesystem" },
+        { src: "^/(.*)$", dest: "/index" },
+      ],
+      // 03:30 UTC = 09:00 IST
+      crons: [{ path: "/api/cron/daily", schedule: "30 3 * * *" }],
+    },
+    null,
+    2
+  )
+);
+
+const size = async dir => {
+  let total = 0;
+  for (const entry of await fs.readdir(dir, { withFileTypes: true, recursive: true })) {
+    if (entry.isFile()) total += (await fs.stat(path.join(entry.parentPath, entry.name))).size;
+  }
+  return (total / 1024 / 1024).toFixed(1);
+};
+console.log(`[build-vercel] static ${await size(path.join(out, "static"))} MB, function ${await size(func)} MB`);

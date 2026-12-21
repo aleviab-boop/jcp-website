@@ -3,17 +3,14 @@ import { createCipheriv, createHmac, hkdfSync, randomBytes } from "node:crypto";
 import { request, type IncomingHttpHeaders, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ENV } from "./_core/env";
 import {
   editionsPreviewMedia,
   isEditionsPreviewStorageAlias,
 } from "./services/editionsPreviewMedia";
 
-vi.mock("./_core/env", () => ({
-  ENV: {
-    forgeApiUrl: "https://forge.example.test/api/",
-    forgeApiKey: "test-only-forge-key",
-  },
+const upstream = vi.hoisted(() => vi.fn<(key: string, timeoutMs?: number) => Promise<Buffer>>());
+vi.mock("./storage", () => ({
+  storageDownloadPrivate: (key: string, timeoutMs?: number) => upstream(key, timeoutMs),
 }));
 
 const NOW = 1_800_000_000_000;
@@ -76,11 +73,8 @@ function expectPrivate(headers: IncomingHttpHeaders) {
 describe("Editions 2027 media delivery", () => {
   let server: Server;
   let port: number;
-  const upstream = vi.fn<typeof fetch>();
-
   beforeEach(async () => {
     upstream.mockReset();
-    vi.stubGlobal("fetch", upstream);
     vi.stubEnv("JWT_SECRET", STORAGE_SECRET);
     const app = express();
     app.use(editionsPreviewMedia);
@@ -134,9 +128,7 @@ describe("Editions 2027 media delivery", () => {
   }
 
   function mockImage(payload = encryptedPayload()) {
-    upstream
-      .mockResolvedValueOnce(Response.json({ url: SIGNED_URL }))
-      .mockResolvedValueOnce(new Response(payload));
+    upstream.mockResolvedValueOnce(payload);
   }
 
   it.each(ROUTES)(
@@ -159,28 +151,14 @@ describe("Editions 2027 media delivery", () => {
       for (const hidden of [
         SIGNED_URL,
         key,
-        ENV.forgeApiKey,
-        ENV.forgeApiUrl,
         SECRET,
         STORAGE_SECRET,
         signedCookie(),
         "JCP27M1",
       ])
         expect(clientResponse).not.toContain(hidden);
-      expect(upstream).toHaveBeenCalledTimes(2);
-      const [endpoint, options] = upstream.mock.calls[0];
-      expect(String(endpoint)).toBe(
-        `https://forge.example.test/api/v1/storage/presign/get?path=${key}`
-      );
-      expect(options?.headers).toEqual({
-        Authorization: "Bearer test-only-forge-key",
-      });
-      expect(options?.signal).toBeInstanceOf(AbortSignal);
-      expect(options?.redirect).toBe("error");
-      expect(upstream.mock.calls[1]).toEqual([
-        SIGNED_URL,
-        { signal: expect.any(AbortSignal), redirect: "error" },
-      ]);
+      expect(upstream).toHaveBeenCalledTimes(1);
+      expect(upstream).toHaveBeenCalledWith(key, 10_000);
     }
   );
 
@@ -223,24 +201,19 @@ describe("Editions 2027 media delivery", () => {
         JSON.stringify(response.headers) + response.body.toString();
       for (const hidden of [
         SIGNED_URL,
-        ENV.forgeApiKey,
         STORAGE_SECRET,
         signedCookie(),
       ])
         expect(clientResponse).not.toContain(hidden);
-      expect(upstream).toHaveBeenCalledTimes(2);
+      expect(upstream).toHaveBeenCalledTimes(1);
       expect(log).not.toHaveBeenCalled();
     }
   );
 
-  it("bounds both fetches with separate ten-second timeout signals", async () => {
-    const timeout = vi.spyOn(AbortSignal, "timeout");
+  it("bounds the storage download with a ten-second timeout", async () => {
     mockImage();
     expect((await send(ROUTES[0][0], signedCookie())).status).toBe(200);
-    expect(timeout.mock.calls).toEqual([[10_000], [10_000]]);
-    expect(upstream.mock.calls[0][1]?.signal).not.toBe(
-      upstream.mock.calls[1][1]?.signal
-    );
+    expect(upstream.mock.calls).toEqual([[ROUTES[0][1], 10_000]]);
   });
 
   it("supports authorized HEAD without returning bytes or a redirect", async () => {
@@ -278,58 +251,24 @@ describe("Editions 2027 media delivery", () => {
   });
 
   it.each([
-    "presign HTTP error",
-    "presign timeout",
-    "presign invalid JSON",
-    "missing signed URL",
-    "non-HTTPS signed URL",
-    "image HTTP error",
-    "image timeout",
-    "image read failure",
+    "storage error",
+    "storage timeout",
     "not a PNG",
   ])("fails closed with no sensitive output or logs: %s", async failure => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
-    if (failure === "presign HTTP error") {
-      upstream.mockResolvedValueOnce(new Response(SIGNED_URL, { status: 403 }));
-    } else if (failure === "presign timeout") {
-      upstream.mockRejectedValueOnce(new Error(SIGNED_URL));
-    } else if (failure === "presign invalid JSON") {
-      upstream.mockResolvedValueOnce(new Response(SIGNED_URL));
-    } else if (failure === "missing signed URL") {
-      upstream.mockResolvedValueOnce(Response.json({}));
-    } else if (failure === "non-HTTPS signed URL") {
-      upstream.mockResolvedValueOnce(
-        Response.json({ url: "http://untrusted.example/image.png" })
-      );
+    if (failure === "not a PNG") {
+      upstream.mockResolvedValueOnce(encryptedPayload(Buffer.from(SIGNED_URL)));
     } else {
-      upstream.mockResolvedValueOnce(Response.json({ url: SIGNED_URL }));
-      if (failure === "image HTTP error") {
-        upstream.mockResolvedValueOnce(
-          new Response(SIGNED_URL, { status: 500 })
-        );
-      } else if (failure === "image timeout") {
-        upstream.mockRejectedValueOnce(new Error(SIGNED_URL));
-      } else if (failure === "image read failure") {
-        const response = new Response(PNG);
-        vi.spyOn(response, "arrayBuffer").mockRejectedValueOnce(
-          new Error(SIGNED_URL)
-        );
-        upstream.mockResolvedValueOnce(response);
-      } else {
-        upstream.mockResolvedValueOnce(
-          new Response(encryptedPayload(Buffer.from(SIGNED_URL)))
-        );
-      }
+      upstream.mockRejectedValueOnce(new Error(SIGNED_URL));
     }
     const response = await send(ROUTES[0][0], signedCookie());
     expect(response.status).toBe(502);
     expect(response.body.toString()).toBe("Preview media unavailable");
+    expect(response.body.toString()).not.toContain(SIGNED_URL);
     expect(response.headers.location).toBeUndefined();
     expect(response.headers["x-content-type-options"]).toBe("nosniff");
     expectPrivate(response.headers);
-    expect(upstream).toHaveBeenCalledTimes(
-      failure.startsWith("presign") || failure.includes("signed URL") ? 1 : 2
-    );
+    expect(upstream).toHaveBeenCalledTimes(1);
     expect(log).not.toHaveBeenCalled();
   });
 
@@ -345,20 +284,6 @@ describe("Editions 2027 media delivery", () => {
       expect(upstream).not.toHaveBeenCalled();
     }
   );
-
-  it("fails closed without fetching when Forge configuration is absent", async () => {
-    const key = ENV.forgeApiKey;
-    ENV.forgeApiKey = "";
-    try {
-      const response = await send(ROUTES[3][0], signedCookie());
-      expect(response.status).toBe(502);
-      expect(response.body.toString()).toBe("Preview media unavailable");
-      expectPrivate(response.headers);
-      expect(upstream).not.toHaveBeenCalled();
-    } finally {
-      ENV.forgeApiKey = key;
-    }
-  });
 
   it("matches only the two fixed normalized storage aliases for the gate", () => {
     expect(isEditionsPreviewStorageAlias(ROUTES[2][0])).toBe(true);

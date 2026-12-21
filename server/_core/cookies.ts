@@ -42,7 +42,9 @@ export function getSessionCookieOptions(
   return {
     httpOnly: true,
     path: "/",
-    sameSite: "none",
+    // Lax: the admin UI and API share one origin, and Lax blocks cross-site
+    // form posts from riding on the session cookie.
+    sameSite: "lax",
     secure: isSecureRequest(req),
   };
 }

@@ -78,9 +78,9 @@ export async function initiateWorkflow(
     validationResults: qualityReport.validationResults,
     startedAt: new Date(),
     completedAt: initialStatus === "auto_approved" ? new Date() : null,
-  });
+  }).returning({ id: approvalWorkflows.id });
 
-  const workflowId = Number(result[0].insertId);
+  const workflowId = Number(result[0].id);
 
   // Log audit entry
   await db.insert(auditTrail).values({
@@ -340,7 +340,7 @@ export async function addComment(
     authorId,
     content,
     parentId: parentId || null,
-  });
+  }).returning({ id: approvalComments.id });
 
   // Log audit
   await db.insert(auditTrail).values({
@@ -355,7 +355,7 @@ export async function addComment(
     notes: content.substring(0, 200),
   });
 
-  return Number(result[0].insertId);
+  return Number(result[0].id);
 }
 
 /**

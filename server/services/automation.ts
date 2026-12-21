@@ -308,7 +308,8 @@ export const automationRouter = router({
           configKey: "scheduler_enabled",
           configValue: String(input.dailyRefreshEnabled),
           description: "Whether the daily automation scheduler is enabled",
-        }).onDuplicateKeyUpdate({
+        }).onConflictDoUpdate({
+          target: systemConfig.configKey,
           set: { configValue: String(input.dailyRefreshEnabled) },
         });
       }
@@ -317,7 +318,8 @@ export const automationRouter = router({
           configKey: "auto_publish_threshold",
           configValue: String(input.autoPublishThreshold),
           description: "Quality score threshold for auto-publishing (0-100)",
-        }).onDuplicateKeyUpdate({
+        }).onConflictDoUpdate({
+          target: systemConfig.configKey,
           set: { configValue: String(input.autoPublishThreshold) },
         });
       }
@@ -1031,7 +1033,7 @@ export const automationRouter = router({
         configKey: input.key,
         configValue: input.value,
         description: input.description ?? null,
-      }).onDuplicateKeyUpdate({ set: { configValue: input.value } });
+      }).onConflictDoUpdate({ target: systemConfig.configKey, set: { configValue: input.value } });
       return { success: true };
     }),
 

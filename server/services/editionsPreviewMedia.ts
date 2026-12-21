@@ -1,7 +1,7 @@
 import { createDecipheriv, hkdfSync } from "node:crypto";
 import { posix } from "node:path";
 import type { RequestHandler } from "express";
-import { ENV } from "../_core/env";
+import { storageDownloadPrivate } from "../storage";
 
 // Server-only keys: never redirect to storage or put these in client bundles.
 const media = new Map([
@@ -27,7 +27,7 @@ export function isEditionsPreviewStorageAlias(pathname: string) {
   return pathname.startsWith("/manus-storage/") && media.has(pathname);
 }
 
-/** Serves the 2027 edition images (stored encrypted in Manus storage). */
+/** Serves the 2027 edition images (stored encrypted in Supabase Storage). */
 export const editionsPreviewMedia: RequestHandler = async (req, res, next) => {
   const pathname = posix.normalize(decodeURIComponent(req.path)).toLowerCase();
   const key = media.get(pathname);
@@ -39,8 +39,7 @@ export const editionsPreviewMedia: RequestHandler = async (req, res, next) => {
   }
 
   try {
-    if (!process.env.JWT_SECRET || !ENV.forgeApiUrl || !ENV.forgeApiKey)
-      throw new Error();
+    if (!process.env.JWT_SECRET) throw new Error();
     const storageKey = Buffer.from(
       hkdfSync(
         "sha256",
@@ -50,26 +49,8 @@ export const editionsPreviewMedia: RequestHandler = async (req, res, next) => {
         32
       )
     );
-    const endpoint = new URL(
-      "v1/storage/presign/get",
-      ENV.forgeApiUrl.replace(/\/+$/, "") + "/"
-    );
-    endpoint.searchParams.set("path", key);
-    const presign = await fetch(endpoint, {
-      headers: { Authorization: `Bearer ${ENV.forgeApiKey}` },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      redirect: "error",
-    });
-    if (!presign.ok) throw new Error();
-    const { url } = (await presign.json()) as { url?: unknown };
-    if (typeof url !== "string" || new URL(url).protocol !== "https:")
-      throw new Error();
-    const image = await fetch(url, {
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      redirect: "error",
-    });
-    if (!image.ok) throw new Error();
-    const payload = Buffer.from(await image.arrayBuffer());
+    // Ciphertext lives in a private Supabase bucket, read with the service key.
+    const payload = await storageDownloadPrivate(key, TIMEOUT_MS);
     if (payload.length < 35 || !payload.subarray(0, 7).equals(STORAGE_MAGIC))
       throw new Error();
     const decipher = createDecipheriv(

@@ -46,7 +46,7 @@ export async function extractTopicsFromScrapedContent(): Promise<ExtractedTopic[
     .select()
     .from(contentPages)
     .where(
-      sql`${contentPages.lastScrapedAt} > DATE_SUB(NOW(), INTERVAL 7 DAY)`
+      sql`${contentPages.lastScrapedAt} > NOW() - INTERVAL '7 days'`
     )
     .orderBy(desc(contentPages.lastScrapedAt))
     .limit(30);
@@ -592,7 +592,7 @@ export async function refreshExistingBlogs(): Promise<{ refreshed: number; error
     .where(
       and(
         eq(blogPosts.status, "published"),
-        sql`${blogPosts.updatedAt} < DATE_SUB(NOW(), INTERVAL 30 DAY)`
+        sql`${blogPosts.updatedAt} < NOW() - INTERVAL '30 days'`
       )
     )
     .orderBy(asc(blogPosts.updatedAt))

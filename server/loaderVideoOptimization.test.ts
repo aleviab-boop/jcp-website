@@ -39,9 +39,9 @@ describe("Loader video optimization", () => {
     expect(proxyCode).toContain(ORIGINAL_URL);
   });
 
-  it("should have the storage proxy registered in server/_core/index.ts", async () => {
+  it("should have the storage proxy registered in server/_core/app.ts", async () => {
     const fs = await import("fs/promises");
-    const indexCode = await fs.readFile("server/_core/index.ts", "utf-8");
+    const indexCode = await fs.readFile("server/_core/app.ts", "utf-8");
     expect(indexCode).toContain('import { registerStorageProxy }');
     expect(indexCode).toContain("registerStorageProxy(app)");
   });
@@ -53,8 +53,8 @@ describe("Loader video optimization", () => {
       "utf-8"
     );
     expect(proxyCode).toContain('/manus-storage/*');
-    expect(proxyCode).toContain("v1/storage/presign/get");
-    expect(proxyCode).toContain("res.redirect(307, url)");
+    expect(proxyCode).toContain("storagePublicUrl(key)");
+    expect(proxyCode).toContain("res.redirect(308");
   });
 
   it("should include Safari autoplay retry logic in injected script", async () => {

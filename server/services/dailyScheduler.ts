@@ -1063,3 +1063,24 @@ export function setScheduleEnabled(
   else if (schedule === "monthlyContentRefresh") monthlyContentEnabled = enabled;
   console.log(`[DailyScheduler] Schedule "${schedule}" ${enabled ? "enabled" : "disabled"}`);
 }
+
+/**
+ * Entry point for Vercel Cron (once a day on the Hobby plan). Serverless
+ * functions can't keep the in-process timers above alive, so the daily cron
+ * runs the work that doesn't depend on Manus-only services:
+ *   1. send any newsletters whose scheduled time has passed
+ *   2. the daily scrape/refresh cycle (skipped when the scheduler is disabled)
+ * The Slack-based jobs (Friday sync, newsletter CSV watcher) and the AI blog
+ * and content jobs are not run: they relied on Manus MCP and Forge.
+ */
+export async function runCronDaily(): Promise<{ scheduledSends: string; dailyCycle: string }> {
+  let scheduledSends = "ok";
+  try {
+    await runScheduledSends();
+  } catch (error) {
+    scheduledSends = `failed: ${String(error)}`;
+    console.error("[Cron] Scheduled sends failed:", error);
+  }
+  await runDailyCycle();
+  return { scheduledSends, dailyCycle: lastRunStatus ?? "skipped" };
+}

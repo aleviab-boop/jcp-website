@@ -99,7 +99,7 @@ export function buildSitemap(dynamicEntries: SitemapEntry[] = []): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join("\n")}\n</urlset>\n`;
 }
 
-export const ROBOTS_TXT = `User-agent: *\nAllow: /\n\n# Keep resources needed to render public pages accessible.\n# Private and utility pages send noindex; robots.txt is not access control.\nDisallow: /api/oauth/\nDisallow: /api/upload/\nDisallow: /api/newsletter/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+export const ROBOTS_TXT = `User-agent: *\nAllow: /\n\n# Keep resources needed to render public pages accessible.\n# Private and utility pages send noindex; robots.txt is not access control.\nDisallow: /api/auth/\nDisallow: /api/upload/\nDisallow: /api/newsletter/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
 
 export function registerSeoRoutes(app: Express, loadSitemap: () => Promise<SitemapEntry[]> = publishedSitemapEntries) {
   app.use((req, res, next) => {

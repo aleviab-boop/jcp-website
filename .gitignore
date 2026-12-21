@@ -115,3 +115,4 @@ client/public/__manus__/version.json
 
 # Local review snapshots, browser evidence and preview-only tooling
 /local-review/
+.vercel
