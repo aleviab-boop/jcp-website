@@ -306,10 +306,12 @@
       disc.style.setProperty('--wheel-hover-scale', '1')
     }
     const selectFromWheel = (id) => {
+      cancelAutoSpin()
       if (isSpinning || performance.now() < suppressClickUntil) return
       selectCategory(id)
     }
     const onPointerDown = (event) => {
+      cancelAutoSpin()
       if (isSpinning) return
       if (event.target.closest('.ip-wheel-option')) return
       if (event.pointerType === 'mouse' && event.button !== 0) return
@@ -382,7 +384,7 @@
       disc.querySelectorAll('.ip-wheel-option').forEach((button) => { button.disabled = disabled })
     }
 
-    const spinWheel = () => {
+    const spinWheel = (options = {}) => {
       if (isSpinning) return
       const selectedIndex = nextSpinIndex()
       const category = categories[selectedIndex]
@@ -411,7 +413,8 @@
         isSpinning = false
         setControlsDisabled(false)
         spinButton.removeAttribute('aria-label')
-        selectCategory(category.id)
+        // An automatic spin opens the segment in place: no page jump, no history step.
+        selectCategory(category.id, options.auto ? { scroll: false, push: false } : undefined)
         window.requestAnimationFrame(() => applyRotation(targetRotation, false))
       }
       const onTransitionEnd = (event) => {
@@ -427,7 +430,38 @@
         settleTimer = window.setTimeout(finishSpin, spinDuration + 250)
       }
     }
-    spinButton.addEventListener('click', spinWheel)
+    spinButton.addEventListener('click', () => {
+      cancelAutoSpin()
+      spinWheel()
+    })
+
+    // First arrival: spin once by itself when the wheel comes into view, once
+    // per browser session. Skipped when the visitor prefers reduced motion, has
+    // already touched the wheel, or arrived on a link to a specific segment.
+    const AUTO_SPIN_KEY = 'jcp-ip-wheel-auto-spun'
+    let autoSpinObserver = null
+    let autoSpinTimer = 0
+    function cancelAutoSpin() {
+      autoSpinObserver?.disconnect()
+      autoSpinObserver = null
+      window.clearTimeout(autoSpinTimer)
+    }
+    const autoSpunThisSession = () => {
+      try { return window.sessionStorage.getItem(AUTO_SPIN_KEY) === '1' } catch { return false }
+    }
+    const segmentInUrl = () => /^#ip-(?!archive$)./.test(window.location.hash)
+    if (!motionQuery.matches && 'IntersectionObserver' in window && !autoSpunThisSession()) {
+      autoSpinObserver = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        cancelAutoSpin()
+        if (isSpinning || segmentInUrl()) return
+        try { window.sessionStorage.setItem(AUTO_SPIN_KEY, '1') } catch {}
+        autoSpinTimer = window.setTimeout(() => {
+          if (!isSpinning && !segmentInUrl()) spinWheel({ auto: true })
+        }, 500)
+      }, { threshold: 0.5 })
+      autoSpinObserver.observe(disc)
+    }
 
     column.__setWheelRotation = applyRotation
     column.append(wheelIntro, controls, disc, make('p', 'ip-wheel-footnote', 'Each IP stays grounded in its source record; a product may appear in more than one view where its stage tags overlap.'))
