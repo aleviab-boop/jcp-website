@@ -2,12 +2,12 @@ import SiteLayout from "@/components/SiteLayout";
 import { Hero, Metrics, FiftyFifty, IndexFiftyFifty, Bento, Comparison, Quote, FAQ, Banner } from "@/sections";
 
 const IMAGES = {
-  hero: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/omnipos-hero-new-DLP9WEYFZArCuVMXotMqbz.webp",
-  unifiedCheckout: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/omnipos-unified-checkout-F8DaA4R7aWvMqcDedUjM8N.webp",
-  mobilePOS: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/omnipos-mobile-pos-TFCtqg7Xf9H2oNCeKdWbTo.webp",
-  offlineMode: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/omnipos-offline-mode-oAbnwskkaPkzgfMhENQBRi.webp",
-  customer360: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/omnipos-customer360-CM2yTCs8ZJuu9myNS478me.webp",
-  omnichannelSync: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/omnipos-omnichannel-sync-bEeXhwyoYsZwJSEAd7JDXv.webp",
+  hero: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/omnipos-hero-new-DLP9WEYFZArCuVMXotMqbz.webp",
+  unifiedCheckout: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/omnipos-unified-checkout-F8DaA4R7aWvMqcDedUjM8N.webp",
+  mobilePOS: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/omnipos-mobile-pos-TFCtqg7Xf9H2oNCeKdWbTo.webp",
+  offlineMode: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/omnipos-offline-mode-oAbnwskkaPkzgfMhENQBRi.webp",
+  customer360: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/omnipos-customer360-CM2yTCs8ZJuu9myNS478me.webp",
+  omnichannelSync: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/omnipos-omnichannel-sync-bEeXhwyoYsZwJSEAd7JDXv.webp",
 };
 
 export default function OmniPOS() {

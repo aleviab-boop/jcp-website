@@ -38,7 +38,7 @@ export default function SectionShowcase() {
         label="Section 11 — Hero"
         title="AI-native commerce that runs end-to-end."
         subtext="The unified commerce platform powering India's largest retail brands — from storefront to fulfilment, catalog to AI-driven growth."
-        image={{ src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-dashboard-mock-JJZdmzqKJvBqbNpSqHHVqR.png', alt: 'JCP Dashboard' }}
+        image={{ src: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-dashboard-mock-JJZdmzqKJvBqbNpSqHHVqR.png', alt: 'JCP Dashboard' }}
         imagePosition="left"
         primaryCta={{ label: 'Request a Demo', href: '/contact-us' }}
         secondaryCta={{ label: 'Explore Editions', href: '/editions/2026' }}
@@ -62,7 +62,7 @@ export default function SectionShowcase() {
         label="Section 10 — Feature Split"
         title="One platform. Every commerce motion."
         subtext="JCP unifies every commerce capability — from storefront to supply chain — in a single, modular platform."
-        image={{ src: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-overview-BmKqpLvNz3xRtYwJdHfGsP.png', alt: 'JCP Platform' }}
+        image={{ src: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-overview-BmKqpLvNz3xRtYwJdHfGsP.png', alt: 'JCP Platform' }}
         imagePosition="left"
         features={[
           { stepLabel: 'Omnichannel Commerce', body: 'Unify online, in-store, and marketplace channels with a single inventory and order management layer.' },
@@ -83,7 +83,7 @@ export default function SectionShowcase() {
             imageSize: 'wide',
             subtitle: 'Real-time Commerce Dashboard',
             body: 'Monitor GMV, orders, inventory, and customer metrics across all channels in real time.',
-            image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-dashboard-mock-JJZdmzqKJvBqbNpSqHHVqR.png',
+            image: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-dashboard-mock-JJZdmzqKJvBqbNpSqHHVqR.png',
             cta: { label: 'See Dashboard', href: '/platform' },
           },
           {

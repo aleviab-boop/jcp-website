@@ -6,7 +6,7 @@ function JcpIconLogo() {
   return (
     <div className="flex items-center">
       <img
-        src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo-full-dark_7247525e.webp"
+        src="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo-full-dark_7247525e.webp"
         alt="Jio Commerce Platform"
         className="h-8 w-auto"
       />

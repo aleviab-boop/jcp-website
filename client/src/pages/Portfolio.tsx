@@ -19,7 +19,7 @@ import { portfolioHub } from "@/content/commerceResources";
 import { useSEO } from "@/hooks/useSEO";
 
 const CDN =
-  "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ";
+  "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ";
 const stageStories = [
   {
     icon: BarChart3,

@@ -36,7 +36,7 @@ export default function InStoreCommerce() {
           label="Smart Checkout"
           title="Support Assisted and Self-Service Checkout"
           subtext="Build checkout flows around scanning, cart review and payment. Validate the devices, supported payment methods and store procedures required for each rollout."
-          image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-smart-checkout-YDBJUETskLsvg2v38XbtKc.webp"
+          image="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-smart-checkout-YDBJUETskLsvg2v38XbtKc.webp"
           imagePosition="right"
           pointers={[
             { title: "Scan & Go for product scanning and cart review" },
@@ -53,7 +53,7 @@ export default function InStoreCommerce() {
         label="BOPIS & Click-and-Collect"
         title="Connect Online Orders with Store Collection"
         subtext="Let customers choose collection from eligible stores. Coordinate availability, associate preparation and handover so the team can track each pickup order."
-        image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-bopis-h4yEa5W8Me4ZjBARmvwQ7v.webp"
+        image="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-bopis-h4yEa5W8Me4ZjBARmvwQ7v.webp"
         imagePosition="left"
         pointers={[
           { title: "Real-time inventory visibility across all store locations" },
@@ -69,7 +69,7 @@ export default function InStoreCommerce() {
         label="Clienteling & Mobile Associate"
         title="Give Associates Product and Customer Context"
         subtext="Help associates review customer preferences where consent and access allow, find relevant products and check availability across connected locations."
-        image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-mobile-associate-Uhfa6xg5XbuNcQvoQRTNFJ.webp"
+        image="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-mobile-associate-Uhfa6xg5XbuNcQvoQRTNFJ.webp"
         imagePosition="right"
         pointers={[
           { title: "360° customer profiles with purchase history and preferences" },
@@ -85,7 +85,7 @@ export default function InStoreCommerce() {
         label="Endless Aisle"
         title="Bring the Wider Catalog onto the Store Floor"
         subtext="Physical stores are limited by shelf space, but customer expectations are not. JCP's Endless Aisle solution places your complete digital catalog inside every store through interactive kiosks and associate tablets."
-        image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-endless-aisle-UavjX8T7aScq27XsD465Ms.webp"
+        image="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-endless-aisle-UavjX8T7aScq27XsD465Ms.webp"
         imagePosition="left"
         pointers={[
           { title: "Full digital catalog on interactive kiosks and tablets" },
@@ -101,7 +101,7 @@ export default function InStoreCommerce() {
         label="Store Intelligence"
         title="Data-Driven Retail Operations with Real-Time Store Analytics"
         subtext="Review sales, orders and inventory activity across stores. Agree the operational measures and source systems needed to understand demand and staffing requirements."
-        image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-analytics-ZwTF2phJ8Ss2kAnVQMRFNf.webp"
+        image="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-analytics-ZwTF2phJ8Ss2kAnVQMRFNf.webp"
         imagePosition="right"
         pointers={[
           { title: "Store-level sales and order activity" },
@@ -120,28 +120,28 @@ export default function InStoreCommerce() {
           {
             id: "assess",
             indexLabel: "01",
-            image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-hero-eFyNZUd6bhFsyMws7or2HU.webp",
+            image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-hero-eFyNZUd6bhFsyMws7or2HU.webp",
             sectionTitle: "Assess & Plan",
             pointers: [{ title: "Our retail consultants audit your current store operations, identify high-impact opportunities, and design a phased implementation roadmap tailored to your brand's goals and infrastructure." }],
           },
           {
             id: "configure",
             indexLabel: "02",
-            image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-smart-checkout-YDBJUETskLsvg2v38XbtKc.webp",
+            image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-smart-checkout-YDBJUETskLsvg2v38XbtKc.webp",
             sectionTitle: "Configure & Integrate",
             pointers: [{ title: "Map the required POS, inventory and customer-system integrations. Confirm supported interfaces, reconciliation and operational ownership before rollout." }],
           },
           {
             id: "pilot",
             indexLabel: "03",
-            image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-bopis-h4yEa5W8Me4ZjBARmvwQ7v.webp",
+            image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-bopis-h4yEa5W8Me4ZjBARmvwQ7v.webp",
             sectionTitle: "Pilot & Validate",
             pointers: [{ title: "Pilot in selected stores with staff training. Compare performance with the existing process and incorporate customer and associate feedback." }],
           },
           {
             id: "scale",
             indexLabel: "04",
-            image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-analytics-ZwTF2phJ8Ss2kAnVQMRFNf.webp",
+            image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/instore-analytics-ZwTF2phJ8Ss2kAnVQMRFNf.webp",
             sectionTitle: "Scale & Optimize",
             pointers: [{ title: "Expand to additional stores with centralized configuration, training and a review of local operating requirements." }],
           },

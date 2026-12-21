@@ -2,12 +2,12 @@ import SiteLayout from "@/components/SiteLayout";
 import { Hero, ProductCards, FeatureSplitSection, FiftyFifty, Metrics, FullWidthText, Quote, FAQ, Banner } from "@/sections";
 
 const WMS_IMAGES = {
-  hero: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/wms-hero-76kiHQChUnMEtuPUE7t2e4.webp',
-  receiving: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/wms-receiving-bmvx2Zk2u3Ffyujrqq9E7P.webp',
-  picking: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/wms-picking-VbAnxApxagTT5YnfxHFLPA.webp',
-  packing: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/wms-packing-hZzQH3VSkB9qrAWiDChJnw.webp',
-  analytics: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/wms-analytics-NTizvSBAtXkBpAYJqhpoDk.webp',
-  automation: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/wms-automation-gpT7Md8fwqqHxVJdgzU4eL.webp',
+  hero: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/wms-hero-76kiHQChUnMEtuPUE7t2e4.webp',
+  receiving: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/wms-receiving-bmvx2Zk2u3Ffyujrqq9E7P.webp',
+  picking: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/wms-picking-VbAnxApxagTT5YnfxHFLPA.webp',
+  packing: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/wms-packing-hZzQH3VSkB9qrAWiDChJnw.webp',
+  analytics: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/wms-analytics-NTizvSBAtXkBpAYJqhpoDk.webp',
+  automation: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/wms-automation-gpT7Md8fwqqHxVJdgzU4eL.webp',
 };
 
 export default function WarehouseManagement() {

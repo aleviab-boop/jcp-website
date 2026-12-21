@@ -1285,15 +1285,15 @@ function EnterpriseReadyShopify() {
   const JIO = "'JioTypeW05', sans-serif";
 
   const AVATARS = [
-    'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/avatar-indian-woman1-X7k8X2dEhoGepp2y3Ubcd7.webp',
-    'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/avatar-indian-man1-7mFAb28f5WzqNtAJAkzFn7.webp',
-    'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/avatar-indian-woman2-MLjDEf9ts7LrQTFdSbcVCh.webp',
+    'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/avatar-indian-woman1-X7k8X2dEhoGepp2y3Ubcd7.webp',
+    'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/avatar-indian-man1-7mFAb28f5WzqNtAJAkzFn7.webp',
+    'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/avatar-indian-woman2-MLjDEf9ts7LrQTFdSbcVCh.webp',
   ];
 
   const PRODUCTS = [
-    { name: 'Silk Saree', variant: 'Magenta / Gold', price: '₹ 12,499', img: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/product-saree-XqFchhY8rVjJX89Zk8Hwnc.webp' },
-    { name: 'Sport Sneakers', variant: 'White / Blue', price: '₹ 4,299', img: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/product-sneakers-4FtckSTGed9cfpHEWEn9Wq.webp' },
-    { name: 'Classic Watch', variant: 'Silver / Dark', price: '₹ 8,999', img: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/product-watch-JADS5nR2CZsRXNSzZok2ic.webp' },
+    { name: 'Silk Saree', variant: 'Magenta / Gold', price: '₹ 12,499', img: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/product-saree-XqFchhY8rVjJX89Zk8Hwnc.webp' },
+    { name: 'Sport Sneakers', variant: 'White / Blue', price: '₹ 4,299', img: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/product-sneakers-4FtckSTGed9cfpHEWEn9Wq.webp' },
+    { name: 'Classic Watch', variant: 'Silver / Dark', price: '₹ 8,999', img: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/product-watch-JADS5nR2CZsRXNSzZok2ic.webp' },
   ];
 
   const STATS = [
@@ -2008,7 +2008,7 @@ const OVERVIEW_CHANNELS = [
   {
     label: "E-Commerce",
     desc: "Headless storefronts that convert browsers into buyers across web and mobile.",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-QATszwcMyzbLvgNfQdDEna.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-QATszwcMyzbLvgNfQdDEna.webp",
     icon: ShoppingCart,
     span: "col-span-1 md:col-span-2",
     tall: true,
@@ -2017,7 +2017,7 @@ const OVERVIEW_CHANNELS = [
   {
     label: "In-Store POS",
     desc: "Unified point-of-sale for modern retail experiences.",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-instore-QKEa7hSXXWAraanjo2FoXn.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-instore-QKEa7hSXXWAraanjo2FoXn.webp",
     icon: Store,
     span: "col-span-1",
     tall: false,
@@ -2026,7 +2026,7 @@ const OVERVIEW_CHANNELS = [
   {
     label: "Order Management",
     desc: "Intelligent routing and multi-warehouse fulfilment at scale.",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-orders-iKPVYrjkgGdpfEaenKZXfD.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-orders-iKPVYrjkgGdpfEaenKZXfD.webp",
     icon: Package,
     span: "col-span-1",
     tall: false,
@@ -2035,7 +2035,7 @@ const OVERVIEW_CHANNELS = [
   {
     label: "Catalog",
     desc: "Manage millions of SKUs with AI-assisted enrichment and real-time sync.",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-catalog-hbkV4T5QEN2JPKCVxBQyka.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-catalog-hbkV4T5QEN2JPKCVxBQyka.webp",
     icon: Layers,
     span: "col-span-1",
     tall: false,
@@ -2044,7 +2044,7 @@ const OVERVIEW_CHANNELS = [
   {
     label: "Quick Commerce",
     desc: "10-minute delivery infrastructure for hyperlocal fulfilment.",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-quickcommerce-g9WcCDDJ7NayqgHHGQfgNB.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-quickcommerce-g9WcCDDJ7NayqgHHGQfgNB.webp",
     icon: Clock,
     span: "col-span-1",
     tall: false,
@@ -2053,7 +2053,7 @@ const OVERVIEW_CHANNELS = [
   {
     label: "Warehouse",
     desc: "Automated warehouse management with robotic picking and smart routing.",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-warehouse-j4AGdjP3NraTSGVZyzhJus.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-warehouse-j4AGdjP3NraTSGVZyzhJus.webp",
     icon: Truck,
     span: "col-span-1 md:col-span-2",
     tall: true,
@@ -2234,7 +2234,7 @@ function PlatformOverviewChannels() {
    POWERING COMMERCE ACROSS RELIANCE RETAIL — Lottie animation from jiocommerce.io
    ═══════════════════════════════════════════════════════════════════════════ */
 
-const LOTTIE_CDN_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/powering-commerce-lottie_6d0fa66e.json";
+const LOTTIE_CDN_URL = "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/powering-commerce-lottie_6d0fa66e.json";
 
 function PoweringCommerceRelianceRetail() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -2702,10 +2702,10 @@ const PLATFORM_TAB_SCREENS: Record<string, React.ReactElement> = {
 };
 
 const PLATFORM_TABS = [
-  { id: "ecommerce", label: "E-Commerce", icon: ShoppingCart, headline: "Build storefronts that convert", sub: "From headless PWAs to fully managed stores, JCP gives you the flexibility to build the exact experience your customers expect.", points: ["Headless & composable architecture", "One-click checkout optimisation", "AI-powered search & discovery", "Real-time inventory sync"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-KzpvWYrpm55jwTkTyKHpZf.webp", stat: { value: "3.2×", label: "avg. conversion lift" }, href: "/ecommerce-solutions" },
-  { id: "instore", label: "In-Store", icon: Store, headline: "Bring digital intelligence to every store", sub: "Smart POS, BOPIS, queue-busting mobile checkout, and real-time inventory visibility — all connected to your central platform.", points: ["Smart POS with offline mode", "Buy Online, Pick Up In-Store", "Mobile-assisted selling", "Staff performance dashboards"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-instore-PPChmsRRdLG8wjc38vnMSt.webp", stat: { value: "40%", label: "faster checkout" }, href: "/in-store-commerce" },
-  { id: "orders", label: "Order Management", icon: Package, headline: "Orchestrate orders at enterprise scale", sub: "Route orders intelligently across warehouses, dark stores, and third-party fulfilment centres — all with SLA guarantees.", points: ["Rule-based order routing", "Multi-warehouse fulfilment", "Real-time order tracking", "Automated returns processing"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ordermgmt-B8Pc6puRMzKgJede7CmRwP.webp", stat: { value: "99.2%", label: "on-time delivery" }, href: "/order-management-system" },
-  { id: "catalog", label: "Catalog", icon: Layers, headline: "Manage millions of products effortlessly", sub: "AI-assisted content enrichment, bulk editing, and real-time syndication to every channel — without the spreadsheet chaos.", points: ["AI-powered content enrichment", "Bulk import & export tools", "Multi-channel syndication", "Variant & bundle management"], image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-catalog-dCwZNo66oMfvLAdgqc9H22.webp", stat: { value: "10×", label: "faster time-to-shelf" }, href: "/catalog-management" },
+  { id: "ecommerce", label: "E-Commerce", icon: ShoppingCart, headline: "Build storefronts that convert", sub: "From headless PWAs to fully managed stores, JCP gives you the flexibility to build the exact experience your customers expect.", points: ["Headless & composable architecture", "One-click checkout optimisation", "AI-powered search & discovery", "Real-time inventory sync"], image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-KzpvWYrpm55jwTkTyKHpZf.webp", stat: { value: "3.2×", label: "avg. conversion lift" }, href: "/ecommerce-solutions" },
+  { id: "instore", label: "In-Store", icon: Store, headline: "Bring digital intelligence to every store", sub: "Smart POS, BOPIS, queue-busting mobile checkout, and real-time inventory visibility — all connected to your central platform.", points: ["Smart POS with offline mode", "Buy Online, Pick Up In-Store", "Mobile-assisted selling", "Staff performance dashboards"], image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-instore-PPChmsRRdLG8wjc38vnMSt.webp", stat: { value: "40%", label: "faster checkout" }, href: "/in-store-commerce" },
+  { id: "orders", label: "Order Management", icon: Package, headline: "Orchestrate orders at enterprise scale", sub: "Route orders intelligently across warehouses, dark stores, and third-party fulfilment centres — all with SLA guarantees.", points: ["Rule-based order routing", "Multi-warehouse fulfilment", "Real-time order tracking", "Automated returns processing"], image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ordermgmt-B8Pc6puRMzKgJede7CmRwP.webp", stat: { value: "99.2%", label: "on-time delivery" }, href: "/order-management-system" },
+  { id: "catalog", label: "Catalog", icon: Layers, headline: "Manage millions of products effortlessly", sub: "AI-assisted content enrichment, bulk editing, and real-time syndication to every channel — without the spreadsheet chaos.", points: ["AI-powered content enrichment", "Bulk import & export tools", "Multi-channel syndication", "Variant & bundle management"], image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-catalog-dCwZNo66oMfvLAdgqc9H22.webp", stat: { value: "10×", label: "faster time-to-shelf" }, href: "/catalog-management" },
 ];
 
 const TESTIMONIALS = [
@@ -2714,7 +2714,7 @@ const TESTIMONIALS = [
   { quote: "The AI-powered recommendations alone drove a 34% increase in average order value. JCP's platform is genuinely enterprise-grade.", name: "Rahul Mehta", title: "Head of Digital, JioMart", rating: 5 },
 ];
 
-const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ";
+const CDN = "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ";
 const INTEGRATIONS = [
   { name: "Razorpay",         category: "Payments",   logo: `${CDN}/razorpay_98f0cf80.webp` },
   { name: "Shiprocket",       category: "Logistics",  logo: `${CDN}/shiprocket_c08a3e3c.png` },
@@ -2751,10 +2751,10 @@ const USE_CASES = [
 ];
 
 const CASE_STUDIES = [
-  { brand: "JioMart", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_2c175930.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_5aa07fd2.webp", logoHeight: 36, outcome: "Scaled to 200+ cities with unified commerce operations and AI-powered demand forecasting.", metrics: ["200+ cities", "3× order growth", "99.9% uptime"] },
-  { brand: "Tira Beauty", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_13f4d803.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_47bf4ad2.webp", logoHeight: 28, outcome: "Vertex Search drove +7.4% revenue per search on Tira in 71 days of A/B testing. Zero-result queries dropped 53% and CTR rose 23%.", metrics: ["+7.4% revenue/search", "2.5× AOV uplift", "−53% zero-results"] },
-  { brand: "Ajio", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b4465741.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6.png", logoHeight: 32, outcome: "ZIP, the AJIO Commerce Agent, delivers conversational AI shopping with 88% positive engagement across 100% of 2.6M+ SKUs.", metrics: ["12.4K sellers", "88% agent engagement", "2.6M+ SKUs covered"] },
-  { brand: "Netmeds", logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_d2c2eb34.webp", logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_fa4bed58.webp", logoHeight: 40, outcome: "Enabled hyperlocal pharmacy delivery with real-time inventory sync across 1,000+ partner stores.", metrics: ["1,000+ stores", "30-min delivery", "95% fill rate"] },
+  { brand: "JioMart", logo: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-logo_2c175930.webp", logoWhite: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jiomart-white_5aa07fd2.webp", logoHeight: 36, outcome: "Scaled to 200+ cities with unified commerce operations and AI-powered demand forecasting.", metrics: ["200+ cities", "3× order growth", "99.9% uptime"] },
+  { brand: "Tira Beauty", logo: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_13f4d803.webp", logoWhite: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_47bf4ad2.webp", logoHeight: 28, outcome: "Vertex Search drove +7.4% revenue per search on Tira in 71 days of A/B testing. Zero-result queries dropped 53% and CTR rose 23%.", metrics: ["+7.4% revenue/search", "2.5× AOV uplift", "−53% zero-results"] },
+  { brand: "Ajio", logo: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b4465741.webp", logoWhite: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6.png", logoHeight: 32, outcome: "ZIP, the AJIO Commerce Agent, delivers conversational AI shopping with 88% positive engagement across 100% of 2.6M+ SKUs.", metrics: ["12.4K sellers", "88% agent engagement", "2.6M+ SKUs covered"] },
+  { brand: "Netmeds", logo: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_d2c2eb34.webp", logoWhite: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_fa4bed58.webp", logoHeight: 40, outcome: "Enabled hyperlocal pharmacy delivery with real-time inventory sync across 1,000+ partner stores.", metrics: ["1,000+ stores", "30-min delivery", "95% fill rate"] },
 ];
 
 const ENTERPRISE_TRUST = [
@@ -2775,14 +2775,14 @@ const ENTERPRISE_TRUST = [
 /* PageLoader removed for faster mobile load */
 
 /* ── AI Commerce Dark Card — Shopify-style full-width dark section ─────────── */
-const AI_CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ";
+const AI_CDN = "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ";
 
 const AI_FEATURES = [
   {
     tag: "Vertex Search",
     title: "+7.4–10.7% revenue per search",
     desc: "Live across 5 channels — Tira, Netmeds, Reliance Digital, Swadesh, Urban Ladder. 90M+ production searches, 70+ days of A/B vs Algolia. Zero-result queries dropped 53–75%. Zero-downtime cutover.",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-catalog-VYMzopjKwqEapoNkerh2tf.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-catalog-VYMzopjKwqEapoNkerh2tf.webp",
     stat: "+9%",
     statLabel: "avg revenue per search",
   },
@@ -2790,7 +2790,7 @@ const AI_FEATURES = [
     tag: "Web Grounding",
     title: "40 hours → 2 minutes per 1,000 SKUs",
     desc: "Cataloging live on Netmeds, Reliance Digital, and Tira. 89% attribute accuracy vs ground truth. 332 of 382 attributes auto-filled. Vendor enrichment cost collapsed to near-zero.",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-inventory-P7fXa9TJwEhWzmX6mQtuYZ.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-inventory-P7fXa9TJwEhWzmX6mQtuYZ.webp",
     stat: "89%",
     statLabel: "attribute accuracy",
   },
@@ -2798,7 +2798,7 @@ const AI_FEATURES = [
     tag: "Agentic Commerce",
     title: "ZIP & JIIA — L4 agentic shopping",
     desc: "ZIP on AJIO: 88% positive engagement, 100% catalog coverage of 2.6M+ SKUs. JIIA on JioMart: Gemini multimodal pipeline over 40M+ images. Featured on Google Cloud Next '26 main stage.",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-personalisation-d6VujnnPPCdFuUUgs8dySR.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-personalisation-d6VujnnPPCdFuUUgs8dySR.webp",
     stat: "88%",
     statLabel: "agent engagement",
   },
@@ -3260,7 +3260,7 @@ const CHANNEL_DATA = [
     pill: "Headless Commerce",
     stat: "3.2×",
     statLabel: "avg. conversion lift",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-KzpvWYrpm55jwTkTyKHpZf.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ecommerce-KzpvWYrpm55jwTkTyKHpZf.webp",
     ctaLabel: "Explore E-Commerce",
     href: "/ecommerce-solutions",
     panelTitle: "Storefront Capabilities",
@@ -3280,7 +3280,7 @@ const CHANNEL_DATA = [
     pill: "Smart POS",
     stat: "40%",
     statLabel: "faster checkout",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-instore-PPChmsRRdLG8wjc38vnMSt.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-instore-PPChmsRRdLG8wjc38vnMSt.webp",
     ctaLabel: "Explore In-Store",
     href: "/in-store-commerce",
     panelTitle: "In-Store Features",
@@ -3300,7 +3300,7 @@ const CHANNEL_DATA = [
     pill: "Smart Routing",
     stat: "99.2%",
     statLabel: "on-time delivery",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ordermgmt-B8Pc6puRMzKgJede7CmRwP.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-ordermgmt-B8Pc6puRMzKgJede7CmRwP.webp",
     ctaLabel: "Explore OMS",
     href: "/order-management-system",
     panelTitle: "OMS Capabilities",
@@ -3320,7 +3320,7 @@ const CHANNEL_DATA = [
     pill: "AI Enrichment",
     stat: "10×",
     statLabel: "faster time-to-shelf",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-catalog-dCwZNo66oMfvLAdgqc9H22.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-catalog-dCwZNo66oMfvLAdgqc9H22.webp",
     ctaLabel: "Explore Catalog",
     href: "/catalog-management",
     panelTitle: "Catalog Features",
@@ -4046,31 +4046,31 @@ const PLATFORM_STEPS = [
     num: "01",
     title: "Build your catalog",
     href: "/catalog-management",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step1-catalog-b2zqBngDRqSPEgaSUXTiLR.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step1-catalog-b2zqBngDRqSPEgaSUXTiLR.webp",
   },
   {
     num: "02",
     title: "Launch your storefront",
     href: "/ecommerce-solutions",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step2-storefront-7ibLNnXL9wghLEcQmqpGVg.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step2-storefront-7ibLNnXL9wghLEcQmqpGVg.webp",
   },
   {
     num: "03",
     title: "Accept payments",
     href: "/cart-and-checkout",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step3-payments-hiWF5TN7eRSQnRFkZHiqFU.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step3-payments-hiWF5TN7eRSQnRFkZHiqFU.webp",
   },
   {
     num: "04",
     title: "Ship your orders",
     href: "/order-management-system",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step4-shipping-ANBNY6MWeaYCxwbH65ycvz.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step4-shipping-ANBNY6MWeaYCxwbH65ycvz.webp",
   },
   {
     num: "05",
     title: "Grow with analytics",
     href: "/ai-for-commerce",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step5-analytics-kuro6q9nWMkUA967YQbAES.webp",
+    image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/platform-step5-analytics-kuro6q9nWMkUA967YQbAES.webp",
   },
 ];
 
@@ -5987,8 +5987,8 @@ export default function Home() {
   /* loaderDone state removed — hero animates immediately */
 
   /* ── Hero video — single combined looping video (Tira → Swadesh → Jio → Diesel) ── */
-  const HERO_VIDEO_DESKTOP = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-combined-desktop_8d5bf41a.mp4";
-  const HERO_VIDEO_MOBILE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-combined-mobile_dc1d89f3.mp4";
+  const HERO_VIDEO_DESKTOP = "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-combined-desktop_8d5bf41a.mp4";
+  const HERO_VIDEO_MOBILE = "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/hero-combined-mobile_dc1d89f3.mp4";
 
   const { data: brands = [] } = trpc.trustedBrands.list.useQuery();
   const { data: blogData } = trpc.content.getBlogPosts.useQuery({ page: 1, limit: 9 });

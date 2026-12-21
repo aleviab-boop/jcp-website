@@ -33,10 +33,10 @@ const IMAGES = {
   // Real-life people images
   heroInfluencer: "/manus-storage/ii-hero-new_f83b1ed9.png",
   brandCollab: "/manus-storage/ii-brand-collab_2dacf15a.jpg",
-  contentCreator: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-creator-studio-clean-2yYD8diwnpFhbQthSVGK9h.webp",
+  contentCreator: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-creator-studio-clean-2yYD8diwnpFhbQthSVGK9h.webp",
   marketingTeam: "/manus-storage/ii-marketing-team_bca016bc.jpg",
-  socialTrends: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-analytics-clean-nNo2VAQVyKVugS84nZDJ3g.webp",
-  beautyCreator: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-beauty-clean-aQCoDuWijAMGMPprVLcCnJ.webp",
+  socialTrends: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-analytics-clean-nNo2VAQVyKVugS84nZDJ3g.webp",
+  beautyCreator: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ii-beauty-clean-aQCoDuWijAMGMPprVLcCnJ.webp",
 };
 
 const PLATFORM_URL = "https://influencer-intel-platform.vercel.app";

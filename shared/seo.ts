@@ -5,7 +5,7 @@ import { productPages } from "../client/src/content/productPages";
 /** Public route metadata shared by the initial HTML response and client navigation. */
 export const SITE_URL = "https://jiocommerce.io";
 export const SITE_NAME = "JioCommerce Platform";
-export const DEFAULT_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-og-image-knJNNKxFYbtnW4M4AY25mY.png";
+export const DEFAULT_IMAGE = "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-og-image-knJNNKxFYbtnW4M4AY25mY.png";
 
 export interface PageSEO {
   title: string;

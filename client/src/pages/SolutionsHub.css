@@ -94,7 +94,7 @@
       #0a0f2890 61%,
       #0a0f281c 100%
     ),
-    url("https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-instore-PPChmsRRdLG8wjc38vnMSt.webp")
+    url("https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-instore-PPChmsRRdLG8wjc38vnMSt.webp")
       right center / cover no-repeat;
 }
 .jcp-solutions-hub .sh-hero-content {
@@ -657,7 +657,7 @@
   .jcp-solutions-hub .sh-hero-image {
     background-image:
       linear-gradient(90deg, #0a0f28ed, #0a0f28ba),
-      url("https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-instore-PPChmsRRdLG8wjc38vnMSt.webp");
+      url("https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/channel-instore-PPChmsRRdLG8wjc38vnMSt.webp");
   }
   .jcp-solutions-hub .sh-hero-copy {
     padding-block: 48px 43px;

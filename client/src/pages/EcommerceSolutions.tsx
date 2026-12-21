@@ -2,13 +2,13 @@ import SiteLayout from "@/components/SiteLayout";
 import { Hero, FeatureSplitSection, Metrics, FAQ, Banner, FiftyFifty, IndexFiftyFifty, Bento, ProductCards, Comparison, Quote, CaseStudyAndSuccessStories } from "@/sections";
 
 const IMAGES = {
-  hero: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-hero-new-M6Y7AZW2X8vzVnhqRw9NhG.webp",
-  storefront: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-storefront-builder-XPbnzrU2puevZjPCM228Wx.webp",
-  aiSearch: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-ai-search-HQkaCNEh9So85W6ZatLD7M.webp",
-  checkout: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-checkout-5jkGehheYx2b9jNRwcRhiA.webp",
-  analytics: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-analytics-fKbco4VBTHkUQgvb7a4LAw.webp",
-  headless: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-headless-ZTfdqfVDFTdK9epYjsPAJm.webp",
-  omnichannel: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-omnichannel-UF6XxgUVArxLU2ifQ5mJGB.webp",
+  hero: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-hero-new-M6Y7AZW2X8vzVnhqRw9NhG.webp",
+  storefront: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-storefront-builder-XPbnzrU2puevZjPCM228Wx.webp",
+  aiSearch: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-ai-search-HQkaCNEh9So85W6ZatLD7M.webp",
+  checkout: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-checkout-5jkGehheYx2b9jNRwcRhiA.webp",
+  analytics: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-analytics-fKbco4VBTHkUQgvb7a4LAw.webp",
+  headless: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-headless-ZTfdqfVDFTdK9epYjsPAJm.webp",
+  omnichannel: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ecommerce-omnichannel-UF6XxgUVArxLU2ifQ5mJGB.webp",
 };
 
 export default function EcommerceSolutions() {

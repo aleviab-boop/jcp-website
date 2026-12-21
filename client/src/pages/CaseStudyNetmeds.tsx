@@ -116,8 +116,8 @@ function NetmedsDashboard() {
 const data: CaseStudyData = {
   id: "netmeds",
   brand: "Netmeds",
-  logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_d2c2eb34.webp",
-  logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_fa4bed58.webp",
+  logo: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-logo_d2c2eb34.webp",
+  logoWhite: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/netmeds-white_fa4bed58.webp",
   logoHeight: 36,
   industry: "Online Pharmacy & Healthcare",
   accent: { primary: "#2E7D32", secondary: "#43A047", bg: "rgba(46,125,50,0.05)", border: "rgba(46,125,50,0.18)" },

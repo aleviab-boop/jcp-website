@@ -2084,7 +2084,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, year
       // The Lottie animation renders dashboard cards (Weekly Sales, Sales Today, Visitors Today)
       // at the edges, leaving a large blank yellow space in the center.
       (function injectIntelligenceCenterGraphic() {
-        var GRAPHIC_URL = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-intelligence-v3-W3KN96erfEQdV5FvmdAxkq.webp';
+        var GRAPHIC_URL = 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-intelligence-v3-W3KN96erfEQdV5FvmdAxkq.webp';
 
         function inject() {
           var slides = document.querySelectorAll('.swiper-slide');

@@ -17,20 +17,20 @@ import {
 
 /* ─── Unique images — each used exactly once ──────────────────────────────── */
 const IMAGES = {
-  hero: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-hero-recommendations-5uP5VFy26k4sTimzveCfxk.webp",
-  chatbot: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-chatbot-support-Aup6qRtnKsSFC6MHutUk7g.webp",
-  forecasting: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-demand-forecasting-R8vS39VpBKrLd9ZnnU5hjK.webp",
-  personalization: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-personalization-gXcRyxivVRswQuD25oAxso.webp",
-  visualSearch: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-visual-search-V3F2UWDVhH6yRLNWFEakS3.webp",
-  pricing: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-pricing-optimization-D9PuUketLEckrKy4ktGaNr.webp",
-  inventory: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-inventory-intelligence-MdWKgTmf3uzRbKKjVKu8Tu.webp",
-  fraud: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-fraud-detection-ELTGDgafQPX9knrMJNxZjM.webp",
-  content: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-content-generation-TWcMN68HjbfeeuhJUw7nJ9.webp",
-  segmentation: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-customer-segmentation-AoCC2jTFVSVeA4TXNQAeST.webp",
-  dataCollection: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-data-collection-BaQmp8R5gvA5vDYCWAHrnJ.webp",
-  automationDashboard: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-automation-dashboard-VAzWLoutmBvUrBKEZ82mru.webp",
-  searchDiscovery: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-search-discovery-L5JnvN6QjUfjcGdiyAqSeo.webp",
-  testimonialPortrait: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-testimonial-portrait-6QaU8ya8aaj6CbwzhnaUNc.webp",
+  hero: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-hero-recommendations-5uP5VFy26k4sTimzveCfxk.webp",
+  chatbot: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-chatbot-support-Aup6qRtnKsSFC6MHutUk7g.webp",
+  forecasting: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-demand-forecasting-R8vS39VpBKrLd9ZnnU5hjK.webp",
+  personalization: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-personalization-gXcRyxivVRswQuD25oAxso.webp",
+  visualSearch: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-visual-search-V3F2UWDVhH6yRLNWFEakS3.webp",
+  pricing: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-pricing-optimization-D9PuUketLEckrKy4ktGaNr.webp",
+  inventory: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-inventory-intelligence-MdWKgTmf3uzRbKKjVKu8Tu.webp",
+  fraud: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-fraud-detection-ELTGDgafQPX9knrMJNxZjM.webp",
+  content: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-content-generation-TWcMN68HjbfeeuhJUw7nJ9.webp",
+  segmentation: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-customer-segmentation-AoCC2jTFVSVeA4TXNQAeST.webp",
+  dataCollection: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-data-collection-BaQmp8R5gvA5vDYCWAHrnJ.webp",
+  automationDashboard: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-automation-dashboard-VAzWLoutmBvUrBKEZ82mru.webp",
+  searchDiscovery: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-search-discovery-L5JnvN6QjUfjcGdiyAqSeo.webp",
+  testimonialPortrait: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ai-testimonial-portrait-6QaU8ya8aaj6CbwzhnaUNc.webp",
 };
 
 export default function AIForCommerce() {

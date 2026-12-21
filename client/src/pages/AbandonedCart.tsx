@@ -4,13 +4,13 @@ import { Mail, Bell, ShoppingCart, Target, Zap, BarChart3, Clock, Users, Trendin
 
 // All 5 unique images — each used exactly once across the page
 const IMAGES = {
-  hero: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-hero-brkbxg78kV3xvyT8UnEoWX.webp",
-  analytics: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-analytics-goRsyHbZ256EAMjdcS55HL.webp",
-  notification: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-notification-dyy7pkKybgzXUshMHwxJrV.webp",
-  automation: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-automation-Ck9dBgo497xuvy4sWTqvPM.webp",
-  recovery: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-recovery-QKAqshv4nPMnkMGtR7GyN7.webp",
-  electronics: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-electronics-FuvgdGQ4uAhSowsZxux2LT.webp",
-  beauty: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-beauty-BPrHV62SfhA5sDuUhwpb4S.webp",
+  hero: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-hero-brkbxg78kV3xvyT8UnEoWX.webp",
+  analytics: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-analytics-goRsyHbZ256EAMjdcS55HL.webp",
+  notification: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-notification-dyy7pkKybgzXUshMHwxJrV.webp",
+  automation: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-automation-Ck9dBgo497xuvy4sWTqvPM.webp",
+  recovery: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-recovery-QKAqshv4nPMnkMGtR7GyN7.webp",
+  electronics: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-electronics-FuvgdGQ4uAhSowsZxux2LT.webp",
+  beauty: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/abandoned-cart-beauty-BPrHV62SfhA5sDuUhwpb4S.webp",
 };
 
 export default function AbandonedCart() {

@@ -12,7 +12,7 @@ export default function OrderManagement() {
         cta={{ label: "Request a Demo", href: "/contact-us" }}
         secondaryCta={{ label: "See How It Works", href: "#how-it-works" }}
         trustBadges={["Order Routing", "Fulfillment Workflows", "Shipment Tracking"]}
-        imageUrl="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-hero-QDnqaMzcVtGjdwg39CmRhe.webp"
+        imageUrl="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-hero-QDnqaMzcVtGjdwg39CmRhe.webp"
         imagePosition="right"
       />
 
@@ -34,7 +34,7 @@ export default function OrderManagement() {
         label="Smart Order Routing"
         title="Route Orders Around Inventory and Serviceability"
         subtext="Evaluate available inventory, eligible fulfillment locations and delivery requirements before allocating an order. Configure the tradeoffs between proximity, service and shipping cost."
-        image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-smart-routing-MNEHTDVRPCs6zeawwTKB2L.webp"
+        image="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-smart-routing-MNEHTDVRPCs6zeawwTKB2L.webp"
         imagePosition="right"
         pointers={[
           { title: "Proximity-Based Allocation", subtext: "Use location and stock availability to determine eligible fulfillment nodes." },
@@ -49,7 +49,7 @@ export default function OrderManagement() {
         label="Multi-Carrier Shipping"
         title="Coordinate Carrier Handoffs from the Order Workflow"
         subtext="Connect configured carriers to shipment creation, labels and tracking. Review provider coverage and serviceability for the destinations and parcel types you ship."
-        image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-multi-carrier-9PCxd2QkLBsZRyyACtv4B3.webp"
+        image="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-multi-carrier-9PCxd2QkLBsZRyyACtv4B3.webp"
         imagePosition="left"
         pointers={[
           { title: "Real-Time Rate Shopping", subtext: "Compare live rates from all connected carriers instantly — choose by speed, cost, or reliability for each shipment." },
@@ -64,7 +64,7 @@ export default function OrderManagement() {
         label="Returns & Refunds"
         title="Automated Returns That Keep Customers Happy and Costs Low"
         subtext="Configure return eligibility, pickup, inspection and refund handoffs. Track returned stock through the appropriate warehouse or disposition process, including exceptions that need review."
-        image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-returns-T362Nxf6BiUf8QXYQgBZES.webp"
+        image="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-returns-T362Nxf6BiUf8QXYQgBZES.webp"
         imagePosition="right"
         pointers={[
           { title: "Smart Eligibility Engine", subtext: "Check the return window, item eligibility and policy conditions before approval." },
@@ -79,7 +79,7 @@ export default function OrderManagement() {
         label="Real-Time Tracking"
         title="Keep Every Customer Informed — From Dispatch to Doorstep"
         subtext="Share order milestones from confirmation through dispatch and delivery. Use configured channels to keep customers informed when shipments progress or require attention."
-        image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-tracking-AP69xyP4NjyqbFZtFqXRvQ.webp"
+        image="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-tracking-AP69xyP4NjyqbFZtFqXRvQ.webp"
         imagePosition="left"
         pointers={[
           { title: "Multi-Channel Notifications", subtext: "Send branded tracking updates through configured communication channels and agreed shipment milestones." },
@@ -94,7 +94,7 @@ export default function OrderManagement() {
         label="Order Analytics"
         title="Data-Driven Decisions with Real-Time Fulfillment Intelligence"
         subtext="Monitor every aspect of your order operations with comprehensive dashboards and reports. Track fulfillment KPIs, carrier performance, SLA adherence, and cost metrics in real time — giving operations teams the visibility they need to continuously optimize."
-        image="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-analytics-3DY6BYTnmfsXZARu5Tnpsz.webp"
+        image="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-analytics-3DY6BYTnmfsXZARu5Tnpsz.webp"
         imagePosition="right"
         pointers={[
           { title: "Fulfillment Performance Dashboard", subtext: "Track order-to-ship time, pick accuracy, packing speed, and dispatch rates across all fulfillment nodes in real time." },
@@ -114,7 +114,7 @@ export default function OrderManagement() {
             id: "capture",
             indexLabel: "01",
             sectionTitle: "Capture Orders from Every Channel",
-            image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-hero-QDnqaMzcVtGjdwg39CmRhe.webp",
+            image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-hero-QDnqaMzcVtGjdwg39CmRhe.webp",
             pointers: [
               { title: "Aggregate orders from website, app, marketplaces, and stores into one unified queue" },
               { title: "Validate payment, inventory, and address in real time before processing" },
@@ -124,7 +124,7 @@ export default function OrderManagement() {
             id: "route",
             indexLabel: "02",
             sectionTitle: "Route to Optimal Fulfillment Node",
-            image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-smart-routing-MNEHTDVRPCs6zeawwTKB2L.webp",
+            image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-smart-routing-MNEHTDVRPCs6zeawwTKB2L.webp",
             pointers: [
               { title: "Apply allocation rules to eligible locations, stock and delivery services" },
               { title: "Split orders intelligently when needed to minimize delivery time" },
@@ -134,7 +134,7 @@ export default function OrderManagement() {
             id: "fulfill",
             indexLabel: "03",
             sectionTitle: "Coordinate Pick, Pack and Dispatch",
-            image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-multi-carrier-9PCxd2QkLBsZRyyACtv4B3.webp",
+            image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-multi-carrier-9PCxd2QkLBsZRyyACtv4B3.webp",
             pointers: [
               { title: "Generate optimized pick lists, packing slips, and shipping labels in bulk" },
               { title: "Apply carrier selection rules based on cost, serviceability and delivery requirements" },
@@ -144,7 +144,7 @@ export default function OrderManagement() {
             id: "deliver",
             indexLabel: "04",
             sectionTitle: "Track and Deliver with Full Visibility",
-            image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-tracking-AP69xyP4NjyqbFZtFqXRvQ.webp",
+            image: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/oms-tracking-AP69xyP4NjyqbFZtFqXRvQ.webp",
             pointers: [
               { title: "Send tracking updates through configured customer communication channels" },
               { title: "Exception handling triggers automatic re-routing or customer communication" },

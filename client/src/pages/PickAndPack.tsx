@@ -3,12 +3,12 @@ import { Hero, FullWidthMedia, IconBanners, Banner, FAQ } from "@/sections";
 import { Scan, Zap, Layers, Package, CheckCircle, BarChart3 } from "lucide-react";
 
 const PNP_IMAGES = {
-  hero: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pnp-hero-2A3BH7W4W92E9p4QuWfvGE.webp',
-  smartPicking: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pnp-smart-picking-UKeZaFrT7rWQu3SLEHiwjX.webp',
-  packingStation: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pnp-packing-station-K5s9PPHEQM5CZk4pEZBXEi.webp',
-  qualityCheck: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pnp-quality-check-a3YHvoRySYksB7reJyiKhD.webp',
-  dispatch: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pnp-dispatch-UrqgEAynrT8V7pxvDVzyBP.webp',
-  batchProcessing: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pnp-batch-processing-LHKpUZZTTu7L2opdqRSu7u.webp',
+  hero: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pnp-hero-2A3BH7W4W92E9p4QuWfvGE.webp',
+  smartPicking: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pnp-smart-picking-UKeZaFrT7rWQu3SLEHiwjX.webp',
+  packingStation: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pnp-packing-station-K5s9PPHEQM5CZk4pEZBXEi.webp',
+  qualityCheck: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pnp-quality-check-a3YHvoRySYksB7reJyiKhD.webp',
+  dispatch: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pnp-dispatch-UrqgEAynrT8V7pxvDVzyBP.webp',
+  batchProcessing: 'https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/pnp-batch-processing-LHKpUZZTTu7L2opdqRSu7u.webp',
 };
 
 export default function PickAndPack() {

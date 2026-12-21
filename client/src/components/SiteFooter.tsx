@@ -47,7 +47,7 @@ export default function SiteFooter() {
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center mb-4">
               <img
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo-full_1a609c48.webp"
+                src="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo-full_1a609c48.webp"
                 alt="Jio Commerce Platform"
                 className="h-8 w-auto"
               />

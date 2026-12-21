@@ -105,8 +105,8 @@ function AjioDashboard() {
 const data: CaseStudyData = {
   id: "ajio",
   brand: "Ajio",
-  logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b4465741.webp",
-  logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6.png",
+  logo: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-logo_b4465741.webp",
+  logoWhite: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/ajio-white_c02f1ed6.png",
   logoHeight: 28,
   industry: "Fashion E-Commerce Marketplace",
   accent: { primary: "#1B2A4A", secondary: "#4A6FA5", bg: "rgba(27,42,74,0.05)", border: "rgba(27,42,74,0.18)" },

@@ -76,11 +76,18 @@ await fs.writeFile(
       shouldAddHelpers: false,
       supportsResponseStreaming: true,
       maxDuration: 300,
+      // Run next to the Supabase database (VERCEL_FUNCTION_REGION, default
+      // syd1 = Sydney, matching Supabase ap-southeast-2).
+      regions: [process.env.VERCEL_FUNCTION_REGION || "syd1"],
     },
     null,
     2
   )
 );
+
+const supabaseUrl = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
+const mediaBucket = process.env.SUPABASE_STORAGE_BUCKET || "media";
+if (!supabaseUrl) console.warn("[build-vercel] SUPABASE_URL not set: /manus-storage links will use the function redirect");
 
 // 3. Routing + cron. Hobby plan crons run at most once a day (timing within the hour).
 await fs.writeFile(
@@ -94,6 +101,21 @@ await fs.writeFile(
           headers: { "cache-control": "public, max-age=31536000, immutable" },
           continue: true,
         },
+        // Old "/manus-storage/<key>" links: redirect at the edge straight to the
+        // Supabase public bucket (no function call). The encrypted Editions
+        // 2027 keys still go to the function, which decrypts them.
+        ...(supabaseUrl
+          ? [
+              {
+                src: "^/manus-storage/(?!editions2027-[^/]*-encrypted-e1\\.bin$)(.+)$",
+                status: 308,
+                headers: {
+                  Location: `${supabaseUrl}/storage/v1/object/public/${mediaBucket}/$1`,
+                  "Cache-Control": "public, max-age=86400",
+                },
+              },
+            ]
+          : []),
         { handle: "filesystem" },
         { src: "^/(.*)$", dest: "/index" },
       ],

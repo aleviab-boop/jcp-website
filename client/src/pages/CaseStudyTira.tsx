@@ -107,8 +107,8 @@ function TiraDashboard() {
 const data: CaseStudyData = {
   id: "tira",
   brand: "Tira Beauty",
-  logo: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_13f4d803.webp",
-  logoWhite: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_47bf4ad2.webp",
+  logo: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-logo_13f4d803.webp",
+  logoWhite: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/tira-white_47bf4ad2.webp",
   logoHeight: 26,
   industry: "Omnichannel Beauty Retail",
   accent: { primary: "#FF4B2B", secondary: "#FF7043", bg: "rgba(255,75,43,0.05)", border: "rgba(255,75,43,0.18)" },

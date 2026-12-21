@@ -6,7 +6,7 @@ import { Link } from "wouter";
 /* ═══════════════════════════════════════════════════════════════════════════
    CDN BASE
    ═══════════════════════════════════════════════════════════════════════════ */
-const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ";
+const CDN = "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    EXTENSION DATA — real brand logos only

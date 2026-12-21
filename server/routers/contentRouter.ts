@@ -11,7 +11,7 @@
 
 import { z } from "zod";
 import { eq, desc, and, sql, asc } from "drizzle-orm";
-import { publicProcedure, router } from "../_core/trpc";
+import { adminProcedure, publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
 import { generateImage } from "../_core/imageGeneration";
 import { storagePut } from "../storage";
@@ -232,7 +232,7 @@ export const contentRouter = router({
   }),
 
   // ─── Admin: Trigger Generation ──────────────────────────────
-  triggerBlogGeneration: publicProcedure
+  triggerBlogGeneration: adminProcedure
     .input(
       z.object({
         count: z.number().default(2),
@@ -247,7 +247,7 @@ export const contentRouter = router({
       return result;
     }),
 
-  triggerContentRefresh: publicProcedure.mutation(async () => {
+  triggerContentRefresh: adminProcedure.mutation(async () => {
     const [homepage, landingPages, pageRefresh, nav] = await Promise.all([
       refreshHomepageContent(),
       generateLandingPagesFromScrapedContent(),
@@ -263,12 +263,12 @@ export const contentRouter = router({
     };
   }),
 
-  triggerBlogRefresh: publicProcedure.mutation(async () => {
+  triggerBlogRefresh: adminProcedure.mutation(async () => {
     return refreshExistingBlogs();
   }),
 
   // ─── Blog Section Images ────────────────────────────────────
-  generateSectionImages: publicProcedure
+  generateSectionImages: adminProcedure
     .input(z.object({ slug: z.string() }))
     .mutation(async ({ input }) => {
       const db = await getDb();

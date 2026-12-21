@@ -18,19 +18,19 @@ import { Bot, MessageSquare, Sparkles, Zap, BarChart3, Shield, Brain, Users } fr
 
 // All 10 unique images — each used exactly once
 const IMAGES = {
-  hero: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-hero-3h72SCqTYKTH2nVxsiar9o.webp",
-  voiceCommands: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-voice-commands-AmYwU858TDnJrz2RiCPpdV.webp",
-  dataInsights: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-data-insights-Ao422eNkRaScxVnntnWixT.webp",
-  automation: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-automation-X4KZEBTxfsK6nMzAvnMpvK.webp",
-  recommendations: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-recommendations-D7HtV5vF4Yh9kqbs8bjP8a.webp",
-  inventoryAlerts: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-inventory-alerts-i52Fp9dBU4xx5k5YSK86oA.webp",
-  customerChat: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-customer-chat-L8M8JrTo82i2c2PFYSJoFk.webp",
-  orderManagement: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-order-management-fbEHDkUQtSWqadVBSnRhCt.webp",
-  reporting: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-reporting-CBz3RZzHfyMFKagW4SkLg9.webp",
-  testimonial: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-testimonial-Zun8Lhuw8YWEHJJj5kwXnU.webp",
-  askQuery: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-ask-query-oTsKsVkiP7E8TFTraoKn65.webp",
-  aiAnalysis: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-ai-analysis-F2QdG5RGSLXnbHGfJm2pxT.webp",
-  useCases: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-use-cases-bsGtPnmvv9xL3sGgmRmMDK.webp",
+  hero: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-hero-3h72SCqTYKTH2nVxsiar9o.webp",
+  voiceCommands: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-voice-commands-AmYwU858TDnJrz2RiCPpdV.webp",
+  dataInsights: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-data-insights-Ao422eNkRaScxVnntnWixT.webp",
+  automation: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-automation-X4KZEBTxfsK6nMzAvnMpvK.webp",
+  recommendations: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-recommendations-D7HtV5vF4Yh9kqbs8bjP8a.webp",
+  inventoryAlerts: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-inventory-alerts-i52Fp9dBU4xx5k5YSK86oA.webp",
+  customerChat: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-customer-chat-L8M8JrTo82i2c2PFYSJoFk.webp",
+  orderManagement: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-order-management-fbEHDkUQtSWqadVBSnRhCt.webp",
+  reporting: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-reporting-CBz3RZzHfyMFKagW4SkLg9.webp",
+  testimonial: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-testimonial-Zun8Lhuw8YWEHJJj5kwXnU.webp",
+  askQuery: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-ask-query-oTsKsVkiP7E8TFTraoKn65.webp",
+  aiAnalysis: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-ai-analysis-F2QdG5RGSLXnbHGfJm2pxT.webp",
+  useCases: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/copilot-use-cases-bsGtPnmvv9xL3sGgmRmMDK.webp",
 };
 
 export default function CoPilot() {

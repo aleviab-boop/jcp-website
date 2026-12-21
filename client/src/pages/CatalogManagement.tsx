@@ -2,12 +2,12 @@ import SiteLayout from "@/components/SiteLayout";
 import { Hero, FiftyFifty, IndexFiftyFifty, Metrics, Bento, Comparison, Quote, FAQ, Banner } from "@/sections";
 
 const IMAGES = {
-  hero: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-hero-v2-hArkHWm7AaPBLceWPUxiJN.webp",
-  aiCataloging: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-ai-v2-42WpTZ6QeCuRz3GvGnykQd.webp",
-  bulkOperations: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-bulk-v2-oWdWb2KjN2MwgKFxA4vJTq.webp",
-  mediaManagement: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-media-v2-aDgQENzTpaEyTaJkhfdoyL.webp",
-  multichannel: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-multichannel-v2-9TCM45BvKap2skeMn3xdv6.webp",
-  seoOptimization: "https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-seo-v2-9Kwtw8pjVKjJcMm8dD53WQ.webp",
+  hero: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-hero-v2-hArkHWm7AaPBLceWPUxiJN.webp",
+  aiCataloging: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-ai-v2-42WpTZ6QeCuRz3GvGnykQd.webp",
+  bulkOperations: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-bulk-v2-oWdWb2KjN2MwgKFxA4vJTq.webp",
+  mediaManagement: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-media-v2-aDgQENzTpaEyTaJkhfdoyL.webp",
+  multichannel: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-multichannel-v2-9TCM45BvKap2skeMn3xdv6.webp",
+  seoOptimization: "https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/catalog-seo-v2-9Kwtw8pjVKjJcMm8dD53WQ.webp",
 };
 
 export default function CatalogManagement() {

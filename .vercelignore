@@ -1,0 +1,10 @@
+# Never upload local secrets or build leftovers; Vercel builds from source.
+.env
+.env.*
+!.env.production
+.vercel
+node_modules
+dist
+manus-export
+*.log
+.DS_Store

@@ -26,7 +26,7 @@ function JcpLogo() {
   return (
     <Link href="/" className="flex items-center shrink-0">
       <img
-        src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo-full_1a609c48.webp"
+        src="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo-full_1a609c48.webp"
         alt="Jio Commerce Platform"
         className="h-9 w-auto"
       />
@@ -38,7 +38,7 @@ function JcpLogoDark() {
   return (
     <Link href="/" className="flex items-center shrink-0">
       <img
-        src="https://d2xsxph8kpxj0f.cloudfront.net/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo-full-dark_7247525e.webp"
+        src="https://ujfpgehmzxqrdfhreeuj.supabase.co/storage/v1/object/public/media/cdn/310519663478641875/WeQayzpDdkKxCNFyfFfroZ/jcp-logo-full-dark_7247525e.webp"
         alt="Jio Commerce Platform"
         className="h-9 w-auto"
       />
