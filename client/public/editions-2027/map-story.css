@@ -2429,39 +2429,3 @@ html.commerce-district-mode .map-story-control { transform-style: preserve-3d; }
 .map-story-control-back.is-tight .map-story-back-products { flex-direction: row; flex-wrap: wrap; column-gap: 0; row-gap: 2px; }
 .map-story-control-back.is-tight .map-story-back-product + .map-story-back-product::before { content: "·"; margin: 0 6px; color: var(--district-accent); }
 .map-story-control-back.is-tight .map-story-back-product { flex-direction: row; align-items: baseline; }
-
-/* Back to the main website: a plain arrow in the margin left of the brand, so the brand keeps its place. */
-.map-story-brand-wrap { position: relative; display: flex; flex: 0 0 auto; align-items: center; min-width: 0; }
-.map-story-home {
-  position: absolute;
-  top: 50%;
-  right: 100%;
-  display: grid;
-  width: clamp(20px, 3vw, 52px);
-  height: 44px;
-  place-items: center;
-  color: #ff4fb8;
-  font-size: 22px;
-  font-weight: 700;
-  text-shadow: 0 0 4px rgba(255, 79, 184, .9), 0 0 10px rgba(255, 79, 184, .7), 0 0 18px rgba(255, 30, 150, .5);
-  letter-spacing: 0;
-  line-height: 1;
-  text-decoration: none;
-  transform: translateY(-50%);
-  transition: color .2s ease, text-shadow .2s ease, transform .2s ease;
-}
-.map-story-home:hover,
-.map-story-home:focus-visible { color: #ffc2e6; text-shadow: 0 0 6px #ff4fb8, 0 0 14px rgba(255, 79, 184, .9), 0 0 26px rgba(255, 30, 150, .7); transform: translate(-3px, -50%); }
-.map-story-home:focus-visible { outline: 2px solid #ff4fb8; outline-offset: -4px; border-radius: 6px; }
-/* In the district header the space left of the brand is the bar's side padding. */
-html.commerce-district-mode .map-story-home { width: clamp(18px, 3.3vw, 56px); }
-@media (min-width: 761px) and (max-width: 1060px) {
-  html.commerce-district-mode .map-story-home { width: 16px; font-size: 16px; }
-}
-@media (max-width: 760px) {
-  .map-story-home { width: 20px; font-size: 16px; }
-  html.commerce-district-mode .map-story-home { width: 12px; font-size: 14px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .map-story-home { transition: none; }
-}
