@@ -2440,17 +2440,18 @@ html.commerce-district-mode .map-story-control { transform-style: preserve-3d; }
   width: clamp(20px, 3vw, 52px);
   height: 44px;
   place-items: center;
-  color: rgba(251, 246, 255, .85);
+  color: #5ff6ff;
   font-size: 22px;
-  font-weight: 400;
+  font-weight: 700;
+  text-shadow: 0 0 4px rgba(95, 246, 255, .9), 0 0 10px rgba(95, 246, 255, .7), 0 0 18px rgba(0, 200, 255, .5);
   letter-spacing: 0;
   line-height: 1;
   text-decoration: none;
   transform: translateY(-50%);
-  transition: color .2s ease, transform .2s ease;
+  transition: color .2s ease, text-shadow .2s ease, transform .2s ease;
 }
 .map-story-home:hover,
-.map-story-home:focus-visible { color: #73edf0; transform: translate(-3px, -50%); }
+.map-story-home:focus-visible { color: #b8fcff; text-shadow: 0 0 6px #5ff6ff, 0 0 14px rgba(95, 246, 255, .9), 0 0 26px rgba(0, 200, 255, .7); transform: translate(-3px, -50%); }
 .map-story-home:focus-visible { outline: 2px solid #73edf0; outline-offset: -4px; border-radius: 6px; }
 /* In the district header the space left of the brand is the bar's side padding. */
 html.commerce-district-mode .map-story-home { width: clamp(18px, 3.3vw, 56px); }
