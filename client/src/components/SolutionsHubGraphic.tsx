@@ -716,8 +716,7 @@ export default function SolutionsHubGraphic() {
       <svg
         viewBox={`0 ${VY} ${VW} ${VH - VY}`}
         width="100%"
-        height="auto"
-        style={{ display: "block" }}
+        style={{ display: "block", height: "auto" }}
         aria-label="JCP Solutions Hub — D2C Storefront, Analytics Dashboard, and Marketplace Network connected through the central platform"
       >
         <Background />
