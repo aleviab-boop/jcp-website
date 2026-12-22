@@ -142,7 +142,17 @@
     brandMeta.append(el('span', 'map-story-brand-platform', 'Platform'), el('em', '', 'Editions 2027'))
     brandCopy.append(brandMeta)
     brand.append(brandMark, brandCopy)
-    topLine.append(brand)
+    // Way out of the Editions experience, back to the main JioCommerce site.
+    const backToSite = el('a', 'map-story-back')
+    backToSite.href = '/'
+    backToSite.target = '_top'
+    backToSite.setAttribute('aria-label', 'Back to the JioCommerce website')
+    const backArrow = el('span', 'map-story-back-arrow', '←')
+    backArrow.setAttribute('aria-hidden', 'true')
+    backToSite.append(backArrow, el('span', 'map-story-back-label', 'Back to website'))
+    const topLineStart = el('div', 'map-story-topline-start')
+    topLineStart.append(backToSite, brand)
+    topLine.append(topLineStart)
     const siteNav = el('nav', 'map-story-nav')
     siteNav.setAttribute('aria-label', 'Commerce World navigation')
     const navLinks = [
