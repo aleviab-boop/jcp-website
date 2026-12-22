@@ -490,6 +490,7 @@
 
     const libraryBrand = make('a', 'ip-library-brand')
     libraryBrand.href = '#districts'
+    libraryBrand.addEventListener('click', commerceGoBack)
     libraryBrand.setAttribute('aria-label', 'Jio Commerce home')
     const libraryBrandMark = make('span', 'ip-library-brand-mark')
     libraryBrandMark.setAttribute('aria-hidden', 'true')
@@ -771,3 +772,15 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true })
   else start()
 })()
+
+// The Jio Commerce Platform logo acts like the browser's Back button. With no earlier
+// page in this tab (opened directly), the normal '#districts' link runs instead.
+function commerceGoBack(event) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return
+  let entries = window.history.length
+  try { entries = window.top.history.length } catch (_) {}
+  if (entries <= 1) return
+  event.preventDefault()
+  event.stopPropagation()
+  window.history.back()
+}
