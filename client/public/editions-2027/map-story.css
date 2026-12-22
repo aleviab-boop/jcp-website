@@ -2430,43 +2430,37 @@ html.commerce-district-mode .map-story-control { transform-style: preserve-3d; }
 .map-story-control-back.is-tight .map-story-back-product + .map-story-back-product::before { content: "·"; margin: 0 6px; color: var(--district-accent); }
 .map-story-control-back.is-tight .map-story-back-product { flex-direction: row; align-items: baseline; }
 
-/* Back to the main website, left of the Editions brand. */
-.map-story-topline-start { display: flex; min-width: 0; align-items: center; gap: clamp(10px, 1.4vw, 20px); }
-.map-story-back {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  padding: 0 16px 0 12px;
-  border: 1px solid rgba(255, 255, 255, .3);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .06);
-  color: rgba(251, 246, 255, .92);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .06em;
+/* Back to the main website: a plain arrow in the margin left of the brand, so the brand keeps its place. */
+.map-story-brand-wrap { position: relative; display: flex; flex: 0 0 auto; align-items: center; min-width: 0; }
+.map-story-home {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  display: grid;
+  width: clamp(20px, 3vw, 52px);
+  height: 44px;
+  place-items: center;
+  color: rgba(251, 246, 255, .85);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
   text-decoration: none;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: background .2s ease, border-color .2s ease, color .2s ease;
+  transform: translateY(-50%);
+  transition: color .2s ease, transform .2s ease;
 }
-.map-story-back-arrow { font-size: 15px; line-height: 1; transition: transform .2s ease; }
-.map-story-back:hover,
-.map-story-back:focus-visible { border-color: rgba(115, 237, 240, .75); background: rgba(115, 237, 240, .12); color: #fff; }
-.map-story-back:hover .map-story-back-arrow,
-.map-story-back:focus-visible .map-story-back-arrow { transform: translateX(-3px); }
-.map-story-back:focus-visible { outline: 2px solid #73edf0; outline-offset: 3px; }
-
+.map-story-home:hover,
+.map-story-home:focus-visible { color: #73edf0; transform: translate(-3px, -50%); }
+.map-story-home:focus-visible { outline: 2px solid #73edf0; outline-offset: -4px; border-radius: 6px; }
+/* In the district header the space left of the brand is the bar's side padding. */
+html.commerce-district-mode .map-story-home { width: clamp(18px, 3.3vw, 56px); }
 @media (min-width: 761px) and (max-width: 1060px) {
-  .map-story-back { min-height: 32px; padding: 0 12px 0 10px; font-size: 9px; }
+  html.commerce-district-mode .map-story-home { width: 16px; font-size: 16px; }
 }
 @media (max-width: 760px) {
-  /* Narrow header: arrow only (the link keeps its accessible name). */
-  .map-story-back { width: 32px; min-height: 32px; justify-content: center; padding: 0; }
-  .map-story-back-label { display: none; }
-  .map-story-topline-start { gap: 8px; }
+  .map-story-home { width: 20px; font-size: 16px; }
+  html.commerce-district-mode .map-story-home { width: 12px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .map-story-back, .map-story-back-arrow { transition: none; }
+  .map-story-home { transition: none; }
 }

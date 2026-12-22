@@ -143,16 +143,14 @@
     brandCopy.append(brandMeta)
     brand.append(brandMark, brandCopy)
     // Way out of the Editions experience, back to the main JioCommerce site.
-    const backToSite = el('a', 'map-story-back')
+    const backToSite = el('a', 'map-story-home', '←')
     backToSite.href = '/'
     backToSite.target = '_top'
+    backToSite.title = 'Back to website'
     backToSite.setAttribute('aria-label', 'Back to the JioCommerce website')
-    const backArrow = el('span', 'map-story-back-arrow', '←')
-    backArrow.setAttribute('aria-hidden', 'true')
-    backToSite.append(backArrow, el('span', 'map-story-back-label', 'Back to website'))
-    const topLineStart = el('div', 'map-story-topline-start')
-    topLineStart.append(backToSite, brand)
-    topLine.append(topLineStart)
+    const brandWrap = el('div', 'map-story-brand-wrap')
+    brandWrap.append(backToSite, brand)
+    topLine.append(brandWrap)
     const siteNav = el('nav', 'map-story-nav')
     siteNav.setAttribute('aria-label', 'Commerce World navigation')
     const navLinks = [
