@@ -498,7 +498,13 @@
     libraryBrandImage.alt = ''
     libraryBrandMark.append(libraryBrandImage)
     libraryBrand.append(libraryBrandMark)
-    library.append(libraryBrand)
+    // Back to the main JioCommerce site, in the margin left of the logo.
+    const libraryHome = make('a', 'ip-library-home', '←')
+    libraryHome.href = '/'
+    libraryHome.target = '_top'
+    libraryHome.title = 'Back to website'
+    libraryHome.setAttribute('aria-label', 'Back to the JioCommerce website')
+    library.append(libraryHome, libraryBrand)
 
     const intro = make('header', 'ip-library-intro')
     intro.append(make('p', 'ip-library-kicker', '36 IP RECORDS · ONE CONNECTED COMMERCE WORLD'))

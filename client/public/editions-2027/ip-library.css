@@ -407,3 +407,31 @@ html.commerce-deep-dive-mode .ip-landing-hint { font-size: 7px; }
   html.commerce-deep-dive-mode .ip-landing-doodle { width: min(64%, 220px); }
   html.commerce-deep-dive-mode .ip-landing-guide { align-self: auto; }
 }
+
+/* Back to the main website: neon arrow in the margin left of the logo (matches .map-story-home). */
+html.commerce-deep-dive-mode .ip-library-home {
+  position: absolute;
+  z-index: 12;
+  top: clamp(12px, 2vh, 24px);
+  left: 0;
+  display: grid;
+  width: clamp(16px, 3vw, 42px);
+  height: 50px;
+  place-items: center;
+  color: #ff4fb8;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  text-shadow: 0 0 4px rgba(255, 79, 184, .9), 0 0 10px rgba(255, 79, 184, .7), 0 0 18px rgba(255, 30, 150, .5);
+  transition: color .2s ease, text-shadow .2s ease, transform .2s ease;
+}
+html.commerce-deep-dive-mode .ip-library-home:hover,
+html.commerce-deep-dive-mode .ip-library-home:focus-visible { color: #ffc2e6; text-shadow: 0 0 6px #ff4fb8, 0 0 14px rgba(255, 79, 184, .9), 0 0 26px rgba(255, 30, 150, .7); transform: translateX(-3px); }
+html.commerce-deep-dive-mode .ip-library-home:focus-visible { outline: 2px solid #ff4fb8; outline-offset: -4px; border-radius: 6px; }
+@media (max-width: 760px) {
+  html.commerce-deep-dive-mode .ip-library-home { top: 12px; width: 14px; height: 40px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.commerce-deep-dive-mode .ip-library-home { transition: none; }
+}
