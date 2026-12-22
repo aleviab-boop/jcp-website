@@ -29,9 +29,6 @@ export function Navigation({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileOpenLabel, setMobileOpenLabel] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [focusWithin, setFocusWithin] = useState(false);
-  const [canHoverReveal, setCanHoverReveal] = useState(false);
 
   // Refs for keyboard navigation
   const navButtonsRef = useRef<
@@ -250,28 +247,9 @@ export function Navigation({
     [allItems, openLabel]
   );
 
-  // Keep touch and narrow layouts visible; only desktop pointers can reveal on hover.
-  useEffect(() => {
-    const media = window.matchMedia(
-      "(min-width: 1024px) and (hover: hover) and (pointer: fine)"
-    );
-    const update = () => {
-      setCanHoverReveal(media.matches);
-      setHovered(false);
-    };
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-
   useEffect(() => {
     const h = () => {
-      const isNowScrolled = window.scrollY > 60;
-      setScrolled(isNowScrolled);
-      // When scrolling back into the hero zone, reset hover so navbar hides again
-      if (!isNowScrolled && transparentHero) {
-        setHovered(false);
-      }
+      setScrolled(window.scrollY > 60);
     };
     window.addEventListener("scroll", h, { passive: true });
     h(); // check initial state
@@ -281,15 +259,6 @@ export function Navigation({
   // Transparent hero mode: transparent bg + white text when at top, solid white bg + dark text when scrolled
   const isTransparent =
     transparentHero && !scrolled && !openLabel && !mobileOpen;
-  // Hover reveal is desktop-only; body scroll locking must never hide an open menu.
-  const isHidden =
-    canHoverReveal &&
-    transparentHero &&
-    !scrolled &&
-    !hovered &&
-    !focusWithin &&
-    !openLabel &&
-    !mobileOpen;
 
   useEffect(() => {
     setOpenLabel(null);
@@ -434,38 +403,15 @@ export function Navigation({
           className="hidden lg:block fixed inset-0 top-16 z-40 bg-[#0b1029]/25 backdrop-blur-[2px]"
         />
       )}
-      {/* Invisible hover trigger zone at top of page */}
-      {canHoverReveal && transparentHero && !scrolled && !mobileOpen && (
-        <div
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 80,
-            zIndex: 49,
-          }}
-          onMouseEnter={() => setHovered(true)}
-        />
-      )}
       <header
         ref={headerRef}
-        onFocusCapture={() => {
-          setFocusWithin(true);
-          setHovered(true);
-        }}
         onBlur={event => {
           if (!event.currentTarget.contains(event.relatedTarget as Node)) {
-            setFocusWithin(false);
             setOpenLabel(null);
             setActiveDomain(null);
           }
         }}
         data-transparent={isTransparent ? "true" : undefined}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => {
-          if (!openLabel) setHovered(false);
-        }}
         style={{
           position: "fixed",
           top: 0,
@@ -474,30 +420,21 @@ export function Navigation({
           zIndex: 50,
           width: "100%",
           fontFamily: F,
-          background: isHidden
-            ? "transparent"
-            : isTransparent
+          background: isTransparent
               ? "transparent"
               : "#ffffff",
           backdropFilter: "none",
           WebkitBackdropFilter: "none",
-          borderBottom: isHidden
-            ? "none"
-            : isTransparent
+          borderBottom: isTransparent
               ? "none"
               : "1px solid rgba(229,231,235,0.8)",
-          boxShadow: isHidden
-            ? "none"
-            : isTransparent
+          boxShadow: isTransparent
               ? "none"
               : scrolled
                 ? "0 1px 12px rgba(0,87,255,0.06)"
                 : "0 1px 4px rgba(0,0,0,0.04)",
-          opacity: isHidden ? 0 : 1,
-          transform: isHidden ? "translateY(-100%)" : "translateY(0)",
           transition:
             "opacity 0.4s ease, transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease, border-bottom 0.4s ease, backdrop-filter 0.4s ease, -webkit-backdrop-filter 0.4s ease",
-          pointerEvents: isHidden ? "none" : "auto",
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
