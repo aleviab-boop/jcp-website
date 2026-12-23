@@ -114,9 +114,11 @@
 
     const topLine = el('div', 'map-story-topline')
     const brand = el('a', 'map-story-brand')
-    brand.href = '#districts'
-    brand.addEventListener('click', commerceGoBack)
-    brand.setAttribute('aria-label', 'Jio Commerce Platform, Editions 2027 home')
+    // The logo is the way back out of Editions 2027, to the main JioCommerce website.
+    brand.href = '/'
+    brand.target = '_top'
+    brand.title = 'Back to the JioCommerce website'
+    brand.setAttribute('aria-label', 'Back to the JioCommerce website')
     const brandMark = el('span', 'map-story-brand-mark')
     brandMark.setAttribute('aria-hidden', 'true')
     const brandMarkImage = el('img')
@@ -718,15 +720,3 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', waitForSection, { once: true })
   else waitForSection()
 })()
-
-// The Jio Commerce Platform logo acts like the browser's Back button. With no earlier
-// page in this tab (opened directly), the normal '#districts' link runs instead.
-function commerceGoBack(event) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return
-  let entries = window.history.length
-  try { entries = window.top.history.length } catch (_) {}
-  if (entries <= 1) return
-  event.preventDefault()
-  event.stopPropagation()
-  window.history.back()
-}
