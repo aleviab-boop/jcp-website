@@ -19,7 +19,6 @@
     back.setAttribute('aria-hidden', 'true')
     const head = el('span', 'map-story-back-head')
     head.append(el('span', 'map-story-back-eyebrow', `DISTRICT ${district.number}${district.region ? ` · ${district.region}` : ''}`))
-    head.append(el('span', 'map-story-back-close', '↺'))
     back.append(head)
     back.append(el('span', 'map-story-back-title', district.label))
     if (district.description) back.append(el('span', 'map-story-back-description', district.description))
@@ -36,27 +35,14 @@
       list.append(item)
     })
     back.append(list)
-    back.append(el('span', 'map-story-back-hint', 'TAP TO FLIP BACK'))
     return back
   }
 
-  // Keep the back exactly the size of its card and make it readable at once:
-  // shrink text a little, then drop the capability chips, then the IP summaries,
-  // shrinking text again at each step (min 72%). Scroll only as a last resort.
+  // Keep every product detail visible. A long back can scroll within its card.
   function fitFlipBack(back) {
     if (!back || !back.offsetParent) return
-    let fit = 1
-    const setFit = (value) => { fit = value; back.style.setProperty('--fit', String(value)) }
-    const overflows = () => back.scrollHeight > back.clientHeight + 1
-    const shrinkTo = (min) => { setFit(1); while (overflows() && fit > min) setFit(Math.round((fit - 0.02) * 100) / 100) }
+    back.style.setProperty('--fit', '1')
     back.classList.remove('is-compact', 'is-tight')
-    shrinkTo(0.84)
-    if (!overflows()) return
-    back.classList.add('is-compact')
-    shrinkTo(0.84)
-    if (!overflows()) return
-    back.classList.add('is-tight')
-    shrinkTo(0.72)
   }
   window.addEventListener('resize', () => {
     document.querySelectorAll('.map-story-control.is-flipped .map-story-control-back').forEach(fitFlipBack)
@@ -75,7 +61,7 @@
         fitFlipBack(back)
       }
     }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !button.animate) return swap()
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 760px)').matches || !button.animate) return swap()
     button.dataset.flipping = 'true'
     const easeIn = { duration: 220, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' }
     const easeOut = { duration: 260, easing: 'cubic-bezier(0, 0, .2, 1)' }
@@ -156,10 +142,6 @@
       link.href = href
       siteNav.append(link)
     })
-    const wheelEntry = el('button', 'map-story-wheel-entry', '36 IPs')
-    wheelEntry.type = 'button'
-    wheelEntry.setAttribute('aria-label', 'Continue to the six-part IP deep-dive wheel')
-    siteNav.append(el('span', 'map-story-nav-divider'), wheelEntry)
     topLine.append(siteNav)
     const hero = el('section', 'map-story-hero')
     hero.append(el('p', 'map-story-hero-kicker', 'EDITIONS 2027'))
@@ -193,10 +175,6 @@
     mapCaption.append(el('strong', '', 'GLOBAL COMMERCE NETWORK'))
     mapCaption.append(el('span', '', 'PLAN · BUY & MAKE · MOVE · SELL & SERVE'))
     mapTile.append(mapCaption)
-    const scrollCue = el('div', 'map-story-scroll-cue')
-    scrollCue.setAttribute('aria-live', 'polite')
-    scrollCue.append(el('span', 'map-story-scroll-cue-arrow', '↓'), el('span', 'map-story-scroll-cue-copy', 'SCROLL TO BEGIN · PLAN'))
-
     const collectible = el('div', 'map-story-collectible')
     collectible.hidden = false
     const compassButton = el('button', 'map-story-compass')
@@ -329,14 +307,7 @@
     footer.append(scrollPrompt)
 
     const mission = el('aside', 'map-story-mission')
-    mission.append(el('p', 'map-story-mission-kicker', 'MISSION CONTROL'))
-    mission.append(el('h2', '', 'CHOOSE YOUR MISSION'))
-    mission.append(el('p', 'map-story-mission-intro', 'Each IP is a JioCommerce product or solution for a retail need—from planning and sourcing to delivery and customer service.'))
-    const missionCue = el('button', 'map-story-mission-cue', '')
-    missionCue.type = 'button'
-    missionCue.setAttribute('aria-label', 'Explore all 36 IPs')
-    missionCue.append(el('span', 'map-story-mission-cue-light'), el('span', '', 'TAP IN · EXPLORE 36 IPs'), el('span', 'map-story-mission-cue-arrow', '↗'))
-    mission.append(missionCue)
+    mission.setAttribute('aria-label', 'Choose your mission')
     const missions = el('div', 'map-story-mission-actions')
     const missionOptions = [
       { title: 'Launch an IP', copy: 'Open the IP wheel.', href: '#ip-archive', icon: '◇' },
@@ -356,8 +327,21 @@
 
     const bento = el('div', 'map-story-bento')
     const centerPanel = el('section', 'map-story-center-panel')
-    centerPanel.append(mapTile, hero, scrollCue)
-    bento.append(centerPanel, controls, mission)
+    const centerContent = el('div', 'map-story-center-content')
+    centerPanel.append(centerContent, mapTile)
+    bento.append(centerPanel, controls)
+    const compactOverview = window.matchMedia('(max-width: 760px)')
+    const arrangeCenterContent = () => {
+      if (compactOverview.matches) {
+        centerPanel.append(hero)
+        mapTile.append(mapCaption)
+        bento.append(mission)
+      } else {
+        centerContent.append(hero, mapCaption, mission)
+      }
+    }
+    arrangeCenterContent()
+    compactOverview.addEventListener('change', arrangeCenterContent)
     stage.append(topLine, bento, copy, footer)
 
     const track = el('div', 'map-story-track')
@@ -570,11 +554,6 @@
         else if (button.getAttribute('aria-current') === 'step') button.removeAttribute('aria-current')
       })
       stage.dataset.journeyStep = guidedStep < 0 ? 'start' : String(guidedStep + 1)
-      const nextLabel = guidedStep < 0 ? 'PLAN' : edition[guidedStep + 1]?.label || 'OPEN THE IP WHEEL'
-      const cueCopy = scrollCue.querySelector('.map-story-scroll-cue-copy')
-      if (cueCopy) cueCopy.textContent = `${guidedStep < 0 ? 'SCROLL TO BEGIN' : 'SCROLL NEXT'} · ${nextLabel}`
-      const cueArrow = scrollCue.querySelector('.map-story-scroll-cue-arrow')
-      if (cueArrow) cueArrow.textContent = guidedStep === edition.length - 1 ? '↗' : guidedStep < 0 ? '↓' : '↓'
     }
 
     function showDistrictLanding({ push = false } = {}) {
@@ -650,8 +629,6 @@
     window.addEventListener('touchend', onTouchEnd, { passive: false })
     window.addEventListener('keydown', onJourneyKeydown)
 
-    wheelEntry.addEventListener('click', () => showDeepDive({ push: true }))
-    missionCue.addEventListener('click', () => showDeepDive({ push: true }))
     window.__commerceShowDistrictLanding = showDistrictLanding
     window.__commerceShowDeepDive = showDeepDive
 

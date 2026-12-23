@@ -100,6 +100,20 @@
     parent.append(group)
   }
 
+  function fitTileDetails(back) {
+    const content = back.firstElementChild
+    if (!content || !back.clientHeight) return
+    const style = getComputedStyle(back)
+    const available = back.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)
+    let fit = 1
+    back.style.setProperty('--detail-fit', fit)
+    for (let pass = 0; pass < 8 && content.scrollHeight > available; pass += 1) {
+      fit *= Math.min(.94, available / content.scrollHeight)
+      back.style.setProperty('--detail-fit', fit.toFixed(3))
+    }
+  }
+  const tileDetailObserver = new ResizeObserver((entries) => entries.forEach(({ target }) => fitTileDetails(target)))
+
   function buildTile(product, revealObserver, artworkObserver) {
     const tile = make('button', 'ip-tile')
     tile.type = 'button'
@@ -122,30 +136,37 @@
     front.append(art, frontTop, frontCopy, make('span', 'ip-tile-open-mark', '↗'))
 
     const back = make('span', 'ip-tile-face ip-tile-back')
+    const details = make('span', 'ip-tile-detail-content')
     const backTop = make('span', 'ip-tile-back-top')
     backTop.append(make('span', 'ip-tile-index', String(product.index + 1).padStart(2, '0') + ' / 36'))
     backTop.append(make('span', 'ip-tile-category', product.category))
-    back.append(backTop, make('strong', 'ip-tile-back-name', product.name))
-    if (product.status) back.append(make('span', 'ip-tile-status', product.status))
-    if (product.summary) back.append(make('span', 'ip-tile-summary', product.summary))
+    const identity = make('span', 'ip-tile-identity')
+    identity.append(make('strong', 'ip-tile-back-name', product.name))
+    if (product.status) identity.append(make('span', 'ip-tile-status', product.status))
+    details.append(backTop, identity)
+    if (product.summary) details.append(make('span', 'ip-tile-summary', product.summary))
     if (product.outcome) {
       const outcome = make('span', 'ip-tile-outcome')
       outcome.append(make('span', 'ip-tile-label', 'Outcome reframe'), make('span', '', product.outcome))
-      back.append(outcome)
+      details.append(outcome)
     }
-    addTagRow(back, 'Stages', product.stages)
-    addTagRow(back, 'Verticals', product.verticals)
+    const taxonomy = make('span', 'ip-tile-taxonomy')
+    addTagRow(taxonomy, 'Stages', product.stages)
+    addTagRow(taxonomy, 'Verticals', product.verticals)
+    if (taxonomy.childElementCount) details.append(taxonomy)
     if (product.capabilities.length) {
       const capabilityGroup = make('span', 'ip-tile-capabilities')
       capabilityGroup.append(make('span', 'ip-tile-label', 'Source-listed capabilities'))
       const list = make('span', 'ip-tile-capability-list')
       product.capabilities.forEach((capability) => list.append(make('span', '', capability)))
       capabilityGroup.append(list)
-      back.append(capabilityGroup)
+      details.append(capabilityGroup)
     }
-    back.append(make('span', 'ip-tile-hint', 'TAP TO FLIP BACK'))
+    details.append(make('span', 'ip-tile-hint', 'TAP TO FLIP BACK'))
+    back.append(details)
     inner.append(front, back)
     tile.append(inner)
+    tileDetailObserver.observe(back)
 
     tile.addEventListener('click', () => {
       const wasOpen = tile.classList.contains('is-flipped')
@@ -154,6 +175,7 @@
         openTile.setAttribute('aria-pressed', 'false')
       })
       if (!wasOpen) {
+        fitTileDetails(back)
         tile.classList.add('is-flipped')
         tile.setAttribute('aria-pressed', 'true')
       }
@@ -193,9 +215,7 @@
   function buildWheel(products, selectCategory) {
     const column = make('aside', 'ip-wheel-column')
     const wheelIntro = make('div', 'ip-wheel-heading')
-    wheelIntro.append(make('p', 'ip-wheel-eyebrow', 'THE IP UNIVERSE · SIX WAYS IN'))
     wheelIntro.append(make('h4', '', 'Choose your deep dive'))
-    wheelIntro.append(make('p', '', 'Pick a segment, drag the wheel, or let chance choose your next stop.'))
 
     const disc = make('div', 'ip-wheel-disc')
     disc.style.backgroundImage = `linear-gradient(rgba(8, 7, 25, .27), rgba(8, 7, 25, .68)), url("${MAP_URL}")`
@@ -224,7 +244,7 @@
       path.addEventListener('click', () => selectFromWheel(category.id))
       svg.append(path)
 
-      const position = polar(216, angles[index])
+      const position = polar(210, angles[index])
       const option = make('button', 'ip-wheel-option')
       option.type = 'button'
       option.dataset.category = category.id
@@ -286,16 +306,16 @@
       return Math.atan2(event.clientY - (rect.top + rect.height / 2), event.clientX - (rect.left + rect.width / 2)) * 180 / Math.PI
     }
     const setDiscTilt = (event) => {
-      if (event.pointerType !== 'mouse' || isSpinning) return
+      if (event.pointerType !== 'mouse' || isSpinning || motionQuery.matches) return
       const rect = disc.getBoundingClientRect()
       const horizontal = Math.max(-1, Math.min(1, (event.clientX - rect.left - rect.width / 2) / (rect.width / 2)))
       const vertical = Math.max(-1, Math.min(1, (event.clientY - rect.top - rect.height / 2) / (rect.height / 2)))
       disc.classList.add('is-tilting')
-      disc.style.setProperty('--wheel-tilt-x', `${(horizontal * 8).toFixed(2)}deg`)
-      disc.style.setProperty('--wheel-tilt-y', `${(-vertical * 8).toFixed(2)}deg`)
-      disc.style.setProperty('--wheel-shift-x', `${(horizontal * 8).toFixed(1)}px`)
-      disc.style.setProperty('--wheel-shift-y', `${(vertical * 8).toFixed(1)}px`)
-      disc.style.setProperty('--wheel-hover-scale', '1.025')
+      disc.style.setProperty('--wheel-tilt-x', `${(horizontal * 6).toFixed(2)}deg`)
+      disc.style.setProperty('--wheel-tilt-y', `${(-vertical * 6).toFixed(2)}deg`)
+      disc.style.setProperty('--wheel-shift-x', `${(horizontal * 4).toFixed(1)}px`)
+      disc.style.setProperty('--wheel-shift-y', `${(vertical * 4).toFixed(1)}px`)
+      disc.style.setProperty('--wheel-hover-scale', '1.015')
     }
     const resetDiscTilt = () => {
       disc.classList.remove('is-tilting')
@@ -374,7 +394,7 @@
     spinButton.type = 'button'
     spinButton.setAttribute('aria-describedby', 'ip-wheel-status')
     spinButton.append(make('span', 'ip-wheel-spin-icon', '↻'), make('span', '', 'Spin the wheel'))
-    const spinStatus = make('p', 'ip-wheel-status', 'Give it a spin to open one of the six category pages.')
+    const spinStatus = make('p', 'ip-wheel-status', '')
     spinStatus.id = 'ip-wheel-status'
     spinStatus.setAttribute('role', 'status')
     controls.append(spinButton, spinStatus)
@@ -464,7 +484,10 @@
     }
 
     column.__setWheelRotation = applyRotation
-    column.append(wheelIntro, controls, disc, make('p', 'ip-wheel-footnote', 'Each IP stays grounded in its source record; a product may appear in more than one view where its stage tags overlap.'))
+    controls.prepend(wheelIntro)
+    const wheelStage = make('div', 'ip-wheel-stage')
+    wheelStage.append(disc)
+    column.append(wheelStage, controls)
     return { column, disc }
   }
 
@@ -499,16 +522,23 @@
     libraryBrandImage.alt = ''
     libraryBrandMark.append(libraryBrandImage)
     libraryBrand.append(libraryBrandMark)
+    const libraryBrandCopy = make('span', 'ip-library-brand-copy')
+    libraryBrandCopy.append(make('strong', '', 'Jio Commerce'))
+    const libraryBrandMeta = make('span', 'ip-library-brand-meta')
+    libraryBrandMeta.append(make('span', 'ip-library-brand-platform', 'Platform'), make('em', '', 'Editions 2027'))
+    libraryBrandCopy.append(libraryBrandMeta)
+    libraryBrand.append(libraryBrandCopy)
     library.append(libraryBrand)
 
     const intro = make('header', 'ip-library-intro')
     intro.append(make('p', 'ip-library-kicker', '36 IP RECORDS · ONE CONNECTED COMMERCE WORLD'))
-    intro.append(make('h3', '', 'The IP universe'))
+    intro.append(make('h1', '', 'The IP universe'))
     intro.lastElementChild.id = 'ip-library-title'
-    intro.append(make('p', 'ip-library-description', 'Choose a wheel segment to explore its dedicated page, products and source-listed details.'))
 
-    const returnToMap = make('button', 'ip-return-map', 'Back to districts')
+    const returnToMap = make('button', 'ip-return-map ip-library-close', '×')
     returnToMap.type = 'button'
+    returnToMap.setAttribute('aria-label', 'Close IP universe and return to districts')
+    returnToMap.title = 'Back to districts'
     returnToMap.addEventListener('click', () => window.__commerceShowDistrictLanding?.({ push: true }))
 
     const layout = make('div', 'ip-library-layout')
@@ -554,28 +584,12 @@
       wheelSectors.forEach((path) => path.classList.toggle('is-selected', path.dataset.category === id))
     }
 
-    function buildCategoryTabs(selectedId) {
-      const tabs = make('nav', 'ip-category-tabs')
-      tabs.setAttribute('aria-label', 'Browse IP categories')
-      categories.forEach((category) => {
-        const button = make('button', 'ip-category-tab')
-        button.type = 'button'
-        button.dataset.category = category.id
-        button.setAttribute('aria-current', category.id === selectedId ? 'page' : 'false')
-        button.style.setProperty('--wheel-accent', category.accent)
-        button.append(make('span', 'ip-category-tab-number', category.number), make('span', '', category.label))
-        button.addEventListener('click', () => openCategory(category.id))
-        tabs.append(button)
-      })
-      return tabs
-    }
-
     function renderLanding() {
       setSelected('')
       const landing = make('div', 'ip-landing-state')
       const copy = make('div', 'ip-landing-copy')
       copy.append(make('span', 'ip-landing-overline', 'COMMERCE WORLD DIRECTORY · 36 SOURCE RECORDS'))
-      copy.append(make('h4', '', 'Pick a segment'))
+      copy.append(make('h2', '', 'Pick a segment'))
       copy.append(make('p', '', 'Here, each IP is a JioCommerce product or solution for a retail need. Explore the journey from planning and sourcing to fulfillment, selling and customer service, plus the shared platform capabilities that connect those stages. Open a segment to inspect its records, then flip a card to see source-listed details.'))
       const counts = make('div', 'ip-landing-counts')
       categories.forEach((category) => {
@@ -626,6 +640,7 @@
       guide.append(guideCards, make('span', 'ip-landing-hint', 'SELECT A SEGMENT ON THE WHEEL TO BEGIN'))
 
       landing.append(copy, visual, guide)
+      categoryPage.querySelectorAll('.ip-tile-back').forEach((back) => tileDetailObserver.unobserve(back))
       categoryPage.replaceChildren(landing)
     }
 
@@ -638,15 +653,10 @@
       page.id = `ip-${category.id}`
       page.setAttribute('aria-labelledby', `ip-page-title-${category.id}`)
 
-      const back = make('button', 'ip-back-to-wheel', '← Back to the six-part wheel')
-      back.type = 'button'
-      back.addEventListener('click', () => openCategory(''))
-      page.append(back, buildCategoryTabs(id))
-
       const heading = make('header', 'ip-category-header')
       heading.style.setProperty('--wheel-accent', category.accent)
       heading.append(make('p', 'ip-category-eyebrow', `DEEP DIVE ${category.number} · ${records.length} IP RECORDS`))
-      const title = make('h4', '', category.label)
+      const title = make('h2', '', category.label)
       title.id = `ip-page-title-${category.id}`
       heading.append(title, make('p', 'ip-category-description', category.description))
       page.append(heading)
@@ -656,7 +666,9 @@
       if (records.length) records.forEach((product) => grid.append(buildTile(product, revealObserver, artworkObserver)))
       else grid.append(make('p', 'ip-category-empty', 'No source records match this category yet.'))
       page.append(grid)
+      categoryPage.querySelectorAll('.ip-tile-back').forEach((back) => tileDetailObserver.unobserve(back))
       categoryPage.replaceChildren(page)
+      categoryPage.scrollTop = 0
       categoryPage.dataset.category = category.id
     }
 
@@ -686,8 +698,8 @@
     }
 
     layout.append(wheelColumn, categoryPage)
-
-    library.append(returnToMap, intro, layout)
+    wheelColumn.prepend(intro)
+    library.append(returnToMap, layout)
     panel.insertAdjacentElement('beforebegin', library)
     panel.classList.add('ip-library-source')
 

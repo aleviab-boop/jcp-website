@@ -1,3 +1,7 @@
+:root {
+  --display-font: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+
 .map-story-original-layout { display: none !important; }
 .city-journey-section { overflow: visible !important; }
 .map-story { position: relative; display: grid; height: 800svh; min-height: 5600px; isolation: isolate; background: #0a0b22; }
@@ -28,11 +32,11 @@
 .map-story-copy { position: absolute; z-index: 4; top: 18%; right: 4.5%; width: min(27vw, 390px); max-height: 66svh; padding: clamp(18px, 2vw, 28px); border: 1px solid rgba(195,181,245,.24); border-left: 2px solid var(--district-accent); border-radius: 7px; background: linear-gradient(155deg, rgba(18,16,49,.94), rgba(12,12,34,.9)); box-shadow: 0 20px 50px rgba(0,0,0,.26); backdrop-filter: blur(8px); transition: border-color .3s ease, background-color .3s ease; }
 .map-story-stage[data-view="overview"] .map-story-copy { top: 65%; right: 5%; width: min(390px, 34vw); max-height: 22svh; padding: 14px 18px; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
 .map-story-overview-copy .map-story-eyebrow { margin: 0 0 6px; color: #79e4e9; font-size: 8px; font-weight: 800; letter-spacing: .15em; }
-.map-story-overview-copy h2 { margin: 0; color: #fff; font-family: "Pricedown", Impact, sans-serif; font-size: clamp(28px, 3.8vw, 48px); font-weight: 400; line-height: 1; }
+.map-story-overview-copy h2 { margin: 0; color: #fff; font-family: var(--display-font); font-size: clamp(28px, 3.8vw, 48px); font-weight: 700; line-height: 1; }
 .map-story-intro { margin: 9px 0 0; color: rgba(239,237,255,.72); font-size: 10px; line-height: 1.55; }
 .map-story-detail-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; color: var(--district-accent); font-size: 8px; font-weight: 800; letter-spacing: .1em; line-height: 1.45; text-transform: uppercase; }
 .map-story-detail-meta > b { flex: 0 0 auto; color: rgba(255,255,255,.65); font-size: 9px; }
-.map-story-detail-title { margin: 10px 0 8px; color: #fff; font-family: "Pricedown", Impact, sans-serif; font-size: clamp(38px, 4.1vw, 60px); font-weight: 400; line-height: .95; }
+.map-story-detail-title { margin: 10px 0 8px; color: #fff; font-family: var(--display-font); font-size: clamp(38px, 4.1vw, 60px); font-weight: 700; line-height: .95; }
 .map-story-detail-description { margin: 0 0 14px; color: rgba(243,241,255,.86); font-size: 12px; line-height: 1.52; }
 .map-story-products { display: grid; gap: 10px; }
 .map-story-product { min-width: 0; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.13); }
@@ -207,7 +211,7 @@
 .map-story-intel-close:focus-visible { border-color: #72f4ff; color: #72f4ff; }
 .map-story-intel-close:focus-visible,
 .map-story-intel-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.map-story-intel-title { margin: 5px 0 3px; color: #fff; font-family: "Pricedown",Impact,sans-serif; font-size: clamp(18px,2.2vw,23px); font-weight: 400; letter-spacing: .02em; line-height: 1.04; }
+.map-story-intel-title { margin: 5px 0 3px; color: #fff; font-family: var(--display-font); font-size: clamp(18px,2.2vw,23px); font-weight: 700; letter-spacing: .02em; line-height: 1.04; }
 .map-story-intel-copy { margin: 0; color: rgba(239,237,255,.86); font-size: 11px; line-height: 1.45; }
 .map-story-intel-districts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; margin-top: 10px; }
 .map-story-intel-district { min-width: 0; min-height: 30px; padding: 5px 7px; border: 1px solid rgba(235,229,255,.22); border-radius: 5px; background: rgba(255,255,255,.045); color: rgba(249,247,255,.82); font-size: 9px; font-weight: 800; text-align: left; cursor: pointer; transition: border-color .2s ease, background .2s ease, color .2s ease; }
@@ -395,11 +399,11 @@ html, body { background: #0d0a1e !important; }
 html.map-story-mounted .collections-intro,
 html.map-story-mounted .collection-section { display: none !important; }
 
-/* Use the requested Pricedown face consistently for semantic headings. */
+/* Share the edition display type across headings and map labels. */
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Pricedown", Impact, sans-serif !important;
-  font-weight: 400 !important;
-  letter-spacing: .015em;
+  font-family: var(--display-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.02em;
 }
 
 @media (max-width: 760px) {
@@ -803,14 +807,14 @@ html.commerce-district-mode .map-story-control-copy { display: flex; min-width: 
 html.commerce-district-mode .map-story-control strong {
   overflow: visible;
   color: #fff;
-  font-family: "Pricedown", Impact, sans-serif;
+  font-family: var(--display-font);
   font-size: clamp(18px, 1.75vw, 26px);
-  font-weight: 400;
-  letter-spacing: .035em;
+  font-weight: 700;
+  letter-spacing: -.015em;
   line-height: 1.05;
   text-overflow: clip;
   white-space: normal;
-  text-transform: uppercase;
+  text-transform: none;
 }
 html.commerce-district-mode .map-story-control small {
   color: color-mix(in srgb, var(--district-accent) 78%, white);
@@ -1052,7 +1056,7 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
   html.commerce-district-mode .map-story-wheel-entry { transition: none !important; }
 }
 
-/* Commerce World district landing: a Pricedown-led GTA bento atlas. */
+/* Commerce World district landing. */
 @media (min-width: 761px) {
   html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-bento {
     position: absolute;
@@ -1118,10 +1122,10 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
     gap: 1px;
     margin: 0;
     color: #fff;
-    font-family: "Pricedown", Impact, sans-serif !important;
+    font-family: var(--display-font) !important;
     font-size: clamp(25px, 2.5vw, 39px);
-    font-weight: 400 !important;
-    letter-spacing: .035em;
+    font-weight: 700 !important;
+    letter-spacing: -.025em;
     line-height: .94;
     text-shadow: 0 2px 0 rgba(7, 5, 23, .8), 0 0 22px rgba(126, 229, 245, .13);
   }
@@ -1185,11 +1189,11 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
 
   html.commerce-district-mode .map-story-map-caption strong {
     color: #fff;
-    font-family: "Pricedown", Impact, sans-serif;
+    font-family: var(--display-font);
     font-size: clamp(18px, 1.65vw, 25px);
-    font-weight: 400;
-    letter-spacing: .075em;
-    line-height: 1;
+    font-weight: 700;
+    letter-spacing: .035em;
+    line-height: 1.1;
     text-shadow: 0 2px 12px rgba(5, 2, 17, .8), 0 0 15px rgba(101, 226, 244, .3);
   }
 
@@ -1523,9 +1527,9 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
     left: 0;
     height: clamp(58px, 7.2svh, 76px);
     padding: 0 clamp(18px, 3.3vw, 56px);
-    border-bottom: 1px solid rgba(255, 90, 179, .24);
-    background: linear-gradient(90deg, rgba(13, 7, 24, .96), rgba(28, 10, 35, .91) 58%, rgba(15, 7, 22, .96));
-    box-shadow: 0 8px 26px rgba(4, 2, 12, .25);
+    border-bottom: 0;
+    background: transparent;
+    box-shadow: none;
     letter-spacing: normal;
   }
 
@@ -1602,15 +1606,15 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
 
   html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-bento {
     inset: clamp(70px, 8.5svh, 88px) clamp(12px, 1.7vw, 26px) clamp(12px, 1.7vw, 22px);
-    grid-template-columns: minmax(0, .98fr) minmax(0, 1.12fr) minmax(0, .98fr);
-    grid-template-rows: minmax(0, .72fr) minmax(0, 1.1fr) minmax(190px, .95fr);
+    grid-template-columns: minmax(0, 1.12fr) repeat(2, minmax(0, .98fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
     gap: clamp(7px, .75vw, 12px);
   }
 
   html.commerce-district-mode .map-story-center-panel {
     position: relative;
     z-index: 2;
-    grid-area: 1 / 2 / 4 / 3;
+    grid-area: 1 / 1 / 3 / 2;
     min-width: 0;
     min-height: 0;
     overflow: hidden;
@@ -1645,7 +1649,7 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
     align-items: center;
     gap: 0;
     font-size: clamp(24px, 2.25vw, 38px);
-    letter-spacing: .015em;
+    letter-spacing: -.025em;
     line-height: .98;
     text-shadow: 0 2px 0 rgba(7, 5, 23, .78), 0 0 21px rgba(112, 218, 245, .18);
   }
@@ -1748,8 +1752,8 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
     pointer-events: none;
     transition: opacity .32s ease;
   }
-  html.commerce-district-mode .map-story-control:nth-child(1) { grid-area: 1 / 1 / 2 / 2; animation-delay: .03s; }
-  html.commerce-district-mode .map-story-control:nth-child(2) { grid-area: 2 / 1 / 4 / 2; animation-delay: .1s; }
+  html.commerce-district-mode .map-story-control:nth-child(1) { grid-area: 1 / 2 / 2 / 3; animation-delay: .03s; }
+  html.commerce-district-mode .map-story-control:nth-child(2) { grid-area: 2 / 2 / 3 / 3; animation-delay: .1s; }
   html.commerce-district-mode .map-story-control:nth-child(3) { grid-area: 1 / 3 / 2 / 4; animation-delay: .07s; }
   html.commerce-district-mode .map-story-control:nth-child(4) { grid-area: 2 / 3 / 3 / 4; animation-delay: .14s; }
   html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-control[data-district="sell-and-serve"] {
@@ -1783,7 +1787,7 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
     flex-direction: column;
     gap: 7px;
   }
-  html.commerce-district-mode .map-story-control strong { font-family: "Pricedown", Impact, sans-serif; font-size: clamp(23px, 2.1vw, 35px); letter-spacing: .035em; line-height: 1.02; text-transform: uppercase; text-shadow: 0 2px 9px rgba(0,0,0,.62); }
+  html.commerce-district-mode .map-story-control strong { font-family: var(--display-font); font-size: clamp(23px, 2.1vw, 35px); letter-spacing: -.025em; line-height: 1.08; text-transform: none; text-shadow: 0 2px 9px rgba(0,0,0,.62); }
   html.commerce-district-mode .map-story-control small { max-width: 92%; color: #fff; font-size: clamp(8px, .65vw, 10px); letter-spacing: .14em; line-height: 1.35; text-transform: uppercase; text-shadow: 0 2px 8px rgba(0,0,0,.9); }
   html.commerce-district-mode .map-story-control-products {
     position: absolute;
@@ -1806,8 +1810,8 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
   html.commerce-district-mode .map-story-control.active {
     z-index: 3;
     border-color: var(--district-accent);
-    box-shadow: 0 16px 36px rgba(2, 1, 10, .38), 0 0 19px color-mix(in srgb, var(--district-accent) 29%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--district-accent) 30%, transparent);
-    transform: translateY(-4px) scale(1.012);
+    box-shadow: 0 10px 30px rgba(2, 1, 10, .32), 0 0 10px color-mix(in srgb, var(--district-accent) 18%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--district-accent) 24%, transparent);
+    transform: none;
   }
   html.commerce-district-mode .map-story-control:hover .map-story-control-art,
   html.commerce-district-mode .map-story-control:focus-visible .map-story-control-art,
@@ -1823,25 +1827,21 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
   html.commerce-district-mode .map-story-control[data-district="sell-and-serve"]::after { inset: 0; }
 
   html.commerce-district-mode .map-story-mission {
-    grid-area: 3 / 3 / 4 / 4;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: center;
-    gap: 4px;
-    padding: clamp(9px, .95vw, 14px);
-    border-color: rgba(255, 78, 169, .62);
-    border-radius: 13px;
-    background:
-      linear-gradient(180deg, rgba(13, 7, 25, .44), rgba(11, 8, 25, .93)),
-      radial-gradient(ellipse at 100% 0%, rgba(255, 77, 165, .24), transparent 55%),
-      linear-gradient(110deg, rgba(29, 14, 47, .98), rgba(13, 10, 33, .98));
+    z-index: 6;
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: start;
+    display: block;
+    margin: clamp(222px, 27svh, 246px) 22px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     animation: map-bento-rise .55s .2s both cubic-bezier(.2, .72, .16, 1);
-    transition: border-color .28s ease, box-shadow .32s ease;
   }
-  html.commerce-district-mode .map-story-mission:hover { border-color: rgba(255, 105, 184, .9); box-shadow: 0 0 24px rgba(255, 65, 163, .14), inset 0 0 24px rgba(255, 65, 163, .045); }
+  html.commerce-district-mode .map-story-mission:hover { border: 0; box-shadow: none; }
   html.commerce-district-mode .map-story-mission-kicker { margin: 0; color: #ff72b4; font-size: clamp(8px, .64vw, 10px); letter-spacing: .2em; }
-  html.commerce-district-mode .map-story-mission h2 { margin: 0; font-size: clamp(18px, 1.55vw, 24px); letter-spacing: .03em; line-height: 1.02; }
+  html.commerce-district-mode .map-story-mission h2 { margin: 0; font-size: clamp(18px, 1.55vw, 24px); letter-spacing: -.015em; line-height: 1.1; }
   html.commerce-district-mode .map-story-mission-intro { display: -webkit-box; max-width: 54ch; margin: 0; overflow: hidden; color: rgba(239, 233, 250, .78); font-size: clamp(9px, .72vw, 11px); line-height: 1.3; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   html.commerce-district-mode .map-story-mission-cue {
     display: inline-flex;
@@ -1887,35 +1887,38 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
     animation: mission-neon-ring 1.45s ease-out infinite;
   }
   html.commerce-district-mode .map-story-mission-cue-arrow { color: #75edf0; font-size: 14px; line-height: .8; text-shadow: 0 0 9px #75edf0; }
-  html.commerce-district-mode .map-story-mission-actions { display: grid; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  html.commerce-district-mode .map-story-mission-actions { display: grid; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   html.commerce-district-mode .map-story-mission-option {
+    --mission-accent: #ff87c0;
     position: relative;
     display: flex;
     min-width: 0;
-    min-height: 80px;
+    min-height: clamp(126px, 17svh, 152px);
     flex-direction: column;
     align-items: flex-start;
-    gap: 2px;
-    padding: 5px 8px;
-    border: 1px solid rgba(255, 105, 184, .37);
-    border-radius: 10px;
-    background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(16,11,34,.88));
+    gap: 5px;
+    padding: 13px 10px 10px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--mission-accent) 55%, transparent);
+    border-radius: 12px;
+    background:
+      radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--mission-accent) 22%, transparent), transparent 64%),
+      linear-gradient(155deg, rgba(34, 24, 57, .96), rgba(15, 12, 34, .98));
     color: #fff;
     text-decoration: none;
-    transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+    box-shadow: inset 0 1px rgba(255,255,255,.1), 0 12px 25px rgba(3, 1, 15, .25);
+    transition: border-color .2s ease, transform .25s ease, box-shadow .25s ease;
   }
-  html.commerce-district-mode .map-story-mission-option:nth-child(2) { border-color: rgba(88, 222, 237, .4); }
-  html.commerce-district-mode .map-story-mission-option:nth-child(3) { border-color: rgba(184, 135, 255, .44); }
+  html.commerce-district-mode .map-story-mission-option:nth-child(2) { --mission-accent: #75edf0; }
+  html.commerce-district-mode .map-story-mission-option:nth-child(3) { --mission-accent: #c59dff; }
   html.commerce-district-mode .map-story-mission-option:hover,
-  html.commerce-district-mode .map-story-mission-option:focus-visible { border-color: #ff72b4; background: rgba(255, 88, 173, .15); box-shadow: 0 0 16px rgba(255, 63, 162, .2); transform: translateY(-3px); }
-  html.commerce-district-mode .map-story-mission-icon { color: #ff87c0; font-size: clamp(14px, 1.3vw, 19px); line-height: 1; text-shadow: 0 0 13px currentColor; transition: transform .28s cubic-bezier(.2,.75,.2,1), filter .28s ease; }
+  html.commerce-district-mode .map-story-mission-option:focus-visible { border-color: var(--mission-accent); box-shadow: 0 0 20px color-mix(in srgb, var(--mission-accent) 33%, transparent), inset 0 1px rgba(255,255,255,.16); transform: translateY(-4px); }
+  html.commerce-district-mode .map-story-mission-icon { display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: auto; border: 1px solid color-mix(in srgb, var(--mission-accent) 48%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--mission-accent) 13%, transparent); color: var(--mission-accent); font-size: 19px; line-height: 1; text-shadow: 0 0 13px currentColor; transition: transform .28s cubic-bezier(.2,.75,.2,1), filter .28s ease; }
   html.commerce-district-mode .map-story-mission-option:hover .map-story-mission-icon,
   html.commerce-district-mode .map-story-mission-option:focus-visible .map-story-mission-icon { filter: drop-shadow(0 0 7px currentColor); transform: translateY(-2px) rotate(-7deg) scale(1.15); }
-  html.commerce-district-mode .map-story-mission-option:nth-child(2) .map-story-mission-icon { color: #75edf0; }
-  html.commerce-district-mode .map-story-mission-option:nth-child(3) .map-story-mission-icon { color: #c59dff; }
-  html.commerce-district-mode .map-story-mission-option strong { display: -webkit-box; overflow: hidden; font-size: clamp(9px, .75vw, 12px); line-height: 1.1; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  html.commerce-district-mode .map-story-mission-option small { display: -webkit-box; overflow: hidden; color: rgba(247,242,255,.75); font-size: clamp(7px, .54vw, 9px); line-height: 1.15; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  html.commerce-district-mode .map-story-mission-arrow { margin-top: auto; font-size: 14px; line-height: 1; transition: transform .24s ease; }
+  html.commerce-district-mode .map-story-mission-option strong { display: block; font-size: clamp(11px, .96vw, 14px); font-weight: 700; line-height: 1.16; }
+  html.commerce-district-mode .map-story-mission-option small { display: block; color: rgba(247,242,255,.72); font-size: clamp(8px, .67vw, 10px); line-height: 1.25; }
+  html.commerce-district-mode .map-story-mission-arrow { display: grid; place-items: center; align-self: flex-end; width: 25px; height: 25px; margin-top: 3px; border: 1px solid color-mix(in srgb, var(--mission-accent) 48%, transparent); border-radius: 50%; color: var(--mission-accent); font-size: 15px; line-height: 1; transition: transform .24s ease; }
   html.commerce-district-mode .map-story-mission-option:hover .map-story-mission-arrow,
   html.commerce-district-mode .map-story-mission-option:focus-visible .map-story-mission-arrow { transform: translateX(4px); }
 }
@@ -1927,9 +1930,21 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
   html.commerce-district-mode .map-story-nav > a { font-size: 9px; }
   html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-bento { inset-inline: 9px; }
   html.commerce-district-mode .map-story-control strong { font-size: clamp(18px, 2.6vw, 25px); }
-  html.commerce-district-mode .map-story-mission { padding: 9px; }
-  html.commerce-district-mode .map-story-mission-actions { gap: 4px; }
-  html.commerce-district-mode .map-story-mission-option { padding: 6px; }
+  html.commerce-district-mode .map-story-mission { padding: 0; }
+  html.commerce-district-mode .map-story-mission-actions { grid-template-columns: 1fr; gap: 6px; }
+  html.commerce-district-mode .map-story-mission-option {
+    display: grid;
+    min-height: 54px;
+    grid-template-columns: 26px minmax(0, 1fr) 24px;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 1px 8px;
+    padding: 7px 9px;
+  }
+  html.commerce-district-mode .map-story-mission-icon { grid-area: 1 / 1 / 3 / 2; width: 25px; height: 25px; margin: 0; font-size: 15px; }
+  html.commerce-district-mode .map-story-mission-option strong { grid-area: 1 / 2; font-size: 11px; }
+  html.commerce-district-mode .map-story-mission-option small { grid-area: 2 / 2; font-size: 8px; }
+  html.commerce-district-mode .map-story-mission-arrow { grid-area: 1 / 3 / 3 / 4; width: 23px; height: 23px; margin: 0; font-size: 13px; }
 }
 
 @media (max-width: 760px) {
@@ -1939,8 +1954,8 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
     left: 0;
     min-height: 46px;
     padding: 0 12px;
-    border-bottom: 1px solid rgba(255, 90, 179, .27);
-    background: rgba(12, 7, 23, .94);
+    border-bottom: 0;
+    background: transparent;
     letter-spacing: normal;
   }
   html.commerce-district-mode .map-story-brand { display: inline-flex; align-items: center; gap: 5px; color: #fff; font-size: 12px; letter-spacing: -.035em; text-decoration: none; }
@@ -2046,8 +2061,8 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
   html.commerce-district-mode .map-story-control:focus-visible {
     z-index: 2;
     border-color: var(--district-accent);
-    box-shadow: 0 0 16px color-mix(in srgb, var(--district-accent) 36%, transparent);
-    transform: translateY(-2px);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--district-accent) 18%, transparent);
+    transform: none;
   }
   html.commerce-district-mode .map-story-control:hover .map-story-control-art,
   html.commerce-district-mode .map-story-control:focus-visible .map-story-control-art {
@@ -2065,12 +2080,13 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
   html.commerce-district-mode .map-story-control-products { display: none; }
   html.commerce-district-mode .map-story-mission {
     grid-area: 4 / 1 / 5 / 3;
-    display: grid;
-    grid-template-columns: 1fr;
-    align-content: center;
-    gap: 5px;
-    padding: 7px;
-    border-radius: 8px;
+    display: block;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
   html.commerce-district-mode .map-story-mission-kicker { margin: 0; font-size: 6px; }
   html.commerce-district-mode .map-story-mission h2 { margin: 0; font-size: 13px; }
@@ -2078,12 +2094,14 @@ html.commerce-deep-dive-mode .ip-return-map:hover { border-color: #ff75ae; color
   html.commerce-district-mode .map-story-mission-cue { min-height: 17px; gap: 4px; margin: 0; padding: 3px 6px; font-size: 6px; letter-spacing: .09em; }
   html.commerce-district-mode .map-story-mission-cue-light { flex-basis: 5px; width: 5px; height: 5px; }
   html.commerce-district-mode .map-story-mission-cue-arrow { font-size: 8px; }
-  html.commerce-district-mode .map-story-mission-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-  html.commerce-district-mode .map-story-mission-option { min-height: 48px; gap: 1px; padding: 4px 5px; border-radius: 6px; }
-  html.commerce-district-mode .map-story-mission-icon { font-size: 13px; }
-  html.commerce-district-mode .map-story-mission-option strong { font-size: 7px; line-height: 1.05; }
-  html.commerce-district-mode .map-story-mission-option small { display: none; }
-  html.commerce-district-mode .map-story-mission-arrow { position: absolute; right: 5px; bottom: 3px; font-size: 11px; }
+  html.commerce-district-mode .map-story-mission-actions { display: grid; height: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  html.commerce-district-mode .map-story-mission-option { --mission-accent: #ff87c0; display: flex; min-height: 0; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 8px 8px; border: 1px solid color-mix(in srgb, var(--mission-accent) 55%, transparent); border-radius: 9px; background: radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--mission-accent) 22%, transparent), transparent 65%), linear-gradient(155deg, rgba(34,24,57,.96), rgba(15,12,34,.98)); box-shadow: inset 0 1px rgba(255,255,255,.1), 0 10px 22px rgba(3,1,15,.22); }
+  html.commerce-district-mode .map-story-mission-option:nth-child(2) { --mission-accent: #75edf0; }
+  html.commerce-district-mode .map-story-mission-option:nth-child(3) { --mission-accent: #c59dff; }
+  html.commerce-district-mode .map-story-mission-icon { display: grid; place-items: center; width: 24px; height: 24px; margin-bottom: 8px; border: 1px solid color-mix(in srgb, var(--mission-accent) 48%, transparent); border-radius: 6px; background: color-mix(in srgb, var(--mission-accent) 13%, transparent); color: var(--mission-accent); font-size: 15px; }
+  html.commerce-district-mode .map-story-mission-option strong { display: block; font-size: 9px; line-height: 1.14; }
+  html.commerce-district-mode .map-story-mission-option small { display: block; color: rgba(247,242,255,.72); font-size: 7px; line-height: 1.2; }
+  html.commerce-district-mode .map-story-mission-arrow { position: static; display: grid; place-items: center; align-self: flex-end; width: 21px; height: 21px; margin-top: auto; border: 1px solid color-mix(in srgb, var(--mission-accent) 48%, transparent); border-radius: 50%; color: var(--mission-accent); font-size: 12px; }
 }
 
 html.commerce-district-mode .map-story-stage[data-view="district"] .map-story-center-panel { display: contents; }
@@ -2178,25 +2196,73 @@ html.commerce-district-mode .map-story-stage[data-view="district"] .map-story-ce
     mask-image: none;
   }
   html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-hero {
-    top: clamp(15px, 2.1vh, 24px);
-    right: 10px;
-    left: 10px;
-    padding-inline: 8px;
+    top: clamp(20px, 2.5vh, 30px);
+    right: 24px;
+    left: 24px;
+    align-items: flex-start;
+    padding: 0;
+    text-align: left;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-hero-kicker {
+    margin-bottom: 11px;
+    font-size: clamp(9px, .7vw, 12px);
+    letter-spacing: .26em;
   }
   html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-hero-title {
-    font-size: clamp(20px, 1.85vw, 28px);
-    line-height: 1.02;
+    width: 100%;
+    align-items: flex-start;
+    font-size: clamp(22px, 1.9vw, 32px);
+    line-height: 1.06;
+    letter-spacing: -.035em;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-hero-title-accent {
+    margin-bottom: 8px;
+    font-size: clamp(44px, 4.2vw, 70px);
+    line-height: .9;
+    letter-spacing: -.06em;
   }
   html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-map-caption {
     top: 20.5%;
     right: auto;
     bottom: auto;
-    left: 50%;
-    align-items: center;
-    padding: 0;
+    left: 24px;
+    width: calc(100% - 48px);
+    align-items: flex-start;
+    gap: 4px;
+    padding: 11px 0 0;
+    border-top: 1px solid rgba(117, 237, 240, .3);
     background: none;
-    text-align: center;
-    transform: translateX(-50%);
+    text-align: left;
+    transform: none;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-map-caption strong {
+    font-size: clamp(11px, .85vw, 15px);
+    font-weight: 800;
+    letter-spacing: .15em;
+    line-height: 1.2;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-map-caption span {
+    color: #86e9ee;
+    font-size: clamp(7px, .55vw, 9px);
+    letter-spacing: .12em;
+  }
+}
+
+@media (min-width: 1650px) {
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-hero-title {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(18px, 2vw, 36px);
+    align-items: center;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-hero-title-accent {
+    grid-area: 1 / 1 / 3 / 2;
+    margin: 0;
+    font-size: clamp(62px, 4.8vw, 86px);
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-hero-title-line:not(.map-story-hero-title-accent) {
+    grid-column: 2;
   }
 }
 
@@ -2211,7 +2277,7 @@ html.commerce-district-mode .map-story-stage[data-view="district"] .map-story-ce
     height: auto;
     max-height: none;
     aspect-ratio: auto;
-    overflow: visible;
+    overflow: hidden;
     border: 0;
     border-radius: 0 0 13px 13px;
     background: transparent;
@@ -2246,6 +2312,11 @@ html.commerce-district-mode .map-story-globe-frame .map-story-art {
   box-shadow: 0 0 22px rgba(174, 64, 255, .2), 0 0 52px rgba(76, 218, 255, .1);
   filter: drop-shadow(0 0 4px rgba(185, 109, 255, .22)) drop-shadow(0 0 14px rgba(62, 225, 255, .1));
   isolation: isolate;
+  transform: translate(-50%, -50%);
+}
+html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-globe {
+  top: 100%;
+  width: min(155%, 82svh, 920px);
   transform: translate(-50%, -50%);
 }
 .map-story-globe-rim {
@@ -2308,12 +2379,12 @@ html.commerce-district-mode .map-story-globe-frame .map-story-art {
 }
 @media (max-width: 760px) {
   html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-globe-frame {
-    top: 0;
+    top: 35%;
     right: 0;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 100%;
+    height: 65%;
     max-height: none;
     aspect-ratio: auto;
     border: 0;
@@ -2324,15 +2395,31 @@ html.commerce-district-mode .map-story-globe-frame .map-story-art {
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .map-story-globe { width: min(78%, 27svh, 300px); }
-  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-map-caption { top: 8%; }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-globe {
+    width: min(90%, 39svh, 360px);
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-map-caption {
+    top: auto;
+    right: auto;
+    bottom: 8px;
+    left: 50%;
+    align-items: center;
+    width: max-content;
+    max-width: calc(100% - 16px);
+    padding: 5px 8px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 7px;
+    background: rgba(11, 8, 29, .78);
+    text-align: center;
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .map-story-globe-map { animation: none; transform: translateX(-12.5%); }
 }
 
-/* Scroll-led district tour: keep a clear current stop and a quiet next-step cue. */
+/* Scroll-led district tour: keep a clear current stop. */
 html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-control.scroll-passed {
   border-color: color-mix(in srgb, var(--district-accent) 62%, rgba(229,221,255,.23));
   background-color: color-mix(in srgb, var(--district-accent) 12%, #141027);
@@ -2343,47 +2430,109 @@ html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-co
   background: linear-gradient(125deg, color-mix(in srgb, var(--district-accent) 34%, rgba(17,12,37,.96)), rgba(18,12,38,.96));
   box-shadow: 0 18px 44px rgba(0,0,0,.4), 0 0 30px color-mix(in srgb, var(--district-accent) 43%, transparent), inset 0 0 26px color-mix(in srgb, var(--district-accent) 12%, transparent);
   color: #fff;
-  transform: translateY(-5px) scale(1.025);
+  transform: none;
 }
 html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-control.scroll-active .map-story-control-number {
   background: var(--district-accent);
   color: #161027;
 }
-.map-story-scroll-cue {
-  position: absolute;
-  z-index: 8;
-  bottom: clamp(12px, 2vh, 22px);
-  left: 50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  max-width: calc(100% - 24px);
-  min-height: 30px;
-  padding: 5px 11px;
-  border: 1px solid rgba(119, 226, 238, .42);
-  border-radius: 999px;
-  background: rgba(11, 8, 28, .78);
-  box-shadow: 0 0 20px rgba(75, 218, 241, .12), inset 0 0 14px rgba(255,255,255,.035);
-  color: rgba(245, 243, 255, .9);
-  font-size: clamp(7px, .66vw, 9px);
-  font-weight: 850;
-  letter-spacing: .12em;
-  text-align: center;
-  white-space: nowrap;
-  transform: translateX(-50%);
-  pointer-events: none;
-  backdrop-filter: blur(8px);
+/* Keep the overview copy in normal flow so text wrapping never closes its gaps. */
+.map-story-center-content { display: contents; }
+@media (min-width: 761px) {
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-center-panel {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-center-content {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: clamp(22px, 2.8svh, 32px);
+    padding: clamp(22px, 2.8svh, 32px) clamp(18px, 1.7vw, 30px) 0;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-hero {
+    position: static;
+    inset: auto;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-hero-title {
+    text-shadow: none;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-hero-title-accent {
+    text-shadow: 0 0 24px rgba(255, 51, 151, .22);
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-map-caption {
+    position: static;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    transform: none;
+    gap: 7px;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-map-caption strong {
+    color: rgba(244, 238, 255, .78);
+    font-size: clamp(10px, .8vw, 13px);
+    font-weight: 600;
+    letter-spacing: .12em;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-map-caption span {
+    line-height: 1.65;
+    letter-spacing: .1em;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-mission {
+    position: static;
+    align-self: stretch;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-map-tile {
+    position: relative;
+    inset: auto;
+    flex: 1 0 170px;
+    width: 100%;
+    min-height: 170px;
+    margin-top: 28px;
+    border-radius: 0 0 13px 13px;
+    container-type: size;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-globe-frame {
+    top: 0;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-globe {
+    width: min(155%, 82svh, 920px, calc(200cqh - 32px));
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-mission-option {
+    overflow: visible;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-mission-icon {
+    margin-bottom: 12px;
+  }
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-mission-arrow {
+    margin-top: auto;
+  }
 }
-.map-story-scroll-cue-arrow { color: #7be8ed; font-size: 15px; line-height: 1; }
-.map-story-stage[data-view="district"] .map-story-scroll-cue { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .map-story-scroll-cue-arrow { animation: map-scroll-cue-bob 1.3s ease-in-out infinite; }
+@media (min-width: 761px) and (max-width: 1060px) {
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-mission-icon,
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-mission-arrow { margin: 0; }
 }
-@keyframes map-scroll-cue-bob { 50% { transform: translateY(3px); } }
 
-/* District cards flip in place on the overview to show their info on the back.
-   --fit is set by map-story.js so the whole back fits without scrolling. */
+/* District cards flip in place on the overview to show their info on the back. */
 html.commerce-district-mode .map-story-control { transform-style: preserve-3d; }
+html.commerce-district-mode .map-story-control.is-flipped > .map-story-control-copy,
+html.commerce-district-mode .map-story-control.is-flipped > .map-story-control-number,
+html.commerce-district-mode .map-story-control.is-flipped > .map-story-control-products { visibility: hidden; }
 .map-story-control-back {
   --fit: 1;
   position: absolute;
@@ -2391,8 +2540,8 @@ html.commerce-district-mode .map-story-control { transform-style: preserve-3d; }
   z-index: 6;
   display: none;
   flex-direction: column;
-  gap: calc(6px * var(--fit));
-  padding: clamp(12px, 1.3vw, 18px);
+  gap: calc(10px * var(--fit));
+  padding: clamp(16px, 1.65vw, 22px);
   overflow-y: auto;
   overscroll-behavior: contain;
   border-radius: inherit;
@@ -2408,24 +2557,48 @@ html.commerce-district-mode .map-story-control { transform-style: preserve-3d; }
 }
 .map-story-control.is-flipped .map-story-control-back { display: flex; }
 .map-story-control.is-flipped { border-color: var(--district-accent); }
-/* When space is tight the back drops detail (see fitFlipBack in map-story.js). */
-.map-story-control-back.is-compact .map-story-back-chips,
-.map-story-control-back.is-tight .map-story-back-product-summary { display: none; }
-.map-story-control-back.is-tight .map-story-back-hint { display: none; }
 .map-story-back-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.map-story-back-eyebrow { color: var(--district-accent); font-size: calc(9px * var(--fit)); font-weight: 800; letter-spacing: .14em; line-height: 1.35; text-transform: uppercase; }
-.map-story-back-close { flex: 0 0 auto; display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid color-mix(in srgb, var(--district-accent) 60%, transparent); border-radius: 50%; color: var(--district-accent); font-size: 12px; line-height: 1; }
-.map-story-back-title { font-family: "Pricedown", Impact, sans-serif; font-size: calc(clamp(20px, 1.8vw, 26px) * var(--fit)); font-weight: 400; line-height: 1; letter-spacing: .02em; }
-.map-story-back-description { color: rgba(255, 255, 255, .86); font-size: calc(12px * var(--fit)); line-height: 1.35; }
-.map-story-back-products { display: flex; flex-direction: column; gap: calc(7px * var(--fit)); padding-top: calc(7px * var(--fit)); border-top: 1px solid color-mix(in srgb, var(--district-accent) 30%, rgba(255, 255, 255, .12)); }
-.map-story-back-product { display: flex; flex-direction: column; gap: calc(3px * var(--fit)); }
-.map-story-back-product-title { font-family: "Pricedown", Impact, sans-serif; font-size: calc(13px * var(--fit)); font-weight: 400; letter-spacing: .03em; line-height: 1.1; }
-.map-story-back-product-summary { color: rgba(255, 255, 255, .72); font-size: calc(11px * var(--fit)); line-height: 1.35; }
-.map-story-back-chips { display: flex; flex-wrap: wrap; gap: calc(4px * var(--fit)); }
-.map-story-back-chip { padding: calc(2px * var(--fit)) calc(6px * var(--fit)); border: 1px solid rgba(255, 255, 255, .28); border-radius: 4px; color: rgba(255, 255, 255, .88); font-size: calc(9.5px * var(--fit)); line-height: 1.25; }
-.map-story-back-hint { margin-top: auto; padding-top: calc(4px * var(--fit)); color: rgba(255, 255, 255, .5); font-size: 8px; font-weight: 800; letter-spacing: .18em; }
-.map-story-control-back.is-tight { padding-block: 10px; }
-.map-story-control-back.is-tight .map-story-back-head { display: none; }
-.map-story-control-back.is-tight .map-story-back-products { flex-direction: row; flex-wrap: wrap; column-gap: 0; row-gap: 2px; }
-.map-story-control-back.is-tight .map-story-back-product + .map-story-back-product::before { content: "·"; margin: 0 6px; color: var(--district-accent); }
-.map-story-control-back.is-tight .map-story-back-product { flex-direction: row; align-items: baseline; }
+.map-story-back-eyebrow { color: var(--district-accent); font-size: calc(10px * var(--fit)); font-weight: 800; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; }
+.map-story-back-close { flex: 0 0 auto; display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid color-mix(in srgb, var(--district-accent) 60%, transparent); border-radius: 50%; color: var(--district-accent); font-size: 14px; line-height: 1; }
+.map-story-back-title { font-family: var(--display-font); font-size: calc(clamp(21px, 1.75vw, 25px) * var(--fit)); font-weight: 600; line-height: 1.12; letter-spacing: .01em; }
+.map-story-back-description { max-width: 38ch; color: rgba(255, 255, 255, .85); font-size: calc(13px * var(--fit)); line-height: 1.48; }
+.map-story-back-products { display: flex; flex-direction: column; gap: calc(12px * var(--fit)); padding-top: calc(14px * var(--fit)); margin-top: calc(3px * var(--fit)); border-top: 1px solid color-mix(in srgb, var(--district-accent) 45%, rgba(255, 255, 255, .12)); }
+.map-story-back-product { display: flex; flex-direction: column; gap: calc(6px * var(--fit)); padding: calc(8px * var(--fit)) calc(10px * var(--fit)); border-left: 2px solid color-mix(in srgb, var(--district-accent) 75%, transparent); border-radius: 0 8px 8px 0; background: linear-gradient(90deg, color-mix(in srgb, var(--district-accent) 9%, transparent), transparent 85%); }
+.map-story-back-product-title { font-family: var(--display-font); font-size: calc(13px * var(--fit)); font-weight: 600; letter-spacing: .01em; line-height: 1.24; }
+.map-story-back-product-summary { color: rgba(255, 255, 255, .74); font-size: calc(11.5px * var(--fit)); line-height: 1.43; }
+.map-story-back-chips { display: flex; flex-wrap: wrap; gap: calc(5px * var(--fit)); margin-top: calc(2px * var(--fit)); }
+.map-story-back-chip { padding: calc(3px * var(--fit)) calc(7px * var(--fit)); border: 1px solid rgba(255, 255, 255, .24); border-radius: 6px; background: rgba(255, 255, 255, .035); color: rgba(255, 255, 255, .86); font-size: calc(9.5px * var(--fit)); line-height: 1.25; }
+.map-story-back-hint { margin-top: auto; padding-top: calc(12px * var(--fit)); color: rgba(255, 255, 255, .45); font-size: 8px; font-weight: 800; letter-spacing: .18em; }
+@media (max-width: 760px) {
+  html.commerce-district-mode .map-story-stage[data-view="overview"] .map-story-control.is-flipped {
+    position: fixed;
+    z-index: 100;
+    top: 58px;
+    left: 14px;
+    width: calc(100vw - 28px);
+    height: calc(100svh - 74px);
+    max-height: none;
+    overflow: hidden;
+    animation: none;
+    transform: none !important;
+    box-shadow: 0 0 0 100vmax rgba(6, 5, 18, .83), 0 20px 70px rgba(0, 0, 0, .6);
+  }
+  html.commerce-district-mode .map-story-control.is-flipped .map-story-control-back {
+    padding: 20px;
+  }
+  html.commerce-district-mode .map-story-control.is-flipped .map-story-back-title {
+    font-size: 24px;
+  }
+  html.commerce-district-mode .map-story-control.is-flipped .map-story-back-description {
+    font-size: 13px;
+  }
+  html.commerce-district-mode .map-story-control.is-flipped .map-story-back-product-title {
+    font-size: 14px;
+  }
+  html.commerce-district-mode .map-story-control.is-flipped .map-story-back-product-summary {
+    font-size: 12px;
+  }
+  html.commerce-district-mode .map-story-control.is-flipped .map-story-back-chip {
+    font-size: 10px;
+  }
+}
