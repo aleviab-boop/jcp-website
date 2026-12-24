@@ -1,13 +1,10 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { loadOptionalUmami, setAnalyticsEnabledForUrl, trackPageView } from "@/lib/analytics";
-import { startVercelAnalytics } from "@/lib/vercelAnalytics";
 
 /** Record public navigations after route metadata is ready. */
 export default function Analytics() {
   const [location] = useLocation();
-  // Vercel Web Analytics follows in-app navigation by itself once started.
-  useEffect(() => { startVercelAnalytics(); }, []);
   useEffect(() => {
     // Disable an already-loaded GA tag immediately for private routes, rather
     // than waiting for an SEO-ready event that private routes do not emit.
