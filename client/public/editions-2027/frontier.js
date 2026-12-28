@@ -16,7 +16,6 @@
         { name: 'Brand → Influencer', short: 'The right creators, matched for you.', info: 'Influencer Intel finds and matches creators your shoppers already follow, compares their reach and engagement, and builds the shortlist.', live: true, link: { label: 'Open Influencer Intel', href: INFLUENCER_INTEL_URL } },
         { name: 'Always-on Campaign Agent', short: 'Launches, watches and optimises.', info: 'Launches campaigns, reads results every hour and moves budget to what\u2019s working, with a person approving each change.' },
         { name: 'AI UGC & Video', short: 'Product videos from catalogue photos.', info: 'Turns catalogue images into product videos, try-on reels and creator-style clips, without a shoot.' },
-        { name: 'Personalised Content at Scale', short: 'Every shopper, their own message.', info: 'Banners, emails and push notifications written for each shopper, based on what they browse and buy.' },
       ],
     },
     {
@@ -25,9 +24,7 @@
       line: 'Stores that AI shopping agents can find, understand and buy from.',
       ideas: [
         { name: 'Shopping Agents', short: 'AI assistants that shop for customers.', info: 'Customers\u2019 AI assistants (ChatGPT, Gemini, Claude and others) can browse, compare and buy from JioCommerce stores directly.' },
-        { name: 'Agent-ready Catalogue', short: 'Product data built for AI.', info: 'Product details, prices and stock structured so AI agents can read, trust and transact on them.' },
         { name: 'Conversational Checkout', short: 'Buy inside a chat.', info: 'Complete a purchase in WhatsApp, chat or by voice, without opening an app or a website.' },
-        { name: 'AI Concierge', short: 'A shopping assistant on every store.', info: 'Answers questions, recommends products and completes the order, like a great store assistant, 24/7.' },
       ],
     },
     {
@@ -37,8 +34,6 @@
       ideas: [
         { name: 'Self-running Inventory', short: 'Forecasts and reorders on its own.', info: 'Predicts demand, places reorders and moves stock between stores and warehouses before it runs out.' },
         { name: 'Dynamic Pricing', short: 'Prices that respond in real time.', info: 'Prices and offers adjust to demand, competitor prices and stock levels, within rules you set.' },
-        { name: 'Smart Store Floor', short: 'Shelves that report themselves.', info: 'Cameras and sensors spot empty shelves and track footfall, and enable checkout-free shopping.' },
-        { name: 'Store Ops Copilot', short: 'Ask the store anything.', info: 'Staff ask in plain language ("What\u2019s running low?") and get instant answers and a to-do list.' },
       ],
     },
     {
@@ -46,21 +41,7 @@
       name: 'Autonomous Retail Operations',
       line: 'The work behind every order, handled by agents.',
       ideas: [
-        { name: 'Order-routing Agent', short: 'Fastest, cheapest path for every order.', info: 'Chooses the best store or warehouse and courier for each order, balancing speed and cost.' },
-        { name: 'Returns Agent', short: 'Returns approved, routed and resold.', info: 'Approves returns, sends items to the right place and gets them back on sale quickly.' },
         { name: 'Customer Service Agent', short: 'Resolves queries without a queue.', info: 'Handles \u201cWhere\u2019s my order?\u201d, refunds and exchanges end to end, and hands tricky cases to a person.' },
-        { name: 'Fraud & Risk Agent', short: 'Stops abuse as it happens.', info: 'Spots fake orders, coupon abuse and payment fraud in real time.' },
-      ],
-    },
-    {
-      id: 'experience',
-      name: 'Next-gen Shopping',
-      line: 'New ways for shoppers to discover and buy.',
-      ideas: [
-        { name: 'Virtual Try-on Everywhere', short: 'See it on you before you buy.', info: 'Try on clothes, glasses and make-up on any product page, using your phone camera.' },
-        { name: 'Visual & Voice Search', short: 'Snap it or say it.', info: 'Find a product from a photo or by speaking, instead of typing.' },
-        { name: 'Live & Social Commerce', short: 'Shop the stream.', info: 'Shoppable live streams and creator storefronts, with checkout built in.' },
-        { name: 'Regional-language Shopping', short: 'The whole store in your language.', info: 'Browse, ask and buy in Hindi, Tamil, Bengali and more, by text or voice.' },
       ],
     },
     {
@@ -69,7 +50,6 @@
       line: 'One brain that sees the whole business.',
       ideas: [
         { name: 'Commerce Brain', short: 'Explains what\u2019s happening, and what to do.', info: 'One view where AI explains what\u2019s moving across sales, stock and marketing, and recommends the next action.' },
-        { name: 'Predictive Customer Insights', short: 'Know what shoppers will do next.', info: 'Spots who is about to churn, who is ready to buy and what they\u2019ll want next.' },
       ],
     },
   ]
