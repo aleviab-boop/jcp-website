@@ -224,17 +224,6 @@
   color: #fff;
   background: #0d1b3e;
 }
-.jcp-portfolio-menu .pm-feature-mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 58px;
-  height: 58px;
-  margin-bottom: 30px;
-  border: 1px solid #52688d;
-  border-radius: 50%;
-  color: #b9d0ff;
-}
 .jcp-portfolio-menu .pm-feature .pm-eyebrow {
   color: #b4ccff;
 }
@@ -408,9 +397,6 @@
 .jcp-portfolio-menu.is-mobile .pm-feature {
   margin: 8px 14px 18px;
   padding: 22px;
-}
-.jcp-portfolio-menu.is-mobile .pm-feature-mark {
-  display: none;
 }
 .jcp-portfolio-menu.is-mobile .pm-feature h3 {
   max-width: 280px;

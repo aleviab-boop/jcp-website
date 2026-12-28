@@ -165,9 +165,6 @@ function MenuContent({
           className="pm-feature"
           aria-labelledby={`${instanceId}-feature-title`}
         >
-          <div className="pm-feature-mark" aria-hidden="true">
-            <ArrowUpRight size={36} strokeWidth={1.2} />
-          </div>
           <p className="pm-eyebrow">{content.feature.eyebrow}</p>
           <h3 id={`${instanceId}-feature-title`}>{content.feature.title}</h3>
           <p className="pm-feature-description">
