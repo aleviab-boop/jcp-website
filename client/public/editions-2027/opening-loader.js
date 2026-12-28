@@ -39,12 +39,37 @@
     root.inert = previousInert
   }
 
+  // The intro ends on the screen the address asked for (so a refresh keeps your
+  // place): an IP segment, Frontier, a district, or the districts overview.
+  let requestedHash = window.location.hash
+  // The host page can hand over a screen after load (e.g. /editions/2027#ip-plan).
+  window.addEventListener('hashchange', () => { if (!closed) requestedHash = window.location.hash })
+  const showRequestedScreen = () => {
+    const ipMatch = /^#ip-([a-z0-9-]+)$/i.exec(requestedHash)
+    if (ipMatch && window.__commerceShowDeepDive) {
+      window.__commerceShowDeepDive({ push: false })
+      if (ipMatch[1] !== 'archive') {
+        window.history.replaceState(window.history.state, '', requestedHash)
+        window.__ipLibraryOpenCategory?.(ipMatch[1], { push: false, scroll: false })
+      }
+      return
+    }
+    // Frontier opens itself once this loader starts leaving.
+    if (requestedHash === '#frontier' && window.__commerceShowFrontier) return
+    window.__commerceShowDistrictLanding({ push: false })
+    // A district address (e.g. #plan): restore it and let the map select it.
+    if (/^#[a-z0-9-]+$/i.test(requestedHash) && requestedHash !== '#districts') {
+      window.history.replaceState(window.history.state, '', requestedHash)
+      window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }))
+    }
+  }
+
   const openDistrictLanding = () => {
     if (closed) return
     closed = true
     setProgress(100)
     if (window.__commerceShowDistrictLanding) {
-      window.__commerceShowDistrictLanding({ push: false })
+      showRequestedScreen()
     } else {
       document.documentElement.classList.remove('commerce-deep-dive-mode')
       document.documentElement.classList.add('commerce-district-mode')
