@@ -138,6 +138,7 @@
       ['Mission Control', '#districts'],
       ['All IPs', '#ip-archive'],
       ['How It Works', '#plan'],
+      ['Frontier', '#frontier'],
     ]
     navLinks.forEach(([label, href]) => {
       const link = el('a', '', label)
