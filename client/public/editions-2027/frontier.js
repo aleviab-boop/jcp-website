@@ -44,14 +44,6 @@
         { name: 'Agentic Care', short: 'Customer service agent: resolves every query, end to end.', info: 'Handles \u201cWhere\u2019s my order?\u201d, refunds and exchanges end to end, and passes tricky cases to a person.' },
       ],
     },
-    {
-      id: 'intelligence',
-      name: 'Agent Orchestration',
-      line: 'One brain that directs every agent.',
-      ideas: [
-        { name: 'Nexus', short: 'Commerce brain: the agent that runs the agents.', info: 'Watches sales, stock and marketing together, decides what matters most, and gives every other agent its next task.' },
-      ],
-    },
   ]
 
 
