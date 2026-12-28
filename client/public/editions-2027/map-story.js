@@ -581,9 +581,12 @@
       const html = document.documentElement
       html.classList.remove('commerce-district-mode')
       html.classList.add('commerce-deep-dive-mode')
-      window.__ipLibraryOpenCategory?.('', { push: false, scroll: false })
+      // Open the segment the address names (e.g. #ip-sell), else the wheel.
+      const segment = /^#ip-(.+)$/.exec(window.location.hash)?.[1]
+      const category = segment && segment !== 'archive' ? segment : ''
+      window.__ipLibraryOpenCategory?.(category, { push: false, scroll: false })
       window.scrollTo({ top: 0, behavior: 'instant' })
-      if (window.location.hash !== '#ip-archive') {
+      if (!category && window.location.hash !== '#ip-archive') {
         const method = push ? 'pushState' : 'replaceState'
         window.history[method]({ ipCategory: 'wheel' }, '', '#ip-archive')
       }

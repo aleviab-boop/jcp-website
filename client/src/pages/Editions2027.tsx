@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSEO } from "@/hooks/useSEO";
 
 const EXPERIENCE_SRC = "/editions-2027/index.html";
@@ -14,84 +14,82 @@ export default function Editions2027() {
   });
 
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const detachRef = useRef<() => void>(() => {});
+  // Chosen once in the browser, so the experience loads a single time and opens
+  // on the screen named in the page address (e.g. /editions/2027#ip-plan).
+  const [src, setSrc] = useState<string | null>(null);
 
-  // Keep the page address in step with the screen shown inside the experience
-  // (e.g. /editions/2027#ip-plan), so a refresh or a shared link returns there.
   useEffect(() => {
-    const frame = frameRef.current;
-    if (!frame) return;
+    const hash = window.location.hash;
+    setSrc(EXPERIENCE_SRC + (SCREEN_HASH.test(hash) ? hash : ""));
 
-    const startHash = window.location.hash;
-    if (SCREEN_HASH.test(startHash)) {
-      try {
-        frame.contentWindow?.location.replace(EXPERIENCE_SRC + startHash);
-      } catch {
-        frame.src = EXPERIENCE_SRC + startHash;
-      }
-    }
-
-    let detach = () => {};
-    const attach = () => {
-      detach();
-      const inner = frame.contentWindow;
-      if (!inner) return;
-      const syncAddress = () => {
-        const hash = inner.location.hash;
-        const screen = SCREEN_HASH.test(hash) && hash !== "#districts" ? hash : "";
-        if (window.location.hash === screen) return;
-        window.history.replaceState(
-          window.history.state,
-          "",
-          window.location.pathname + window.location.search + screen,
-        );
-      };
-      const history = inner.history;
-      const originalPush = history.pushState;
-      const originalReplace = history.replaceState;
-      history.pushState = function (...args: Parameters<History["pushState"]>) {
-        originalPush.apply(this, args);
-        syncAddress();
-      };
-      history.replaceState = function (...args: Parameters<History["replaceState"]>) {
-        originalReplace.apply(this, args);
-        syncAddress();
-      };
-      inner.addEventListener("hashchange", syncAddress);
-      inner.addEventListener("popstate", syncAddress);
-      detach = () => {
-        history.pushState = originalPush;
-        history.replaceState = originalReplace;
-        inner.removeEventListener("hashchange", syncAddress);
-        inner.removeEventListener("popstate", syncAddress);
-      };
-      syncAddress();
+    // The address changed without a reload (edited by hand or a #link):
+    // pass the new screen on to the experience.
+    const forwardHash = () => {
+      const next = window.location.hash;
+      const inner = frameRef.current?.contentWindow;
+      if (!inner || !SCREEN_HASH.test(next) || inner.location.hash === next) return;
+      inner.location.hash = next;
     };
-
-    frame.addEventListener("load", attach);
-    // The experience may have finished loading before this page hydrated.
-    try {
-      const doc = frame.contentDocument;
-      if (doc?.readyState === "complete" && doc.location.href !== "about:blank") attach();
-    } catch {
-      // Not readable yet; the load listener will attach.
-    }
+    window.addEventListener("hashchange", forwardHash);
     return () => {
-      frame.removeEventListener("load", attach);
-      detach();
+      window.removeEventListener("hashchange", forwardHash);
+      detachRef.current();
     };
   }, []);
+
+  // Keep the page address in step with the screen shown inside the experience,
+  // so a refresh or a shared link returns there.
+  const handleLoad = () => {
+    detachRef.current();
+    const inner = frameRef.current?.contentWindow;
+    if (!inner) return;
+    const syncAddress = () => {
+      const hash = inner.location.hash;
+      const screen = SCREEN_HASH.test(hash) && hash !== "#districts" ? hash : "";
+      if (window.location.hash === screen) return;
+      window.history.replaceState(
+        window.history.state,
+        "",
+        window.location.pathname + window.location.search + screen,
+      );
+    };
+    const history = inner.history;
+    const originalPush = history.pushState;
+    const originalReplace = history.replaceState;
+    history.pushState = function (...args: Parameters<History["pushState"]>) {
+      originalPush.apply(this, args);
+      syncAddress();
+    };
+    history.replaceState = function (...args: Parameters<History["replaceState"]>) {
+      originalReplace.apply(this, args);
+      syncAddress();
+    };
+    inner.addEventListener("hashchange", syncAddress);
+    inner.addEventListener("popstate", syncAddress);
+    detachRef.current = () => {
+      history.pushState = originalPush;
+      history.replaceState = originalReplace;
+      inner.removeEventListener("hashchange", syncAddress);
+      inner.removeEventListener("popstate", syncAddress);
+      detachRef.current = () => {};
+    };
+  };
 
   return (
     <main
       aria-label="JioCommerce Editions 2027 experience"
-      style={{ width: "100%", height: "100dvh", minHeight: 560, overflow: "hidden" }}
+      style={{ width: "100%", height: "100dvh", minHeight: 560, overflow: "hidden", background: "#08091b" }}
     >
-      <iframe
-        ref={frameRef}
-        title="JioCommerce Editions 2027"
-        src={EXPERIENCE_SRC}
-        style={{ width: "100%", height: "100%", border: 0, display: "block" }}
-      />
+      {src && (
+        <iframe
+          ref={frameRef}
+          title="JioCommerce Editions 2027"
+          src={src}
+          onLoad={handleLoad}
+          style={{ width: "100%", height: "100%", border: 0, display: "block" }}
+        />
+      )}
     </main>
   );
 }
