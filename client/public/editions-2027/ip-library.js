@@ -1,6 +1,7 @@
 (() => {
   const MAP_URL = '/editions-2027/commerce-world-india.png'
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const hoverQuery = window.matchMedia('(hover: hover)')
   const stageColours = {
     plan: '#f3c879',
     'buy / make': '#73dce7',
@@ -168,18 +169,29 @@
     tile.append(inner)
     tileDetailObserver.observe(back)
 
+    // Hover and keyboard focus also show the back, so a click works on what is
+    // on screen: if the back is showing, flip to the front and hold it there
+    // (is-held-front) until the pointer leaves or focus moves away.
     tile.addEventListener('click', () => {
-      const wasOpen = tile.classList.contains('is-flipped')
+      const heldFront = tile.classList.contains('is-held-front')
+      const showingBack = tile.classList.contains('is-flipped') ||
+        (!heldFront && ((hoverQuery.matches && tile.matches(':hover')) || tile.matches(':focus-visible')))
       tile.closest('.ip-tile-grid')?.querySelectorAll('.ip-tile.is-flipped').forEach((openTile) => {
         openTile.classList.remove('is-flipped')
         openTile.setAttribute('aria-pressed', 'false')
       })
-      if (!wasOpen) {
+      if (showingBack) {
+        tile.classList.add('is-held-front')
+      } else {
+        tile.classList.remove('is-held-front')
         fitTileDetails(back)
         tile.classList.add('is-flipped')
         tile.setAttribute('aria-pressed', 'true')
       }
     })
+    const releaseFront = () => tile.classList.remove('is-held-front')
+    tile.addEventListener('mouseleave', releaseFront)
+    tile.addEventListener('blur', releaseFront)
     if (revealObserver) revealObserver.observe(tile)
     else tile.classList.add('is-visible')
     if (artworkObserver) artworkObserver.observe(tile)

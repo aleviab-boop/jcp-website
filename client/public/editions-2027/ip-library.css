@@ -119,12 +119,12 @@
 .ip-tile:hover, .ip-tile:focus-visible { z-index: 2; transform: translateY(-4px) scale(1.015); }
 .ip-tile:focus-visible { outline: 2px solid var(--tile-accent,#76e4eb); outline-offset: 4px; }
 .ip-tile-inner { position: absolute; inset: 0; display: block; border-radius: inherit; transform-style: preserve-3d; transition: transform .68s cubic-bezier(.2,.78,.22,1); }
-.ip-tile:hover .ip-tile-inner, .ip-tile:focus-visible .ip-tile-inner, .ip-tile.is-flipped .ip-tile-inner { transform: rotateY(180deg); }
+.ip-tile:not(.is-held-front):hover .ip-tile-inner, .ip-tile:not(.is-held-front):focus-visible .ip-tile-inner, .ip-tile.is-flipped .ip-tile-inner { transform: rotateY(180deg); }
 .ip-tile-face { position: absolute; inset: 0; display: flex; overflow: hidden; flex-direction: column; border: 1px solid rgba(226,217,255,.22); border-radius: inherit; background: #111027; backface-visibility: hidden; box-shadow: 0 16px 38px rgba(4,3,15,.22); text-align: left; }
 .ip-tile-front { justify-content: space-between; }
 .ip-tile-art { position: absolute; inset: 0; display: block; background-color: #252046; background-repeat: no-repeat; transition: transform .7s cubic-bezier(.2,.78,.22,1),filter .7s ease; }
 .ip-tile-art::after { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg,rgba(7,7,22,.24),rgba(7,7,22,.06) 32%,rgba(7,7,22,.88)); }
-.ip-tile:hover .ip-tile-art, .ip-tile:focus-visible .ip-tile-art, .ip-tile.is-flipped .ip-tile-art { transform: scale(1.08); filter: saturate(1.08); }
+.ip-tile:not(.is-held-front):hover .ip-tile-art, .ip-tile:not(.is-held-front):focus-visible .ip-tile-art, .ip-tile.is-flipped .ip-tile-art { transform: scale(1.08); filter: saturate(1.08); }
 .ip-tile-front-top, .ip-tile-front-copy, .ip-tile-open-mark { position: relative; z-index: 1; }
 .ip-tile-front-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 10px; }
 .ip-tile-index { display: inline-flex; min-height: 23px; align-items: center; padding: 0 8px; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; background: rgba(11,10,29,.6); color: #fff; font-size: 8px; font-weight: 850; letter-spacing: .1em; -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
