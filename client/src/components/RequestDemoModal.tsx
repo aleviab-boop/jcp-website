@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, CheckCircle2, Loader2, Sparkles, ArrowRight } from "lucide-react";
+import { X, CheckCircle2, Loader2, Sparkles, ArrowRight, ChevronDown } from "lucide-react";
 import { trpc } from "@/lib/trpc";
+import { DEMO_INTEREST_OPTIONS } from "@/content/demoInterests";
 
 interface RequestDemoModalProps {
   open: boolean;
@@ -9,7 +10,7 @@ interface RequestDemoModalProps {
 }
 
 export default function RequestDemoModal({ open, onClose }: RequestDemoModalProps) {
-  const [form, setForm] = useState({ name: "", email: "", company: "", phone: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", company: "", phone: "", interest: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -33,7 +34,7 @@ export default function RequestDemoModal({ open, onClose }: RequestDemoModalProp
     if (open) {
       setSubmitted(false);
       setError(null);
-      setForm({ name: "", email: "", company: "", phone: "", message: "" });
+      setForm({ name: "", email: "", company: "", phone: "", interest: "", message: "" });
     }
   }, [open]);
 
@@ -47,12 +48,17 @@ export default function RequestDemoModal({ open, onClose }: RequestDemoModalProp
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    // Same format as the Contact page: the chosen area leads the message.
+    const interestLabel = DEMO_INTEREST_OPTIONS.find(option => option.value === form.interest)?.label;
+    const messageParts: string[] = [];
+    if (interestLabel) messageParts.push(`Area of Interest: ${interestLabel}`);
+    if (form.message) messageParts.push(form.message);
     submit.mutate({
       name: form.name,
       email: form.email,
       company: form.company,
       phone: form.phone || undefined,
-      message: form.message || undefined,
+      message: messageParts.join("\n\n") || undefined,
     });
   };
 
@@ -182,6 +188,23 @@ export default function RequestDemoModal({ open, onClose }: RequestDemoModalProp
                           placeholder="+91 98765 43210"
                           className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400 transition-all"
                         />
+                      </div>
+                    </div>
+                    <div>
+                      <label htmlFor="demo-modal-interest" className="block text-xs font-semibold text-gray-600 mb-1">Area of Interest</label>
+                      <div className="relative">
+                        <select
+                          id="demo-modal-interest"
+                          value={form.interest}
+                          onChange={e => setForm(f => ({ ...f, interest: e.target.value }))}
+                          className={`w-full appearance-none px-3 py-2.5 pr-9 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400 transition-all cursor-pointer ${form.interest ? "text-gray-900" : "text-gray-400"}`}
+                        >
+                          <option value="">Select an area</option>
+                          {DEMO_INTEREST_OPTIONS.map(option => (
+                            <option key={option.value} value={option.value} className="text-gray-900">{option.label}</option>
+                          ))}
+                        </select>
+                        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" aria-hidden="true" />
                       </div>
                     </div>
                     <div>

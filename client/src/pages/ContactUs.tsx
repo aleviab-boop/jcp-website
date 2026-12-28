@@ -9,17 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { MapPin, MessageSquare, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
+import { DEMO_INTEREST_OPTIONS } from "@/content/demoInterests";
 
-const INTEREST_OPTIONS: Record<string, string> = {
-  ecommerce: "eCommerce Platform",
-  instore: "In-Store Commerce",
-  oms: "Order Management",
-  pos: "Omni POS",
-  ai: "AI for Commerce",
-  inventory: "Inventory Management",
-  global: "Global Commerce",
-  other: "Other",
-};
 
 export default function ContactUs() {
   const [submitted, setSubmitted] = useState(false);
@@ -51,7 +42,7 @@ export default function ContactUs() {
     setError(null);
 
     // Build message with area of interest included
-    const interestLabel = form.interest ? INTEREST_OPTIONS[form.interest] || form.interest : "";
+    const interestLabel = DEMO_INTEREST_OPTIONS.find(option => option.value === form.interest)?.label ?? "";
     const messageParts: string[] = [];
     if (interestLabel) messageParts.push(`Area of Interest: ${interestLabel}`);
     if (form.message) messageParts.push(form.message);
@@ -178,14 +169,9 @@ export default function ContactUs() {
                               <SelectValue placeholder="Select an area" />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="ecommerce">eCommerce Platform</SelectItem>
-                              <SelectItem value="instore">In-Store Commerce</SelectItem>
-                              <SelectItem value="oms">Order Management</SelectItem>
-                              <SelectItem value="pos">Omni POS</SelectItem>
-                              <SelectItem value="ai">AI for Commerce</SelectItem>
-                              <SelectItem value="inventory">Inventory Management</SelectItem>
-                              <SelectItem value="global">Global Commerce</SelectItem>
-                              <SelectItem value="other">Other</SelectItem>
+                              {DEMO_INTEREST_OPTIONS.map(option => (
+                                <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                              ))}
                             </SelectContent>
                           </Select>
                         </div>
