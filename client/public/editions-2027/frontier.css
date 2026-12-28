@@ -1,0 +1,55 @@
+/* Frontier title screen shown before opening the Influencer Intel platform. */
+html.commerce-frontier-mode,
+html.commerce-frontier-mode body { overflow: hidden; }
+.frontier-screen[hidden] { display: none !important; }
+.frontier-screen {
+  position: fixed;
+  z-index: 950;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  color: #f3f1ff;
+  text-align: center;
+  background:
+    radial-gradient(900px 480px at 20% 0%, rgba(255, 79, 184, .24), transparent 60%),
+    radial-gradient(800px 480px at 100% 100%, rgba(115, 237, 240, .16), transparent 62%),
+    linear-gradient(180deg, #0b0a22 0%, #120c2c 50%, #08091b 100%);
+  font-family: var(--body-font, Inter, ui-sans-serif, system-ui, sans-serif);
+  animation: frontier-fade .35s ease both;
+}
+.frontier-screen-kicker { margin: 0; color: #73edf0; font-size: 12px; font-weight: 800; letter-spacing: .22em; }
+.frontier-screen-title {
+  margin: 0;
+  background: linear-gradient(112deg, #8beaf0 0%, #a9a0fb 39%, #ff8dbd 72%, #ffd07a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: "Pricedown", var(--display-font, Impact, sans-serif);
+  font-size: clamp(56px, 10vw, 140px);
+  font-weight: 400;
+  letter-spacing: .02em;
+  line-height: .95;
+}
+.frontier-screen-title:focus { outline: none; }
+.frontier-screen-status { margin: 0; color: rgba(243, 241, 255, .82); font-size: clamp(15px, 1.4vw, 19px); }
+.frontier-screen-bar { position: relative; width: min(320px, 70vw); height: 3px; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, .14); }
+.frontier-screen-bar::after { position: absolute; inset: 0; background: linear-gradient(90deg, #73edf0, #ff4fb8); box-shadow: 0 0 12px #ff4fb8; content: ""; transform: scaleX(0); transform-origin: left; }
+.frontier-screen.is-running .frontier-screen-bar::after { animation: frontier-progress var(--frontier-delay, 2200ms) linear forwards; }
+.frontier-screen-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.frontier-screen-go,
+.frontier-screen-stay { display: inline-flex; align-items: center; min-height: 42px; padding: 0 20px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; text-decoration: none; }
+.frontier-screen-go { border: 0; background: linear-gradient(110deg, #ff4fb8, #a06bff); color: #fff; box-shadow: 0 0 18px rgba(255, 79, 184, .4); }
+.frontier-screen-stay { border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .06); color: #fff; }
+.frontier-screen-stay:hover { border-color: #ff4fb8; }
+.frontier-screen-go:focus-visible,
+.frontier-screen-stay:focus-visible { outline: 2px solid #73edf0; outline-offset: 3px; }
+
+@keyframes frontier-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes frontier-progress { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .frontier-screen { animation: none; }
+}
