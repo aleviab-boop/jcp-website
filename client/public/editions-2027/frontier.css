@@ -1,55 +1,177 @@
-/* Frontier title screen shown before opening the Influencer Intel platform. */
+/* Frontier (#frontier): the 2027 vision, as flip cards grouped by area. */
+
+/* Mode switch: Frontier covers the story; the story underneath stays mounted. */
 html.commerce-frontier-mode,
 html.commerce-frontier-mode body { overflow: hidden; }
-.frontier-screen[hidden] { display: none !important; }
-.frontier-screen {
+.frontier-experience[hidden] { display: none !important; }
+.frontier-experience {
+  --fr-pink: #ff4fb8;
+  --fr-cyan: #73edf0;
+  --fr-gold: #f3c879;
+  --fr-line: rgba(203, 192, 255, .22);
   position: fixed;
   z-index: 950;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   color: #f3f1ff;
-  text-align: center;
   background:
-    radial-gradient(900px 480px at 20% 0%, rgba(255, 79, 184, .24), transparent 60%),
-    radial-gradient(800px 480px at 100% 100%, rgba(115, 237, 240, .16), transparent 62%),
-    linear-gradient(180deg, #0b0a22 0%, #120c2c 50%, #08091b 100%);
+    radial-gradient(1200px 520px at 12% -10%, rgba(255, 79, 184, .22), transparent 60%),
+    radial-gradient(900px 520px at 100% 10%, rgba(115, 237, 240, .14), transparent 62%),
+    linear-gradient(180deg, #0b0a22 0%, #120c2c 48%, #08091b 100%);
   font-family: var(--body-font, Inter, ui-sans-serif, system-ui, sans-serif);
-  animation: frontier-fade .35s ease both;
 }
-.frontier-screen-kicker { margin: 0; color: #73edf0; font-size: 12px; font-weight: 800; letter-spacing: .22em; }
-.frontier-screen-title {
+
+.frontier-topbar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(14px, env(safe-area-inset-top)) clamp(16px, 3.3vw, 56px) 12px;
+  background: linear-gradient(180deg, rgba(11, 9, 30, .96), rgba(11, 9, 30, .82));
+  border-bottom: 1px solid rgba(255, 90, 179, .2);
+  backdrop-filter: blur(10px);
+}
+.frontier-brand { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; }
+.frontier-brand-mark { position: relative; display: block; flex: 0 0 44px; width: 44px; height: 48px; overflow: hidden; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .34)); }
+.frontier-brand-mark img { position: absolute; top: 0; left: 0; display: block; width: 142px; max-width: none; height: auto; }
+.frontier-brand-copy { display: grid; gap: 4px; line-height: 1; }
+.frontier-brand-copy > strong { font-size: 15px; font-weight: 850; letter-spacing: -.035em; }
+.frontier-brand-meta { display: flex; align-items: center; gap: 7px; }
+.frontier-brand-platform { padding: 2px 5px; border-radius: 3px; background: #6257f6; font-size: 9px; font-weight: 750; }
+.frontier-brand-meta em { color: #ff69ae; font-size: 10px; font-style: italic; font-weight: 700; }
+.frontier-brand:focus-visible, .frontier-close:focus-visible { outline: 2px solid var(--fr-cyan); outline-offset: 4px; border-radius: 8px; }
+.frontier-close {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  transition: border-color .2s ease, background .2s ease;
+}
+.frontier-close:hover { border-color: var(--fr-pink); background: rgba(255, 79, 184, .16); }
+
+.frontier-inner { width: min(1320px, 100%); margin: 0 auto; padding: clamp(26px, 4vw, 56px) clamp(16px, 3.3vw, 56px) max(48px, env(safe-area-inset-bottom)); }
+
+.frontier-intro { max-width: 760px; margin-bottom: clamp(22px, 3vw, 40px); }
+.frontier-kicker { margin: 0 0 10px; color: var(--fr-cyan); font-size: 11px; font-weight: 800; letter-spacing: .2em; }
+.frontier-title {
   margin: 0;
   background: linear-gradient(112deg, #8beaf0 0%, #a9a0fb 39%, #ff8dbd 72%, #ffd07a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   font-family: "Pricedown", var(--display-font, Impact, sans-serif);
-  font-size: clamp(56px, 10vw, 140px);
+  font-size: clamp(46px, 7vw, 96px);
   font-weight: 400;
   letter-spacing: .02em;
   line-height: .95;
 }
-.frontier-screen-title:focus { outline: none; }
-.frontier-screen-status { margin: 0; color: rgba(243, 241, 255, .82); font-size: clamp(15px, 1.4vw, 19px); }
-.frontier-screen-bar { position: relative; width: min(320px, 70vw); height: 3px; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, .14); }
-.frontier-screen-bar::after { position: absolute; inset: 0; background: linear-gradient(90deg, #73edf0, #ff4fb8); box-shadow: 0 0 12px #ff4fb8; content: ""; transform: scaleX(0); transform-origin: left; }
-.frontier-screen.is-running .frontier-screen-bar::after { animation: frontier-progress var(--frontier-delay, 2200ms) linear forwards; }
-.frontier-screen-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
-.frontier-screen-go,
-.frontier-screen-stay { display: inline-flex; align-items: center; min-height: 42px; padding: 0 20px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; text-decoration: none; }
-.frontier-screen-go { border: 0; background: linear-gradient(110deg, #ff4fb8, #a06bff); color: #fff; box-shadow: 0 0 18px rgba(255, 79, 184, .4); }
-.frontier-screen-stay { border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .06); color: #fff; }
-.frontier-screen-stay:hover { border-color: #ff4fb8; }
-.frontier-screen-go:focus-visible,
-.frontier-screen-stay:focus-visible { outline: 2px solid #73edf0; outline-offset: 3px; }
+.frontier-title:focus { outline: none; }
+.frontier-lede { margin: 14px 0 0; color: rgba(243, 241, 255, .82); font-size: clamp(15px, 1.25vw, 18px); line-height: 1.5; }
 
-@keyframes frontier-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes frontier-progress { to { transform: scaleX(1); } }
+
+/* Jump chips: quick links to each area. */
+.frontier-jump { position: sticky; z-index: 1; top: 74px; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(24px, 3vw, 40px); padding: 10px 0; background: linear-gradient(180deg, rgba(14, 11, 36, .92), rgba(14, 11, 36, .7)); backdrop-filter: blur(8px); }
+.frontier-jump-chip { min-height: 32px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; background: rgba(255, 255, 255, .05); color: rgba(243, 241, 255, .9); cursor: pointer; font: inherit; font-size: 12px; font-weight: 750; transition: border-color .2s ease, background .2s ease; }
+.frontier-jump-chip:hover { border-color: var(--fr-pink); background: rgba(255, 79, 184, .14); }
+.frontier-jump-chip:focus-visible { outline: 2px solid var(--fr-cyan); outline-offset: 3px; }
+
+/* Areas: each gets its own accent. */
+.frontier-areas { display: grid; gap: clamp(34px, 4.5vw, 60px); }
+.frontier-area { --accent: var(--fr-pink); scroll-margin-top: 140px; }
+.frontier-area-commerce { --accent: var(--fr-cyan); }
+.frontier-area-store { --accent: var(--fr-gold); }
+.frontier-area-operations { --accent: #a99bff; }
+.frontier-area-experience { --accent: #ff8a6b; }
+.frontier-area-intelligence { --accent: #7cf0a8; }
+.frontier-area-head { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 14px; row-gap: 4px; margin-bottom: 16px; }
+.frontier-area-number { grid-row: span 2; color: var(--accent); font-size: 13px; font-weight: 900; letter-spacing: .14em; text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent); }
+.frontier-area-title { margin: 0; font-family: "Pricedown", var(--display-font, Impact, sans-serif); font-size: clamp(30px, 3.2vw, 46px); font-weight: 400; letter-spacing: .02em; line-height: 1; }
+.frontier-area-line { margin: 0; color: rgba(243, 241, 255, .72); font-size: 14px; line-height: 1.45; }
+
+/* Flip cards. Both faces share one grid cell, so the card is as tall as its longer face. */
+.frontier-tags { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: clamp(10px, 1.3vw, 16px); margin: 0; padding: 0; list-style: none; }
+.frontier-tag { perspective: 1100px; }
+.frontier-tag-inner { position: relative; display: grid; height: 100%; min-height: 200px; transition: transform .6s cubic-bezier(.2, .75, .2, 1); transform-style: preserve-3d; }
+.frontier-tag.is-flipped .frontier-tag-inner { transform: rotateY(180deg); }
+.frontier-tag-face {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, rgba(255, 255, 255, .1));
+  border-radius: 16px;
+  color: #f3f1ff;
+  text-align: left;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.frontier-tag-front {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(140% 90% at 100% 0%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 60%),
+    linear-gradient(160deg, rgba(36, 26, 78, .9), rgba(16, 12, 40, .96));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .06);
+  cursor: pointer;
+  font: inherit;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.frontier-tag-front:hover { border-color: var(--accent); box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 30%, transparent), 0 16px 36px rgba(0, 0, 0, .3); }
+.frontier-tag-front:focus-visible, .frontier-tag-flip-back:focus-visible, .frontier-tag-link:focus-visible { outline: 2px solid var(--fr-cyan); outline-offset: 3px; }
+.frontier-tag-back {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 30%, #1a1240), rgba(14, 10, 36, .98));
+  box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 28%, transparent), 0 16px 36px rgba(0, 0, 0, .32);
+  transform: rotateY(180deg);
+}
+.frontier-tag-status { align-self: flex-start; padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); border-radius: 999px; color: var(--accent); font-size: 10px; font-weight: 850; letter-spacing: .12em; }
+.frontier-tag-status.is-live { border-color: rgba(115, 237, 240, .75); background: rgba(115, 237, 240, .14); color: var(--fr-cyan); }
+.frontier-tag-status.is-live::before { display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--fr-cyan); box-shadow: 0 0 8px var(--fr-cyan); content: ""; vertical-align: 1px; }
+.frontier-tag-name { margin-top: 6px; font-size: 19px; font-weight: 850; letter-spacing: -.01em; line-height: 1.15; }
+.frontier-tag-short { color: rgba(243, 241, 255, .74); font-size: 13px; line-height: 1.45; }
+.frontier-tag-hint { margin-top: auto; padding-top: 10px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .06em; opacity: .85; }
+.frontier-tag-area { color: var(--accent); font-size: 10px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+.frontier-tag-back .frontier-tag-name { margin-top: 0; font-size: 17px; }
+.frontier-tag-info { margin: 0; color: rgba(243, 241, 255, .9); font-size: 13px; line-height: 1.5; }
+.frontier-tag-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; }
+.frontier-tag-link { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: linear-gradient(110deg, #2fc9d4, #7b4dff); color: #fff; font-size: 12px; font-weight: 850; text-decoration: none; box-shadow: 0 0 16px rgba(115, 237, 240, .3); }
+.frontier-tag-flip-back { min-height: 34px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; background: rgba(255, 255, 255, .06); color: #fff; cursor: pointer; font: inherit; font-size: 12px; font-weight: 750; }
+.frontier-tag-flip-back:hover { border-color: var(--accent); }
+
+@media (max-width: 760px) {
+  .frontier-brand-mark { flex-basis: 34px; width: 34px; height: 38px; }
+  .frontier-brand-mark img { width: 110px; }
+  .frontier-brand-copy > strong { font-size: 12px; }
+  .frontier-brand-platform { font-size: 7px; }
+  .frontier-brand-meta em { font-size: 8px; }
+  .frontier-close { width: 36px; height: 36px; font-size: 20px; }
+  .frontier-jump { top: 62px; flex-wrap: nowrap; margin-right: calc(-1 * clamp(16px, 3.3vw, 56px)); overflow-x: auto; scrollbar-width: none; }
+  .frontier-jump::-webkit-scrollbar { display: none; }
+  .frontier-jump-chip { flex: 0 0 auto; }
+  .frontier-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .frontier-tag-inner { min-height: 190px; }
+  .frontier-tag-face { padding: 14px; }
+  .frontier-tag-name { font-size: 16px; }
+  .frontier-tag-back .frontier-tag-name { font-size: 15px; }
+  .frontier-tag-short, .frontier-tag-info { font-size: 12px; }
+}
+@media (max-width: 420px) {
+  .frontier-tags { grid-template-columns: 1fr; }
+  .frontier-tag-inner { min-height: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .frontier-screen { animation: none; }
+  .frontier-tag-inner { transition: none; }
+  .frontier-jump-chip, .frontier-tag-front, .frontier-close { transition: none; }
 }
