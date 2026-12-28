@@ -10,49 +10,52 @@
     {
       id: 'marketing',
       name: 'Agentic Marketing',
-      line: 'Marketing that plans, makes and runs itself, with your team approving every step.',
+      line: 'Marketing agents that plan, create and run campaigns, with your team approving every move.',
       ideas: [
-        { name: 'Link → Ad', short: 'A product link in, a full ad set out.', info: 'Paste any product link and get launch-ready static, video and UGC-style ads, sized for every channel and written in your brand\u2019s voice.' },
-        { name: 'Brand → Influencer', short: 'The right creators, matched for you.', info: 'Influencer Intel finds and matches creators your shoppers already follow, compares their reach and engagement, and builds the shortlist.', live: true, link: { label: 'Open Influencer Intel', href: INFLUENCER_INTEL_URL } },
-        { name: 'Always-on Campaign Agent', short: 'Launches, watches and optimises.', info: 'Launches campaigns, reads results every hour and moves budget to what\u2019s working, with a person approving each change.' },
-        { name: 'AI UGC & Video', short: 'Product videos from catalogue photos.', info: 'Turns catalogue images into product videos, try-on reels and creator-style clips, without a shoot.' },
+        { name: 'AdAlchemy', short: 'Link \u2192 Ad: drop a link, the agent builds the ad set.', info: 'Drop in any product link and the agent turns it into ready-to-run static, video and UGC-style ads for every channel, in your brand\u2019s voice.' },
+        { name: 'Creator Compass', short: 'Brand \u2192 Influencer: creator scouting, done for you.', info: 'Finds the creators your shoppers already follow, compares their reach and engagement, and hands you a ready-to-brief shortlist. Powered by Influencer Intel.', live: true, link: { label: 'Open Influencer Intel', href: INFLUENCER_INTEL_URL } },
+        { name: 'Agentic Campaigns', short: 'Campaign agent: launches, learns and optimises around the clock.', info: 'Runs your campaigns around the clock, reads results every hour and moves budget to what\u2019s winning, with your team approving each change.' },
       ],
     },
     {
       id: 'commerce',
       name: 'Agentic Commerce',
-      line: 'Stores that AI shopping agents can find, understand and buy from.',
+      line: 'Agents on both sides of the sale: shoppers\u2019 agents buy, your agents sell.',
       ideas: [
-        { name: 'Shopping Agents', short: 'AI assistants that shop for customers.', info: 'Customers\u2019 AI assistants (ChatGPT, Gemini, Claude and others) can browse, compare and buy from JioCommerce stores directly.' },
-        { name: 'Conversational Checkout', short: 'Buy inside a chat.', info: 'Complete a purchase in WhatsApp, chat or by voice, without opening an app or a website.' },
+        { name: 'ShopMate', short: 'Shopping agents: your customers\u2019 AI, shopping for them.', info: 'Lets customers\u2019 AI assistants (ChatGPT, Gemini, Claude and others) search, compare and buy from JioCommerce stores on their behalf.' },
+        { name: 'Agentic Catalogue', short: 'Agent-ready catalogue: built for agents to read, trust and buy.', info: 'Publishes your products, prices, stock and policies in a form every AI agent can understand, trust and act on.' },
+        { name: 'Agentic Checkout', short: 'Checkout agent: pays within the shopper\u2019s limits.', info: 'Lets shopping agents complete purchases securely, within the budget and rules the shopper sets, by chat, voice or in the background.' },
       ],
     },
     {
       id: 'store',
-      name: 'Autonomous Store',
-      line: 'Stores that restock, reprice and run their own floor.',
+      name: 'Agentic Store',
+      line: 'Store agents that sense demand, restock and reprice on their own.',
       ideas: [
-        { name: 'Self-running Inventory', short: 'Forecasts and reorders on its own.', info: 'Predicts demand, places reorders and moves stock between stores and warehouses before it runs out.' },
-        { name: 'Dynamic Pricing', short: 'Prices that respond in real time.', info: 'Prices and offers adjust to demand, competitor prices and stock levels, within rules you set.' },
+        { name: 'StockSense', short: 'Inventory agent: restocks before you run out.', info: 'Forecasts demand, places reorders and moves stock between stores and warehouses before anything runs out.' },
+        { name: 'PriceWise', short: 'Pricing agent: reprices in real time, within your rules.', info: 'Watches demand, competitor prices and stock levels, and adjusts prices and offers within the rules you set.' },
       ],
     },
     {
       id: 'operations',
-      name: 'Autonomous Retail Operations',
-      line: 'The work behind every order, handled by agents.',
+      name: 'Agentic Operations',
+      line: 'Operations agents that handle the work behind every order.',
       ideas: [
-        { name: 'Customer Service Agent', short: 'Resolves queries without a queue.', info: 'Handles \u201cWhere\u2019s my order?\u201d, refunds and exchanges end to end, and hands tricky cases to a person.' },
+        { name: 'Agentic Care', short: 'Customer service agent: resolves every query, end to end.', info: 'Handles \u201cWhere\u2019s my order?\u201d, refunds and exchanges end to end, and passes tricky cases to a person.' },
       ],
     },
     {
       id: 'intelligence',
-      name: 'Intelligence Layer',
-      line: 'One brain that sees the whole business.',
+      name: 'Agent Orchestration',
+      line: 'One brain that directs every agent.',
       ideas: [
-        { name: 'Commerce Brain', short: 'Explains what\u2019s happening, and what to do.', info: 'One view where AI explains what\u2019s moving across sales, stock and marketing, and recommends the next action.' },
+        { name: 'Nexus', short: 'Commerce brain: the agent that runs the agents.', info: 'Watches sales, stock and marketing together, decides what matters most, and gives every other agent its next task.' },
       ],
     },
   ]
+
+
+
 
   function make(tag, className = '', text = '') {
     const node = document.createElement(tag)
@@ -144,11 +147,11 @@
     topBar.append(brand, close)
 
     const intro = make('header', 'frontier-intro')
-    intro.append(make('p', 'frontier-kicker', 'EDITIONS 2027 \u00b7 FRONTIER'))
+    intro.append(make('p', 'frontier-kicker', 'EDITIONS 2027 \u00b7 FRONTIER \u00b7 THE AGENTIC ERA'))
     const title = make('h1', 'frontier-title', 'The Frontier')
     title.id = 'frontier-title'
     title.tabIndex = -1
-    intro.append(title, make('p', 'frontier-lede', 'What we\u2019re building in 2027: agentic marketing, agentic commerce and the autonomous store. Tap any feature to flip it.'))
+    intro.append(title, make('p', 'frontier-lede', '2027 is agentic. AI agents that market, sell, stock and serve, working around the clock with your team in control. Tap any agent to flip it.'))
 
     const bars = make('ol', 'frontier-bars')
     AREAS.forEach((area) => area.ideas.forEach((idea) => bars.append(buildBar(idea, area))))
