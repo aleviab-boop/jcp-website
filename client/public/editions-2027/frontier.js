@@ -1,6 +1,6 @@
 // Frontier (#frontier): what JioCommerce is building in 2027.
-// A full-screen view opened from the header's Frontier link. Each idea is a card
-// that flips over on click (or Enter/Space) to explain it.
+// A full-screen view opened from the header's Frontier link. Each feature is a long
+// bar that flips over on click (or Enter/Space) to explain it.
 (() => {
   const HASH = '#frontier'
   const MODE = 'commerce-frontier-mode'
@@ -81,38 +81,41 @@
     return node
   }
 
-  let cardCount = 0
-  function buildCard(idea, area) {
-    const id = `frontier-card-${++cardCount}`
-    const item = make('li', 'frontier-tag')
-    const inner = make('div', 'frontier-tag-inner')
+  let barCount = 0
+  function buildBar(idea, area) {
+    const number = String(++barCount).padStart(2, '0')
+    const id = `frontier-bar-${number}`
+    const item = make('li', `frontier-bar frontier-area-${area.id}`)
+    const inner = make('div', 'frontier-bar-inner')
 
-    const front = make('button', 'frontier-tag-face frontier-tag-front')
+    const front = make('button', 'frontier-bar-face frontier-bar-front')
     front.type = 'button'
     front.setAttribute('aria-expanded', 'false')
     front.setAttribute('aria-controls', `${id}-back`)
-    const status = make('span', `frontier-tag-status${idea.live ? ' is-live' : ''}`, idea.live ? 'Live' : '2027')
-    const name = make('strong', 'frontier-tag-name', idea.name)
-    const short = make('span', 'frontier-tag-short', idea.short)
-    const hint = make('span', 'frontier-tag-hint', 'Tap to flip \u21bb')
+    const copy = make('span', 'frontier-bar-copy')
+    copy.append(make('strong', 'frontier-bar-name', idea.name), make('span', 'frontier-bar-short', idea.short))
+    const tags = make('span', 'frontier-bar-tags')
+    tags.append(make('span', 'frontier-bar-area', area.name), make('span', `frontier-bar-status${idea.live ? ' is-live' : ''}`, idea.live ? 'Live' : '2027'))
+    const hint = make('span', 'frontier-bar-hint', '\u21bb')
     hint.setAttribute('aria-hidden', 'true')
-    front.append(status, name, short, hint)
+    front.append(make('span', 'frontier-bar-number', number), copy, tags, hint)
 
-    const back = make('div', 'frontier-tag-face frontier-tag-back')
+    const back = make('div', 'frontier-bar-face frontier-bar-back')
     back.id = `${id}-back`
     back.inert = true
-    back.append(make('span', 'frontier-tag-area', area.name), make('strong', 'frontier-tag-name', idea.name), make('p', 'frontier-tag-info', idea.info))
-    const backActions = make('div', 'frontier-tag-actions')
+    const backCopy = make('div', 'frontier-bar-copy')
+    backCopy.append(make('strong', 'frontier-bar-name', idea.name), make('p', 'frontier-bar-info', idea.info))
+    const actions = make('div', 'frontier-bar-actions')
     if (idea.link) {
-      const link = make('a', 'frontier-tag-link', `${idea.link.label} \u2197`)
+      const link = make('a', 'frontier-bar-link', `${idea.link.label} \u2197`)
       link.href = idea.link.href
       link.target = '_top'
-      backActions.append(link)
+      actions.append(link)
     }
-    const flipBack = make('button', 'frontier-tag-flip-back', '\u21ba Flip back')
+    const flipBack = make('button', 'frontier-bar-flip-back', '\u21ba Flip back')
     flipBack.type = 'button'
-    backActions.append(flipBack)
-    back.append(backActions)
+    actions.append(flipBack)
+    back.append(make('span', 'frontier-bar-number', number), backCopy, actions)
 
     const setFlipped = (flipped) => {
       item.classList.toggle('is-flipped', flipped)
@@ -165,35 +168,13 @@
     const title = make('h1', 'frontier-title', 'The Frontier')
     title.id = 'frontier-title'
     title.tabIndex = -1
-    intro.append(title, make('p', 'frontier-lede', 'What we\u2019re building in 2027: agentic marketing, agentic commerce and the autonomous store. Tap any card to flip it.'))
+    intro.append(title, make('p', 'frontier-lede', 'What we\u2019re building in 2027: agentic marketing, agentic commerce and the autonomous store. Tap any feature to flip it.'))
 
-    const jump = make('nav', 'frontier-jump')
-    jump.setAttribute('aria-label', 'Frontier areas')
-
-    const areas = make('div', 'frontier-areas')
-    AREAS.forEach((area, index) => {
-      const block = make('section', `frontier-area frontier-area-${area.id}`)
-      block.id = `frontier-area-${area.id}`
-      block.style.setProperty('--area-index', String(index))
-      block.setAttribute('aria-labelledby', `${block.id}-title`)
-      const head = make('header', 'frontier-area-head')
-      head.append(make('span', 'frontier-area-number', String(index + 1).padStart(2, '0')))
-      const heading = make('h2', 'frontier-area-title', area.name)
-      heading.id = `${block.id}-title`
-      head.append(heading, make('p', 'frontier-area-line', area.line))
-      const grid = make('ul', 'frontier-tags')
-      area.ideas.forEach((idea) => grid.append(buildCard(idea, area)))
-      block.append(head, grid)
-      areas.append(block)
-
-      const chip = make('button', 'frontier-jump-chip', area.name)
-      chip.type = 'button'
-      chip.addEventListener('click', () => block.scrollIntoView({ behavior: 'smooth', block: 'start' }))
-      jump.append(chip)
-    })
+    const bars = make('ol', 'frontier-bars')
+    AREAS.forEach((area) => area.ideas.forEach((idea) => bars.append(buildBar(idea, area))))
 
     const inner = make('div', 'frontier-inner')
-    inner.append(intro, jump, areas)
+    inner.append(intro, bars)
     section.append(topBar, inner)
     return { section, brand, close, title }
   }
@@ -242,8 +223,8 @@
     close.addEventListener('click', leave)
     section.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return
-      const flipped = event.target.closest?.('.frontier-tag.is-flipped')
-      if (flipped) flipped.querySelector('.frontier-tag-flip-back')?.click()
+      const flipped = event.target.closest?.('.frontier-bar.is-flipped')
+      if (flipped) flipped.querySelector('.frontier-bar-flip-back')?.click()
       else backToDistricts()
     })
 

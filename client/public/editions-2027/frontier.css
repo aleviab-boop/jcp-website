@@ -1,4 +1,4 @@
-/* Frontier (#frontier): the 2027 vision, as flip cards grouped by area. */
+/* Frontier (#frontier): the 2027 vision, as a long list of flip bars. */
 
 /* Mode switch: Frontier covers the story; the story underneath stays mounted. */
 html.commerce-frontier-mode,
@@ -80,75 +80,65 @@ html.commerce-frontier-mode body { overflow: hidden; }
 .frontier-lede { margin: 14px 0 0; color: rgba(243, 241, 255, .82); font-size: clamp(15px, 1.25vw, 18px); line-height: 1.5; }
 
 
-/* Jump chips: quick links to each area. */
-.frontier-jump { position: sticky; z-index: 1; top: 74px; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(24px, 3vw, 40px); padding: 10px 0; background: linear-gradient(180deg, rgba(14, 11, 36, .92), rgba(14, 11, 36, .7)); backdrop-filter: blur(8px); }
-.frontier-jump-chip { min-height: 32px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; background: rgba(255, 255, 255, .05); color: rgba(243, 241, 255, .9); cursor: pointer; font: inherit; font-size: 12px; font-weight: 750; transition: border-color .2s ease, background .2s ease; }
-.frontier-jump-chip:hover { border-color: var(--fr-pink); background: rgba(255, 79, 184, .14); }
-.frontier-jump-chip:focus-visible { outline: 2px solid var(--fr-cyan); outline-offset: 3px; }
-
-/* Areas: each gets its own accent. */
-.frontier-areas { display: grid; gap: clamp(34px, 4.5vw, 60px); }
-.frontier-area { --accent: var(--fr-pink); scroll-margin-top: 140px; }
+/* Feature bars: one long list; each bar flips on its horizontal axis. */
+.frontier-bars { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.frontier-bar { --accent: var(--fr-pink); perspective: 1400px; }
 .frontier-area-commerce { --accent: var(--fr-cyan); }
 .frontier-area-store { --accent: var(--fr-gold); }
 .frontier-area-operations { --accent: #a99bff; }
 .frontier-area-experience { --accent: #ff8a6b; }
 .frontier-area-intelligence { --accent: #7cf0a8; }
-.frontier-area-head { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 14px; row-gap: 4px; margin-bottom: 16px; }
-.frontier-area-number { grid-row: span 2; color: var(--accent); font-size: 13px; font-weight: 900; letter-spacing: .14em; text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent); }
-.frontier-area-title { margin: 0; font-family: "Pricedown", var(--display-font, Impact, sans-serif); font-size: clamp(30px, 3.2vw, 46px); font-weight: 400; letter-spacing: .02em; line-height: 1; }
-.frontier-area-line { margin: 0; color: rgba(243, 241, 255, .72); font-size: 14px; line-height: 1.45; }
-
-/* Flip cards. Both faces share one grid cell, so the card is as tall as its longer face. */
-.frontier-tags { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: clamp(10px, 1.3vw, 16px); margin: 0; padding: 0; list-style: none; }
-.frontier-tag { perspective: 1100px; }
-.frontier-tag-inner { position: relative; display: grid; height: 100%; min-height: 200px; transition: transform .6s cubic-bezier(.2, .75, .2, 1); transform-style: preserve-3d; }
-.frontier-tag.is-flipped .frontier-tag-inner { transform: rotateY(180deg); }
-.frontier-tag-face {
-  display: flex;
-  flex-direction: column;
+.frontier-bar-inner { position: relative; display: grid; transition: transform .55s cubic-bezier(.2, .75, .2, 1); transform-style: preserve-3d; }
+.frontier-bar.is-flipped .frontier-bar-inner { transform: rotateX(180deg); }
+.frontier-bar-face {
+  display: grid;
   grid-area: 1 / 1;
-  gap: 8px;
-  min-width: 0;
-  padding: 18px;
-  border: 1px solid color-mix(in srgb, var(--accent) 38%, rgba(255, 255, 255, .1));
-  border-radius: 16px;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+  align-content: center;
+  align-items: center;
+  gap: 18px;
+  min-height: 84px;
+  padding: 14px 22px;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, rgba(255, 255, 255, .1));
+  border-left: 3px solid var(--accent);
+  border-radius: 14px;
   color: #f3f1ff;
   text-align: left;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.frontier-tag-front {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(140% 90% at 100% 0%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 60%),
-    linear-gradient(160deg, rgba(36, 26, 78, .9), rgba(16, 12, 40, .96));
-  box-shadow: 0 16px 36px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .06);
+.frontier-bar-front {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, rgba(28, 20, 64, .92)), rgba(16, 12, 40, .94) 55%);
   cursor: pointer;
   font: inherit;
   transition: border-color .2s ease, box-shadow .2s ease;
 }
-.frontier-tag-front:hover { border-color: var(--accent); box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 30%, transparent), 0 16px 36px rgba(0, 0, 0, .3); }
-.frontier-tag-front:focus-visible, .frontier-tag-flip-back:focus-visible, .frontier-tag-link:focus-visible { outline: 2px solid var(--fr-cyan); outline-offset: 3px; }
-.frontier-tag-back {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 30%, #1a1240), rgba(14, 10, 36, .98));
-  box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 28%, transparent), 0 16px 36px rgba(0, 0, 0, .32);
-  transform: rotateY(180deg);
+.frontier-bar-front:hover { border-color: var(--accent); box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 26%, transparent); }
+.frontier-bar-back {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 26%, #1a1240), rgba(14, 10, 36, .97) 70%);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 24%, transparent);
+  transform: rotateX(180deg);
 }
-.frontier-tag-status { align-self: flex-start; padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); border-radius: 999px; color: var(--accent); font-size: 10px; font-weight: 850; letter-spacing: .12em; }
-.frontier-tag-status.is-live { border-color: rgba(115, 237, 240, .75); background: rgba(115, 237, 240, .14); color: var(--fr-cyan); }
-.frontier-tag-status.is-live::before { display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--fr-cyan); box-shadow: 0 0 8px var(--fr-cyan); content: ""; vertical-align: 1px; }
-.frontier-tag-name { margin-top: 6px; font-size: 19px; font-weight: 850; letter-spacing: -.01em; line-height: 1.15; }
-.frontier-tag-short { color: rgba(243, 241, 255, .74); font-size: 13px; line-height: 1.45; }
-.frontier-tag-hint { margin-top: auto; padding-top: 10px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .06em; opacity: .85; }
-.frontier-tag-area { color: var(--accent); font-size: 10px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
-.frontier-tag-back .frontier-tag-name { margin-top: 0; font-size: 17px; }
-.frontier-tag-info { margin: 0; color: rgba(243, 241, 255, .9); font-size: 13px; line-height: 1.5; }
-.frontier-tag-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; }
-.frontier-tag-link { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: linear-gradient(110deg, #2fc9d4, #7b4dff); color: #fff; font-size: 12px; font-weight: 850; text-decoration: none; box-shadow: 0 0 16px rgba(115, 237, 240, .3); }
-.frontier-tag-flip-back { min-height: 34px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; background: rgba(255, 255, 255, .06); color: #fff; cursor: pointer; font: inherit; font-size: 12px; font-weight: 750; }
-.frontier-tag-flip-back:hover { border-color: var(--accent); }
+.frontier-bar-back { position: absolute; inset: 0; overflow: hidden; }
+.frontier-bar.is-flipped .frontier-bar-back { position: relative; inset: auto; overflow: visible; }
+.frontier-bar.is-flipped .frontier-bar-front { position: absolute; inset: 0; }
+.frontier-bar-front:focus-visible, .frontier-bar-flip-back:focus-visible, .frontier-bar-link:focus-visible { outline: 2px solid var(--fr-cyan); outline-offset: 3px; }
+.frontier-bar-number { color: var(--accent); font-size: 14px; font-weight: 900; letter-spacing: .1em; text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent); }
+.frontier-bar-copy { display: grid; gap: 3px; min-width: 0; }
+.frontier-bar-name { font-size: 18px; font-weight: 850; letter-spacing: -.01em; line-height: 1.2; }
+.frontier-bar-short { color: rgba(243, 241, 255, .7); font-size: 14px; line-height: 1.4; }
+.frontier-bar-info { margin: 0; color: rgba(243, 241, 255, .9); font-size: 14px; line-height: 1.5; }
+.frontier-bar-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.frontier-bar-area { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; align-self: center; }
+.frontier-bar-status { padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 999px; color: var(--accent); font-size: 10px; font-weight: 850; letter-spacing: .12em; }
+.frontier-bar-status.is-live { border-color: rgba(115, 237, 240, .75); background: rgba(115, 237, 240, .14); color: var(--fr-cyan); }
+.frontier-bar-status.is-live::before { display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--fr-cyan); box-shadow: 0 0 8px var(--fr-cyan); content: ""; vertical-align: 1px; }
+.frontier-bar-hint { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 50%; color: var(--accent); font-size: 15px; }
+.frontier-bar-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.frontier-bar-link { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: linear-gradient(110deg, #2fc9d4, #7b4dff); color: #fff; font-size: 12px; font-weight: 850; text-decoration: none; white-space: nowrap; box-shadow: 0 0 16px rgba(115, 237, 240, .3); }
+.frontier-bar-flip-back { min-height: 34px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; background: rgba(255, 255, 255, .06); color: #fff; cursor: pointer; font: inherit; font-size: 12px; font-weight: 750; white-space: nowrap; }
+.frontier-bar-flip-back:hover { border-color: var(--accent); }
 
 @media (max-width: 760px) {
   .frontier-brand-mark { flex-basis: 34px; width: 34px; height: 38px; }
@@ -157,21 +147,17 @@ html.commerce-frontier-mode body { overflow: hidden; }
   .frontier-brand-platform { font-size: 7px; }
   .frontier-brand-meta em { font-size: 8px; }
   .frontier-close { width: 36px; height: 36px; font-size: 20px; }
-  .frontier-jump { top: 62px; flex-wrap: nowrap; margin-right: calc(-1 * clamp(16px, 3.3vw, 56px)); overflow-x: auto; scrollbar-width: none; }
-  .frontier-jump::-webkit-scrollbar { display: none; }
-  .frontier-jump-chip { flex: 0 0 auto; }
-  .frontier-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .frontier-tag-inner { min-height: 190px; }
-  .frontier-tag-face { padding: 14px; }
-  .frontier-tag-name { font-size: 16px; }
-  .frontier-tag-back .frontier-tag-name { font-size: 15px; }
-  .frontier-tag-short, .frontier-tag-info { font-size: 12px; }
-}
-@media (max-width: 420px) {
-  .frontier-tags { grid-template-columns: 1fr; }
-  .frontier-tag-inner { min-height: 0; }
+  .frontier-bar-face { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px 12px; padding: 12px 14px; }
+  .frontier-bar-back { grid-template-columns: 28px minmax(0, 1fr); }
+  .frontier-bar-face { align-content: center; }
+  .frontier-bar-tags { grid-column: 2; grid-row: 2; justify-content: flex-start; }
+  .frontier-bar-number { align-self: start; padding-top: 2px; }
+  .frontier-bar-hint { grid-column: 3; grid-row: 1; width: 26px; height: 26px; font-size: 13px; }
+  .frontier-bar-actions { grid-column: 2; justify-content: flex-start; }
+  .frontier-bar-number { font-size: 12px; }
+  .frontier-bar-name { font-size: 15px; }
+  .frontier-bar-short, .frontier-bar-info { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .frontier-tag-inner { transition: none; }
-  .frontier-jump-chip, .frontier-tag-front, .frontier-close { transition: none; }
+  .frontier-bar-inner, .frontier-bar-front, .frontier-close { transition: none; }
 }
