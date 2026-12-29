@@ -188,17 +188,6 @@
     }
     window.addEventListener('hashchange', syncHash)
     window.addEventListener('popstate', syncHash)
-
-    // A shared #frontier link opens after the story mounts and the opening loader
-    // has handed over (the loader resets the page to the districts overview).
-    if (window.location.hash === HASH) {
-      const ready = () => {
-        const loader = document.getElementById('city-opening-loader')
-        return html.classList.contains('map-story-mounted') && (!loader || loader.classList.contains('is-leaving'))
-      }
-      const openWhenReady = () => (ready() ? open({ push: false }) : setTimeout(openWhenReady, 120))
-      openWhenReady()
-    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true })

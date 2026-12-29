@@ -40,7 +40,7 @@
   }
 
   // The intro ends on the screen the address asked for (so a refresh keeps your
-  // place): an IP segment, Frontier, a district, or the districts overview.
+  // place): an IP segment, a district, or the districts overview.
   let requestedHash = window.location.hash
   // The host page can hand over a screen after load (e.g. /editions/2027#ip-plan).
   window.addEventListener('hashchange', () => { if (!closed) requestedHash = window.location.hash })
@@ -54,11 +54,10 @@
       }
       return
     }
-    // Frontier opens itself once this loader starts leaving.
-    if (requestedHash === '#frontier' && window.__commerceShowFrontier) return
+    // Frontier is not restored on refresh: the intro always lands on the districts overview.
     window.__commerceShowDistrictLanding({ push: false })
     // A district address (e.g. #plan): restore it and let the map select it.
-    if (/^#[a-z0-9-]+$/i.test(requestedHash) && requestedHash !== '#districts') {
+    if (/^#[a-z0-9-]+$/i.test(requestedHash) && requestedHash !== '#districts' && requestedHash !== '#frontier') {
       window.history.replaceState(window.history.state, '', requestedHash)
       window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }))
     }
