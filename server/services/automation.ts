@@ -1,4 +1,4 @@
-import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
+import { router, adminProcedure } from "../_core/trpc";
 import { scrapeAllSources } from "./scraper";
 import { z } from "zod";
 import {
@@ -53,14 +53,14 @@ export const automationRouter = router({
   /**
    * Get automation statistics
    */
-  stats: protectedProcedure.query(async () => {
+  stats: adminProcedure.query(async () => {
     return getAutomationStats();
   }),
 
   /**
    * Get recent automation jobs
    */
-  recentJobs: protectedProcedure
+  recentJobs: adminProcedure
     .input(
       z.object({
         limit: z.number().min(1).max(100).default(50),
@@ -73,7 +73,7 @@ export const automationRouter = router({
   /**
    * Get pending changes awaiting review
    */
-  pendingChanges: protectedProcedure
+  pendingChanges: adminProcedure
     .input(
       z.object({
         limit: z.number().min(1).max(100).default(50),
@@ -86,7 +86,7 @@ export const automationRouter = router({
   /**
    * Get all scraping sources
    */
-  sources: protectedProcedure.query(async () => {
+  sources: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) return [];
 
@@ -235,7 +235,7 @@ export const automationRouter = router({
   /**
    * Get detailed change information
    */
-  getChange: protectedProcedure
+  getChange: adminProcedure
     .input(z.object({ changeId: z.number() }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -253,7 +253,7 @@ export const automationRouter = router({
   /**
    * Get automation job details
    */
-  getJob: protectedProcedure
+  getJob: adminProcedure
     .input(z.object({ jobId: z.number() }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -271,7 +271,7 @@ export const automationRouter = router({
   /**
    * Get automation configuration
    */
-  getConfig: protectedProcedure.query(async () => {
+  getConfig: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) return null;
 
@@ -330,7 +330,7 @@ export const automationRouter = router({
   /**
    * Get scheduler status (active, running, next run, etc.)
    */
-  schedulerStatus: protectedProcedure.query(async () => {
+  schedulerStatus: adminProcedure.query(async () => {
     return getSchedulerStatus();
   }),
 
@@ -611,7 +611,7 @@ export const automationRouter = router({
   /**
    * Get blog stats
    */
-  blogStats: protectedProcedure.query(async () => {
+  blogStats: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) return { total: 0, published: 0, draft: 0, review: 0, topics: 0, unusedTopics: 0 };
 
@@ -637,7 +637,7 @@ export const automationRouter = router({
   /**
    * List all blog posts (admin view)
    */
-  listBlogs: protectedProcedure
+  listBlogs: adminProcedure
     .input(
       z.object({
         limit: z.number().min(1).max(100).default(50),
@@ -760,7 +760,7 @@ export const automationRouter = router({
   /**
    * Get dynamic pages stats
    */
-  pageStats: protectedProcedure.query(async () => {
+  pageStats: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) return { totalPages: 0, published: 0, draft: 0, navItems: 0 };
 
@@ -779,7 +779,7 @@ export const automationRouter = router({
   /**
    * List dynamic pages (admin view)
    */
-  listPages: protectedProcedure
+  listPages: adminProcedure
     .input(
       z.object({
         limit: z.number().min(1).max(100).default(50),
@@ -828,7 +828,7 @@ export const automationRouter = router({
   /**
    * Get a single blog post by ID (admin)
    */
-  getBlog: protectedProcedure
+  getBlog: adminProcedure
     .input(z.object({ id: z.number() }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -918,7 +918,7 @@ export const automationRouter = router({
   /**
    * Get all homepage sections
    */
-  getHomepageSections: protectedProcedure.query(async () => {
+  getHomepageSections: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) return [];
     return db.select().from(homepageContent).orderBy(asc(homepageContent.position));
@@ -949,7 +949,7 @@ export const automationRouter = router({
   /**
    * Get all nav items
    */
-  getNavItems: protectedProcedure.query(async () => {
+  getNavItems: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) return [];
     return db.select().from(navItems).orderBy(asc(navItems.category), asc(navItems.position));
@@ -1011,7 +1011,7 @@ export const automationRouter = router({
   /**
    * Get all system config from DB
    */
-  getFullConfig: protectedProcedure.query(async () => {
+  getFullConfig: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) return [];
     return db.select().from(systemConfig).orderBy(asc(systemConfig.configKey));
@@ -1042,7 +1042,7 @@ export const automationRouter = router({
   /**
    * Get a single dynamic page by ID
    */
-  getPage: protectedProcedure
+  getPage: adminProcedure
     .input(z.object({ id: z.number() }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -1080,7 +1080,7 @@ export const automationRouter = router({
   /**
    * List all content topics
    */
-  listTopics: protectedProcedure.query(async () => {
+  listTopics: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) return [];
     return db.select().from(contentTopics).orderBy(desc(contentTopics.relevanceScore)).limit(100);

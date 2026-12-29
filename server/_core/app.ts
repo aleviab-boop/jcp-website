@@ -32,9 +32,10 @@ export async function createApp(options: CreateAppOptions = {}): Promise<Express
   registerSeoRoutes(app);
   // Email + password admin sign-in (before the generic body parsers).
   registerAuthRoutes(app);
-  // Configure body parser with larger size limit for file uploads
-  app.use(express.json({ limit: "50mb" }));
-  app.use(express.urlencoded({ limit: "50mb", extended: true }));
+  // JSON and form bodies are small; files go through /api/upload (multer,
+  // after the admin check) so these stay tight (VAPT JCP-011).
+  app.use(express.json({ limit: "2mb" }));
+  app.use(express.urlencoded({ limit: "1mb", extended: true }));
   app.use(editionsPreviewMedia);
   // Older "/manus-storage/<key>" links redirect to Supabase Storage
   registerStorageProxy(app);

@@ -4,7 +4,7 @@
  */
 
 import { z } from "zod";
-import { router, protectedProcedure, publicProcedure } from "../_core/trpc";
+import { router, publicProcedure, adminProcedure } from "../_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { getDb } from "../db";
 import {
@@ -37,7 +37,7 @@ function generateToken(): string {
 export const newsletterRouter = router({
   // ── Subscriber Management ──────────────────────────────────────────────────
 
-  listSubscribers: protectedProcedure.query(async () => {
+  listSubscribers: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
 
@@ -47,7 +47,7 @@ export const newsletterRouter = router({
       .orderBy(desc(newsletterSubscribers.createdAt));
   }),
 
-  addSubscriber: protectedProcedure
+  addSubscriber: adminProcedure
     .input(
       z.object({
         email: z.string().email(),
@@ -69,7 +69,7 @@ export const newsletterRouter = router({
       return { success: true };
     }),
 
-  addSubscribersBulk: protectedProcedure
+  addSubscribersBulk: adminProcedure
     .input(
       z.object({
         emails: z.array(z.string().email()),
@@ -99,7 +99,7 @@ export const newsletterRouter = router({
       return { added, skipped };
     }),
 
-  toggleSubscriber: protectedProcedure
+  toggleSubscriber: adminProcedure
     .input(z.object({ id: z.number(), isActive: z.boolean() }))
     .mutation(async ({ input }) => {
       const db = await getDb();
@@ -113,7 +113,7 @@ export const newsletterRouter = router({
       return { success: true };
     }),
 
-  deleteSubscriber: protectedProcedure
+  deleteSubscriber: adminProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ input }) => {
       const db = await getDb();
@@ -151,7 +151,7 @@ export const newsletterRouter = router({
 
   // ── Campaign Management ────────────────────────────────────────────────────
 
-  listCampaigns: protectedProcedure.query(async () => {
+  listCampaigns: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
 
@@ -161,7 +161,7 @@ export const newsletterRouter = router({
       .orderBy(desc(newsletterCampaigns.createdAt));
   }),
 
-  getCampaign: protectedProcedure
+  getCampaign: adminProcedure
     .input(z.object({ id: z.number() }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -177,7 +177,7 @@ export const newsletterRouter = router({
       return campaign;
     }),
 
-  updateCampaignSubject: protectedProcedure
+  updateCampaignSubject: adminProcedure
     .input(z.object({ id: z.number(), subject: z.string().min(1) }))
     .mutation(async ({ input }) => {
       const db = await getDb();
@@ -191,7 +191,7 @@ export const newsletterRouter = router({
       return { success: true };
     }),
 
-  deleteCampaign: protectedProcedure
+  deleteCampaign: adminProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ input }) => {
       const db = await getDb();
@@ -203,28 +203,28 @@ export const newsletterRouter = router({
 
   // ── Slack Watcher ──────────────────────────────────────────────────────────
 
-  syncFromSlack: protectedProcedure.mutation(async () => {
+  syncFromSlack: adminProcedure.mutation(async () => {
     const result = await watchNewsletterChannel();
     return result;
   }),
 
   // ── Sending ────────────────────────────────────────────────────────────────
 
-  sendTest: protectedProcedure
+  sendTest: adminProcedure
     .input(z.object({ campaignId: z.number(), testEmail: z.string().email() }))
     .mutation(async ({ input }) => {
       const result = await sendCampaign(input.campaignId, input.testEmail);
       return result;
     }),
 
-  sendToAll: protectedProcedure
+  sendToAll: adminProcedure
     .input(z.object({ campaignId: z.number() }))
     .mutation(async ({ input }) => {
       const result = await sendCampaign(input.campaignId);
       return result;
     }),
 
-  getPreviewHtml: protectedProcedure
+  getPreviewHtml: adminProcedure
     .input(z.object({ campaignId: z.number() }))
     .query(async ({ input }) => {
       const html = await renderCampaignPreview(input.campaignId);
@@ -234,7 +234,7 @@ export const newsletterRouter = router({
 
   // ── Send Log ───────────────────────────────────────────────────────────────
 
-  getSendLog: protectedProcedure
+  getSendLog: adminProcedure
     .input(z.object({ campaignId: z.number() }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -249,7 +249,7 @@ export const newsletterRouter = router({
 
   // ── Stats ──────────────────────────────────────────────────────────────────
 
-  getStats: protectedProcedure.query(async () => {
+  getStats: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
 
@@ -279,14 +279,14 @@ export const newsletterRouter = router({
   /**
    * Analyse historical open-rate data and return the best send-time recommendation.
    */
-  getScheduleRecommendation: protectedProcedure.query(async () => {
+  getScheduleRecommendation: adminProcedure.query(async () => {
     return analyzeOpenRates();
   }),
 
   /**
    * Schedule a campaign to be sent at a specific UTC datetime.
    */
-  scheduleNewsletter: protectedProcedure
+  scheduleNewsletter: adminProcedure
     .input(
       z.object({
         campaignId: z.number(),
@@ -327,7 +327,7 @@ export const newsletterRouter = router({
   /**
    * Cancel a pending scheduled send.
    */
-  cancelSchedule: protectedProcedure
+  cancelSchedule: adminProcedure
     .input(z.object({ scheduleId: z.number() }))
     .mutation(async ({ input }) => {
       const db = await getDb();
@@ -349,7 +349,7 @@ export const newsletterRouter = router({
   /**
    * List all scheduled sends (pending + recent history).
    */
-  getScheduledSends: protectedProcedure.query(async () => {
+  getScheduledSends: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
 
@@ -362,7 +362,7 @@ export const newsletterRouter = router({
   /**
    * Get open-rate stats for a specific campaign (for the send-log detail view).
    */
-  getCampaignOpenStats: protectedProcedure
+  getCampaignOpenStats: adminProcedure
     .input(z.object({ campaignId: z.number() }))
     .query(async ({ input }) => {
       const db = await getDb();
@@ -398,7 +398,7 @@ export const newsletterRouter = router({
    * Upload raw CSV text for a placeholder campaign.
    * Parses the CSV, populates parsedData, and updates the subject line.
    */
-  uploadCsvForCampaign: protectedProcedure
+  uploadCsvForCampaign: adminProcedure
     .input(z.object({ campaignId: z.number(), csvContent: z.string().min(1) }))
     .mutation(async ({ input }) => {
       const db = await getDb();
@@ -431,20 +431,20 @@ export const newsletterRouter = router({
 
   // ── Platform Highlights ──────────────────────────────────────────────────────
 
-  listHighlights: protectedProcedure.query(async () => {
+  listHighlights: adminProcedure.query(async () => {
     return listAllHighlights();
   }),
 
-  getNextHighlight: protectedProcedure.query(async () => {
+  getNextHighlight: adminProcedure.query(async () => {
     return getNextHighlight();
   }),
 
-  seedHighlights: protectedProcedure.mutation(async () => {
+  seedHighlights: adminProcedure.mutation(async () => {
     const count = await seedPlatformHighlights();
     return { inserted: count };
   }),
 
-  toggleHighlight: protectedProcedure
+  toggleHighlight: adminProcedure
     .input(z.object({ id: z.number(), isActive: z.boolean() }))
     .mutation(async ({ input }) => {
       const db = await getDb();
@@ -456,7 +456,7 @@ export const newsletterRouter = router({
       return { ok: true };
     }),
 
-  updateHighlight: protectedProcedure
+  updateHighlight: adminProcedure
     .input(z.object({
       id: z.number(),
       title: z.string().optional(),
@@ -477,7 +477,7 @@ export const newsletterRouter = router({
       return { ok: true };
     }),
 
-  previewHighlightEmail: protectedProcedure
+  previewHighlightEmail: adminProcedure
     .input(z.object({ highlightId: z.number() }))
     .query(async ({ input }) => {
       const db = await getDb();

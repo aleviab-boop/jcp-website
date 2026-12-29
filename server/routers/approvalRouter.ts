@@ -1,4 +1,4 @@
-import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
+import { router, adminProcedure } from "../_core/trpc";
 import { z } from "zod";
 import {
   initiateWorkflow,
@@ -18,14 +18,14 @@ export const approvalRouter = router({
   /**
    * Get workflow statistics for the dashboard
    */
-  stats: protectedProcedure.query(async () => {
+  stats: adminProcedure.query(async () => {
     return getWorkflowStats();
   }),
 
   /**
    * List workflows with optional filters
    */
-  list: protectedProcedure
+  list: adminProcedure
     .input(
       z.object({
         status: z
@@ -43,7 +43,7 @@ export const approvalRouter = router({
   /**
    * Get detailed workflow information including change, page, audit trail, and comments
    */
-  detail: protectedProcedure
+  detail: adminProcedure
     .input(z.object({ workflowId: z.number() }))
     .query(async ({ input }) => {
       return getWorkflowDetail(input.workflowId);
@@ -113,7 +113,7 @@ export const approvalRouter = router({
   /**
    * Add a comment to a workflow
    */
-  addComment: protectedProcedure
+  addComment: adminProcedure
     .input(
       z.object({
         workflowId: z.number(),
@@ -134,7 +134,7 @@ export const approvalRouter = router({
   /**
    * Get comments for a workflow
    */
-  comments: protectedProcedure
+  comments: adminProcedure
     .input(z.object({ workflowId: z.number() }))
     .query(async ({ input }) => {
       return getComments(input.workflowId);
@@ -143,7 +143,7 @@ export const approvalRouter = router({
   /**
    * Get audit trail for a specific change
    */
-  auditTrail: protectedProcedure
+  auditTrail: adminProcedure
     .input(z.object({ changeId: z.number() }))
     .query(async ({ input }) => {
       return getAuditTrailForChange(input.changeId);

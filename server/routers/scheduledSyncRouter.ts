@@ -8,13 +8,12 @@
  * slackMessageTs, respects the auto-publish config flag, and logs the job
  * in the Admin Dashboard job history.
  *
- * Auth: requires a valid session cookie (user role is sufficient — the
- * platform auto-injects a scheduled-task-level cookie with role="user").
+ * Auth: requires an admin session (VAPT JCP-010).
  */
 
 import { Router } from "express";
 import type { Express } from "express";
-import { createContext } from "../_core/context";
+import { requireAdmin } from "../_core/adminGuard";
 import { getDb } from "../db";
 import { updateLogEntries, systemConfig } from "../../drizzle/schema";
 import type { InsertUpdateLogEntry } from "../../drizzle/schema";
@@ -65,21 +64,11 @@ export function registerScheduledSyncRoutes(app: Express) {
    * Body: { entries: ReleaseNotePayload[] }
    * Returns: { success, inserted, skipped, errors, message }
    */
-  scheduledRouter.post("/sync-update-log", async (req, res) => {
+  scheduledRouter.post("/sync-update-log", requireAdmin, async (req, res) => {
     const start = Date.now();
 
-    // ── 1. Auth check (user role is enough) ────────────────────────────────
-    let ctx;
-    try {
-      ctx = await createContext({ req, res } as any);
-    } catch {
-      res.status(401).json({ error: "Unauthorized" });
-      return;
-    }
-    if (!ctx.user) {
-      res.status(401).json({ error: "Unauthorized" });
-      return;
-    }
+    // ── 1. Auth: requireAdmin has already checked the session ──────────────
+    const user = res.locals.user as { openId: string };
 
     // ── 2. Validate body ───────────────────────────────────────────────────
     if (!isValidPayload(req.body)) {
@@ -98,7 +87,7 @@ export function registerScheduledSyncRoutes(app: Express) {
       actor: "scheduler",
       actionType: "Scheduled Slack Sync (Update Log)",
       jobType: "scrape_source",
-      details: { submittedBy: ctx.user.openId, entryCount: entries.length },
+      details: { submittedBy: user.openId, entryCount: entries.length },
     });
 
     let inserted = 0;
@@ -121,7 +110,8 @@ export function registerScheduledSyncRoutes(app: Express) {
           autoPublish = configRows[0].configValue === "true";
         }
       } catch {
-        // Fall back to auto-publish on config read failure
+        // Fail closed: if the setting can't be read, save entries as drafts.
+        autoPublish = false;
       }
 
       for (const entry of entries) {

@@ -109,12 +109,9 @@ interface UpdateEntry {
   displaySummary: string | null;
   category: string;
   product: string | null;
-  author: string;
-  team: unknown;
   links: unknown;
   tags: unknown;
   publishedAt: Date;
-  slackPermalink: string | null;
   version: string | null;
 }
 
@@ -224,9 +221,6 @@ function EntryModal({
   const cfg = getCategoryConfig(entry.category);
   const Icon = cfg.icon;
   const date = new Date(entry.publishedAt);
-  const team = Array.isArray(entry.team)
-    ? (entry.team as { role: string; name: string }[])
-    : [];
   const links = Array.isArray(entry.links)
     ? (entry.links as { label: string; url: string }[])
     : [];

@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
+import { sanitizeHtml } from "@/lib/sanitizeHtml";
 import {
   Bold, Italic, Heading1, Heading2, Heading3, List, ListOrdered,
   Quote, Code, Code2, Link as LinkIcon, Image as ImageIcon,
@@ -87,7 +88,7 @@ function MarkdownRenderer({ content }: { content: string }) {
   return (
     <div
       className="text-sm leading-relaxed text-foreground"
-      dangerouslySetInnerHTML={{ __html: `<p class="my-2">${rendered}</p>` }}
+      dangerouslySetInnerHTML={{ __html: sanitizeHtml(`<p class="my-2">${rendered}</p>`) }}
     />
   );
 }

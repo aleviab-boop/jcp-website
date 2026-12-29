@@ -4,7 +4,7 @@
  */
 
 import { z } from "zod";
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure, adminProcedure } from "../_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { getDb } from "../db";
 import { demoRequests } from "../../drizzle/schema";
@@ -95,7 +95,7 @@ export const demoRequestRouter = router({
   /**
    * List all demo requests — admin only.
    */
-  list: protectedProcedure.query(async () => {
+  list: adminProcedure.query(async () => {
     const db = await getDb();
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB not available" });
 
@@ -108,7 +108,7 @@ export const demoRequestRouter = router({
   /**
    * Update status of a demo request — admin only.
    */
-  updateStatus: protectedProcedure
+  updateStatus: adminProcedure
     .input(
       z.object({
         id: z.number(),

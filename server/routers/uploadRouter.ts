@@ -2,7 +2,7 @@ import { Router } from "express";
 import type { Express } from "express";
 import multer from "multer";
 import { storagePut } from "../storage";
-import { createContext } from "../_core/context";
+import { requireAdmin } from "../_core/adminGuard";
 import { parseNewsletterCsv } from "../services/newsletterSlackWatcher";
 import { getDb } from "../db";
 import { newsletterCampaigns } from "../../drizzle/schema";
@@ -10,7 +10,7 @@ import { eq } from "drizzle-orm";
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
+  limits: { fileSize: 10 * 1024 * 1024, files: 1, fields: 5, parts: 6 }, // 10MB
   fileFilter: (_req, file, cb) => {
     const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml"];
     if (allowed.includes(file.mimetype)) {
@@ -23,7 +23,7 @@ const upload = multer({
 
 const csvUpload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
+  limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 5, parts: 6 }, // 5MB
   fileFilter: (_req, file, cb) => {
     const allowed = ["text/csv", "application/vnd.ms-excel", "text/plain"];
     if (allowed.includes(file.mimetype) || file.originalname.endsWith(".csv")) {
@@ -40,15 +40,10 @@ export function registerUploadRoutes(app: Express) {
   // POST /api/upload/image — upload a single image to S3
   uploadRouter.post(
     "/image",
+    requireAdmin,
     upload.single("image"),
     async (req, res) => {
       try {
-        // Basic auth check via session cookie
-        const ctx = await createContext({ req, res } as any);
-        if (!ctx.user) {
-          res.status(401).json({ error: "Unauthorized" });
-          return;
-        }
 
         if (!req.file) {
           res.status(400).json({ error: "No file uploaded" });
@@ -74,14 +69,10 @@ export function registerUploadRoutes(app: Express) {
   // POST /api/upload/featured — upload a featured image for a blog post
   uploadRouter.post(
     "/featured",
+    requireAdmin,
     upload.single("image"),
     async (req, res) => {
       try {
-        const ctx = await createContext({ req, res } as any);
-        if (!ctx.user) {
-          res.status(401).json({ error: "Unauthorized" });
-          return;
-        }
 
         if (!req.file) {
           res.status(400).json({ error: "No file uploaded" });
@@ -107,14 +98,10 @@ export function registerUploadRoutes(app: Express) {
   // POST /api/upload/newsletter-csv — upload and parse a CSV file for a newsletter campaign
   uploadRouter.post(
     "/newsletter-csv",
+    requireAdmin,
     csvUpload.single("csv"),
     async (req, res) => {
       try {
-        const ctx = await createContext({ req, res } as any);
-        if (!ctx.user) {
-          res.status(401).json({ error: "Unauthorized" });
-          return;
-        }
 
         if (!req.file) {
           res.status(400).json({ error: "No CSV file uploaded" });

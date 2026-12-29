@@ -421,7 +421,8 @@ export async function syncSlackReleaseNotes(limit = 50): Promise<SlackSyncResult
         autoPublish = configRows[0].configValue === "true";
       }
     } catch {
-      // If config read fails, fall back to auto-publish
+      // Fail closed: if the setting can't be read, save entries as drafts.
+      autoPublish = false;
     }
     console.log(`[SlackSync] Auto-publish: ${autoPublish}`);
 

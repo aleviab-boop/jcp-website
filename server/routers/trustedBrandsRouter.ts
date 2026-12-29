@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { eq, asc, sql } from "drizzle-orm";
-import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
+import { publicProcedure, router, adminProcedure } from "../_core/trpc";
 import { getDb } from "../db";
 import { trustedBrands } from "../../drizzle/schema";
 import { TRPCError } from "@trpc/server";
@@ -18,7 +18,7 @@ export const trustedBrandsRouter = router({
   }),
 
   // Admin: list all brands including inactive
-  listAll: protectedProcedure.query(async ({ ctx }) => {
+  listAll: adminProcedure.query(async ({ ctx }) => {
     if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
     const db = await getDb();
     if (!db) return [];
@@ -26,7 +26,7 @@ export const trustedBrandsRouter = router({
   }),
 
   // Admin: upsert a brand
-  upsert: protectedProcedure
+  upsert: adminProcedure
     .input(
       z.object({
         id: z.number().optional(),
@@ -52,7 +52,7 @@ export const trustedBrandsRouter = router({
     }),
 
   // Admin: delete a brand
-  delete: protectedProcedure
+  delete: adminProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ ctx, input }) => {
       if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
@@ -63,7 +63,7 @@ export const trustedBrandsRouter = router({
     }),
 
   // Admin: toggle active state
-  toggleActive: protectedProcedure
+  toggleActive: adminProcedure
     .input(z.object({ id: z.number(), isActive: z.boolean() }))
     .mutation(async ({ ctx, input }) => {
       if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });

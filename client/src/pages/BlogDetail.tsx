@@ -17,7 +17,8 @@ import {
   ChevronRight,
   ImageIcon,
 } from "lucide-react";
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
+import { sanitizeHtml } from "@/lib/sanitizeHtml";
 import { toast } from "sonner";
 
 // ── Table of Contents ──────────────────────────────────────────────────────────
@@ -246,9 +247,10 @@ export default function BlogDetail() {
   }, [post?.id]);
 
   // ── Inject section images into HTML when both are ready ───────────────────
-  const finalHtml = useCallback(() => {
+  // Sanitized last, so database content and injected images are both cleaned (VAPT JCP-012).
+  const safeHtml = useMemo(() => {
     if (!processedHtml) return "";
-    return injectSectionImages(processedHtml, sectionImages);
+    return sanitizeHtml(injectSectionImages(processedHtml, sectionImages));
   }, [processedHtml, sectionImages]);
 
   // ── Active TOC item via IntersectionObserver ──────────────────────────────
@@ -402,7 +404,7 @@ export default function BlogDetail() {
                   prose-code:bg-[#f5f5f5] prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:text-sm prose-code:text-[#333]
                   prose-a:text-[#0057FF] prose-a:no-underline hover:prose-a:underline
                 "
-                dangerouslySetInnerHTML={{ __html: finalHtml() }}
+                dangerouslySetInnerHTML={{ __html: safeHtml }}
               />
 
               {/* Tags */}

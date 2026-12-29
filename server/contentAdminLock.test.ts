@@ -21,7 +21,8 @@ describe("content generation actions are admin-only", () => {
   ];
 
   it.each(actions.map((run, i) => [i, run] as const))("action %i rejects anonymous visitors", async (_i, run) => {
-    await expect(run(caller())).rejects.toMatchObject({ code: "FORBIDDEN" });
+    // Signed-out callers are told to sign in; signed-in non-admins are forbidden.
+    await expect(run(caller())).rejects.toMatchObject({ code: "UNAUTHORIZED" });
   });
 
   it.each(actions.map((run, i) => [i, run] as const))("action %i rejects signed-in non-admins", async (_i, run) => {

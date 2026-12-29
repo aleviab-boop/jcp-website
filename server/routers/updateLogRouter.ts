@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { desc, eq, like, and, sql } from "drizzle-orm";
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure, adminProcedure } from "../_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { getDb } from "../db";
 import { updateLogEntries, systemConfig } from "../../drizzle/schema";
@@ -10,13 +10,40 @@ import { logJob, completeJob, failJob } from "../services/scheduler";
 
 const AUTO_PUBLISH_KEY = "slack_update_log_auto_publish";
 
-// Admin guard
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "admin") {
-    throw new TRPCError({ code: "FORBIDDEN", message: "Admin access required" });
-  }
-  return next({ ctx });
-});
+// Fields safe to show the public. Slack IDs, permalinks, authors and team
+// names stay internal (VAPT JCP-009).
+const publicEntryFields = {
+  id: updateLogEntries.id,
+  title: updateLogEntries.title,
+  summary: updateLogEntries.summary,
+  fullContent: updateLogEntries.fullContent,
+  displayTitle: updateLogEntries.displayTitle,
+  displaySummary: updateLogEntries.displaySummary,
+  category: updateLogEntries.category,
+  product: updateLogEntries.product,
+  version: updateLogEntries.version,
+  links: updateLogEntries.links,
+  tags: updateLogEntries.tags,
+  publishedAt: updateLogEntries.publishedAt,
+};
+
+/** Drops links that point into Slack (internal workspace URLs). */
+function publicLinks(links: unknown) {
+  if (!Array.isArray(links)) return [];
+  return links.filter((link) => {
+    const url = typeof link?.url === "string" ? link.url : "";
+    try {
+      const host = new URL(url).hostname;
+      return !(host === "slack.com" || host.endsWith(".slack.com"));
+    } catch {
+      return false;
+    }
+  });
+}
+
+function toPublicEntry<T extends { links: unknown }>(entry: T) {
+  return { ...entry, links: publicLinks(entry.links) };
+}
 
 export const updateLogRouter = router({
   // ── Public: list published entries ──────────────────────────────────────
@@ -33,11 +60,13 @@ export const updateLogRouter = router({
       const db = await getDb();
       if (!db) return { entries: [], total: 0, categories: [] };
 
-      const allEntries = await db
-        .select()
-        .from(updateLogEntries)
-        .where(sql`${updateLogEntries.isPublished} = true`)
-        .orderBy(desc(updateLogEntries.publishedAt));
+      const allEntries = (
+        await db
+          .select(publicEntryFields)
+          .from(updateLogEntries)
+          .where(sql`${updateLogEntries.isPublished} = true`)
+          .orderBy(desc(updateLogEntries.publishedAt))
+      ).map(toPublicEntry);
 
       // Filter in memory for simplicity (category + search)
       let filtered = allEntries;
@@ -72,13 +101,13 @@ export const updateLogRouter = router({
       if (!db) throw new TRPCError({ code: "NOT_FOUND" });
 
       const rows = await db
-        .select()
+        .select(publicEntryFields)
         .from(updateLogEntries)
         .where(and(eq(updateLogEntries.id, input.id), sql`${updateLogEntries.isPublished} = true`))
         .limit(1);
 
       if (!rows[0]) throw new TRPCError({ code: "NOT_FOUND" });
-      return rows[0];
+      return toPublicEntry(rows[0]);
     }),
 
   // ── Public: stats ────────────────────────────────────────────────────────

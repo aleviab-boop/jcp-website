@@ -4,6 +4,7 @@ import { timingSafeEqual } from "crypto";
 import express, { type Express, type Request, type Response } from "express";
 import * as db from "../db";
 import { getSessionCookieOptions } from "./cookies";
+import { clearLoginFailures, loginRetryAfter, recordLoginFailure } from "./loginThrottle";
 import { ENV } from "./env";
 import { sdk } from "./sdk";
 
@@ -83,12 +84,27 @@ export function registerAuthRoutes(app: Express) {
         return;
       }
 
+      // Throttle before the expensive password check (VAPT JCP-008).
+      const ip = req.ip || req.socket.remoteAddress || "unknown";
+      const retryAfter = await loginRetryAfter(ip, email.slice(0, 254));
+      if (retryAfter > 0) {
+        const minutes = Math.max(1, Math.ceil(retryAfter / 60));
+        res.set("Retry-After", String(retryAfter));
+        res
+          .status(429)
+          .type("html")
+          .send(renderLoginPage(next, `Too many sign-in attempts. Try again in ${minutes} minute${minutes === 1 ? "" : "s"}.`));
+        return;
+      }
+
       // Always run bcrypt so a wrong email takes as long as a wrong password.
       const passwordOk = await bcrypt.compare(password, ENV.adminPasswordHash);
       if (!sameText(email, ENV.adminEmail) || !passwordOk) {
+        await recordLoginFailure(ip, email.slice(0, 254));
         res.status(401).type("html").send(renderLoginPage(next, "Incorrect email or password."));
         return;
       }
+      await clearLoginFailures(ip);
 
       try {
         const openId = `email:${ENV.adminEmail}`;
