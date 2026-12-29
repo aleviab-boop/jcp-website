@@ -1,6 +1,6 @@
 // Frontier (#frontier): what JioCommerce is building in 2027.
-// A full-screen view opened from the header's Frontier link. Each feature is a long
-// bar that flips over on click (or Enter/Space) to explain it.
+// A full-screen view opened from the header's Frontier link, with each feature
+// shown as a block in a side-by-side grid.
 (() => {
   const HASH = '#frontier'
   const MODE = 'commerce-frontier-mode'
@@ -56,57 +56,26 @@
     return node
   }
 
-  let barCount = 0
-  function buildBar(idea, area) {
-    const number = String(++barCount).padStart(2, '0')
-    const id = `frontier-bar-${number}`
-    const item = make('li', `frontier-bar frontier-area-${area.id}`)
-    const inner = make('div', 'frontier-bar-inner')
-
-    const front = make('button', 'frontier-bar-face frontier-bar-front')
-    front.type = 'button'
-    front.setAttribute('aria-expanded', 'false')
-    front.setAttribute('aria-controls', `${id}-back`)
-    const copy = make('span', 'frontier-bar-copy')
-    copy.append(make('strong', 'frontier-bar-name', idea.name), make('span', 'frontier-bar-short', idea.short))
-    const tags = make('span', 'frontier-bar-tags')
-    tags.append(make('span', 'frontier-bar-area', area.name), make('span', `frontier-bar-status${idea.live ? ' is-live' : ''}`, idea.live ? 'Live' : '2027'))
-    const hint = make('span', 'frontier-bar-hint', '\u21bb')
-    hint.setAttribute('aria-hidden', 'true')
-    front.append(make('span', 'frontier-bar-number', number), copy, tags, hint)
-
-    const back = make('div', 'frontier-bar-face frontier-bar-back')
-    back.id = `${id}-back`
-    back.inert = true
-    const backCopy = make('div', 'frontier-bar-copy')
-    backCopy.append(make('strong', 'frontier-bar-name', idea.name), make('p', 'frontier-bar-info', idea.info))
-    const actions = make('div', 'frontier-bar-actions')
+  let blockCount = 0
+  function buildBlock(idea, area) {
+    const number = String(++blockCount).padStart(2, '0')
+    const item = make('li', `frontier-block frontier-area-${area.id}`)
+    const top = make('div', 'frontier-block-top')
+    top.append(make('span', 'frontier-block-number', number), make('span', `frontier-block-status${idea.live ? ' is-live' : ''}`, idea.live ? 'Live' : '2027'))
+    const [kind, ...rest] = idea.short.split(': ')
+    item.append(
+      top,
+      make('span', 'frontier-block-area', area.name),
+      make('h2', 'frontier-block-name', idea.name),
+      make('p', 'frontier-block-kind', rest.length ? kind : idea.short),
+      make('p', 'frontier-block-info', idea.info),
+    )
     if (idea.link) {
-      const link = make('a', 'frontier-bar-link', `${idea.link.label} \u2197`)
+      const link = make('a', 'frontier-block-link', `${idea.link.label} \u2197`)
       link.href = idea.link.href
       link.target = '_top'
-      actions.append(link)
+      item.append(link)
     }
-    const flipBack = make('button', 'frontier-bar-flip-back', '\u21ba Flip back')
-    flipBack.type = 'button'
-    actions.append(flipBack)
-    back.append(make('span', 'frontier-bar-number', number), backCopy, actions)
-
-    const setFlipped = (flipped) => {
-      item.classList.toggle('is-flipped', flipped)
-      front.setAttribute('aria-expanded', String(flipped))
-      front.inert = flipped
-      back.inert = !flipped
-      ;(flipped ? flipBack : front).focus({ preventScroll: true })
-    }
-    front.addEventListener('click', () => setFlipped(true))
-    flipBack.addEventListener('click', () => setFlipped(false))
-    back.addEventListener('click', (event) => {
-      if (!event.target.closest('a, button')) setFlipped(false)
-    })
-
-    inner.append(front, back)
-    item.append(inner)
     return item
   }
 
@@ -143,10 +112,10 @@
     const title = make('h1', 'frontier-title', 'The Frontier')
     title.id = 'frontier-title'
     title.tabIndex = -1
-    intro.append(title, make('p', 'frontier-lede', '2027 is agentic. AI agents that market, sell, stock and serve, working around the clock with your team in control. Tap any agent to flip it.'))
+    intro.append(title, make('p', 'frontier-lede', '2027 is agentic. AI agents that market, sell, stock and serve, working around the clock with your team in control.'))
 
-    const bars = make('ol', 'frontier-bars')
-    AREAS.forEach((area) => area.ideas.forEach((idea) => bars.append(buildBar(idea, area))))
+    const bars = make('ol', 'frontier-blocks')
+    AREAS.forEach((area) => area.ideas.forEach((idea) => bars.append(buildBlock(idea, area))))
 
     const inner = make('div', 'frontier-inner')
     inner.append(intro, bars)
@@ -197,10 +166,7 @@
     brand.addEventListener('click', leave)
     close.addEventListener('click', leave)
     section.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return
-      const flipped = event.target.closest?.('.frontier-bar.is-flipped')
-      if (flipped) flipped.querySelector('.frontier-bar-flip-back')?.click()
-      else backToDistricts()
+      if (event.key === 'Escape') backToDistricts()
     })
 
     // Browser Back/Forward: leave Frontier for whichever screen the address names.
