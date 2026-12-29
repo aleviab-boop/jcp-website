@@ -1,4 +1,5 @@
 import { Router, Request, Response } from "express";
+import { requireAdmin } from "../_core/adminGuard";
 import { getEditionArchive, getEditionRuntimeAsset, hasEditionArchive, restoredEditionPaths } from "../services/editionsArchive";
 import { injectEditionAnalytics } from "../services/editionsAnalytics";
 import { injectEditionDiscovery } from "../services/editionDiscovery";
@@ -31,9 +32,26 @@ const EDITION_MAP: Record<string, string> = {
   "2026": "/editions/edition-2026",
 };
 
-// Simple in-memory cache to avoid hitting Webflow on every request
+// Simple in-memory cache to avoid rebuilding archive HTML on every request.
+// Bounded (VAPT JCP-118): origins are allowlisted and the entry count is capped.
 const cache: Record<string, { html: string; timestamp: number }> = {};
 const CACHE_TTL = 5 * 60 * 1000; // 5 minutes (short TTL to serve fresh content quickly after updates)
+const CACHE_MAX_ENTRIES = 64;
+
+function rememberPage(cacheKey: string, html: string) {
+  const now = Date.now();
+  for (const [key, entry] of Object.entries(cache)) {
+    if (now - entry.timestamp >= CACHE_TTL) delete cache[key];
+  }
+  const keys = Object.keys(cache);
+  if (keys.length >= CACHE_MAX_ENTRIES) {
+    keys
+      .sort((a, b) => cache[a].timestamp - cache[b].timestamp)
+      .slice(0, keys.length - CACHE_MAX_ENTRIES + 1)
+      .forEach(key => delete cache[key]);
+  }
+  cache[cacheKey] = { html, timestamp: now };
+}
 
 /**
  * Rewrite internal Webflow links to ABSOLUTE proxy URLs.
@@ -115,7 +133,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, year
   // including all approved fixes. Do not inject those scripts twice.
   if (is2026) {
     html = rewriteInternalLinks(html, requestOrigin);
-    cache[cacheKey] = { html, timestamp: Date.now() };
+    rememberPage(cacheKey, html);
     return html;
   }
 
@@ -189,7 +207,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, year
     html = html.replace(/(<body[^>]*>)/i, `$1${minimalScript}`);
 
     // Cache the result
-    cache[cacheKey] = { html, timestamp: Date.now() };
+    rememberPage(cacheKey, html);
     return html;
   }
 
@@ -3932,7 +3950,7 @@ async function fetchWebflowPage(webflowPath: string, requestOrigin: string, year
   }
 
   // Cache the result
-  cache[cacheKey] = { html, timestamp: Date.now() };
+  rememberPage(cacheKey, html);
 
   return html;
 }
@@ -3957,15 +3975,23 @@ function resolveWebflowPath(year: string, subpage?: string): string | null {
  * (e.g., xxx-yyy-ue.a.run.app) instead of the custom domain. We detect this
  * and fall back to the primary custom domain.
  */
+const DEFAULT_ORIGIN = "https://jiocommerce.io";
+/** Hosts this site is served from. Anything else falls back to the main domain (VAPT JCP-118). */
+const KNOWN_HOSTS = new Set([
+  "jiocommerce.io",
+  "www.jiocommerce.io",
+  "jcp-website-two.vercel.app",
+  ...(process.env.PUBLIC_SITE_HOSTS || "").split(",").map(host => host.trim().toLowerCase()).filter(Boolean),
+]);
+const KNOWN_HOST_PATTERNS = [/^jcp-website-[a-z0-9-]+\.vercel\.app$/, /^(localhost|127\.0\.0\.1)(:\d+)?$/];
+
 function getRequestOrigin(req: Request): string {
-  const proto = req.headers["x-forwarded-proto"] || req.protocol || "https";
-  const host = (req.headers["x-forwarded-host"] as string) || req.headers.host || "jiocommerce.io";
-  
-  // Detect Cloud Run internal URLs and replace with the custom domain
-  if (host.endsWith(".a.run.app") || host.endsWith(".run.app")) {
-    return "https://jiocommerce.io";
+  const forwardedProto = String(req.headers["x-forwarded-proto"] || req.protocol || "https").split(",")[0].trim();
+  const proto = forwardedProto === "http" ? "http" : "https";
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().toLowerCase();
+  if (!KNOWN_HOSTS.has(host) && !KNOWN_HOST_PATTERNS.some(pattern => pattern.test(host))) {
+    return DEFAULT_ORIGIN;
   }
-  
   return `${proto}://${host}`;
 }
 
@@ -4010,7 +4036,8 @@ export function registerEditionsProxyRoutes(app: Router) {
   // ─── Cache flush endpoint ─────────────────────────────────────────────────────
   // POST /api/editions-proxy/flush-cache to clear the server-side cache
   // so the next visitor gets fresh content from Webflow
-  app.post("/api/editions-proxy/flush-cache", (req: Request, res: Response) => {
+  // Admins only (VAPT JCP-118).
+  app.post("/api/editions-proxy/flush-cache", requireAdmin, (req: Request, res: Response) => {
     const flushed = flushEditionsCache();
     console.log(`[EditionsProxy] Cache flushed: ${flushed} entries cleared`);
     res.json({ success: true, flushed });

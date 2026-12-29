@@ -21,7 +21,7 @@ vi.mock("./_core/env", () => ({
     supabaseBucket: "media",
   },
 }));
-vi.mock("./db", () => ({ upsertUser: mocks.upsertUser, getUserByOpenId: vi.fn() }));
+vi.mock("./db", () => ({ upsertUser: mocks.upsertUser, getUserByOpenId: vi.fn(), getDb: vi.fn().mockResolvedValue(null) }));
 vi.mock("./services/dailyScheduler", () => ({ runCronDaily: mocks.runCronDaily }));
 
 import { registerAuthRoutes } from "./_core/auth";

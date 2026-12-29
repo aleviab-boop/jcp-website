@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SpamTrapField, spamTrapValue } from "@/components/SpamTrapField";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle2, Loader2, Sparkles, ArrowRight, ChevronDown } from "lucide-react";
 import { trpc } from "@/lib/trpc";
@@ -54,6 +55,7 @@ export default function RequestDemoModal({ open, onClose }: RequestDemoModalProp
     if (interestLabel) messageParts.push(`Area of Interest: ${interestLabel}`);
     if (form.message) messageParts.push(form.message);
     submit.mutate({
+      website: spamTrapValue(e),
       name: form.name,
       email: form.email,
       company: form.company,
@@ -143,6 +145,7 @@ export default function RequestDemoModal({ open, onClose }: RequestDemoModalProp
                     onSubmit={handleSubmit}
                     className="flex flex-col gap-4"
                   >
+                    <SpamTrapField />
                     <div className="jcp-demo-form-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-xs font-semibold text-gray-600 mb-1">Full name *</label>

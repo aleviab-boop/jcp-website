@@ -2,10 +2,12 @@ import { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
 import { ForbiddenError } from "@shared/_core/errors";
 import { parse as parseCookieHeader } from "cookie";
 import type { Request } from "express";
+import { createHash, randomUUID } from "crypto";
 import { SignJWT, jwtVerify } from "jose";
 import type { User } from "../../drizzle/schema";
 import * as db from "../db";
 import { ENV } from "./env";
+import { isSessionRevoked, revokeSession } from "./sessionRevocation";
 
 // Session handling for the self-hosted (Vercel) deployment.
 // Sign-in happens with email + password (see ./auth.ts); the session itself is
@@ -19,6 +21,16 @@ export type SessionPayload = {
   appId: string;
   name: string;
 };
+
+type VerifiedSession = SessionPayload & { jti: string; expiresAt: Date };
+
+/**
+ * Fingerprint of the current admin password hash. Sessions carry it, so
+ * changing ADMIN_PASSWORD_HASH signs every existing session out (VAPT JCP-116).
+ */
+function passwordVersion(): string {
+  return createHash("sha256").update(ENV.adminPasswordHash || "").digest("hex").slice(0, 16);
+}
 
 class SDKServer {
   private parseCookies(cookieHeader: string | undefined) {
@@ -58,30 +70,46 @@ class SDKServer {
       openId: payload.openId,
       appId: payload.appId,
       name: payload.name,
+      pwv: passwordVersion(),
     })
       .setProtectedHeader({ alg: "HS256", typ: "JWT" })
+      .setJti(randomUUID())
+      .setIssuedAt(Math.floor(issuedAt / 1000))
       .setExpirationTime(expirationSeconds)
       .sign(this.getSessionSecret());
   }
 
   async verifySession(
     cookieValue: string | undefined | null
-  ): Promise<SessionPayload | null> {
+  ): Promise<VerifiedSession | null> {
     if (!cookieValue) return null;
 
     try {
       const { payload } = await jwtVerify(cookieValue, this.getSessionSecret(), {
         algorithms: ["HS256"],
       });
-      const { openId, appId, name } = payload as Record<string, unknown>;
+      const { openId, appId, name, jti, exp, pwv } = payload as Record<string, unknown>;
       if (!isNonEmptyString(openId) || !isNonEmptyString(appId) || !isNonEmptyString(name)) {
         return null;
       }
-      return { openId, appId, name };
+      // Sessions without an id can't be revoked, and sessions from before a
+      // password change are no longer valid: both must sign in again.
+      if (!isNonEmptyString(jti) || typeof exp !== "number" || pwv !== passwordVersion()) {
+        return null;
+      }
+      if (await isSessionRevoked(jti)) return null;
+      return { openId, appId, name, jti, expiresAt: new Date(exp * 1000) };
     } catch (error) {
       console.warn("[Auth] Session verification failed", String(error));
       return null;
     }
+  }
+
+  /** Signs out the session in this request's cookie, server-side. */
+  async revokeRequestSession(req: Request): Promise<void> {
+    const cookies = this.parseCookies(req.headers.cookie);
+    const session = await this.verifySession(cookies.get(COOKIE_NAME));
+    if (session) await revokeSession(session.jti, session.expiresAt);
   }
 
   async authenticateRequest(req: Request): Promise<User> {

@@ -1,6 +1,7 @@
 import express, { type Express } from "express";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerAuthRoutes } from "./auth";
+import { securityHeaders } from "./securityHeaders";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic } from "./static";
@@ -28,6 +29,9 @@ export async function createApp(options: CreateAppOptions = {}): Promise<Express
   const app = express();
   // Vercel and most hosts sit behind a proxy; trust it for protocol/IP.
   app.set("trust proxy", true);
+  // Don't advertise the framework (VAPT ZAP-012); add security headers to every response.
+  app.disable("x-powered-by");
+  app.use(securityHeaders({ dev: Boolean(options.setupDev) }));
   // Canonical aliases and crawler documents precede static and Editions routes.
   registerSeoRoutes(app);
   // Email + password admin sign-in (before the generic body parsers).

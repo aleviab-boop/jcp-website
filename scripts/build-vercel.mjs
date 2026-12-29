@@ -85,6 +85,10 @@ await fs.writeFile(
   )
 );
 
+const securityConfig = JSON.parse(
+  await fs.readFile(path.join(root, "shared", "security-headers.json"), "utf8")
+);
+
 const supabaseUrl = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
 const mediaBucket = process.env.SUPABASE_STORAGE_BUCKET || "media";
 if (!supabaseUrl) console.warn("[build-vercel] SUPABASE_URL not set: /manus-storage links will use the function redirect");
@@ -96,9 +100,25 @@ await fs.writeFile(
     {
       version: 3,
       routes: [
+        // Security headers for files served from the CDN (the app function
+        // sets its own, see server/_core/securityHeaders.ts).
+        {
+          src: "^/(.*\\.[A-Za-z0-9]+)$",
+          headers: {
+            ...securityConfig.common,
+            "Content-Security-Policy": securityConfig.cspBase.join("; "),
+            // Replace Vercel's default "*" so other sites can't read these
+            // files with CORS (VAPT ZAP-003). Same-site pages are unaffected.
+            "Access-Control-Allow-Origin": "https://jiocommerce.io",
+          },
+          continue: true,
+        },
         {
           src: "^/assets/(.*)$",
-          headers: { "cache-control": "public, max-age=31536000, immutable" },
+          headers: {
+            "cache-control": "public, max-age=31536000, immutable",
+            "Cross-Origin-Resource-Policy": "same-origin",
+          },
           continue: true,
         },
         // Old "/manus-storage/<key>" links: redirect at the edge straight to the

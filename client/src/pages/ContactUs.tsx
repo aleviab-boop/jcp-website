@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SpamTrapField, spamTrapValue } from "@/components/SpamTrapField";
 import SiteLayout from "@/components/SiteLayout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -48,6 +49,7 @@ export default function ContactUs() {
     if (form.message) messageParts.push(form.message);
 
     submitMutation.mutate({
+      website: spamTrapValue(e),
       name: `${form.firstName} ${form.lastName}`.trim(),
       email: form.email,
       company: form.company,
@@ -135,6 +137,7 @@ export default function ContactUs() {
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-5">
+                      <SpamTrapField />
                       <h3 className="text-lg font-semibold text-foreground mb-2">Request a Demo</h3>
                       <p className="text-sm text-muted-foreground mb-4">Fill out the form below and our team will reach out to schedule a personalized demo.</p>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

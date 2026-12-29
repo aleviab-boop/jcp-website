@@ -12,7 +12,7 @@ import { sdk } from "./sdk";
 // Credentials come from ADMIN_EMAIL and ADMIN_PASSWORD_HASH (a bcrypt hash;
 // create one with `node scripts/hash-password.mjs`).
 
-const SESSION_MS = 1000 * 60 * 60 * 24 * 30; // 30 days
+const SESSION_MS = 1000 * 60 * 60 * 24 * 7; // 7 days (VAPT JCP-116)
 
 function safeNext(value: unknown): string {
   // Only allow same-site relative paths, never "//host" or absolute URLs.
