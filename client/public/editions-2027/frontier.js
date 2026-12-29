@@ -122,23 +122,12 @@
     title.id = 'frontier-title'
     title.tabIndex = -1
     intro.append(title, make('p', 'frontier-lede', '2027 is agentic. AI agents that market, sell, stock and serve, working around the clock with your team in control.'))
-    const ideaCount = AREAS.reduce((sum, area) => sum + area.ideas.length, 0)
-    const liveCount = AREAS.reduce((sum, area) => sum + area.ideas.filter((idea) => idea.live).length, 0)
-    const stats = make('dl', 'frontier-stats')
-    ;[[ideaCount, 'Agents'], [AREAS.length, 'Agentic areas'], [liveCount, 'Live today']].forEach(([value, label]) => {
-      const stat = make('div', 'frontier-stat')
-      stat.append(make('dt', '', label), make('dd', '', String(value)))
-      stats.append(stat)
-    })
-    intro.append(stats)
 
     const bars = make('ol', 'frontier-blocks')
     AREAS.forEach((area) => area.ideas.forEach((idea) => bars.append(buildBlock(idea, area))))
 
     const inner = make('div', 'frontier-inner')
-    const promise = make('footer', 'frontier-promise')
-    promise.append(make('strong', '', 'Agents that act. People who decide.'), make('span', '', 'Every Frontier agent works inside the rules you set and asks before the moves that matter.'))
-    inner.append(intro, bars, promise)
+    inner.append(intro, bars)
     section.append(topBar, inner)
     return { section, brand, title }
   }
