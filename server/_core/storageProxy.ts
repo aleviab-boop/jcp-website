@@ -15,7 +15,7 @@ export function registerStorageProxy(app: Express) {
       res.status(500).send("Storage not configured");
       return;
     }
-    res.set("Cache-Control", "public, max-age=86400");
+    res.set("Cache-Control", "private, max-age=86400");
     res.redirect(308, storagePublicUrl(key));
   });
 }

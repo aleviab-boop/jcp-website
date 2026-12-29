@@ -23,6 +23,19 @@ export default function EditionsFullPage({ year }: EditionsFullPageProps) {
   useEffect(() => {
     let cancelled = false;
 
+    // The server serves this archive as a full page at the same address, with
+    // the security policy it needs. The app page's stricter policy (VAPT fixes)
+    // would block the archive's scripts if we wrote it into this document, so
+    // load the page directly. The session flag stops a reload loop if the
+    // server ever falls back to the app; then we use the old in-place write.
+    const key = `editions-direct:${window.location.pathname}`;
+    const last = Number(sessionStorage.getItem(key) || 0);
+    if (Date.now() - last >= 15000) {
+      sessionStorage.setItem(key, String(Date.now()));
+      window.location.replace(window.location.href);
+      return;
+    }
+
     async function loadEditionPage() {
       try {
         const response = await fetch(`/api/editions-proxy/${year}`);

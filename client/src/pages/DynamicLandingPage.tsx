@@ -3,7 +3,7 @@ import SiteLayout from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
-import { Streamdown } from "streamdown";
+import { SimpleMarkdown } from "@/components/SimpleMarkdown";
 import {
   ArrowRight,
   ArrowLeft,
@@ -254,7 +254,7 @@ export default function DynamicLandingPage() {
               <div className="container">
                 <div className="max-w-4xl mx-auto">
                   <article className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-[#0057FF]">
-                    <Streamdown>{section.items[0].description}</Streamdown>
+                    <SimpleMarkdown content={section.items[0].description} className="" />
                   </article>
                 </div>
               </div>

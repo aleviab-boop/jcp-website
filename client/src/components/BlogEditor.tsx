@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
-import { sanitizeHtml } from "@/lib/sanitizeHtml";
+import { SimpleMarkdown } from "@/components/SimpleMarkdown";
 import {
   Bold, Italic, Heading1, Heading2, Heading3, List, ListOrdered,
   Quote, Code, Code2, Link as LinkIcon, Image as ImageIcon,
@@ -47,51 +47,11 @@ function MarkdownPreview({ content }: { content: string }) {
 
   return (
     <div className="prose prose-sm max-w-none p-4 overflow-y-auto h-full dark:prose-invert">
-      <MarkdownRenderer content={content} />
+      <SimpleMarkdown content={content} />
     </div>
   );
 }
 
-// Inline markdown renderer using simple regex transforms
-function MarkdownRenderer({ content }: { content: string }) {
-  const rendered = content
-    // Headers
-    .replace(/^### (.+)$/gm, '<h3 class="text-lg font-bold mt-4 mb-2">$1</h3>')
-    .replace(/^## (.+)$/gm, '<h2 class="text-xl font-bold mt-5 mb-2">$1</h2>')
-    .replace(/^# (.+)$/gm, '<h1 class="text-2xl font-bold mt-6 mb-3">$1</h1>')
-    // Bold & italic
-    .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/_(.+?)_/g, '<em>$1</em>')
-    // Code blocks
-    .replace(/```[\w]*\n?([\s\S]*?)```/g, '<pre class="bg-muted rounded p-3 text-xs font-mono overflow-x-auto my-3"><code>$1</code></pre>')
-    .replace(/`(.+?)`/g, '<code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">$1</code>')
-    // Blockquotes
-    .replace(/^> (.+)$/gm, '<blockquote class="border-l-4 border-primary pl-4 italic text-muted-foreground my-2">$1</blockquote>')
-    // Images
-    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="rounded-lg max-w-full my-3" />')
-    // Links
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-primary underline" target="_blank" rel="noopener">$1</a>')
-    // Horizontal rule
-    .replace(/^---$/gm, '<hr class="my-4 border-border" />')
-    // Unordered lists
-    .replace(/^\* (.+)$/gm, '<li class="ml-4 list-disc">$1</li>')
-    .replace(/^- (.+)$/gm, '<li class="ml-4 list-disc">$1</li>')
-    // Ordered lists
-    .replace(/^\d+\. (.+)$/gm, '<li class="ml-4 list-decimal">$1</li>')
-    // Paragraphs (double newlines)
-    .replace(/\n\n/g, '</p><p class="my-2">')
-    // Single newlines
-    .replace(/\n/g, '<br />');
-
-  return (
-    <div
-      className="text-sm leading-relaxed text-foreground"
-      dangerouslySetInnerHTML={{ __html: sanitizeHtml(`<p class="my-2">${rendered}</p>`) }}
-    />
-  );
-}
 
 // ─── SEO Score Calculator ─────────────────────────────────────────────────────
 function calcSeoScore(title: string, content: string, excerpt: string): { score: number; tips: string[] } {

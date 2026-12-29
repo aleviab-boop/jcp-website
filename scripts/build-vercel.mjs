@@ -103,9 +103,14 @@ await fs.writeFile(
         // Security headers for files served from the CDN (the app function
         // sets its own, see server/_core/securityHeaders.ts).
         {
-          src: "^/(.*\\.[A-Za-z0-9]+)$",
+          // robots.txt and sitemap.xml come from the app function, which sets its own.
+          src: "^/(?!robots\\.txt$|sitemap\\.xml$)(.*\\.[A-Za-z0-9]+)$",
           headers: {
             ...securityConfig.common,
+            "Cross-Origin-Embedder-Policy": "credentialless",
+            "Cross-Origin-Resource-Policy": "same-origin",
+            // Browsers may keep files; shared proxies may not (VAPT ZAP-017 to ZAP-019).
+            "Cache-Control": "private, no-cache",
             "Content-Security-Policy": securityConfig.cspBase.join("; "),
             // Replace Vercel's default "*" so other sites can't read these
             // files with CORS (VAPT ZAP-003). Same-site pages are unaffected.
@@ -114,10 +119,10 @@ await fs.writeFile(
           continue: true,
         },
         {
-          src: "^/assets/(.*)$",
+          // Fingerprinted build files and fonts never change: browsers keep them a year.
+          src: "^/(?:assets|fonts)/(.*)$",
           headers: {
-            "cache-control": "public, max-age=31536000, immutable",
-            "Cross-Origin-Resource-Policy": "same-origin",
+            "Cache-Control": "private, max-age=31536000, immutable",
           },
           continue: true,
         },
@@ -131,7 +136,7 @@ await fs.writeFile(
                 status: 308,
                 headers: {
                   Location: `${supabaseUrl}/storage/v1/object/public/${mediaBucket}/$1`,
-                  "Cache-Control": "public, max-age=86400",
+                  "Cache-Control": "private, max-age=86400",
                 },
               },
             ]

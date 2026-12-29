@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Search, TrendingUp, BarChart3, Users, Zap, Shield, CreditCard, Eye, MessageSquare, Star, ArrowRight, Sparkles } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
+import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 
 // ─── Design Tokens ──────────────────────────────────────────────────────────
 const COLORS = {
@@ -736,12 +737,11 @@ function PlatformVideo() {
         {/* YouTube Embed with glossy frame */}
         <div className="relative rounded-2xl overflow-hidden" style={{ boxShadow: "0 30px 60px -12px rgba(90,49,244,0.12), 0 0 0 1px rgba(90,49,244,0.06)" }}>
           <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
-            <iframe
+            <YouTubeEmbed
               className="absolute inset-0 w-full h-full"
               src="https://www.youtube.com/embed/w4NMZDn1fNc"
               title="Influencer Intel Platform Walkthrough"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
               style={{ border: "none" }}
             />
           </div>

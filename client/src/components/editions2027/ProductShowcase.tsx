@@ -18,6 +18,7 @@ import {
   VendorReviewDemo,
 } from "./OperationsDemos";
 import "./product-showcase.css";
+import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 
 function Feature({
   id,
@@ -225,12 +226,10 @@ function HorizonFilm() {
   return (
     <div className="u27-horizon-film">
       {playing ? (
-        <iframe
+        <YouTubeEmbed
           src="https://www.youtube-nocookie.com/embed/HVvU_5_x-oc?autoplay=1&rel=0"
           title="Fynd Horizon product demo"
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
         />
       ) : (
         <button

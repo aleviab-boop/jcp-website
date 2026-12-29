@@ -48,6 +48,15 @@ const APP_POLICY = buildAppPolicy();
 /** Responses other sites may embed: the newsletter open pixel and old storage links. */
 const CROSS_ORIGIN_EMBEDDABLE = /^\/(?:api\/newsletter|manus-storage\/)/;
 
+/**
+ * Cross-Origin-Embedder-Policy (VAPT ZAP-007). "credentialless" keeps
+ * cross-origin images, fonts and analytics working (they load without
+ * cookies); YouTube players use credentialless iframes (YouTubeEmbed.tsx).
+ * Archived Webflow pages are left out: they embed third-party content that
+ * can't meet the policy.
+ */
+const COEP = "credentialless";
+
 export function securityHeaders(options: { dev?: boolean } = {}) {
   return (req: Request, res: Response, next: NextFunction) => {
     for (const [name, value] of Object.entries(config.common)) res.setHeader(name, value);
@@ -58,6 +67,12 @@ export function securityHeaders(options: { dev?: boolean } = {}) {
         : APP_POLICY;
     res.setHeader("Content-Security-Policy", policy);
     if (!CROSS_ORIGIN_EMBEDDABLE.test(req.path)) res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
+    if (!ARCHIVE_PATHS.test(req.path) && !CROSS_ORIGIN_EMBEDDABLE.test(req.path)) {
+      res.setHeader("Cross-Origin-Embedder-Policy", COEP);
+    }
+    // Pages and API answers are built per request: shared caches must not keep
+    // them (VAPT ZAP-017 to ZAP-019). Routes with their own caching override this.
+    res.setHeader("Cache-Control", "no-store");
     next();
   };
 }

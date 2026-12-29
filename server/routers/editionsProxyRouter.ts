@@ -4025,7 +4025,7 @@ export function registerEditionsProxyRoutes(app: Router) {
     const asset = getEditionRuntimeAsset(req.params.asset);
     if (!asset) return res.status(404).json({ error: "Edition asset not found" });
     res.setHeader("Content-Type", asset.contentType);
-    res.setHeader("Cache-Control", "public, max-age=3600");
+    res.setHeader("Cache-Control", "private, max-age=3600");
     res.send(asset.content);
   });
 

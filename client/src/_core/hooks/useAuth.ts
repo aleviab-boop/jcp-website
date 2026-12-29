@@ -42,10 +42,8 @@ export function useAuth(options?: UseAuthOptions) {
   }, [logoutMutation, utils]);
 
   const state = useMemo(() => {
-    localStorage.setItem(
-      "manus-runtime-user-info",
-      JSON.stringify(meQuery.data)
-    );
+    // The old Manus runtime read this; nothing does now, so drop any stale copy.
+    if (typeof window !== "undefined") localStorage.removeItem("manus-runtime-user-info");
     return {
       user: meQuery.data ?? null,
       loading: meQuery.isLoading || logoutMutation.isPending,

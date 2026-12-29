@@ -4,7 +4,6 @@ import react from "@vitejs/plugin-react";
 import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
-import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 
 // =============================================================================
 // Manus Debug Collector - Vite Plugin
@@ -287,18 +286,26 @@ function fixAdminEditorImportsPlugin(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector()];
+// The Manus runtime plugin used to inline its editor runtime into every page;
+// it does nothing on Vercel and ZAP flagged the inlined code (VAPT ZAP-005).
+const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
 
 export default defineConfig({
   plugins,
   resolve: {
-    alias: {
-      "@": path.resolve(import.meta.dirname, "client", "src"),
-      "@shared": path.resolve(import.meta.dirname, "shared"),
-      "@assets": path.resolve(import.meta.dirname, "attached_assets"),
-    },
+    alias: [
+      { find: "@", replacement: path.resolve(import.meta.dirname, "client", "src") },
+      { find: "@shared", replacement: path.resolve(import.meta.dirname, "shared") },
+      { find: "@assets", replacement: path.resolve(import.meta.dirname, "attached_assets") },
+      // Lottie's light player: no After Effects expressions, so no eval() in the
+      // bundle and nothing for the Content-Security-Policy to block (VAPT ZAP-010).
+      { find: /^lottie-web$/, replacement: "lottie-web/build/player/lottie_light" },
+    ],
   },
   envDir: path.resolve(import.meta.dirname),
+  // Library license banners are collected in /third-party-notices.txt instead
+  // of being left in the minified bundles (VAPT ZAP-014).
+  esbuild: { legalComments: "none" },
   root: path.resolve(import.meta.dirname, "client"),
   publicDir: path.resolve(import.meta.dirname, "client", "public"),
   build: {
@@ -334,11 +341,8 @@ export default defineConfig({
             return 'ui-components';
           }
           // Heavy admin-only: markdown editor + mermaid + syntax highlighters
-          // NOTE: streamdown is intentionally NOT in this list — it is used by
-          // DynamicLandingPage, AIChatBox, and BlogDetail (all lazy-loaded pages).
-          // Putting streamdown here would cause those pages to statically import
-          // the 11 MB admin-editor chunk, crashing the site on every page load.
-          // streamdown falls through to the vendor chunk instead.
+          // Public pages render Markdown with components/SimpleMarkdown.tsx, so
+          // nothing outside the admin area needs this chunk.
           if (
             id.includes('@uiw/react-md-editor') ||
             id.includes('@uiw/react-markdown-preview') ||

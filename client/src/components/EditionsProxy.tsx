@@ -28,6 +28,18 @@ interface EditionsProxyProps {
 export default function EditionsProxy({ year, title, description }: EditionsProxyProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
+  // The server serves this archive as a full page at the same address. App
+  // pages send Cross-Origin-Embedder-Policy (VAPT ZAP-007), which blocks an
+  // archive iframe, so in-app navigation loads the full page instead. The
+  // session flag stops a reload loop if the server ever falls back to the app.
+  useEffect(() => {
+    const key = `editions-direct:${window.location.pathname}`;
+    const last = Number(sessionStorage.getItem(key) || 0);
+    if (Date.now() - last < 15000) return;
+    sessionStorage.setItem(key, String(Date.now()));
+    window.location.replace(window.location.href);
+  }, []);
+
   // Set document title and meta description
   useEffect(() => {
     document.title = title;

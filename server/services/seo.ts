@@ -116,7 +116,7 @@ export function registerSeoRoutes(app: Express, loadSitemap: () => Promise<Sitem
   });
   app.get("/robots.txt", (_req, res) => res.type("text/plain").send(ROBOTS_TXT));
   app.get("/sitemap.xml", async (_req, res) => {
-    try { res.type("application/xml").set("Cache-Control", "public, max-age=300").send(buildSitemap(await loadSitemap())); }
+    try { res.type("application/xml").set("Cache-Control", "private, max-age=300").send(buildSitemap(await loadSitemap())); }
     catch { res.status(503).set("Retry-After", "300").type("text/plain").send("Sitemap temporarily unavailable"); }
   });
 }

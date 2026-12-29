@@ -42,6 +42,7 @@ import {
   MapPin, ShoppingBag, Clock, Award, Activity,
   Warehouse, Tag, Bot, Eye, Cpu,
 } from "lucide-react";
+import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ANIMATION CONSTANTS & HELPERS
@@ -666,12 +667,11 @@ function VideoModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
               className="relative rounded-2xl overflow-hidden shadow-2xl"
               style={{ paddingBottom: "56.25%", height: 0, border: "1px solid rgba(255,255,255,0.12)" }}
             >
-              <iframe
+              <YouTubeEmbed
                 className="absolute inset-0 w-full h-full"
                 src="https://www.youtube.com/embed/EnWBBhnEhSo?autoplay=1&rel=0&modestbranding=1&color=white"
                 title="Jio Commerce Platform — Full Walkthrough Demo"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
               />
             </div>
             {/* Caption */}
