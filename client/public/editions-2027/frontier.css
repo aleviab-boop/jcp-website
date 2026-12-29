@@ -31,7 +31,13 @@ html.commerce-frontier-mode body { overflow: hidden; }
   align-items: center;
   justify-content: space-between;
   padding: max(14px, env(safe-area-inset-top)) clamp(16px, 3.3vw, 56px) 12px;
-  background: linear-gradient(180deg, rgba(11, 9, 30, .96), rgba(11, 9, 30, .82));
+  /* See-through at the top so the page runs up to the edge; once the page
+     scrolls, a dark backing keeps the logo readable over the blocks. */
+  background: transparent;
+  transition: background-color .2s ease, backdrop-filter .2s ease;
+}
+.frontier-topbar.is-scrolled {
+  background-color: rgba(11, 9, 30, .88);
   backdrop-filter: blur(10px);
 }
 .frontier-brand { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; }

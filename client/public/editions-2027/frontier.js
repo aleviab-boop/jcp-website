@@ -135,6 +135,10 @@
   function start() {
     const { section, brand, title } = buildSection()
     document.body.append(section)
+    const topBar = section.querySelector('.frontier-topbar')
+    section.addEventListener('scroll', () => {
+      topBar.classList.toggle('is-scrolled', section.scrollTop > 4)
+    }, { passive: true })
     const html = document.documentElement
 
     const isOpen = () => html.classList.contains(MODE)
@@ -143,6 +147,7 @@
       html.classList.add(MODE)
       section.hidden = false
       section.scrollTop = 0
+      topBar.classList.remove('is-scrolled')
       if (window.location.hash !== HASH) window.history[push ? 'pushState' : 'replaceState']({ frontier: true }, '', HASH)
       requestAnimationFrame(() => title.focus({ preventScroll: true }))
     }
