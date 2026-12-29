@@ -11,9 +11,9 @@
       name: 'Agentic Marketing',
       line: 'Marketing agents that plan, create and run campaigns, with your team approving every move.',
       ideas: [
-        { name: 'AdAlchemy', short: 'Link \u2192 Ad: drop a link, the agent builds the ad set.', info: 'Drop in any product link and the agent turns it into ready-to-run static, video and UGC-style ads for every channel, in your brand\u2019s voice.' },
-        { name: 'Creator Compass', short: 'Brand \u2192 Influencer: creator scouting, done for you.', info: 'Finds the creators your shoppers already follow, compares their reach and engagement, and hands you a ready-to-brief shortlist. Powered by Influencer Intel.', live: true },
-        { name: 'Agentic Campaigns', short: 'Campaign agent: launches, learns and optimises around the clock.', info: 'Runs your campaigns around the clock, reads results every hour and moves budget to what\u2019s winning, with your team approving each change.' },
+        { name: 'AdAlchemy', icon: 'M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5', short: 'Link \u2192 Ad: drop a link, the agent builds the ad set.', info: 'Drop in any product link and the agent turns it into ready-to-run static, video and UGC-style ads for every channel, in your brand\u2019s voice.' },
+        { name: 'Creator Compass', icon: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36Z', short: 'Brand \u2192 Influencer: creator scouting, done for you.', info: 'Finds the creators your shoppers already follow, compares their reach and engagement, and hands you a ready-to-brief shortlist. Powered by Influencer Intel.', live: true },
+        { name: 'Agentic Campaigns', icon: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 6a6 6 0 1 0 0 12a6 6 0 1 0 0-12M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4', short: 'Campaign agent: launches, learns and optimises around the clock.', info: 'Runs your campaigns around the clock, reads results every hour and moves budget to what\u2019s winning, with your team approving each change.' },
       ],
     },
     {
@@ -21,9 +21,9 @@
       name: 'Agentic Commerce',
       line: 'Agents on both sides of the sale: shoppers\u2019 agents buy, your agents sell.',
       ideas: [
-        { name: 'ShopMate', short: 'Shopping agents: your customers\u2019 AI, shopping for them.', info: 'Lets customers\u2019 AI assistants (ChatGPT, Gemini, Claude and others) search, compare and buy from JioCommerce stores on their behalf.' },
-        { name: 'Agentic Catalogue', short: 'Agent-ready catalogue: built for agents to read, trust and buy.', info: 'Publishes your products, prices, stock and policies in a form every AI agent can understand, trust and act on.' },
-        { name: 'Agentic Checkout', short: 'Checkout agent: pays within the shopper\u2019s limits.', info: 'Lets shopping agents complete purchases securely, within the budget and rules the shopper sets, by chat, voice or in the background.' },
+        { name: 'ShopMate', icon: 'M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0', short: 'Shopping agents: your customers\u2019 AI, shopping for them.', info: 'Lets customers\u2019 AI assistants (ChatGPT, Gemini, Claude and others) search, compare and buy from JioCommerce stores on their behalf.' },
+        { name: 'Agentic Catalogue', icon: 'M12 2 22 7 12 12 2 7ZM2 17l10 5 10-5M2 12l10 5 10-5', short: 'Agent-ready catalogue: built for agents to read, trust and buy.', info: 'Publishes your products, prices, stock and policies in a form every AI agent can understand, trust and act on.' },
+        { name: 'Agentic Checkout', icon: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM2 10h20M6 15h4', short: 'Checkout agent: pays within the shopper\u2019s limits.', info: 'Lets shopping agents complete purchases securely, within the budget and rules the shopper sets, by chat, voice or in the background.' },
       ],
     },
     {
@@ -31,8 +31,8 @@
       name: 'Agentic Store',
       line: 'Store agents that sense demand, restock and reprice on their own.',
       ideas: [
-        { name: 'StockSense', short: 'Inventory agent: restocks before you run out.', info: 'Forecasts demand, places reorders and moves stock between stores and warehouses before anything runs out.' },
-        { name: 'PriceWise', short: 'Pricing agent: reprices in real time, within your rules.', info: 'Watches demand, competitor prices and stock levels, and adjusts prices and offers within the rules you set.' },
+        { name: 'StockSense', icon: 'M21 8 12 3 3 8v8l9 5 9-5ZM3 8l9 5 9-5M12 13v8', short: 'Inventory agent: restocks before you run out.', info: 'Forecasts demand, places reorders and moves stock between stores and warehouses before anything runs out.' },
+        { name: 'PriceWise', icon: 'M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82ZM7 5.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3', short: 'Pricing agent: reprices in real time, within your rules.', info: 'Watches demand, competitor prices and stock levels, and adjusts prices and offers within the rules you set.' },
       ],
     },
     {
@@ -40,13 +40,10 @@
       name: 'Agentic Operations',
       line: 'Operations agents that handle the work behind every order.',
       ideas: [
-        { name: 'Agentic Care', short: 'Customer service agent: resolves every query, end to end.', info: 'Handles \u201cWhere\u2019s my order?\u201d, refunds and exchanges end to end, and passes tricky cases to a person.' },
+        { name: 'Agentic Care', icon: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2ZM8 9h8M8 13h5', short: 'Customer service agent: resolves every query, end to end.', info: 'Handles \u201cWhere\u2019s my order?\u201d, refunds and exchanges end to end, and passes tricky cases to a person.' },
       ],
     },
   ]
-
-
-
 
   function make(tag, className = '', text = '') {
     const node = document.createElement(tag)
@@ -55,19 +52,42 @@
     return node
   }
 
+  function makeIcon(path) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    svg.setAttribute('viewBox', '0 0 24 24')
+    svg.setAttribute('aria-hidden', 'true')
+    const shape = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    shape.setAttribute('d', path)
+    svg.append(shape)
+    return svg
+  }
+
   let blockCount = 0
   function buildBlock(idea, area) {
-    const number = String(++blockCount).padStart(2, '0')
-    const item = make('li', `frontier-block frontier-area-${area.id}`)
+    const index = blockCount++
+    const number = String(index + 1).padStart(2, '0')
+    const item = make('li', `frontier-block frontier-area-${area.id}${idea.live ? ' is-live' : ''}`)
+    item.style.setProperty('--block-delay', `${index * 60}ms`)
+
+    const mark = make('span', 'frontier-block-watermark', number)
+    mark.setAttribute('aria-hidden', 'true')
     const top = make('div', 'frontier-block-top')
-    top.append(make('span', 'frontier-block-number', number), make('span', `frontier-block-status${idea.live ? ' is-live' : ''}`, idea.live ? 'Live' : '2027'))
+    const icon = make('span', 'frontier-block-icon')
+    if (idea.icon) icon.append(makeIcon(idea.icon))
+    top.append(icon, make('span', 'frontier-block-area', area.name))
+
     const [kind, ...rest] = idea.short.split(': ')
+    const foot = make('div', 'frontier-block-foot')
+    const status = make('span', 'frontier-block-status', idea.live ? 'Live now' : 'Arriving 2027')
+    foot.append(status)
+
     item.append(
+      mark,
       top,
-      make('span', 'frontier-block-area', area.name),
       make('h2', 'frontier-block-name', idea.name),
       make('p', 'frontier-block-kind', rest.length ? kind : idea.short),
       make('p', 'frontier-block-info', idea.info),
+      foot,
     )
     return item
   }
@@ -102,12 +122,23 @@
     title.id = 'frontier-title'
     title.tabIndex = -1
     intro.append(title, make('p', 'frontier-lede', '2027 is agentic. AI agents that market, sell, stock and serve, working around the clock with your team in control.'))
+    const ideaCount = AREAS.reduce((sum, area) => sum + area.ideas.length, 0)
+    const liveCount = AREAS.reduce((sum, area) => sum + area.ideas.filter((idea) => idea.live).length, 0)
+    const stats = make('dl', 'frontier-stats')
+    ;[[ideaCount, 'Agents'], [AREAS.length, 'Agentic areas'], [liveCount, 'Live today']].forEach(([value, label]) => {
+      const stat = make('div', 'frontier-stat')
+      stat.append(make('dt', '', label), make('dd', '', String(value)))
+      stats.append(stat)
+    })
+    intro.append(stats)
 
     const bars = make('ol', 'frontier-blocks')
     AREAS.forEach((area) => area.ideas.forEach((idea) => bars.append(buildBlock(idea, area))))
 
     const inner = make('div', 'frontier-inner')
-    inner.append(intro, bars)
+    const promise = make('footer', 'frontier-promise')
+    promise.append(make('strong', '', 'Agents that act. People who decide.'), make('span', '', 'Every Frontier agent works inside the rules you set and asks before the moves that matter.'))
+    inner.append(intro, bars, promise)
     section.append(topBar, inner)
     return { section, brand, title }
   }
