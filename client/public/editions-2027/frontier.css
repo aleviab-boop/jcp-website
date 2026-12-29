@@ -32,7 +32,6 @@ html.commerce-frontier-mode body { overflow: hidden; }
   justify-content: space-between;
   padding: max(14px, env(safe-area-inset-top)) clamp(16px, 3.3vw, 56px) 12px;
   background: linear-gradient(180deg, rgba(11, 9, 30, .96), rgba(11, 9, 30, .82));
-  border-bottom: 1px solid rgba(255, 90, 179, .2);
   backdrop-filter: blur(10px);
 }
 .frontier-brand { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; }
