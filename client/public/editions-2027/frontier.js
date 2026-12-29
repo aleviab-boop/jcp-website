@@ -101,11 +101,7 @@
     meta.append(make('span', 'frontier-brand-platform', 'Platform'), make('em', '', 'Editions 2027'))
     brandCopy.append(make('strong', '', 'Jio Commerce'), meta)
     brand.append(mark, brandCopy)
-    const close = make('button', 'frontier-close', '\u00d7')
-    close.type = 'button'
-    close.title = 'Back to districts'
-    close.setAttribute('aria-label', 'Close Frontier and return to districts')
-    topBar.append(brand, close)
+    topBar.append(brand)
 
     const intro = make('header', 'frontier-intro')
     intro.append(make('p', 'frontier-kicker', 'EDITIONS 2027 \u00b7 FRONTIER \u00b7 THE AGENTIC ERA'))
@@ -120,11 +116,11 @@
     const inner = make('div', 'frontier-inner')
     inner.append(intro, bars)
     section.append(topBar, inner)
-    return { section, brand, close, title }
+    return { section, brand, title }
   }
 
   function start() {
-    const { section, brand, close, title } = buildSection()
+    const { section, brand, title } = buildSection()
     document.body.append(section)
     const html = document.documentElement
 
@@ -164,7 +160,6 @@
       backToDistricts()
     }
     brand.addEventListener('click', leave)
-    close.addEventListener('click', leave)
     section.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') backToDistricts()
     })

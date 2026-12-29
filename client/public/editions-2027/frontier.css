@@ -43,22 +43,7 @@ html.commerce-frontier-mode body { overflow: hidden; }
 .frontier-brand-meta { display: flex; align-items: center; gap: 7px; }
 .frontier-brand-platform { padding: 2px 5px; border-radius: 3px; background: #6257f6; font-size: 9px; font-weight: 750; }
 .frontier-brand-meta em { color: #ff69ae; font-size: 10px; font-style: italic; font-weight: 700; }
-.frontier-brand:focus-visible, .frontier-close:focus-visible { outline: 2px solid var(--fr-cyan); outline-offset: 4px; border-radius: 8px; }
-.frontier-close {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, .28);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .06);
-  color: #fff;
-  cursor: pointer;
-  font-size: 22px;
-  line-height: 1;
-  transition: border-color .2s ease, background .2s ease;
-}
-.frontier-close:hover { border-color: var(--fr-pink); background: rgba(255, 79, 184, .16); }
+.frontier-brand:focus-visible { outline: 2px solid var(--fr-cyan); outline-offset: 4px; border-radius: 8px; }
 
 .frontier-inner { width: min(1320px, 100%); margin: 0 auto; padding: clamp(26px, 4vw, 56px) clamp(16px, 3.3vw, 56px) max(48px, env(safe-area-inset-bottom)); }
 
@@ -125,11 +110,10 @@ html.commerce-frontier-mode body { overflow: hidden; }
   .frontier-brand-copy > strong { font-size: 12px; }
   .frontier-brand-platform { font-size: 7px; }
   .frontier-brand-meta em { font-size: 8px; }
-  .frontier-close { width: 36px; height: 36px; font-size: 20px; }
   .frontier-blocks { grid-template-columns: 1fr; }
   .frontier-block-info { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .frontier-block, .frontier-close { transition: none; }
+  .frontier-block { transition: none; }
   .frontier-block:hover { transform: none; }
 }
