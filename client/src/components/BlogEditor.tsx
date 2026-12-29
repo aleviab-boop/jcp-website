@@ -24,18 +24,6 @@ import {
 
 // ─── Markdown Preview (lightweight) ─────────────────────────────────────────
 function MarkdownPreview({ content }: { content: string }) {
-  // Simple markdown-to-HTML for preview (uses @uiw/react-markdown-preview)
-  const [html, setHtml] = useState("");
-
-  useEffect(() => {
-    // Dynamically import to avoid SSR issues
-    import("@uiw/react-markdown-preview").then(mod => {
-      const MarkdownPreviewComp = mod.default;
-      // We'll render it via React - just signal we have the module
-      setHtml("loaded");
-    });
-  }, []);
-
   if (!content) {
     return (
       <div className="flex items-center justify-center h-full text-muted-foreground text-sm">
