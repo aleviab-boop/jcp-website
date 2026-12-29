@@ -4,7 +4,6 @@
 (() => {
   const HASH = '#frontier'
   const MODE = 'commerce-frontier-mode'
-  const INFLUENCER_INTEL_URL = 'https://influencer-intel-platform.vercel.app'
 
   const AREAS = [
     {
@@ -13,7 +12,7 @@
       line: 'Marketing agents that plan, create and run campaigns, with your team approving every move.',
       ideas: [
         { name: 'AdAlchemy', short: 'Link \u2192 Ad: drop a link, the agent builds the ad set.', info: 'Drop in any product link and the agent turns it into ready-to-run static, video and UGC-style ads for every channel, in your brand\u2019s voice.' },
-        { name: 'Creator Compass', short: 'Brand \u2192 Influencer: creator scouting, done for you.', info: 'Finds the creators your shoppers already follow, compares their reach and engagement, and hands you a ready-to-brief shortlist. Powered by Influencer Intel.', live: true, link: { label: 'Open Influencer Intel', href: INFLUENCER_INTEL_URL } },
+        { name: 'Creator Compass', short: 'Brand \u2192 Influencer: creator scouting, done for you.', info: 'Finds the creators your shoppers already follow, compares their reach and engagement, and hands you a ready-to-brief shortlist. Powered by Influencer Intel.', live: true },
         { name: 'Agentic Campaigns', short: 'Campaign agent: launches, learns and optimises around the clock.', info: 'Runs your campaigns around the clock, reads results every hour and moves budget to what\u2019s winning, with your team approving each change.' },
       ],
     },
@@ -70,12 +69,6 @@
       make('p', 'frontier-block-kind', rest.length ? kind : idea.short),
       make('p', 'frontier-block-info', idea.info),
     )
-    if (idea.link) {
-      const link = make('a', 'frontier-block-link', `${idea.link.label} \u2197`)
-      link.href = idea.link.href
-      link.target = '_top'
-      item.append(link)
-    }
     return item
   }
 
