@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useSEO } from "@/hooks/useSEO";
 
-const EXPERIENCE_SRC = "/editions-2027/index.html";
+// The "?v=" names a fresh copy. Browsers that cached the page before it gained
+// its security headers keep the old headers on revalidation (Vercel's 304s
+// leave them out), and the app page then blocks the frame. Bump the value if
+// this page's headers change again.
+const EXPERIENCE_SRC = "/editions-2027/index.html?v=2";
 // Screens inside the experience are named by a simple hash, e.g. #ip-plan or #frontier.
 const SCREEN_HASH = /^#[a-z0-9-]+$/i;
 

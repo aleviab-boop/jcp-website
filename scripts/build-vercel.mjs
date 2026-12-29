@@ -119,6 +119,14 @@ await fs.writeFile(
           continue: true,
         },
         {
+          // Static HTML pages (e.g. the Editions 2027 frame): never cached, so a
+          // browser can't revalidate an old copy and keep its old headers
+          // (Vercel's 304 responses leave the security headers out).
+          src: "^/(.*\\.html)$",
+          headers: { "Cache-Control": "no-store" },
+          continue: true,
+        },
+        {
           // Fingerprinted build files and fonts never change: browsers keep them a year.
           src: "^/(?:assets|fonts)/(.*)$",
           headers: {
