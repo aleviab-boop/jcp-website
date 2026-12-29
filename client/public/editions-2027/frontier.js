@@ -12,7 +12,7 @@
       line: 'Marketing agents that plan, create and run campaigns, with your team approving every move.',
       ideas: [
         { name: 'AdAlchemy', icon: 'M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5', short: 'Link \u2192 Ad: drop a link, the agent builds the ad set.', info: 'Drop in any product link and the agent turns it into ready-to-run static, video and UGC-style ads for every channel, in your brand\u2019s voice.' },
-        { name: 'Creator Compass', icon: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36Z', short: 'Brand \u2192 Influencer: creator scouting, done for you.', info: 'Finds the creators your shoppers already follow, compares their reach and engagement, and hands you a ready-to-brief shortlist. Powered by Influencer Intel.', live: true },
+        { name: 'Creator Compass', icon: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36Z', short: 'Brand \u2192 Influencer: creator scouting, done for you.', info: 'Finds the creators your shoppers already follow, compares their reach and engagement, and hands you a ready-to-brief shortlist. Powered by Influencer Intel.' },
         { name: 'Agentic Campaigns', icon: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 6a6 6 0 1 0 0 12a6 6 0 1 0 0-12M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4', short: 'Campaign agent: launches, learns and optimises around the clock.', info: 'Runs your campaigns around the clock, reads results every hour and moves budget to what\u2019s winning, with your team approving each change.' },
       ],
     },
